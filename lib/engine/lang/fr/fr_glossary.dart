@@ -35,8 +35,8 @@ frGlossary = <String, (String, String)>{
   // (second opinion), 2026-12-06).
   'rowcol': (
     'Ligne et colonne',
-    'Les colonnes et les lignes portent des **numéros**, écrits autour de '
-        'la grille. Les colonnes sont numérotées de gauche à droite, et '
+    'Les colonnes et les lignes portent des **numéros**, écrits sous la '
+        'grille et à sa gauche. Les colonnes sont numérotées de gauche à droite, et '
         'les lignes de haut en bas. On repère une case avec les deux '
         "numéros : **colonne 3, ligne 2**. Il n'y a jamais deux {ones} "
         'dans la même ligne ni dans la même colonne.',

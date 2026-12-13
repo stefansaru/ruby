@@ -34,7 +34,8 @@ enGlossary = <String, (String, String)>{
   ),
   'rowcol': (
     'Row and column',
-    'Columns and rows carry **numbers**, written round the grid: columns '
+    'Columns and rows carry **numbers**, written below and to the left of the grid: '
+        'columns '
         'from the left, rows from the top. A square is named by both: '
         '**column 3, row 2**. Only one of the {ones} is ever in a row, and '
         'only one in a column.',

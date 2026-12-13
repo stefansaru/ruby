@@ -152,4 +152,23 @@ void main() {
       expect(e.value, inExclusiveRange(0, 0.95));
     }
   });
+
+  test('APP-UX-013 every chair of a ski lift shows the same drawing (owner, '
+      '2026-12-14, input/ski_chairs_summit.png)', () {
+    var seen = 0;
+    for (final text in <String>[
+      for (final p in casePacks.values) ...p,
+      ...catPackCases,
+      ...christmasPackCases,
+    ]) {
+      final c = parseCase(text);
+      final v = variantsOf(c);
+      for (final MapEntry(key: first, value: pick) in v.entries) {
+        if (c.kinds[c.cells[first].kind].name != 'ski chair') continue;
+        expect(pick, 0, reason: c.id);
+        seen++;
+      }
+    }
+    expect(seen, greaterThan(1));
+  });
 }

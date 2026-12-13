@@ -366,4 +366,30 @@ void main() {
     expect(AreaClass.deck.isHalfOpen, isTrue);
     expect(wallMaterial(AreaClass.grass), isNull);
   });
+
+  test('APP-UX-043 the Summit is roped off from the other snow areas with a '
+      'rope on small orange posts, on its own side (owner, 2026-12-14)', () {
+    var seen = 0;
+    for (final c in everyCase) {
+      if (!c.areas.any((AreaDef a) => a.name == summitArea)) continue;
+      final plan = BorderPlan.of(c, 0);
+      for (final e in plan.edges) {
+        if (e.other < 0) continue;
+        final a = c.areas[c.cells[e.cell].area].name;
+        final b = c.areas[c.cells[e.other].area].name;
+        if ((a == summitArea) == (b == summitArea)) continue;
+        final other = a == summitArea ? b : a;
+        if (plan
+            .classes[c.areas.indexWhere((AreaDef x) => x.name == other)]
+            .isRoom) {
+          continue;
+        }
+        seen++;
+        expect((e.kind, e.strip), (BorderKind.low, 'marker_poles'));
+        expect(c.areas[c.cells[e.owner].area].name, summitArea);
+      }
+    }
+    expect(seen, greaterThan(0));
+    expect(pieceSize('marker_poles_row')!.$2, lessThanOrEqualTo(16));
+  });
 }

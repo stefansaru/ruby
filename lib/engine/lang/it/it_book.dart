@@ -331,20 +331,20 @@ mixin ItBook on WordingBase, ItNames {
   String? plainTermText(String id, Mode mode) => switch (id) {
     'rowcol' => switch (mode) {
       Mode.detective =>
-        'Le colonne e le righe hanno dei **numeri**, scritti intorno alla '
-            "griglia: le colonne da sinistra, le righe dall'alto. Per "
+        'Le colonne e le righe hanno dei **numeri**, scritti sotto la '
+            "griglia e alla sua sinistra: le colonne da sinistra, le righe dall'alto. Per "
             'indicare una casella servono entrambi i numeri: **colonna 3, '
             "riga 2**. In ogni riga e in ogni colonna c'è al massimo una "
             'persona.',
       Mode.cat =>
-        'Le colonne e le righe hanno dei **numeri**, scritti intorno alla '
-            "griglia: le colonne da sinistra, le righe dall'alto. Per "
+        'Le colonne e le righe hanno dei **numeri**, scritti sotto la '
+            "griglia e alla sua sinistra: le colonne da sinistra, le righe dall'alto. Per "
             'indicare una casella servono entrambi i numeri: **colonna 3, '
             "riga 2**. In ogni riga e in ogni colonna c'è al massimo un "
             'gatto.',
       Mode.christmas =>
-        'Le colonne e le righe hanno dei **numeri**, scritti intorno alla '
-            "griglia: le colonne da sinistra, le righe dall'alto. Per "
+        'Le colonne e le righe hanno dei **numeri**, scritti sotto la '
+            "griglia e alla sua sinistra: le colonne da sinistra, le righe dall'alto. Per "
             'indicare una casella servono entrambi i numeri: **colonna 3, '
             "riga 2**. In ogni riga e in ogni colonna c'è al massimo un "
             'personaggio.',

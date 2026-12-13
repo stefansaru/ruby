@@ -19,7 +19,7 @@ brGlossary = <String, (String, String)>{
     'Linha e coluna',
     // ChatGPT review, 2026-12-07: a square is named by the two numbers, not
     // "tem o nome das duas" (as Portugal since 2026-12-06).
-    'As colunas e as linhas têm **números**, escritos em volta da grade: as colunas contam a partir da esquerda, e as linhas, a partir de cima. Cada quadrado é chamado pelos dois números: **coluna 3, linha 2**. Nunca há {dois} na mesma linha nem na mesma coluna.',
+    'As colunas e as linhas têm **números**, escritos abaixo e à esquerda da grade: as colunas contam a partir da esquerda, e as linhas, a partir de cima. Cada quadrado é chamado pelos dois números: **coluna 3, linha 2**. Nunca há {dois} na mesma linha nem na mesma coluna.',
     // "Nunca há ... nem ..." (the coordinator under the owner's permission,
     // 2026-12-08, a tester's question: "Só uma das pessoas fica em cada
     // linha" read as if every row held one); as the grid card.
@@ -240,7 +240,7 @@ ptGlossary = <String, (String, String)>{
     'Linha e coluna',
     // ChatGPT + Gemini (second opinion), 2026-12-06: not "tem o nome das
     // duas"; the rule of one per row as English says it.
-    'As colunas e as linhas têm **números** à volta da grelha: as colunas contam-se a partir da esquerda e as linhas a partir de cima. Cada quadrado identifica-se pelos dois números: **coluna 3, linha 2**. Nunca há {dois} na mesma linha nem na mesma coluna.',
+    'As colunas e as linhas têm **números** por baixo e à esquerda da grelha: as colunas contam-se a partir da esquerda e as linhas a partir de cima. Cada quadrado identifica-se pelos dois números: **coluna 3, linha 2**. Nunca há {dois} na mesma linha nem na mesma coluna.',
     // As Brazil's (2026-12-08, a tester's question).
   ),
   'in': (

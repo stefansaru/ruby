@@ -258,6 +258,8 @@ class BorderPlan {
           floors[y.area],
           sameBuilding: building(x.area) == building(y.area),
           opening: openingOf(x.index, side),
+          summitA: c.areas[x.area].name == summitArea,
+          summitB: c.areas[y.area].name == summitArea,
         );
         // Still a shade apart behind a bush line on one grass ground.
         if (edge.kind == BorderKind.shade ||
@@ -288,6 +290,8 @@ class BorderPlan {
     String? fb, {
     bool sameBuilding = false,
     Opening? opening,
+    bool summitA = false,
+    bool summitB = false,
   }) {
     final across = side == Side.south;
     EdgeBorder make(
@@ -361,6 +365,16 @@ class BorderPlan {
         inside: true,
       );
     }
+    // The Summit of a ski resort against the other snow areas (the Piste,
+    // the Car Park): a rope on small orange posts, as the Piste's poles
+    // (owner, 2026-12-14, input/ski_chairs_summit.png).
+    if (summitA != summitB) {
+      return make(
+        BorderKind.low,
+        owner: summitA ? a : b,
+        strip: 'marker_poles',
+      );
+    }
     // Two areas on one grass ground (the Campsite and the Field, a Lawn
     // and a Garden): the low bush line parts them, as round the Woods,
     // the second still a shade apart (owner, 2026-12-13 23:35,
@@ -411,6 +425,9 @@ class BorderPlan {
     };
   }
 }
+
+/// The ski resort's top area, roped off from the rest (`marker_poles`).
+const String summitArea = 'Summit';
 
 /// The grass grounds: two areas on one of them are parted by the low bush
 /// line (owner, 2026-12-13 23:35), not left open.

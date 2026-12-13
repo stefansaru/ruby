@@ -1155,6 +1155,12 @@ String? areaStyleOf(String kind, String area) => areaDrawings[kind]?[area];
 /// of [kind]: two, or what [oneSquareDrawings] says.
 int drawingsOfOne(String kind) => oneSquareDrawings[kind] ?? 2;
 
+/// The kinds every one of which on a board shows the same drawing: the
+/// chairs of one ski lift, all alike as on a real lift (owner, 2026-12-14,
+/// input/ski_chairs_summit.png: one front-on with a frame and one side-on
+/// until then, the variants alternating).
+const Set<String> oneDrawingKinds = <String>{'ski chair'};
+
 /// Which drawing every object of case [c] is shown with, by the object's
 /// first square: 0 for the first drawing, 1 for the second, 2 for the
 /// third of a kind drawn three times ([oneSquareDrawings]; APP-UX-013).
@@ -1213,7 +1219,8 @@ Map<int, int> variantsOf(CaseDef c) {
     final spec = specs[c.areas[first.area].name];
     // The kinds that face each other in turn show one drawing, it and its
     // mirror (owner, 2026-12-13, B-19 option B; [facingPairKinds]).
-    if (facingPairKinds.contains(c.kinds[first.kind].name)) {
+    if (facingPairKinds.contains(c.kinds[first.kind].name) ||
+        oneDrawingKinds.contains(c.kinds[first.kind].name)) {
       out[group.first] = 0;
       continue;
     }

@@ -340,19 +340,19 @@ mixin FrBook on WordingBase, FrCommon {
     'rowcol' => switch (mode) {
       Mode.detective =>
         'Les colonnes et les lignes portent des **numéros**, écrits '
-            'autour de la grille. Les colonnes sont numérotées de gauche à '
+            'sous la grille et à sa gauche. Les colonnes sont numérotées de gauche à '
             'droite, et les lignes de haut en bas. On repère une case avec '
             'les deux numéros : **colonne 3, ligne 2**. Il y a au plus une '
             'personne dans chaque ligne et dans chaque colonne.',
       Mode.cat =>
         'Les colonnes et les lignes portent des **numéros**, écrits '
-            'autour de la grille. Les colonnes sont numérotées de gauche à '
+            'sous la grille et à sa gauche. Les colonnes sont numérotées de gauche à '
             'droite, et les lignes de haut en bas. On repère une case avec '
             'les deux numéros : **colonne 3, ligne 2**. Il y a au plus un '
             'chat dans chaque ligne et dans chaque colonne.',
       Mode.christmas =>
         'Les colonnes et les lignes portent des **numéros**, écrits '
-            'autour de la grille. Les colonnes sont numérotées de gauche à '
+            'sous la grille et à sa gauche. Les colonnes sont numérotées de gauche à '
             'droite, et les lignes de haut en bas. On repère une case avec '
             'les deux numéros : **colonne 3, ligne 2**. Il y a au plus un '
             'personnage dans chaque ligne et dans chaque colonne.',

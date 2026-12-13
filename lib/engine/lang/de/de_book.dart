@@ -330,17 +330,20 @@ mixin DeBook on WordingBase, DeCommon {
   String? plainTermText(String id, Mode mode) => switch (id) {
     'rowcol' => switch (mode) {
       Mode.detective =>
-        'Am Raster stehen **Nummern**: Die Spalten sind von links nach '
+        'Unter dem Raster und links davon stehen **Nummern**: '
+            'Die Spalten sind von links nach '
             'rechts nummeriert, die Zeilen von oben nach unten. Ein Feld '
             'gibst du mit beiden Nummern an: **Spalte 3, Zeile 2**. In jeder '
             'Zeile und jeder Spalte ist höchstens eine Person.',
       Mode.cat =>
-        'Am Raster stehen **Nummern**: Die Spalten sind von links nach '
+        'Unter dem Raster und links davon stehen **Nummern**: '
+            'Die Spalten sind von links nach '
             'rechts nummeriert, die Zeilen von oben nach unten. Ein Feld '
             'gibst du mit beiden Nummern an: **Spalte 3, Zeile 2**. In jeder '
             'Zeile und jeder Spalte ist höchstens eine Katze.',
       Mode.christmas =>
-        'Am Raster stehen **Nummern**: Die Spalten sind von links nach '
+        'Unter dem Raster und links davon stehen **Nummern**: '
+            'Die Spalten sind von links nach '
             'rechts nummeriert, die Zeilen von oben nach unten. Ein Feld '
             'gibst du mit beiden Nummern an: **Spalte 3, Zeile 2**. In jeder '
             'Zeile und jeder Spalte ist höchstens eine Figur.',

@@ -103,7 +103,9 @@ class GridPicture {
   /// The squares crossed out in red.
   final Set<int> no;
 
-  /// The numbers of the columns and rows, small, on all four sides.
+  /// The numbers of the columns and rows, small: the columns' below the
+  /// grid, the rows' on its left, as on the board (owner, 2026-12-14; on
+  /// all four sides until then).
   final bool numbers;
 }
 
@@ -166,17 +168,18 @@ class _PicturePainter extends CustomPainter {
       );
       if (picture.numbers) {
         final m = cell * edge;
-        final right = origin.dx + grid.cols * cell;
         final bottom = origin.dy + grid.rows * cell;
         for (var col = 0; col < grid.cols; col++) {
           final x = origin.dx + (col + 0.5) * cell;
-          for (final y in <double>[m * 0.46, bottom + m * 0.5]) {
+          // Below the grid only, as on the board (owner, 2026-12-14).
+          for (final y in <double>[bottom + m * 0.5]) {
             _label(canvas, '${col + 1}', Offset(x, y), m * 0.8, Colors.black87);
           }
         }
         for (var row = 0; row < grid.rows; row++) {
           final y = origin.dy + (row + 0.5) * cell;
-          for (final x in <double>[left + m * 0.46, right + m * 0.54]) {
+          // On its left only, as on the board.
+          for (final x in <double>[left + m * 0.46]) {
             _label(canvas, '${row + 1}', Offset(x, y), m * 0.8, Colors.black87);
           }
         }

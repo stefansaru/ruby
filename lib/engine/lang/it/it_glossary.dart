@@ -14,8 +14,8 @@ const Map<String, (String title, String text)>
 itGlossary = <String, (String, String)>{
   'rowcol': (
     'Riga e colonna',
-    'Le colonne e le righe hanno dei **numeri**, scritti intorno alla '
-        "griglia: le colonne da sinistra, le righe dall'alto. Per indicare "
+    'Le colonne e le righe hanno dei **numeri**, scritti sotto la '
+        "griglia e alla sua sinistra: le colonne da sinistra, le righe dall'alto. Per indicare "
         'una casella servono entrambi i numeri: **colonna 3, riga 2**. In '
         "una riga non c'è mai più di {un}, e nemmeno in una colonna.",
   ),

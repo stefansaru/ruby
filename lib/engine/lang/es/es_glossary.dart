@@ -13,8 +13,8 @@ const Map<String, (String title, String text)>
 esGlossary = <String, (String, String)>{
   'rowcol': (
     'Fila y columna',
-    'Las columnas y las filas llevan **números**, escritos alrededor del '
-        'tablero: las columnas desde la izquierda, las filas desde arriba. '
+    'Las columnas y las filas llevan **números**, escritos debajo y a la '
+        'izquierda del tablero: las columnas desde la izquierda, las filas desde arriba. '
         'Una casilla se nombra con los dos: **columna 3, fila 2**. En una '
         'fila nunca hay más de {un}, y en una columna tampoco.',
   ),
