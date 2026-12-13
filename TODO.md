@@ -2366,3 +2366,9 @@ in docs/History.md). Every item named here says what is left.
     the find. (c) One of each item per counter: no top laid twice on one table (APP-UX-038,
     `test/widgets/kind_tops_once_test.dart`). The words for the filters, Recent and "Leave the
     lesson?" approved by the owner as written (noted).
+- Owner 2026-12-13 (History mode, after bravo): "we could write "Most viking homes had no windows
+  and no chimneys" as a small hint as the others (cat, christmas frosty etc..)": each History place
+  shows a short period note in the case's rules area, with the bulb, like the Cats and Christmas
+  rule lines; it explains what the board lacks or has (no windows, a smoke hole...), drawn from
+  docs/drafts/history_research (one or two notes per place, accurate, dated, proposed copy for the
+  owner before it is written into every language). Into docs/drafts/History.md.
