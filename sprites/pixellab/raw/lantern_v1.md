@@ -4,7 +4,7 @@ id: lantern
 variant: v1
 kind: lantern
 group: object
-shows: "a black lantern with a candle inside on a black post"
+shows: "a black lantern with a candle glow on an ornate wrought iron post with scrolls and a stepped base"
 matches_name: yes
 canvas: 64x64
 object_box: 20x61
@@ -19,14 +19,14 @@ floors: [deck, snow, cobble, stone, snowy_path]
 occupancy: block
 tall: no
 emits_light: yes
-animated: yes   # 5 frames: anim/lantern_v1_f0.png, anim/lantern_v1_f1.png, anim/lantern_v1_f2.png, anim/lantern_v1_f3.png, anim/lantern_v1_f4.png; flame flickers (BoardLife fireKinds)
+animated: "yes: no drawn frames since 2026-12-13; the view flickers its flame pixels (BoardLife.md, flicker)"
 casts_shadow: yes
 blank_top: no
-contains: [black lantern, candle glow, black post]
+contains: [lantern, candle glow, iron post, scrolls, stepped base]
 contains_other_kinds: []
 issues: []
 status: draft
-review: "owner 2026-12-12 (review 2): lantern -> not OK: v1, v2 (not the lantern kind on the pole)"
+review: "owner 2026-12-13 (input/tall_choices.txt): Regenerate, rising at most about a quarter square; redrawn in round r9"
 ---
 
-A black metal lantern with glass panes and a lit candle inside, on top of a plain black post: the lantern-on-a-post form the owner asked for.
+The old lantern head (black frame, glass, a warm candle inside, a ring on top) on a new post: a slim black iron pole with a collar, two curled scrolls and a stepped round base. Same height as before (61 px).

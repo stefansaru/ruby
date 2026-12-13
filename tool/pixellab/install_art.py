@@ -25,7 +25,12 @@ board life (their code is not ready).
 Writes every file it lays into assets/art/sizes.json ("how": "pixellab64",
 "per_square": 64) and a report to output/pixellab_install.json.
 
-    py -3 tool/pixellab/install_art.py [--dry-run]
+    py -3 tool/pixellab/install_art.py [--dry-run] [--only wide/a_h1,objects/b]
+
+`--only` lays only the drawings named (their frames, and the first drawing
+`wide/<name>` with an `_h1` or `_ne1`, go with them) and leaves every other
+file as it is: a redraw round touches its own targets and never the
+protected ones (docs/ArtPipeline.md 9; round r9, 2026-12-13).
 """
 
 import json
@@ -74,6 +79,27 @@ SKIP_KINDS = {'window seat'}
 
 GROUPS = {'object', 'head_person', 'head_cat', 'head_mouse', 'head_christmas',
           'look_person', 'look_cat', 'find', 'top', 'floor'}
+
+
+def only_of(argv):
+    """The targets named after `--only` (comma separated), with the first
+    drawing of each `_h1`/`_ne1`; None to lay everything."""
+    if '--only' not in argv:
+        return None
+    names = set()
+    for t in argv[argv.index('--only') + 1].split(','):
+        t = t.strip().removesuffix('.png')
+        if t:
+            names.add(t)
+            names.add(re.sub(r'_(h|ne)1$', '', t))
+    return names
+
+
+def allowed(only, key):
+    """Whether file [key] (`wide/bed_h1_f2.png`) is laid under [only]."""
+    if only is None:
+        return True
+    return re.sub(r'_f\d+$', '', key.removesuffix('.png')) in only
 
 
 def renamed(target):
@@ -184,6 +210,7 @@ def frames_of(stem):
 
 def main(argv):
     dry = '--dry-run' in argv
+    only = only_of(argv)
     prompts = json.load(open(os.path.join(ROOT, 'tool', 'pixellab', 'prompts.json'),
                              encoding='utf-8'))
     entries = {e['id']: e for e in prompts['entries']}
@@ -194,6 +221,8 @@ def main(argv):
 
     def write(target, image, entry, rise, across, down, src):
         key = target + '.png'
+        if not allowed(only, key):
+            return
         written[key] = src
         if dry:
             return
@@ -215,6 +244,8 @@ def main(argv):
     def drop_frames(target):
         """A replaced drawing's old frames go with it: they would show the
         old drawing between the new one's stills."""
+        if not allowed(only, target):
+            return
         n = 1
         while True:
             key = f'{target}_f{n}.png'

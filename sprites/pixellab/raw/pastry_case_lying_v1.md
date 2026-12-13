@@ -4,10 +4,10 @@ id: pastry_case_lying
 variant: v1
 kind: pastry case
 group: object
-shows: "a glass pastry display case on a wooden base, two shelves of pastries"
+shows: "a honey-wood bakery counter with a glass front showing cakes and buns on two shelves"
 matches_name: yes
 canvas: 128x128
-object_box: 108x105
+object_box: 94x71
 squares: 2
 orientation: lying
 front_on: yes
@@ -22,11 +22,11 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: [wooden base, glass case, croissants and buns on trays]
+contains: [wooden counter, glass front, cakes, croissants, buns]
 contains_other_kinds: []
 issues: []
 status: draft
-review: ""
+review: "owner 2026-12-13 (input/tall_choices.txt): Regenerate, rising at most about a quarter square; redrawn in round r9"
 ---
 
-A wooden-based display counter with a glass case on top, two shelves of croissants, buns and tarts on trays behind the glass. Nothing on top. Front-on across two squares.
+A bakery display counter in honey-coloured wood: a top board, a see-through glass front (45%) with two shelves of small cakes, buns and croissants, and a panelled base. Nothing on top.

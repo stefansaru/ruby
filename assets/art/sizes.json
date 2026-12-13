@@ -1561,6 +1561,22 @@
    ],
    "status": "draft"
   },
+  "floors/piste.png": {
+   "how": "pixellab64",
+   "note": "PixelLab create_tiles_pro, 2026-12-13, for the ski resort of concept C (GEN-103)",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    64,
+    64
+   ],
+   "source": "tiles/piste_v1.png",
+   "squares": [
+    1,
+    1
+   ],
+   "status": "draft"
+  },
   "floors/rock.png": {
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
@@ -1619,6 +1635,22 @@
     64
    ],
    "source": "tiles/snow_v1.png",
+   "squares": [
+    1,
+    1
+   ],
+   "status": "draft"
+  },
+  "floors/snowy_asphalt.png": {
+   "how": "pixellab64",
+   "note": "PixelLab create_tiles_pro, 2026-12-13, for the ski resort of concept C (GEN-103)",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    64,
+    64
+   ],
+   "source": "tiles/snowy_asphalt_v1.png",
    "squares": [
     1,
     1
@@ -8973,7 +9005,7 @@
   },
   "objects/lantern.png": {
    "how": "pixellab64",
-   "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
    "per_square": 64,
    "rise": 0,
    "size": [
@@ -9061,70 +9093,6 @@
     64
    ],
    "source": "anim/lantern_v2_f3.png",
-   "squares": [
-    1,
-    1
-   ],
-   "status": "draft"
-  },
-  "objects/lantern_f1.png": {
-   "how": "pixellab64",
-   "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
-   "per_square": 64,
-   "rise": 0,
-   "size": [
-    64,
-    64
-   ],
-   "source": "anim/lantern_v1_f0.png",
-   "squares": [
-    1,
-    1
-   ],
-   "status": "draft"
-  },
-  "objects/lantern_f2.png": {
-   "how": "pixellab64",
-   "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
-   "per_square": 64,
-   "rise": 0,
-   "size": [
-    64,
-    64
-   ],
-   "source": "anim/lantern_v1_f1.png",
-   "squares": [
-    1,
-    1
-   ],
-   "status": "draft"
-  },
-  "objects/lantern_f3.png": {
-   "how": "pixellab64",
-   "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
-   "per_square": 64,
-   "rise": 0,
-   "size": [
-    64,
-    64
-   ],
-   "source": "anim/lantern_v1_f2.png",
-   "squares": [
-    1,
-    1
-   ],
-   "status": "draft"
-  },
-  "objects/lantern_f4.png": {
-   "how": "pixellab64",
-   "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
-   "per_square": 64,
-   "rise": 0,
-   "size": [
-    64,
-    64
-   ],
-   "source": "anim/lantern_v1_f3.png",
    "squares": [
     1,
     1
@@ -10182,6 +10150,38 @@
    ],
    "sure": 0.42
   },
+  "objects/pylon.png": {
+   "how": "pixellab64",
+   "note": "PixelLab, cut and laid on the grid of 64 a square by hand on 2026-12-13 for the ski lift of concept C (GEN-103; docs/Art.md 20): drawn round what it shows, centred, its foot 2 art pixels above the bottom",
+   "per_square": 64,
+   "rise": 10,
+   "size": [
+    64,
+    74
+   ],
+   "source": "raw/pylon_v1.png",
+   "squares": [
+    1,
+    1
+   ],
+   "status": "draft"
+  },
+  "objects/pylon_2.png": {
+   "how": "pixellab64",
+   "note": "PixelLab, cut and laid on the grid of 64 a square by hand on 2026-12-13 for the ski lift of concept C (GEN-103; docs/Art.md 20): drawn round what it shows, centred, its foot 2 art pixels above the bottom",
+   "per_square": 64,
+   "rise": 10,
+   "size": [
+    64,
+    74
+   ],
+   "source": "raw/pylon_v2.png",
+   "squares": [
+    1,
+    1
+   ],
+   "status": "draft"
+  },
   "objects/reading_lamp.png": {
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
@@ -10864,6 +10864,38 @@
     64
    ],
    "source": "raw/skeleton_v2.png",
+   "squares": [
+    1,
+    1
+   ],
+   "status": "draft"
+  },
+  "objects/ski_chair.png": {
+   "how": "pixellab64",
+   "note": "PixelLab, cut and laid on the grid of 64 a square by hand on 2026-12-13 for the ski lift of concept C (GEN-103; docs/Art.md 20): drawn round what it shows, centred, its foot 2 art pixels above the bottom",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    64,
+    64
+   ],
+   "source": "raw/ski_chair_v1.png",
+   "squares": [
+    1,
+    1
+   ],
+   "status": "draft"
+  },
+  "objects/ski_chair_2.png": {
+   "how": "pixellab64",
+   "note": "PixelLab, cut and laid on the grid of 64 a square by hand on 2026-12-13 for the ski lift of concept C (GEN-103; docs/Art.md 20): drawn round what it shows, centred, its foot 2 art pixels above the bottom",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    64,
+    64
+   ],
+   "source": "raw/ski_chair_v2.png",
    "squares": [
     1,
     1
@@ -20823,10 +20855,10 @@
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
    "per_square": 64,
-   "rise": 25,
+   "rise": 10,
    "size": [
     128,
-    89
+    74
    ],
    "source": "raw/bank_teller_counter_lying_blank_v1.png",
    "squares": [
@@ -21111,10 +21143,10 @@
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
    "per_square": 64,
-   "rise": 35,
+   "rise": 0,
    "size": [
     192,
-    99
+    64
    ],
    "source": "raw/barrier_lying_v1.png",
    "squares": [
@@ -21127,10 +21159,10 @@
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
    "per_square": 64,
-   "rise": 35,
+   "rise": 0,
    "size": [
     192,
-    99
+    64
    ],
    "source": "raw/barrier_lying_v1.png",
    "squares": [
@@ -22023,10 +22055,10 @@
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
    "per_square": 64,
-   "rise": 32,
+   "rise": 0,
    "size": [
     128,
-    96
+    64
    ],
    "source": "raw/blackboard_lying_v1.png",
    "squares": [
@@ -22039,10 +22071,10 @@
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
    "per_square": 64,
-   "rise": 32,
+   "rise": 0,
    "size": [
     128,
-    96
+    64
    ],
    "source": "raw/blackboard_lying_v1.png",
    "squares": [
@@ -22183,10 +22215,10 @@
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
    "per_square": 64,
-   "rise": 38,
+   "rise": 9,
    "size": [
     128,
-    102
+    73
    ],
    "source": "raw/bookcase_lying_v1.png",
    "squares": [
@@ -22199,10 +22231,10 @@
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
    "per_square": 64,
-   "rise": 38,
+   "rise": 9,
    "size": [
     128,
-    102
+    73
    ],
    "source": "raw/bookcase_lying_v1.png",
    "squares": [
@@ -22215,10 +22247,10 @@
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
    "per_square": 64,
-   "rise": 38,
+   "rise": 1,
    "size": [
     128,
-    102
+    65
    ],
    "source": "raw/bookcase_lying_v2.png",
    "squares": [
@@ -22231,10 +22263,10 @@
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
    "per_square": 64,
-   "rise": 40,
+   "rise": 9,
    "size": [
     128,
-    104
+    73
    ],
    "source": "raw/bunk_berth_lying_v1.png",
    "squares": [
@@ -22247,10 +22279,10 @@
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
    "per_square": 64,
-   "rise": 40,
+   "rise": 9,
    "size": [
     128,
-    104
+    73
    ],
    "source": "raw/bunk_berth_lying_v1.png",
    "squares": [
@@ -22823,57 +22855,36 @@
    "sure": null
   },
   "wide/cargo_pallet.png": {
-   "before": [
-    160,
-    80
-   ],
-   "bytes_after": 2323,
-   "bytes_before": 6604,
-   "group": "board",
-   "how": "grid32",
-   "measured": null,
-   "note": "the Detective redraw of 2026-12-11 (docs/ArtStyle.md 18, docs/Art.md 12.67): an AI draft on the guide's grid of 32 art pixels a square, touched up by hand; a draft until the owner's verdict",
-   "per_square": 32,
-   "phone_changed": null,
-   "phone_diff": null,
-   "rebuild_error": null,
-   "rise": 10,
+   "how": "pixellab64",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "per_square": 64,
+   "rise": 6,
    "size": [
-    64,
-    42
+    128,
+    70
    ],
+   "source": "raw/cargo_pallet_lying_v1.png",
    "squares": [
     2,
     1
    ],
-   "sure": null
+   "status": "draft"
   },
   "wide/cargo_pallet_h1.png": {
-   "before": [
-    160,
-    80
-   ],
-   "bytes_after": 2323,
-   "bytes_before": 6604,
-   "copy_of": "wide/cargo_pallet.png",
-   "group": "board",
-   "how": "grid32",
-   "measured": null,
-   "note": "the Detective redraw of 2026-12-11 (docs/ArtStyle.md 18, docs/Art.md 12.67): an AI draft on the guide's grid of 32 art pixels a square, touched up by hand; a draft until the owner's verdict",
-   "per_square": 32,
-   "phone_changed": null,
-   "phone_diff": null,
-   "rebuild_error": null,
-   "rise": 10,
+   "how": "pixellab64",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "per_square": 64,
+   "rise": 6,
    "size": [
-    64,
-    42
+    128,
+    70
    ],
+   "source": "raw/cargo_pallet_lying_v1.png",
    "squares": [
     2,
     1
    ],
-   "sure": null
+   "status": "draft"
   },
   "wide/cargo_pallet_h2.png": {
    "before": [
@@ -22902,56 +22913,36 @@
    "sure": null
   },
   "wide/cargo_pallet_v1.png": {
-   "before": [
-    60,
-    120
-   ],
-   "bytes_after": 2055,
-   "bytes_before": 5030,
-   "group": "board",
-   "how": "grid32",
-   "measured": null,
-   "note": "the Detective redraw of 2026-12-11 (docs/ArtStyle.md 18, docs/Art.md 12.67): an AI draft on the guide's grid of 32 art pixels a square, touched up by hand; a draft until the owner's verdict",
-   "per_square": 32,
-   "phone_changed": null,
-   "phone_diff": null,
-   "rebuild_error": null,
-   "rise": 10,
+   "how": "pixellab64",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "per_square": 64,
+   "rise": 0,
    "size": [
-    32,
-    74
+    64,
+    128
    ],
+   "source": "raw/cargo_pallet_standing_v1.png",
    "squares": [
     1,
     2
    ],
-   "sure": null
+   "status": "draft"
   },
   "wide/cargo_pallet_v2.png": {
-   "before": [
-    57,
-    114
-   ],
-   "bytes_after": 1906,
-   "bytes_before": 4383,
-   "group": "board",
-   "how": "grid32",
-   "measured": null,
-   "note": "the Detective redraw of 2026-12-11 (docs/ArtStyle.md 18, docs/Art.md 12.67): an AI draft on the guide's grid of 32 art pixels a square, touched up by hand; a draft until the owner's verdict",
-   "per_square": 32,
-   "phone_changed": null,
-   "phone_diff": null,
-   "rebuild_error": null,
-   "rise": 10,
+   "how": "pixellab64",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "per_square": 64,
+   "rise": 0,
    "size": [
-    32,
-    74
+    64,
+    128
    ],
+   "source": "raw/cargo_pallet_standing_v2.png",
    "squares": [
     1,
     2
    ],
-   "sure": null
+   "status": "draft"
   },
   "wide/cat_tree.png": {
    "how": "pixellab64",
@@ -23629,10 +23620,10 @@
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
    "per_square": 64,
-   "rise": 29,
+   "rise": 0,
    "size": [
     128,
-    93
+    64
    ],
    "source": "raw/clothes_rack_lying_v1.png",
    "squares": [
@@ -23645,10 +23636,10 @@
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
    "per_square": 64,
-   "rise": 29,
+   "rise": 0,
    "size": [
     128,
-    93
+    64
    ],
    "source": "raw/clothes_rack_lying_v1.png",
    "squares": [
@@ -23661,10 +23652,10 @@
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
    "per_square": 64,
-   "rise": 28,
+   "rise": 5,
    "size": [
     128,
-    92
+    69
    ],
    "source": "raw/clothes_rack_lying_v2.png",
    "squares": [
@@ -23828,12 +23819,12 @@
   },
   "wide/coffee_bar.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13); since 2026-12-12 night its props seen from the back (PixelLab edit_image_pro_flash of the drawing; owner, 2026-12-12 22:18, \"Behind\"; the old one in sprites/pixellab/replaced/coffee_bar_r8.png)",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
    "per_square": 64,
-   "rise": 30,
+   "rise": 13,
    "size": [
     128,
-    94
+    77
    ],
    "source": "raw/coffee_bar_lying_v1.png",
    "squares": [
@@ -23844,12 +23835,12 @@
   },
   "wide/coffee_bar_h1.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13); since 2026-12-12 night its props seen from the back (PixelLab edit_image_pro_flash of the drawing; owner, 2026-12-12 22:18, \"Behind\"; the old one in sprites/pixellab/replaced/coffee_bar_h1_r8.png)",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
    "per_square": 64,
-   "rise": 30,
+   "rise": 13,
    "size": [
     128,
-    94
+    77
    ],
    "source": "raw/coffee_bar_lying_v1.png",
    "squares": [
@@ -24985,10 +24976,10 @@
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
    "per_square": 64,
-   "rise": 38,
+   "rise": 11,
    "size": [
     128,
-    102
+    75
    ],
    "source": "raw/display_case_lying_v1.png",
    "squares": [
@@ -25001,10 +24992,10 @@
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
    "per_square": 64,
-   "rise": 38,
+   "rise": 11,
    "size": [
     128,
-    102
+    75
    ],
    "source": "raw/display_case_lying_v1.png",
    "squares": [
@@ -25017,10 +25008,10 @@
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
    "per_square": 64,
-   "rise": 31,
+   "rise": 16,
    "size": [
     128,
-    95
+    80
    ],
    "source": "raw/display_case_lying_v2.png",
    "squares": [
@@ -25657,10 +25648,10 @@
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
    "per_square": 64,
-   "rise": 30,
+   "rise": 0,
    "size": [
     128,
-    94
+    64
    ],
    "source": "raw/drying_rack_lying_v2.png",
    "squares": [
@@ -25673,10 +25664,10 @@
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
    "per_square": 64,
-   "rise": 30,
+   "rise": 0,
    "size": [
     128,
-    94
+    64
    ],
    "source": "raw/drying_rack_lying_v2.png",
    "squares": [
@@ -25826,10 +25817,10 @@
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
    "per_square": 64,
-   "rise": 33,
+   "rise": 0,
    "size": [
     192,
-    97
+    64
    ],
    "source": "raw/fallen_tree_lying_v1.png",
    "squares": [
@@ -25842,10 +25833,10 @@
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
    "per_square": 64,
-   "rise": 33,
+   "rise": 0,
    "size": [
     192,
-    97
+    64
    ],
    "source": "raw/fallen_tree_lying_v1.png",
    "squares": [
@@ -28454,10 +28445,10 @@
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
    "per_square": 64,
-   "rise": 32,
+   "rise": 8,
    "size": [
     128,
-    96
+    72
    ],
    "source": "raw/larder_shelves_lying_v1.png",
    "squares": [
@@ -28470,10 +28461,10 @@
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
    "per_square": 64,
-   "rise": 32,
+   "rise": 8,
    "size": [
     128,
-    96
+    72
    ],
    "source": "raw/larder_shelves_lying_v1.png",
    "squares": [
@@ -28614,10 +28605,10 @@
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
    "per_square": 64,
-   "rise": 22,
+   "rise": 0,
    "size": [
     192,
-    86
+    64
    ],
    "source": "raw/log_pile_lying_v1.png",
    "squares": [
@@ -28630,10 +28621,10 @@
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
    "per_square": 64,
-   "rise": 22,
+   "rise": 0,
    "size": [
     192,
-    86
+    64
    ],
    "source": "raw/log_pile_lying_v1.png",
    "squares": [
@@ -28646,10 +28637,10 @@
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
    "per_square": 64,
-   "rise": 21,
+   "rise": 0,
    "size": [
     192,
-    85
+    64
    ],
    "source": "raw/log_pile_lying_v2.png",
    "squares": [
@@ -28998,10 +28989,10 @@
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
    "per_square": 64,
-   "rise": 19,
+   "rise": 0,
    "size": [
     192,
-    83
+    64
    ],
    "source": "raw/long_sofa_lying_v1.png",
    "squares": [
@@ -29014,10 +29005,10 @@
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
    "per_square": 64,
-   "rise": 19,
+   "rise": 0,
    "size": [
     192,
-    83
+    64
    ],
    "source": "raw/long_sofa_lying_v1.png",
    "squares": [
@@ -29222,10 +29213,10 @@
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
    "per_square": 64,
-   "rise": 48,
+   "rise": 0,
    "size": [
     128,
-    112
+    64
    ],
    "source": "raw/mail_sacks_lying_v1.png",
    "squares": [
@@ -29238,10 +29229,10 @@
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
    "per_square": 64,
-   "rise": 48,
+   "rise": 0,
    "size": [
     128,
-    112
+    64
    ],
    "source": "raw/mail_sacks_lying_v1.png",
    "squares": [
@@ -29334,10 +29325,10 @@
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
    "per_square": 64,
-   "rise": 17,
+   "rise": 0,
    "size": [
     192,
-    81
+    64
    ],
    "source": "raw/park_bench_lying_v2.png",
    "squares": [
@@ -29382,10 +29373,10 @@
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
    "per_square": 64,
-   "rise": 43,
+   "rise": 9,
    "size": [
     128,
-    107
+    73
    ],
    "source": "raw/pastry_case_lying_v1.png",
    "squares": [
@@ -29398,10 +29389,10 @@
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
    "per_square": 64,
-   "rise": 43,
+   "rise": 9,
    "size": [
     128,
-    107
+    73
    ],
    "source": "raw/pastry_case_lying_v1.png",
    "squares": [
@@ -29462,10 +29453,10 @@
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
    "per_square": 64,
-   "rise": 39,
+   "rise": 4,
    "size": [
     128,
-    103
+    68
    ],
    "source": "raw/piano_lying_v1.png",
    "squares": [
@@ -29478,10 +29469,10 @@
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
    "per_square": 64,
-   "rise": 39,
+   "rise": 4,
    "size": [
     128,
-    103
+    68
    ],
    "source": "raw/piano_lying_v1.png",
    "squares": [
@@ -32431,10 +32422,10 @@
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
    "per_square": 64,
-   "rise": 33,
+   "rise": 0,
    "size": [
     128,
-    97
+    64
    ],
    "source": "raw/ski_rack_lying_v2.png",
    "squares": [
@@ -32479,10 +32470,10 @@
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
    "per_square": 64,
-   "rise": 25,
+   "rise": 0,
    "size": [
     128,
-    89
+    64
    ],
    "source": "raw/skylight_lying_v1.png",
    "squares": [
@@ -32495,10 +32486,10 @@
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
    "per_square": 64,
-   "rise": 25,
+   "rise": 0,
    "size": [
     128,
-    89
+    64
    ],
    "source": "raw/skylight_lying_v1.png",
    "squares": [
@@ -32879,10 +32870,10 @@
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
    "per_square": 64,
-   "rise": 19,
+   "rise": 0,
    "size": [
     192,
-    83
+    64
    ],
    "source": "raw/steps_lying_v1.png",
    "squares": [
@@ -32895,10 +32886,10 @@
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
    "per_square": 64,
-   "rise": 19,
+   "rise": 0,
    "size": [
     192,
-    83
+    64
    ],
    "source": "raw/steps_lying_v1.png",
    "squares": [
@@ -32911,15 +32902,79 @@
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
    "per_square": 64,
-   "rise": 17,
+   "rise": 0,
    "size": [
     192,
-    81
+    64
    ],
    "source": "raw/steps_lying_v2.png",
    "squares": [
     3,
     1
+   ],
+   "status": "draft"
+  },
+  "wide/steps_stairs_h1.png": {
+   "how": "pixellab64",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "per_square": 64,
+   "rise": 9,
+   "size": [
+    192,
+    73
+   ],
+   "source": "raw/steps_stairs_lying_v1.png",
+   "squares": [
+    3,
+    1
+   ],
+   "status": "draft"
+  },
+  "wide/steps_stairs_h2.png": {
+   "how": "pixellab64",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "per_square": 64,
+   "rise": 12,
+   "size": [
+    192,
+    76
+   ],
+   "source": "raw/steps_stairs_lying_v2.png",
+   "squares": [
+    3,
+    1
+   ],
+   "status": "draft"
+  },
+  "wide/steps_stairs_v1.png": {
+   "how": "pixellab64",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    64,
+    192
+   ],
+   "source": "raw/steps_stairs_standing_v1.png",
+   "squares": [
+    1,
+    3
+   ],
+   "status": "draft"
+  },
+  "wide/steps_stairs_v2.png": {
+   "how": "pixellab64",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    64,
+    192
+   ],
+   "source": "raw/steps_stairs_standing_v2.png",
+   "squares": [
+    1,
+    3
    ],
    "status": "draft"
   },
@@ -33925,10 +33980,10 @@
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
    "per_square": 64,
-   "rise": 22,
+   "rise": 8,
    "size": [
     128,
-    86
+    72
    ],
    "source": "raw/trunk_stack_lying_v1.png",
    "squares": [
@@ -33941,10 +33996,10 @@
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
    "per_square": 64,
-   "rise": 22,
+   "rise": 8,
    "size": [
     128,
-    86
+    72
    ],
    "source": "raw/trunk_stack_lying_v1.png",
    "squares": [
@@ -33957,10 +34012,10 @@
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
    "per_square": 64,
-   "rise": 50,
+   "rise": 18,
    "size": [
     128,
-    114
+    82
    ],
    "source": "raw/trunk_stack_lying_v2.png",
    "squares": [
@@ -34005,10 +34060,10 @@
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
    "per_square": 64,
-   "rise": 22,
+   "rise": 2,
    "size": [
     128,
-    86
+    66
    ],
    "source": "raw/two-seat_sofa_lying_v1.png",
    "squares": [
@@ -34021,10 +34076,10 @@
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
    "per_square": 64,
-   "rise": 22,
+   "rise": 2,
    "size": [
     128,
-    86
+    66
    ],
    "source": "raw/two-seat_sofa_lying_v1.png",
    "squares": [
@@ -34293,10 +34348,10 @@
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
    "per_square": 64,
-   "rise": 46,
+   "rise": 5,
    "size": [
     128,
-    110
+    69
    ],
    "source": "raw/wardrobe_lying_v1.png",
    "squares": [
@@ -34309,10 +34364,10 @@
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
    "per_square": 64,
-   "rise": 46,
+   "rise": 5,
    "size": [
     128,
-    110
+    69
    ],
    "source": "raw/wardrobe_lying_v1.png",
    "squares": [
@@ -34325,10 +34380,10 @@
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
    "per_square": 64,
-   "rise": 42,
+   "rise": 11,
    "size": [
     128,
-    106
+    75
    ],
    "source": "raw/wardrobe_lying_v2.png",
    "squares": [
@@ -35262,10 +35317,10 @@
    "how": "pixellab64",
    "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
    "per_square": 64,
-   "rise": 29,
+   "rise": 11,
    "size": [
     128,
-    93
+    75
    ],
    "source": "raw/wrapping_table_lying_v1.png",
    "squares": [
@@ -35278,10 +35333,10 @@
    "how": "pixellab64",
    "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
    "per_square": 64,
-   "rise": 29,
+   "rise": 11,
    "size": [
     128,
-    93
+    75
    ],
    "source": "raw/wrapping_table_lying_v1.png",
    "squares": [
@@ -35294,10 +35349,10 @@
    "how": "pixellab64",
    "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
    "per_square": 64,
-   "rise": 29,
+   "rise": 11,
    "size": [
     128,
-    93
+    75
    ],
    "source": "anim/wrapping_table_lying_v1_f0.png",
    "squares": [
@@ -35310,10 +35365,10 @@
    "how": "pixellab64",
    "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
    "per_square": 64,
-   "rise": 29,
+   "rise": 11,
    "size": [
     128,
-    93
+    75
    ],
    "source": "anim/wrapping_table_lying_v1_f1.png",
    "squares": [
@@ -35326,10 +35381,10 @@
    "how": "pixellab64",
    "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
    "per_square": 64,
-   "rise": 29,
+   "rise": 11,
    "size": [
     128,
-    93
+    75
    ],
    "source": "anim/wrapping_table_lying_v1_f2.png",
    "squares": [
@@ -35342,10 +35397,10 @@
    "how": "pixellab64",
    "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
    "per_square": 64,
-   "rise": 29,
+   "rise": 11,
    "size": [
     128,
-    93
+    75
    ],
    "source": "anim/wrapping_table_lying_v1_f3.png",
    "squares": [
@@ -35358,10 +35413,10 @@
    "how": "pixellab64",
    "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
    "per_square": 64,
-   "rise": 29,
+   "rise": 11,
    "size": [
     128,
-    93
+    75
    ],
    "source": "anim/wrapping_table_lying_v1_f4.png",
    "squares": [
@@ -35374,10 +35429,10 @@
    "how": "pixellab64",
    "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
    "per_square": 64,
-   "rise": 29,
+   "rise": 11,
    "size": [
     128,
-    93
+    75
    ],
    "source": "anim/wrapping_table_lying_v1_f5.png",
    "squares": [
@@ -35390,10 +35445,10 @@
    "how": "pixellab64",
    "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
    "per_square": 64,
-   "rise": 29,
+   "rise": 11,
    "size": [
     128,
-    93
+    75
    ],
    "source": "anim/wrapping_table_lying_v1_f6.png",
    "squares": [
@@ -35406,10 +35461,10 @@
    "how": "pixellab64",
    "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
    "per_square": 64,
-   "rise": 29,
+   "rise": 11,
    "size": [
     128,
-    93
+    75
    ],
    "source": "anim/wrapping_table_lying_v1_f7.png",
    "squares": [
@@ -35719,102 +35774,6 @@
    "squares": [
     1,
     2
-   ],
-   "status": "draft"
-  },
-  "objects/pylon.png": {
-   "how": "pixellab64",
-   "note": "PixelLab, cut and laid on the grid of 64 a square by hand on 2026-12-13 for the ski lift of concept C (GEN-103; docs/Art.md 20): drawn round what it shows, centred, its foot 2 art pixels above the bottom",
-   "per_square": 64,
-   "rise": 10,
-   "size": [
-    64,
-    74
-   ],
-   "source": "raw/pylon_v1.png",
-   "squares": [
-    1,
-    1
-   ],
-   "status": "draft"
-  },
-  "objects/pylon_2.png": {
-   "how": "pixellab64",
-   "note": "PixelLab, cut and laid on the grid of 64 a square by hand on 2026-12-13 for the ski lift of concept C (GEN-103; docs/Art.md 20): drawn round what it shows, centred, its foot 2 art pixels above the bottom",
-   "per_square": 64,
-   "rise": 10,
-   "size": [
-    64,
-    74
-   ],
-   "source": "raw/pylon_v2.png",
-   "squares": [
-    1,
-    1
-   ],
-   "status": "draft"
-  },
-  "objects/ski_chair.png": {
-   "how": "pixellab64",
-   "note": "PixelLab, cut and laid on the grid of 64 a square by hand on 2026-12-13 for the ski lift of concept C (GEN-103; docs/Art.md 20): drawn round what it shows, centred, its foot 2 art pixels above the bottom",
-   "per_square": 64,
-   "rise": 0,
-   "size": [
-    64,
-    64
-   ],
-   "source": "raw/ski_chair_v1.png",
-   "squares": [
-    1,
-    1
-   ],
-   "status": "draft"
-  },
-  "objects/ski_chair_2.png": {
-   "how": "pixellab64",
-   "note": "PixelLab, cut and laid on the grid of 64 a square by hand on 2026-12-13 for the ski lift of concept C (GEN-103; docs/Art.md 20): drawn round what it shows, centred, its foot 2 art pixels above the bottom",
-   "per_square": 64,
-   "rise": 0,
-   "size": [
-    64,
-    64
-   ],
-   "source": "raw/ski_chair_v2.png",
-   "squares": [
-    1,
-    1
-   ],
-   "status": "draft"
-  },
-  "floors/piste.png": {
-   "how": "pixellab64",
-   "note": "PixelLab create_tiles_pro, 2026-12-13, for the ski resort of concept C (GEN-103)",
-   "per_square": 64,
-   "rise": 0,
-   "size": [
-    64,
-    64
-   ],
-   "source": "tiles/piste_v1.png",
-   "squares": [
-    1,
-    1
-   ],
-   "status": "draft"
-  },
-  "floors/snowy_asphalt.png": {
-   "how": "pixellab64",
-   "note": "PixelLab create_tiles_pro, 2026-12-13, for the ski resort of concept C (GEN-103)",
-   "per_square": 64,
-   "rise": 0,
-   "size": [
-    64,
-    64
-   ],
-   "source": "tiles/snowy_asphalt_v1.png",
-   "squares": [
-    1,
-    1
    ],
    "status": "draft"
   }

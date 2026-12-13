@@ -193,6 +193,37 @@ void main() {
     }
   });
 
+  testWidgets('an area style chooses its own drawings (the Stairwell stairs)', (
+    WidgetTester tester,
+  ) async {
+    // Owner, 2026-12-13 (input/tall_choices.txt A49, A51): the stone steps
+    // stay outdoors; the Apartment Building's Stairwell shows indoor stairs.
+    await tester.runAsync(Art.load);
+    final art = Art.loaded.value!;
+    expect(areaStyleOf('steps', 'Stairwell'), 'stairs');
+    expect(areaStyleOf('steps', 'Balcony'), isNull);
+    expect(areaStyleOf('bed', 'Stairwell'), isNull);
+    for (final MapEntry(key: kind, value: styles) in areaDrawings.entries) {
+      for (final style in styles.values) {
+        for (final way in <Lie>[Lie.h, Lie.v]) {
+          for (final pick in <int>[0, 1]) {
+            final styled = art.long(kind, way, pick, style: style);
+            final own = art.long(kind, way, pick);
+            expect(
+              styled?.name,
+              'wide/${artName(kind)}_${style}_${way.name}${pick + 1}',
+              reason: '$kind $style ${way.name}',
+            );
+            expect(styled?.turns, 0);
+            expect(own?.name, 'wide/${artName(kind)}_${way.name}${pick + 1}');
+          }
+        }
+      }
+    }
+    // A style with no drawings of its own falls back to the kind's.
+    expect(art.long('steps', Lie.h, 0, style: 'none')?.name, 'wide/steps_h1');
+  });
+
   test('pubspec.yaml ships every folder of drawings', () {
     final pubspec = File('pubspec.yaml').readAsStringSync();
     // Folders only: assets/art/sizes.json, the manifest of tool/normalise_art.py

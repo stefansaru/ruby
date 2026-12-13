@@ -4,13 +4,13 @@ id: trunk_stack_lying
 variant: v2
 kind: "trunk stack"
 group: object
-shows: "a wooden trunk stacked on a dark blue trunk, tied with rope, seen from a corner, with a dark shadow under it"
+shows: "a big navy blue steamer trunk with brass corners and straps, a smaller tan leather trunk lying on it"
 matches_name: yes
 canvas: 128x128
-object_box: 115x112
+object_box: 115x80
 squares: 2
 orientation: lying
-front_on: no
+front_on: yes
 modes: [detective, christmas]
 periods: [today]
 places: [train, train_vintage, wintercity, snowtrain]
@@ -22,11 +22,11 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: ["wooden trunk", "dark blue trunk", straps, rope, "brass fittings", label]
+contains: [navy trunk, tan trunk, brass corners, leather straps, brass locks]
 contains_other_kinds: []
-issues: ["seen from a corner (fault 4)", "a dark shadow patch drawn under it (ground, fault 6)"]
+issues: []
 status: draft
-review: ""
+review: "owner 2026-12-13 (input/tall_choices.txt): Regenerate, rising at most about a quarter square; redrawn in round r9"
 ---
 
-A planked wooden trunk stacked on a larger navy trunk, both strapped and tied round with rope, brass fittings and a label, turned to a corner, a dark shadow under the bottom trunk.
+Two travel trunks stacked: a wide dark navy steamer trunk with brass corner caps, rivets and brown straps, and on it a smaller worn tan leather trunk with straps and a lock. Front-on, lids seen from above; low enough to rise only about a quarter square.

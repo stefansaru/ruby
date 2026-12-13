@@ -2747,6 +2747,17 @@ in docs/History.md). Every item named here says what is left.
   with notes (lantern pole nicer same height; bank teller counter not so dark; skylight fits the
   square exactly; two-seat sofa horizontal; cargo pallets without crates; apartment stairs drawn
   new, today's steps kept for museum/jungle; park bench smaller).
+  - [x] **Done 2026-12-13 (worktree agent, round r9):** all 35 lines marked Regenerate redrawn
+    (PixelLab Pro Flash, front-on, a low canvas a little larger than the squares), rising 0 to 16 art
+    px (trunk stack v2 18); the lantern's head kept on a wrought iron post; the bank teller blank in
+    medium oak, its glass 45%; the skylight exactly its two squares (128 x 64); the two-seat sofa
+    straight on; the pallets with sacks only; the park bench long and low; new apartment stairs
+    (`wide/steps_stairs_h1/h2/v1/v2`) chosen by the area (`areaDrawings`, the Stairwell; the stone
+    steps stay on the Balcony, Alley and Roofs); the wrapping table's frames made again. Old drafts in
+    sprites/pixellab/replaced/*_r9; `install_art.py`/`install_dropins.py --only`. Pictures
+    output/scratch/more85/ (31 boards before/after, `sheet_1..6.png`, `drawings_before_after.png`).
+    For the owner: the two wardrobes drawn low may read as sideboards; steps v2 a little narrow (131
+    of 192 px).
 - Owner, same evening: a sprite pack "sapphire" (C:\Users\stefa\github\sapphire): the good sprites
   the game does not use (no defect), organised in folders by category and theme with meaningful
   names, moved out of ruby; recoverable culled images too; maybe sold on itch.io later.

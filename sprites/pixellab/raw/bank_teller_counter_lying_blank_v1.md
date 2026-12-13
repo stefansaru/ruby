@@ -4,10 +4,10 @@ id: bank_teller_counter_lying
 variant: blank_v1
 kind: bank teller counter
 group: object
-shows: a dark mahogany panelled counter with a brass-framed glass screen along its back and an arched opening in the middle
+shows: "a medium oak bank teller counter with a low brass-framed glass screen and an arched opening, bare top"
 matches_name: yes
 canvas: 128x128
-object_box: 102x87
+object_box: 118x72
 squares: 2
 orientation: lying
 front_on: yes
@@ -22,11 +22,11 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: "yes, the blank variant"
-contains: [counter, panelled front, brass-framed glass screen, arched opening]
+contains: [oak counter, panelled front, glass screen, brass frame, arched opening]
 contains_other_kinds: []
 issues: []
 status: draft
-review: ""
+review: "owner 2026-12-13 (input/tall_choices.txt): Regenerate, rising at most about a quarter square; redrawn in round r9"
 ---
 
-A two-square bank teller counter in dark polished mahogany with three panels and pilasters on its front, a bare top, and a low brass-framed glass screen along the back with a small arched opening at the centre. The glass is drawn whitish and mostly opaque here. Nothing stands on the top.
+A bank counter in medium-brown oak (lighter than before): panelled front, bare wooden top, a low brass-framed glass screen (45% see-through) along its back with a small open arch. Its blank: the view lays the tops.

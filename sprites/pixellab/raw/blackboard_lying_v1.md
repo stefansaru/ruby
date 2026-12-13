@@ -4,10 +4,10 @@ id: blackboard_lying
 variant: v1
 kind: blackboard
 group: object
-shows: a green chalkboard on a brown wooden easel stand with chalk drawings of a triangle and a square and a chalk ledge
+shows: "a dark green school blackboard in a wooden frame on two short legs, a chalk ledge with one chalk"
 matches_name: yes
 canvas: 128x128
-object_box: 108x94
+object_box: 101x57
 squares: 2
 orientation: lying
 front_on: yes
@@ -23,13 +23,13 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: [green chalkboard, wooden frame, easel legs and feet, chalk ledge with chalk, chalk triangle and square]
+contains: [blackboard, wooden frame, chalk ledge, chalk, two legs]
 contains_other_kinds: []
 issues: []
 status: draft
-review: ""
-prompt: "school blackboard: a dark green board in a wooden frame on two legs, a chalk ledge, a few faint chalk marks but no letters, lying across: its long front side facing the viewer, its length running left to right, two squares long"
+review: "owner 2026-12-13 (input/tall_choices.txt): Regenerate, rising at most about a quarter square; redrawn in round r9"
+prompt: "r9, 2026-12-13: create_object_pro_flash (one direction, high top-down), drawn low and front-on to rise at most about 16 art px; the prompt is in tool/pixellab/prompts.json notes and output/progress"
 sources: "data: kind, squares, orientation, modes, periods, places, areas, floors, occupancy, backed, tall, emits_light, animated, casts_shadow, blank_top (prompts.json, lib/data, lib/widgets, anim/); prompt: prompt; seen: shows, matches_name, canvas, object_box, front_on, contains, contains_other_kinds, issues"
 ---
 
-A wide green chalkboard in a brown frame on two splayed wooden legs, a ledge with two chalk sticks under it and faint chalk drawings of a triangle and a square. Front-on across two squares.
+A wide dark green board in a brown wooden frame on two short legs, a few faint chalk lines (no letters, no numbers) and one white chalk on the ledge.

@@ -4,10 +4,10 @@ id: bunk_berth_lying
 variant: v1
 kind: bunk berth
 group: object
-shows: "a wooden two-bunk bed with blue blankets, a ladder and curtains"
+shows: "a train bunk berth: two bunks one above the other in a wooden frame, white pillows, blue blankets, a ladder at the right"
 matches_name: yes
 canvas: 128x128
-object_box: 95x102
+object_box: 98x71
 squares: 2
 orientation: lying
 front_on: yes
@@ -22,13 +22,11 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: [bunk frame, two mattresses with blue blankets and pillows, ladder, curtains]
+contains: [wooden frame, two bunks, pillows, blue blankets, ladder]
 contains_other_kinds: []
 issues: []
 status: draft
-review: ""
+review: "owner 2026-12-13 (input/tall_choices.txt): Regenerate, rising at most about a quarter square; redrawn in round r9"
 ---
 
-A wooden two-bunk bed with blue blankets, a ladder and curtains. Seen parts: bunk frame, two mattresses with blue blankets and pillows, ladder, curtains.
-
-Fix round 4 (2026-12-12, edit list): the slippers and the suitcase under it removed (edit_image_pro_flash); the rest of the drawing kept as it was. The old picture is replaced/bunk_berth_lying_v1_r4.png.
+Two narrow bunks stacked in a polished wooden frame, each with a white pillow on the left and a blue blanket, a short wooden ladder at the right end. Front-on.

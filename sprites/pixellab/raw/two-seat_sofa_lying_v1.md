@@ -4,10 +4,10 @@ id: two-seat_sofa_lying
 variant: v1
 kind: two-seat sofa
 group: object
-shows: "a green two-seat sofa drawn turned at an angle"
+shows: "a green two-seat sofa seen straight from the front, two cushions, two armrests"
 matches_name: yes
 canvas: 128x128
-object_box: 112x84
+object_box: 111x64
 squares: "2"
 orientation: lying
 front_on: yes
@@ -22,11 +22,12 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: ["green fabric", "two seat cushions", "back", "two arms", "wooden feet"]
+contains: [sofa, two seat cushions, back, armrests, dark feet]
 contains_other_kinds: []
 issues: []
 status: draft
-review: ""
+review: "owner 2026-12-13 (input/tall_choices.txt): Regenerate, rising at most about a quarter square; redrawn in round r9"
 fix_round4: "disputed, kept: the turn is slight; reads as a front-on sofa"
 ---
-A green two-seat sofa with two cushions, a back and two arms on small wooden feet, seen turned so its left side shows. It is a backed kind: the grid turns its back to the nearer wall of its area (backedKinds).
+
+A green two-seat sofa, perfectly horizontal and symmetric: a low back, two seat cushions, rounded armrests and small dark feet.

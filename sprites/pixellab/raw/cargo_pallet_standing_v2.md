@@ -4,10 +4,10 @@ id: cargo_pallet_standing
 variant: v2
 kind: cargo pallet
 group: object
-shows: "a wooden pallet down the column carrying sacks and a small barrel, roped down"
+shows: "a dark pallet down a column loaded with grey-brown sacks under ropes"
 matches_name: yes
 canvas: 128x128
-object_box: 78x110
+object_box: 45x88
 squares: 2
 orientation: standing
 front_on: yes
@@ -22,11 +22,11 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: [wooden pallet, canvas sacks, small barrel, rope]
-contains_other_kinds: [sack (asked by the owner's ruling)]
+contains: [dark wooden pallet, canvas sacks, ropes]
+contains_other_kinds: []
 issues: []
 status: draft
-review: ""
+review: "owner 2026-12-13 (input/tall_choices.txt): Regenerate, rising at most about a quarter square; redrawn in round r9"
 ---
 
-A wooden pallet seen from above running down the column, two canvas sacks and a small barrel tied down on it with rope. No crates. Redrawn for the owner's ruling of 2026-12-12. Fix round 4 (2026-12-12): redrawn; the old picture is in replaced/.
+A dark weathered pallet running down the column with eight grey-brown canvas sacks in two columns, tied with ropes. No crates.

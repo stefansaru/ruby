@@ -18,7 +18,8 @@ import 'package:ruby/widgets/border_paint.dart';
 import 'package:ruby/widgets/case_grid.dart';
 
 /// The case of input/7.jpeg (Cats book 1, case 8): a green two-seat sofa
-/// at the top of the Living Room (row 4, columns 3 and 4), a round rug in
+/// (a sleigh since the sofa was redrawn low, r9 of 2026-12-13) at the top of
+/// the Living Room (row 4, columns 3 and 4), a round rug in
 /// the Hall above its right square, so that it may not rise there.
 /// [sofa] false: the same board without the sofa.
 String _case({bool sofa = true}) =>
@@ -34,7 +35,7 @@ kind h block hedge
 kind r sit round rug
 kind a sit car
 kind z block bathtub
-${sofa ? 'kind d sit two-seat sofa\n' : ''}grid Home 6 6
+${sofa ? 'kind d sit sleigh\n' : ''}grid Home 6 6
 Dz3 D.. C.. C.. C.. C..
 Dz3 D.. C.. Ca2 Ca2 C..
 B.. B.. B.. Br. B.. B..
@@ -176,9 +177,10 @@ void main() {
     (tester) async {
       await tester.runAsync(Art.load);
       addTearDown(() => Art.loaded.value = null);
-      // A piano (rising 39 of 64) at the top of the Bar under the empty
-      // Lobby; a wardrobe (rising 46) at the top of the Hall under the
-      // Kitchen's worktop, as on Easy 1.
+      // A cat tree (rising 41 of 64) at the top of the Bar under the empty
+      // Lobby; a wardrobe (rising 5 since the low redraw of 2026-12-13, r9)
+      // at the top of the Hall under the Kitchen's worktop, as on Easy 1.
+      // (The piano rose 39 until r9.)
       String board({required bool things}) =>
           '''
 case test-wall-rise
@@ -187,7 +189,7 @@ area A Lobby
 area B Bar
 area C Kitchen
 area D Hall
-kind p sit piano
+kind p sit cat tree
 kind w block wardrobe
 kind k block kitchen worktop
 grid Home 4 5
@@ -213,11 +215,16 @@ solution A=1:1:3 B=1:3:2 C=1:4:4 V=1:2:1
       await tester.pump();
       final b = await _pixels(tester);
       final wall = g.cell * boardWallShare;
-      // The piano: drawn over the wall at its back and on into the Lobby.
-      final piano = g.rectOf(1, 0).expandToInclude(g.rectOf(1, 1));
+      // The cat tree: drawn over the wall at its back and on into the Lobby,
+      // somewhere across its middle half (its posts leave gaps).
+      final tree = g.rectOf(1, 0).expandToInclude(g.rectOf(1, 1));
       for (final up in <double>[wall / 4, wall * 1.5, g.cell * 0.3]) {
-        final p = Offset(piano.center.dx, piano.top - up);
-        expect(_at(a, p), isNot(_at(b, p)), reason: 'the piano $up above');
+        final shows = <bool>[
+          for (var f = 0.25; f <= 0.75; f += 0.02)
+            _at(a, Offset(tree.left + tree.width * f, tree.top - up)) !=
+                _at(b, Offset(tree.left + tree.width * f, tree.top - up)),
+        ];
+        expect(shows, contains(true), reason: 'the cat tree $up above');
       }
       // The wardrobe under the worktop: over the wall between them too.
       final wardrobe = g.rectOf(1, 3).expandToInclude(g.rectOf(1, 4));

@@ -4,10 +4,10 @@ id: steps_lying
 variant: v1
 kind: steps
 group: object
-shows: "a short flight of mossy stone steps between two stone posts"
+shows: "a short wide flight of three grey stone steps with mossy stone side walls and posts"
 matches_name: yes
 canvas: 192x192
-object_box: 128x81
+object_box: 141x54
 squares: 3
 orientation: lying
 front_on: yes
@@ -22,11 +22,11 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: [three stone steps, two stone posts, moss]
+contains: [three stone steps, side walls, posts, moss]
 contains_other_kinds: []
 issues: []
 status: draft
-review: ""
+review: "owner 2026-12-13 (input/tall_choices.txt): Regenerate, rising at most about a quarter square; redrawn in round r9"
 ---
 
-Three mossy grey stone steps lying across three squares, framed by a square stone post at each end.
+Three weathered grey stone steps rising away from the viewer between low stone side walls with a square post at each end, a little moss in the cracks. The outdoor steps (Balcony, Alley, Roofs).
