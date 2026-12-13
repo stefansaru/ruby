@@ -25,7 +25,8 @@ void main() {
   group('English (owner, 2026-12-12)', () {
     test('the areas one is "at" or "on": the Bus Stop, the Roofs, the '
         'Landing, the Canal Side, the Boulevard, the Avenue, the Base '
-        'Station, the Fire Circle; the Forecourt keeps "in"', () {
+        'Station, the Fire Circle; on the Sand and the Forecourt, at the '
+        'Market (owner, 2026-12-13)', () {
       for (final l in <Language>[Language.enGb, Language.enUs]) {
         String at(String key) => form(l, NameKind.area, key, 'in');
         expect(at('Bus Stop'), 'at the Bus Stop');
@@ -36,9 +37,15 @@ void main() {
         expect(at('Avenue'), 'on the Avenue');
         expect(at('Ski Lift'), 'at the Base Station');
         expect(at('Fire Ring'), 'at the Fire Circle');
-        expect(at('Forecourt'), 'in the Forecourt');
+        expect(at('Forecourt'), 'on the Forecourt');
+        expect(at('Sand'), 'on the Sand');
+        expect(at('Market'), 'at the Market');
         expect(at('Parcels'), 'in the Parcels Office');
       }
+    });
+
+    test('German says "auf dem Sand", not "im Sand" (2026-12-13)', () {
+      expect(form(Language.de, NameKind.area, 'Sand', 'in'), 'auf dem Sand');
     });
 
     test('the steps object is the "stairs", a plural; its id stays', () {

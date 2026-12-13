@@ -712,11 +712,16 @@ class _GridPainter extends CustomPainter {
   /// The station of this grid (GEN-100), or null for any other place.
   late final StationPlan? _station = StationPlan.of(session.c, gridIndex);
 
-  /// How far the object [group] is lifted at [t]: a float on water bobs.
-  int _bob(List<int> group, double? t) {
-    final first = session.c.cells[group.first];
-    if (!floatKinds.contains(session.c.kinds[first.kind].name)) return 0;
-    return _floors[first.area] == 'water' ? bobAt(group.first, t) : 0;
+  /// How far the object [group] is lifted at [t]: a float on water bobs
+  /// ([floatBob]), on its own phase and pace.
+  int _bob(List<int> group, double? t) => floatBob(session.c, group, t);
+
+  /// How far a person on [square] rides up on a float at [t], in squares:
+  /// the bob of the float it stands on, in step with it (owner,
+  /// 2026-12-13); 0 anywhere else.
+  double _floatLift(int square, double? t) {
+    final group = _things.groups[square];
+    return group == null ? 0 : _bob(group, t) / gridArt;
   }
 
   /// How far a person on [square] rides up on a seesaw at [t], in squares
@@ -815,7 +820,11 @@ class _GridPainter extends CustomPainter {
       final person = c.people[n];
       final piece = pieceOf(art, person, mode, find, heads: heads);
       if (piece.image == null) continue;
-      final centre = g.rectOf(x.row, x.col).center;
+      // On a float, with it (owner, 2026-12-13).
+      final centre = g
+          .rectOf(x.row, x.col)
+          .center
+          .translate(0, -g.cell * _floatLift(pos[n], t));
       final radius = g.cell * headShare / 2;
       final foot = centre.dy + radius;
       final reach = floor == 'ice' ? iceReach : waterReach;
@@ -1482,6 +1491,8 @@ class _GridPainter extends CustomPainter {
       if (behind) centre = centre.translate(0, -cell * behindLift);
       // On a seesaw's end, up and down with its tilt (owner, 2026-12-12).
       centre = centre.translate(0, -cell * _riderLift(pos[p], t));
+      // On a float on the water, up and down with it (owner, 2026-12-13).
+      centre = centre.translate(0, -cell * _floatLift(pos[p], t));
       final share = drawn ? headShare : discShare;
       var radius = cell * share / 2;
       // Inside a car, a little smaller, under its shell (GEN-100).

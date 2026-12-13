@@ -1729,7 +1729,13 @@ and Gemini, changed only where both agree.
 
 **English** (en-GB and en-US): "at the Bus Stop", "at the Base Station", "at the Fire
 Circle" (`enAtAreas`); "on the Roofs", "on the Landing", "on the Canal Side", "on the
-Boulevard", "on the Avenue" (`enOnAreas`); the Forecourt, the Sand and the Market keep "in".
+Boulevard", "on the Avenue" (`enOnAreas`); the Forecourt, the Sand and the Market kept "in"
+until 2026-12-13, when the owner (09:30, input/morning_sand.png: "Can we say she was "at the
+sand", instead of "in the sand"?") ruled by multiple choice "on the Sand", "on the Forecourt"
+(`enOnAreas`) and "at the Market" (`enAtAreas`); the other languages keep their own preposition
+unless it reads as buried or inside: only German changed, "auf dem Sand" ("im Sand" until then;
+an agent draft); fr "sur le Sable", it "sulla Sabbia", pl "na piasku", ro "pe nisip", es "en el
+Arenal" and pt "na Areia" read as on it and stay.
 The Parcels area shows as "Parcels Office" (`enAreas`; the key stays). The object `steps`
 shows as "stairs", a plural ("some stairs"; `enObjects`, `enPlurals`): "steps" is the
 distance word ("9 steps from Hugo") and a case had both. The id, the art and every case keep
