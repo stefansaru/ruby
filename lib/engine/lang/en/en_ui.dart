@@ -364,11 +364,23 @@ mixin EnUi on WordingBase, EnCommon {
   // Find out more on our website".
   @override
   String get bookMarkButton => 'In the printed book';
+  // The card's two tables (owner, 2026-12-13); PROPOSED COPY but the
+  // headings and labels the owner named, and "Find out more on our
+  // website", which are the owner's words.
   @override
-  String bookMarkBody(int volume, int edition, int number) =>
-      'This level is in the printed book: ${bookVolume(volume)}, '
-      '${bookEdition(edition)}, ${bookCase(number)}. '
-      'Find out more on our website.';
+  String bookFact(BookFact fact) => switch (fact) {
+    BookFact.book => 'Book',
+    BookFact.title => 'Title',
+    BookFact.volume => 'Volume',
+    BookFact.edition => 'Edition',
+    BookFact.caseNumber => 'Case',
+    BookFact.appCode => 'App code',
+    BookFact.app => 'App',
+    BookFact.mode => 'Mode',
+    BookFact.difficulty => 'Difficulty',
+  };
+  @override
+  String get bookMoreOnSite => 'Find out more on our website.';
 
   // The menu's "Book code" during a case (owner, 2026-12-11; APP-UX-039).
   // "Play a grid from a book" is the owner's; the rest PROPOSED COPY.

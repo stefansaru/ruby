@@ -20,6 +20,7 @@ import 'wrong_square.dart';
 
 export 'lang/lang.dart'
     show
+        BookFact,
         Language,
         NameKind,
         Wording,

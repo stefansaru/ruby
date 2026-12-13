@@ -405,11 +405,22 @@ mixin RoUi on WordingBase, RoNames, RoCommon {
   // Agent draft of PROPOSED English, read by nobody (TODO 142).
   @override
   String get bookMarkButton => 'În cartea tipărită';
+  // The card's two tables (owner, 2026-12-13): agent draft, read by
+  // nobody fluent.
   @override
-  String bookMarkBody(int volume, int edition, int number) =>
-      'Acest caz se află în cartea tipărită: ${bookVolume(volume)}, '
-      '${bookEdition(edition)}, ${bookCase(number)}. '
-      'Află mai multe pe site-ul nostru.';
+  String bookFact(BookFact fact) => switch (fact) {
+    BookFact.book => 'Carte',
+    BookFact.title => 'Titlu',
+    BookFact.volume => 'Volum',
+    BookFact.edition => 'Ediție',
+    BookFact.caseNumber => 'Caz',
+    BookFact.appCode => 'Cod pentru aplicație',
+    BookFact.app => 'Aplicație',
+    BookFact.mode => 'Mod',
+    BookFact.difficulty => 'Dificultate',
+  };
+  @override
+  String get bookMoreOnSite => 'Află mai multe pe site-ul nostru.';
 
   // The menu's "Book code" during a case (owner, 2026-12-11; APP-UX-039).
   // Agent draft, 2026-12-11, read by nobody (TODO 142).

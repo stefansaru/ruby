@@ -374,11 +374,22 @@ mixin EsUi on WordingBase, EsNames, EsCommon {
   // Agent draft of PROPOSED English, read by nobody (TODO 142).
   @override
   String get bookMarkButton => 'En el libro impreso';
+  // The card's two tables (owner, 2026-12-13): agent draft, read by
+  // nobody fluent.
   @override
-  String bookMarkBody(int volume, int edition, int number) =>
-      'Este caso está en el libro impreso: ${bookVolume(volume)}, '
-      '${bookEdition(edition)}, ${bookCase(number)}. '
-      'Descubre más en nuestra web.';
+  String bookFact(BookFact fact) => switch (fact) {
+    BookFact.book => 'Libro',
+    BookFact.title => 'Título',
+    BookFact.volume => 'Volumen',
+    BookFact.edition => 'Edición',
+    BookFact.caseNumber => 'Caso',
+    BookFact.appCode => 'Código de la app',
+    BookFact.app => 'App',
+    BookFact.mode => 'Modo',
+    BookFact.difficulty => 'Dificultad',
+  };
+  @override
+  String get bookMoreOnSite => 'Descubre más en nuestra web.';
 
   // The menu's "Book code" during a case (owner, 2026-12-11; APP-UX-039).
   // Agent draft, 2026-12-11, read by nobody (TODO 142).

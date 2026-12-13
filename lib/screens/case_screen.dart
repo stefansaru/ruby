@@ -1897,6 +1897,7 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
       context,
       inBook,
       name: caseName(c, widget.index, lesson: lesson != null),
+      place: lesson != null ? null : casePlace(c.id),
       askQuit: (BuildContext card) => askQuitCase(card, session),
     );
     if (play && mounted) {

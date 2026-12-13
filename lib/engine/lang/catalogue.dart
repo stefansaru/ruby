@@ -588,8 +588,10 @@ Map<String, String Function(Wording)> get screenWords =>
       'bookBarLine': (Wording w) => w.bookBarLine(1, 48),
       // The book icon on a case of a printed book (TODO 285; APP-UX-036).
       'bookMarkButton': (Wording w) => w.bookMarkButton,
-      'bookMarkTitle': (Wording w) => w.bookMarkTitle(1, 1, 48),
-      'bookMarkBody': (Wording w) => w.bookMarkBody(1, 1, 48),
+      // Its card's two tables (owner, 2026-12-13).
+      for (final fact in BookFact.values)
+        'bookFact ${fact.name}': (Wording w) => w.bookFact(fact),
+      'bookMoreOnSite': (Wording w) => w.bookMoreOnSite,
       // The menu's "Book code" during a case (2026-12-11; APP-UX-039).
       'appCodeLine': (Wording w) => w.appCodeLine('482-913'),
       'bookNotInBook': (Wording w) => w.bookNotInBook,

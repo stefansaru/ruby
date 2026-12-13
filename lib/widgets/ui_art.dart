@@ -43,6 +43,12 @@ abstract final class UiArt {
   /// so Material's "i" in a circle stands in.
   static const String about = 'icon_about';
   static const String back = 'icon_back';
+
+  /// The book icon of a book case's bar and the menu's "Book code": one
+  /// closed book, drawn by the agent on 2026-12-13 in the icons' style
+  /// until the owner's own exists (owner, 2026-12-13: "a new icon ... no
+  /// circle around it"; APP-UX-036).
+  static const String book = 'icon_book';
   static const String close = 'icon_close';
   static const String dice = 'icon_dice';
 

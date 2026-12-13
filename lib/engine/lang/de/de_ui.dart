@@ -340,11 +340,22 @@ mixin DeUi on WordingBase, DeCommon, DeStatements {
   // Agent draft of PROPOSED English, read by nobody (TODO 142).
   @override
   String get bookMarkButton => 'Im gedruckten Buch';
+  // The card's two tables (owner, 2026-12-13): agent draft, read by
+  // nobody fluent.
   @override
-  String bookMarkBody(int volume, int edition, int number) =>
-      'Dieser Fall steht im gedruckten Buch: ${bookVolume(volume)}, '
-      '${bookEdition(edition)}, ${bookCase(number)}. '
-      'Mehr dazu auf unserer Website.';
+  String bookFact(BookFact fact) => switch (fact) {
+    BookFact.book => 'Buch',
+    BookFact.title => 'Titel',
+    BookFact.volume => 'Band',
+    BookFact.edition => 'Auflage',
+    BookFact.caseNumber => 'Fall',
+    BookFact.appCode => 'App-Code',
+    BookFact.app => 'App',
+    BookFact.mode => 'Modus',
+    BookFact.difficulty => 'Schwierigkeit',
+  };
+  @override
+  String get bookMoreOnSite => 'Mehr dazu auf unserer Website.';
 
   // The menu's "Book code" during a case (owner, 2026-12-11; APP-UX-039).
   // Agent draft, 2026-12-11, read by nobody (TODO 142).
