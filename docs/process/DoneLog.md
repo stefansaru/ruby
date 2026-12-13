@@ -3599,3 +3599,23 @@ TODO 81, APP-GAM-012 (audit A-05; the owner put it in bravo, 2026-12-12):
   the walk is told from `solveLieLast`'s (R10 b); `CaseSession` now takes a liar case's hint
   person from the lie-last order (GEN-052, GEN-026 both hold). `christmas_test` accepts "at the
   Bus Stop" in the solved line.
+
+## Case list pictures cached, a Book filter, critter rules, flat Hills decor (2026-12-13 evening, worktree agent)
+
+- **Pictures as images** (owner: with "Hide grids" off the list scrolled "very laggy"; each row
+  built a live `CaseGrid`): `CasePicture` draws the still board once (`paintStillBoard`, the
+  grid painter with no life, hint, glass or entrance) into a `ui.Image` at the row's size times
+  the device pixel ratio, with two squares of room above for the tall drawings of the first row;
+  `CasePictureCache` keeps 150 (LRU, clones handed out, one picture per slot so a solve or the
+  heads/letters switch replaces it); the queue draws one after each frame, a row asks only once
+  the list moves slowly enough; a faint placeholder and a 180 ms fade (none with reduced motion).
+  The Book page and Recent use the same widget. Measured in a widget test (JIT, the UI thread's
+  share only, `test/support/picture_scroll_bench.dart`): rows seen before 5.9 to 2.6 ms a frame,
+  first sight 12.7 to 14.9 ms (there the test rasterises on the UI thread, which a phone does on
+  its raster thread). No device measure (no adb on this machine).
+- **Book filter**: Any / From the book / Not from the book under "Hide grids" (APP-UX-040).
+- **Critters**: never resting with a foot in a square a person holds; one at a time per grid,
+  a critter's visit that would meet a shower's snail left out.
+- **Seagull**: its look at 560 ms a frame (`Critter.stopMs`).
+- **Hills**: `floors/dunes` and flat decor only (`decorFlatThings`), by `tool/pixellab/flat_decor.py`;
+  no PixelLab generations. Pictures: output/scratch/more81.

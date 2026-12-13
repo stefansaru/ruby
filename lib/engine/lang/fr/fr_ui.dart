@@ -492,6 +492,13 @@ mixin FrUi on WordingBase, FrCommon {
   String get filterNoMatch => 'Aucune enquête ne correspond à ce filtre.';
   @override
   String get hideGrids => 'Masquer les grilles';
+  // The Book field's chips (2026-12-13): an agent draft, read by nobody.
+  @override
+  String get filterFromBook => 'Du livre';
+  @override
+  String get filterNotFromBook => 'Hors du livre';
+  @override
+  String get filterAnyBook => 'Toutes';
   @override
   String get recentDoorLabel => 'Récentes';
   @override

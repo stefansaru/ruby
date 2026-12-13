@@ -167,6 +167,41 @@ void main() {
     }
   });
 
+  test(
+    'APP-UX-038 every decor thing is small and flat, one a person may '
+    'stand on; no mound, no driftwood, no tumbleweed (owner, 2026-12-13)',
+    () {
+      for (final MapEntry(key: ground, value: sizes) in decorShows.entries) {
+        for (final MapEntry(key: size, value: drawings) in sizes.entries) {
+          for (final (v, shows) in drawings.indexed) {
+            expect(shows, isNotEmpty);
+            for (final thing in shows) {
+              expect(
+                decorFlatThings,
+                contains(thing),
+                reason: '$ground ${size.$1}x${size.$2} v${v + 1}: "$thing"',
+              );
+            }
+          }
+        }
+      }
+      for (final never in <String>[
+        'sand mound',
+        'driftwood',
+        'log',
+        'rock',
+        'fence',
+        'tumbleweed',
+        'dry twig',
+        'sand castle',
+      ]) {
+        expect(decorFlatThings, isNot(contains(never)));
+      }
+      // Both areas with decor lie on the dunes' rippled drawing.
+      expect(decorFloorDrawing.keys.toSet(), decorHillAreas.keys.toSet());
+    },
+  );
+
   test('APP-UX-038 the hand-made beach: hills only on its eight free Dunes '
       'squares, some left bare', () {
     final c = parseCase(_beach);
@@ -198,6 +233,25 @@ void main() {
         }
       }
     }
+    // The dunes' rippled floor is laid in the Hills, light enough for heads
+    // (APP-AST-004: mean brightness over 115), and the Sand keeps its own.
+    final dunes = art.floor('Dunes', 'beach')!;
+    expect(identical(dunes, art.drawing('floors/dunes')), isTrue);
+    expect(
+      identical(art.floor('Sand', 'beach'), art.drawing('floors/sand')),
+      isTrue,
+    );
+    final floorBytes = (await tester.runAsync(
+      () => dunes.toByteData(format: ui.ImageByteFormat.rawRgba),
+    ))!;
+    var luma = 0.0;
+    for (var i = 0; i < floorBytes.lengthInBytes; i += 4) {
+      luma +=
+          0.299 * floorBytes.getUint8(i) +
+          0.587 * floorBytes.getUint8(i + 1) +
+          0.114 * floorBytes.getUint8(i + 2);
+    }
+    expect(luma / (floorBytes.lengthInBytes / 4), greaterThan(115));
     // The beach's dune no longer has a cactus: no strong green in it (its
     // beach grass, since 2026-12-13, is olive).
     for (final name in <String>['dune', 'dune_2']) {

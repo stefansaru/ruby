@@ -1000,6 +1000,13 @@ abstract class Wording {
   /// The switch of the sheet: "Hide grids" (on by default).
   String get hideGrids;
 
+  /// The three chips of a mode list's Book field, one chosen (owner,
+  /// 2026-12-13: "From the book", "Not from the book", "Any", the
+  /// default): the cases printed in the books, the others, or all.
+  String get filterFromBook;
+  String get filterNotFromBook;
+  String get filterAnyBook;
+
   /// The first door of the main page: "Recent".
   String get recentDoorLabel;
 

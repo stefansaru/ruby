@@ -1,7 +1,8 @@
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
-import 'package:flutter/foundation.dart' show ValueListenable, setEquals;
+import 'package:flutter/foundation.dart'
+    show ValueListenable, listEquals, setEquals;
 import 'package:flutter/material.dart';
 
 import '../data/christmas.dart' show floorOf;
@@ -1361,6 +1362,7 @@ class _GridPainter extends CustomPainter {
       CritterStir.of(c.id, gridIndex),
       // A bird on a tree lands on one of its perches (owner, 2026-12-13).
       art == null ? null : perchFinder(c, _things, art!.perches, art!.keyOf),
+      (int square, Offset foot) => footSquareOf(c, square, foot),
     );
 
     // The shade of the rooms indoors, the shadows of their walls and the
@@ -1914,23 +1916,35 @@ class _GridPainter extends CustomPainter {
       old.life != life ||
       old.dpr != dpr ||
       old.solidTabs != solidTabs ||
-      !_sameFlags(old.misplaced, misplaced) ||
+      !listEquals(old.misplaced, misplaced) ||
       old.session != session ||
       !identical(old.wording, wording) ||
-      !_same(old.pos, pos) ||
+      !listEquals(old.pos, pos) ||
       !setEquals(old.notes, notes);
-
-  static bool _sameFlags(List<bool> a, List<bool> b) {
-    for (var i = 0; i < a.length && i < b.length; i++) {
-      if (a[i] != b[i]) return false;
-    }
-    return a.length == b.length;
-  }
-
-  static bool _same(List<int> a, List<int> b) {
-    for (var i = 0; i < a.length; i++) {
-      if (a[i] != b[i]) return false;
-    }
-    return a.length == b.length;
-  }
 }
+
+/// [session]'s grid [gridIndex] as [CaseGrid] paints it with nothing
+/// moving: the lists' cached pictures (APP-UX-040, `case_picture.dart`).
+void paintStillBoard(
+  Canvas canvas,
+  CaseSession session,
+  int gridIndex,
+  GridGeometry g,
+  Color ink,
+  Art? art,
+  Mode mode, {
+  required bool heads,
+  required double dpr,
+}) => _GridPainter(
+  session,
+  gridIndex,
+  g,
+  session.selected,
+  List<int>.of(session.pos),
+  Set<int>.of(session.notes),
+  ink,
+  art,
+  mode,
+  heads: heads,
+  dpr: dpr,
+).paint(canvas, g.size);

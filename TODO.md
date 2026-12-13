@@ -2557,3 +2557,34 @@ in docs/History.md). Every item named here says what is left.
 - Owner 2026-12-13 15:57 (input/hills_mounds.png): the Hills look off (the beach things sit on pale round mounds): ruled the Hills get a rippled dune floor (soft wind ripples and ridges) with the small beach things lying straight on it, no round mounds; "The seagull animation turns its head left and right too fast. It should turn its head slower."
   - Owner: "if the objects are like flip-flops or sand toys, then characters can be on them. If the objects are like driftwood then characters can't be on them": decor on free squares must never look like an obstacle: only small flat things a person could stand on (shells, flip-flops, sand toys, a starfish, footprints); nothing blocking-looking (driftwood, logs, rocks, fences, tumbleweed bushes) as decor anywhere; a check in the decor list (each decor drawing marked flat/standable).
 - Owner 2026-12-13: side walls A (an object reaching over a side wall covers the wall's thin cap); an area tab that would cover a head moves to a free corner of its area; the walls (round 4) merged into bravo.
+  - [x] **Done 2026-12-13 (worktree agent):** each picture drawn once into a ui.Image (the still
+    board at the row's size times the device pixel ratio, room above for tall first-row
+    drawings; `paintStillBoard`, `CasePicture.draw`) and kept in `CasePictureCache` (LRU, 150,
+    one picture per slot so a solve or heads/letters change replaces it); one drawn after each
+    frame, none during a fling (deferred loading), a faint placeholder and a short fade; the
+    Book page and Recent share it. Test-measured (JIT, UI thread only, the Very hard level
+    scrolled 40 px a frame): scrolling back over seen rows 5.9 to 2.6 ms a frame (p90 10.5 to
+    3.7); first sight about the same (13 to 15 ms; on a phone the image's rasterising leaves the
+    UI thread). Not measured on a device (no adb here). `test/widgets/case_picture_cache_test.dart`,
+    `test/support/picture_scroll_bench.dart` (by hand).
+- Owner 2026-12-13: "the filter should be able to filter based on 'From book' check, similar to
+  hide grids", then three options: "From the book", "Not from the book", "Any" (default).
+  - [x] **Done 2026-12-13 (worktree agent):** a Book field under "Hide grids", three chips, one
+    chosen; kept per mode (`BookOrigin`, `book=yes/no`); the dot while not Any; Clear back to
+    Any; English proposed, the other languages agent drafts; APP-UX-040;
+    `test/screens/book_origin_filter_test.dart`.
+- Owner 2026-12-13: "critters should not appear in squares which have characters placed in them.
+  At most one critter at a time per grid".
+  - [x] **Done 2026-12-13 (worktree agent):** the resting foot's square is checked too (a perch in
+    the square above); `critterFrames` draws one at most; `LifePlan.oneAtATime` leaves out the
+    critters' visits that would meet a shower's snail. BoardLife.md; `critters_test.dart`.
+- Owner 2026-12-13 (input/hills_mounds.png): remove the pale mounds under the Hills decor; a
+  rippled dune floor for the Hills and the desert's dunes with the small beach things lying on
+  it; and the rule: decor lies where people may stand, so only small flat things (no driftwood,
+  logs, rocks, fences, tumbleweed, twigs). The seagull turns its head too fast.
+  - [x] **Done 2026-12-13 (worktree agent):** `floors/dunes` (Pillow, seamless, mean brightness
+    213) for Dunes and High Dunes (`decorFloorDrawing`, their floor still sand); the beach decor
+    cut out of the mound drawings with no mound, the castle drafts out; the desert's lizard tracks
+    and footprints; `decorFlatThings` checked by the test (`tool/pixellab/flat_decor.py`, no
+    PixelLab). The seagull's look 560 ms a frame (`Critter.stopMs`, 170 for the rest). Pictures
+    in output/scratch/more81.

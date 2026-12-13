@@ -481,6 +481,13 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
   String get filterNoMatch => 'Nenhum caso corresponde a este filtro.';
   @override
   String get hideGrids => 'Ocultar ${grade}s';
+  // The Book field's chips (2026-12-13): an agent draft, read by nobody.
+  @override
+  String get filterFromBook => 'Do livro';
+  @override
+  String get filterNotFromBook => 'Fora do livro';
+  @override
+  String get filterAnyBook => 'Todos';
   @override
   String get recentDoorLabel => 'Recentes';
   @override

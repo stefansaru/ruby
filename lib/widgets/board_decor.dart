@@ -1,5 +1,6 @@
-/// The decor hills of a board: low soft mounds drawn on the floor of a hills
-/// area, after the floor and before the objects and the people. They are not
+/// The decor of a board's hills: small flat things lying on the rippled
+/// floor of a hills area (no mound under them since 2026-12-13), drawn
+/// after the floor and before the objects and the people. They are not
 /// objects of the case: no statement names them and nothing the player must
 /// read depends on them (owner, 2026-12-12, input/9.jpeg: "Hills: decor hills
 /// drawn on the floor (not clue objects) in three sizes, 1 square, 2 across,
@@ -14,10 +15,9 @@ import 'art.dart';
 import 'board_life.dart' show mix, unitOf;
 import 'grid_geometry.dart';
 
-/// The areas that get decor hills, by the area's name in the data, with the
-/// ground they are drawn for: low mounds of the beach's own sand with small
-/// beach things on the beach's Hills (the data's "Dunes"), wind-rippled
-/// desert sand on the desert's High Dunes. No lake or pond shore has decor:
+/// The areas that get decor, by the area's name in the data, with the
+/// ground it is drawn for: small beach things on the beach's Hills (the
+/// data's "Dunes"), tracks in the sand on the desert's High Dunes. No lake or pond shore has decor:
 /// a shore is no beach (owner, 2026-12-13). The Christmas Sledge Hill (its
 /// English name "Slope") has none since 2026-12-13 (owner: its snow mounds
 /// could read as the "snow pile" kind); its drafts stay in
@@ -27,8 +27,8 @@ const Map<String, String> decorHillAreas = <String, String>{
   'High Dunes': 'desert',
 };
 
-/// The floor each ground of decor is drawn for: a beach's and a desert's
-/// mounds in the sand floor's own colours (`tool/pixellab/sand_tones.py`).
+/// The floor each ground of decor lies on: sand, drawn as the dunes'
+/// rippled sand there ([decorFloorDrawing]).
 const Map<String, String> decorGroundFloor = <String, String>{
   'beach': 'sand',
   'desert': 'sand',
@@ -36,63 +36,82 @@ const Map<String, String> decorGroundFloor = <String, String>{
 
 /// What each decor drawing shows, by its ground and size (across, down),
 /// one list a variant: the check that no decor looks like a clue kind of
-/// its place (owner, 2026-12-13 11:08, input/decor_beachgrass.png: the
-/// mounds carried tufts of beach grass, a kind of the beach; "careful with
-/// these objects as sandy areas non-beach related might not get these kind
-/// of objects. For the lake we might have no sand typically"). The beach
-/// gets small beach things that are no kind of it (never the beach ball,
-/// the towel, the swim ring, a rock, the beach grass); the desert dry
-/// things of the desert (never a cactus, a palm, a rock, nor anything of a
-/// beach). `test/widgets/decor_hills_test.dart` reads these lists against
-/// the kinds of every place with that area. A drawing's list is from its
-/// .md beside it in `sprites/pixellab/decor/`.
+/// its place (owner, 2026-12-13 11:08, input/decor_beachgrass.png: "careful
+/// with these objects as sandy areas non-beach related might not get these
+/// kind of objects"), and that every thing is flat ([decorFlatThings]).
+///
+/// No mound under them since 2026-12-13 (owner, input/hills_mounds.png:
+/// "remove the pale round mounds under the decor"): the things lie straight
+/// on the dunes' rippled floor ([decorFloorDrawing]), cut out of the
+/// mound drafts by `tool/pixellab/flat_decor.py`. The beach gets small beach
+/// things that are no kind of it (never the beach ball, the towel, the swim
+/// ring, a rock, the beach grass); the desert tracks in the sand (never a
+/// cactus, a palm, a rock, nor anything of a beach).
+/// `test/widgets/decor_hills_test.dart` reads these lists against the kinds
+/// of every place with that area.
 const Map<String, Map<(int, int), List<List<String>>>> decorShows =
     <String, Map<(int, int), List<List<String>>>>{
       'beach': <(int, int), List<List<String>>>{
         (1, 1): <List<String>>[
-          <String>['sand mound', 'toy bucket', 'toy spade'],
-          <String>['sand mound', 'flip-flops'],
-          <String>['sand mound', 'seashells', 'starfish'],
-          <String>['sand mound', 'flip-flops', 'seashell'],
-          <String>['sand mound', 'seashells'],
-          <String>['sand mound', 'sand castle', 'seashells'],
+          <String>['toy bucket', 'toy spade'],
+          <String>['flip-flops'],
+          <String>['seashells', 'starfish'],
+          <String>['flip-flops', 'seashell'],
+          <String>['seashells'],
         ],
         (2, 1): <List<String>>[
-          <String>['sand mound', 'sand castle', 'seashells'],
-          <String>['sand mound', 'toy bucket', 'toy spade', 'seashells'],
-          <String>['sand mound', 'flip-flops', 'starfish', 'seashells'],
-          <String>['sand mound', 'sand castle', 'toy spade'],
+          <String>['toy bucket', 'toy spade', 'seashells'],
+          <String>['flip-flops', 'starfish', 'seashells'],
         ],
         (1, 2): <List<String>>[
-          <String>['sand mound', 'sand castle', 'seashells'],
-          <String>['sand mound', 'toy bucket', 'toy spade', 'seashell'],
-          <String>['sand mound', 'flip-flops', 'starfish'],
-          <String>['sand mound', 'seashells'],
+          <String>['toy bucket', 'toy spade', 'seashell'],
+          <String>['flip-flops', 'starfish'],
+          <String>['seashells'],
         ],
       },
       'desert': <(int, int), List<List<String>>>{
         (1, 1): <List<String>>[
-          <String>['sand mound', 'wind ripples'],
-          <String>['sand mound', 'tumbleweed'],
-          <String>['sand mound', 'dry twig'],
-          <String>['sand mound', 'tumbleweed'],
-          <String>['sand mound', 'wind ripples'],
-          <String>['sand mound', 'tumbleweed', 'wind ripples'],
+          <String>['lizard tracks'],
+          <String>['footprints'],
         ],
         (2, 1): <List<String>>[
-          <String>['sand mound', 'wind ripples'],
-          <String>['sand mound', 'tumbleweed'],
-          <String>['sand mound', 'lizard tracks'],
-          <String>['sand mound', 'dry twig'],
+          <String>['lizard tracks'],
+          <String>['footprints'],
         ],
         (1, 2): <List<String>>[
-          <String>['sand mound', 'wind ripples'],
-          <String>['sand mound', 'tumbleweed'],
-          <String>['sand mound', 'lizard tracks'],
-          <String>['sand mound', 'dry twig'],
+          <String>['lizard tracks'],
+          <String>['footprints'],
         ],
       },
     };
+
+/// The things a decor drawing may show: small flat things a person may
+/// stand on, as decor lies on free squares (owner, 2026-12-13: "if the
+/// objects are like flip-flops or sand toys, then characters can be on
+/// them. If the objects are like driftwood then characters can't be on
+/// them"). Never driftwood, a log, a rock, a fence, a tumbleweed, a twig
+/// or a sand castle: they would read as something in the way. (The dune
+/// kind keeps its driftwood: it is a clue object nobody stands on.)
+const Set<String> decorFlatThings = <String>{
+  'seashell',
+  'seashells',
+  'starfish',
+  'flip-flops',
+  'toy bucket',
+  'toy spade',
+  'footprints',
+  'lizard tracks',
+};
+
+/// The floor drawing of the areas with decor, in place of their floor's
+/// own: the dunes' rippled sand (owner, 2026-12-13: "give the Hills area
+/// (and the desert's dunes) a rippled dune floor"), `floors/dunes`, made
+/// by `tool/pixellab/flat_decor.py`. Their floor is still sand for every
+/// rule ([decorGroundFloor]); only the drawing differs.
+const Map<String, String> decorFloorDrawing = <String, String>{
+  'Dunes': 'dunes',
+  'High Dunes': 'dunes',
+};
 
 /// The drawings there are of each ground and size (across, down):
 /// `decor/hills_<ground>_<across>x<down>_<n>`, n from 1 ([decorShows]).

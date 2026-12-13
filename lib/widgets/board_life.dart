@@ -698,18 +698,35 @@ class LifePlan {
     }
     // The critters, now and then (owner, 2026-12-12; critters.dart): the
     // four first creatures at their plants and floors, the place's own
-    // critters in their areas, one at a time.
-    visits.addAll(
-      critterVisits(
-        critterLines(c, gridIndex, mode, <LifeSpot>[
-          for (final a in areas) ...byArea[a]!,
-        ]),
-        seed,
-        weather: weather,
-        open: (int square) => levels[c.cells[square].area] == Shade.open,
-      ),
+    // critters in their areas, one at a time; none while a shower's snail
+    // is out (it keeps its time, tied to the shower).
+    final critters = critterVisits(
+      critterLines(c, gridIndex, mode, <LifeSpot>[
+        for (final a in areas) ...byArea[a]!,
+      ]),
+      seed,
+      weather: weather,
+      open: (int square) => levels[c.cells[square].area] == Shade.open,
     );
-    return LifePlan(visits);
+    return LifePlan(oneAtATime(visits, critters));
+  }
+
+  /// [first], then each of [then] that meets none of the visits kept,
+  /// by their start: at most one critter at a time on a grid (owner,
+  /// 2026-12-13: "At most one critter at a time per grid"; a shower's
+  /// snail came over the critters' visits until then: it keeps its time
+  /// and the critters' visits that meet it are left out).
+  static List<(LifeSpot, double, double)> oneAtATime(
+    List<(LifeSpot, double, double)> first,
+    List<(LifeSpot, double, double)> then,
+  ) {
+    final kept = <(LifeSpot, double, double)>[];
+    bool meets((LifeSpot, double, double) v) =>
+        kept.any((k) => v.$2 < k.$3 && k.$2 < v.$3);
+    for (final v in <(LifeSpot, double, double)>[...first, ...then]) {
+      if (!meets(v)) kept.add(v);
+    }
+    return kept..sort((a, b) => a.$2.compareTo(b.$2));
   }
 
   /// Each visit: where, from and to (seconds).
@@ -1156,6 +1173,7 @@ void paintLife(
   bool Function(int square, Critter kind) blocked, [
   CritterStir? stir,
   PerchFinder? perch,
+  int? Function(int square, Offset foot)? footSquare,
 ]) {
   for (final (_, c, image) in critterFrames(
     plan,
@@ -1164,6 +1182,7 @@ void paintLife(
     blocked,
     stir,
     perch,
+    footSquare,
   )) {
     // Its soft shadow first, under its feet ([critterShadow]): an oval,
     // darker in its inner half.

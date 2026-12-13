@@ -1,10 +1,15 @@
+import 'dart:ui' as ui;
+
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 
 import '../engine/case_text.dart';
 import '../engine/model.dart' show CaseDef;
 import '../engine/session.dart';
-import '../engine/wording.dart' show Mode;
+import '../engine/wording.dart' show Mode, words;
+import 'art.dart';
 import 'case_grid.dart';
+import 'case_picture_cache.dart';
 
 /// A case's board as a small still picture: its first grid without the
 /// numbers round it, nobody placed, or, when [solved], everyone where the
@@ -12,7 +17,7 @@ import 'case_grid.dart';
 /// board picture beside each case's name, as on the book page (solved ones
 /// solved)"; APP-UX-040). The Book page's cards (APP-UX-035) and the rows
 /// of a list with "Hide grids" off draw it. It takes no tap.
-class CasePicture extends StatelessWidget {
+class CasePicture extends StatefulWidget {
   const CasePicture({
     required this.text,
     required this.mode,
@@ -54,15 +59,236 @@ class CasePicture extends StatelessWidget {
     return session;
   }
 
-  @override
-  Widget build(BuildContext context) => IgnorePointer(
-    child: CaseGrid(
-      session: sessionOf(caseOf(text), solved: solved),
-      gridIndex: 0,
-      onTapCell: (_) {},
-      mode: mode,
+  /// How far the still picture reaches past the grid's box, in squares: a
+  /// tall drawing of the first row rises over its top (as on the board,
+  /// two squares at most), and a little round the other sides.
+  static const double riseSquares = 2;
+  static const double sideSquares = 0.5;
+
+  /// [text]'s first grid drawn still into an image of [size] logical
+  /// pixels at [dpr], with the room round it of [riseSquares] and
+  /// [sideSquares] (`case_picture_cache.dart`).
+  static ui.Image draw({
+    required String text,
+    required Mode mode,
+    required bool solved,
+    required bool heads,
+    required Size size,
+    required double dpr,
+    required Color ink,
+  }) {
+    final c = caseOf(text);
+    final geometry = GridGeometry(c.grids[0], size, numbers: false);
+    final room = _room(geometry);
+    final whole = room.inflateSize(geometry.size);
+    final recorder = ui.PictureRecorder();
+    final canvas = Canvas(recorder)
+      ..scale(dpr)
+      ..translate(room.left, room.top);
+    paintStillBoard(
+      canvas,
+      sessionOf(c, solved: solved),
+      0,
+      geometry,
+      ink,
+      Art.loaded.value,
+      mode,
       heads: heads,
-      numbers: false,
+      dpr: dpr,
+    );
+    final picture = recorder.endRecording();
+    final image = picture.toImageSync(
+      (whole.width * dpr).ceil(),
+      (whole.height * dpr).ceil(),
+    );
+    picture.dispose();
+    return image;
+  }
+
+  /// The room round [geometry]'s box that the picture holds.
+  static EdgeInsets _room(GridGeometry geometry) => EdgeInsets.fromLTRB(
+    sideSquares * geometry.cell,
+    riseSquares * geometry.cell,
+    sideSquares * geometry.cell,
+    sideSquares * geometry.cell,
+  );
+
+  @override
+  State<CasePicture> createState() => _CasePictureState();
+}
+
+class _CasePictureState extends State<CasePicture> {
+  CasePictureKey? _key;
+  ui.Image? _image;
+
+  /// Whether the picture came after the row was built (it fades in), or
+  /// was there at once (it does not).
+  bool _late = false;
+
+  CasePictureCache get _cache => CasePictureCache.instance;
+
+  @override
+  void dispose() {
+    _forget();
+    super.dispose();
+  }
+
+  void _forget() {
+    final key = _key;
+    if (key != null) _cache.cancel(key, _ready);
+    _image?.dispose();
+    _image = null;
+    _key = null;
+  }
+
+  void _ready() {
+    final key = _key;
+    if (!mounted || key == null) return;
+    final image = _cache.lookup(key);
+    if (image == null) return;
+    setState(() {
+      _image?.dispose();
+      _image = image;
+      _late = true;
+    });
+  }
+
+  bool _calmAsked = false;
+
+  /// Builds again after the next frame, to see whether the list has
+  /// slowed enough to draw.
+  void _waitForCalm() {
+    if (_calmAsked) return;
+    _calmAsked = true;
+    SchedulerBinding.instance
+      ..addPostFrameCallback((_) {
+        _calmAsked = false;
+        if (mounted) setState(() {});
+      })
+      ..ensureVisualUpdate();
+  }
+
+  /// Asks for the picture of [key] when it is not the one held.
+  void _want(CasePictureKey key, Size size, double dpr, Color ink) {
+    if (key == _key) return;
+    _forget();
+    _key = key;
+    final w = widget;
+    _image = _cache.request(
+      key,
+      () => CasePicture.draw(
+        text: w.text,
+        mode: w.mode,
+        solved: w.solved,
+        heads: w.heads,
+        size: size,
+        dpr: dpr,
+        ink: ink,
+      ),
+      _ready,
+    );
+    _late = false;
+  }
+
+  @override
+  Widget build(BuildContext context) => ValueListenableBuilder<Art?>(
+    valueListenable: Art.loaded,
+    builder: (context, art, _) => LayoutBuilder(
+      builder: (context, box) {
+        final w = widget;
+        final grid = CasePicture.caseOf(w.text).grids[0];
+        final geometry = GridGeometry(grid, box.biggest, numbers: false);
+        final dpr = MediaQuery.maybeDevicePixelRatioOf(context) ?? 1;
+        final ink = Theme.of(context).colorScheme.onSurface;
+        final size = box.biggest;
+        final key = CasePictureKey(
+          CasePictureSlot(
+            text: w.text,
+            mode: w.mode.name,
+            width: size.width,
+            height: size.height,
+            dpr: dpr,
+          ),
+          (
+            w.solved,
+            w.heads,
+            ink.toARGB32(),
+            identityHashCode(words),
+            identityHashCode(art),
+          ),
+        );
+        if (key != _key &&
+            !_cache.contains(key) &&
+            Scrollable.recommendDeferredLoadingForContext(context)) {
+          // A fling: no drawing yet; asked again after the next frame.
+          _forget();
+          _waitForCalm();
+        } else {
+          _want(key, size, dpr, ink);
+        }
+        final image = _image;
+        final still = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+        return SizedBox.fromSize(
+          size: geometry.size,
+          child: image == null
+              ? DecoratedBox(
+                  key: const ValueKey<String>('case-picture-waiting'),
+                  decoration: BoxDecoration(
+                    color: ink.withValues(alpha: 0.06),
+                    borderRadius: BorderRadius.circular(2),
+                  ),
+                )
+              : TweenAnimationBuilder<double>(
+                  key: ValueKey<CasePictureKey>(key),
+                  tween: Tween<double>(begin: _late && !still ? 0 : 1, end: 1),
+                  duration: const Duration(milliseconds: 180),
+                  builder: (context, opacity, _) => CustomPaint(
+                    size: geometry.size,
+                    painter: _StillPainter(
+                      image,
+                      CasePicture._room(geometry),
+                      dpr,
+                      opacity,
+                    ),
+                  ),
+                ),
+        );
+      },
     ),
   );
+}
+
+/// Lays a case's still picture over its box, the room round it outside.
+class _StillPainter extends CustomPainter {
+  _StillPainter(this.image, this.room, this.dpr, this.opacity);
+
+  final ui.Image image;
+  final EdgeInsets room;
+  final double dpr;
+  final double opacity;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..filterQuality = FilterQuality.none
+      ..color = Color.fromRGBO(0, 0, 0, opacity);
+    canvas.drawImageRect(
+      image,
+      Rect.fromLTWH(0, 0, image.width.toDouble(), image.height.toDouble()),
+      Rect.fromLTWH(
+        -room.left,
+        -room.top,
+        image.width / dpr,
+        image.height / dpr,
+      ),
+      paint,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_StillPainter old) =>
+      !identical(old.image, image) ||
+      old.opacity != opacity ||
+      old.room != room ||
+      old.dpr != dpr;
 }

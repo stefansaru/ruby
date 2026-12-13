@@ -20,7 +20,17 @@ class FilterField {
     required this.choices,
     required this.chosen,
     required this.onToggle,
+    this.none,
   });
+
+  /// A field of one choice (the Book field of a mode list, owner,
+  /// 2026-12-13): the key of its default chip, which counts as nothing
+  /// chosen; a tap on a chip chooses it. Null: chips chosen freely.
+  final String? none;
+
+  /// Something is chosen in this field: Clear has work to do.
+  bool get isChosen =>
+      none == null ? chosen.isNotEmpty : !chosen.contains(none);
 
   /// For the keys of the chips: `filter-<id>-<key>`.
   final String id;
@@ -174,7 +184,7 @@ class _Sheet extends StatelessWidget {
     final look = ModeLook.of(context);
     final heading = boldOf(theme.textTheme.titleMedium)
         .copyWith(color: look.ink);
-    final anyChosen = fields.any((FilterField f) => f.chosen.isNotEmpty);
+    final anyChosen = fields.any((FilterField f) => f.isChosen);
     return SafeArea(
       child: ConstrainedBox(
         constraints: BoxConstraints(
@@ -237,11 +247,10 @@ class _Sheet extends StatelessWidget {
                           label: choice.label,
                           chosen: field.chosen.contains(choice.key),
                           onTap: () {
-                            Sounds.play(
-                              field.chosen.contains(choice.key)
-                                  ? Sfx.toggleOff
-                                  : Sfx.toggleOn,
-                            );
+                            final chosen = field.chosen.contains(choice.key);
+                            // A field of one choice: its chosen chip stays.
+                            if (chosen && field.none != null) return;
+                            Sounds.play(chosen ? Sfx.toggleOff : Sfx.toggleOn);
                             field.onToggle(choice.key);
                           },
                         ),

@@ -546,7 +546,10 @@ village, the Cats' rooftops, still and alive): `output/scratch/more58/` (`before
   one at a time, a new one every 20 to 40 s (start to start), staying 4 to 7 s
   (`critterVisits`), picked by weight (common 3, now and then 1, rare a quarter and at most
   once every 3 minutes a board). The three slots of 8 to 20 s visits ended that day
-  (docs/History.md). A snail still comes in a shower as before.
+  (docs/History.md). A snail still comes in a shower; since 2026-12-13 a critter's visit that
+  would meet it is left out (`LifePlan.oneAtATime`; owner: "At most one critter at a time per grid"):
+  never two at once on a grid, each grid of a two-grid case its own, and `critterFrames`
+  draws one at most.
 - **The weather** (owner: "critters hide in the rain"): a visit in the open that meets a
   shower is left out, but the frog's, the hen's and the snail's; in falling snow only the
   robin, the snow hare, the fox, the squirrel and the seal come. Indoors nothing changes.
@@ -564,6 +567,10 @@ village, the Cats' rooftops, still and alive): `output/scratch/more58/` (`before
   a critter seen on a square that a piece then takes runs (a walker), flies (a flier) or sinks
   (a swimmer) off over 0.5 s, fading (`scurryTime`); one never seen there does not come
   (`CritterStir`, kept per case and grid, forgotten when the board's seconds start again).
+  Since 2026-12-13 (owner: "critters should not appear in squares which have characters
+  placed in them") the square its resting foot lies in counts too: a bird perched on a crown
+  in the square above, a bat under the top, keeps off a square a person holds and leaves when
+  one is placed there (`CaseGrid._footSquare`).
 - **A tap** (owner: "a tapped critter reacts a little (a hop or flap, a tiny sound; the
   switches respected)"): `CaseGrid` finds the critter under the finger (its drawing's box, at
   least a third of a square), it hops 3 art pixels over 0.45 s (a flier flaps), and the case

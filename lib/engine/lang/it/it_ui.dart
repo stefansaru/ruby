@@ -393,6 +393,13 @@ mixin ItUi on WordingBase, ItNames, ItCommon {
   String get filterNoMatch => 'Nessun caso corrisponde a questo filtro.';
   @override
   String get hideGrids => 'Nascondi le griglie';
+  // The Book field's chips (2026-12-13): an agent draft, read by nobody.
+  @override
+  String get filterFromBook => 'Dal libro';
+  @override
+  String get filterNotFromBook => 'Non dal libro';
+  @override
+  String get filterAnyBook => 'Tutti';
   @override
   String get recentDoorLabel => 'Recenti';
   @override

@@ -10,11 +10,39 @@ import 'store.dart';
 /// chosen, each field a set of choices (multi-select). The level is the
 /// list's tab: the tabs stay, and the filter works inside each. An empty
 /// field lets every case through; a case shows when it passes every field.
+/// Which cases of a mode list the Book field keeps (owner, 2026-12-13:
+/// "From the book", "Not from the book", "Any"): the ones printed in the
+/// books (the case bar's book icon), the others, or all.
+enum BookOrigin {
+  any('any'),
+  printed('yes'),
+  notPrinted('no');
+
+  const BookOrigin(this.saved);
+
+  /// As [CaseFilter.save] writes it.
+  final String saved;
+
+  /// What [saved] wrote; anything else is [any].
+  static BookOrigin read(String? saved) => BookOrigin.values.firstWhere(
+    (BookOrigin o) => o.saved == saved,
+    orElse: () => BookOrigin.any,
+  );
+
+  /// A case printed or not, [printed], passes.
+  bool passes({required bool printed}) => switch (this) {
+    BookOrigin.any => true,
+    BookOrigin.printed => printed,
+    BookOrigin.notPrinted => !printed,
+  };
+}
+
 @immutable
 class CaseFilter {
   const CaseFilter({
     this.places = const <String>{},
     this.sizes = const <String>{},
+    this.origin = BookOrigin.any,
   });
 
   /// Setting ids (`winter_town`).
@@ -23,27 +51,40 @@ class CaseFilter {
   /// Sizes as a list row says them ("6x6", "6x6 + 6x6").
   final Set<String> sizes;
 
+  /// The Book field: printed cases, the others, or any.
+  final BookOrigin origin;
+
   static const CaseFilter none = CaseFilter();
 
   /// Anything chosen: the bar's icon wears its dot.
-  bool get isOn => places.isNotEmpty || sizes.isNotEmpty;
+  bool get isOn =>
+      places.isNotEmpty || sizes.isNotEmpty || origin != BookOrigin.any;
 
-  /// [header] passes every field.
-  bool passes(CaseHeader header) =>
+  /// [header], [printed] in a book or not, passes every field.
+  bool passes(CaseHeader header, {bool printed = false}) =>
       (places.isEmpty || places.contains(header.setting)) &&
-      (sizes.isEmpty || sizes.contains(sizeOf(header)));
+      (sizes.isEmpty || sizes.contains(sizeOf(header))) &&
+      origin.passes(printed: printed);
 
   /// The size of a case as its row says it: its grids, "6x6 + 6x6".
   static String sizeOf(CaseHeader header) =>
       header.sizes.map(((int, int) g) => '${g.$1}x${g.$2}').join(' + ');
 
-  CaseFilter copyWith({Set<String>? places, Set<String>? sizes}) =>
-      CaseFilter(places: places ?? this.places, sizes: sizes ?? this.sizes);
+  CaseFilter copyWith({
+    Set<String>? places,
+    Set<String>? sizes,
+    BookOrigin? origin,
+  }) => CaseFilter(
+    places: places ?? this.places,
+    sizes: sizes ?? this.sizes,
+    origin: origin ?? this.origin,
+  );
 
-  /// Saved as `places=a,b;sizes=6x6,7x7`.
+  /// Saved as `places=a,b;sizes=6x6,7x7;book=yes` (no `book` for any).
   String save() => <String>[
     'places=${places.join(',')}',
     'sizes=${sizes.join(',')}',
+    if (origin != BookOrigin.any) 'book=${origin.saved}',
   ].join(';');
 
   /// What [save] wrote; anything unreadable is no filter.
@@ -52,6 +93,7 @@ class CaseFilter {
     return CaseFilter(
       places: fields['places'] ?? const <String>{},
       sizes: fields['sizes'] ?? const <String>{},
+      origin: BookOrigin.read(fields['book']?.firstOrNull),
     );
   }
 
@@ -59,12 +101,14 @@ class CaseFilter {
   bool operator ==(Object other) =>
       other is CaseFilter &&
       setEquals(other.places, places) &&
-      setEquals(other.sizes, sizes);
+      setEquals(other.sizes, sizes) &&
+      other.origin == origin;
 
   @override
   int get hashCode => Object.hash(
     Object.hashAllUnordered(places),
     Object.hashAllUnordered(sizes),
+    origin,
   );
 }
 

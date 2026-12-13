@@ -25,6 +25,7 @@ import 'package:ruby/services/recent.dart';
 import 'package:ruby/services/store.dart';
 import 'package:ruby/widgets/case_grid.dart';
 import 'package:ruby/widgets/case_picture.dart';
+import 'package:ruby/widgets/case_picture_cache.dart';
 
 import '../support/doors.dart';
 
@@ -287,14 +288,20 @@ void main() {
         find.byKey(ValueKey<String>('row-picture-${headersOf(pack)[1].id}')),
       );
       expect(second.solved, isFalse);
-      // The solved board has everyone on it.
-      final grid = tester.widget<CaseGrid>(
-        find.descendant(
-          of: find.byKey(ValueKey<String>('row-picture-$solvedId')),
-          matching: find.byType(CaseGrid),
+      // The solved board is drawn solved into the picture cache, and no
+      // row builds a live board (owner, 2026-12-13: "laggy").
+      expect(
+        CasePictureCache.instance.keys.any(
+          (k) =>
+              k.slot.text == pack.first &&
+              switch (k.look) {
+                (true, _, _, _, _) => true,
+                _ => false,
+              },
         ),
+        isTrue,
       );
-      expect(grid.session.solved, isTrue);
+      expect(find.byType(CaseGrid), findsNothing);
       // The rows do not overflow at 360 wide.
       expect(tester.takeException(), isNull);
     });
