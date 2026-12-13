@@ -75,7 +75,7 @@ silent D Dan m
 solution A=1:1:1 B=1:3:2 D=1:2:3
 ''';
 
-/// A garden of one row over a park: a name with nowhere else to go.
+/// A lawn of one square beside a pond: a name with nowhere else to go.
 const String _row = '''
 case test-audit-row
 title The Row
@@ -83,7 +83,7 @@ setting park
 area G Lawn
 area P Pond
 grid Park 3 3
-G.. G.. G..
+G.. P.. P..
 P.. P.. P..
 P.. P.. P..
 person A Anna f
@@ -162,7 +162,9 @@ void main() {
     await tester.runAsync(Art.load);
     addTearDown(() => Art.loaded.value = null);
     final c = parseCase(_row);
-    // Anna under "Lawn", which has no bottom wall of its own to go to.
+    // Anna under "Lawn", one square: no bottom wall and no free corner to
+    // go to (rule 6, owner 2026-12-13; a Lawn of a whole row moves to its
+    // top right since).
     final s = CaseSession(c)..place(0, c.solution![0]);
     await _pump(tester, s);
     var calls = _calls(tester);
