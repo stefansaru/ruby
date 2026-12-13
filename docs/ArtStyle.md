@@ -1082,16 +1082,31 @@ bare sand.
   Dunes ("Hills"), the desert's High Dunes (sand), the Christmas Sledge Hill ("Slope", snow).
   No place in a pack has grassy hills, so none are drawn yet.
 - **What:** low soft mounds, decor only: no statement names them, no rule reads them, they
-  cast no shadow. Sand: pale dunes with a few tufts of beach grass, no cactus; snow: white
-  mounds shaded pale blue. Sizes 1 x 1 (64 x 64), 2 across (128 x 64), 2 down (64 x 128),
-  two to four variants each (`assets/art/decor/hills_<ground>_<across>x<down>_<n>.png`,
-  laid by `tool/pixellab/install_hills.py`).
+  cast no shadow. **A decor never shows a clue kind of its place** (owner, 2026-12-13 11:08,
+  input/decor_beachgrass.png: the sand mounds carried tufts of beach grass, a kind of the
+  beach; "careful with these objects as sandy areas non-beach related might not get these kind
+  of objects. For the lake we might have no sand typically"). Beach (`beach`): low mounds in
+  the sand floor's own colours, their outline softened into the floor, with small beach
+  things that are no kind of the beach: seashells, a starfish, a sand castle, a toy bucket and
+  spade, flip-flops (never the beach ball, the towel, the swim ring, a rock or the beach
+  grass). Desert (`desert`): wind-rippled mounds of the same sand with a tumbleweed, a dry
+  twig or lizard tracks (never a cactus, a palm, a rock, nor anything of a beach). Snow: white
+  mounds shaded pale blue. No lake or pond shore has decor. What each drawing shows is
+  `decorShows`, read by the test against the kinds of every place with that area. Sizes
+  1 x 1 (64 x 64), 2 across (128 x 64), 2 down (64 x 128), two to six variants each
+  (`assets/art/decor/hills_<ground>_<across>x<down>_<n>.png`, laid by
+  `tool/pixellab/install_hills.py`; the sand recoloured by `tool/pixellab/sand_tones.py`).
+  Until 2026-12-13 the beach and the desert shared one `sand` set with beach grass.
 - **How they are spread:** on the area's free squares only (no object), from the case's id
   (a stable hash), so the same case always shows the same hills: about 30% of the free
   squares stay bare; each other square takes one square, or two across or two down where the
   neighbour is free and in the same area. Never on an object, never across two areas.
 - **When they are drawn:** after the floors and the water, before the grid lines, the walls,
   the shadows, the objects and the people, so a head on a hill is never hidden.
-- **The dune object** (a clue object of the beach) is drawn as a tall golden dune, no cactus,
-  taller and darker than the pale decor mounds so that it still reads as the one dune.
+- **The dune object** (a clue object of the beach, blocked: "Nobody can be here.") is a low
+  dune in the sand floor's own colours with a weathered driftwood trunk and a brushwood sand
+  fence across it: the obstacles say nobody can be here, and no clue kind is inside it (no
+  rock, a beach kind) (owner, 2026-12-13 11:13, input/dune.png: "Dunes should have the same
+  shade of sand. If they're inaccessible then they should show obstacles like tree trunks
+  rocks shipwreck etc.", ruled by multiple choice). A golden heap from 2026-12-12 until then.
 - Tested by `test/widgets/decor_hills_test.dart`. Pictures: `output/scratch/more61/`.
