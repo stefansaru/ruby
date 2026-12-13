@@ -2479,3 +2479,10 @@ in docs/History.md). Every item named here says what is left.
     screenshot's shore fringe (land spilled over the water) is the walls branch `bravo-borders`
     (`border_paint.dart`, R1 soft edges): there the reflection clip must also leave out the
     fringe's path. Not on main; to do on that branch.
+- Owner 2026-12-13 (input/bamboo_raft.png, a park): "Bamboo looks like a raft. Please remake this
+  to show the bamboo bush".
+  - [x] **Done 2026-12-13 (worktree agent):** the standing bamboo (`wide/bamboo_v1`, `_v2`)
+    redrawn as an upright clump of canes with leaves, one column wide, two squares tall with a
+    rise of 2 (PixelLab pro flash 64 x 176, the lying bamboo as style; v2 its mirror in a lighter
+    green); the lying ones were already upright clumps and stay. Old drafts in `replaced/*_r9`.
+    Pictures in output/scratch/more78.
