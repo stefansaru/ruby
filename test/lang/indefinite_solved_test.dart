@@ -8,7 +8,6 @@ import 'package:ruby/engine/case_text.dart';
 import 'package:ruby/engine/lang/base.dart';
 import 'package:ruby/engine/lang/lang.dart';
 import 'package:ruby/engine/model.dart';
-import 'package:ruby/engine/objects.dart';
 import 'package:ruby/engine/story.dart';
 
 /// Two stools (squares 0 and 1), one round rug (square 2).
