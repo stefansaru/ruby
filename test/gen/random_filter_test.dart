@@ -88,10 +88,12 @@ void main() {
         sizes: const <String>{'5x5'},
       );
       expect(placesOf(Mode.cat), contains(c.setting));
-      expect(
-        <String>{'7x7', '8x8', '4x4 + 4x4', '6x8'},
-        contains(shapeName(c.grids)),
-      );
+      expect(<String>{
+        '7x7',
+        '8x8',
+        '4x4 + 4x4',
+        '6x8',
+      }, contains(shapeName(c.grids)));
     }
   });
 

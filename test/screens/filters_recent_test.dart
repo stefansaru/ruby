@@ -21,7 +21,9 @@ import 'package:ruby/services/book_cases.dart';
 import 'package:ruby/services/list_filter.dart';
 import 'package:ruby/services/packs.dart';
 import 'package:ruby/services/progress.dart';
+import 'package:ruby/services/ready_cases.dart';
 import 'package:ruby/services/recent.dart';
+import 'package:ruby/services/saved_boards.dart';
 import 'package:ruby/services/store.dart';
 import 'package:ruby/widgets/case_grid.dart';
 import 'package:ruby/widgets/case_picture.dart';
@@ -60,6 +62,20 @@ Set<String> rowIds(WidgetTester tester, List<String> pack) {
       if (find.byKey(ValueKey<String>(id)).evaluate().isNotEmpty) id,
   };
 }
+
+/// The keys of the Recent page's rows, top first.
+List<String> recentKeys(WidgetTester tester) => <String>[
+  for (final e
+      in find
+          .byWidgetPredicate(
+            (w) =>
+                w.key is ValueKey<String> &&
+                RegExp(r'^recent-(detective|cat|christmas)-')
+                    .hasMatch((w.key! as ValueKey<String>).value),
+          )
+          .evaluate())
+    (e.widget.key! as ValueKey<String>).value,
+];
 
 /// A RecentCase for case [i] of [mode]'s Easy pack.
 RecentCase easy(Mode mode, int i) {
@@ -501,12 +517,8 @@ void main() {
       await tester.pumpWidget(const MaterialApp(home: RecentScreen()));
       await tester.pumpAndSettle();
       final cat = Recent.cases.value[1];
-      final tiles = find.byType(ListTile);
-      expect(tiles, findsNWidgets(3));
-      final keys = <String>[
-        for (final t in tester.widgetList<ListTile>(tiles))
-          (t.key! as ValueKey<String>).value,
-      ];
+      final keys = recentKeys(tester);
+      expect(keys, hasLength(3));
       expect(keys.first, startsWith('recent-christmas-'));
       expect(keys.last, startsWith('recent-detective-'));
       expect(find.text(words.caseLine(2, Tier.hard)), findsOneWidget);
@@ -543,8 +555,8 @@ void main() {
 
     testWidgets('APP-UX-042 a book case is listed by its card line and opens '
         'as a book case; a case no pack holds any more is left out; a solved '
-        'row ends with its mark; with "Hide grids" off each row has its '
-        'board', (tester) async {
+        'row ends with its mark; each row has its board, whatever "Hide '
+        'grids" says (2026-12-14)', (tester) async {
       final book = BookCases.printed.first.book;
       final bookCase = parseCase(book.text);
       Recent.played(
@@ -566,23 +578,127 @@ void main() {
       tallPhone(tester);
       await tester.pumpWidget(const MaterialApp(home: RecentScreen()));
       await tester.pumpAndSettle();
-      expect(find.byType(ListTile), findsNWidgets(2), reason: 'gone left out');
+      expect(recentKeys(tester), hasLength(2), reason: 'gone left out');
       expect(find.text(book.cardLine), findsOneWidget);
       expect(
         find.byKey(const ValueKey<String>('recent-solved')),
         findsOneWidget,
         reason: 'only the solved cat case',
       );
-      expect(find.byType(CasePicture), findsNothing, reason: 'hidden');
-      ListFilters.setHideGrids(value: false);
-      addTearDown(() => ListFilters.setHideGrids(value: true));
-      await tester.pumpAndSettle();
+      expect(ListFilters.hideGrids.value, isTrue);
       expect(find.byType(CasePicture), findsNWidgets(2));
       await tester.tap(find.text(book.cardLine));
       await tester.pumpAndSettle();
       final screen = tester.widget<CaseScreen>(find.byType(CaseScreen));
       expect(screen.book?.code, book.code);
       expect(screen.pack.single, book.text);
+    });
+
+    testWidgets('APP-UX-042 the rows look like the Book page\'s cards: the '
+        'board, the name, mode and place, the find once solved, the '
+        'hourglass when left half done (owner, 2026-12-14)', (tester) async {
+      final solved = easy(Mode.cat, 2);
+      final started = easy(Mode.detective, 4);
+      final fresh = easy(Mode.christmas, 1);
+      Recent.played(solved);
+      Recent.solved(solved);
+      Recent.played(started);
+      SavedBoards.write(
+        SavedBoards.keyOf(mode: started.mode, id: started.id),
+        'board',
+      );
+      Recent.played(fresh);
+      tallPhone(tester);
+      await tester.pumpWidget(const MaterialApp(home: RecentScreen()));
+      // The hourglass pulses for ever: frames, not a settle.
+      for (var i = 0; i < 10; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      expect(recentKeys(tester), hasLength(3));
+      expect(find.byType(CasePicture), findsNWidgets(3));
+      final size = tester.getSize(
+        find.byKey(ValueKey<String>('recent-picture-${fresh.id}')),
+      );
+      expect(size.width, BookScreen.mapSize);
+      expect(
+        tester
+            .widget<CasePicture>(
+              find.byKey(ValueKey<String>('recent-picture-${solved.id}')),
+            )
+            .solved,
+        isTrue,
+        reason: 'a solved case drawn solved, as in the lists',
+      );
+      Finder inRow(RecentCase c, String key) => find.descendant(
+        of: find.byKey(ValueKey<String>('recent-${c.mode.name}-${c.id}')),
+        matching: find.byKey(ValueKey<String>(key)),
+      );
+      expect(inRow(solved, 'recent-solved'), findsOneWidget);
+      expect(inRow(started, 'recent-started'), findsOneWidget);
+      expect(inRow(started, 'recent-solved'), findsNothing);
+      expect(inRow(fresh, 'recent-started'), findsNothing);
+      expect(inRow(fresh, 'recent-solved'), findsNothing);
+      expect(
+        find.text(words.recentLine(Mode.christmas, fresh.place)),
+        findsOneWidget,
+      );
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('APP-UX-040 APP-UX-042 GEN-105 with a filter set, "Generate a '
+        'random case" asks for its places and sizes; the case made enters '
+        'Recent and opens again from it', (tester) async {
+      final pack = casePacks['easy']!;
+      final base = pack.firstWhere((t) => readHeader(t).sizes.single == (5, 5));
+      final place = readHeader(base).setting;
+      final text = base.replaceFirst(
+        RegExp(r'case \S+'),
+        'case ${randomIdPrefix}easy-77',
+      );
+      final asked = <(Set<String>, Set<String>)>[];
+      ReadyCases.reset();
+      addTearDown(ReadyCases.reset);
+      ReadyCases.filteredMaker =
+          (
+            Tier tier, {
+            required Mode mode,
+            required Set<String> places,
+            required Set<String> sizes,
+          }) async {
+            asked.add((places, sizes));
+            return text;
+          };
+      ReadyCases.maker = (Tier tier, {required Mode mode}) async =>
+          fail('the plain maker is not asked while a filter is on');
+      ListFilters.setFilter(
+        Mode.detective,
+        CaseFilter(places: {place}, sizes: const {'5x5'}),
+      );
+      addTearDown(() => ListFilters.setFilter(Mode.detective, CaseFilter.none));
+      await openList(tester, Mode.detective);
+      await tester.tap(find.byKey(const ValueKey<String>('random-easy')));
+      await tester.pumpAndSettle();
+      expect(asked.single.$1, {place});
+      expect(asked.single.$2, {'5x5'});
+      expect(find.byType(CaseScreen), findsOneWidget);
+      expect(Recent.cases.value.first.id, '${randomIdPrefix}easy-77');
+      expect(Recent.cases.value.first.text, text);
+      expect(Recent.cases.value.first.tier, Tier.easy);
+      // Opened again from the Recent page, as a random case of its level.
+      await tester.pumpWidget(
+        const MaterialApp(
+          key: ValueKey<String>('recent'),
+          home: RecentScreen(),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byType(CasePicture), findsOneWidget);
+      await tester.tap(find.text(words.caseLine(null, Tier.easy)));
+      await tester.pumpAndSettle();
+      final screen = tester.widget<CaseScreen>(find.byType(CaseScreen));
+      expect(screen.pack.single, text);
+      expect(screen.random?.tier, Tier.easy);
+      expect(screen.random?.mode, Mode.detective);
     });
 
     testWidgets('APP-UX-042 a kept random case whose text no longer reads as '
@@ -618,8 +734,6 @@ void main() {
       Progress.init(store);
       expect(Recent.cases.value, hasLength(3));
       tallPhone(tester);
-      ListFilters.setHideGrids(value: false);
-      addTearDown(() => ListFilters.setHideGrids(value: true));
       await tester.pumpWidget(const MaterialApp(home: RecentScreen()));
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);

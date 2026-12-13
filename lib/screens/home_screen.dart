@@ -774,7 +774,7 @@ class _ModeListScreenState extends State<ModeListScreen> {
 /// 40 pixels: the seal was 32, and a find is a whole figure. A case left
 /// half done and not solved ([started], a board kept, APP-GAM-012) shows
 /// [StartedMark] in the find's place (owner, 2026-12-13).
-Widget? _rowEnd({
+Widget? caseRowEnd({
   required bool solved,
   required Find find,
   required Mode mode,
@@ -1092,7 +1092,7 @@ class _LessonList extends StatelessWidget {
               // teaches, and is no made-up case title (APP-UX-025).
               title: Text(words.caseTitle(c.id, c.title)),
               subtitle: Text(lessonText(lessons[i].teaches, told, mode)),
-              trailing: _rowEnd(
+              trailing: caseRowEnd(
                 solved: solved.contains(c.id),
                 find: findOf(told, mode),
                 mode: mode,
@@ -1196,7 +1196,7 @@ class _PackList extends StatelessWidget {
                 builder: (_) => CaseScreen(pack: pack, index: i),
               ),
             );
-            final end = _rowEnd(
+            final end = caseRowEnd(
               solved: isSolved,
               find: findFor(c.id, c.lost, mode),
               mode: mode,
