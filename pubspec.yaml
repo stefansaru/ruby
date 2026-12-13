@@ -85,6 +85,9 @@ flutter:
     # The cats keep the 80-pixel looks (2026-12-11, docs/Art.md 12.68).
     - assets/art/overlays/cats/
     - assets/art/life/
+    # Where the perching critters land on each drawing (owner, 2026-12-13;
+    # tool/make_perches.py).
+    - assets/art/perches.json
     # The licences of the four fonts below, shown on the Licences page.
     - assets/licenses/
     # The sound effects, dropped in by `py -3 tool/convert_sounds.py` from

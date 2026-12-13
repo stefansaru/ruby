@@ -23,6 +23,7 @@ import '../data/christmas.dart' show findSetting, floorOf;
 import '../engine/model.dart';
 import '../engine/wording.dart' show Mode;
 import 'board_life.dart';
+import 'perches.dart' show landsOn;
 
 /// How a critter moves (docs/drafts/Critters.md 2.1).
 enum CritterWay {
@@ -649,9 +650,10 @@ List<int> critterSquares(
               if (!wet(n) && free(n) && floor(n) != 'ice') n,
       }.toList()..sort();
     case CritterWay.stayer when kind == Critter.owl:
+      // On a crown with a perch (owner, 2026-12-13 morning; perches.dart).
       return <int>[
         for (final i in mine)
-          if (crownKinds.contains(kindAt(i))) i,
+          if (kindAt(i) case final String k when landsOn(Critter.owl, k)) i,
       ];
     case CritterWay.first ||
         CritterWay.walker ||
@@ -799,10 +801,11 @@ CritterAt critterNow(
   double left, {
   double? scared,
   double? tapped,
+  Offset? perch,
 }) {
   var at = spot.kind.way == CritterWay.first
-      ? critterAt(spot, age, left)
-      : _moving(spot, age, left);
+      ? critterAt(spot, age, left, perch)
+      : _moving(spot, age, left, perch);
   if (tapped != null && tapped >= 0 && tapped < tapTime) {
     final u = tapped / tapTime;
     final hop = tapHop * math.sin(math.pi * u);
@@ -853,7 +856,7 @@ CritterAt _with(CritterAt a, {int? frame, Offset? foot, double? alpha}) => (
 /// A critter of the PixelLab set at [age] into its visit with [left] to go
 /// ([critterNow]): its foot in art pixels of 32 from its square's top
 /// left. Each faces right as drawn and is mirrored when it goes left.
-CritterAt _moving(LifeSpot spot, double age, double left) {
+CritterAt _moving(LifeSpot spot, double age, double left, [Offset? perch]) {
   final k = spot.kind;
   final s = spot.square;
   final whole = age + left;
@@ -884,8 +887,10 @@ CritterAt _moving(LifeSpot spot, double age, double left) {
       return at(frame, Offset(dx, 29), leftward, fade);
     case CritterWay.flier:
       // As the sparrow: flies in (its second motion), sits (its first),
-      // flies off; mirrored to face the way it flies.
-      final x = 16.0 + mix(s, 0x5A) % 9 - 4;
+      // flies off; mirrored to face the way it flies. On an object, on its
+      // perch.
+      final x = perch?.dx ?? 16.0 + mix(s, 0x5A) % 9 - 4;
+      final sit = perch?.dy ?? 28.0;
       final flying = math.max(flightTime - age, flightTime - left);
       if (flying > 0) {
         final u = flying / flightTime;
@@ -896,12 +901,12 @@ CritterAt _moving(LifeSpot spot, double age, double left) {
         final side = fromRight ? 1.0 : -1.0;
         return at(
           loop(1, 90),
-          Offset(x + side * off, 28 - off),
+          Offset(x + side * off, sit - off),
           arriving == fromRight,
           1,
         );
       }
-      return at(loop(0, 220), Offset(x, 28), false, 1);
+      return at(loop(0, 220), Offset(x, sit), false, 1);
     case CritterWay.hover:
       final tick = (age / 0.09).floor();
       final x =
@@ -939,14 +944,14 @@ CritterAt _moving(LifeSpot spot, double age, double left) {
       final frame = local < 0.8 ? loop(0, 200) : k.frameOf(0, 0);
       // The bat hangs from its square's top; the owl sits on its crown.
       final y = k == Critter.bat ? 32 * k.pixel * 32 : 12.0;
-      return at(frame, Offset(16, y), false, fade);
+      return at(frame, perch ?? Offset(16, y), false, fade);
     case CritterWay.dangler:
       // Down on its thread from the top of the square and back up.
       final drop = math.min(1.0, math.min(age, left) / 1.2);
       final y = 4 + drop * 10 + 32 * k.pixel * 32 * 0.5;
       return at(loop(0, 180), Offset(16, y), false, 1);
     case CritterWay.first:
-      return critterAt(spot, age, left);
+      return critterAt(spot, age, left, perch);
   }
 }
 
@@ -1039,16 +1044,27 @@ const double flierShadowAlpha = 0.12;
   );
 }
 
+/// Where the perching critter of a visit (its number and its spot) lands:
+/// `at` its foot in art pixels of 32 from its square's top left (null: its
+/// own way, on the ground); `skip` true when it would land on an object with
+/// no perch, and does not come (owner, 2026-12-13 morning; `perches.dart`).
+typedef PerchFinder = ({bool skip, Offset? at}) Function(
+  int visit,
+  LifeSpot spot,
+);
+
 /// The critters of [plan] at [t] as they are drawn: each visit's number,
 /// the critter and its drawing, once [stir] has been told what [blocked]
 /// says now (a critter seen whose square is newly blocked is startled: it
-/// scurries off; one never seen there does not come).
+/// scurries off; one never seen there does not come). A perching critter
+/// on an object lands where [perch] says, or does not come.
 List<(int, CritterAt, ui.Image)> critterFrames(
   LifePlan plan,
   double? t,
   ui.Image? Function(String key) drawing,
   bool Function(int square, Critter kind) blocked, [
   CritterStir? stir,
+  PerchFinder? perch,
 ]) {
   if (t == null) return const <(int, CritterAt, ui.Image)>[];
   stir?.at(t);
@@ -1061,6 +1077,9 @@ List<(int, CritterAt, ui.Image)> critterFrames(
       if (stir == null || !stir.seen.contains(n)) continue;
       scared ??= stir.scared[n] = t;
     }
+    // On an object: on one of its perches, or not at all ([perch]).
+    final landing = perch?.call(n, spot);
+    if (landing != null && landing.skip) continue;
     final tapped = stir?.tapped[n];
     final c = critterNow(
       spot,
@@ -1068,6 +1087,7 @@ List<(int, CritterAt, ui.Image)> critterFrames(
       to - t,
       scared: scared == null ? null : t - scared,
       tapped: tapped == null ? null : t - tapped,
+      perch: landing?.at,
     );
     if (c.alpha <= 0) continue;
     final image = drawing(c.kind.drawing(c.frame));

@@ -29,7 +29,7 @@ MID = (214, 162, 64)
 SHADE = (184, 132, 48)
 DEEP = (150, 104, 38)
 LINE = (92, 60, 26)
-GRASS = [(86, 124, 52), (112, 150, 64), (148, 172, 84)]
+GRASS = [(100, 126, 56), (128, 150, 70), (160, 170, 92)]  # olive beach grass, no cactus green
 
 
 def dune(seed, width, height, peak, grass):

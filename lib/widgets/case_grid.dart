@@ -25,6 +25,7 @@ import 'grid_geometry.dart';
 import 'grid_light.dart';
 import 'hint_marks_paint.dart';
 import 'ink.dart';
+import 'perches.dart';
 import 'piece.dart';
 import 'station_paint.dart';
 import 'ui_art.dart';
@@ -469,11 +470,14 @@ extension on CaseGrid {
     final plan = LifePlan.of(c, gridIndex, WeatherPlan.of(c, mode), mode);
     final stir = CritterStir.of(c.id, gridIndex);
     Rect rectAt(int i) => geometry.rectOf(c.cells[i].row, c.cells[i].col);
+    final things = BoardObjects(c, geometry, art, wallShare: boardWallShare);
     for (final (n, critter, image) in critterFrames(
       plan,
       t,
       art.drawing,
       (int square, Critter _) => session.pos.contains(square),
+      null,
+      perchFinder(c, things, art.perches, art.keyOf, t: t),
     )) {
       final box = critterBox(
         critter,
@@ -1365,6 +1369,10 @@ class _GridPainter extends CustomPainter {
       cell,
       _blocked,
       CritterStir.of(c.id, gridIndex),
+      // A bird on a tree lands on one of its perches (owner, 2026-12-13).
+      art == null
+          ? null
+          : perchFinder(c, _things, art!.perches, art!.keyOf, t: t),
     );
 
     // The shade of the rooms indoors, the shadows of their walls and the

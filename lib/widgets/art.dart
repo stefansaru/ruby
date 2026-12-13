@@ -14,6 +14,7 @@ import '../theme/mode_look.dart';
 import '../theme/recolour.dart';
 import 'board_life.dart' show floatKinds;
 import 'life_frames.dart';
+import 'perches.dart';
 
 /// How the drawings of the grid, the pieces and their looks are sampled:
 /// the nearest pixel, so their pixels stay hard edged instead of smoothed
@@ -39,7 +40,9 @@ class Art {
     Map<ui.Image, List<ui.Image>> frames = const <ui.Image, List<ui.Image>>{},
     Map<ui.Image, ui.Rect> faces = const <ui.Image, ui.Rect>{},
     Map<ui.Image, List<int>> feet = const <ui.Image, List<int>>{},
-  }) : _faces = Map<ui.Image, ui.Rect>.unmodifiable(faces),
+    Perches? perches,
+  }) : perches = perches ?? Perches.none(),
+       _faces = Map<ui.Image, ui.Rect>.unmodifiable(faces),
        _feet = Map<ui.Image, List<int>>.unmodifiable(feet),
        _frames = Map<ui.Image, List<ui.Image>>.unmodifiable(frames),
        _tinted = Map<String, ui.Image>.unmodifiable(tinted),
@@ -52,6 +55,29 @@ class Art {
 
   /// "objects/chair", "floors/wood", "people_heads/anna"... to its image.
   final Map<String, ui.Image> _images;
+
+  /// Where the perching critters land on each drawing
+  /// (`assets/art/perches.json`, `perches.dart`; owner, 2026-12-13).
+  final Perches perches;
+
+  /// The key of [image] ("objects/tree_2"), a frame of a drawing
+  /// (`objects/tree_f2`, or one made by code) named as its drawing; null
+  /// for an image that is no drawing of the art.
+  String? keyOf(Object image) {
+    final key = _keys[image] ?? _keys[_frameOf[image]];
+    return key?.replaceFirst(_frameSuffix, '');
+  }
+
+  static final RegExp _frameSuffix = RegExp(r'_f\d+$');
+
+  late final Map<Object, String> _keys = <Object, String>{
+    for (final MapEntry(key: key, value: image) in _images.entries) image: key,
+  };
+
+  late final Map<Object, ui.Image> _frameOf = <Object, ui.Image>{
+    for (final MapEntry(key: drawing, value: frames) in _frames.entries)
+      for (final frame in frames) frame: drawing,
+  };
 
   /// The nine-slice insets of the panels of the screens, as
   /// `assets/art/ui/panels.json` gives them ("panel_card" to its insets).
@@ -169,6 +195,9 @@ class Art {
   /// Where the insets of the panels are written (docs/Art.md 12.10).
   static const String panelsFile = '${_root}ui/panels.json';
 
+  /// Where the perching critters land on each drawing (`perches.dart`).
+  static const String perchesFile = '${_root}perches.json';
+
   /// Where the ornaments of a mode and their list are
   /// (`assets/art/ui/ornaments/<mode>/ornaments.json`; APP-UX-015).
   static final RegExp ornamentsFile = RegExp(
@@ -198,12 +227,17 @@ class Art {
       final manifest = await AssetManifest.loadFromAssetBundle(bundle);
       final images = <String, ui.Image>{};
       var panels = const <String, PanelInsets>{};
+      Perches? perches;
       final ornaments = <String, Map<String, OrnamentSize>>{};
       final drawings = <String>[];
       for (final path in manifest.listAssets()) {
         try {
           if (path == panelsFile) {
             panels = readPanels(await bundle.loadString(path));
+            continue;
+          }
+          if (path == perchesFile) {
+            perches = Perches.read(await bundle.loadString(path));
             continue;
           }
           final listed = ornamentsFile.firstMatch(path);
@@ -248,7 +282,9 @@ class Art {
         faces: await _orNone('the table tops', () => _facesOf(images)),
         feet: await _orNone('the feet', () => _feetOf(images)),
         frames: await _orNone('the frames', () => _framesOf(images)),
+        perches: perches,
       );
+      Perches.source = () => Art.loaded.value?.perches;
     } on Object catch (e) {
       debugPrint('the art could not be loaded: $e');
     } finally {

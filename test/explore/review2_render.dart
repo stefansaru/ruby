@@ -117,7 +117,12 @@ void main() {
         final gif = int.tryParse(Platform.environment['RUBY_GIF'] ?? '');
         final visits = LifePlan.of(c, g, WeatherPlan.of(c, mode), mode).visits;
         // The first critter on a square nobody stands on, settled in.
+        // A critter on an object first (a bird on its perch), else on any
+        // square nobody stands on.
         final free = <double>[
+          for (final (spot, from, _) in visits)
+            if (!at.contains(spot.square) && c.cells[spot.square].kind >= 0)
+              from,
           for (final (spot, from, _) in visits)
             if (!at.contains(spot.square)) from,
         ];
