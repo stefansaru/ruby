@@ -2303,3 +2303,13 @@ in docs/History.md). Every item named here says what is left.
   - 17: a book icon (the same as the menu's "Book code" icon) at the top left in place of the
     bookcase at the top right, doing the same thing.
   - "for the design choices above please draft mockups and show me options to choose from".
+  - Owner's answers on the mockups (output/scratch/more71/): wall heights A: interior walls 30%
+    of a square, centred on the line, 50% opaque; outer walls 45%. Doors B: open = a plain gap,
+    closed = a full-width door, a door kind per place (house panel, shop glass, barn plank, castle
+    arched oak, train sliding, ship hatch...). Corners C: larger rounding (about 20 px) where edges
+    meet, one corner drawing per edge kind rotated/mirrored. Windows A (sill and lower sides, as in
+    13) "but the vertical wall should end where the lateral sides end". Water edges A: a thin foam
+    line that breathes. Book icon: "a new icon, in the exact same place, no circle around it"; the
+    sheet after pressing it revised (it repeats itself): a table "Book": Title (Ruby Detective
+    Sudoku), volume, edition, case, page, app code; a table "App": mode (e.g. Detective),
+    difficulty, case; then "Find out more on our website" and the button.
