@@ -12,6 +12,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ruby/engine/case_text.dart';
 import 'package:ruby/engine/model.dart';
+import 'package:ruby/engine/objects.dart';
 import 'package:ruby/engine/session.dart';
 import 'package:ruby/engine/wording.dart';
 import 'package:ruby/screens/case_motion.dart';
@@ -568,5 +569,106 @@ solution A=1:1:3 B=1:2:2 D=1:3:1
     // The water floor blinks no more (owner, 2026-12-11): no frames.
     expect(Art.framesKind('floors/water'), isNull);
     expect(Art.framesKind('objects/chair'), isNull);
+  });
+
+  test('APP-UX-038 the floats on the water bob out of step: each its own '
+      'pace and phase, seeded by its first square (owner, 2026-12-13)', () {
+    final c = parseCase('''
+case test-sea
+title The Sea
+setting beach
+area S Sea
+area D Sand
+kind s sit surfboard
+kind m sit air mattress
+kind k block small rock
+grid Beach 3 3
+Ss. Ss. D..
+S.. Sm. D..
+Sk. S.. D..
+person A Anna f
+person B Ben m
+silent D Dan m
+solution A=1:1:1 B=1:3:3 D=1:2:2
+''');
+    final groups = objectsOf(c);
+    List<int> at(int row, int col) =>
+        groups.firstWhere((g) => g.contains(c.grids.first.cellAt[row][col]));
+    final board = at(0, 0), mattress = at(1, 1), rock = at(2, 0);
+    expect(bobPeriodOf(board.first), isNot(bobPeriodOf(mattress.first)));
+    for (final g in <List<int>>[board, mattress]) {
+      expect(
+        bobPeriodOf(g.first),
+        inInclusiveRange(0.8 * bobPeriod, 1.2 * bobPeriod),
+      );
+    }
+    final ups = <(int, int)>[
+      for (var t = 0.0; t < 20; t += 0.1)
+        (floatBob(c, board, t), floatBob(c, mattress, t)),
+    ];
+    expect(ups.any((u) => u.$1 != u.$2), isTrue, reason: 'not in step');
+    expect(ups.map((u) => u.$1).toSet(), <int>{-1, 0, 1});
+    // A rock on the water does not float; still, nothing bobs.
+    expect(
+      <int>{for (var t = 0.0; t < 5; t += 0.1) floatBob(c, rock, t)},
+      <int>{0},
+    );
+    expect(floatBob(c, board, null), 0);
+  });
+
+  testWidgets('APP-UX-038 a head on a float bobs with it, by the same '
+      'offset as its float, and is still when the board is', (tester) async {
+    final art = await _art(tester);
+    Art.loaded.value = art;
+    addTearDown(() => Art.loaded.value = null);
+    final c = parseCase('''
+case test-pond
+title The Pond
+setting home
+area G Garden
+area P Pond
+kind b sit boat
+grid Home 3 3
+G.. G.. G..
+G.. Pb. P..
+G.. P.. Pb.
+person A Anna f
+person B Ben m
+silent D Dan m
+solution A=1:2:2 B=1:1:3 D=1:3:1
+''');
+    final boat = c.grids.first.cellAt[1][1];
+    final other = c.grids.first.cellAt[2][2];
+    final s = CaseSession(c)..place(0, boat);
+    final group = objectsOf(c).firstWhere((g) => g.contains(boat));
+    // A moment the boat is up and the other boat is not, out of step.
+    var t = 0.0;
+    while ((floatBob(c, group, t) == 0 || bobAt(other, t) == bobAt(boat, t)) &&
+        t < 100) {
+      t += 0.05;
+    }
+    final head = art.drawing('people_heads/anna')!;
+    final boatImage = art.drawing('objects/boat')!;
+    Rect last(List<(Symbol, List<dynamic>)> calls, ui.Image image) =>
+        calls[_draws(calls, image).last].$2[2] as Rect;
+    await _pump(tester, s, life: ValueNotifier<double>(t));
+    final moving = _calls(tester);
+    await _pump(tester, s);
+    final still = _calls(tester);
+    final rose = last(still, head).top - last(moving, head).top;
+    // The boat is moved by the canvas: a translate straight up or down
+    // before its last draw, by its bob; the head by the same.
+    final drawn = _draws(moving, boatImage).last;
+    final ups = <double>[
+      for (final call in moving.sublist(0, drawn))
+        if (call.$1 == #translate && call.$2[0] == 0) -(call.$2[1] as double),
+    ];
+    expect(rose, isNot(0));
+    expect(
+      ups,
+      contains(closeTo(rose, 1e-6)),
+      reason: 'the head rides with its boat',
+    );
+    expect(_draws(still, head), isNotEmpty);
   });
 }
