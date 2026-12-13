@@ -85,9 +85,7 @@ class LiftLine {
   /// The spans the cable is drawn over: each pair of consecutive pylons.
   List<(int, int)> spans(CaseDef c) {
     final p = pylons(c);
-    return <(int, int)>[
-      for (var i = 1; i < p.length; i++) (p[i - 1], p[i]),
-    ];
+    return <(int, int)>[for (var i = 1; i < p.length; i++) (p[i - 1], p[i])];
   }
 
   /// The side a chair at [square] hangs on, -1 (left) or 1 (right), the
@@ -197,12 +195,7 @@ List<Offset> pistePoles(CaseDef c, int gridIndex, int piste) {
 
 /// Paints the Piste's edge poles ([pistePoles]) on [g], each two art pixels
 /// wide (of 32 a square) and six tall, outlined, standing on its foot.
-void paintPistePoles(
-  Canvas canvas,
-  CaseDef c,
-  int gridIndex,
-  GridGeometry g,
-) {
+void paintPistePoles(Canvas canvas, CaseDef c, int gridIndex, GridGeometry g) {
   final piste = c.areas.indexWhere((AreaDef a) => a.name == 'Piste');
   if (piste < 0) return;
   final p = g.cell / 32;

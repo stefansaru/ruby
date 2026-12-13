@@ -698,7 +698,9 @@ class BoardObjects {
         // A ski chair on a lift down a column hangs from one of its two
         // cables, moved to that side (GEN-103).
         final hang = hangKinds.contains(name)
-            ? (liftOf(first.grid)?.sideOf(c, group.first) ?? 0) * cableSpread * p
+            ? (liftOf(first.grid)?.sideOf(c, group.first) ?? 0) *
+                  cableSpread *
+                  p
             : 0.0;
         dest = _snap(
           Rect.fromLTRB(

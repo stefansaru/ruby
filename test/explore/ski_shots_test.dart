@@ -98,7 +98,10 @@ void main() {
     ];
     final bySize = <int, CaseDef>{};
     for (final c in ski) {
-      bySize.putIfAbsent(c.grids.first.rows * 100 + c.grids.first.cols, () => c);
+      bySize.putIfAbsent(
+        c.grids.first.rows * 100 + c.grids.first.cols,
+        () => c,
+      );
     }
     for (final c in bySize.values) {
       final s = solved(c);
