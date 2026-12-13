@@ -2388,3 +2388,18 @@ Recent, the three modes, Book); the printed books' cases frozen (made with the p
 2026-12-12, docs/Art.md 13); eight languages with Italian (ten since 2026-12-08, German
 included); twenty-seven sound effects on audioplayers, not heard on a phone (31 made by code,
 on flutter_soloud since 2026-12-12); the phone holding the build from before the languages.
+
+## The transition aliases and other dead code (until 2026-12-13)
+
+The silent piece was the victim until 2026-12-02 (GEN-059). Its old names stayed in the
+engine as TRANSITION aliases until no file read them: `Person.isVictim` (and the
+constructor's `isVictim:`), `CaseDef.victim`, `CaseDef.murdererIn`, `victimRule`,
+`CaseSession.victimMark` and `murderer`, `describeVictim`, `Wording.victimLine`,
+`linkedVictim`. Only `tool/show_case.dart` still read three of them; it says
+`isSilent`, `describeSilent`, `answerIn` and "silent-piece rule" since. Removed with them
+on 2026-12-13 (stage 5, docs/process/ArchitectureReview_2026-12-13.md), each with no
+caller: `detectiveFindOfId` (`gen_scene.dart`), `WordingBase.denied` and `unbold`,
+Romanian `aSuspect`, `BarTitle` (`lib/widgets/bar_title.dart`; no case has a title since
+2026-12-11), `StationWay` (`gen_station.dart`), `indoorAreas` (`grid_light.dart`) and the
+empty `catAwaitedFloorOfArea` (`cats.dart`). The case text still reads the old keyword
+`victim` beside `silent` (`case_text.dart`): many test cases are written with it.

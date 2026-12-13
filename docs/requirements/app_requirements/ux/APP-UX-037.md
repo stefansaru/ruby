@@ -29,7 +29,7 @@ Owner, 2026-12-10, noon: "The inner walls separating areas should have thin gray
 - [ ] Seen on a phone with the packs made again
 
 ## Implementation
-`lib/widgets/grid_light.dart` (`Shade`; `GridLight.of` with `levels`, `indoor`, `shadows`, `lights`, `daylight`, `through`; `shadeLevels`, `indoorAreas`; the constants `shadowShare`, `lightReach`, `streetReach`, `dayReach`, `lightGlow`, `streetGlow`, `lampGlowColour`), the light kinds and the half-open rooms in `lib/data/settings.dart` (`lightKinds`, `halfOpenRooms`), the window seat's wall from `windowSeatWall` in `lib/widgets/facing.dart` (GEN-080); `paintShade` in `grid_light.dart`, called by `_GridPainter` in `lib/widgets/case_grid.dart` after the objects and before what a hint lights; `_openings` in `case_grid.dart` draws no window on a seat's wall.
+`lib/widgets/grid_light.dart` (`Shade`; `GridLight.of` with `levels`, `indoor`, `shadows`, `lights`, `daylight`, `through`; `shadeLevels`; the constants `shadowShare`, `lightReach`, `streetReach`, `dayReach`, `lightGlow`, `streetGlow`, `lampGlowColour`), the light kinds and the half-open rooms in `lib/data/settings.dart` (`lightKinds`, `halfOpenRooms`), the window seat's wall from `windowSeatWall` in `lib/widgets/facing.dart` (GEN-080); `paintShade` in `grid_light.dart`, called by `_GridPainter` in `lib/widgets/case_grid.dart` after the objects and before what a hint lights; `_openings` in `case_grid.dart` draws no window on a seat's wall.
 
 ## Related Tests
 `test/widgets/grid_light_test.dart`.

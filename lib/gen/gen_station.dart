@@ -34,12 +34,6 @@ class StationLaid {
   final bool down;
 }
 
-/// The four ways a station is laid (owner's mock boards A to D, ruled on
-/// 2026-12-11): one train down a column (A), two tracks of which one is
-/// empty (B), the train across a row (C); long cars (D) go with any of
-/// them.
-enum StationWay { down, twoTracks, across }
-
 /// Lays the areas of a [StationLayout] place on one grid (GEN-100). [pool]
 /// is the areas this grid may take, in the order the scene would take
 /// them. Fills [areaOf] from [first]; a track no car stands on leaves the

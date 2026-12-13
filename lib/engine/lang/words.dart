@@ -392,10 +392,6 @@ abstract class Wording {
   /// ruby." from 2026-12-02).
   String silentLine(CaseDef c, Mode mode);
 
-  /// TRANSITION (2026-12-02): the old name of [silentLine]; removed when
-  /// no file outside lib/engine calls it.
-  String victimLine(CaseDef c, Mode mode) => silentLine(c, mode);
-
   /// The line shown when the case is solved; [pos] is the answer.
   String solvedLine(CaseDef c, List<int> pos, Mode mode);
 

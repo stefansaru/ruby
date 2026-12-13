@@ -63,9 +63,9 @@ only through `Progress.setLanguage`, with `useTestWording` as the tests' seam;
 
 | File | Job |
 |---|---|
-| `model.dart` | `CaseDef` and its parts (grids, areas, object kinds, squares, doors and windows, people). The placement rules: `conflict`, `canOccupy`, `touching`, `clashOf` (how two squares clash: `Clash.row`, `column` or `touch`), `answerIn` (`murdererIn` its old name, kept as an alias), and `check`, which judges a full placement. `colLabel` and `cellLabel` ("B", "B3") are a notation for tools, error messages and lesson keys; a player reads `Wording.square`. |
+| `model.dart` | `CaseDef` and its parts (grids, areas, object kinds, squares, doors and windows, people). The placement rules: `conflict`, `canOccupy`, `touching`, `clashOf` (how two squares clash: `Clash.row`, `column` or `touch`), `answerIn` (its old alias `murdererIn` removed on 2026-12-13), and `check`, which judges a full placement. `colLabel` and `cellLabel` ("B", "B3") are a notation for tools, error messages and lesson keys; a player reads `Wording.square`. |
 | `clue.dart` | Every clue type. `CellTest` is a question about one square; `Clue` is a statement or general clue. `holds` is the single meaning of a clue (GEN-004). |
-| `atoms.dart` | Splits clues into simple pieces both solvers use: about one person, about two people, counts, "others in my area", and a generic fallback. Adds the silent-piece rule (`silentRule`; `victimRule` is its transition alias of 2026-12-02) and the no-touch rule as pieces. |
+| `atoms.dart` | Splits clues into simple pieces both solvers use: about one person, about two people, counts, "others in my area", and a generic fallback. Adds the silent-piece rule (`silentRule`; its transition alias `victimRule` removed on 2026-12-13) and the no-touch rule as pieces. |
 | `exact_solver.dart` | `solveExact`: every placement that fits, up to a limit. Used to prove a case has one solution. |
 | `logic_solver.dart` | `solveLogic`: solves by named techniques, records each step, takes the player's placements. Grades difficulty and is the source of hints. |
 | `hint_story.dart` | `hintWalk`: a hint as a walk on the game's own grid (2026-12-01, section 13): the squares one person can still be on and the steps that take them away, each a sentence with the squares it removes and what the grid lights (`HintWalk`, `WalkStep`, `WalkCause`). A wrong placement gets a reason (`WrongReason`) and the instruction to take the piece off. Nothing here decides a square: a statement's own truth test or a solver step does. |
@@ -200,7 +200,6 @@ registers the font licences and builds the app with `themeFor`.
 | `lib/widgets/term_picture.dart` | The glossary's pictures (`GridPicture`, with or without the numbers round the grid), `TermCard`, `ObjectCard`, the sheet a linked word opens (`showTerm`) and the page of all terms and objects (`GlossaryScreen`). |
 | `lib/widgets/walkthrough.dart` | The overlay of a lesson's steps. |
 | `lib/widgets/ui_art.dart` | The drawings of the screens themselves, each with its Material fallback (section 14, APP-UX-012). |
-| `lib/widgets/bar_title.dart` | A case title in the app bar: two lines, then scaled down (section 15). |
 | `lib/widgets/zoom_view.dart` | `ZoomView`: two fingers enlarge the grid, one moves it, a button brings it back (section 14). |
 | `lib/widgets/mode_door.dart` | A door of the main page, one mode's way in, drawn in the kit of APP-UX-012 and the mode's look of APP-UX-015 (APP-UX-017), with what it is given under its heads (the mode's rules). |
 | `lib/widgets/mode_rules.dart` | `ModeRules`, the rule lines of a mode with the head of whom each is about (`rulesHeads`), drawn on its door (APP-UX-028, 2026-12-08; a card from the menu until then). |
@@ -512,8 +511,9 @@ interface, and then in every language. The reasons are the translators' unless m
   silent place, no noun or a neutral one where anyone is counted (the mouse is counted
   and is no cat). `test/lang/story_words_test.dart` keeps each language's words beside
   the test.
-- **`lib/widgets/bar_title.dart`**: a case title in the app bar takes two lines, then
-  scales down, and the action icons keep their place; the walkthrough card and the hint
+- **`lib/widgets/bar_title.dart`** (removed on 2026-12-13, stage 5: no case has had a title
+  since 2026-12-11): a case title in the app bar took two lines, then
+  scaled down, and the action icons kept their place; the walkthrough card and the hint
   bar wrap their buttons (`test/screens/narrow_test.dart`, at 320 and 360 points).
 - **`letterSpot` and `letterSpotRadius` are gone** from `art.dart`: nothing used them
   (the books are drawn by `tool/make_book.py`).

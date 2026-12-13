@@ -915,11 +915,6 @@ List<ClueSpan> linkedClue(
 List<ClueSpan> linkedSilent(CaseDef c, [Mode mode = Mode.detective]) =>
     spansOf(words.silentLine(c, mode));
 
-/// TRANSITION (2026-12-02): the old name of [linkedSilent]; removed when no
-/// widget calls it.
-List<ClueSpan> linkedVictim(CaseDef c, [Mode mode = Mode.detective]) =>
-    linkedSilent(c, mode);
-
 // ---- the glossary's search (owner, 2026-12-09, N4; APP-UX-004) --------
 
 /// [text] as the glossary's search compares it: without marks or links,

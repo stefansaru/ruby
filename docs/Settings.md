@@ -1652,7 +1652,7 @@ by `check_minimums.py`), approved as recommended (X1 to X6, C1 to C6, A1). GEN-0
   only) and the washing line (not drawn); all un-held the same day (below), and no data
   file holds an `awaited` entry now. A room that is nothing without them waits in
   `awaitedAreas`: the Cat Cafe's Play Room (its cat tree) and the Rooftops' Roofs (the roof
-  tiles, `catAwaitedFloorOfArea`, and the washing line; its chimney and skylight are
+  tiles and the washing line (the empty `catAwaitedFloorOfArea` was removed on 2026-12-13, stage 5: nothing read it); its chimney and skylight are
   drawn). When a drawing is cut, its kind moves to `kinds`, its codes from `awaits` to the
   rooms' kinds, and the packs are made again.
 - **Un-held on 2026-12-03** (drawn in every way they lie on the night of 2026-12-02,

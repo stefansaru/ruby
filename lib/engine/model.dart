@@ -25,11 +25,8 @@ class Person {
     required this.name,
     required this.gender,
     this.traits = const <String>{},
-    bool isSilent = false,
-    // TRANSITION (2026-12-02): the old name of [isSilent], read until
-    // lib/gen and the tests say `isSilent:`; then removed.
-    bool isVictim = false,
-  }) : isSilent = isSilent || isVictim;
+    this.isSilent = false,
+  });
 
   /// One character, unique in the case; what a token shows.
   final String id;
@@ -39,10 +36,6 @@ class Person {
 
   /// The silent piece: what the case is about.
   final bool isSilent;
-
-  /// TRANSITION (2026-12-02): the old name of [isSilent]; removed when no
-  /// file outside lib/engine reads it.
-  bool get isVictim => isSilent;
 
   /// A thing to the rules: no man, no woman, and wearing nothing, so only
   /// a statement about anyone counts it (`Selector.matches`). True of the
@@ -497,10 +490,6 @@ class CaseDef {
   /// The index of the silent piece: what the case is about (GEN-059).
   int get silent => people.indexWhere((Person p) => p.isSilent);
 
-  /// TRANSITION (2026-12-02): the old name of [silent]; removed when no
-  /// file outside lib/engine reads it.
-  int get victim => silent;
-
   /// How many people the grids can hold.
   int get capacity => grids.fold(0, (int sum, GridDef g) => sum + g.capacity);
 
@@ -617,10 +606,6 @@ class CaseDef {
     }
     return null;
   }
-
-  /// TRANSITION (2026-12-02): the old name of [answerIn]; removed when no
-  /// file outside lib/engine calls it.
-  int murdererIn(List<int> pos) => answerIn(pos);
 
   /// The answer in [pos]: the one other person in the silent piece's area
   /// (who found the ruby, the cat that found the mouse; GEN-003), or -1

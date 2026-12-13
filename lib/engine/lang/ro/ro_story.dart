@@ -18,13 +18,6 @@ import 'ro_names.dart';
 import 'ro_statements.dart';
 
 mixin RoStory on WordingBase, RoNames, RoCommon {
-  /// "persoană", "pisică", "personaj": one of those who make statements,
-  /// with "o" or "un" in front (owner, 2026-12-08: personaj; prieten
-  /// until then).
-  String aSuspect(CaseDef c, Mode mode) => christmas(c)
-      ? 'un personaj'
-      : (cats(c, mode) ? 'o pisică' : 'o persoană');
-
   /// The mouse's card is headed "Șoricel", as the ruby's is "Rubin"
   /// (tutorial audit B1, owner 2026-12-03).
   @override

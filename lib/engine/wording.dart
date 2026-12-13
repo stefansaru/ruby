@@ -49,11 +49,6 @@ String pieceTitle(CaseDef c, int p, [Mode mode = Mode.detective]) =>
 String describeSilent(CaseDef c, [Mode mode = Mode.detective]) =>
     stripLinks(words.silentLine(c, mode));
 
-/// TRANSITION (2026-12-02): the old name of [describeSilent]; removed when
-/// no file outside lib/engine calls it.
-String describeVictim(CaseDef c, [Mode mode = Mode.detective]) =>
-    describeSilent(c, mode);
-
 /// The line shown when the case is solved; [pos] is the answer. Without
 /// its links (books, tools); [markedSolved] keeps them.
 String describeSolved(CaseDef c, List<int> pos, [Mode mode = Mode.detective]) =>

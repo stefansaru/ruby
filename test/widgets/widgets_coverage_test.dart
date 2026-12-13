@@ -9,7 +9,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ruby/services/progress.dart';
 import 'package:ruby/services/store.dart';
 import 'package:ruby/widgets/art.dart';
-import 'package:ruby/widgets/bar_title.dart';
 import 'package:ruby/widgets/ui_art.dart';
 import 'package:ruby/widgets/zoom_view.dart';
 
@@ -246,22 +245,6 @@ void main() {
     );
     expect(find.byIcon(Icons.casino), findsOneWidget);
     expect(find.byType(NineSlice), findsNothing);
-  });
-
-  testWidgets('a title with no size to measure by is plain text', (
-    tester,
-  ) async {
-    await tester.pumpWidget(
-      const Directionality(
-        textDirection: TextDirection.ltr,
-        child: DefaultTextStyle(
-          style: TextStyle(),
-          child: BarTitle('The Curious Armchair'),
-        ),
-      ),
-    );
-    expect(find.text('The Curious Armchair'), findsOneWidget);
-    expect(find.byType(LayoutBuilder), findsNothing);
   });
 
   test('panel insets are values', () {
