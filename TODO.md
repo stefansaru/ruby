@@ -2343,3 +2343,7 @@ in docs/History.md). Every item named here says what is left.
   shipwreck etc." Ruled (multiple choice): the dune kind redrawn as a low dune in the sand floor's
   own colours with a weathered driftwood trunk and a brushwood sand fence across it (blocked; no
   clue kind inside it: rocks are beach kinds); still "Nobody can be here."; its variants too.
+- Owner 2026-12-13 11:18 (input/solved_a_hatch.png): "... found the ring on [a] hatch..." because
+  there are more than one hatches": the solved line (and the hint and story sentences) uses the
+  indefinite article when the board holds more than one of that kind, as the statements do
+  ("beside a hatch"); every language's equivalent; a test over cases with two of a kind.
