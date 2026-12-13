@@ -57,6 +57,23 @@ const int innerWallArt = 19;
 const int innerAboveArt = 10;
 const int outerWallArt = 29;
 
+/// How much of a wall across the board stands above its line: every wall
+/// across sits centred on the line between its two rows (owner, 2026-12-13,
+/// on walls round 3, the farm: "the wall at row 4 belongs on the line
+/// between rows 3 and 4, overlapping row 3 a little", not hanging inside
+/// the lower room). Only a wall on the board's edge stands inside its room,
+/// there being no row beyond (R6 as amended). Until then an outer face hung
+/// 29 px into its room and the lip stood 18 px inside it.
+const int outerAboveArt = 15;
+const int lipAboveArt = 9;
+
+/// The material whose walls across are drawn solid, as the lip at a room's
+/// bottom, top walls included: the stations' dressed stone (owner,
+/// 2026-12-13, on the train of walls round 3: "I wanted to see a wall like
+/// the one on the bottom of row 5, between rows 4 and 5", the separators
+/// between a platform and a station room drawn as that wall).
+const String solidAcrossMaterial = 'stone';
+
 /// How much of the floor behind shows through a wall's face: an outer wall
 /// 62% wall (the approved mockup, output/scratch/more63/walls_house.png),
 /// an inner wall 50% (walls_height A).
@@ -559,7 +576,7 @@ class BorderPainter {
   /// The depths of a ragged edge, one per art pixel along it: a random walk
   /// between [least] and [most], from the edge's own seed (the same board
   /// every time).
-  List<int> _depths(EdgeBorder e, int least, int most, {bool gaps = false}) {
+  List<int> _depths(EdgeBorder e, int least, int most) {
     var seed = stableHash('${c.id}:border:${e.cell}:${e.side.index}');
     int next() => (seed = mix(seed, 0x9E3779B1)) & 0x7FFFFFFF;
     var depth = (least + most) / 2;
@@ -567,7 +584,6 @@ class BorderPainter {
       for (var t = 0; t < borderArt; t++)
         () {
           depth = (depth + (next() % 3) - 1).clamp(least, most).toDouble();
-          if (gaps && next() % 4 == 0) return next() % 3;
           return depth.round();
         }(),
     ];
@@ -647,7 +663,13 @@ class BorderPainter {
   void _blend(Canvas canvas, EdgeBorder e, double? t) {
     switch (e.blend!) {
       case BlendStyle.fringe:
-        _mirrored(canvas, e, _band(e, _depths(e, 1, 7, gaps: true)));
+        // Between two land grounds the toothed edge the shore had until
+        // round 5: the upper ground's band, 3 to 8 art pixels deep, a pixel
+        // up or down at every step (owner, 2026-12-13, on walls round 3:
+        // "the Lawn/Path and Path/Playground edges look weird: use the old
+        // sawtooth edge (as the pond had)"; until then a thinner fringe of
+        // 1 to 7 pixels with gaps, tufts). The water keeps its soft curves.
+        _mirrored(canvas, e, _band(e, _depths(e, 3, 8)));
       case BlendStyle.shore:
         // Drawn with the others by [_shores].
         break;
@@ -774,6 +796,14 @@ class BorderPainter {
     return out;
   }
 
+  /// Whether wall [e] across the board stands wholly inside its room: on
+  /// the board's edge (no row beyond), and against a train car, whose shell
+  /// stays as it is (owner, 2026-12-13, on walls round 3: "keep the car
+  /// shells as they are"). Every other wall across sits centred on its line
+  /// ([outerAboveArt], [lipAboveArt]).
+  bool _standsInside(EdgeBorder e) =>
+      e.onOutline || plan.classes[c.cells[e.giver].area] == AreaClass.car;
+
   /// A span across a square from [left] (or down it from its top), in board
   /// pixels: (from, to).
   (double, double) _span(double left, int from, int to) =>
@@ -788,11 +818,26 @@ class BorderPainter {
   void _face(Canvas canvas, EdgeBorder e) {
     final material = e.material;
     if (material == null) return;
+    if (material == solidAcrossMaterial) {
+      final room = _rect(e.owner);
+      final top = _standsInside(e) ? room.top : room.top - lipAboveArt * p;
+      _solid(
+        canvas,
+        e,
+        Rect.fromLTRB(room.left, top, room.right, top + lipArt * p),
+        line: room.top,
+      );
+      return;
+    }
     final face = _piece('${material}_face');
     if (face == null) return;
     final room = _rect(e.owner);
     final inner = !e.inside;
-    final capTop = inner ? room.top - innerAboveArt * p : room.top;
+    final capTop = inner
+        ? room.top - innerAboveArt * p
+        : _standsInside(e)
+        ? room.top
+        : room.top - outerAboveArt * p;
     final bottom = capTop + (inner ? innerWallArt : outerWallArt) * p;
     final faceTop = capTop + capArt * p;
     final rows = (inner ? innerWallArt : outerWallArt) - capArt;
@@ -959,6 +1004,24 @@ class BorderPainter {
   /// open door a plain gap, a closed door the place's door filling it, a
   /// window cut down to its sill with the ground beyond seen through it.
   void _lip(Canvas canvas, EdgeBorder e) {
+    final room = _rect(e.owner);
+    final top = _standsInside(e)
+        ? room.bottom - lipArt * p
+        : room.bottom - lipAboveArt * p;
+    _solid(
+      canvas,
+      e,
+      Rect.fromLTRB(room.left, top, room.right, top + lipArt * p),
+      line: room.bottom,
+    );
+  }
+
+  /// A solid wall across in [into] (a lip, or a station's top wall), on the
+  /// line at [line]: an open door a plain gap, a closed door the place's
+  /// door filling it, a window cut down to its sill with the ground beyond
+  /// (the giver's floor, carried over the line) or the daylight seen
+  /// through it.
+  void _solid(Canvas canvas, EdgeBorder e, Rect into, {required double line}) {
     final material = e.material;
     if (material == null) return;
     final lip = _piece('${material}_lip');
@@ -967,15 +1030,11 @@ class BorderPainter {
     final window = o != null && !o.isDoor;
     final closed = o != null && o.isDoor && o.closed;
     final room = _rect(e.owner);
-    final into = Rect.fromLTRB(
-      room.left,
-      room.bottom - lipArt * p,
-      room.right,
-      room.bottom,
-    );
     final (da, db) = _span(room.left, doorFrom, doorTo);
     final (wa, wb) = _span(room.left, windowFrom, windowTo);
-    final sillTop = room.bottom - sillArt * p;
+    final sillTop = into.bottom - sillArt * p;
+    // The giver lies past the line from the room: below a lip, above a top.
+    final giverBelow = line > room.center.dy;
     canvas.save();
     if (e.isGap || closed) {
       canvas.clipRect(
@@ -993,7 +1052,7 @@ class BorderPainter {
         canvas
           ..save()
           ..clipRect(opening)
-          ..translate(0, -lipArt * p);
+          ..translate(0, giverBelow ? into.top - line : into.bottom - line);
         ground.floorOfSquare(canvas, e.giver);
         canvas.restore();
       }
@@ -1004,6 +1063,25 @@ class BorderPainter {
     }
     _part(canvas, lip, into, paint: _wallPaint(material));
     _capEdges(canvas, into.left, into.right, into.top, into.top + capArt * p);
+    // Its foot a step darker and its shadow on the floor below, as a face
+    // has: a wall standing on the line reads on a floor of its own colour
+    // (the stations' warm stone on the rooms' planks); none past the
+    // board's edge or on a car's shell.
+    if (!(giverBelow && _standsInside(e))) {
+      canvas
+        ..drawRect(
+          Rect.fromLTRB(into.left, into.bottom - p, into.right, into.bottom),
+          Paint()..color = const Color(0x40000000),
+        )
+        ..drawRect(
+          Rect.fromLTWH(into.left, into.bottom, into.width, p),
+          Paint()..color = footShadow,
+        )
+        ..drawRect(
+          Rect.fromLTWH(into.left, into.bottom + p, into.width, p),
+          Paint()..color = footShadow.withValues(alpha: 0.09),
+        );
+    }
     canvas.restore();
     if (closed) _door(canvas, material, into);
     if (window) _windowFrame(canvas, material, wa, wb, into.top, sillTop);

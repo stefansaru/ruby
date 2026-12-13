@@ -202,6 +202,81 @@ void main() {
     expect(at(now, lip), isNot(at(old, lip)));
   });
 
+  testWidgets('APP-UX-043 every wall across sits centred on its line: the '
+      "outer face rises into the square above, the lip reaches into the "
+      "square below (owner, 2026-12-13: \"the wall at row 4 belongs on the "
+      "line between rows 3 and 4, overlapping row 3 a little\")", (
+    tester,
+  ) async {
+    await tester.runAsync(Art.load);
+    addTearDown(() => Art.loaded.value = null);
+    // The Garden round the Hall: over it (an outer face) and under it (a
+    // lip).
+    final c = parseCase('''
+case test-border-centred
+setting home_cat
+area A Garden
+area B Hall
+grid Home 4 4
+A.. A.. A.. A..
+A.. B.. B.. B..
+A.. B.. B.. B..
+A.. A.. A.. A..
+person A Adam m
+person B Bea f
+silent V Viola f
+clue A is in A
+clue B is in B
+solution A=1:1:1 B=1:2:2 V=1:3:3
+''');
+    final g = GridGeometry(c.grids.first, _box);
+    final p = g.cell / borderArt;
+    final now = await shot(tester, c);
+    final old = await shot(tester, c, borders: false);
+    for (final col in <int>[2, 3]) {
+      final x = g.rectOf(0, col).center.dx;
+      // The Hall's top wall: its pixels in the Garden's square, just over
+      // the line (its cap and face, 15 of its 29 art pixels), and in the
+      // Hall's, just under it; well under it, the Hall's floor.
+      final line = g.rectOf(1, col).top;
+      expect(
+        at(now, Offset(x, line - 12 * p)),
+        isNot(at(old, Offset(x, line - 12 * p))),
+      );
+      expect(
+        at(now, Offset(x, line + 8 * p)),
+        isNot(at(old, Offset(x, line + 8 * p))),
+      );
+      expect(
+        at(now, Offset(x, line - 20 * p)),
+        at(old, Offset(x, line - 20 * p)),
+      );
+      expect(
+        at(now, Offset(x, line + 24 * p)),
+        at(old, Offset(x, line + 24 * p)),
+      );
+      // The Hall's bottom wall, the lip: 9 art pixels each side of the
+      // line, then its shadow, then the Garden.
+      final foot = g.rectOf(2, col).bottom;
+      expect(
+        at(now, Offset(x, foot - 6 * p)),
+        isNot(at(old, Offset(x, foot - 6 * p))),
+      );
+      expect(
+        at(now, Offset(x, foot + 6 * p)),
+        isNot(at(old, Offset(x, foot + 6 * p))),
+      );
+      expect(
+        at(now, Offset(x, foot - 16 * p)),
+        at(old, Offset(x, foot - 16 * p)),
+      );
+      expect(
+        at(now, Offset(x, foot + 16 * p)),
+        at(old, Offset(x, foot + 16 * p)),
+      );
+    }
+  });
+
   testWidgets('APP-UX-043 a head is drawn over the walls, on the edge too', (
     tester,
   ) async {

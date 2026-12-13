@@ -203,18 +203,27 @@ class StationPlan {
     // opaque (owner, 2026-12-13, 14.jpeg: "the in-train floor not
     // see-through (no tracks under it)"; the rails showed through it at 28%
     // from 2026-12-12).
-    for (final i in carCells) {
-      final x = c.cells[i];
-      final rect = rectOf(x.row, x.col);
+    // The band beside the shell is the car's, not each square's: a car two
+    // squares wide shows no rails down its middle (owner, 2026-12-13, on
+    // walls round 3: "the engine room's floor opaque, never see-through";
+    // the sleepers showed between the engine's two squares, which have no
+    // runner over them).
+    for (final squares in _byArea.values) {
+      var box = rectOf(squares.first.row, squares.first.col);
+      for (final x in squares) {
+        box = box.expandToInclude(rectOf(x.row, x.col));
+      }
       canvas
         ..save()
         ..clipPath(
           Path()
             ..fillType = PathFillType.evenOdd
-            ..addRect(rect)
-            ..addRect(_inset(rect, p)),
+            ..addRect(box)
+            ..addRect(_inset(box, p)),
         );
-      _rails(canvas, rect, p, wide: true);
+      for (final x in squares) {
+        _rails(canvas, rectOf(x.row, x.col), p, wide: true);
+      }
       canvas.restore();
     }
     _platformEdges(canvas, rectOf, p);
