@@ -67,8 +67,7 @@ void main() {
     var measured = 0;
     await tester.runAsync(() async {
       for (final MapEntry(key: key, value: e) in sizes.entries) {
-        if (!key.startsWith('wide/') ||
-            RegExp(r'_f\d+\.png$').hasMatch(key)) {
+        if (!key.startsWith('wide/') || RegExp(r'_f\d+\.png$').hasMatch(key)) {
           continue;
         }
         final entry = e as Map<String, dynamic>;
@@ -86,9 +85,9 @@ void main() {
         final files = <File>[
           file,
           ...Directory('assets/art/wide').listSync().whereType<File>().where(
-            (f) => RegExp(
-              '/${RegExp.escape(name)}_f\\d+\\.png\$',
-            ).hasMatch(f.path.replaceAll('\\', '/')),
+            (f) =>
+                RegExp('/${RegExp.escape(name)}_f\\d+\\.png\$')
+                    .hasMatch(f.path.replaceAll('\\', '/')),
           ),
         ];
         List<int>? box;
