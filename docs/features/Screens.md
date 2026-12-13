@@ -320,7 +320,7 @@ board round" further down.
   is, if there is an object, if not then nothing should happen"): any object, one a person
   can be on or one that blocks; nothing on a square with no object.
 - **Numbers at an even distance** (APP-UX-010): the ink of each number is as far from the
-  grid's border on all four sides.
+  grid's border under the grid and on its left, the only sides with numbers since 2026-12-13.
 - **The solved card has one button across it**: "Next case", or "Generate another" for a
   case made on request; "Back to the list" went, the bar's back arrow does it.
 

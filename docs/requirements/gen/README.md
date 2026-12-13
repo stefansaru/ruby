@@ -121,3 +121,4 @@ Conventions:
 | [GEN-101](GEN-101.md) | In Cats mode "Cats don't go in the water" covers every object that holds water |
 | [GEN-102](GEN-102.md) | In Cats mode one rule names every object a cat cannot sit on |
 | [GEN-103](GEN-103.md) | A ski resort's lift: pylons in one line from the Car Park to the Summit, a ski chair between each two, the Piste along it |
+| [GEN-104](GEN-104.md) | A station's engine has no window |

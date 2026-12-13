@@ -11,6 +11,7 @@ import 'package:ruby/engine/session.dart';
 import 'package:ruby/engine/wording.dart';
 import 'package:ruby/theme/palette.dart';
 import 'package:ruby/widgets/art.dart';
+import 'package:ruby/widgets/border_paint.dart';
 import 'package:ruby/widgets/case_grid.dart';
 import 'package:ruby/widgets/floor_paint.dart';
 
@@ -75,6 +76,10 @@ List<int> _lines(
 ];
 
 void main() {
+  // The old look, one dark line on every area border: what these tests
+  // read (the borders of docs/Borders.md are border_paint_test's).
+  setUp(() => drawnBorders = false);
+  tearDown(() => drawnBorders = true);
   testWidgets('APP-UX-008 the board is drawn in order: floor tiles, thin '
       'dark grey grid lines, walls, objects, doors and windows, people, '
       'crosses, tabs (the tabs over the openings since 2026-12-10, the '

@@ -117,7 +117,22 @@ double shrunkPixel(double p, double dpr, double share) {
 /// wheels sat on the edge, reading as on the square below (owner,
 /// 2026-12-12, input/10.jpeg: "the bicycle drawn about 10% of a square up
 /// from the square's bottom edge").
-const Map<String, double> kindLift = <String, double>{'bicycle': 0.10};
+const Map<String, double> kindLift = <String, double>{
+  'bicycle': 0.10,
+  // The posts: their base near the square's middle, the post rising into
+  // the square above (in row 1 over the column numbers, as every tall
+  // drawing) (owner, 2026-12-13, input/train_inside.png: "Street lamps
+  // should be placed closer to the center of the square and should
+  // protrude on the square above or over the top edge of the grid on top
+  // of the numbers"); the street clock and the lantern on its post alike.
+  'street lamp': postLift,
+  'clock': postLift,
+  'lantern': postLift,
+};
+
+/// How far a post's foot stands up from its square's bottom, as a share of
+/// the square: its base about the middle.
+const double postLift = 0.4;
 
 /// One object as it is laid on the board: its drawing, the middle and size
 /// of the drawing before it is turned, its quarter turns and mirrors, what

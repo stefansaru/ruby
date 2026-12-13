@@ -18,6 +18,8 @@ import 'board_ground.dart';
 import 'board_life.dart';
 import 'board_motion.dart';
 import 'board_objects.dart';
+import 'border_paint.dart';
+import 'case_grid_openings.dart';
 import 'glass_math.dart';
 import 'grid_geometry.dart';
 import 'grid_light.dart';
@@ -926,9 +928,10 @@ class _GridPainter extends CustomPainter {
     );
   }
 
-  /// The numbers of the columns and rows round the grid (APP-UX-010). The
+  /// The numbers of the columns under the grid and of the rows on its left
+  /// (APP-UX-010; on four sides until 2026-12-13). The
   /// ink of every number is the same distance from the outer edge of the
-  /// grid's border on all four sides: half of what the margin leaves
+  /// grid's border on both sides: half of what the margin leaves
   /// beside the ink of a digit's height, so that the numbers over and
   /// under the grid sit half-way between the edge of the box and the
   /// border, and those beside it as far from the border as those (owner,
@@ -970,17 +973,21 @@ class _GridPainter extends CustomPainter {
         final List<Offset> centres;
         if (across) {
           final y = room - gap - box.height / 2;
-          centres = <Offset>[Offset(along, y), Offset(along, far.height - y)];
+          // Under the grid only: none over it, where the tall drawings of
+          // the top row rise (owner, 2026-12-13: "we can hide the grid
+          // numbers on the top and on the right, because the top row
+          // objects can protrude vertically. The grid can be left where it
+          // is today"). The margin stays, so the board does not move.
+          centres = <Offset>[Offset(along, far.height - y)];
         } else {
           final x = room - gap - box.width / 2;
           centres = <Offset>[
+            // On the left only (the same ruling), none on the right.
             if (joined != Side.west) Offset(x, along),
             // Between two grids, once, in the middle of the gap: the
-            // screen sets the two boxes edge to edge (owner, 2026-12-02).
-            if (joined == Side.east)
-              Offset(far.width, along)
-            else
-              Offset(far.width - room + gap + box.width / 2, along),
+            // screen sets the two boxes edge to edge (owner, 2026-12-02);
+            // they are the right-hand grid's left numbers.
+            if (joined == Side.east) Offset(far.width, along),
           ];
         }
         for (final at in centres) {
@@ -991,95 +998,28 @@ class _GridPainter extends CustomPainter {
     }
   }
 
-  /// The doors and windows, each on its wall. One on the outer wall of
-  /// the grid is set inward so that nothing of it reaches past the wall
-  /// into the margin of the numbers (owner, 2026-12-02: a window covered
-  /// the row number 4), and clipped at the wall's outer edge.
-  void _openings(Canvas canvas, [Map<int, Offset> carBob = const {}]) {
-    final c = session.c;
-    final cell = g.cell;
-    final grid = g.grid;
-    final half = cell * wallShare / 2;
-    final outer = Rect.fromLTWH(
-      g.margin - half,
-      g.margin - half,
-      grid.cols * cell + 2 * half,
-      grid.rows * cell + 2 * half,
-    );
-    canvas
-      ..save()
-      ..clipRect(outer);
-    // The window the generator writes into a window seat's wall (GEN-080,
-    // so that the seat counts as a window in a clue) is drawn as every
-    // other window, the seat's own pane cut at the wall ([BoardObjects];
-    // owner, 2026-12-13, B-12 option B: "the window seat's pane kept inside
-    // the wall, drawn like the other windows"). From 2026-12-10 until then
-    // the seat's own drawn pane stood for it and nothing was drawn there.
-    for (final o in c.openings) {
-      final x = c.cells[o.cell];
-      if (x.grid != gridIndex) continue;
-      // A car's windows are drawn on its shell (GEN-100).
-      if (!o.isDoor && (_station?.inCar(o.cell) ?? false)) continue;
-      var (a, b) = _edge(g.rectOf(x.row, x.col), o.side);
-      // On the outer wall: inward by half a wall.
-      final inward = switch (o.side) {
-        Side.north when x.row == 0 => Offset(0, half),
-        Side.south when x.row == grid.rows - 1 => Offset(0, -half),
-        Side.west when x.col == 0 => Offset(half, 0),
-        Side.east when x.col == grid.cols - 1 => Offset(-half, 0),
-        _ => Offset.zero,
-      };
-      // On a bobbing train car's wall, with the car.
-      final across = c.neighbor(o.cell, o.side);
-      final shift =
-          carBob[x.area] ??
-          (across >= 0 ? carBob[c.cells[across].area] : null) ??
-          Offset.zero;
-      a += inward + shift;
-      b += inward + shift;
-      // An open door drawn open, at an angle (GEN-097; owner, 2026-12-11:
-      // "a second batch of doors that are open, at an angle e.g. 45
-      // degrees"), the closed door's drawing while that one is not there.
-      final bar = !o.isDoor
-          ? art?.object('window', 0, _things.period)
-          : (o.closed ? null : art?.object('door open', 0, _things.period)) ??
-                art?.object('door', 0, _things.period);
-      if (bar != null) {
-        // The drawing lies left to right; turn it for a wall that runs down.
-        final middle = Offset.lerp(a, b, 0.5)!;
-        canvas
-          ..save()
-          ..translate(middle.dx, middle.dy);
-        if (a.dx == b.dx) canvas.rotate(1.5707963267948966);
-        // In a box of its width in art pixels over 32 of a square: 0.66
-        // for the 21-pixel door and window, a whole square for the open
-        // door of 32 (owner, 2026-12-11: open at 60 degrees, wider).
-        final side = bar.width <= 32 ? cell * bar.width / 32 : cell * 0.66;
-        _image(
-          canvas,
-          bar,
-          Rect.fromCenter(center: Offset.zero, width: side, height: side),
-        );
-        canvas.restore();
-        continue;
-      }
-      canvas.drawLine(
-        Offset.lerp(a, b, 0.25)!,
-        Offset.lerp(a, b, 0.75)!,
-        Paint()
-          ..strokeWidth = cell * 0.13
-          ..strokeCap = StrokeCap.round
-          ..color = o.isDoor
-              ? (o.closed ? const Color(0xFF6E4410) : const Color(0xFFB7791F))
-              : const Color(0xFF7CC4EE),
-      );
-    }
-
-    canvas.restore();
-  }
-
   /// How thick a wall is, as a share of a square.
   static const double wallShare = boardWallShare;
+
+  /// The windows left to the window seats: none since 2026-12-13 (owner,
+  /// B-12 option B: "the window seat's pane kept inside the wall, drawn
+  /// like the other windows"); the seat's window is drawn in its wall as
+  /// every other window, the seat's own pane cut at the wall.
+  static const Set<(int, Side)> _seatWindows = {};
+
+  /// The walls, low edges and soft blends of docs/Borders.md, or null for
+  /// the one dark line of before ([drawnBorders] off, or the art not
+  /// loaded: the pieces are drawings).
+  late final BorderPainter? _borders = drawnBorders && art != null
+      ? BorderPainter(
+          session.c,
+          gridIndex,
+          g,
+          art,
+          _ground,
+          hidden: _seatWindows,
+        )
+      : null;
 
   /// A cross on square [index], in the ink of the board with a pale edge
   /// that keeps it readable on a dark floor: bold and small, in the middle
@@ -1201,6 +1141,10 @@ class _GridPainter extends CustomPainter {
     _ground
       ..paintFloors(canvas, board, carBob)
       ..paintWater(canvas, board, t);
+    // The borders on the floors (docs/Borders.md): the second area on one
+    // ground a shade apart, the soft edges between grounds.
+    final borders = _borders;
+    borders?.paintGround(canvas, t: t);
     // The decor hills on the floor of a hills area, before the objects and
     // the people (docs/ArtStyle.md 22).
     if (art != null) paintDecorHills(canvas, _hills, g, art!);
@@ -1214,13 +1158,18 @@ class _GridPainter extends CustomPainter {
     paintWeatherFloors(canvas, _weather, t, _open, _rectAt, cell);
     paintGlints(canvas, t, _on('ice'), _rectAt, cell);
     if (drawn) _reflections(canvas, board, t);
-    // The thin dark grey lines between the squares, over every tile.
-    for (final x in c.cells) {
-      if (x.grid != gridIndex) continue;
-      canvas.drawRect(
-        g.rectOf(x.row, x.col).shift(carBob[x.area] ?? Offset.zero),
-        thin,
-      );
+    // The thin dark grey lines between the squares, over every tile; with
+    // the borders, a light line between two dark ones, on the floor only.
+    if (borders != null) {
+      borders.paintGridLines(canvas, dpr);
+    } else {
+      for (final x in c.cells) {
+        if (x.grid != gridIndex) continue;
+        canvas.drawRect(
+          g.rectOf(x.row, x.col).shift(carBob[x.area] ?? Offset.zero),
+          thin,
+        );
+      }
     }
     // The thick walls, over the grid lines. A wall between a bobbing car
     // and the still outdoors goes with the car. The walls down the board
@@ -1228,8 +1177,18 @@ class _GridPainter extends CustomPainter {
     // board with the objects ([wallsAcross]): over those of the row above
     // it, under those of the row below it.
     final across = <int, List<void Function()>>{};
+    // With the borders, their walls and low edges by line instead
+    // (docs/Borders.md), and no dark line.
+    if (borders != null) {
+      for (final MapEntry(key: line, value: draws)
+          in borders.byLine().entries) {
+        across[line] = <void Function()>[
+          for (final draw in draws) () => draw(canvas),
+        ];
+      }
+    }
     for (final x in c.cells) {
-      if (x.grid != gridIndex) continue;
+      if (x.grid != gridIndex || borders != null) continue;
       final rect = g.rectOf(x.row, x.col);
       final by = carBob[x.area];
       for (final side in Side.values) {
@@ -1264,6 +1223,12 @@ class _GridPainter extends CustomPainter {
         nextLine++;
       }
     }
+
+    // The cars' shells and the couplers, under the objects inside them and
+    // the people (owner, 2026-12-13, input/train_inside.png: "The objects
+    // inside of the train should be drawn on top of the train. Currently
+    // chairs appear behind the train outer shell"; over both until then).
+    _station?.paintShells(canvas, g.rectOf, cell, shift: carBob);
 
     // The shadows of every standing object, one layer over the floors and
     // walls and under every object (docs/ArtStyle.md 10), once drawn.
@@ -1397,7 +1362,20 @@ class _GridPainter extends CustomPainter {
     // chin; docs/ArtStyle.md 9, the heads last). Under the names (owner,
     // 2026-12-10: "The area label should appear on top of the windows").
     // Over the people from 2026-12-02 until 2026-12-12.
-    _openings(canvas, carBob);
+    paintOpenings(
+      canvas,
+      session.c,
+      gridIndex,
+      g,
+      art,
+      _things.period,
+      wallShare: wallShare,
+      seatWindows: _seatWindows,
+      borders: _borders,
+      station: _station,
+      image: _image,
+      carBob: carBob,
+    );
 
     // Where the glass is, if it is: over the find of a solved board, else
     // over the last square while it pops in or out.
@@ -1530,9 +1508,6 @@ class _GridPainter extends CustomPainter {
         paintDust(canvas, square, cell, drop.dust);
       }
     }
-
-    // The cars' shells over the people inside them, and the couplers.
-    _station?.paintShells(canvas, g.rectOf, cell, shift: carBob);
 
     // Rain or snow over the areas in the open, over the objects and the
     // heads, under the player's marks (docs/ArtStyle.md 11). The crosses

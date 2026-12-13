@@ -21,4 +21,4 @@ status: draft
 sources: "prompt: material; seen: shows, issues; code: assembly and seams"
 ---
 
-The train car partition, mahogany panelling, sliding door wall class of docs/drafts/Borders.md, piece `window`. a window opening with a low sill; the opening above the sill is an empty (transparent) gap. Light from the upper left, no dark outline (segmentation mode). Seams checked 4 long with Pillow (raw/seam_walls.png, raw/seam_strips_a.png, raw/seam_strips_b.png).
+The train car partition, mahogany panelling, sliding door wall class of docs/Borders.md, piece `window`. a window opening with a low sill; the opening above the sill is an empty (transparent) gap. Light from the upper left, no dark outline (segmentation mode). Seams checked 4 long with Pillow (raw/seam_walls.png, raw/seam_strips_a.png, raw/seam_strips_b.png).

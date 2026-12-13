@@ -156,8 +156,11 @@ void main() {
     final size = tester.getSize(gridFinder);
     // Twice the size, about the window's top-left corner, as two fingers
     // would leave it.
-    tester.state<ZoomViewState>(find.byType(ZoomView)).controller.value =
-        Matrix4.identity()..scaleByDouble(2, 2, 1, 1);
+    tester
+        .state<ZoomViewState>(find.byType(ZoomView))
+        .controller
+        .value = Matrix4.identity()
+      ..scaleByDouble(2, 2, 1, 1);
     await tester.pump();
     final words = tester
         .widgetList<ClueText>(find.byType(ClueText))
@@ -190,6 +193,55 @@ void main() {
       expect(got[i].topLeft, within(distance: 0.01, from: r.topLeft));
       expect(got[i].bottomRight, within(distance: 0.01, from: r.bottomRight));
     }
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('APP-UX-004 a long press on a door or a window lights it while '
+      'its card is up (owner, 2026-12-13, 12.jpeg): one hole along its '
+      'side, as long as its opening', (tester) async {
+    tester.view.physicalSize = const Size(411, 914);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    // A case with a window on a square with no object.
+    late String text;
+    late CaseDef c;
+    late int cell;
+    Opening? window;
+    for (final t in casePacks['easy']!) {
+      final d = parseCase(t);
+      for (final o in d.openings) {
+        if (o.isDoor || d.cells[o.cell].kind >= 0 || d.grids.length > 1) {
+          continue;
+        }
+        if (openingOfLongPress(d, o.cell) != o) continue;
+        (text, c, cell, window) = (t, d, o.cell, o);
+        break;
+      }
+      if (window != null) break;
+    }
+    expect(window, isNotNull);
+    expect(openingLinkAt(c, cell), 'window');
+    await tester.pumpWidget(
+      MaterialApp(home: CaseScreen(pack: <String>[text], index: 0)),
+    );
+    await tester.pumpAndSettle();
+    expect(_spotlight, findsNothing);
+    _grid(tester).onLongPressCell!(cell);
+    await tester.pumpAndSettle();
+    expect(find.byType(BottomSheet), findsOneWidget);
+    final spot = tester.widget<ObjectSpotlight>(_spotlight);
+    expect(spot.lit, isEmpty);
+    final holes = spot.holes();
+    expect(holes, hasLength(1));
+    final side = gridOnScreen(tester, c, 0).$1.cell;
+    final across = window!.side == Side.north || window.side == Side.south;
+    final long = across ? holes.single.width : holes.single.height;
+    final deep = across ? holes.single.height : holes.single.width;
+    expect(long, closeTo(side * 24 / 64, 0.5));
+    expect(deep, closeTo(side / 3, 0.5));
+    Navigator.of(tester.element(find.byType(BottomSheet))).pop();
+    await tester.pumpAndSettle();
+    expect(_spotlight, findsNothing);
     expect(tester.takeException(), isNull);
   });
 }

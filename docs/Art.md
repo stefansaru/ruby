@@ -5580,3 +5580,34 @@ check_art.py: no failure (`output/pixellab/check_ski_resort.json`); the pylon's 
 is drawn by code (docs/features/BoardLife.md 16). The one-square ski lift's drawings
 (`objects/ski_lift*.png`) stay in `assets/art`, used by no place. Status: drafts for the owner's
 look (stage 8); board pictures in `output/scratch/more77/`.
+
+## 21. The border pieces in the game (2026-12-13; DRAFTS, branch `bravo-borders`, awaiting the owner on the phone)
+
+The walls, low edges and their doors and windows of docs/Borders.md (APP-UX-043). The PixelLab
+drafts in `sprites/pixellab/borders/` (185, each with its .md; 10 wall materials x 8 pieces, 26 low
+edges x 4) stay as drawn; `tool/pixellab/fix_borders.py` makes the 153 pieces the board lays in
+`assets/art/borders/`, with Pillow only (no generation spent), fixing the faults the owner named on
+2026-12-12 ("strips too tall, castle openings too wide, railings without posts") and the faces of 34
+to 37 px against the rule's 34:
+
+- per material (`brick`, `car`, `castle`, `cave`, `glass`, `house`, `log`, `plank`, `ship`,
+  `stone`): `_face`, `_face_window`, `_face_door` (64 x 39: the 5 px cap and the 34 px face),
+  `_door_leaf` (the closed door alone), `_face_jamb`, `_lip`, `_lip_window`, `_lip_door`,
+  `_lip_jamb` (18 px), `_cap` (8 x 64); the castle's `_face_window_shuttered`;
+- per low edge: `_row` (at most 16 px tall) and `_col` (at most 16 px wide); posts every square on
+  `wood_railing` and `iron_railing`;
+- the edges of every cap and the top of every face and lip in the material's darkest step.
+
+Not used: the drafts' corner, T-join and end pieces (the caps overlap where walls meet). The soft
+edges between grounds are not pieces: the code mirrors the giver's floor (R1). Pictures before and
+after for every place: `output/scratch/more68/` (`sheet.png`, `sheet_<mode>.png`, `pairs/`). Draft
+art until the owner has seen it on the phone; fixing a piece is editing the script, not the PNG.
+
+Round 4 (2026-12-13, the owner's findings 12 to 16; docs/Borders.md 9): `door_<kind>` (56 x 24,
+ten kinds) by `tool/pixellab/draw_doors.py` and `<strip>_round_out`, `_round_in` (20 x 20, twelve
+strips) by `tool/pixellab/round_corners.py`, both Pillow; the noses heading up and down
+(`wide/train_nose_n`, `_s` in today's look, vintage and storybook, 128 x 64, two squares wide) cut
+by `tool/pixellab/wide_noses.py` from PixelLab drafts (`sprites/pixellab/raw/train_nose_wide_*`,
+30 generations). The checker (stage 5) flags all of them on `canvas` (it expects square objects)
+and the noses on `background` (the body is cut at the nose's line on purpose): triaged as by
+design (stage 7).

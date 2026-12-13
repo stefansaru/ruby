@@ -8,7 +8,8 @@
 //   sizes (APP-GAM-015);
 // - a disc is in the middle of its square within 0.5 px (APP-GAM-015);
 // - the ink of the numbers round a grid is the same distance from the
-//   border on all four sides within 1 px, at two sizes (APP-UX-010);
+//   border under and left of the grid within 1 px, none over it or on its
+//   right (2026-12-13), at two sizes (APP-UX-010);
 // - the game's crosses are in the colour of the walls (APP-GAM-015).
 import 'dart:typed_data';
 import 'dart:ui' as ui;
@@ -182,8 +183,10 @@ void main() {
   });
 
   testWidgets('APP-GAM-015 APP-UX-010 a disc stands in the middle of its '
-      'square, and the numbers round a grid are the same distance from its '
-      'border on all four sides, at two sizes', (tester) async {
+      'square, and the numbers under and left of a grid are the same distance '
+      'from its border, none over it or on its right, at two sizes', (
+    tester,
+  ) async {
     await loadGameFonts(tester);
     Progress.init(MemoryStore());
     Art.loaded.value = null;
@@ -340,7 +343,6 @@ void main() {
           cell * 0.5,
           m * 2,
         );
-        final top = gapOf(across, down: true, forward: true);
         final bottom = gapOf(
           across.shift(Offset(0, size.height - 2 * m)),
           down: true,
@@ -348,12 +350,34 @@ void main() {
         );
         final row = Rect.fromLTWH(0, m + (k + 0.25) * cell, m * 2, cell * 0.5);
         final left = gapOf(row, down: false, forward: true);
-        final right = gapOf(
-          row.shift(Offset(size.width - 2 * m, 0)),
-          down: false,
-          forward: false,
+        // None over the grid or on its right since 2026-12-13 (owner: "we
+        // can hide the grid numbers on the top and on the right"): the
+        // outer half of those margins has no ink.
+        Rect scaled(Rect r) => Rect.fromLTRB(
+          r.left * scale,
+          r.top * scale,
+          r.right * scale,
+          r.bottom * scale,
         );
-        final gaps = <double>[top, bottom, left, right];
+        expect(
+          pixels.box(
+            _dark,
+            scaled(Rect.fromLTWH(across.left, 0, across.width, m / 2)),
+          ),
+          isNull,
+          reason: 'width $width: a number over column ${k + 1}',
+        );
+        expect(
+          pixels.box(
+            _dark,
+            scaled(
+              Rect.fromLTWH(size.width - m / 2, row.top, m / 2, row.height),
+            ),
+          ),
+          isNull,
+          reason: 'width $width: a number right of row ${k + 1}',
+        );
+        final gaps = <double>[bottom, left];
         final most = gaps.reduce((double a, double b) => a > b ? a : b);
         final least = gaps.reduce((double a, double b) => a < b ? a : b);
         expect(

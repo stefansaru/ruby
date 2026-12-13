@@ -21,4 +21,4 @@ status: draft
 sources: "prompt: material; seen: shows, issues; code: assembly and seams"
 ---
 
-The stacked round logs wall class of docs/drafts/Borders.md, piece `inner_corner`. a cap coming down from above meets the top of a wall running right; assembled by code. Light from the upper left, no dark outline (segmentation mode). Seams checked 4 long with Pillow (raw/seam_walls.png, raw/seam_strips_a.png, raw/seam_strips_b.png).
+The stacked round logs wall class of docs/Borders.md, piece `inner_corner`. a cap coming down from above meets the top of a wall running right; assembled by code. Light from the upper left, no dark outline (segmentation mode). Seams checked 4 long with Pillow (raw/seam_walls.png, raw/seam_strips_a.png, raw/seam_strips_b.png).

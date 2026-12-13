@@ -132,6 +132,12 @@ void main() {
           expect(windows[a] ?? 0, 0, reason: '${c.id}: a window in a cave');
           continue;
         }
+        // A station's engine has none either (GEN-104, 2026-12-13).
+        if (findSetting(c.setting)?.layout case StationLayout(:final engine)
+            when c.areas[a].name == engine) {
+          expect(windows[a] ?? 0, 0, reason: '${c.id}: a window in an engine');
+          continue;
+        }
         final pieces = walls[a]?.length ?? 0;
         final free =
             walls[a]?.where((p) => !doorPieces.contains(p)).length ?? 0;

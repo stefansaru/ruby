@@ -295,6 +295,29 @@ class BoardGround {
     );
   }
 
+  /// The squares' box of this grid.
+  late final Rect board = g
+      .rectOf(0, 0)
+      .expandToInclude(
+        g.rectOf(c.grids[gridIndex].rows - 1, c.grids[gridIndex].cols - 1),
+      );
+
+  /// The whole floor of square [index], painted by code or drawn, wherever
+  /// the canvas has been moved to (docs/Borders.md: under a wall's
+  /// see-through face the floor of the area behind, R4; a soft edge's
+  /// fringe, the giver's ground mirrored, R1).
+  void floorOfSquare(Canvas canvas, int index) {
+    final x = c.cells[index];
+    floorSquare(canvas, x);
+    final image = painted?.image;
+    if (image == null || !codePaints(floors[x.area], c.setting)) return;
+    canvas
+      ..save()
+      ..clipRect(g.rectOf(x.row, x.col))
+      ..drawImageRect(image, Offset.zero & painted!.size, board, _picture)
+      ..restore();
+  }
+
   /// The floor of square [x]: nothing where the floor is painted by code
   /// ([painted]); else its drawing, mirrored by its row and column so that
   /// no square repeats its neighbour ([stitchFlips]); a colour per area

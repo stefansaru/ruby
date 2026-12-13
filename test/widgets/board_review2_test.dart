@@ -16,6 +16,7 @@ import 'package:ruby/engine/session.dart';
 import 'package:ruby/widgets/art.dart';
 import 'package:ruby/widgets/board_life.dart';
 import 'package:ruby/widgets/board_objects.dart';
+import 'package:ruby/widgets/border_paint.dart';
 import 'package:ruby/widgets/case_grid.dart';
 import 'package:ruby/widgets/floor_paint.dart';
 import 'package:ruby/widgets/life_frames.dart';
@@ -88,6 +89,10 @@ solution A=1:1:3 B=1:3:2 D=1:2:1
 ''';
 
 void main() {
+  // The old look, one dark line on every area border: what these tests
+  // read (the borders of docs/Borders.md are border_paint_test's).
+  setUp(() => drawnBorders = false);
+  tearDown(() => drawnBorders = true);
   test('APP-UX-038 a wave is born small, grows, travels one way a few '
       'pixels and shrinks and fades at the end of its travel, never turning '
       'back; then it is born again elsewhere, the waves out of step', () {

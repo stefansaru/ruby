@@ -87,7 +87,7 @@ is (to check by eye). Squares: 1, 2 (a line), 3 (a line), L (three round a corne
 person can be on it; "blk" = it blocks. The must kinds are in **bold**. "Long" counts the kinds of
 two squares or more and the corners an area lists; where the research removed a long kind and no
 sourced one replaces it, the area says "a third to find" (section 13.1). Floors are those of
-`assets/art/floors/` unless marked NEW. Border classes are those of `docs/drafts/Borders.md`
+`assets/art/floors/` unless marked NEW. Border classes are those of `docs/Borders.md`
 section 2 unless marked NEW.
 
 **New floors** (R5 of Borders.md: no big square tiles): **flagstones** (small irregular grey
@@ -1661,7 +1661,7 @@ kind about 20, a head about 2. The research added about 36 new kinds and removed
 | **With one round of redraws after review (~40%)** | | **~4,300** |
 
 Against the ~6,000 generations left this fits, leaving about 1,700; with the borders work of
-`docs/drafts/Borders.md` (670 to 1,150) on the same pool, about 550 to 1,000. Cheaper: the Vintage
+`docs/Borders.md` (670 to 1,150) on the same pool, about 550 to 1,000. Cheaper: the Vintage
 strips kept (-60), Stone Age first among the extras (the cheapest), the optional kinds (reindeer,
 the Liner's lounge) left out. Dearer: a second redraw round on the heads (+200).
 

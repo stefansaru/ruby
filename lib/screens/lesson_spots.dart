@@ -4,6 +4,7 @@ import '../engine/lesson.dart';
 import '../engine/model.dart';
 import '../engine/wording.dart';
 import '../theme/faces.dart';
+import '../widgets/border_paint.dart' show openingSpot;
 import '../widgets/case_grid.dart';
 import 'lesson_focus.dart';
 
@@ -93,6 +94,39 @@ class LessonSpots {
       if (rect != null) out.add(rect);
     }
     return out;
+  }
+
+  /// The holes of `ObjectSpotlight`: the squares [lit] and the door or
+  /// window [opening] on the screen, at any zoom, each cut to the window the
+  /// grids are seen through ([zoomKey]'s box), so that a square zoomed out
+  /// of sight opens no hole over the cards (owner, 2026-12-05, problem 107;
+  /// APP-UX-004).
+  List<Rect> objectHoles(Set<int> lit, Opening? opening, GlobalKey zoomKey) {
+    final all = <Rect>[
+      ...cellRects(lit.toList()),
+      if (opening != null) ...openingRects(opening),
+    ];
+    final box = zoomKey.currentContext?.findRenderObject();
+    final window = box is RenderBox && box.hasSize
+        ? onScreen(box, Offset.zero & box.size)
+        : null;
+    return clipRects(all, window);
+  }
+
+  /// Where door or window [o] is on the screen: a band along its side of its
+  /// square, as wide as its opening ([openingSpot]).
+  List<Rect> openingRects(Opening o) {
+    final c = caseOf();
+    final at = c.cells[o.cell];
+    final box = gridKeys[at.grid].currentContext?.findRenderObject();
+    if (box is! RenderBox || !box.hasSize) return const <Rect>[];
+    final square = GridGeometry(
+      c.grids[at.grid],
+      box.size,
+      numbers: numbers(),
+    ).rectOf(at.row, at.col);
+    final rect = onScreen(box, openingSpot(square, o.side, door: o.isDoor));
+    return rect == null ? const <Rect>[] : <Rect>[rect];
   }
 
   /// Where the lamp and Start again are, in the top bar: what is lit there

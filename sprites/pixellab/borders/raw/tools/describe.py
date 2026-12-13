@@ -79,7 +79,7 @@ for cls, rep in walls.items():
             'source': json.dumps(src), 'contains_other_kinds': [], 'issues': issues, 'status': 'draft',
             'sources': json.dumps('prompt: material; seen: shows, issues; code: assembly and seams'),
         }
-        body = (f'\nThe {rep["label"]} wall class of docs/drafts/Borders.md, piece `{p}`. {text.format(cap=rep["cap"])}. '
+        body = (f'\nThe {rep["label"]} wall class of docs/Borders.md, piece `{p}`. {text.format(cap=rep["cap"])}. '
                 f'Light from the upper left, no dark outline (segmentation mode). Seams {SEAM_NOTE}.\n')
         open(f[:-4] + '.md', 'w', encoding='utf-8').write(fm(d) + '\n' + body); n += 1
 
@@ -119,7 +119,7 @@ for name, rep in strips.items():
             'contains_other_kinds': [], 'issues': issues, 'status': 'draft',
             'sources': json.dumps('prompt: material; seen: shows, issues; code: crop and seams'),
         }
-        body = (f'\nThe {rep["label"]} strip of docs/drafts/Borders.md 5.2, piece `{p}`: {text}. '
+        body = (f'\nThe {rep["label"]} strip of docs/Borders.md 5.2, piece `{p}`: {text}. '
                 f'Transparent background, bold dark outline, light from the upper left.'
                 + (f' Seams {SEAM_NOTE}.' if seam == 'yes' else '') + '\n')
         open(f[:-4] + '.md', 'w', encoding='utf-8').write(fm(d) + '\n' + body); n += 1

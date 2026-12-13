@@ -2197,6 +2197,90 @@ in docs/History.md). Every item named here says what is left.
     counter (two tills, two bells), a long thing at a room's top stops under the wall on every
     square once one is kept clear. Eight questions for the owner (multiple choice) in
     `output/audit_2026-12-13/report.md`; docs/Art.md 17, DoneLog. To see on the phone.
+  - [x] **Done 2026-12-13 (worktree agent), on branch `bravo-borders`; to judge on the phone, then merge or not.** The walls and borders code (owner, bravo plan; worktree agent, 2026-12-13, branch
+    `bravo-borders`, not merged until the owner judges it on his phone):** the pieces of
+    `sprites/pixellab/borders/` fixed (low edges at most 16 px, wall faces 34 px, posts on the
+    railings, the castle openings); a pure borders planner (every edge between two areas
+    decided by the two areas' classes: walls, low edges, soft blends, the same-ground shade;
+    nothing on the outer edge; doors and windows from the case) and a painter at 64 art px a
+    square in the board's order, behind a switch that keeps the old look; tests; pictures of
+    every place in the three modes in output/scratch/more68/; docs (Borders.md out of drafts,
+    requirements, Art.md, DoneLog); a release APK of the branch.
+    Built as asked (docs/Borders.md 0, APP-UX-043, docs/Art.md 20); questions Q5 to Q8 in
+    docs/Borders.md 8 (side walls thin, faces pale, doors on the outline, the extras not drawn).
+- **Filters and Recent (owner, same night):** "Add a filter in each window of the mode (detective
+  mode, cat mode, christmas mode) that shows a filter icon in the same style as the rest of our UI.
+  Please allow filtering by location, difficulty and size. Add a button "Hide grids" that hides
+  (default, currently) the maps. The interface of the modes should be similar to the one with the
+  book. The book page should also have a filter, and allow you to filter by book, edition,
+  difficulty, location similar to how you filter in the modes. ... Perform exploratory testing on
+  this bit too. Ensure it's specified implemented and tested. Also add a history / last played
+  mode at the beginning before the detective mode, that shows you a list of the last played 200
+  games." Answers: the door is named "Recent" (History is the historical mode), first on the main
+  page, the last 200 cases played in any mode, newest first; a pixel filter icon on the bar opens a
+  bottom sheet with chips per field (multi-select) and Clear, a dot on the icon while a filter is
+  on; the level tabs stay in the modes, the filter inside each tab offers location and size (the
+  book page: book, edition, difficulty, location); "Hide grids" on by default; grids shown = a
+  small board picture beside each case's name, as on the book page (solved ones solved).
+- **"Behind" (owner, 2026-12-12 22:18, input/behind_1-3.png):** "it's unclear what "behind the
+  counter" means because the objects on the counter are facing the opposite way. When placing the
+  character behind the counter ... the image of the counter object seems to change in brightness.
+  When pushing on the "behind" keyword, the explanation lacks a proper image." Ruled: keep
+  "behind" (GEN-099 unchanged) and fix all three: the staff counters redrawn with their props
+  facing away from the camera (the till's back; the card reader on the near edge) or a clear
+  staff side; the brightness change of a counter under a placed person (a bug); the glossary card
+  "Behind" gets a drawn picture (a counter with a head behind it, ticks on its squares) instead of
+  text labels.
+- Owner 2026-12-12 (input/8-11.jpeg), the art and board parts (the full entry, with 8 and the
+  others, is on main):
+  - 9: Hills: decor hills drawn on the floor (not clue objects) in three sizes, 1 square, 2
+    across, 2 down, spread over the area by code, a few variants per place; no cactus on a beach.
+  - 10: the bicycle drawn about 10% of a square up from the square's bottom edge.
+  - 11: redraw the rowboat: it reads as 2x2; the oars close to its sides, within its two squares.
+
+  - [x] **Done 2026-12-12 (worktree agent), 9, 10, 11:** decor hills (sand with beach grass on
+    the beach's Hills and the desert's High Dunes, snow on the Sledge Hill; 1 x 1, 2 across, 2
+    down, a few variants each) spread over a hills area's free squares from the case id, drawn
+    on the floor before objects and heads (`board_decor.dart`); the dune object redrawn
+    without its cactus (kept as the clue object, taller and golden); the bicycle a tenth of a
+    square up (`kindLift`); the rowing boat redrawn with its oars inside, one row of two
+    squares. `test/widgets/decor_hills_test.dart`; docs/ArtStyle.md 22, docs/Art.md 13,
+    DoneLog; pictures in output/scratch/more61/. To see on the phone.
+  - [x] **Done 2026-12-12 (worktree agent), the owner's answers on the wording:** the English
+    prepositions, "Parcels Office", the object "stairs" (the id stays "steps"), en-US
+    "cafeteria counter", "People can be on it." in every language, "Statement:", "Column 4
+    downstairs" (and the Romanian grids with no "grila"), the joined Christmas rule (and the
+    German lists), no "N characters" in the case list (APP-UX-017), "In / on / at" in every
+    language, and the proposed fixes of es, ro, de, it, fr and pt-PT. ChatGPT and Gemini
+    agreed on de "am Teich / am See" and pt-PT "no Cais 2" (applied), not on pl "pan / pani"
+    (kept). Not applied: es "1 persona más" and ro "nicio altă pisică" (each would change what
+    the statement says). `test/lang/audit_answers_test.dart`; docs/features/Translation.md,
+    "The owner's answers on the gameplay audit".
+  - [x] **Done 2026-12-12, night (worktree agent):** the till and the screen seen from their
+    backs on the staff counters (`tops/cash_register_back`, `tops/screen_back`), the shop
+    counters' registers and the coffee bars' machines turned (PixelLab), the till counters'
+    drawings laid from their blanks (docs/Art.md 15); the brightness bug (the counter's front
+    redrawn over the head missed the room's shade; fixed, `behind_shade_test.dart`); the card
+    "Behind" draws the counter with Anna's head behind it (`behind_card_test.dart`). Pictures in
+    output/scratch/more65/. To see on the phone.
+  - [x] **Done 2026-12-12 (worktree agent), 8, 10 and the next person:** the water rule covers
+    every object that holds water (`KindSpec.holdsWater`, `waterObjectKinds`; GEN-101): the card
+    line "Cats don't get in: it holds water." in every language, the word "water" lights the
+    water, the ducks in it and the objects that hold water, the bath lines gone; one sitting line
+    "Cats can sit on every object except the planter and the bicycle." (GEN-102; the raft clause
+    of the water line kept); after a placement the person with one square left on the board is
+    selected (APP-GAM-019; from the board alone that is when one square is left, the first
+    waiting). Packs made again: no case changed. docs/process/DoneLog.md; pictures
+    output/scratch/more60/. Not done here: 9 (hills), 11 (rowboat), the bicycle's lift, the
+    phone install.
+  - [x] **Done 2026-12-12 (worktree agent):** the filter icon (an agent-drawn funnel) and sheet
+    on each mode's list (Location, Size, "Hide grids", Clear, the dot, remembered per mode),
+    the board pictures with "Hide grids" off, the Book page's filter (Book, Edition,
+    Difficulty, Location, listing the printed cases), the Recent door first (last 200 played,
+    a piece placed, lessons left out); APP-UX-040 to APP-UX-042; exploratory pass on the
+    emulator in English, Romanian and Polish, upright and on its side
+    (`output/scratch/more64/`). Waiting: the owner's word on the twelve new English strings
+    and the icon; native readers (TODO 142); the phone.
   - [x] **Done 2026-12-13, night (worktree agent, branch
     `worktree-agent-abfe8194c1b4d376d`, not merged), stage 4:** docs, requirements, tests and
     coverage in sync with the code; TODO.md's duplicate block of input/8-11 folded into its
@@ -2321,6 +2405,17 @@ in docs/History.md). Every item named here says what is left.
     sheet after pressing it revised (it repeats itself): a table "Book": Title (Ruby Detective
     Sudoku), volume, edition, case, page, app code; a table "App": mode (e.g. Detective),
     difficulty, case; then "Find out more on our website" and the button.
+  - [x] **Done 2026-12-13 (worktree agent), 12 to 16 on branch `bravo-borders` (not merged; to
+    judge on the phone, output/apk/walls_branch_r2.apk):** inner walls 30% centred at 50%, outer
+    45%; open doors plain gaps as wide as the opening, closed doors one kind per place (Pillow);
+    windows cut to their sill, the sides to the wall's top; rounded corners (20 px) on the solid
+    low edges; the spilled ground in its own shade and a breathing foam line; a long press lights
+    a door or window; the wardrobe turns its back to the wall (it was missing from the backed
+    tables); the train's 2-wide noses (PixelLab, 30 generations), the separators (a room beside a
+    car keeps its wall, the stone warm), the car floor opaque, no engine window (GEN-103, packs
+    made again) and the engine lit as by four; grid lines with more contrast. docs/Borders.md 9,
+    DoneLog; pictures output/scratch/more72/. Choices to confirm: fences and railings keep square
+    corners; the storybook nose heading up is today's red one.
 - Owner 2026-12-13 late morning: the new words for filters, Recent and "Leave the lesson?"
   approved as written; Q4 one of each item per counter (no two teapots); started cases (a saved
   board, APP-GAM-012) show in the lists "a pulsating hourglass over a question mark" in the place
@@ -2468,6 +2563,13 @@ in docs/History.md). Every item named here says what is left.
   take them out. There should be walls on the edges of the grid." Ruled: the window sunlight
   patches removed; a room at the board's edge gets its outer wall there (with its windows and
   doors), outdoor areas stay open to the edge (multiple choice: rooms only); replaces R6 for rooms.
+  - [x] **Done 2026-12-13 (worktree agent), on branch `bravo-borders` (not merged; to judge on the
+    phone, output/apk/walls_branch_r3.apk):** no sunlight patches anywhere; a room at the board's
+    edge has its outer wall there (cap, 45% face, side caps, the bottom lip; its windows and doors in
+    it, a window there opening on daylight), the outdoors open (R6 amended); heads over the walls,
+    the lip on the bottom edge under its row's objects (in front it cut a quarter off them; a
+    choice to confirm). docs/Borders.md 10, APP-UX-043; planner and painter tests; pictures
+    output/scratch/more79/. Main merged into the branch first.
 - Owner 2026-12-13 13:39 (input/station_chair.png): "The Chair in the station room should look like a station area specific chair": the seat kind in the station's Waiting Room (today the train carriage seat drawing) gets a station drawing (a wooden station bench or linked waiting-room seats), by room: the drawing chosen by the area it stands in, the kind and its rules unchanged.
 - Owner 2026-12-13 (a standing rule): "In principle, the objects design must be representative of the design specific in their compatible destined areas": every kind's drawing is chosen by the area (and place, period, mode) it stands in; a kind shared by several areas has a drawing per area style where they differ (a station bench in a waiting room, a carriage seat in a train car...). Audit every kind that appears in more than one kind of area, list where its drawing does not fit, and draw the missing area variants through docs/ArtPipeline.md; add this rule to ArtPipeline.md (a lesson) and the art spec.
 - Owner 2026-12-13 13:43 (input/solved_on_counter.png): "The painting is not behind the counter, it is on the counter": the solved line (and story/hint sentences about the found object) says the object is ON a staff counter ("found the painting on the checkout counter"); "behind" is only for a person standing on a staff counter's square (GEN-099); every language.
@@ -2488,6 +2590,10 @@ in docs/History.md). Every item named here says what is left.
     changed); `test/gen/staff_counter_test.dart` checks no shipped case puts anyone on one.
     Packs made again: 739 of 3600 cases changed (Very easy 57, Easy 73, Normal 88, Hard 73, Expert 78, Very hard 81, Christmas 289, Cats 0); book cases rewritten.
 - Owner 2026-12-13 13:51 (input/shore_sawtooth.png): the water's edge (the shore against land) is a sawtooth: make it rounded and slightly moving (the breathing foam), and the corners of water areas (e.g. the pond's corner at row 2, col 2) properly rounded, as the low edges' rounded corners.
+  - [x] **Done 2026-12-13 (worktree agent), on branch `bravo-borders` (walls_branch_r3.apk):** the
+    bank in soft scallops that drift (about 9 s a scallop), the foam on the water only, outer
+    corners of the water rounded 20 px, inner corners a quarter disc of bank. docs/Borders.md 10;
+    `border_paint_test`; pictures output/scratch/more79/r2/18_pond_before_vs_after.png.
 - Owner 2026-12-13 13:56 (input/bamboo_raft.png): "Bamboo looks like a raft. Please remake this to show the bamboo bush": the standing bamboo (two squares down a column, drawn as lying canes like a raft) redrawn as an upright clump of bamboo canes with leaves, front-on 3/4, narrow (one column), its lying and other variants checked too; through docs/ArtPipeline.md and check_art.py.
 - Owner 2026-12-13 14:12 (input/train_inside.png): "The objects inside of the train should be
   drawn on top of the train. Currently chairs appear behind the train outer shell." (the car
@@ -2495,6 +2601,11 @@ in docs/History.md). Every item named here says what is left.
   be placed closer to the center of the square and should protrude on the square above or over the
   top edge of the grid on top of the numbers" (the street lamp's base near the square's centre,
   its post rising into the square above, in row 1 over the column numbers, as tall drawings do).
+  - [x] **Done 2026-12-13 (worktree agent), on branch `bravo-borders` (walls_branch_r3.apk):** the
+    shells drawn before the objects (seats and tables over the rim, heads over both); the street
+    lamp, street clock and lantern 0.4 of a square up, rising into the square above and over the
+    numbers in row 1 (the floor lamp left: a question). docs/Borders.md 10,
+    `test/widgets/train_inside_test.dart`; output/scratch/more79/r2/19_train_inside_before_vs_after.png.
   - **Done 2026-12-13 (worktree agent, branch not merged):** the `Resort` plan (GEN-103):
     pylons in one line from the Summit to the Car Park, a pylon every second square, ski chairs
     between; the Piste in the Slope's place along the lift; the Car Park (snowy asphalt); the
@@ -2588,3 +2699,31 @@ in docs/History.md). Every item named here says what is left.
     and footprints; `decorFlatThings` checked by the test (`tool/pixellab/flat_decor.py`, no
     PixelLab). The seagull's look 560 ms a frame (`Critter.stopMs`, 170 for the rest). Pictures
     in output/scratch/more81.
+  - [x] **Done 2026-12-13 (worktree agent), on branch `bravo-borders` (not merged;
+    output/apk/walls_branch_r4.apk):** (1) every tall wall across centred on its line (an outer
+    face 15 of its 29 art px above it, a lip 9 of 18), except on the board's edge and against a
+    car's shell (kept as it is); low edges (fences, bush lines, yard walls) left on their owner's
+    side, a choice; (2) the ladybird and the rat (both drawn facing left) mirrored by heading, every
+    walker checked (the scarab left: it pushes its ball ahead, walking backwards as dung beetles
+    do); (3) no rails between a car's two squares (the engine has no runner to hide them); (4) the
+    stations' stone walls across drawn solid as the lip, centred, with a foot shadow; (5) land/land
+    edges the toothed band of 3 to 8 px again, the water's curves kept. Main merged first (the
+    engine's window renumbered GEN-104; the window seat's window drawn in its wall, B-12 B).
+    docs/Borders.md 11; pictures output/scratch/more80/r2/.
+- Owner 2026-12-13 (input/zorder_bottom.png): a room's bottom wall, the board's bottom edge too, in
+  front of the objects against it; THE z-order written down (floors; soft edges; back walls;
+  objects row by row; front walls; critters; crosses and highlights; heads on top), a test per
+  pair, an audit of every place; side walls vs an object over the column line not decided: a
+  mockup of A (object over the cap) and B (the wall cutting it).
+  - [x] **Done 2026-12-13 (worktree agent), on `bravo-borders`:** the edge's lip in front
+    (`byLine`), its windows open on the room (no daylight pane); docs/Borders.md 12, ArtStyle 9;
+    `border_paint_test` (the sofa's foot behind the lip, inner and on the edge; checked to fail
+    with the old order); audit in output/scratch/more80/audit (no wall over a head; the tabs over
+    heads and the counter fronts over chins left, earlier rulings); mockup
+    output/scratch/more80/side_walls.png (`sideWallsInFront`, off).
+- Owner 2026-12-13 (round 4): "we can hide the grid numbers on the top and on the right, because the
+  top row objects can protrude vertically. The grid can be left where it is today."
+  - [x] **Done 2026-12-13 (worktree agent), its own commit on `bravo-borders` (cherry-pickable):**
+    column numbers under the grid, row numbers on its left, the margins kept (no layout shift);
+    the switch hides all; APP-UX-010, APP-GAM-014; `ink_test`, `tabs_test`.
+- Owner 2026-12-13: "in side_walls.png the walls are somehow doubled. Can't we avoid that somehow?": one wall per boundary: a single wall (one cap) centred on the line between two areas, never one strip per side; at the board's edge one wall, not a wall plus a frame line. Also seen in that picture: the bottom wall shows holes where the car's wheels are (the wall cut around the object): the front wall must be whole.

@@ -14,6 +14,7 @@ import 'package:ruby/engine/case_text.dart';
 import 'package:ruby/engine/model.dart';
 import 'package:ruby/engine/session.dart';
 import 'package:ruby/widgets/art.dart';
+import 'package:ruby/widgets/border_paint.dart';
 import 'package:ruby/widgets/case_grid.dart';
 import 'package:ruby/widgets/term_picture.dart';
 
@@ -83,6 +84,10 @@ Future<void> _pump(WidgetTester tester, CaseDef c) async {
 }
 
 void main() {
+  // The old look, one dark line on every area border: what these tests
+  // read (the borders of docs/Borders.md are border_paint_test's).
+  setUp(() => drawnBorders = false);
+  tearDown(() => drawnBorders = true);
   tearDown(() => Art.loaded.value = null);
 
   test('APP-AST-006 every place has a period; the Christmas places are storybook, the '

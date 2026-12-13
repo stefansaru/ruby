@@ -21,4 +21,4 @@ status: draft
 sources: "prompt: material; seen: shows, issues; code: assembly and seams"
 ---
 
-The rough castle blocks, narrow shuttered opening wall class of docs/drafts/Borders.md, piece `window_shuttered`. a window with its two wooden shutters closed, in the wall. Light from the upper left, no dark outline (segmentation mode). Seams checked 4 long with Pillow (raw/seam_walls.png, raw/seam_strips_a.png, raw/seam_strips_b.png).
+The rough castle blocks, narrow shuttered opening wall class of docs/Borders.md, piece `window_shuttered`. a window with its two wooden shutters closed, in the wall. Light from the upper left, no dark outline (segmentation mode). Seams checked 4 long with Pillow (raw/seam_walls.png, raw/seam_strips_a.png, raw/seam_strips_b.png).

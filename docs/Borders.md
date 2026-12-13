@@ -1,9 +1,12 @@
-# Borders without black lines (DRAFT)
+# Borders without black lines
 
-**Status: draft for the owner, 2026-12-12 (round 2 after the owner's rulings of the same day). Nothing here is built.** It belongs with the PixelLab
-art spec (docs/ArtSpecPixelLab.md, also a draft) and would replace, once approved, the one dark
-line (`boardInk`, 0.09 of a square) that `lib/widgets/case_grid.dart` draws today on every area
-border.
+**Status: the spec, built 2026-12-13 on branch `bravo-borders` (not on main until the owner judges
+it on his phone; owner, bravo plan, 2026-12-12).** Written as a draft on 2026-12-12 (rounds 1 and 2,
+`docs/drafts/` until 2026-12-13), with the owner's rulings built in; section 0 says what was built
+and what differs from the draft. It replaces, while the switch `drawnBorders`
+(`lib/widgets/border_paint.dart`) is on, the one dark line (`boardInk`, 0.09 of a square) that
+`lib/widgets/case_grid.dart` drew on every area border; off, the old look comes back (the tests of
+the old look turn it off). Requirement: APP-UX-043.
 
 *Why:* the owner, 2026-12-12: "let's think of ways to draw borders without using the black lines.
 E.g. for buildings we can use brick, for cabin we can use wood, at the intersection between woods
@@ -42,7 +45,11 @@ Owner's answers of the same day, built in below:
   In A the hedge only separates the pines from the garden and the beach (not around the pines);
   no west or south garden fence, no east edge of the beach, no east or south edge of the lake. A
   room at the edge simply ends; the surroundings continue its ground, dimmed. *Why:* owner; this
-  replaces "each area's own edge" (answer 2 above).
+  replaces "each area's own edge" (answer 2 above). **Amended 2026-12-13 for rooms** (owner, on
+  the walls build r2: "The light parallelograms look weird, I think we should take them out. There
+  should be walls on the edges of the grid"; asked rooms only or every area, he chose rooms only):
+  a room (an indoor area) at the board's edge has its outer wall along that edge, as its other
+  outer walls; the outdoors stays open to the edge as above. Section 10.
 
 Revised mockups: `output/scratch/more54/A_outdoor_r2.png`, `B_town_r2.png` (made by
 `borders_r2.py` in the same folder). B was rearranged so that its buildings have walls facing
@@ -54,6 +61,72 @@ Mockups: `output/scratch/more53/borders_A_outdoor.png`, `borders_B_town.png`,
 borders are hand-drawn stand-ins in the intended style, not art). The counts below come from
 `inventory.dart` and `classify.py` in the same folder, over the 3,600 cases of the shipped packs
 (Detective, Cats, Christmas) on 2026-12-12.
+
+## 0. As built (2026-12-13)
+
+*Why this section:* the owner asked for the borders code in bravo (bravo plan, the night of
+2026-12-12), and for the pieces to be fixed first; what follows is how the code reads this spec,
+and where it chose.
+
+**The owner's answers on round 2** (2026-12-12, TODO "Owner's answers on the round-2 border
+options"), built: Q1 grid lines on the floor only, "a thin light line between two thin dark lines"
+(drawn after the floors and the soft edges, before the walls and objects, which break them; none on
+the outline); Q2 windows "b Opening with a sill", with sunlight on the floor inside; Q3 two areas on
+one ground "b Slightly different shade" (the floor multiplied by a warm grey, two colours over the
+neighbours of one ground, so no marker is drawn on the RISK pairs of section 4); Q4 a one-row room
+kept as is, its objects drawn over the wall behind them (the lip in front still covers their foot).
+
+**The pieces** (`assets/art/borders/`, made by `tool/pixellab/fix_borders.py` from the PixelLab drafts
+in `sprites/pixellab/borders/`, which stay as drawn): every low edge cut to at most 16 px (the rows
+most like their neighbour removed; hedges and bush lines halved and laid twice), every column strip
+to at most 16 px wide; the wall faces 34 px under a 5 px cap (the same rows removed from the plain
+wall, its door and its window so their courses line up; the drafts were 34 to 37); the lip 18 px
+(the cap and the face's foot; with a window, the rows down to its sill; with a closed door, its
+foot); the closed door alone as a leaf drawn solid over the see-through face; the jambs of a gap
+from the end piece; the side caps laid out to 8 px (so a party wall splits 4 + 4); posts every
+square on the wood and iron railings; the castle's openings narrowed to slits (6 px, 10 shuttered).
+The edges of every cap and the top of every face and lip are redrawn in the material's darkest step
+(section 1: "Every border is drawn in its own material's darkest step"), so a wall reads without a
+dark line. The corner, T-join and end pieces are not used: where walls meet, the caps overlap (a
+post was the draft's plan, section 5.1). No PixelLab generation was spent (Pillow only).
+
+**The planner** (`lib/widgets/border_plan.dart`, pure Dart; the classes in `lib/data/borders.dart`,
+ported from the draft's classifier): one decision for every edge of a grid (`BorderKind`): `outer`
+on the outline and beside a missing square of the outdoors (nothing drawn, R6; a room has its
+wall there since 2026-12-13, section 10), `wall` (a room's face, lip or side
+cap; inside the room against anything but a room, on the line between rooms, the cap split between
+two buildings), `car` (the station draws the cars' shells as before, GEN-100), `low` (a strip on its
+owner's side), `blend` (`fringe`, `shore`, `bank` on the lower or wetter side) and `shade` (one
+ground). Doors and windows come from the case's openings; an open door is a gap, a window seat's own
+window is left to the seat (GEN-080).
+
+**The pairs outdoors, as the code reads section 3** (`outdoorRule`): a deck owns a deck edge (an
+iron railing against a roof or a street; the ship's rail between two decks of different floors); a
+yard a low brick wall (a post-and-rail fence on a farm's soil, a snow fence on snow); ice against a
+street or square rink boards; a square bollards against a street, a quay edge against water, a kerb
+otherwise (sett band between two squares of different floors); a platform a station railing (a quay
+edge at water); a roof a gutter; a forest a bush line (snowy on snow) on its side except at water and
+ice; a street a picket fence on the grass, soil or meadow side, a kerb against a path, a quay edge at
+water; then the soft edges: the shore on the water, the snowy bank on the ice, the trodden edge on a
+snowy path, a fringe on the lower ground otherwise. *Choices for the owner:* the street's kerb and
+the stone footing beside walls (section 3's extras) are not drawn; the quay edge stands on the land
+side, not as a shore on the water's.
+
+**The painter** (`lib/widgets/border_paint.dart`) at 64 art px a square: on the floors the
+same-ground shade and the soft edges (the giver's floor mirrored across the line into a ragged band,
+by code from the two floors, R1; the shore a darkened bank and two lines of foam; the snowy bank a
+blue shadow); the new grid lines; then the walls and low edges with the objects (each with its line
+across the board, as `wallsAcross` already drew the dark line: a face before the objects of its row,
+a lip after the objects above it); the face 62% opaque over the floor of the area behind (R4) with a
+two-pixel shadow at its foot; the heads last (the windows' sunlight on the floor, drawn here until
+2026-12-13, is gone: section 10). Doors on the outline (no wall to stand in, R6) and openings on a low edge or a blend keep
+the old door and window drawings; a closed door in a side wall is the old door drawing turned.
+
+**Seen and left** (pictures in `output/scratch/more68/`, the smallest and largest case of every place
+of the three modes, before and after): the walls down the board are thin (8 of 64 px) and can be
+hard to tell on a floor of their own colour (brick on red carpet, stone on a grey platform), and
+the plaster faces are pale; the sunlight is the only mark of a window on the outline (as approved on
+the mockup). See section 8, round 3.
 
 ## 1. The rules every border keeps
 
@@ -81,7 +154,8 @@ borders are hand-drawn stand-ins in the intended style, not art). The counts bel
 - **Grid lines** are the menu's switch (Grid numbers / lines), not part of the borders: off, the
   board shows no line at all; on, one of the styles of Q1 below. The area borders are what the
   material says, not a thicker line.
-- **Walls over objects, people over walls** (R3); **nothing on the outer edge** (R6).
+- **Walls over objects, people over walls** (R3); **nothing on the outer edge for the outdoors, a
+  room's own wall there** (R6 as amended 2026-12-13).
 - Thickness is in **art pixels at 64 a square** (shown at 1x or 2x on a phone, never a fraction).
 
 ## 2. The area classes (27)
@@ -485,3 +559,223 @@ Still open from round 1:
 
 Settled: the soft-edge marker (R1: none); water at the board's edge (R6: nothing, the water
 continues, dimmed).
+
+Round 3 (2026-12-13, after the build; on the phone):
+
+- **Q5 Side walls**: keep the 8 px caps, or draw them wider (10 or 12 px) or with a darker edge, where
+  two rooms of one floor colour meet?
+- **Q6 Faces**: 62% see-through as approved, or more solid (75%) for the pale plaster and stone?
+- **Q7 Doors on the outline**: the old door drawing (as built), or a stretch of the room's own wall
+  with the door in it (against R6)?
+- **Q8** The extras of section 3 not drawn (a kerb on the street's side of a wall, stone footing and
+  foam under a wall at the water, a snow drift on the ice): wanted?
+
+## 9. Round 4: the owner's findings 12 to 16 on the phone (2026-12-13, as built)
+
+The owner saw the walls build on his phone (input/12.jpeg to 17.jpeg, 2026-12-13 about 10:20:
+"please help me specify, clarify, implement and test"), chose among the mockups of
+`output/scratch/more71/` and the branch was changed to his answers the same day. Pictures before
+and after of the five boards of his screenshots (farm house 12 and 13 `easy-053`, train 14
+`easy-043`, forest 15 `easy-039`, campsite 16 `easy-033`, beach 17 `easy-134`) in
+`output/scratch/more72/r2/` (`*_before_vs_after.png`, by `test/widgets/border_r2_shots_test.dart`
+with `RUBY_SHOTS`); every place in `output/scratch/more72/` (`sheet*.png`, `new_*.png`, `pairs/`).
+
+- **Wall heights** (walls_height A: "interior walls 30% of a square, centred on the line, 50%
+  opaque; outer walls 45%"; and on 15.jpeg: "I like the separator height between evergreens and
+  path ... that height for interior walls between rooms; walls between inside and outside a bit
+  taller"): a wall between two rooms is 19 art pixels of 64 (`innerWallArt`), 10 above the line
+  and 9 below, its face at 50% (`innerFaceAlpha`); a wall against the outdoors 29 (`outerWallArt`:
+  the 5 px cap and 24 px of face, the piece's lowest rows), hanging into its room at 62% over the
+  floor behind (R4). The lip at a room's bottom stays 18. The cap's top edge and its foot are a
+  step darker (`_capEdges`), so a wall reads on a floor of its own colour.
+- **Doors** (doors B: "open = a plain gap, closed = a full-width door, a door kind per place
+  (house panel, shop glass, barn plank, castle arched oak, train sliding, ship hatch...)"; 13:
+  "doors as wide as their openings"): the opening is 4 to 60 of a square (`doorFrom`, `doorTo`),
+  an open door a plain gap with no jambs, a closed one the place's door filling it, standing on
+  the wall's foot and cut to its height: `assets/art/borders/door_<kind>.png`, 56 x 24, drawn by
+  `tool/pixellab/draw_doors.py` (Pillow, no generation): panel (plaster), shop (brick), oak (the
+  stations' stone), plank (logs), barn (planks), glass (the greenhouse), hatch (ship), cave,
+  castle (arched, in a stone surround), sliding (cars; `doorKindOf`). In a wall down the board a
+  closed door is seen from above: the door's colours across the cap, its two leaves meeting.
+  Doors on the outline (Q7) keep the old drawing.
+- **Windows** (windows A, "sill and lower sides, as in 13, but the vertical wall should end where
+  the lateral sides end"): a window's opening is 20 to 44 of a square; in it the wall is cut away
+  from its top down to the sill (7 px over the wall's foot), the floor behind seen through, the
+  two sides 2 px wide rising from the sill to the wall's top, the sill a pixel wider each side
+  (`_windowFrame`; white in plaster, brick, stone and glass, wood in logs, planks, rock and the
+  castle, steel on a ship). The same in a lip, with the ground beyond. The sunlight on the floor
+  stayed (Q2 b) until round 5 (section 10).
+- **Corners** (corners C, "larger rounding (about 20 px) where edges meet, one corner drawing per
+  edge kind rotated/mirrored"; 16: "the edges meeting at inner and outer corners ... should be
+  rounded"): where exactly one low edge across the board and one down it meet at a crossing of
+  the grid lines, of one strip, an outer corner (both in one square) or an inner one (in two
+  squares round a square of the other area) takes `<strip>_round_out` or `_round_in` (20 x 20,
+  `roundArt`), mirrored to its corner; the straight strips are cut where it lies
+  (`BorderPainter.corners`). Made by `tool/pixellab/round_corners.py` from each strip's row piece,
+  bent round a quarter ring whose thickness runs from the row's height to the column's width,
+  nothing drawn on the other area's square. Rounded: the solid strips (bush lines, hedges, low
+  stone and yard walls, kerbs, sett bands, quay, deck and platform edges, gutters,
+  `roundedStrips`). *Choice:* fences, railings, ropes, poles and bollards keep a square corner,
+  where a post reads better than a bent rail.
+- **Spilled ground** (13: "the field's ground spilling onto the pond's tiles must not be
+  darker"; 15: "the path's ground spilling into the lake must be the same shade"; 16: "the
+  field's grass and the grass at the lake's edge the same shade"): the 20% shadow over a shore's
+  bank is gone; a giver a shade apart (Q3) spills its shaded floor.
+- **Foam** (water edges A, "a thin foam line that breathes"; 16: "small calm waves animated
+  along water edges"): the shore's foam line is 1, 2, 3, 2 art pixels in a loop of 2.8 s
+  (`foamAt`, `foamBreath`), 1 on a still board (motion off).
+- **Long press** (12: "a long press on a window or a door highlights it (as objects and areas
+  are)"): its card opens as before and the door or window is seen through the grey, a band a
+  third of a square deep along its side, as long as its opening (`openingOfLongPress` in
+  `lib/engine/glossary.dart`, `openingSpot`, `LessonSpots.openingRects`).
+- **The wardrobe** (13: "the wardrobe at the bottom right faces the wrong way: flip it to stand
+  with its back against the wall"): *why it faced the wrong way:* the general rule exists
+  (APP-UX-016, `nearerWall`: a backed object turns its back to the nearer wall of its area), but
+  the wardrobe was not in its tables: the standing wardrobes, redrawn on 2026-12-11 as side views
+  with the doors at the right, waited for an entry that was never made, so they were drawn as
+  they are. Now `wardrobe` is in `backedKinds` and `wide/wardrobe_v1`, `_v2` are `Back.left`
+  (39 wardrobes of the packs turn).
+- **The train** (14): "Please use 2-wide engines": the noses heading up and down are 118 art
+  pixels wide over the engine's two squares (were 49): PixelLab `create_1_direction_object`, three
+  calls of 10 generations, the chosen candidates cut by `tool/pixellab/wide_noses.py` (the
+  storybook's heading up is today's red nose: its candidate is the engine's face with a wreath
+  that would hang upside down; the noses heading across keep their drawings). "The separator
+  walls between Baggage Room and Platform 1, and Parcels Office and Platform 2 are not visible":
+  a room beside a car now keeps its own wall (the planner gave the edge to the car alone), the
+  stations' dressed stone is drawn warm (`stoneTint`), and the cap edges are darker. "The
+  in-train floor not see-through": the rails no longer show through a car's floor. "The engine
+  room lit as if by two front and two side windows (not drawn)" and "the window at row 1 col 4
+  has no purpose": the generator gave every room indoors its windows (GEN-087) and the engine is
+  one; now no engine has a window (GEN-104) and the board lights it from four (`engineDaylight`
+  in `lib/widgets/grid_light.dart`). The packs were made again. "Platforms on asphalt, not
+  cobbles": done on main the same morning (`floors/stone` redrawn as asphalt).
+- **Grid lines** ("more contrast, the light line a little lighter, the dark lines a little
+  darker"): dark 36% (was 25%), light 40% (was 25%; `gridDark`, `gridLight`).
+
+17 (the book icon) is done on main.
+
+## 10. Round 5 (the walls build r3): no sunlight, rooms walled at the board's edge, the shore rounded, the train's inside, the posts (2026-12-13, as built)
+
+The owner on the walls build r2 (output/apk/walls_branch_r2.apk), 2026-12-13: "The light
+parallelograms look weird, I think we should take them out. There should be walls on the edges of
+the grid." Asked whether every area or rooms only, he chose rooms only (TODO.md, the same day).
+
+- **No sunlight**: the light patches a window cast on the floor of its room (Q2 b) are drawn
+  nowhere (`paintLight`, `sunlight` removed). *Why:* owner, above.
+- **Rooms walled at the edge** (R6 amended): on the outline and beside a missing square a room
+  (any indoor class but a train car, whose shell the station draws) has its outer wall, inside it as
+  every outer wall: the top a cap and a 45% face at 62% over the room's own floor (there is no area
+  behind, R4 has nothing to show), the sides an 8 px cap, the bottom the 18 px lip. Its windows and
+  doors are drawn in it as in the other outer walls (the old door drawing on the outline, Q7, is
+  gone for rooms); through a window there the board's daylight is seen (`daylight`, a pale fill),
+  there being no ground beyond. The outdoors stays open to the edge (R6).
+- **Heads and objects at the edge**: the heads are drawn after every wall, so over it (tested on
+  the Hall's top wall in `border_paint_test`). An object stands over the wall behind it (R3): the
+  top face goes before its row's objects, the side caps before theirs. *Choice:* the lip on the
+  board's bottom edge goes with its own row, under the row's objects, not in front of them as an
+  inner lip: nothing stands beyond it to hide, and in front it cut a quarter off every object of the
+  bottom row (a pig, a locker, a car were half hidden in the first pictures).
+- **The shore in soft curves** (owner, 2026-12-13 13:51, input/shore_sawtooth.png, the park's
+  pond `easy-035`: "the water's edge ... is a sawtooth: make it rounded and slightly moving, and
+  the corners of water areas properly rounded, as the low edges' rounded corners"): the bank's
+  depth along a shore is no longer a random walk of a pixel a step but two slow sine waves on the
+  whole line (3 to 8 art pixels, `_shoreDepth`), so it runs on from square to square in scallops,
+  never more than a pixel from its neighbour, drifting one scallop in about 9 s (`shoreDrift`; still
+  on a still board); the breathing foam follows it. Where two shores meet in one water square (an
+  outer corner of the water) the bank turns on a quarter circle of 20 px (`roundArt`, as the low
+  edges), each half in its own giver's ground; where the land's corner pokes into the water (an
+  inner corner) a quarter disc of bank, as deep as the bank, turns round it in the diagonal square.
+  The foam is drawn on the water only, never over a bank (`_shores`).
+- **Inside a train car** (owner, 2026-12-13 14:12, input/train_inside.png, `easy-055`: "The
+  objects inside of the train should be drawn on top of the train. Currently chairs appear behind
+  the train outer shell"): the cars' shells and couplers are drawn before the objects (after the
+  floors, the borders on them and the walls down the board), so a car's seats and tables stand over
+  its rim and the heads over both; until then the shells were drawn over the objects and the
+  people (`test/widgets/train_inside_test.dart`).
+- **The posts** (the same screenshot: "Street lamps should be placed closer to the center of the
+  square and should protrude on the square above or over the top edge of the grid on top of the
+  numbers"): the street lamp, the street clock and the lantern on its post stand 0.4 of a square
+  up from their square's bottom (`postLift` in `kindLift`, `board_objects.dart`), the base about
+  the middle, the post rising into the square above and, in row 1, over the column numbers (the
+  tall-drawing rule). *Choice:* the floor lamp, indoors against its walls, is left standing on its
+  square's bottom (a question for the owner).
+- Pictures: `output/scratch/more79/` (`r2/*_before_vs_after.png`, the boards of the owner's
+  screenshots, the pond (`18_pond`) and the train (`19_train_inside`); `sheet_<mode>_<n>.png` and `pairs/`, every place, before this round and after).
+
+## 11. Round 6 (the walls build r4): walls on their lines, the stations' walls solid, toothed land edges (2026-12-13, as built)
+
+The owner on the pictures of round 5 (`output/scratch/more79/r2`, TODO.md "on walls round 3").
+
+- **Every wall across centred on its line** ("the farm wall at row 4 belongs on the line between
+  rows 3 and 4, overlapping row 3 a little ... not hanging inside the lower room"): an outer face
+  stands 15 of its 29 art pixels above the line (`outerAboveArt`), over the floor of the square
+  above, the rest in its room; the lip 9 of its 18 each side (`lipAboveArt`); the inner wall was
+  already centred. *Exceptions:* on the board's edge a wall stays inside its room (no row beyond),
+  and against a train car it stays inside too, so the car's shell is kept as it is
+  (`_standsInside`). The order rules hold: a wall across is drawn after the objects of the row
+  above (over their feet, R3) and before those of the row below; heads over all. *Choice:* the low
+  edges (fences, hedges, yard walls, kerbs) keep their owner's side: their rounded corners join a
+  row strip and a column strip on one side of the lines.
+- **The stations' walls** ("I wanted to see a wall like the one on the bottom of row 5, between rows
+  4 and 5"): the dressed stone's walls across, between a platform and a room and between two
+  rooms, are drawn solid as the lip (`solidAcrossMaterial`), centred, their foot a step darker
+  with a two-pixel shadow; the walls down the board were already solid caps; the cars untouched.
+- **Toothed land edges** ("use the old sawtooth edge (as the pond had) for the connection lines
+  between land areas"): a fringe between two land grounds is the upper ground's band 3 to 8 art
+  pixels deep, a pixel up or down at each step (the shore's look until round 5); the water keeps
+  its soft drifting curves.
+- **The engine's floor opaque**: the sleepers beside a car's shell are clipped to the car's band,
+  not each square's, so none show down the middle of a car two squares wide
+  (`StationPainter.paintTrack`).
+- **The ladybird** walked backwards: its drawings (and the rat's) face left; `Critter.drawnLeft`
+  mirrors them by heading, and a startled one runs off the way it faces.
+- **Grid numbers** under the grid and on its left only (APP-UX-010), the margins kept.
+- Pictures: `output/scratch/more80/r2/*_before_vs_after.png` (farm, train, pond, forest, camp,
+  beach, train inside).
+
+## 12. THE z-order (owner, 2026-12-13, as built)
+
+The owner on the walls build r4 (input/zorder_bottom.png, a Cats house: the car and the bed of the
+bottom row drawn in front of the wall along the board's bottom edge): "a room's bottom wall,
+including the one along the board's bottom edge, is drawn IN FRONT of the objects standing against
+it", heads on top; and the one order of the board, back to front:
+
+1. the floors (and the water, the rails, the weather on the floors);
+2. the soft edges (fringes, shores, snowy banks) and the grid lines;
+3. the rooms' back walls: the see-through face at the top of each room, and the walls down the
+   board;
+4. the objects, row by row from the top, each over the walls behind it;
+5. the front walls: each room's bottom wall (its lip), the one on the board's bottom edge too;
+6. the critters;
+7. the crosses and what a hint lights;
+8. the heads and their looks, always on top.
+
+*How the code keeps it:* 3 to 5 are interleaved by line (`BorderPainter.byLine`, `wallsAcross` in
+`case_grid.dart`): a wall across on a square's south side goes with the line below its row, so it
+is drawn after that row's objects (in front of them) and before the next row's (behind them); a
+top face goes with its room's row, before its objects. Until 2026-12-13 the lip on the board's
+bottom edge went with its own row, under its objects (round 5's choice, undone). The crosses are
+drawn after the heads but only on empty squares, so none covers a head. *Kept from earlier
+rulings:* the weather (rain, snow) over everything in the open (docs/ArtStyle.md 11), the doors'
+and windows' drawings before the heads, the area names' tabs over all (owner, 2026-12-03, tutorial
+audit A3), the red X of a wrong piece last (APP-GAM-015).
+
+*Not decided:* a side wall against an object whose drawing reaches over the column line (A the
+object over the cap, as today; B the wall cutting it, `sideWallsInFront`, off):
+`output/scratch/more80/side_walls.png` (by `test/widgets/side_walls_mock_test.dart`).
+
+A window in the lip on the board's bottom edge shows what is behind it (the room, the foot of what
+stands against the wall), no longer the pale daylight, which lay over a parked car's wheels once
+the lip came in front.
+
+*The audit* (every place, smallest and largest case, solved: `output/scratch/more80/borders/`,
+`audit/sheet_*.png`): no wall over a head, no object in front of a front wall. Seen and left for the
+owner, as they follow earlier rulings: the area names' tabs over a head where one stands on the
+tab's square (cat-tutorial-011 "Reading Nook", cat-tutorial-003 "Playground", tutorial-007
+"Platform 1", christmas-tutorial-010 "Platform 2"; the tabs over all since 2026-12-03); a counter's
+front over the chin of the head behind it (2026-12-12; the counters lose their standing places
+with the "beside counter" ruling, being done on main).
+
+Tests (`test/widgets/border_paint_test.dart`): floor under soft edge (the shore), back wall under
+object (the sofa over the face behind it), object under front wall (the sofa's foot behind the lip,
+inner and on the edge), wall under head (the Hall's edge wall); `wall_order_test` for the lines.

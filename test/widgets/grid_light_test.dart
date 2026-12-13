@@ -3,6 +3,7 @@
 // "15% dim, shadows indoors only").
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ruby/data/cases.dart';
 import 'package:ruby/data/settings.dart' show lightKinds;
 import 'package:ruby/engine/case_text.dart';
 import 'package:ruby/engine/model.dart';
@@ -293,5 +294,27 @@ void main() {
       ),
       isEmpty,
     );
+  });
+
+  test('GEN-104 a station engine is lit as by two front and two side windows, '
+      'none drawn (owner, 2026-12-13, 14.jpeg)', () {
+    final c = parseCase(
+      casePacks['easy']!.firstWhere((t) => t.startsWith('case easy-043\n')),
+    );
+    final engine = c.areas.indexWhere((a) => a.name == 'Engine');
+    expect(
+      c.openings.where((o) => !o.isDoor && c.cells[o.cell].area == engine),
+      isEmpty,
+    );
+    final light = GridLight.of(c);
+    final lit = GridLight.engineDaylight(c, light.levels);
+    expect(lit, hasLength(4));
+    expect(lit.where((w) => w.$2 == Side.north), hasLength(2));
+    expect(lit.where((w) => w.$2 == Side.west), hasLength(1));
+    expect(lit.where((w) => w.$2 == Side.east), hasLength(1));
+    for (final (squares, _) in lit) {
+      expect(c.cells[squares.single].area, engine);
+      expect(light.daylight.map((d) => d.$1.single), contains(squares.single));
+    }
   });
 }

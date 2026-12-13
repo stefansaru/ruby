@@ -3382,6 +3382,26 @@ TODO 81, APP-GAM-012 (audit A-05; the owner put it in bravo, 2026-12-12):
 - Tests: `test/engine/saved_board_test.dart`, `test/screens/resume_test.dart`; the magnifier
   test starts its second opening from a fresh store (the case would come back placed).
 
+## The walls and borders on the board (2026-12-13, worktree agent, branch `bravo-borders`)
+
+On the owner's bravo plan (the borders code on its own branch, judged on the phone before it goes
+into main). docs/Borders.md moved out of drafts as the spec, with a section 0 "As built" and round
+3 of questions; APP-UX-043.
+
+- The pieces fixed from the PixelLab drafts by `tool/pixellab/fix_borders.py` into
+  `assets/art/borders/` (docs/Art.md 21).
+- `lib/data/borders.dart`: the area classes of docs/Borders.md 2 and the buildings.
+- `lib/widgets/border_plan.dart`: the planner, one decision for every edge (outer, wall, car, low,
+  blend, shade), the owner side, doors and windows from the case.
+- `lib/widgets/border_paint.dart`: the painter at 64 art px a square, in the board's order (the
+  shade apart and the soft edges on the floors, the new grid lines, the walls and low edges with
+  the objects by line, the sunlight over the rooms' shade, the heads last); `drawnBorders` keeps
+  the old look. `case_grid.dart` asks it; `BoardGround.floorOfSquare` draws a square's floor
+  anywhere (R4, the fringes).
+- Tests: `test/widgets/border_plan_test.dart` (every case of the packs), `border_paint_test.dart`
+  (pixels of two boards), `border_shots_test.dart` (pictures with RUBY_SHOTS); six tests of the old
+  look turn the switch off.
+- Pictures: `output/scratch/more68/`.
 ## Docs, requirements, tests and coverage in sync (stage 4; 2026-12-13, night, worktree agent)
 
 - CLAUDE.md's "State" brought from 2026-12-03 to 2026-12-13 (five doors: Recent, the three
@@ -3458,6 +3478,31 @@ TODO 81, APP-GAM-012 (audit A-05; the owner put it in bravo, 2026-12-12):
   German "auf dem Sand" ("im Sand" read as buried); the other languages already read as on it.
 - Pictures: output/scratch/more70/ (tutorial-098, Carl on the surfboard on the Sea, still and
   twelve alive frames; `surfboard_rider_up_level_down.png`).
+
+## Walls round 4: the owner's findings 12 to 16 (2026-12-13, worktree agent, branch `bravo-borders`)
+
+The owner's screenshots of the walls build (input/12-17.jpeg) and his answers on the mockups of
+output/scratch/more71/, built on the branch (docs/Borders.md 9; not merged into main):
+
+- **Walls**: inner walls 30% of a square centred on the line at 50%, outer 45% at 62%, the cap's
+  edges a step darker; a room beside a train car keeps its wall; the stations' stone warm.
+- **Doors**: open a plain gap as wide as the opening; closed a door of the place's kind (ten,
+  Pillow, `tool/pixellab/draw_doors.py`). **Windows**: the wall cut down to the sill, the sides
+  rising to the wall's top.
+- **Corners**: rounded joins (20 px) on the solid low edges, outer and inner
+  (`tool/pixellab/round_corners.py`).
+- **Water**: the spilled ground in its own shade (no shadow over the bank); a breathing foam line.
+- **Long press** on a door or window lights it while its card is up.
+- **Wardrobe**: turns its back to the nearer wall (it was missing from the backed tables).
+- **Train**: 2-wide noses (PixelLab, 30 generations, `tool/pixellab/wide_noses.py`); the car floor
+  opaque; no window on an engine (GEN-103), lit as by four; packs made again (the station cases
+  and the later draws of their tiers; Cats unchanged).
+- **Grid lines** with more contrast.
+- Tests: `border_paint_test` (heights, doors, foam, corners), `border_plan_test` (door pieces, a
+  room beside a car), `object_lit_test` (the long press), `grid_light_test` and
+  `station_plan_test` (GEN-103), `facing_test` (the wardrobe's sweep). Pictures:
+  output/scratch/more72/ (r2/ before and after of the screenshots' boards, the sheets of every
+  place). APK: output/apk/walls_branch_r2.apk.
 
 ## The book icon and its card as tables (2026-12-13, worktree agent)
 
@@ -3619,3 +3664,46 @@ TODO 81, APP-GAM-012 (audit A-05; the owner put it in bravo, 2026-12-12):
 - **Seagull**: its look at 560 ms a frame (`Critter.stopMs`).
 - **Hills**: `floors/dunes` and flat decor only (`decorFlatThings`), by `tool/pixellab/flat_decor.py`;
   no PixelLab generations. Pictures: output/scratch/more81.
+
+## Walls round 5 (the walls build r3): no sunlight, rooms walled at the edge (2026-12-13, worktree agent, branch `bravo-borders`)
+
+The owner on walls_branch_r2.apk: "The light parallelograms look weird, I think we should take them
+out. There should be walls on the edges of the grid." (rooms only). Main merged into the branch
+first (Art.md: the borders section is now 21).
+
+- **No sunlight**: the windows' light patches on the floor removed (`paintLight`, `sunlight`).
+- **Rooms walled at the board's edge** (R6 amended, docs/Borders.md 10): the planner gives a room's
+  outline edges its outer wall (face, side cap, lip; train cars excepted), the painter lays them
+  (a side cap on the west edge, the face over the room's own floor, a window there opening on
+  `daylight`); the outdoors stays open.
+- **At the edge**: heads over the walls; the lip on the bottom edge drawn under its row's objects.
+- **The shore** (owner, 13:51, input/shore_sawtooth.png): soft scallops that drift (two sine waves
+  on the whole line, no sawtooth), the water's outer corners rounded (20 px), its inner corners a
+  quarter disc of bank, the foam never over a bank.
+- **Inside a car** (owner, 14:12, input/train_inside.png): the shells drawn before the objects, so a
+  car's seats and tables stand over its rim, the heads over both. **The posts**: the street lamp,
+  street clock and lantern stand 0.4 of a square up (`postLift`), rising into the square above and
+  over the column numbers in row 1; the floor lamp left as it was (a question).
+- Tests: `border_plan_test` (rooms walled on the outline, the outdoors not), `border_paint_test`
+  (the cap and the top face on the edge, the garden open, a head over the edge wall; the shore's
+  curves, drift and corners); `train_inside_test` (the seat over the rim, the lamp over the
+  numbers). Pictures:
+  output/scratch/more79/. APK: output/apk/walls_branch_r3.apk.
+
+## Walls round 6 (the walls build r4), 2026-12-13, worktree agent, branch `bravo-borders`
+
+Main merged first (the ski resort, the batch of rulings, top spots; the branch's engine-window
+requirement renumbered GEN-104, main's GEN-103 being the ski lift; the window seat's window now
+drawn in its wall as main ruled, B-12 B; packs made again).
+
+- Every wall across centred on its line (outer face 15/29 above, lip 9/18), not on the edge or
+  against a car; the stations' stone walls across solid as the lip with a foot shadow; land/land
+  fringes toothed 3 to 8 px again; no rails down the middle of a car (the engine's floor opaque);
+  the ladybird and the rat face the way they walk (`drawnLeft`). docs/Borders.md 11.
+- Grid numbers under the grid and on its left only, the margins kept (APP-UX-010, its own commit).
+- Tests: `border_paint_test` (the walls straddle their lines), `critters_test` (every walker faces
+  its way), `ink_test`, `tabs_test`. Pictures output/scratch/more80/r2/. APK:
+  output/apk/walls_branch_r4.apk.
+- The z-order (owner, input/zorder_bottom.png): the lip on the board's bottom edge in front of its
+  row's objects, its windows open on the room; THE order in docs/Borders.md 12; the audit of every
+  place (output/scratch/more80/audit); the side walls' mockup A/B (output/scratch/more80/side_walls.png).

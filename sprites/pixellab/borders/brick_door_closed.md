@@ -21,4 +21,4 @@ status: draft
 sources: "prompt: material; seen: shows, issues; code: assembly and seams"
 ---
 
-The terracotta brick in running bond wall class of docs/drafts/Borders.md, piece `door_closed`. a closed door, shut, standing in the wall; the door slice of a PixelLab tile pasted into wall_row so both edges continue the row. Light from the upper left, no dark outline (segmentation mode). Seams checked 4 long with Pillow (raw/seam_walls.png, raw/seam_strips_a.png, raw/seam_strips_b.png).
+The terracotta brick in running bond wall class of docs/Borders.md, piece `door_closed`. a closed door, shut, standing in the wall; the door slice of a PixelLab tile pasted into wall_row so both edges continue the row. Light from the upper left, no dark outline (segmentation mode). Seams checked 4 long with Pillow (raw/seam_walls.png, raw/seam_strips_a.png, raw/seam_strips_b.png).

@@ -14,6 +14,7 @@ import 'package:ruby/engine/model.dart';
 import 'package:ruby/engine/session.dart';
 import 'package:ruby/engine/wording.dart' show Mode;
 import 'package:ruby/widgets/art.dart';
+import 'package:ruby/widgets/border_paint.dart';
 import 'package:ruby/widgets/case_grid.dart';
 
 /// The case of input/7.jpeg (Cats book 1, case 8): a green two-seat sofa
@@ -116,6 +117,10 @@ List<(Symbol, List<dynamic>)> _calls(WidgetTester tester) {
 }
 
 void main() {
+  // The old look, one dark line on every area border: what these tests
+  // read (the borders of docs/Borders.md are border_paint_test's).
+  setUp(() => drawnBorders = false);
+  tearDown(() => drawnBorders = true);
   test('APP-UX-038 a wall across lies on the line under its row or over it; one down '
       'the board on none', () {
     expect(wallLineOf(3, Side.north), 3);

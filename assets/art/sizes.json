@@ -16823,14 +16823,14 @@
   },
   "storybook/wide/train_nose_n.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "PixelLab, two squares wide, cut by tool/pixellab/wide_noses.py on 2026-12-13 (docs/Borders.md 9: \"Please use 2-wide engines\")",
    "per_square": 64,
-   "rise": 42,
+   "rise": 0,
    "size": [
     128,
-    106
+    64
    ],
-   "source": "raw/train_nose_n_storybook_v1.png",
+   "source": "raw/train_nose_wide_storybook_c1.png",
    "squares": [
     2,
     1
@@ -16839,14 +16839,14 @@
   },
   "storybook/wide/train_nose_s.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "PixelLab, two squares wide, cut by tool/pixellab/wide_noses.py on 2026-12-13 (docs/Borders.md 9: \"Please use 2-wide engines\")",
    "per_square": 64,
-   "rise": 54,
+   "rise": 0,
    "size": [
     128,
-    118
+    64
    ],
-   "source": "raw/train_nose_s_storybook_v1.png",
+   "source": "raw/train_nose_wide_storybook_c1.png",
    "squares": [
     2,
     1
@@ -20494,14 +20494,14 @@
   },
   "vintage/wide/train_nose_n.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "PixelLab, two squares wide, cut by tool/pixellab/wide_noses.py on 2026-12-13 (docs/Borders.md 9: \"Please use 2-wide engines\")",
    "per_square": 64,
-   "rise": 58,
+   "rise": 0,
    "size": [
     128,
-    122
+    64
    ],
-   "source": "raw/train_nose_n_vintage_v1.png",
+   "source": "raw/train_nose_wide_vintage_c2.png",
    "squares": [
     2,
     1
@@ -20510,14 +20510,14 @@
   },
   "vintage/wide/train_nose_s.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "PixelLab, two squares wide, cut by tool/pixellab/wide_noses.py on 2026-12-13 (docs/Borders.md 9: \"Please use 2-wide engines\")",
    "per_square": 64,
-   "rise": 51,
+   "rise": 0,
    "size": [
     128,
-    115
+    64
    ],
-   "source": "raw/train_nose_s_vintage_v1.png",
+   "source": "raw/train_nose_wide_vintage_c2.png",
    "squares": [
     2,
     1
@@ -33667,14 +33667,14 @@
   },
   "wide/train_nose_n.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "PixelLab, two squares wide, cut by tool/pixellab/wide_noses.py on 2026-12-13 (docs/Borders.md 9: \"Please use 2-wide engines\")",
    "per_square": 64,
-   "rise": 53,
+   "rise": 0,
    "size": [
     128,
-    117
+    64
    ],
-   "source": "raw/train_nose_n_v1.png",
+   "source": "raw/train_nose_wide_today_c3.png",
    "squares": [
     2,
     1
@@ -33683,14 +33683,14 @@
   },
   "wide/train_nose_s.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "PixelLab, two squares wide, cut by tool/pixellab/wide_noses.py on 2026-12-13 (docs/Borders.md 9: \"Please use 2-wide engines\")",
    "per_square": 64,
-   "rise": 50,
+   "rise": 0,
    "size": [
     128,
-    114
+    64
    ],
-   "source": "raw/train_nose_s_v1.png",
+   "source": "raw/train_nose_wide_today_c3.png",
    "squares": [
     2,
     1

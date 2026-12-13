@@ -17,6 +17,8 @@ Kept as internal notation, read by nobody who plays: `CaseDef.cellLabel` and `co
 ## Why
 Owner, 2026-12-01: "We should use consistently the word 'Square'", and the ruling by question that a square is named "column 2, row 3" once columns are numbers (APP-UX-010): "B3" has no meaning on a grid without letters, and "2,3" does not say which number is the column.
 
+The numbers a player counts by stand under the grid and on its left since 2026-12-13 (owner: "we can hide the grid numbers on the top and on the right, because the top row objects can protrude vertically. The grid can be left where it is today"; APP-UX-010): column 1 is still on the left, row 1 at the top, so "column 2, row 3" reads the same.
+
 ## Acceptance Criteria
 - [x] `Wording.square` says "column C, row R" in English, and every card, hint and lesson asks it
 - [x] No English string calls a square anything else (`test/lessons/lesson_words_test.dart` reads every English sentence of the catalogue, the glossary and the lessons, UK and US)

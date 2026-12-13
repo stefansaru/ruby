@@ -21,4 +21,4 @@ status: draft
 sources: "prompt: material; seen: shows, issues; code: assembly and seams"
 ---
 
-The pale glass panes in white frames wall class of docs/drafts/Borders.md, piece `t_join`. a wall along the row with a cap leaving it downward in the middle; assembled by code. Light from the upper left, no dark outline (segmentation mode). Seams checked 4 long with Pillow (raw/seam_walls.png, raw/seam_strips_a.png, raw/seam_strips_b.png).
+The pale glass panes in white frames wall class of docs/Borders.md, piece `t_join`. a wall along the row with a cap leaving it downward in the middle; assembled by code. Light from the upper left, no dark outline (segmentation mode). Seams checked 4 long with Pillow (raw/seam_walls.png, raw/seam_strips_a.png, raw/seam_strips_b.png).

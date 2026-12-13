@@ -267,8 +267,8 @@ const Set<String> climbKinds = <String>{
 /// horizontally certain objects, to look more realistic"). Judged from the
 /// drawings (docs/Art.md section 12.23): each of these has at least one
 /// drawing with its back at its left or right side (`drawnBacks`,
-/// `lib/widgets/facing.dart`). Not the armchair, bookcase, bookshelf or
-/// wardrobe, drawn from the front with the back at the top; not the
+/// `lib/widgets/facing.dart`). Not the armchair, bookcase or bookshelf,
+/// drawn from the front with the back at the top; not the
 /// sunbed, which stands out on a beach or by a pool; not a cornered sofa
 /// or bench, whose shape a mirror would change. None is mounted
 /// ([mountedKinds]).
@@ -285,6 +285,13 @@ const Set<String> backedKinds = <String>{
   // drawings are piles seen from the front corner, with no side that
   // reads as a back (docs/Art.md 12.33).
   'bar counter', //
+  // The wardrobe standing up and down the board (owner, 2026-12-13,
+  // 13.jpeg: "the wardrobe at the bottom right faces the wrong way: flip it
+  // to stand with its back against the wall"): its standing drawings, made
+  // since 2026-12-11, show its side with the doors to the right, so it
+  // turns as every backed object does. Lying across, it is a front view and
+  // stays as drawn.
+  'wardrobe', //
   // Redrawn standing on 2026-12-13 (owner, the disputed 44: "redraw"; its
   // fault was no mirror): its mirror along its left edge, turned to the
   // nearer wall.

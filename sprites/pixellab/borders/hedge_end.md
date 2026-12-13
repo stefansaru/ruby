@@ -18,4 +18,4 @@ status: draft
 sources: "prompt: material; seen: shows, issues; code: crop and seams"
 ---
 
-The trimmed hedge strip of docs/drafts/Borders.md 5.2, piece `end`: an end post or end piece with a short run going right, as drawn. Transparent background, bold dark outline, light from the upper left.
+The trimmed hedge strip of docs/Borders.md 5.2, piece `end`: an end post or end piece with a short run going right, as drawn. Transparent background, bold dark outline, light from the upper left.

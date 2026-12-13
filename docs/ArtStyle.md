@@ -299,6 +299,8 @@ A redraw is checked against its family on one sheet (section 16).
 
 ## 9. Tall things may rise into the square above
 
+*The board's one z-order, back to front (floors, soft edges, back walls, objects row by row, front walls, critters, crosses and highlights, heads), is docs/Borders.md 12 (owner, 2026-12-13).*
+
 A fixed list may rise **up to 10 art pixels (just under a third of a square) into the square
 above, never sideways, never below** (owner, 2026-12-11, by multiple choice). *Why:* a tree or
 a wardrobe squeezed into one square looks like a toy; the rise gives height without changing
@@ -1022,9 +1024,10 @@ tracks design and platforms and station buildings", ruled on the mock boards
   (#8a8078, specks #6e655e), a wooden sleeper 4 pixels deep every 8 (#7a5634, its lower
   pixel #55391f) from pixel 3 to 29 across, two steel rails 2 pixels wide at 8 and 22
   (#c4c8ce, their shaded half pixel #6e737d). Under a car the ballast and the sleepers'
-  ends (drawn there from edge to edge) show beside its shell, and the rails and sleepers
-  through its floor at 28% (`railsThroughFloor`), so that it reads as a train on rails (the
-  board review of 2026-12-12: "No rails show under the cars, only a pink/red fill").
+  ends (drawn there from edge to edge) show beside its shell, so that it reads as a train
+  on rails (the board review of 2026-12-12: "No rails show under the cars, only a pink/red
+  fill"). The car's floor is opaque since 2026-12-13 (owner, 14.jpeg: "the in-train floor
+  not see-through (no tracks under it)"); the rails showed through it at 28% for a day.
 - **A car's shell** over its squares, two lanes wide since 2026-12-12 (2 x 3, or 2 x 2;
   the engine's over its cab line), 3 pixels in from the track's outer sides and 1.5 from its
   ends: a rounded body (radius 5) with a rim 3 pixels wide in the train's colour between an

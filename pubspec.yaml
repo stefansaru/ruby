@@ -74,6 +74,9 @@ flutter:
     - assets/art/tops/
     # The decor hills drawn on a hills area's floor (docs/ArtStyle.md 22).
     - assets/art/decor/
+    # The walls, low edges and their doors and windows (docs/Borders.md),
+    # made from the PixelLab drafts by tool/pixellab/fix_borders.py.
+    - assets/art/borders/
     - assets/art/cats/
     - assets/art/christmas/
     # Heads on one template and the looks laid over them (docs/Art.md

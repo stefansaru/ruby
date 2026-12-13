@@ -13,6 +13,7 @@ import 'package:ruby/engine/session.dart';
 import 'package:ruby/widgets/art.dart';
 import 'package:ruby/widgets/board_life.dart';
 import 'package:ruby/widgets/board_objects.dart';
+import 'package:ruby/widgets/border_paint.dart';
 import 'package:ruby/widgets/case_grid.dart';
 import 'package:ruby/widgets/piece.dart';
 
@@ -128,6 +129,10 @@ solution A=1:1:2 B=1:2:1 D=1:3:3
 ''';
 
 void main() {
+  // The old look, one dark line on every area border: what these tests
+  // read (the borders of docs/Borders.md are border_paint_test's).
+  setUp(() => drawnBorders = false);
+  tearDown(() => drawnBorders = true);
   testWidgets('APP-GAM-015 the X of a piece on a wrong square is drawn over '
       'everything, the objects too', (tester) async {
     await tester.runAsync(Art.load);

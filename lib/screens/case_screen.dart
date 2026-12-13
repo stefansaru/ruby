@@ -811,18 +811,9 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
     return clipRects(all, clip ? _viewRect() : null, keep: _barRects());
   }
 
-  /// The holes of [ObjectSpotlight]: the lit squares on the screen, at any
-  /// zoom, each cut to the window the grids are seen through, so that a
-  /// square zoomed out of sight opens no hole over the cards (owner,
-  /// 2026-12-05, problem 107; APP-UX-004).
-  List<Rect> _objectHoles() {
-    final all = spots.cellRects(objectLit.toList());
-    final box = zoomKey.currentContext?.findRenderObject();
-    final window = box is RenderBox && box.hasSize
-        ? spots.onScreen(box, Offset.zero & box.size)
-        : null;
-    return clipRects(all, window);
-  }
+  /// The holes of [ObjectSpotlight] (`LessonSpots.objectHoles`).
+  List<Rect> _objectHoles() =>
+      spots.objectHoles(objectLit.squares, objectLit.opening, zoomKey);
 
   /// Where what a step speaks of is on the screen (`LessonSpots`).
   late final LessonSpots spots = LessonSpots(
@@ -1003,11 +994,13 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
   /// Until 2026-12-04 a long press put the player's cross (docs/History.md).
   void _noteCell(int cell) {
     if (_step != null) return;
-    final object = objectLinkAt(c, cell) ?? openingLinkAt(c, cell);
-    if (object != null) {
+    final object = objectLinkAt(c, cell);
+    final opening = object == null ? openingOfLongPress(c, cell) : null;
+    final id = object ?? openingLinkAt(c, cell);
+    if (id != null) {
       session.endNotes();
       setState(_clearMessage);
-      unawaited(_showTerm(object));
+      unawaited(_showTerm(id, opening: opening));
       return;
     }
     if (xMode) _startStroke(cell);
@@ -1262,8 +1255,12 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
   /// The squares of the objects whose card is up (APP-UX-004; owner,
   /// 2026-12-04, problems 67 and 72): every object of that kind on the
   /// grid, seen through the grey while the card is open ([ObjectSpotlight]),
-  /// with no border. Empty when no object's card is.
-  Set<int> objectLit = const <int>{};
+  /// with no border; and the door or window whose card is up (owner,
+  /// 2026-12-13). Empty when no object's card is.
+  ({Set<int> squares, Opening? opening}) objectLit = (
+    squares: const <int>{},
+    opening: null,
+  );
 
   /// Start again: the board is cleared at once, with no question, and one
   /// Undo brings it back (owner, 2026-12-02: "No question, Undo is
@@ -1695,11 +1692,11 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
               onMiss: _miss,
             ),
           ),
-        if (objectLit.isNotEmpty)
+        if (objectLit.squares.isNotEmpty || objectLit.opening != null)
           Positioned.fill(
             child: ObjectSpotlight(
               key: const ValueKey<String>('object-spotlight'),
-              lit: objectLit,
+              lit: objectLit.squares,
               shown: motion.objectSheet,
               holes: _objectHoles,
             ),
@@ -1790,14 +1787,16 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
   /// Opens the card of [id]; an object's card lights every object of its
   /// kind on the grid through its grey while it is up (APP-UX-004), an
   /// area's card the squares of that area (owner, 2026-12-07, problem
-  /// 111: "Objects and areas").
-  Future<void> _showTerm(String id) async {
+  /// 111: "Objects and areas"), a door's or window's card the [opening] a
+  /// long press found (owner, 2026-12-13, 12.jpeg).
+  Future<void> _showTerm(String id, {Opening? opening}) async {
     final lit = <int>{...objectSquares(c, id), ...areaSquares(c, id)};
-    if (lit.isNotEmpty) setState(() => objectLit = lit);
-    final sheet = lit.isEmpty ? null : motion.objectSheet;
+    final any = lit.isNotEmpty || opening != null;
+    if (any) setState(() => objectLit = (squares: lit, opening: opening));
+    final sheet = any ? motion.objectSheet : null;
     await showTerm(context, id, mode, numbers: numbers, c: c, spotlight: sheet);
-    if (!mounted || lit.isEmpty) return;
-    setState(() => objectLit = const <int>{});
+    if (!mounted || !any) return;
+    setState(() => objectLit = (squares: const <int>{}, opening: null));
   }
 
   /// A person's card (`PersonCard`, lib/screens/person_card.dart).
