@@ -12,6 +12,8 @@ import 'package:flutter/material.dart';
 import '../engine/model.dart';
 import '../engine/objects.dart';
 import '../engine/wording.dart' show Mode;
+import 'board_objects.dart' show BoardCast, shadowAlpha;
+import 'grid_geometry.dart';
 import 'ui_art.dart';
 
 /// A piece just placed at [t] of its first pulse (APP-UX-020, owner
@@ -133,6 +135,75 @@ class BoardEntrance {
     final b = (p - travel) / (1 - travel);
     return (Offset.zero, 1 - 0.12 * math.sin(math.pi * b));
   }
+}
+
+/// The box of object [group] of [c] on [g]: its squares together.
+Rect boxOfSquares(CaseDef c, GridGeometry g, List<int> group) {
+  final first = c.cells[group.first];
+  var box = g.rectOf(first.row, first.col);
+  for (final i in group) {
+    box = box.expandToInclude(g.rectOf(c.cells[i].row, c.cells[i].col));
+  }
+  return box;
+}
+
+/// Saves [canvas] and moves it to where an object of [box] is at [flight]
+/// (0 to 1) of its way onto [board] (APP-UX-020): off the nearest edge, on
+/// its way, squashed a little as it lands. The object and its shadow both
+/// go through here, so they move in step (owner, 2026-12-13).
+void flownTo(Canvas canvas, Rect box, double flight, Rect board) {
+  final (shift, squash) = BoardEntrance.at(
+    flight,
+    BoardEntrance.away(box, board),
+  );
+  final foot = box.bottomCenter;
+  canvas
+    ..save()
+    ..translate(shift.dx, shift.dy)
+    ..translate(foot.dx, foot.dy)
+    ..scale(2 - squash, squash)
+    ..translate(-foot.dx, -foot.dy);
+}
+
+/// The shadows while a board is drawn: each object's own
+/// ([BoardCast.each]) of [groups], moved with it ([flownTo]) from the
+/// moment it comes in ([flightOf] over 0), never before or after it (owner,
+/// 2026-12-13: "When objects are placed when the grid is initialized, we
+/// should show them coming with their shadow too"). One layer at
+/// [shadowAlpha], as the still board's: where two overlap they never darken
+/// past it, and when the last lands it is the still board's layer. [bobOf]
+/// is the shift of a train car the object rides in.
+void paintShadowsInFlight(
+  Canvas canvas,
+  BoardCast cast,
+  Iterable<List<int>> groups,
+  double Function(List<int> group) flightOf,
+  Rect Function(List<int> group) boxOf,
+  Rect board,
+  Offset Function(List<int> group) bobOf,
+) {
+  if (cast.each.isEmpty) return;
+  canvas.saveLayer(
+    null,
+    Paint()..color = const Color.fromRGBO(0, 0, 0, shadowAlpha),
+  );
+  for (final group in groups) {
+    final shadow = cast.each[group.first];
+    if (shadow == null) continue;
+    final flight = flightOf(group);
+    if (flight <= 0) continue;
+    final moving = flight < 1;
+    if (moving) flownTo(canvas, boxOf(group), flight, board);
+    final by = bobOf(group);
+    canvas
+      ..save()
+      ..translate(board.left + by.dx, board.top + by.dy)
+      ..scale(board.width / cast.size.width, board.height / cast.size.height)
+      ..drawPicture(shadow)
+      ..restore();
+    if (moving) canvas.restore();
+  }
+  canvas.restore();
 }
 
 /// The part of a board [size] that the sweep has drawn at [s] (0 to 1): the

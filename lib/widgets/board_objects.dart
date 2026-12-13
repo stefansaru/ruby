@@ -1326,7 +1326,12 @@ Path floorPath(CaseDef c, int gridIndex, GridGeometry g, String floor) {
 /// the objects on ice, each one picture on the art grid of 32 a square,
 /// laid over the board by the painter. Null where there is none.
 class BoardCast {
-  const BoardCast(this.shadows, this.ice, this.size);
+  const BoardCast(
+    this.shadows,
+    this.ice,
+    this.size, [
+    this.each = const <int, ui.Picture>{},
+  ]);
 
   /// The shadows in ink, opaque at their foot: the painter lays them at
   /// [shadowAlpha], so where two overlap they never darken past it.
@@ -1337,6 +1342,13 @@ class BoardCast {
 
   /// The board in art pixels.
   final Size size;
+
+  /// The shadow of each object alone, by the first square of the object,
+  /// in the same art pixels as [shadows]: the opening animation carries
+  /// each shadow with its object, in step (owner, 2026-12-13: "When objects
+  /// are placed when the grid is initialized, we should show them coming
+  /// with their shadow too"; APP-UX-020).
+  final Map<int, ui.Picture> each;
 
   static final Expando<Map<int, (Art, BoardCast)>> _made =
       Expando<Map<int, (Art, BoardCast)>>();
@@ -1388,7 +1400,8 @@ class BoardCast {
     });
     final ice = floorPath(c, gridIndex, g, 'ice');
     final shadowRecorder = ui.PictureRecorder();
-    final shade = Canvas(shadowRecorder);
+    final board = Canvas(shadowRecorder);
+    final each = <int, ui.Picture>{};
     final iceRecorder = ui.PictureRecorder();
     final glass = Canvas(iceRecorder);
     final silhouette = Paint()
@@ -1431,6 +1444,8 @@ class BoardCast {
         open ? const <Offset>[] : points[first.area] ?? const <Offset>[],
       );
       shadows++;
+      final oneRecorder = ui.PictureRecorder();
+      final shade = Canvas(oneRecorder);
       // A long or cornered thing casts its shadow column by column, each
       // from the foot of its lowest square there (the second phone review
       // of 2026-12-11: an L-shaped hedge's top arm cast its shadow from
@@ -1464,6 +1479,9 @@ class BoardCast {
           ..restore()
           ..restore();
       }
+      final one = oneRecorder.endRecording();
+      each[group.first] = one;
+      board.drawPicture(one);
     }
     final shadowPicture = shadowRecorder.endRecording();
     final icePicture = iceRecorder.endRecording();
@@ -1471,6 +1489,7 @@ class BoardCast {
       shadows == 0 ? null : shadowPicture.toImageSync(w, h),
       reflections == 0 ? null : icePicture.toImageSync(w, h),
       Size(w.toDouble(), h.toDouble()),
+      each,
     );
     shadowPicture.dispose();
     icePicture.dispose();
