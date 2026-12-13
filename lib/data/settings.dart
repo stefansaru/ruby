@@ -297,7 +297,8 @@ const Set<String> backedKinds = <String>{
 /// The backed one-square kinds that face each other in turn along a row of
 /// their area instead of turning to the nearer wall: the first from the
 /// left its back at the left, the next at the right, and so on, all with
-/// the kind's first drawing (owner, 2026-12-13, on the audit's B-19,
+/// the kind's first drawing; one alone in its row still turns to the nearer
+/// wall (owner, 2026-12-13, on the audit's B-19,
 /// `output/scratch/more75/B-19.png` option B: "the train seats facing each
 /// other in turn (the seat and its mirror)"). A matter of drawing only
 /// (`pairFacing`, `lib/widgets/facing.dart`; `variantsOf`).

@@ -3535,3 +3535,29 @@ TODO 81, APP-GAM-012 (audit A-05; the owner put it in bravo, 2026-12-12):
   then), with `{one:maninny}` for the lesson line "Dokładnie 1 inna postać męska". Spanish "1
   más" left: the two disagree on "ocupante". Translation.md, Modes.md;
   `test/lang/midday_rewordings_test.dart`.
+
+## A batch of small rulings: window seat, train seats, Sledge Hill, bar counter, vanity, noses, top spots, Romanian (2026-12-13 afternoon, worktree agent)
+
+- **Window seat** (B-12 option B): the seat still moved onto its wall, its own pane cut at the wall
+  line's inner edge (`BoardObjects` clip), the wall's window drawn as every other window
+  (`CaseGrid._openings` no longer skips it). History.md.
+- **Train seats** (B-19 option B): two or more in a row of their area face each other in turn,
+  one drawing and its mirror (`facingPairKinds`, `pairFacing`, `variantsOf`); one alone turns
+  to the nearer wall; `train_seat_2`'s back corrected to the left.
+- **Sledge Hill**: no decor (snow mounds out of `board_decor.dart` and assets; drafts kept;
+  `install_hills.py` skips them).
+- **Bar counter standing v2**: three taps (edit_image_pro_flash); **vanity unit standing v1**:
+  redrawn with its mirror on the left (pro flash 64 x 128), the vanity unit backed. Old drafts
+  in `sprites/pixellab/replaced/*_r9`.
+- **Vintage nose north**: v1 kept for later; the 2-wide noses are only on `bravo-borders`, so
+  nothing changed in main.
+- **Top spots** (the owner's note on the toy counter): `assets/art/top_spots.json`
+  (`tool/make_top_spots.py`), several points per blank counter or table drawing (86), where a
+  top's foot stands, measured on the surface and checked on its pixels; the tops placement takes
+  the free point nearest each part's middle (`lib/widgets/top_spots.dart`). The toy counter drawn
+  blank (PixelLab took its bears off) with its teddies as its own tops (`tops/teddy_bear`, `_2`).
+- **Romanian** (the owner, a Romanian speaker): "Era în aceeași zonă cu încă o pisică." / "Nu
+  mai era nicio altă pisică în zona ei." for the count of the others; no "pisică femelă" there.
+- Tests: `rulings_1213_test`, `top_spots_test`, `midday_rewordings_test`; facing, variants and
+  decor tests follow. PixelLab 48 generations. Pictures: output/scratch/more78 (`compare_*.png`,
+  `spots_all.png`, `compare_drawings_bar_vanity.png`).

@@ -187,7 +187,9 @@ bool mirrorBack(CaseDef c, List<int> group, String drawing) {
 /// counting the objects of its kind in its area and its row from the left,
 /// the first's back at the left, the second's at the right, the third's at
 /// the left again, so that each two face each other (owner, 2026-12-13,
-/// B-19 option B). Null for any other object. Pure: no Flutter.
+/// B-19 option B). Null for any other object and for one alone in its row,
+/// which turns its back to the nearer wall ([nearerWall]). Pure: no
+/// Flutter.
 Back? pairFacing(CaseDef c, List<int> group) {
   if (group.length != 1) return null;
   final x = c.cells[group.first];
@@ -195,15 +197,18 @@ Back? pairFacing(CaseDef c, List<int> group) {
     return null;
   }
   var before = 0;
+  var all = 0;
   for (final y in c.cells) {
     if (y.grid == x.grid &&
         y.area == x.area &&
         y.row == x.row &&
-        y.col < x.col &&
         y.kind == x.kind) {
-      before++;
+      all++;
+      if (y.col < x.col) before++;
     }
   }
+  // Alone in its row: it turns to the nearer wall as before.
+  if (all < 2) return null;
   return before.isEven ? Back.left : Back.right;
 }
 

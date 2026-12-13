@@ -156,8 +156,11 @@ void main() {
     for (final k in <int>[0, 2, 3, 4]) {
       expect(variants[_groupAt(c, 0, k).first], 0);
     }
-    // Any other kind is not paired.
+    // Any other kind is not paired, nor a seat alone in its row: that one
+    // turns to the nearer wall.
     expect(pairFacing(c, <int>[]), isNull);
+    final lone = _carriage('Ac. A.. A.. A.. A..');
+    expect(pairFacing(lone, _groupAt(lone, 0, 0)), isNull);
   });
 
   test('APP-UX-016 every pack case: the train seats of a row face each other '
@@ -179,6 +182,7 @@ void main() {
         ));
       }
       for (final seats in byRow.values) {
+        if (seats.length < 2) continue;
         seats.sort(((int, Back?) a, (int, Back?) b) => a.$1 - b.$1);
         for (final (i, (_, back)) in seats.indexed) {
           expect(back, i.isEven ? Back.left : Back.right, reason: c.id);
