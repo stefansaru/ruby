@@ -1,0 +1,285 @@
+// THE z-order of the board (docs/Borders.md 12; owner, 2026-12-13), read
+// pair by pair off the calls of the grid's painter on real cases: floors,
+// grid lines, back walls, objects, front walls, critters, highlights and
+// crosses, heads, and the tabs of the area names. The pixel tests of the
+// walls against the objects are border_paint_test's and wall_order_test's.
+import 'dart:ui' as ui;
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:ruby/data/cases.dart';
+import 'package:ruby/engine/case_text.dart';
+import 'package:ruby/engine/model.dart';
+import 'package:ruby/engine/session.dart';
+import 'package:ruby/engine/story.dart';
+import 'package:ruby/widgets/art.dart';
+import 'package:ruby/widgets/border_paint.dart';
+import 'package:ruby/widgets/border_plan.dart';
+import 'package:ruby/widgets/case_grid.dart';
+import 'package:ruby/widgets/floor_paint.dart';
+
+const Size _box = Size(420, 420);
+
+typedef Call = (Symbol, List<dynamic>);
+
+List<Call> _calls(WidgetTester tester) {
+  final calls = <Call>[];
+  expect(
+    find.descendant(
+      of: find.byKey(const ValueKey<String>('grid')),
+      matching: find.byType(CustomPaint),
+    ),
+    paints..everything((Symbol method, List<dynamic> args) {
+      calls.add((method, method == #drawParagraph ? <dynamic>[] : args));
+      return true;
+    }),
+  );
+  return calls;
+}
+
+Future<void> _pump(
+  WidgetTester tester,
+  CaseSession s,
+  Mode mode, {
+  GridMarks? marks,
+  ValueListenable<double>? life,
+}) => tester.pumpWidget(
+  MaterialApp(
+    home: Scaffold(
+      body: SizedBox.fromSize(
+        size: _box,
+        child: Align(
+          alignment: Alignment.topLeft,
+          child: CaseGrid(
+            key: const ValueKey<String>('grid'),
+            session: s,
+            gridIndex: 0,
+            mode: mode,
+            marks: marks,
+            life: life,
+            onTapCell: (_) {},
+          ),
+        ),
+      ),
+    ),
+  ),
+);
+
+/// The calls that draw one of [images].
+List<int> _drawing(List<Call> calls, Set<ui.Image> images) => <int>[
+  for (var i = 0; i < calls.length; i++)
+    if (calls[i].$1 == #drawImageRect &&
+        images.any((ui.Image m) => identical(m, calls[i].$2.first)))
+      i,
+];
+
+/// The calls that draw an object's drawing (`objects/...`, a wide or long
+/// one, a table's top).
+List<int> _objects(List<Call> calls, Art art) => <int>[
+  for (var i = 0; i < calls.length; i++)
+    if (calls[i].$1 == #drawImageRect &&
+        <String>['objects/', 'wide/', 'long/', 'tops/'].any(
+          (String prefix) =>
+              art.keyOf(calls[i].$2.first as Object)?.startsWith(prefix) ??
+              false,
+        ))
+      i,
+];
+
+/// The calls matching [test].
+List<int> _where(List<Call> calls, bool Function(Call call) test) => <int>[
+  for (var i = 0; i < calls.length; i++)
+    if (test(calls[i])) i,
+];
+
+(Mode, CaseDef) _case(String id) {
+  for (final (mode, texts) in <(Mode, List<String>)>[
+    (Mode.detective, <String>[for (final p in casePacks.values) ...p]),
+    (Mode.cat, catPackCases),
+    (Mode.christmas, christmasPackCases),
+  ]) {
+    for (final t in texts) {
+      if (t.startsWith('case $id\n')) return (mode, parseCase(t));
+    }
+  }
+  throw StateError(id);
+}
+
+void main() {
+  setUp(() => drawnBorders = true);
+
+  testWidgets('APP-UX-043 the z-order pair by pair (docs/Borders.md 12): '
+      'floors under grid lines under walls; the back walls and the walls '
+      'down the board under the objects of their row, an object reaching '
+      'over a side wall over its cap; the front walls over the objects of '
+      'their row; highlights and crosses over every object and wall; heads '
+      'over all of them; the tabs last', (tester) async {
+    await tester.runAsync(Art.load);
+    addTearDown(() => Art.loaded.value = null);
+    final art = Art.loaded.value!;
+    // The house and garage of output/scratch/more80/side_walls.png: the
+    // Living Room's sofa against the Bedroom's side wall.
+    final (mode, c) = _case('cat-tutorial-001');
+    final s = CaseSession(c);
+    for (var p = 0; p < c.people.length - 1; p++) {
+      s.place(p, c.solution![p]);
+    }
+    final lit = c.cells.firstWhere((Cell x) => x.kind >= 0).index;
+    await _pump(
+      tester,
+      s,
+      mode,
+      marks: GridMarks(letter: 'A', squares: <int>{lit}),
+    );
+    final calls = _calls(tester);
+    final g = GridGeometry(c.grids.first, _box);
+    final plan = BorderPlan.of(c, 0);
+    Set<ui.Image> pieces(String part) => <ui.Image>{
+      for (final e in plan.edges)
+        if (e.material != null)
+          if (art.drawing('borders/${e.material}_$part') case final ui.Image i)
+            i,
+    };
+
+    final floors = _drawing(calls, <ui.Image>{
+      for (final a in c.areas)
+        if (art.floor(a.name, c.setting) case final ui.Image i) i,
+      if (PaintedFloors.of(c, 0).image case final ui.Image painted) painted,
+    });
+    final gridLines = _where(
+      calls,
+      (Call k) =>
+          k.$1 == #drawRect &&
+          (k.$2[1] as Paint).color.toARGB32() == gridDark.toARGB32(),
+    );
+    final faces = _drawing(calls, pieces('face'));
+    final caps = _drawing(calls, pieces('cap'));
+    final lips = _drawing(calls, pieces('lip'));
+    final walls = <int>[...faces, ...caps, ...lips]..sort();
+    final objects = _objects(calls, art);
+    final heads = _drawing(calls, <ui.Image>{
+      for (var p = 0; p < c.people.length - 1; p++)
+        if (pieceOf(art, c.people[p], mode, findOf(c, mode), heads: true).image
+            case final ui.Image i)
+          i,
+    });
+    final highlights = _where(
+      calls,
+      (Call k) =>
+          k.$1 == #drawRect &&
+          (k.$2[1] as Paint).color.toARGB32() == 0x55FFD54F,
+    );
+    final crosses = _where(
+      calls,
+      (Call k) =>
+          k.$1 == #drawLine &&
+          (k.$2[2] as Paint).color.toARGB32() == 0x99FFFFFF,
+    );
+    final tabs = _where(calls, (Call k) => k.$1 == #drawPath);
+    for (final (name, group) in <(String, List<int>)>[
+      ('floors', floors),
+      ('grid lines', gridLines),
+      ('faces', faces),
+      ('caps', caps),
+      ('lips', lips),
+      ('objects', objects),
+      ('heads', heads),
+      ('highlights', highlights),
+      ('crosses', crosses),
+      ('tabs', tabs),
+    ]) {
+      expect(group, isNotEmpty, reason: name);
+    }
+    void under(String a, List<int> x, String b, List<int> y) =>
+        expect(x.last, lessThan(y.first), reason: '$a under $b');
+    under('floors', floors, 'grid lines', gridLines);
+    under('grid lines', gridLines, 'walls', walls);
+    under('objects', objects, 'highlights', highlights);
+    under('walls', walls, 'highlights', highlights);
+    under('highlights', highlights, 'heads', heads);
+    under('objects', objects, 'crosses', crosses);
+    under('walls', walls, 'crosses', crosses);
+    under('objects', objects, 'heads', heads);
+    under('walls', walls, 'heads', heads);
+    under('heads', heads, 'tabs', tabs);
+
+    // By row: the car stands on the bottom row (row 4). The walls down the
+    // board on its row and the top faces of the rows above are drawn
+    // before it; the bottom wall on the board's edge, in front of it, after
+    // it (input/zorder_bottom.png). The walls' own rectangles are the
+    // board's (an object's drawing is laid in a frame of its own).
+    String? key(int call) => art.keyOf(calls[call].$2.first as Object);
+    final car = objects.singleWhere((int o) => key(o)!.contains('car'));
+    final sofa = objects.singleWhere((int o) => key(o)!.contains('sofa'));
+    final top = g.rectOf(0, 0).top;
+    int rowOf(int call) =>
+        (((calls[call].$2[2] as Rect).center.dy - top) / g.cell).floor();
+    final bottomEdge = g.rectOf(3, 0).bottom;
+    for (final w in caps.where((int w) => rowOf(w) == 3)) {
+      expect(w, lessThan(car), reason: 'a wall down row 4 under the car');
+    }
+    for (final w in faces) {
+      expect(w, lessThan(car), reason: 'a top wall under the car');
+    }
+    final edgeLips = lips.where(
+      (int w) =>
+          ((calls[w].$2[2] as Rect).bottom - bottomEdge).abs() < g.cell / 4,
+    );
+    expect(edgeLips, isNotEmpty);
+    for (final w in edgeLips) {
+      expect(w, greaterThan(car), reason: "the board's bottom wall over it");
+    }
+    // The sofa on rows 1 and 2: the top faces of row 1 and the walls down
+    // rows 1 and 2 under it (side walls A: it reaches over the Bedroom's).
+    for (final w in <int>[
+      ...faces.where((int w) => rowOf(w) == 0),
+      ...caps.where((int w) => rowOf(w) <= 1),
+    ]) {
+      expect(w, lessThan(sofa), reason: 'a wall of rows 1 and 2 under it');
+    }
+  });
+
+  testWidgets('APP-UX-043 the critters over the objects and the walls, under '
+      'every head (docs/Borders.md 12, 6)', (tester) async {
+    await tester.runAsync(Art.load);
+    addTearDown(() => Art.loaded.value = null);
+    final art = Art.loaded.value!;
+    final (mode, c) = _case('cat-tutorial-011');
+    final s = CaseSession(c);
+    s.place(0, c.solution![0]);
+    final life = ValueNotifier<double>(0);
+    var found = false;
+    for (var t = 0.0; t < 600 && !found; t += 1.5) {
+      life.value = t;
+      await _pump(tester, s, mode, life: life);
+      final calls = _calls(tester);
+      // A critter's soft shadow, two ovals, just before it.
+      final ovals = _where(calls, (Call k) => k.$1 == #drawOval);
+      if (ovals.isEmpty) continue;
+      found = true;
+      final objects = _objects(calls, art);
+      final heads = _drawing(calls, <ui.Image>{
+        if (pieceOf(art, c.people[0], mode, findOf(c, mode), heads: true).image
+            case final ui.Image i)
+          i,
+      });
+      final plan = BorderPlan.of(c, 0);
+      final walls = _drawing(calls, <ui.Image>{
+        for (final e in plan.edges)
+          if (e.material != null)
+            for (final part in <String>['face', 'cap', 'lip'])
+              if (art.drawing('borders/${e.material}_$part')
+                  case final ui.Image i)
+                i,
+      });
+      expect(objects, isNotEmpty);
+      expect(heads, isNotEmpty);
+      expect(walls, isNotEmpty);
+      expect(ovals.first, greaterThan(objects.last), reason: 't $t');
+      expect(ovals.first, greaterThan(walls.last), reason: 't $t');
+      expect(ovals.last, lessThan(heads.first), reason: 't $t');
+    }
+    expect(found, isTrue, reason: 'a critter came in ten minutes');
+  });
+}

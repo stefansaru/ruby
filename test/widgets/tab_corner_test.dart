@@ -1,0 +1,160 @@
+// Rule 6 of where an area's name goes (APP-UX-008; owner, 2026-12-13: "an
+// area tab that would cover a head moves to a free corner of its area"):
+// the four boards the audit of the walls build r4 found with a tab over a
+// head (docs/Borders.md 12), and every solved pack case counted.
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:ruby/engine/case_text.dart';
+import 'package:ruby/engine/model.dart';
+import 'package:ruby/engine/wording.dart';
+import 'package:ruby/services/packs.dart';
+import 'package:ruby/theme/faces.dart';
+import 'package:ruby/widgets/case_grid.dart';
+
+import '../support/fonts.dart';
+import 'tab_fixtures.dart';
+
+/// The heads of [c] solved on grid [gi] of [g], as `CaseGrid` reckons
+/// them for a faint tab (the square a little inside).
+List<Rect> headsOf(CaseDef c, GridGeometry g, int gi) => <Rect>[
+  for (final at in c.solution!)
+    if (at >= 0 && c.cells[at].grid == gi)
+      g
+          .rectOf(c.cells[at].row, c.cells[at].col)
+          .deflate(g.cell * (1 - headShare) / 2),
+];
+
+/// The tabs of [c] over a head on its solved board, by name.
+List<String> overHeads(CaseDef c) => <String>[
+  for (var gi = 0; gi < c.grids.length; gi++)
+    for (final t in areaTabs(
+      c,
+      phoneGeometry(c, gi),
+      tinyFace,
+      pos: c.solution!,
+    ))
+      if (headsOf(
+        c,
+        phoneGeometry(c, gi),
+        gi,
+      ).any((Rect h) => h.overlaps(t.nameBox)))
+        t.name,
+];
+
+void main() {
+  tearDown(() => setLanguage(Language.enGb));
+
+  test('APP-UX-008 rule 6: a tab that would cover a head goes to the first '
+      'free corner: the top right, then down a column at a corner', () {
+    // A 2x3 area, rows 0 and 1, columns 0 to 2; the name holds on two
+    // squares across, or two down.
+    bool mine(int r, int k) => r >= 0 && r < 2 && k >= 0 && k < 3;
+    TabPlace? place(Set<(int, int)> heads, {bool across = true}) => tabPlace(
+      rows: 3,
+      cols: 3,
+      mine: mine,
+      bare: (_, _) => true,
+      fits: (int n) => across ? n >= 2 : n >= 3,
+      taken: (int r, int k) => heads.contains((r, k)),
+    );
+    expect(place(<(int, int)>{}), const TabPlace(0, 0, 2));
+    // Someone at the top left: the bottom wall at its left (rule 5).
+    expect(place(<(int, int)>{(0, 0)}), const TabPlace(1, 0, 2, low: true));
+    // Someone at the top left and the bottom left: the top right.
+    expect(
+      place(<(int, int)>{(0, 0), (1, 0)}),
+      const TabPlace(0, 1, 2, right: true),
+    );
+    // And the bottom right taken too, the top right free still.
+    expect(
+      place(<(int, int)>{(0, 0), (1, 1), (1, 2)}),
+      const TabPlace(0, 1, 2, right: true),
+    );
+    // Every flat corner and every corner column taken: it stays.
+    expect(
+      place(<(int, int)>{(0, 0), (0, 2), (1, 1)}),
+      const TabPlace(0, 0, 2),
+    );
+    // The flat corners taken, the right-hand column free: down it.
+    expect(
+      place(<(int, int)>{(0, 0), (0, 1), (1, 1)}),
+      const TabPlace(0, 2, 2, vertical: true, right: true),
+    );
+  });
+
+  test('APP-UX-008 rule 6: a vertical tab over a head moves to the column at '
+      'the right-hand corner; with no corner free it stays', () {
+    // A 3x2 area: the name holds on three squares down only.
+    bool mine(int r, int k) => r >= 0 && r < 3 && k >= 0 && k < 2;
+    TabPlace? place(Set<(int, int)> heads) => tabPlace(
+      rows: 3,
+      cols: 2,
+      mine: mine,
+      bare: (_, _) => true,
+      fits: (int n) => n >= 3,
+      taken: (int r, int k) => heads.contains((r, k)),
+    );
+    expect(place(<(int, int)>{}), const TabPlace(0, 0, 3, vertical: true));
+    expect(
+      place(<(int, int)>{(0, 0)}),
+      const TabPlace(0, 1, 3, vertical: true, right: true),
+    );
+    expect(
+      place(<(int, int)>{(0, 0), (1, 1)}),
+      const TabPlace(0, 0, 3, vertical: true),
+    );
+  });
+
+  testWidgets('APP-UX-008 rule 6 on the four boards of the audit: Reading '
+      'Nook, Playground, Platform 1 and Platform 2 off the heads (owner, '
+      '2026-12-13)', (tester) async {
+    await loadGameFonts(tester);
+    setLanguage(Language.enGb);
+    // The tab the audit found over a head on each board.
+    final ids = <String, String>{
+      'cat-tutorial-011': 'Reading Nook',
+      'cat-tutorial-003': 'Playground',
+      'tutorial-007': 'Platform 1',
+      'christmas-tutorial-010': 'Platform 2',
+    };
+    final found = <String>{};
+    for (final mode in Mode.values) {
+      for (final text in packsFor(mode).values.expand((t) => t)) {
+        final id = text.substring(5, text.indexOf('\n'));
+        if (!ids.containsKey(id)) continue;
+        found.add(id);
+        expect(
+          overHeads(parseCase(text)),
+          isNot(contains(ids[id])),
+          reason: id,
+        );
+      }
+    }
+    expect(found, ids.keys.toSet());
+  });
+
+  testWidgets('APP-UX-008 rule 6 over every solved pack case: a tab over a '
+      'head only where no corner is free, 239 of 3600 (2104 before)', (
+    tester,
+  ) async {
+    await loadGameFonts(tester);
+    setLanguage(Language.enGb);
+    var cases = 0;
+    final over = <String>[];
+    for (final mode in Mode.values) {
+      for (final text in packsFor(mode).values.expand((t) => t)) {
+        final c = parseCase(text);
+        cases++;
+        for (final name in overHeads(c)) {
+          over.add('${c.id} $name');
+        }
+      }
+    }
+    // ignore: avoid_print
+    print('$cases cases, ${over.length} tabs over a head');
+    // 2026-12-13: 239 of 3600 cases, each with no corner free (a station's
+    // one-square rooms with someone in them, a column whose every square
+    // is taken); 2104 before rule 6.
+    expect(over.length, lessThanOrEqualTo(240), reason: '$over');
+  });
+}

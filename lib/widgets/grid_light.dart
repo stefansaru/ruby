@@ -5,8 +5,8 @@
 /// only", raised to 35% at dusk, and in the evening set in three levels:
 /// "The exterior lighting should cast a light at A level", the balconies
 /// "at 'B' level", the rooms indoors at C, "8, 16, 24 perhaps"). Pure: it
-/// says how deep each square's shade is, where a wall casts its shadow and
-/// where a light stands; `CaseGrid`'s painter draws it.
+/// says how deep each square's shade is and where a light stands (no wall
+/// casts a shadow since 2026-12-13); `CaseGrid`'s painter draws it.
 ///
 /// Whether a room is indoors or half open is place data (`AreaSpec.indoor`,
 /// `halfOpenRooms`), which the engine never reads (GEN-023) and the case
@@ -29,35 +29,29 @@ import '../engine/model.dart';
 import '../engine/objects.dart';
 import 'facing.dart' show windowSeatWall;
 
-/// How deep a square's shade is: a black layer [dim] opaque over it, and
-/// the darkness of the shadow a wall casts on it ([shadow], fading across
-/// [shadowShare] of a square; none in the open, where a border is no wall).
-/// The owner's levels of 2026-12-10, evening: "8, 16, 24 perhaps" drawn
-/// first, then on the pictures "let's try 8 / 20 / 32" (before them one
-/// level of 35%, chosen from three strengths drawn side by side, and 15%
-/// at first). The shadow is one and a half times the dim. A lesson dims by
-/// about half what it does not light, so every level stays under that.
+/// How deep a square's shade is: a black layer [dim] opaque over it. The
+/// owner's levels of 2026-12-10, evening: "8, 16, 24 perhaps" drawn first,
+/// then on the pictures "let's try 8 / 20 / 32" (before them one level of
+/// 35%, chosen from three strengths drawn side by side, and 15% at first).
+/// A lesson dims by about half what it does not light, so every level stays
+/// under that. No wall casts a shadow (owner, 2026-12-13: "Walls cast NO
+/// shadows at all"; from 2026-12-10 a strip one and a half times the dim
+/// lay under and right of every wall under a roof, read as a second wall
+/// beside each one in output/scratch/more80/side_walls.png).
 enum Shade {
   /// The open air: a garden, a street, a lake, a roof.
-  open(0.08, 0),
+  open(0.08),
 
   /// Half open to the sky ([halfOpenRooms]): a balcony, a porch, a
   /// courtyard, a glass house.
-  half(0.20, 0.30),
+  half(0.20),
 
   /// A room indoors (`AreaSpec.indoor`).
-  indoor(0.32, 0.48);
+  indoor(0.32);
 
-  const Shade(this.dim, this.shadow);
+  const Shade(this.dim);
   final double dim;
-  final double shadow;
 }
-
-/// The width of a wall's shadow, in squares. Light from the top left, the
-/// convention of the heads and the objects, whose shadows fall down and
-/// right: the shadow lies under a wall above and right of a wall on the
-/// left.
-const double shadowShare = 0.07;
 
 /// How far a light reaches, in squares from the middle of its object: a
 /// lamp under a roof [lightReach], a street lamp in the open by day
@@ -87,13 +81,11 @@ const double streetGlow = 0.20;
 const int lampGlowColour = 0xFFFFE6A8;
 
 /// The light of one case: the shade of every area, the squares under a
-/// roof, the wall shadows on them, the lights among its objects and the
-/// windows that let the day in.
+/// roof, the lights among its objects and the windows that let the day in.
 class GridLight {
   GridLight._(
     this.levels,
     this.indoor,
-    this.shadows,
     this.lights,
     this.daylight,
     this.through,
@@ -106,11 +98,6 @@ class GridLight {
       for (final x in c.cells)
         if ((levels[x.area] ?? Shade.open) != Shade.open) x.index,
     };
-    final shadows = <(int, Side)>[
-      for (final i in indoor)
-        for (final side in const <Side>[Side.north, Side.west])
-          if (c.isWall(i, side)) (i, side),
-    ];
     final lights = <List<int>>[
       if (levels.isNotEmpty)
         for (final group in objectsOf(c))
@@ -169,7 +156,7 @@ class GridLight {
       through[a]!.add(b);
       through[b]!.add(a);
     }
-    return GridLight._(levels, indoor, shadows, lights, daylight, through);
+    return GridLight._(levels, indoor, lights, daylight, through);
   }
 
   /// The daylight of a station's engine (GEN-104; owner, 2026-12-13,
@@ -223,13 +210,8 @@ class GridLight {
   final Map<int, Shade> levels;
 
   /// The squares (by index) under a roof, whole or half: in a room indoors
-  /// or half open. A wall casts its shadow on these.
+  /// or half open.
   final Set<int> indoor;
-
-  /// Every wall shadow: the square under a roof it falls on, and the side
-  /// of that square the wall is on ([Side.north]: the shadow lies along its
-  /// top; [Side.west]: along its left). The grid's outline is a wall too.
-  final List<(int, Side)> shadows;
 
   /// The squares of every light, one list per object, wherever it stands:
   /// a lamp under a roof, a street lamp in the open.
@@ -284,10 +266,9 @@ Map<int, Shade> shadeLevels(CaseDef c) {
 /// out at the light's reach and stops at the room's walls (through a door
 /// it goes on, [GridLight.through]); the lift brings the square to the open
 /// air's level, never past it, and a street lamp's small circle in the open
-/// clear; a warm glow over a lamp's circle; then a shadow strip along the
-/// top of a square under a wall and along the left of one right of a wall,
-/// under a roof only. [board] bounds the grid, [cell] is a square's side
-/// and [rectOf] gives a square's rectangle.
+/// clear; a warm glow over a lamp's circle. No wall casts a shadow (owner,
+/// 2026-12-13). [board] bounds the grid, [cell] is a square's side and
+/// [rectOf] gives a square's rectangle.
 void paintShade(
   Canvas canvas,
   Rect board,
@@ -444,28 +425,5 @@ void paintShade(
           ]),
       )
       ..restore();
-  }
-  // The shadows of the walls, fading away from the wall, as dark as the
-  // square's shade asks.
-  final width = cell * shadowShare;
-  for (final (i, side) in light.shadows) {
-    final x = c.cells[i];
-    if (x.grid != gridIndex) continue;
-    final depth = levelOf(x.area).shadow;
-    if (depth == 0) continue;
-    final r = rectOf(x.row, x.col);
-    final strip = side == Side.north
-        ? Rect.fromLTWH(r.left, r.top, r.width, width)
-        : Rect.fromLTWH(r.left, r.top, width, r.height);
-    final from = side == Side.north ? strip.topCenter : strip.centerLeft;
-    final to = side == Side.north ? strip.bottomCenter : strip.centerRight;
-    canvas.drawRect(
-      strip,
-      Paint()
-        ..shader = ui.Gradient.linear(from, to, <Color>[
-          Color.fromRGBO(0, 0, 0, depth),
-          const Color(0x00000000),
-        ]),
-    );
   }
 }

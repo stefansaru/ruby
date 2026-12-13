@@ -660,7 +660,7 @@ class _GridPainter extends CustomPainter {
     ];
   }
 
-  /// The squares indoors, the wall shadows and the lights (APP-UX-037).
+  /// The squares indoors and the lights (APP-UX-037).
   late final GridLight _light = GridLight.of(session.c);
 
   /// The floor of each area by its index ('ice', 'water'...).
@@ -1330,10 +1330,11 @@ class _GridPainter extends CustomPainter {
       (int square, Offset foot) => footSquareOf(c, square, foot),
     );
 
-    // The shade of the rooms indoors, the shadows of their walls and the
-    // light of their lamps (APP-UX-037): over the floors, the walls and
-    // the objects, under everything a player reads or moves. The lamps
-    // breathe while the board lives (docs/ArtStyle.md 11).
+    // The shade of the rooms indoors and the light of their lamps
+    // (APP-UX-037; no wall casts a shadow since 2026-12-13): over the
+    // floors, the walls and the objects, under everything a player reads
+    // or moves. The lamps breathe while the board lives (docs/ArtStyle.md
+    // 11).
     final tops = <(Offset, int, double)>[
       for (final (at, square) in _things.topLights(gridIndex))
         (at, c.cells[square].area, flameLightAt(square, t)),

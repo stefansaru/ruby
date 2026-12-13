@@ -220,9 +220,11 @@ void main() {
       'and a tap finds it there', (tester) async {
     await loadGameFonts(tester);
     // In input/5 as it is, the Cafe's name hangs from the wall under the
-    // Lawn's lowest row, (2, 0): the Lawn's name stays over the head
-    // rather than stand on that wall (owner, 2026-12-10, TODO 297: no two
-    // tags side by side; until then it moved there).
+    // Lawn's lowest row, (2, 0): the Lawn's name does not stand on that
+    // wall (owner, 2026-12-10, TODO 297: no two tags side by side; until
+    // then it moved there); it goes to the free corner at the bottom right,
+    // on the wall under (1, 1) (rule 6, owner 2026-12-13; it stayed over
+    // the head until then).
     final crowded = parseCase(problem5);
     final cg = phoneGeometry(crowded, 0);
     final lawnTab = tabOf(crowded, cg, 'Lawn');
@@ -235,8 +237,10 @@ void main() {
       tinyFace,
       pos: cpos,
     ).firstWhere((AreaTab t) => t.area == lawnTab.area);
-    expect(stayed.bottom, isFalse);
-    expect(stayed.at, cg.rectOf(0, 0).topLeft);
+    expect(stayed.bottom, isTrue);
+    expect(stayed.box.right, closeTo(cg.rectOf(1, 1).right, 0.01));
+    expect(stayed.box.bottom, closeTo(cg.rectOf(1, 1).bottom, 0.01));
+    expect(stayed.box.overlaps(cg.rectOf(0, 0).deflate(1)), isFalse);
     // With the Lawn one square longer, (2, 0), the Cafe's name hangs from
     // (2, 1) and the wall under (2, 0) is free: the Lawn's name goes to
     // its bottom wall, the left of its lowest row.
