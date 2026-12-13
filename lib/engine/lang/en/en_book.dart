@@ -319,17 +319,20 @@ mixin EnBook on WordingBase, EnCommon, EnStory {
   String? plainTermText(String id, Mode mode) => switch (id) {
     'rowcol' => switch (mode) {
       Mode.detective =>
-        'Columns and rows carry **numbers**, written round the grid: '
+        'Columns and rows carry **numbers**, written below and to the left of the '
+            'grid: '
             'columns from the left, rows from the top. A square is named by '
             'both: **column 3, row 2**. At most one person can be in each row '
             'and each column.',
       Mode.cat =>
-        'Columns and rows carry **numbers**, written round the grid: '
+        'Columns and rows carry **numbers**, written below and to the left of the '
+            'grid: '
             'columns from the left, rows from the top. A square is named by '
             'both: **column 3, row 2**. At most one cat can be in each row '
             'and each column.',
       Mode.christmas =>
-        'Columns and rows carry **numbers**, written round the grid: '
+        'Columns and rows carry **numbers**, written below and to the left of the '
+            'grid: '
             'columns from the left, rows from the top. A square is named by '
             'both: **column 3, row 2**. At most one character can be in each row '
             'and each column.',

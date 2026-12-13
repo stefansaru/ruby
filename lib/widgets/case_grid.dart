@@ -23,6 +23,7 @@ import 'case_grid_openings.dart';
 import 'glass_math.dart';
 import 'grid_geometry.dart';
 import 'grid_light.dart';
+import 'head_depth.dart';
 import 'hint_marks_paint.dart';
 import 'ink.dart';
 import 'perches.dart';
@@ -37,6 +38,7 @@ export 'area_tabs.dart';
 export 'board_motion.dart';
 export 'glass_math.dart';
 export 'grid_geometry.dart';
+export 'head_depth.dart';
 
 /// Walls, the tabs that carry the area names on them and the crosses: the
 /// ink of the board, one theme colour ([boardInk]).
@@ -787,6 +789,7 @@ class _GridPainter extends CustomPainter {
       final first = c.cells[group.first];
       if (_floors[first.area] != 'water') continue;
       if (!floatKinds.contains(c.kinds[first.kind].name)) continue;
+      if (!floorBelow(c, group, 'water')) continue;
       final l = _things.layout(group, t: t);
       if (l == null) continue;
       final lift = _bob(group, t) * p;
@@ -820,13 +823,18 @@ class _GridPainter extends CustomPainter {
       final floor = _floors[x.area];
       if (x.grid != gridIndex || (floor != 'ice' && floor != 'water')) continue;
       final person = c.people[n];
+      if (!floorBelow(c, <int>[pos[n]], floor!)) continue;
       final piece = pieceOf(art, person, mode, find, heads: heads);
       if (piece.image == null) continue;
-      // On a float, with it (owner, 2026-12-13).
+      // On a float, with it (owner, 2026-12-13); swimming, with its bob.
       final centre = g
           .rectOf(x.row, x.col)
           .center
-          .translate(0, -g.cell * _floatLift(pos[n], t));
+          .translate(0, -g.cell * _floatLift(pos[n], t))
+          .translate(
+            0,
+            swims(c, pos[n]) ? -g.cell * swimBobAt(pos[n], t) / gridArt : 0,
+          );
       final radius = g.cell * headShare / 2;
       final foot = centre.dy + radius;
       final reach = floor == 'ice' ? iceReach : waterReach;
@@ -1261,6 +1269,9 @@ class _GridPainter extends CustomPainter {
     // The objects, row by row from the top: a lower one over a higher one
     // (docs/ArtStyle.md 9).
     final names = <(String, Offset, Color)>[];
+    // Each object drawn, by its bottom row, its box and how to draw it again:
+    // what may cover the lowest quarter of a head behind it.
+    final fronts = <(int, Rect, List<int>, void Function())>[];
     for (final group in _things.order(gridIndex)) {
       final first = c.cells[group.first];
       // The walls across the board above this object's bottom row: behind
@@ -1291,11 +1302,23 @@ class _GridPainter extends CustomPainter {
         // with it.
         final lift = _bob(group, t) * cell / gridArt;
         final by = carBob[first.area] ?? Offset.zero;
-        canvas
-          ..save()
-          ..translate(by.dx, by.dy - lift);
-        _things.paintLayout(canvas, layout);
-        canvas.restore();
+        void draw() {
+          canvas
+            ..save()
+            ..translate(by.dx, by.dy - lift);
+          _things.paintLayout(canvas, layout);
+          canvas.restore();
+        }
+
+        draw();
+        if (!moving) {
+          fronts.add((
+            group.map((int i) => c.cells[i].row).reduce(math.max),
+            layout.box.shift(Offset(by.dx, by.dy - lift)),
+            group,
+            draw,
+          ));
+        }
         if (!moving && _smokes(group)) {
           paintSmoke(canvas, t, group.first, layout.box, cell);
         }
@@ -1415,6 +1438,12 @@ class _GridPainter extends CustomPainter {
       centre = centre.translate(0, -cell * _riderLift(pos[p], t));
       // On a float on the water, up and down with it (owner, 2026-12-13).
       centre = centre.translate(0, -cell * _floatLift(pos[p], t));
+      // In the water with nothing under it, it swims: up and down slowly,
+      // each out of step, ripples round it (owner, 2026-12-13).
+      final swimmer = !onPaper && swims(c, pos[p]);
+      if (swimmer) {
+        centre = centre.translate(0, -cell * swimBobAt(pos[p], t) / gridArt);
+      }
       final share = drawn ? headShare : discShare;
       var radius = cell * share / 2;
       // Inside a car, a little smaller, under its shell (GEN-100).
@@ -1478,6 +1507,33 @@ class _GridPainter extends CustomPainter {
             ),
           );
       }
+      // In depth order, capped (docs/Borders.md 12): the front walls below
+      // its row and the objects of the rows below that rise into its
+      // lowest quarter are taken out of the head there; above it the head
+      // is whole. Not inside a car, over which a head stays, nor under the
+      // glass or on paper.
+      final tile = Rect.fromCircle(center: centre, radius: radius);
+      final band = headsInDepth && !onPaper && !underGlass && drop == null
+          ? headCoverOf(art, piece, tile)
+          : null;
+      final covers = band == null || (_station?.inCar(pos[p]) ?? false)
+          ? const <void Function()>[]
+          : <void Function()>[
+              for (final line in lines)
+                if (line > x.row && line <= x.row + 2) ...across[line]!,
+              // Not the object it is on (a bed two squares long).
+              for (final (row, box, group, draw) in fronts)
+                if (row > x.row &&
+                    box.overlaps(band) &&
+                    !group.contains(pos[p]))
+                  draw,
+            ];
+      if (swimmer && drawn) {
+        paintRipples(canvas, square, radius, pos[p], t, _water, cell / gridArt);
+      }
+      if (covers.isNotEmpty) {
+        canvas.saveLayer(tile.inflate(radius), Paint());
+      }
       paintPiece(
         canvas,
         centre,
@@ -1495,6 +1551,19 @@ class _GridPainter extends CustomPainter {
         face: _letters,
         square: square,
       );
+      if (covers.isNotEmpty) {
+        canvas
+          ..save()
+          ..clipRect(band!)
+          ..saveLayer(band, Paint()..blendMode = BlendMode.dstOut);
+        for (final draw in covers) {
+          draw();
+        }
+        canvas
+          ..restore()
+          ..restore()
+          ..restore();
+      }
       if (underGlass) canvas.restore();
       if (!onPaper && misplaced[p] && !underGlass) {
         wrongs.add(

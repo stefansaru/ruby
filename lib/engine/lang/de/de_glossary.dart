@@ -31,7 +31,8 @@ deGlossary = <String, (String, String)>{
   ),
   'rowcol': (
     'Zeile und Spalte',
-    'Am Raster stehen **Nummern**: Die Spalten sind von links nach rechts '
+    'Unter dem Raster und links davon stehen **Nummern**: '
+        'Die Spalten sind von links nach rechts '
         'nummeriert, die Zeilen von oben nach unten. Beide zusammen benennen '
         'ein Feld: **Spalte 3, Zeile 2**. In einer Zeile sind nie zwei {ones}, '
         'und in einer Spalte auch nicht.',

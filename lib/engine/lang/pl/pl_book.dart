@@ -342,17 +342,20 @@ mixin PlBook on WordingBase, PlNames, PlStory {
   String? plainTermText(String id, Mode mode) => switch (id) {
     'rowcol' => switch (mode) {
       Mode.detective =>
-        'Wokół planszy znajdziesz **numery** kolumn i rzędów. Kolumny '
+        'Pod planszą i po jej lewej stronie znajdziesz **numery** '
+            'kolumn i rzędów. Kolumny '
             'liczy się od lewej, a rzędy od góry. Pole wskazują oba numery, '
             'na przykład: **kolumna 3, rząd 2**. W każdym rzędzie i w każdej '
             'kolumnie może być najwyżej jedna osoba.',
       Mode.cat =>
-        'Wokół planszy znajdziesz **numery** kolumn i rzędów. Kolumny '
+        'Pod planszą i po jej lewej stronie znajdziesz **numery** '
+            'kolumn i rzędów. Kolumny '
             'liczy się od lewej, a rzędy od góry. Pole wskazują oba numery, '
             'na przykład: **kolumna 3, rząd 2**. W każdym rzędzie i w każdej '
             'kolumnie może być najwyżej jeden kot.',
       Mode.christmas =>
-        'Wokół planszy znajdziesz **numery** kolumn i rzędów. Kolumny '
+        'Pod planszą i po jej lewej stronie znajdziesz **numery** '
+            'kolumn i rzędów. Kolumny '
             'liczy się od lewej, a rzędy od góry. Pole wskazują oba numery, '
             'na przykład: **kolumna 3, rząd 2**. W każdym rzędzie i w każdej '
             'kolumnie może być najwyżej jedna postać.',

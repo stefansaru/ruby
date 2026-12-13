@@ -331,20 +331,20 @@ mixin EsBook on WordingBase, EsNames {
   String? plainTermText(String id, Mode mode) => switch (id) {
     'rowcol' => switch (mode) {
       Mode.detective =>
-        'Las columnas y las filas llevan **números** alrededor del '
-            'tablero. Las columnas se numeran de izquierda a derecha y las '
+        'Las columnas y las filas llevan **números** debajo y a la '
+            'izquierda del tablero. Las columnas se numeran de izquierda a derecha y las '
             'filas de arriba abajo. Para nombrar una casilla, usa los dos '
             'números: **columna 3, fila 2**. En cada fila y en cada columna '
             'hay como mucho una persona.',
       Mode.cat =>
-        'Las columnas y las filas llevan **números** alrededor del '
-            'tablero. Las columnas se numeran de izquierda a derecha y las '
+        'Las columnas y las filas llevan **números** debajo y a la '
+            'izquierda del tablero. Las columnas se numeran de izquierda a derecha y las '
             'filas de arriba abajo. Para nombrar una casilla, usa los dos '
             'números: **columna 3, fila 2**. En cada fila y en cada columna '
             'hay como mucho un gato.',
       Mode.christmas =>
-        'Las columnas y las filas llevan **números** alrededor del '
-            'tablero. Las columnas se numeran de izquierda a derecha y las '
+        'Las columnas y las filas llevan **números** debajo y a la '
+            'izquierda del tablero. Las columnas se numeran de izquierda a derecha y las '
             'filas de arriba abajo. Para nombrar una casilla, usa los dos '
             'números: **columna 3, fila 2**. En cada fila y en cada columna '
             'hay como mucho un personaje.',

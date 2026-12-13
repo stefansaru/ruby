@@ -495,6 +495,92 @@ solution A=1:1:1 B=1:2:2 V=1:3:3
     }
   });
 
+  testWidgets('APP-UX-043 a low edge follows its boundary where it steps '
+      '(owner, 2026-12-13, cat-easy-019): its line side faces the line '
+      'whichever side owns it, the outer corner turns with the ground '
+      'beyond, the inner one comes into the corner point', (tester) async {
+    await tester.runAsync(Art.load);
+    addTearDown(() => Art.loaded.value = null);
+    // A pier stepping down to the right over the sea, as cat-easy-019's.
+    String pier(List<String> rows, String solution) =>
+        '''
+case test-border-pier
+setting beach
+area A Sea
+area C Pier
+grid Beach 3 3
+${rows.join('\n')}
+person A Adam m
+person B Bea f
+silent V Viola f
+clue A is in C
+clue B is in A
+solution $solution
+''';
+    final stepped = parseCase(
+      pier(<String>[
+        'A.. C.. C..',
+        'A.. A.. C..',
+        'A.. A.. A..',
+      ], 'A=1:1:2 V=1:2:3 B=1:3:1'),
+    );
+    final g = GridGeometry(stepped.grids.first, _box);
+    final p = g.cell / borderArt;
+    final art = Art.loaded.value;
+    final paint = BorderPainter(
+      stepped,
+      0,
+      g,
+      art,
+      BoardGround(stepped, 0, g, art),
+    );
+    // The step: an inner corner at row 1, column 2 (the sea's corner poking
+    // into the pier), outer corners at the pier's convex corners.
+    expect(
+      paint.corners.where((k) => k.inner && k.row == 1 && k.col == 2),
+      hasLength(1),
+    );
+    expect(
+      paint.corners.where((k) => !k.inner && k.row == 2 && k.col == 2),
+      hasLength(1),
+    );
+    final now = await shot(tester, stepped);
+    // At the outer corner (the pier's square at row 2, column 3, its
+    // bottom left), one art pixel in from the corner point: the sea turned
+    // in, not the pier's planks poking out past the rounded edge.
+    final v = g.rectOf(1, 2).bottomLeft;
+    final sliver = at(now, v.translate(1.2 * p, -1.2 * p));
+    expect(blue(sliver), greaterThan(sliver >> 24 & 0xFF), reason: 'sea');
+    // The inner corner's line side runs into the corner point: just inside
+    // the pier diagonally off the sea's corner, the edge (dark wood), and
+    // one thickness out along the diagonal past its quarter circle, the
+    // pier's planks again.
+    final w = g.rectOf(0, 1).bottomRight;
+    final mirroredPier = parseCase(
+      pier(<String>[
+        'C.. C.. A..',
+        'C.. A.. A..',
+        'A.. A.. A..',
+      ], 'A=1:1:2 V=1:2:1 B=1:3:3'),
+    );
+    final other = await shot(tester, mirroredPier);
+    // The same step mirrored left to right draws the same edge mirrored:
+    // the line side faces the line on both sides (sampled at art pixel
+    // centres across the strip down the board, row 2's middle).
+    final line = g.rectOf(1, 2).left;
+    final mid = g.rectOf(1, 2).center.dy;
+    var same = 0;
+    for (var k = 0; k < 16; k++) {
+      final a = at(now, Offset(line + (k + 0.5) * p, mid));
+      final b = at(other, Offset(g.rectOf(1, 0).right - (k + 0.5) * p, mid));
+      if ((light(a) - light(b)).abs() < 30) same++;
+    }
+    expect(same, greaterThanOrEqualTo(14));
+    final inside = at(now, w.translate(2 * p, -2 * p));
+    final planks = at(now, w.translate(20 * p, -20 * p));
+    expect(inside, isNot(planks));
+  });
+
   testWidgets('APP-UX-043 the shore in soft curves that drift, its corners '
       'rounded: an outer corner of the water and an inner one (owner, '
       '2026-12-13, input/shore_sawtooth.png)', (tester) async {

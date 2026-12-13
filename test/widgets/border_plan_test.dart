@@ -292,9 +292,48 @@ void main() {
     final deck = of(AreaClass.deck, AreaClass.water, 'deck', 'water');
     expect((deck.strip, deck.owner), ('deck_edge', 0));
     expect(
-      of(AreaClass.grass, AreaClass.grass, 'grass', 'grass').kind,
+      of(AreaClass.sand, AreaClass.sand, 'sand', 'sand').kind,
       BorderKind.shade,
     );
+    // Two areas on one grass ground: the bush line parts them (owner,
+    // 2026-12-13 23:35, input/grass_bushline.png).
+    for (final floor in grassFloors) {
+      final bush = of(AreaClass.grass, AreaClass.grass, floor, floor);
+      expect(
+        (bush.kind, bush.strip, bush.owner),
+        (BorderKind.low, 'bush_line', 0),
+      );
+    }
+  });
+
+  test('APP-UX-043 the Campsite and the Field (easy-021 to easy-093) are '
+      'parted by the bush line, the second a shade apart', () {
+    var seen = 0;
+    for (final text in <String>[for (final p in casePacks.values) ...p]) {
+      final c = parseCase(text);
+      if (c.setting != 'camp') continue;
+      final plan = BorderPlan.of(c, 0);
+      for (final e in plan.edges) {
+        if (e.other < 0) continue;
+        final a = c.areas[c.cells[e.cell].area].name;
+        final b = c.areas[c.cells[e.other].area].name;
+        if (<String>{a, b}.containsAll(<String>{'Tents', 'Field'})) {
+          seen++;
+          expect(
+            (e.kind, e.strip),
+            (BorderKind.low, 'bush_line'),
+            reason: c.id,
+          );
+          expect(
+            plan.shaded.contains(c.cells[e.cell].area) !=
+                plan.shaded.contains(c.cells[e.other].area),
+            isTrue,
+            reason: c.id,
+          );
+        }
+      }
+    }
+    expect(seen, greaterThan(0));
   });
 
   test('APP-UX-043 neighbours on one ground are shaded apart, two colours', () {
@@ -326,5 +365,31 @@ void main() {
     expect(AreaClass.brick.isRoom, isTrue);
     expect(AreaClass.deck.isHalfOpen, isTrue);
     expect(wallMaterial(AreaClass.grass), isNull);
+  });
+
+  test('APP-UX-043 the Summit is roped off from the other snow areas with a '
+      'rope on small orange posts, on its own side (owner, 2026-12-14)', () {
+    var seen = 0;
+    for (final c in everyCase) {
+      if (!c.areas.any((AreaDef a) => a.name == summitArea)) continue;
+      final plan = BorderPlan.of(c, 0);
+      for (final e in plan.edges) {
+        if (e.other < 0) continue;
+        final a = c.areas[c.cells[e.cell].area].name;
+        final b = c.areas[c.cells[e.other].area].name;
+        if ((a == summitArea) == (b == summitArea)) continue;
+        final other = a == summitArea ? b : a;
+        if (plan
+            .classes[c.areas.indexWhere((AreaDef x) => x.name == other)]
+            .isRoom) {
+          continue;
+        }
+        seen++;
+        expect((e.kind, e.strip), (BorderKind.low, 'marker_poles'));
+        expect(c.areas[c.cells[e.owner].area].name, summitArea);
+      }
+    }
+    expect(seen, greaterThan(0));
+    expect(pieceSize('marker_poles_row')!.$2, lessThanOrEqualTo(16));
   });
 }

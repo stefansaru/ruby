@@ -332,19 +332,19 @@ mixin RoBook on WordingBase, RoNames, RoCommon {
   String? plainTermText(String id, Mode mode) => switch (id) {
     'rowcol' => switch (mode) {
       Mode.detective =>
-        'Coloanele și rândurile au **numere** scrise pe marginea grilei. '
+        'Coloanele și rândurile au **numere** scrise sub grilă și în stânga ei. '
             'Numerotarea coloanelor începe din stânga, iar cea a rândurilor, '
             'de sus. Identifici o căsuță după coloană și rând: **coloana 3, '
             'rândul 2**. Pe fiecare rând și pe fiecare coloană poate fi cel '
             'mult o persoană.',
       Mode.cat =>
-        'Coloanele și rândurile au **numere** scrise pe marginea grilei. '
+        'Coloanele și rândurile au **numere** scrise sub grilă și în stânga ei. '
             'Numerotarea coloanelor începe din stânga, iar cea a rândurilor, '
             'de sus. Identifici o căsuță după coloană și rând: **coloana 3, '
             'rândul 2**. Pe fiecare rând și pe fiecare coloană poate fi cel '
             'mult o pisică.',
       Mode.christmas =>
-        'Coloanele și rândurile au **numere** scrise pe marginea grilei. '
+        'Coloanele și rândurile au **numere** scrise sub grilă și în stânga ei. '
             'Numerotarea coloanelor începe din stânga, iar cea a rândurilor, '
             'de sus. Identifici o căsuță după coloană și rând: **coloana 3, '
             'rândul 2**. Pe fiecare rând și pe fiecare coloană poate fi cel '

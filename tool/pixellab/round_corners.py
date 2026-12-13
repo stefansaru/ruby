@@ -15,8 +15,9 @@ Two drawings a strip, each R x R (R = 20), in one orientation; the board mirrors
 - `<strip>_round_in`: the corner where the owner's area turns round a square of another
   area that lies to the bottom right of the corner point V (the strip on the north
   square's south edge and on the west square's east edge). V is at (column width, row
-  height) in the box; the ring's centre is the box's bottom-right; its inner side lies
-  on the lines; nothing is drawn on the other area's square.
+  height) in the box; the line side runs on the lines into V, the far side a quarter
+  circle round V (since 2026-12-13, cat-easy-019); nothing is drawn on the other area's
+  square.
 
 Only the solid strips are rounded (ROUNDED below): a fence, railing, rope or row of
 poles keeps its square corner, where a post reads better than a bent rail.
@@ -45,6 +46,7 @@ ROUNDED = (
     'sett_band',
     'quay_edge',
     'deck_edge',
+    'deck_land_edge',
     'platform_edge',
     'gutter',
 )
@@ -55,21 +57,16 @@ def bend(row: Image.Image, tr: int, tc: int, inner: bool) -> Image.Image:
     src = row.load()
     px = out.load()
     w = row.width
+    if inner:
+        return bend_inner(row, tr, tc)
     # The ring's centre, in box pixels.
-    cx, cy = (R, R) if inner else (0, 0)
+    cx, cy = 0, 0
     for y in range(R):
         for x in range(R):
-            if inner and x >= tc and y >= tr:
-                continue  # the other area's square
             dx, dy = x + 0.5 - cx, y + 0.5 - cy
             r = math.hypot(dx, dy)
-            # The angle from the edge across the board (0) to the one down (1).
-            if inner:
-                # Up from the centre (the row leg) is 0, left (the column leg) 1.
-                a = math.atan2(-dx, -dy) / (math.pi / 2)
-            else:
-                # Down from the centre (the row leg) is 0, right (the column leg) 1.
-                a = math.atan2(dx, dy) / (math.pi / 2)
+            # Down from the centre (the row leg) is 0, right (the column leg) 1.
+            a = math.atan2(dx, dy) / (math.pi / 2)
             if a < 0 or a > 1:
                 continue
             t = tr + (tc - tr) * a
@@ -77,11 +74,49 @@ def bend(row: Image.Image, tr: int, tc: int, inner: bool) -> Image.Image:
             if r < lo or r >= R:
                 continue
             depth = (r - lo) / t  # 0 at the inner radius, 1 at the outer
-            # The line side is the bottom row of the row piece (row tr - 1): the outer
-            # radius of an outer corner, the inner radius of an inner one.
-            k = depth if not inner else 1 - depth
-            src_row = min(tr - 1, max(0, int(k * tr)))
+            # The line side is the bottom row of the row piece (row tr - 1): the
+            # outer radius of an outer corner.
+            src_row = min(tr - 1, max(0, int(depth * tr)))
             along = int(a * (math.pi / 2) * (R - t / 2)) % w
+            px[x, y] = src[along, src_row]
+    return out
+
+
+def bend_inner(row: Image.Image, tr: int, tc: int) -> Image.Image:
+    """The inner corner (owner, 2026-12-13, cat-easy-019: "every low edge follows its
+    boundary exactly"): its line side runs on the two lines into the corner point V
+    itself, sharp, and its far side is a quarter circle round V of the strip's
+    thickness; until then the ring turned round a centre four pixels inside the other
+    area's square and the band swung out in a hook. The box's parts beyond V (each
+    leg's last R - tc or R - tr pixels) are the straight strip."""
+    out = Image.new('RGBA', (R, R), (0, 0, 0, 0))
+    src = row.load()
+    px = out.load()
+    w = row.width
+    for y in range(R):
+        for x in range(R):
+            if x >= tc and y >= tr:
+                continue  # the other area's square
+            if x >= tc:
+                # The row leg, straight: the line at y = tr.
+                depth = (tr - (y + 0.5)) / tr
+                along = x % w
+            elif y >= tr:
+                # The column leg, straight: the line at x = tc.
+                depth = (tc - (x + 0.5)) / tc
+                along = y % w
+            else:
+                dx, dy = tc - (x + 0.5), tr - (y + 0.5)
+                r = math.hypot(dx, dy)
+                # Up from V (the row leg) is 0, left (the column leg) 1.
+                a = math.atan2(dx, dy) / (math.pi / 2)
+                t = tr + (tc - tr) * a
+                if r >= t:
+                    continue
+                depth = r / t
+                along = int(a * (math.pi / 2) * (t / 2)) % w
+            # The line side is the row piece's bottom row (depth 0).
+            src_row = min(tr - 1, max(0, tr - 1 - int(depth * tr)))
             px[x, y] = src[along, src_row]
     return out
 

@@ -34,7 +34,8 @@ plGlossary = <String, (String, String)>{
   // Gemini review, 2026-12-06; the words: Gemini).
   'rowcol': (
     'Rząd i kolumna',
-    'Kolumny i rzędy mają **numery**, wypisane wokół planszy: kolumny od '
+    'Kolumny i rzędy mają **numery**, wypisane pod planszą i po jej '
+        'lewej stronie: kolumny od '
         'lewej, rzędy od góry. Nazwa pola składa się z obu numerów: '
         // "Never more than one", as the English "Only one ... is ever in a
         // row": a grid may have a row with nobody (exploratory play,

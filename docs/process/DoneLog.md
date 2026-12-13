@@ -3841,3 +3841,32 @@ drawn in its wall as main ruled, B-12 B; packs made again).
   place, and the lists' row end (`caseRowEnd`): the find once solved, the hourglass of a case left
   half done. Picture: output/scratch/more90/recent_1.png.
 
+## The final bravo batch (2026-12-14, worktree agent)
+
+- Heads in depth order, capped at a quarter (the owner's "capped" mockup of
+  output/scratch/more87): the front walls below a head's row and the objects of lower rows rising
+  into it take the head out of its lowest quarter only (`headsInDepth`, `head_depth.dart`); a head
+  in a train car, under the glass or on paper stays whole. docs/Borders.md 12; `heads_depth_test`.
+- Swimmers: a person in the water with nothing under it bobs one art pixel, slowly, each out of
+  step, with flat rings spreading round it in four steps (one still ring with motion off;
+  `swims`, `swimBobAt`, `ripplesAt`, `paintRipples`). Reflections only where every square directly
+  below is the same floor (`floorBelow`): none on the last row or over land. `swimmers_test`.
+- Low edges on their boundary at steps (cat-easy-019, the owner's pier neck): strips owned below or
+  right mirrored, outer corners filled beyond the curve with the ground across, inner corners into
+  the corner point (`round_corners.py`); a deck's piles only over water and ice, its plank alone on
+  land (`deck_land_edge`). Two areas on one grass ground parted by the bush line; the Summit roped
+  off with orange posts (`marker_poles`). docs/Borders.md 15.
+- Windows of every wall glass (a sheen and two streaks over the floor seen through; a wall down the
+  board's window was a solid sill). The crawlers seen from above cast their shadow under their body;
+  the dune, the snow bank and the snow pile cast none (`flatKinds`).
+- L drawings: the corner sofa opening to the top left its downward drawing turned (backs outside);
+  every unturned L laid to cover its squares (the kitchen corner counter's top row looked free).
+  Sheet of every L kind in four corners: output/scratch/more88/L_sheet.png.
+- The glossary's small grids numbered below and left only; "Row and column" says "written below and
+  to the left of the grid" in ten languages (nine agent drafts). A grid word of a statement (column
+  N, row N, corner, edge) lights its squares and its card shows only its text (`gridWordSquares`,
+  `showTermLit`). Every ski chair one drawing.
+- Pictures: output/scratch/more88/ (`*_before_vs_after.png`; living boards at 0.6 and 1.4 s;
+  `ell/`; the owner's generated beach cases rebuilt in `bravo_shots_test`). Not done this round: the
+  "beside" wording (hint step, card, statement phrase) and the straight multi-square drawings drawn
+  low in their frames (see TODO).

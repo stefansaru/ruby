@@ -42,7 +42,7 @@ roGlossary = <String, (String, String)>{
     'Rând și coloană',
     // ChatGPT's rewrite (owner, 2026-12-06 (review walkthrough)); the last sentence
     // "never two", as the rules card, since a column can be empty.
-    'Coloanele și rândurile au **numere** scrise pe marginea grilei. '
+    'Coloanele și rândurile au **numere** scrise sub grilă și în stânga ei. '
         'Numerotarea coloanelor începe din stânga, iar cea a rândurilor, de '
         // Gemini's line (owner, 2026-12-08, row 9; "le cuprinde pe
         // amândouă" until then).

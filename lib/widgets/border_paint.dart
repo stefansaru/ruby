@@ -180,6 +180,10 @@ Color windowFrameOf(String material) => switch (material) {
   _ => const Color(0xFFF2EEE4),
 };
 
+/// The faint pale sheen of a window's glass over what is seen through it
+/// ([BorderPainter]'s `_glass`).
+const Color glassSheen = Color(0x38E6F4FF);
+
 /// The low edges whose corners are rounded (owner, 2026-12-13, corners C:
 /// "larger rounding (about 20 px) where edges meet, one corner drawing per
 /// edge kind rotated/mirrored"; `<strip>_round_out` and `_round_in`, made by
@@ -197,6 +201,7 @@ const Set<String> roundedStrips = <String>{
   'sett_band',
   'quay_edge',
   'deck_edge',
+  'deck_land_edge',
   'platform_edge',
   'gutter',
 };
@@ -577,6 +582,35 @@ class BorderPainter {
       canvas
         ..drawPath(thick, Paint()..color = const Color(0xD9FFFFFF))
         ..drawPath(faint, Paint()..color = const Color(0x66FFFFFF));
+    }
+    canvas.restore();
+  }
+
+  /// A pane of glass over the window opening [r], the floor beyond seen
+  /// through it: a faint pale sheen and a glint from its top left (across
+  /// the board, or [down] it), so that a window over a plain floor (the
+  /// sea) reads as glass and not as a painted pane (owner, 2026-12-14,
+  /// input/cafe_window_lizard.png).
+  void _glass(Canvas canvas, Rect r, {bool down = false}) {
+    canvas
+      ..save()
+      ..clipRect(r)
+      ..drawRect(r, Paint()..color = glassSheen);
+    // Two pale streaks slanting across the pane, the classic glint of
+    // glass, one art pixel wide or two.
+    final streak = Paint()
+      ..color = const Color(0x66FFFFFF)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = (down ? 1 : 2) * p;
+    final rise = r.height;
+    for (final (at, wide) in <(double, double)>[(0.25, 1), (0.55, 0.5)]) {
+      final x = r.left + r.width * at;
+      streak.strokeWidth = (down ? 1 : 2) * p * wide;
+      canvas.drawLine(
+        Offset(x, r.bottom),
+        Offset(x + rise * 0.6, r.top),
+        streak,
+      );
     }
     canvas.restore();
   }
@@ -969,6 +1003,9 @@ class BorderPainter {
         Paint()..color = daylight,
       );
     }
+    if (window && !e.onOutline) {
+      _glass(canvas, Rect.fromLTRB(wa, capTop, wb, sillTop));
+    }
     if (window) {
       canvas.clipRect(
         Rect.fromLTRB(wa, capTop - p, wb, sillTop),
@@ -1149,6 +1186,7 @@ class BorderPainter {
           ..translate(0, giverBelow ? into.top - line : into.bottom - line);
         ground.floorOfSquare(canvas, e.giver);
         canvas.restore();
+        _glass(canvas, opening);
       }
       canvas.clipRect(
         Rect.fromLTRB(wa, into.top - p, wb, sillTop),
@@ -1342,12 +1380,12 @@ class BorderPainter {
     canvas.restore();
     if (o == null) return;
     if (!o.isDoor) {
-      // A low sill in the opening, its two ends shaded, the pane a line.
+      // Glass in the opening, the floor seen through it (owner,
+      // 2026-12-14, input/cafe_window_lizard.png: "Cafe's bottom left
+      // window is not see through"; a solid sill in the frame's colour
+      // until then), its two ends shaded, the pane a line.
+      _glass(canvas, Rect.fromLTRB(left, wa, left + w, wb), down: true);
       canvas
-        ..drawRect(
-          Rect.fromLTRB(left, wa, left + w, wb),
-          Paint()..color = windowFrameOf(material),
-        )
         ..drawRect(
           Rect.fromLTRB(left, wa, left + w, wa + p),
           Paint()..color = const Color(0x66000000),
@@ -1413,79 +1451,85 @@ class BorderPainter {
   /// border). Pure: the tests read it.
   List<RoundCorner> get corners => _rounding.$1;
 
-  late final (List<RoundCorner>, Map<EdgeBorder, List<(bool, int)>>) _rounding =
-      () {
-        final at = <(int, int), List<EdgeBorder>>{};
-        for (final e in plan.edges) {
-          if (e.kind != BorderKind.low || !roundedStrips.contains(e.strip)) {
-            continue;
-          }
-          final x = c.cells[e.cell];
-          final ends = e.across
-              ? <(int, int)>[(x.row + 1, x.col), (x.row + 1, x.col + 1)]
-              : <(int, int)>[(x.row, x.col + 1), (x.row + 1, x.col + 1)];
-          for (final v in ends) {
-            (at[v] ??= <EdgeBorder>[]).add(e);
-          }
-        }
-        final out = <RoundCorner>[];
-        final cuts = <EdgeBorder, List<(bool, int)>>{};
-        for (final MapEntry(key: (row, col), value: list) in at.entries) {
-          if (list.length != 2) continue;
-          final h = list.firstWhere((e) => e.across, orElse: () => list.first);
-          final v = list.firstWhere((e) => !e.across, orElse: () => list.first);
-          if (!h.across || v.across || h.strip != v.strip) continue;
-          // The side of the corner point a square lies on: -1 above or left.
-          (int, int) quarter(int square) {
-            final y = c.cells[square];
-            return (y.col < col ? -1 : 1, y.row < row ? -1 : 1);
-          }
+  late final (
+    List<RoundCorner>,
+    Map<EdgeBorder, List<(bool, int)>>,
+    Map<(int, int), (EdgeBorder, EdgeBorder)>,
+  )
+  _rounding = () {
+    final at = <(int, int), List<EdgeBorder>>{};
+    for (final e in plan.edges) {
+      if (e.kind != BorderKind.low || !roundedStrips.contains(e.strip)) {
+        continue;
+      }
+      final x = c.cells[e.cell];
+      final ends = e.across
+          ? <(int, int)>[(x.row + 1, x.col), (x.row + 1, x.col + 1)]
+          : <(int, int)>[(x.row, x.col + 1), (x.row + 1, x.col + 1)];
+      for (final v in ends) {
+        (at[v] ??= <EdgeBorder>[]).add(e);
+      }
+    }
+    final out = <RoundCorner>[];
+    final cuts = <EdgeBorder, List<(bool, int)>>{};
+    final legs = <(int, int), (EdgeBorder, EdgeBorder)>{};
+    for (final MapEntry(key: (row, col), value: list) in at.entries) {
+      if (list.length != 2) continue;
+      final h = list.firstWhere((e) => e.across, orElse: () => list.first);
+      final v = list.firstWhere((e) => !e.across, orElse: () => list.first);
+      if (!h.across || v.across || h.strip != v.strip) continue;
+      // The side of the corner point a square lies on: -1 above or left.
+      (int, int) quarter(int square) {
+        final y = c.cells[square];
+        return (y.col < col ? -1 : 1, y.row < row ? -1 : 1);
+      }
 
-          final strip = h.strip!;
-          final colPiece = _piece('${strip}_col');
-          final rowPiece = _piece('${strip}_row');
-          final tc = colPiece?.width ?? 16;
-          final tr = rowPiece?.height ?? 16;
-          if (h.owner == v.owner) {
-            final (qx, qy) = quarter(h.owner);
-            out.add((
-              row: row,
-              col: col,
-              strip: strip,
-              inner: false,
-              sx: -qx,
-              sy: -qy,
-            ));
-            (cuts[h] ??= <(bool, int)>[]).add((
-              col == c.cells[h.cell].col,
-              roundArt,
-            ));
-            (cuts[v] ??= <(bool, int)>[]).add((
-              row == c.cells[v.cell].row,
-              roundArt,
-            ));
-          } else if (h.giver == v.giver) {
-            final (nx, ny) = quarter(h.giver);
-            out.add((
-              row: row,
-              col: col,
-              strip: strip,
-              inner: true,
-              sx: nx,
-              sy: ny,
-            ));
-            (cuts[h] ??= <(bool, int)>[]).add((
-              col == c.cells[h.cell].col,
-              roundArt - tc,
-            ));
-            (cuts[v] ??= <(bool, int)>[]).add((
-              row == c.cells[v.cell].row,
-              roundArt - tr,
-            ));
-          }
-        }
-        return (out, cuts);
-      }();
+      final strip = h.strip!;
+      final colPiece = _piece('${strip}_col');
+      final rowPiece = _piece('${strip}_row');
+      final tc = colPiece?.width ?? 16;
+      final tr = rowPiece?.height ?? 16;
+      legs[(row, col)] = (h, v);
+      if (h.owner == v.owner) {
+        final (qx, qy) = quarter(h.owner);
+        out.add((
+          row: row,
+          col: col,
+          strip: strip,
+          inner: false,
+          sx: -qx,
+          sy: -qy,
+        ));
+        (cuts[h] ??= <(bool, int)>[]).add((
+          col == c.cells[h.cell].col,
+          roundArt,
+        ));
+        (cuts[v] ??= <(bool, int)>[]).add((
+          row == c.cells[v.cell].row,
+          roundArt,
+        ));
+      } else if (h.giver == v.giver) {
+        final (nx, ny) = quarter(h.giver);
+        out.add((
+          row: row,
+          col: col,
+          strip: strip,
+          inner: true,
+          sx: nx,
+          sy: ny,
+        ));
+        (cuts[h] ??= <(bool, int)>[]).add((
+          col == c.cells[h.cell].col,
+          roundArt - tc,
+        ));
+        (cuts[v] ??= <(bool, int)>[]).add((
+          row == c.cells[v.cell].row,
+          roundArt - tr,
+        ));
+      }
+    }
+    return (out, cuts, legs);
+  }();
 
   /// Where the rounded corners cut a low edge's straight strip: (at its
   /// start, the left or top end; how many art pixels).
@@ -1511,6 +1555,47 @@ class BorderPainter {
       box = Rect.fromLTWH(-tc, -tr, r, r);
     } else {
       box = Rect.fromLTWH(-r, -r, r, r);
+      // Outside the curve, the owner's corner is the other side's ground:
+      // each half (split on the diagonal) the floor across the leg it turns
+      // from, mirrored over that leg's line, so the rounded edge is the
+      // border and no corner of the owner's floor pokes out past it (owner,
+      // 2026-12-13, cat-easy-019: "every low edge follows its boundary").
+      final legs = _rounding.$3[(k.row, k.col)];
+      if (legs != null) {
+        final (h, v) = legs;
+        final sx = k.sx.toDouble();
+        final sy = k.sy.toDouble();
+        // The box in board coordinates: from the corner point back into the
+        // owner's square.
+        final far = at.translate(-sx * r, -sy * r);
+        final square = Rect.fromPoints(at, far);
+        final sliver = Path.combine(
+          PathOperation.difference,
+          Path()..addRect(square),
+          Path()..addOval(Rect.fromCircle(center: far, radius: r)),
+        );
+        // The half beside the leg across the board (h): nearer its line.
+        final nearH = Path()
+          ..moveTo(at.dx, at.dy)
+          ..lineTo(far.dx, at.dy)
+          ..lineTo(far.dx, far.dy)
+          ..close();
+        final nearV = Path()
+          ..moveTo(at.dx, at.dy)
+          ..lineTo(at.dx, far.dy)
+          ..lineTo(far.dx, far.dy)
+          ..close();
+        _mirrored(
+          canvas,
+          h,
+          Path.combine(PathOperation.intersect, sliver, nearH),
+        );
+        _mirrored(
+          canvas,
+          v,
+          Path.combine(PathOperation.intersect, sliver, nearV),
+        );
+      }
     }
     canvas
       ..save()
@@ -1562,12 +1647,25 @@ class BorderPainter {
       }
       canvas.clipRect(cut, clipOp: ui.ClipOp.difference);
     }
+    // The strip's line side (the bottom of a row piece, the right of a
+    // column piece) faces the line whichever side owns it: an owner below
+    // or to the right draws it mirrored, as its rounded corners are, so a
+    // strip and its corner join edge to edge (owner, 2026-12-13, cat-easy-
+    // 019: the pier's edge "curls into the squares" where it steps; until
+    // then such a strip faced away from the line and met its mirrored
+    // corner back to front).
+    final mirrored = e.owner != e.cell;
     if (e.across) {
       final piece = _piece('${strip}_row');
       if (piece != null) {
         final h = piece.height * p;
         final y = r.bottom;
-        final top = e.owner == e.cell ? y - h : y;
+        final top = mirrored ? y : y - h;
+        if (mirrored) {
+          canvas
+            ..translate(0, 2 * top + h)
+            ..scale(1, -1);
+        }
         _part(
           canvas,
           piece,
@@ -1580,7 +1678,12 @@ class BorderPainter {
       if (piece != null) {
         final w = piece.width * p;
         final x = r.right;
-        final left = e.owner == e.cell ? x - w : x;
+        final left = mirrored ? x : x - w;
+        if (mirrored) {
+          canvas
+            ..translate(2 * left + w, 0)
+            ..scale(-1, 1);
+        }
         canvas.drawImageRect(
           piece,
           Rect.fromLTWH(0, 0, piece.width.toDouble(), piece.height.toDouble()),

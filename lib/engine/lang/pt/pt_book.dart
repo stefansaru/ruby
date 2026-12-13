@@ -334,20 +334,20 @@ mixin PtBook on WordingBase, PtNames, PtCommon, PtStory {
   String? plainTermText(String id, Mode mode) => switch (id) {
     'rowcol' => switch (mode) {
       Mode.detective =>
-        'As colunas e as linhas têm **números** escritos em volta da '
-            'grade. As colunas são numeradas da esquerda para a direita, e as '
+        'As colunas e as linhas têm **números** escritos abaixo e à '
+            'esquerda da grade. As colunas são numeradas da esquerda para a direita, e as '
             'linhas, de cima para baixo. Você identifica cada quadrado pelos '
             'dois números: **coluna 3, linha 2**. Em cada linha e em cada '
             'coluna pode haver no máximo uma pessoa.',
       Mode.cat =>
-        'As colunas e as linhas têm **números** escritos em volta da '
-            'grade. As colunas são numeradas da esquerda para a direita, e as '
+        'As colunas e as linhas têm **números** escritos abaixo e à '
+            'esquerda da grade. As colunas são numeradas da esquerda para a direita, e as '
             'linhas, de cima para baixo. Você identifica cada quadrado pelos '
             'dois números: **coluna 3, linha 2**. Em cada linha e em cada '
             'coluna pode haver no máximo um gato.',
       Mode.christmas =>
-        'As colunas e as linhas têm **números** escritos em volta da '
-            'grade. As colunas são numeradas da esquerda para a direita, e as '
+        'As colunas e as linhas têm **números** escritos abaixo e à '
+            'esquerda da grade. As colunas são numeradas da esquerda para a direita, e as '
             'linhas, de cima para baixo. Você identifica cada quadrado pelos '
             'dois números: **coluna 3, linha 2**. Em cada linha e em cada '
             'coluna pode haver no máximo um personagem.',
@@ -634,19 +634,22 @@ String? ptPtBookModeLine(BookModeLine line, Mode mode) => switch (line) {
 String? ptPtBookTermText(String id, Mode mode) => switch (id) {
   'rowcol' => switch (mode) {
     Mode.detective =>
-      'As colunas e as linhas têm **números** à volta da grelha: as '
+      'As colunas e as linhas têm **números** por baixo e à esquerda da '
+          'grelha: as '
           'colunas contam-se a partir da esquerda e as linhas a partir de '
           'cima. Cada quadrado identifica-se pelos dois números: **coluna '
           '3, linha 2**. Em cada linha e em cada coluna há no máximo uma '
           'pessoa.',
     Mode.cat =>
-      'As colunas e as linhas têm **números** à volta da grelha: as '
+      'As colunas e as linhas têm **números** por baixo e à esquerda da '
+          'grelha: as '
           'colunas contam-se a partir da esquerda e as linhas a partir de '
           'cima. Cada quadrado identifica-se pelos dois números: **coluna '
           '3, linha 2**. Em cada linha e em cada coluna há no máximo um '
           'gato.',
     Mode.christmas =>
-      'As colunas e as linhas têm **números** à volta da grelha: as '
+      'As colunas e as linhas têm **números** por baixo e à esquerda da '
+          'grelha: as '
           'colunas contam-se a partir da esquerda e as linhas a partir de '
           'cima. Cada quadrado identifica-se pelos dois números: **coluna '
           '3, linha 2**. Em cada linha e em cada coluna há no máximo uma '

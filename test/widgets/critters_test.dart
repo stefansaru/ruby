@@ -386,6 +386,17 @@ void main() {
     expect(high.center.dy, oval.center.dy - 2, reason: 'on the ground');
     expect(critterShadow(at(flier, 10), square, 64, 32), isNull);
     expect(critterShadow(at(swimmer, 26), square, 64, 32), isNull);
+    // A crawler seen from above (the lizard): its shadow under the middle
+    // of its body, not under its tail (owner, 2026-12-14).
+    for (final k in seenFromAbove) {
+      final shadow = critterShadow(at(k, 29), square, 64, 32, 32);
+      if (shadow == null) continue; // a hanging spider casts none
+      final (body, _) = shadow;
+      final box = critterBox(at(k, 29), square, 64, 32, 32);
+      expect(body.center.dy, greaterThan(box.top + box.height * 0.4));
+      expect(body.center.dy, lessThan(box.top + box.height * 0.7));
+      expect(box.contains(body.center), isTrue, reason: k.name);
+    }
   });
 
   test('APP-UX-038 a placed piece makes a critter scurry off; one never seen '

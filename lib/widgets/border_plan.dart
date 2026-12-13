@@ -258,8 +258,14 @@ class BorderPlan {
           floors[y.area],
           sameBuilding: building(x.area) == building(y.area),
           opening: openingOf(x.index, side),
+          summitA: c.areas[x.area].name == summitArea,
+          summitB: c.areas[y.area].name == summitArea,
         );
-        if (edge.kind == BorderKind.shade) {
+        // Still a shade apart behind a bush line on one grass ground.
+        if (edge.kind == BorderKind.shade ||
+            edge.kind == BorderKind.low &&
+                floors[x.area] != null &&
+                floors[x.area] == floors[y.area]) {
           sameGround.add((
             x.area < y.area ? x.area : y.area,
             x.area < y.area ? y.area : x.area,
@@ -284,6 +290,8 @@ class BorderPlan {
     String? fb, {
     bool sameBuilding = false,
     Opening? opening,
+    bool summitA = false,
+    bool summitB = false,
   }) {
     final across = side == Side.south;
     EdgeBorder make(
@@ -357,6 +365,24 @@ class BorderPlan {
         inside: true,
       );
     }
+    // The Summit of a ski resort against the other snow areas (the Piste,
+    // the Car Park): a rope on small orange posts, as the Piste's poles
+    // (owner, 2026-12-14, input/ski_chairs_summit.png).
+    if (summitA != summitB) {
+      return make(
+        BorderKind.low,
+        owner: summitA ? a : b,
+        strip: 'marker_poles',
+      );
+    }
+    // Two areas on one grass ground (the Campsite and the Field, a Lawn
+    // and a Garden): the low bush line parts them, as round the Woods,
+    // the second still a shade apart (owner, 2026-12-13 23:35,
+    // input/grass_bushline.png: "Between adjacent grassy areas we should use
+    // the grassy bush"; open, only a shade apart, until then).
+    if (fa != null && fa == fb && grassFloors.contains(fa)) {
+      return make(BorderKind.low, owner: a, strip: 'bush_line');
+    }
     if (fa != null && fa == fb) {
       return make(BorderKind.shade);
     }
@@ -400,6 +426,13 @@ class BorderPlan {
   }
 }
 
+/// The ski resort's top area, roped off from the rest (`marker_poles`).
+const String summitArea = 'Summit';
+
+/// The grass grounds: two areas on one of them are parted by the low bush
+/// line (owner, 2026-12-13 23:35), not left open.
+const Set<String> grassFloors = <String>{'grass', 'meadow'};
+
 /// What an outdoor pair gets: a strip on one side, or a blend on one side.
 typedef OutdoorRule = ({String? strip, BlendStyle? blend, bool ownerIsFirst});
 
@@ -440,7 +473,13 @@ OutdoorRule outdoorRule(AreaClass a, AreaClass b, String? fa, String? fb) {
     if (other == AreaClass.roof || other == AreaClass.street) {
       return strip('iron_railing', AreaClass.deck);
     }
-    return strip('deck_edge', AreaClass.deck);
+    // The piles only over water or ice; against land the plank alone
+    // (docs/Borders.md 3; owner, 2026-12-13, input/pier_edges_2.png: the
+    // pier's rail "should only edge the pier against water").
+    if (other == AreaClass.water || other == AreaClass.ice) {
+      return strip('deck_edge', AreaClass.deck);
+    }
+    return strip('deck_land_edge', AreaClass.deck);
   }
   if (has(AreaClass.yard)) {
     final yardSnowy = (a == AreaClass.yard ? fa : fb) == 'snow';
