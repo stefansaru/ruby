@@ -2337,3 +2337,4 @@ in docs/History.md). Every item named here says what is left.
   flip-flops), never a clue kind of that place (the beach ball is one: check the list per place);
   desert dunes get desert decor; lake shores no sand decor; a check that no decor drawing
   matches a kind of its place.
+- Owner 2026-12-13: "When objects are placed when the grid is initialized, we should show them coming with their shadow too": the opening animation (objects arriving on the board, APP-UX-020 motion) carries each object's shadow with it, in step, never appearing before or after the object.
