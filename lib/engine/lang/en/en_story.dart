@@ -66,12 +66,9 @@ mixin EnStory on WordingBase, EnCommon {
     // then "in the Kitchen, on the chair").
     // "on a hatch" when the board has two hatches, as the statements say
     // (GEN-074; owner, 2026-12-13, input/solved_a_hatch.png).
-    // The find lies ON a counter where staff stand, never "behind" it:
-    // that word is a person's on its square (owner, 2026-12-13,
-    // input/solved_on_counter.png; GEN-099).
     final on = at.kind < 0
         ? ''
-        : '${c.kinds[at.kind].behind ? 'on' : objectPrep(c, at.kind, mode)} '
+        : '${objectPrep(c, at.kind, mode)} '
               '${theOrA(c, at.kind)} ${objectName(c, at.kind)} ';
     return '**$taker** ${findDid(find)} the ${findName(find)} '
         '$on${areaPrep(c, at.area)} ${theArea(c, at.area)}.';
@@ -234,7 +231,7 @@ mixin EnHints on WordingBase, EnCommon, EnStatements, EnStory {
       for (final q in people) piece(c, q, mode),
     ], 'and');
     return 'Only $who can still be '
-        '${term(onTerm(c, kind), objectPrep(c, kind, mode))} '
+        '${term('on', objectPrep(c, kind, mode))} '
         '${aObject(c, kind)}.';
   }
 
@@ -261,8 +258,7 @@ mixin EnHints on WordingBase, EnCommon, EnStatements, EnStory {
   @override
   String hintOnNotBeside(CaseDef c, int cell, int kind, Mode mode) =>
       '${capital(theOrA(c, kind))} **${objectName(c, kind)}** stands on '
-      '**${square(c, cell)}**, and **${c.kinds[kind].behind ? 'behind' : 'on'}** '
-      'is not **beside**.';
+      '**${square(c, cell)}**, and **on** is not **beside**.';
 
   @override
   String hintTakeOff(CaseDef c, int person, Mode mode) {

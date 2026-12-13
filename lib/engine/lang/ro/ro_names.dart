@@ -49,42 +49,6 @@ class RoNoun {
   String get it => plural ? (g == 'pm' ? 'ei' : 'ele') : (fem ? 'ea' : 'el');
 }
 
-/// The genitive of a counter where staff stand (GEN-099), which "în
-/// spatele" takes: the noun after "unei" or "unui" ("unei **tejghele de
-/// bar**"), the definite form ("**tejghelei de bar**") and the definite
-/// plural, for a rule line ("**tejghelelor de bar**"). The owner, 2026-12-11,
-/// night, by multiple choice (batch 8): "în spatele tejghelei" everywhere,
-/// statements and card ("după tejghea" until then). Agent draft (TODO 142).
-const Map<String, (String, String, String)> roBehindGenitives =
-    <String, (String, String, String)>{
-      'till counter': (
-        'tejghele de vânzare',
-        'tejghelei de vânzare',
-        'tejghelelor de vânzare',
-      ),
-      'bar counter': ('tejghele de bar', 'tejghelei de bar', 'tejghelelor de bar'),
-      'coffee bar': (
-        'tejghele cu espressor',
-        'tejghelei cu espressor',
-        'tejghelelor cu espressor',
-      ),
-      'shop counter': ('case de marcat', 'casei de marcat', 'caselor de marcat'),
-      'reception desk': (
-        'birou de recepție',
-        'biroului de recepție',
-        'birourilor de recepție',
-      ),
-      'bank teller counter': (
-        'ghișeu de bancă',
-        'ghișeului de bancă',
-        'ghișeelor de bancă',
-      ),
-      'corner cafe counter': (
-        'bar de colț',
-        'barului de colț',
-        'barurilor de colț',
-      ),
-    };
 
 /// An area: the name on its tab, the preposition a sentence uses, the
 /// words between the preposition and the bold name (often none), and the

@@ -73,7 +73,8 @@ whole account in [features/BoardLife.md](../../../features/BoardLife.md)):
    top laid once a table** (owner, 2026-12-13: one of each item per counter, no two teapots
    on one counter; from the second gameplay audit of the same day until then only a kind's own
    top, the till, the bell, the screen, the papers); the
-   staff counters' tills and screens **seen from their backs** (GEN-099 keeps the rule).
+   staff counters' tills and screens **seen from their backs** (kept when GEN-099 was retired on
+   2026-12-13: the drawings stay).
 
 ## Why
 The owner's rulings of 2026-12-11 on the style guide and its pilot (TODO.md: "A style guide for the

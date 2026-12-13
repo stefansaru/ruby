@@ -198,13 +198,9 @@ mixin EnCommon on WordingBase {
   String areaName(CaseDef c, int a) =>
       name(NameKind.area, c.areas[a].name, place: c.setting);
 
-  /// "on" or "in" before the object [kind] of case [c] ([enInKinds]), or
-  /// "behind" a counter where staff stand (GEN-099; owner, 2026-12-11:
-  /// "Bea is behind the sales counter", the till counter since 2026-12-12).
+  /// "on" or "in" before the object [kind] of case [c] ([enInKinds]).
   String objectPrep(CaseDef c, int kind, [Mode mode = Mode.detective]) =>
-      c.kinds[kind].behind
-      ? 'behind'
-      : enInKinds.contains(c.kinds[kind].name) || insideVehicle(c, kind, mode)
+      enInKinds.contains(c.kinds[kind].name) || insideVehicle(c, kind, mode)
       ? 'in'
       : 'on';
 
@@ -372,7 +368,7 @@ mixin EnStatements on WordingBase, EnCommon {
               ? 'has **no** ${objectName(c, kind)}'
               : 'has ${aObject(c, kind)}';
         }
-        return '$be ${term(onTerm(c, kind), objectPrep(c, kind, mode))} '
+        return '$be ${term('on', objectPrep(c, kind, mode))} '
             '${aObject(c, kind)}';
       case BesideKind(:final int kind, :final int? exactly):
         if (exactly == null) {

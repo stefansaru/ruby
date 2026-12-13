@@ -59,9 +59,7 @@ mixin DeStory on WordingBase, DeCommon, DeStatements {
     final d = at.kind >= 0 && onlyOne(c, at.kind) ? DeDet.def : DeDet.indef;
     final on = at.kind < 0
         ? ''
-        // "auf der Theke": the find lies on a staff counter, never
-        // "hinter" it (owner, 2026-12-13, input/solved_on_counter.png).
-        : '${dePrepArticle(c.kinds[at.kind].behind ? 'auf' : objectPrep(c, at.kind, mode), d, DeCase.dat, objectNoun(c, at.kind).g)} '
+        : '${dePrepArticle(objectPrep(c, at.kind, mode), d, DeCase.dat, objectNoun(c, at.kind).g)} '
               '${objectNoun(c, at.kind).words(DeCase.dat, d)} ';
     final area = areaNoun(c, at.area);
     return '${piece(c, finder, mode, first: true)} hat '
@@ -326,7 +324,7 @@ mixin DeHints on WordingBase, DeCommon, DeStatements, DeStory {
     return 'Auf dem Feld **${square(c, cell)}** steht '
         '${art.isEmpty ? '' : '$art '}'
         '**${n.words(DeCase.nom, d)}**. '
-        '**${c.kinds[kind].behind ? 'Hinter' : 'Auf'}** ist nicht **neben**.';
+        '**Auf** ist nicht **neben**.';
   }
 
   @override

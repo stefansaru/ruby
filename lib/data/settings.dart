@@ -331,10 +331,11 @@ const Set<String> facingPairKinds = <String>{'train seat'};
 /// a wide fall seen from the front; one running down a column would read
 /// as a stream. Its first shape stays one square.
 ///
-/// The six straight counters where staff stand ([behindKinds], GEN-099)
-/// since 2026-12-12 (owner, on a mockup): whoever stands behind a counter
-/// shows over its top only when it lies across; standing, the head sat
-/// over the counter itself. The corner café counter keeps its L.
+/// The six straight counters where staff stand ([staffCounterKinds])
+/// since 2026-12-12 (owner, on a mockup): whoever stood behind a counter
+/// (GEN-099, retired 2026-12-13, docs/History.md) showed over its top only
+/// when it lay across. Kept since: their drawings, props and tops are made
+/// for a counter lying across. The corner café counter keeps its L.
 const Set<String> acrossOnly = <String>{
   'fence',
   'bookcase',
@@ -424,23 +425,18 @@ const Set<String> counterKinds = <String>{
   'toy counter', 'reception desk', 'kitchen worktop', //
 };
 
-/// The counters where staff stand, which a person can be at, behind them
-/// (GEN-099; owner, 2026-12-11: "Counters should have space for people to
-/// be behind them or in front too if it's a bank counter", then by multiple
-/// choice "Only some counters": "the counters where staff stand (shop,
-/// sales, bar, bank teller, reception, café counters)", worded "behind the
-/// counter"). In a Detective or Christmas case each is a `behind` kind
-/// (`ObjectKind.behind`): someone may stand on its square, and is behind
-/// it. The café's two are the coffee bar and the corner café counter. Not
-/// the canteen counter of a canteen or the kitchen worktop (the owner:
-/// "worktops and serving counters stay blocked"), nor the kitchen's corner
-/// counter or the pastry case; and since 2026-12-11, night, not the service,
-/// praline and toy counters either (owner by multiple choice, batch 3:
-/// "behind the counter only for the shop, sales, bar, bank teller,
-/// reception, coffee bar and corner café counters"), blocked again. A Cats
-/// case keeps them as furniture tops a cat climbs ([climbKinds], GEN-073):
-/// a cat is on them.
-const Set<String> behindKinds = <String>{
+/// The counters where staff stand: the shop, till, bar and bank teller
+/// counters, the reception desk, the coffee bar and the corner café
+/// counter. Like every counter they block their squares: nobody stands on
+/// them, and a statement says "beside the bar counter" (owner, 2026-12-13:
+/// "Let's drop the "behind counter" and replace it with "beside counter""
+/// and "Make sure nobody can be placed behind, only beside. It looks
+/// weird"). From 2026-12-11 to 2026-12-13 a person could stand behind them
+/// (GEN-099, retired, docs/History.md). A Cats case keeps them as
+/// furniture tops a cat climbs ([climbKinds], GEN-073). The set names
+/// them for the generator's check (`staffCounterFault`) and for their
+/// tops, which still face the staff's side (`kindTops`).
+const Set<String> staffCounterKinds = <String>{
   'shop counter', 'till counter', 'bar counter', //
   'bank teller counter', 'reception desk', 'coffee bar', //
   'corner cafe counter', //

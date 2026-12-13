@@ -3578,3 +3578,24 @@ TODO 81, APP-GAM-012 (audit A-05; the owner put it in bravo, 2026-12-12):
   reflection clip test (main already clips reflections to the water; the shore fringe of
   input/reflection_grass.png is the walls branch's, noted in TODO); the standing bamboo redrawn as
   an upright clump (input/bamboo_raft.png; PixelLab 18 generations, 66 in all this batch).
+## Nobody behind the counters (2026-12-13 afternoon, worktree agent)
+
+- **GEN-099 retired** (owner: "Let's drop the "behind counter" and replace it with "beside
+  counter" because it is too confusing", then "Make sure nobody can be placed behind, only
+  beside. It looks weird"): the seven counters where staff stand (`staffCounterKinds`, was
+  `behindKinds`) block their squares in Detective and Christmas cases; Cats keeps them as
+  furniture tops. `ObjectKind.behind`, the case text's `behind`, `behindFault` (now
+  `staffCounterFault`), the behind wording and the card "Behind" in ten languages, and the
+  board's low counter with the lifted head are gone. The drawings, the tills facing the staff
+  and the straight ones lying only across stay. History.md, GameRules.md, Glossary.md,
+  Settings.md, Levels.md, GEN-046, GEN-099.
+- **Lessons 8 and 9**: their bar counter written `block`; nobody stood on it, so no lesson
+  text, statement or solution changed. The lessons' cat test exempts the staff counters.
+- **Packs made again**: 739 of 3600 cases changed (Very easy 57, Easy 73, Normal 88, Hard 73,
+  Expert 78, Very hard 81, Christmas 289, Cats 0); book cases rewritten.
+  `test/gen/staff_counter_test.dart`: no shipped case puts anyone on a staff counter.
+- **Two faults the new packs showed**: Expert 144 (a liar case) had its empty-board hint walk
+  place another person first, since the hint took its person from `solveLogic`'s order while
+  the walk is told from `solveLieLast`'s (R10 b); `CaseSession` now takes a liar case's hint
+  person from the lie-last order (GEN-052, GEN-026 both hold). `christmas_test` accepts "at the
+  Bus Stop" in the solved line.

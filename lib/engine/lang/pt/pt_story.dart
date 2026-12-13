@@ -116,17 +116,12 @@ mixin PtStory on WordingBase, PtNames, PtCommon {
     if (at.kind >= 0) {
       final n = objectNoun(c, at.kind);
       final onTop = isVehicle(c, at.kind) && !insideVehicle(c, at.kind, mode);
-      // "atrás do balcão" (GEN-099).
       // "em uma escotilha" (Portugal "numa") when the board has two
       // (GEN-074; owner, 2026-12-13, input/solved_a_hatch.png: as the
       // statements say it).
       final one = onlyOne(c, at.kind);
       final de = one ? contrair('de', artigo(n)) : 'de ${um(n)}';
-      // The find lies "no balcão", never "atrás" (owner, 2026-12-13,
-      // input/solved_on_counter.png: "atrás" is a person's, GEN-099).
-      on = c.kinds[at.kind].behind
-          ? '${one ? contrair('em', artigo(n)) : emUm(n)} ${n.$1} '
-          : onTop
+      on = onTop
           ? 'em cima $de ${n.$1} '
           : '${one ? contrair('em', artigo(n)) : emUm(n)} ${n.$1} ';
     }
@@ -376,10 +371,7 @@ mixin PtHints on WordingBase, PtNames, PtCommon, PtStatements, PtStory {
     );
     final n = objectNoun(c, kind);
     final ele = '${isFem(n) ? 'ela' : 'ele'}${isPlural(n) ? 's' : ''}';
-    // "estar **atrás dele**" (GEN-099).
-    final nele = c.kinds[kind].behind
-        ? 'atrás ${contrair('de', ele)}'
-        : contrair('em', ele);
+    final nele = contrair('em', ele);
     return 'O quadrado **${square(c, cell)}** $what: estar **$nele** não '
         'é estar **ao lado**.';
   }

@@ -83,14 +83,10 @@ mixin EsStory on WordingBase, EsNames, EsCommon {
       final inside =
           esInKinds.contains(c.kinds[at.kind].name) ||
           insideVehicle(c, at.kind, mode);
-      // "detrás del mostrador" (GEN-099).
       // "sobre una trampilla" when the board has two (GEN-074; owner,
       // 2026-12-13, input/solved_a_hatch.png: as the statements say it).
       final art = onlyOne(c, at.kind) ? o.el : o.un;
-      // The find lies "sobre el mostrador", never "detrás" (owner,
-      // 2026-12-13, input/solved_on_counter.png: "detrás" is a person's).
-      on =
-          '${inside && !c.kinds[at.kind].behind ? 'en' : 'sobre'} $art ${o.word} ';
+      on = '${inside ? 'en' : 'sobre'} $art ${o.word} ';
     }
     return '**$taker** ${f.did} $what $on${inArea(c, at.area)}.';
   }
@@ -329,11 +325,6 @@ mixin EsHints on WordingBase, EsNames, EsCommon, EsStatements, EsStory {
         (esInKinds.contains(c.kinds[kind].name) || insideVehicle(c, kind, mode))
         ? 'en'
         : 'sobre';
-    if (c.kinds[kind].behind) {
-      // "estar **detrás de** él" (GEN-099).
-      return 'La casilla **${square(c, cell)}** $what: estar **detrás de** '
-          '$it no es estar **junto a** $it.';
-    }
     return 'La casilla **${square(c, cell)}** $what: estar **$on** $it no '
         'es estar **junto a** $it.';
   }

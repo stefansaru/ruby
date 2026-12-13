@@ -40,6 +40,7 @@ void main() {
     final faults = <String>[];
     var wrongWalks = 0;
     var placements = 0;
+    final placed = <String>[];
     for (final pack in casePacks.values) {
       for (final text in pack) {
         final c = parseCase(text);
@@ -66,15 +67,17 @@ void main() {
         // places nobody else; since the owner's ruling of 2026-12-11,
         // night (TODO 130) the walk of a wrong piece tells no step of the
         // solver either: no walk places anybody else any more.
-        placements += <WalkStep>[
+        final placing = <WalkStep>[
           ...walk.steps,
           ...first.steps,
         ].where((WalkStep x) => x.technique == Technique.single).length;
+        if (placing > 0) placed.add(c.id);
+        placements += placing;
       }
     }
     expect(faults, isEmpty, reason: faults.take(10).join('\n'));
     expect(wrongWalks, greaterThan(100));
-    expect(placements, 0);
+    expect(placements, 0, reason: placed.join(', '));
   });
 
   test('GEN-052 APP-GAM-006 a wrong piece whose square fits its own '

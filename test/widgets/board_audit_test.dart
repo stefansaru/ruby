@@ -56,14 +56,14 @@ Future<void> _pump(WidgetTester tester, CaseSession s) => tester.pumpWidget(
   ),
 );
 
-/// A bar: a counter one stands behind across the middle row, a lawn below.
+/// A bar: a bar counter across the middle row, a lawn below.
 const String _bar = '''
 case test-audit-bar
 title The Bar
 setting hotel
 area B Bar
 area G Garden
-kind c behind bar counter
+kind c block bar counter
 grid Hotel 3 3
 B.. B.. B..
 Bc1 Bc1 B..
@@ -71,7 +71,7 @@ G.. G.. G..
 person A Anna f
 person B Ben m
 silent D Dan m
-solution A=1:1:3 B=1:3:1 D=1:2:2
+solution A=1:1:1 B=1:3:2 D=1:2:3
 ''';
 
 /// A garden of one row over a park: a name with nowhere else to go.
@@ -129,14 +129,12 @@ solution A=1:1:2 B=1:2:1 D=1:3:3
 
 void main() {
   testWidgets('APP-GAM-015 the X of a piece on a wrong square is drawn over '
-      "everything, a counter's front behind which it stands too", (
-    tester,
-  ) async {
+      'everything, the objects too', (tester) async {
     await tester.runAsync(Art.load);
     addTearDown(() => Art.loaded.value = null);
     final c = parseCase(_bar);
-    // Ben behind the counter, where he is not: wrong.
-    final s = CaseSession(c)..place(1, c.grids.first.cellAt[1][0]);
+    // Ben in the Bar's top row, where he is not: wrong.
+    final s = CaseSession(c)..place(1, c.grids.first.cellAt[0][1]);
     await _pump(tester, s);
     final calls = _calls(tester);
     final xs = <int>[

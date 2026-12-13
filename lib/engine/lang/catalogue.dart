@@ -114,18 +114,17 @@ const String _kinds = '''
 kind c sit stool
 kind a sit armchair
 kind t block small table
-kind l block long table
-kind q behind till counter''';
+kind l block long table''';
 
 const String _first = '''
-Kq. Kc. K.. G..
+K.. Kc. K.. G..
 K.. K.. Kt. G..
 L.. La. G.. G..
 L.. L.. Gl1 Gl1''';
 
 /// The same rooms on one grid large enough for everybody.
 const String _alone = '''
-Kq. Kc. K.. G.. G.. G..
+K.. Kc. K.. G.. G.. G..
 K.. K.. Kt. G.. G.. G..
 L.. La. G.. G.. G.. G..
 L.. L.. Gl1 Gl1 G.. G..
@@ -312,13 +311,12 @@ String formOf(CaseDef c, Clue clue) {
 
 /// Every square test, on the kinds and areas of the catalogue's case:
 /// stool (0) and armchair (1) can be stood on, small table (2) and long table
-/// (3) block, and one stands behind the till counter (4, GEN-099).
+/// (3) block.
 List<CellTest> catalogueTests({required bool two}) => <CellTest>[
   const InArea(<int>{0}),
   const InArea(<int>{1, 2}),
   const OnKind(0),
   const OnKind(1),
-  const OnKind(4),
   const BesideKind(2),
   const BesideKind(3),
   const BesideKind(2, exactly: 1),

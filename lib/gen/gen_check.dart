@@ -42,7 +42,7 @@ String? checkShipped(String text, Tier tier) {
       looseMount(c) ??
       looseBack(c) ??
       counterBackShown(c) ??
-      behindFault(c) ??
+      staffCounterFault(c) ??
       looseWindowSeat(c) ??
       dryPier(c) ??
       looseBridge(c) ??
@@ -602,19 +602,17 @@ String? counterBackShown(CaseDef c) {
   return null;
 }
 
-/// Null when [c] writes `behind` exactly the counters where staff stand
-/// ([behindKinds], GEN-099), otherwise the first kind it gets wrong: in a
-/// Detective or Christmas case each of them and nothing else; in a Cats
-/// case nothing, a cat being on the counter it climbs (GEN-073). A lesson
-/// or a test's case is not judged.
-String? behindFault(CaseDef c) {
+/// Null when no counter where staff stand ([staffCounterKinds]) of a
+/// Detective or Christmas case [c] can be stood on, otherwise the first
+/// that can (owner, 2026-12-13: "Make sure nobody can be placed behind,
+/// only beside"; GEN-099 retired). In a Cats case a cat climbs it as a
+/// furniture top (GEN-073). A lesson or a test's case is not judged.
+String? staffCounterFault(CaseDef c) {
   final mode = titleModeOf(c.id);
-  if (mode == null) return null;
+  if (mode == null || mode == Mode.cat) return null;
   for (final k in c.kinds) {
-    final want = mode != Mode.cat && behindKinds.contains(k.name);
-    if (k.behind != want) {
-      return 'the ${k.name} is ${want ? 'not ' : ''}written behind in a '
-          '${mode.name} case';
+    if (k.canOccupy && staffCounterKinds.contains(k.name)) {
+      return 'someone can stand on the ${k.name} in a ${mode.name} case';
     }
   }
   return null;

@@ -117,7 +117,6 @@ mixin EnUi on WordingBase, EnCommon {
       ObjectUse.getIn => '$who can be in $it.',
       // "can be on it", not "stand" (owner, 2026-12-12, the gameplay audit A-06).
       ObjectUse.standOn => '$who can be on $it.',
-      ObjectUse.standBehind => '$who can stand behind $it.',
       ObjectUse.nobody => 'Nobody can be here.',
       // A kind a cat is in says so (owner, 2026-12-08, the walkthrough of
       // the open decisions: "Cats can be in it." for the cardboard box, the

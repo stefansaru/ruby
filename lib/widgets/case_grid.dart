@@ -1371,7 +1371,7 @@ class _GridPainter extends CustomPainter {
       for (final (at, square) in _things.topLights(gridIndex))
         (at, c.cells[square].area, flameLightAt(square, t)),
     ];
-    void shade() => paintShade(
+    paintShade(
       canvas,
       board,
       _light,
@@ -1383,24 +1383,12 @@ class _GridPainter extends CustomPainter {
       flame: flamesOf(c, t),
       tops: tops,
     );
-    shade();
 
     // What a hint's step speaks of: its rows and columns lit, its objects
     // ringed. Over the objects and the walls, under the crosses, the
     // people and the tabs (tutorial audit A3: an outline cut "Lobby").
     final marks = this.marks;
     if (marks != null) _lit(canvas, marks);
-    // The layers over the objects again, on what is drawn since: the
-    // counter's front repainted over the chin of the head behind it takes
-    // the same shade and hint light as the rest of the counter (owner,
-    // 2026-12-12, input/behind_2.png: the till's square brightened under
-    // Cora). Only on the front's own pixels (src-atop), so the floor round
-    // it is not shaded twice.
-    void layersOver() {
-      shade();
-      if (marks != null) _lit(canvas, marks);
-    }
-
     // Doors and windows on the walls, before every head: an open door's
     // leaf or a window's frame never covers a face (the emulator audit of
     // 2026-12-12: a door's plank over Ginger's head, a window over Ben's
@@ -1442,10 +1430,6 @@ class _GridPainter extends CustomPainter {
       // too (owner, 2026-12-03, problem 47).
       // In a bobbing train car, with it.
       var centre = square.center + (carBob[x.area] ?? Offset.zero);
-      // Behind a counter where staff stand, the head over its top (GEN-099).
-      final behind =
-          x.kind >= 0 && _things.lowCounter(_things.groups[x.index]!);
-      if (behind) centre = centre.translate(0, -cell * behindLift);
       // On a seesaw's end, up and down with its tilt (owner, 2026-12-12).
       centre = centre.translate(0, -cell * _riderLift(pos[p], t));
       // On a float on the water, up and down with it (owner, 2026-12-13).
@@ -1520,43 +1504,16 @@ class _GridPainter extends CustomPainter {
         piece,
         colour,
         pieceLetter(person, find),
-        // The X of a wrong piece is drawn last, over a counter's front
-        // and everything else (the emulator audit of 2026-12-12: hidden
-        // behind the counter's front on Normal 10); under the glass, where
-        // the lens's ring holds it, in its place as before.
+        // The X of a wrong piece is drawn last, over everything else (the
+        // emulator audit of 2026-12-12: hidden behind a counter's front on
+        // Normal 10); under the glass, where the lens's ring holds it, in
+        // its place as before.
         standing: onPaper
             ? Standing.waiting
             : (misplaced[p] && underGlass ? Standing.wrong : Standing.right),
         face: _letters,
         square: square,
       );
-      // The counter's front again, over the chin of the head behind it: the
-      // lower part of its square only, so the face shows over its top.
-      final front = behind && !underGlass
-          ? _things.layout(_things.groups[x.index]!, t: t)
-          : null;
-      if (front != null) {
-        final by = carBob[x.area] ?? Offset.zero;
-        final clip = Rect.fromLTRB(
-          square.left,
-          square.top + cell * behindFront,
-          square.right,
-          square.bottom,
-        ).shift(by);
-        canvas
-          ..saveLayer(clip, Paint())
-          ..clipRect(clip)
-          ..save()
-          ..translate(by.dx, by.dy);
-        _things.paintLayout(canvas, front);
-        canvas
-          ..restore()
-          ..saveLayer(clip, Paint()..blendMode = BlendMode.srcATop);
-        layersOver();
-        canvas
-          ..restore()
-          ..restore();
-      }
       if (underGlass) canvas.restore();
       if (!onPaper && misplaced[p] && !underGlass) {
         wrongs.add(

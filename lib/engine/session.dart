@@ -786,7 +786,16 @@ class CaseSession {
         if (pos[p] >= 0) p: pos[p],
     };
     final solving = solveLogic(c, fixed: fixed);
-    final steps = solving.steps;
+    var steps = solving.steps;
+    // A liar case's hint is told with the false statement held back
+    // (R10 b, `solveLieLast`): its person is the first that telling
+    // places, so the walk places nobody before (GEN-052; Expert 144 of
+    // 2026-12-13 placed another first in [solveLogic]'s order).
+    final lie = solving.lie;
+    if (lie != null) {
+      final last = solveLieLast(c, lie, fixed: fixed);
+      if (last != null) steps = last.steps;
+    }
     for (var i = 0; i < steps.length; i++) {
       final step = steps[i];
       final p = step.person;

@@ -280,13 +280,6 @@ mixin ItStatements on WordingBase, ItNames, ItCommon {
         if (now) {
           return '$had ${aObject(c, kind, denied: neg, bare: true, have: true)}';
         }
-        // "dietro al **bancone**", "dietro a un **bancone**": a counter
-        // where staff stand (GEN-099; agent draft, TODO 142), said as
-        // "accanto a" is.
-        if (c.kinds[kind].behind) {
-          return '$was ${term('behind', 'dietro')} '
-              '${aObject(c, kind, denied: neg, p: 'a')}';
-        }
         final on = onWord(c, kind, mode);
         // "su una sedia", "sulla **sedia**": the word for "on" is linked,
         // with its article where Italian joins them.
@@ -347,11 +340,7 @@ mixin ItStatements on WordingBase, ItNames, ItCommon {
         final line = term('line', row ? 'riga' : 'colonna');
         final notOn = c.canBeOnKind(k) && !neg && !now
             ? ', **senza** starci '
-                  '${c.kinds[k].behind
-                      ? 'dietro'
-                      : onWord(c, k, mode) == 'in'
-                      ? 'dentro'
-                      : 'sopra'}'
+                  '${onWord(c, k, mode) == 'in' ? 'dentro' : 'sopra'}'
             : '';
         return '$had ${aObject(c, k, denied: neg, bare: true, have: true)} '
             'nella sua **$line**$notOn';
