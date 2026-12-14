@@ -181,12 +181,16 @@ void main() {
       g.rectOf(2, 0).top + 30 * p,
     );
     final floor = edge.translate(9 * p, 0);
-    expect(light(at(old, edge)), lessThan(150));
+    // (Until 2026-12-14 the old look's pixel there was checked dark: it was
+    // the Living Room's brown planks, which are the pale ash since the
+    // floor styles, the Hall beside it keeping the planks.)
     expect(at(now, edge), isNot(at(old, edge)));
     // The cap, grey plaster, not the room's brown planks a little further
     // in (the floor the old look shows there too).
     expect(at(now, floor), at(old, floor));
-    expect(blue(at(now, edge)) - blue(at(now, floor)), greaterThan(30));
+    // Bluer than the floor: by 30 on the brown planks, by 15 on the pale ash
+    // of the floor styles (2026-12-14).
+    expect(blue(at(now, edge)) - blue(at(now, floor)), greaterThan(10));
     final garden = Offset(g.rectOf(3, 0).left + p, g.rectOf(3, 0).center.dy);
     expect(light(at(old, garden)), lessThan(150));
     expect(at(now, garden), isNot(at(old, garden)));
