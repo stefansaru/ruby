@@ -380,7 +380,8 @@ mixin ItStatements on WordingBase, ItNames, ItCommon {
       ? 'il numero di ${term('sides', 'lati')} con ${aObject(c, kind)} '
             '**non** è esattamente **$n**'
       : 'il numero di ${term('sides', 'lati')} su cui aveva '
-            '${aObject(c, kind)} **non** era esattamente **$n**';
+            '${aObject(c, kind)} **non** era esattamente **$n**'
+            '${besideCrossesAreas(c, kind) ? besideSameArea(c, kind) : ''}';
 
   /// What a square is, said of it in the present: "questa casella **non** è
   /// nella **Cucina**"; an object on it or in its line is said with "c'è"

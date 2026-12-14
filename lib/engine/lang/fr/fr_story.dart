@@ -363,7 +363,7 @@ mixin FrHints on WordingBase, FrCommon, FrStatements, FrStory {
   /// matters (GEN-106; an agent draft).
   @override
   String besideSameArea(CaseDef c, int kind, {bool several = false}) =>
-      ', dans la même zone';
+      ', ${term('samearea', 'dans la même zone')}';
 
   @override
   String hintOnNotBeside(CaseDef c, int cell, int kind, Mode mode) {

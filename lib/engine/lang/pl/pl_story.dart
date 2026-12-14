@@ -328,7 +328,7 @@ mixin PlHints on WordingBase, PlNames, PlStatements, PlStory {
   /// matters (GEN-106; an agent draft).
   @override
   String besideSameArea(CaseDef c, int kind, {bool several = false}) =>
-      ', w tym samym obszarze';
+      ', ${term('samearea', 'w tym samym obszarze')}';
 
   @override
   String hintOnNotBeside(CaseDef c, int cell, int kind, Mode mode) {

@@ -338,7 +338,8 @@ mixin EsStatements on WordingBase, EsNames, EsCommon {
   /// the denied count of sides; [now] in the present, of a square.
   String notExactly(CaseDef c, int kind, int n, {bool now = false}) =>
       'el número de ${term('sides', 'lados')} con ${aObject(c, kind)} '
-      '**no** ${now ? 'es' : 'era'} exactamente **$n**';
+      '**no** ${now ? 'es' : 'era'} exactamente **$n**'
+      '${!now && besideCrossesAreas(c, kind) ? besideSameArea(c, kind) : ''}';
 
   /// "él", "ella", "ellos", "ellas": the pronoun of noun [n].
   String _ello(EsNoun n) =>

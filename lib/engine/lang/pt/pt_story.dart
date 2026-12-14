@@ -375,7 +375,7 @@ mixin PtHints on WordingBase, PtNames, PtCommon, PtStatements, PtStory {
   /// matters (GEN-106; an agent draft).
   @override
   String besideSameArea(CaseDef c, int kind, {bool several = false}) =>
-      ', na mesma área';
+      ', ${term('samearea', 'na mesma área')}';
 
   @override
   String hintOnNotBeside(CaseDef c, int cell, int kind, Mode mode) {

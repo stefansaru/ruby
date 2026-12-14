@@ -496,7 +496,8 @@ mixin FrStatements on WordingBase, FrCommon {
         if (notExactSides(test) case (final int k, final int n)) {
           return 'Le nombre de ${term('sides', 'côtés')} où '
               '${he.toLowerCase()} avait ${aObject(c, k)} '
-              "n'était **pas** exactement de **$n**.";
+              "n'était **pas** exactement de **$n**"
+              '${besideCrossesAreas(c, k) ? besideSameArea(c, k) : ''}.';
         }
         return '$he ${phrase(c, test, mode: mode)}.';
       case Rel(

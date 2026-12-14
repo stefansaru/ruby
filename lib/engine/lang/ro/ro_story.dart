@@ -274,7 +274,7 @@ mixin RoHints on WordingBase, RoNames, RoCommon, RoStatements, RoStory {
   /// matters (GEN-106; an agent draft).
   @override
   String besideSameArea(CaseDef c, int kind, {bool several = false}) =>
-      ', în aceeași zonă';
+      ', ${term('samearea', 'în aceeași zonă')}';
 
   @override
   String hintOnNotBeside(CaseDef c, int cell, int kind, Mode mode) {

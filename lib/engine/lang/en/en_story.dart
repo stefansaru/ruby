@@ -264,7 +264,8 @@ mixin EnHints on WordingBase, EnCommon, EnStatements, EnStory {
   /// (GEN-106; owner, 2026-12-14.)
   @override
   String hintOtherArea(CaseDef c, int area, int kind, Mode mode) =>
-      '${capital(theArea(c, area))} is another area, so its squares are not '
+      '${capital(theArea(c, area))} is another ${term('area', 'area')}, so '
+      'its squares are not '
       '**beside** it.';
 
   /// ", in the same area as the plank bridge" (GEN-106; the owner's
@@ -272,7 +273,7 @@ mixin EnHints on WordingBase, EnCommon, EnStatements, EnStory {
   /// as the plank bridge.").
   @override
   String besideSameArea(CaseDef c, int kind, {bool several = false}) =>
-      ', in the same area as the '
+      ', in the ${term('samearea', 'same area')} as the '
       '${several ? enPlural(objectName(c, kind)) : objectName(c, kind)}';
 
   @override

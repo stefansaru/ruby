@@ -689,8 +689,10 @@ List<String> termsOfClue(Clue clue, [CaseDef? c]) {
         add('in');
       case OnKind():
         add('on');
-      case BesideKind(:final int? exactly):
+      case BesideKind(:final int kind, :final int? exactly):
         add(exactly == null ? 'beside' : 'sides');
+        // ", in the same area as the plank bridge" (GEN-106).
+        if (c != null && besideCrossesAreas(c, kind)) add('samearea');
       case FrontOf():
         add('front');
       case InRow() || InCol():

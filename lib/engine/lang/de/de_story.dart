@@ -327,7 +327,7 @@ mixin DeHints on WordingBase, DeCommon, DeStatements, DeStory {
   /// matters (GEN-106; an agent draft).
   @override
   String besideSameArea(CaseDef c, int kind, {bool several = false}) =>
-      ' im selben Bereich';
+      ' ${term('samearea', 'im selben Bereich')}';
 
   @override
   String hintOnNotBeside(CaseDef c, int cell, int kind, Mode mode) {
