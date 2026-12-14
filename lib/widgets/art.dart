@@ -14,6 +14,7 @@ import '../theme/mode_look.dart';
 import '../theme/recolour.dart';
 import 'board_decor.dart' show decorFloorDrawing;
 import 'board_life.dart' show floatKinds;
+import 'floor_styles.dart' show floorStyleName;
 import 'life_frames.dart';
 import 'perches.dart';
 import 'top_spots.dart';
@@ -629,11 +630,20 @@ class Art {
   /// of the place's period where there is one ([periodOf]).
   /// The dunes' areas take their rippled drawing where it is there
   /// ([decorFloorDrawing], owner 2026-12-13), their floor still sand.
-  ui.Image? floor(String area, [String? setting]) {
+  ///
+  /// [style] (from `floorStyles`, floor_styles.dart) asks for another
+  /// drawing of the same floor, `floors/wood_2`, so that two areas side by
+  /// side on one floor do not look as one (owner, 2026-12-14); where that
+  /// drawing is not there, the floor's own.
+  ui.Image? floor(String area, [String? setting, int style = 0]) {
     final period = setting == null ? null : periodOf(setting);
     final own = decorFloorDrawing[area];
+    final floor = floorOf(area, setting);
     return (own == null ? null : inPeriod('floors/$own', period)) ??
-        inPeriod('floors/${floorOf(area, setting)}', period);
+        (style > 0 && floor != null
+            ? inPeriod('floors/${floorStyleName(floor, style)}', period)
+            : null) ??
+        inPeriod('floors/$floor', period);
   }
 
   /// How many times the floor of [area] is repeated along a square's side.
