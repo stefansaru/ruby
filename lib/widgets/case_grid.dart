@@ -24,6 +24,7 @@ import 'case_grid_openings.dart';
 import 'glass_math.dart';
 import 'grid_geometry.dart';
 import 'grid_light.dart';
+import 'grid_marks.dart';
 import 'head_depth.dart';
 import 'hint_marks_paint.dart';
 import 'ink.dart';
@@ -39,6 +40,7 @@ export 'area_tabs.dart';
 export 'board_motion.dart';
 export 'glass_math.dart';
 export 'grid_geometry.dart';
+export 'grid_marks.dart';
 export 'head_depth.dart';
 
 /// Walls, the tabs that carry the area names on them and the crosses: the
@@ -99,70 +101,6 @@ const List<Shadow> tabNameEdge = <Shadow>[
   Shadow(color: _wallColor, offset: Offset(-0.6, -0.6)),
 ];
 
-/// What a hint shows on a grid at one of its steps (APP-GAM-006): where
-/// one person can still be, what the step rules out, and what it speaks
-/// of. Made by the screen from a step of the engine's `HintWalk`; the
-/// grid draws it and decides nothing.
-class GridMarks {
-  const GridMarks({
-    required this.letter,
-    this.left = const <int>{},
-    this.removed = const <int>{},
-    this.lines = const <(int, bool, int)>[],
-    this.objects = const <int>{},
-    this.others = const <String, Set<int>>{},
-    this.gone = const <String, Set<int>>{},
-    this.squares = const <int>{},
-    this.areas = const <int>{},
-    this.spot,
-    this.tinted = const <String, Color>{},
-    this.count,
-  });
-
-  /// The letter on the marks: the person the hint is about.
-  final String letter;
-
-  /// The squares still possible: one mark each, black while there are
-  /// several and green when there is one.
-  final Set<int> left;
-
-  /// The squares this step takes away: a faint mark struck through.
-  final Set<int> removed;
-
-  /// (grid, isRow, index) of the rows and columns lit from end to end.
-  final List<(int, bool, int)> lines;
-
-  /// The squares of the objects the step names: ringed.
-  final Set<int> objects;
-
-  /// Somebody else the step rests on, by their letter, with the squares
-  /// still possible for them: small pale marks in a corner of each.
-  final Map<String, Set<int>> others;
-
-  /// Squares of somebody else this step takes away, by their letter: small
-  /// struck marks in a corner (owner, 2026-12-01: one step per statement,
-  /// everyone it rules out at once, each mark with its letter).
-  final Map<String, Set<int>> gone;
-
-  /// Single squares the step speaks of, lit like a line (owner,
-  /// 2026-12-01, problem 26: "highlight it").
-  final Set<int> squares;
-
-  /// The areas the step speaks of, by index: lit, with their outline.
-  final Set<int> areas;
-
-  /// The square of a wrong placement the hint is about: framed.
-  final int? spot;
-
-  /// The letters of [others] drawn in their own colour, not pale: the
-  /// people of a group that fills some lines (owner, 2026-12-11, batch 9).
-  final Map<String, Color> tinted;
-
-  /// A count to show on the tab of an area: the area, the words ("2 of
-  /// 2"), how many are there and how many the statement names (batch 9).
-  final (int area, String text, int have, int need)? count;
-}
-
 /// The thin lines between the squares, over the floor tiles and under the
 /// walls and the objects: dark grey, so that they show on every floor,
 /// snow and ice too (owner, 2026-12-03, problem 51; APP-UX-008).
@@ -171,6 +109,10 @@ const Color gridLineColor = Color(0xFF4A4A4A);
 /// How thick the lines between the squares are: a sixtieth of a square,
 /// never under one pixel.
 double gridLineWidth(double cell) => math.max(1, cell / 60);
+
+/// How opaque those lines are on a door's scene ([CaseGrid.scene]): faint,
+/// a picture and not a case to play (owner, 2026-12-14).
+const double sceneLineAlpha = 0.35;
 
 /// How thick a wall is, as a share of a square.
 const double boardWallShare = 0.09;
@@ -246,8 +188,22 @@ class CaseGrid extends StatelessWidget {
     this.celebrate,
     this.life,
     this.onTapCritter,
+    this.scene = false,
+    this.tints = const <(bool, int, Color)>[],
     super.key,
   });
+
+  /// A scene of the board, not a case to play: the picture on a door of the
+  /// main page (owner, 2026-12-14: "a tiny board scene in the game's own
+  /// art", APP-UX-017). No crosses, no area names, nobody selected, the
+  /// lines between the squares faint; floors, walls, objects, heads and
+  /// the board's [life] as on the case screen.
+  final bool scene;
+
+  /// Rows and columns washed faintly in a colour, under the people:
+  /// (isRow, index, colour). The Detective door's scene shows the two
+  /// people's lines this way (owner, 2026-12-14).
+  final List<(bool, int, Color)> tints;
 
   /// Told when a tap lands on a critter of the living board, before the tap
   /// goes on to its square as any tap does (a tap is never lost): the
@@ -421,13 +377,15 @@ class CaseGrid extends StatelessWidget {
                   session,
                   gridIndex,
                   geometry,
-                  onPaper ? -1 : session.selected,
+                  onPaper || scene ? -1 : session.selected,
                   List<int>.of(session.pos),
                   Set<int>.of(session.notes),
                   Theme.of(context).colorScheme.onSurface,
                   art,
                   mode,
-                  crosses: !onPaper,
+                  crosses: !onPaper && !scene,
+                  scene: scene,
+                  tints: tints,
                   // On paper a person is a letter: a ring of colour
                   // says nothing in a printed book.
                   heads: heads && !onPaper,
@@ -516,6 +474,8 @@ class _GridPainter extends CustomPainter {
     this.art,
     this.mode, {
     this.crosses = true,
+    this.scene = false,
+    this.tints = const <(bool, int, Color)>[],
     this.heads = true,
     this.onPaper = false,
     this.solidTabs = false,
@@ -583,6 +543,10 @@ class _GridPainter extends CustomPainter {
   late final BoardEntrance _entrance = BoardEntrance.of(session.c);
 
   final bool crosses;
+
+  /// See [CaseGrid.scene] and [CaseGrid.tints].
+  final bool scene;
+  final List<(bool, int, Color)> tints;
   final bool heads;
   final bool onPaper;
   final bool solidTabs;
@@ -1168,6 +1132,13 @@ class _GridPainter extends CustomPainter {
     if (drawn) _reflections(canvas, board, t);
     // The thin dark grey lines between the squares, over every tile; with
     // the borders, a light line between two dark ones, on the floor only.
+    // Faint on a door's scene ([scene]).
+    if (scene) {
+      canvas.saveLayer(
+        board.inflate(cell),
+        Paint()..color = const Color.fromRGBO(0, 0, 0, sceneLineAlpha),
+      );
+    }
     if (borders != null) {
       borders.paintGridLines(canvas, dpr);
     } else {
@@ -1179,6 +1150,7 @@ class _GridPainter extends CustomPainter {
         );
       }
     }
+    if (scene) canvas.restore();
     // The thick walls, over the grid lines. A wall between a bobbing car
     // and the still outdoors goes with the car. The walls down the board
     // (west and east) here, under every object; each wall across the
@@ -1380,6 +1352,7 @@ class _GridPainter extends CustomPainter {
     // people and the tabs (tutorial audit A3: an outline cut "Lobby").
     final marks = this.marks;
     if (marks != null) _lit(canvas, marks);
+    _tints(canvas);
     // Doors and windows on the walls, before every head: an open door's
     // leaf or a window's frame never covers a face (the emulator audit of
     // 2026-12-12: a door's plank over Ginger's head, a window over Ben's
@@ -1624,8 +1597,9 @@ class _GridPainter extends CustomPainter {
 
     // The names of the areas, over everything above: a piece, a find, the
     // glass, a lit outline, a door or a window never covers one (tutorial
-    // audit A3, owner 2026-12-03; the openings 2026-12-10).
-    _areaNames(canvas);
+    // audit A3, owner 2026-12-03; the openings 2026-12-10). None on a
+    // door's scene.
+    if (!scene) _areaNames(canvas);
 
     // The X of every piece on a wrong square, over all: a counter's front,
     // a door, a name (the emulator audit of 2026-12-12; APP-GAM-015).
@@ -1773,6 +1747,19 @@ class _GridPainter extends CustomPainter {
           ..color = const Color(0xD9FFFFFF),
       )
       ..restore();
+  }
+
+  /// The rows and columns of [tints], each washed in its colour from end
+  /// to end.
+  void _tints(Canvas canvas) {
+    final grid = g.grid;
+    for (final (bool isRow, int index, Color colour) in tints) {
+      if (index < 0 || index >= (isRow ? grid.rows : grid.cols)) continue;
+      final band = isRow
+          ? g.rectOf(index, 0).expandToInclude(g.rectOf(index, grid.cols - 1))
+          : g.rectOf(0, index).expandToInclude(g.rectOf(grid.rows - 1, index));
+      canvas.drawRect(band, Paint()..color = colour);
+    }
   }
 
   /// The rows and columns a hint's step lights, the objects it names and
@@ -1965,6 +1952,8 @@ class _GridPainter extends CustomPainter {
       old.life != life ||
       old.dpr != dpr ||
       old.solidTabs != solidTabs ||
+      old.scene != scene ||
+      !listEquals(old.tints, tints) ||
       !listEquals(old.misplaced, misplaced) ||
       old.session != session ||
       !identical(old.wording, wording) ||

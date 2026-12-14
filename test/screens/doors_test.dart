@@ -24,6 +24,7 @@ import 'package:ruby/services/progress.dart';
 import 'package:ruby/services/store.dart';
 import 'package:ruby/theme/mode_look.dart';
 import 'package:ruby/widgets/art.dart';
+import 'package:ruby/widgets/case_grid.dart';
 import 'package:ruby/widgets/mode_door.dart';
 
 import '../support/doors.dart';
@@ -321,24 +322,23 @@ void main() {
         expect(screen.contains(rect.bottomRight - const Offset(1, 1)), isTrue);
         expect(screen.contains(rect.topLeft), isTrue);
         expect(rect.height, greaterThan(150), reason: '$size ${mode.name}');
-        // The mode's drawn door on its paper (owner, 2026-12-12: "the
-        // three mode doors wired into the main page"), its 192 x 128
-        // pixels one to one; five heads until that day.
+        // The mode's scene on its paper (owner, 2026-12-14: a tiny board
+        // showing its rule), at the size of the drawn doors of 2026-12-12;
+        // five heads until that day.
         final picture = find.descendant(
           of: door(mode),
           matching: find.byKey(const ValueKey<String>('door-picture')),
         );
         expect(picture, findsOneWidget, reason: '$size ${mode.name}');
-        final image = tester.widget<RawImage>(picture).image!;
         expect(
-          (image.width, image.height),
-          (192, 128),
-          reason: '$size ${mode.name}: the drawing of the door',
+          find.descendant(of: picture, matching: find.byType(CaseGrid)),
+          findsOneWidget,
+          reason: '$size ${mode.name}: the scene, drawn by the board',
         );
         expect(
           tester.getSize(picture),
           ModeDoor.pictureSize,
-          reason: '$size ${mode.name}: drawn one to one',
+          reason: '$size ${mode.name}: the picture keeps its size',
         );
         expect(
           find.descendant(

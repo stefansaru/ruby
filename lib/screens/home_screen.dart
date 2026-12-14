@@ -22,6 +22,7 @@ import '../theme/scale.dart';
 import '../widgets/art.dart';
 import '../widgets/case_picture.dart';
 import '../widgets/door_route.dart';
+import '../widgets/door_scene.dart';
 import '../widgets/mode_door.dart';
 import '../widgets/mode_rules.dart';
 import '../widgets/motion.dart';
@@ -123,17 +124,14 @@ class HomeScreen extends StatefulWidget {
   /// 2026-12-07: the doors' sounds "pile up / clip"; APP-UX-030 rule 7).
   static const Duration popSpacing = Duration(milliseconds: 90);
 
-  /// The drawn door of each mode, by the name of its drawing (owner,
-  /// 2026-12-12, art round 4: "the three mode doors wired into the main
-  /// page"; APP-UX-017): a study door with a brass magnifier knocker, a
-  /// cottage door with a cat flap, a snowy plank door with a wreath. From
-  /// 2026-12-04 to 2026-12-12 five heads of the mode's cast stood there
+  /// What each mode's door shows: a tiny board scene in the game's own art,
+  /// drawn by the board, showing the rule printed under it (owner,
+  /// 2026-12-14; `DoorScene`, `data/door_scenes.dart`; APP-UX-017). From
+  /// 2026-12-12 a drawn door (`ui/door_detective`, `ui/door_cats`,
+  /// `ui/door_christmas`); from 2026-12-04 five heads of the mode's cast
   /// (owner, 2026-12-04, problem 64), three before.
-  static const Map<Mode, String> doorPictures = <Mode, String>{
-    Mode.detective: 'ui/door_detective',
-    Mode.cat: 'ui/door_cats',
-    Mode.christmas: 'ui/door_christmas',
-  };
+  static Widget doorPicture(Mode mode) =>
+      DoorScene(mode: mode, heads: Progress.heads.value);
 
   /// The pictures on the Book door, the last door (APP-UX-035): drawings
   /// of the existing art, a bookshelf and the three stories' first finds,
@@ -319,8 +317,13 @@ class _HomeScreenState extends State<HomeScreen>
   @override
   Widget build(BuildContext context) => ListenableBuilder(
     // Said again when the language changes; drawn again when the art
-    // arrives (the looks know which ornaments are drawn).
-    listenable: Listenable.merge(<Listenable>[Progress.language, Art.loaded]),
+    // arrives (the looks know which ornaments are drawn), and when the menu
+    // turns heads into letters (the doors' scenes).
+    listenable: Listenable.merge(<Listenable>[
+      Progress.language,
+      Art.loaded,
+      Progress.heads,
+    ]),
     builder: (context, _) {
       final art = Art.loaded.value;
       return Theme(
@@ -374,7 +377,7 @@ class _HomeScreenState extends State<HomeScreen>
           child: ModeDoor(
             key: ValueKey<String>('door-${mode.name}'),
             label: words.modeLabel(mode),
-            picture: HomeScreen.doorPictures[mode],
+            picture: HomeScreen.doorPicture(mode),
             // One rule of the mode under its drawn door (owner, 2026-12-10:
             // "only one bullet, for perspective only"; every rule from
             // 2026-12-08; APP-UX-017, APP-UX-028).

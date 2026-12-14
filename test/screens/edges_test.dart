@@ -21,6 +21,7 @@ import 'package:ruby/services/random_case.dart';
 import 'package:ruby/services/ready_cases.dart';
 import 'package:ruby/services/store.dart';
 import 'package:ruby/widgets/art.dart';
+import 'package:ruby/widgets/board_life.dart';
 import 'package:ruby/widgets/case_grid.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -359,6 +360,9 @@ void main() {
       'mode': 'cat',
     });
     await app.main();
+    // The app lets the boards live (`main`); the doors' scenes would then
+    // never settle (2026-12-14): still here, as in every other test.
+    BoardLife.allowed.value = false;
     // The app makes cases ahead (APP-GAM-018); not here, where no
     // second isolate runs: test/services/ready_cases_test.dart.
     ReadyCases.reset();

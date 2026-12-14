@@ -478,7 +478,7 @@ main menu page. We should therefore not allow the user to change the mode" elsew
   "Ruby Detective Sudoku", holds the menu, and shows three big doors one under the
   other: **Detective**, **Cats**, **Christmas**. Each door is drawn in its own mode's look
   (APP-UX-015): the bar's wood with the mode's band of ornaments and its name in cream,
-  then its paper with the mode's drawn door (`ModeDoor`, `lib/widgets/mode_door.dart`; owner,
+  then its paper with the mode's board scene (APP-UX-017, 2026-12-14; a drawn door from 2026-12-12) (`ModeDoor`, `lib/widgets/mode_door.dart`; owner,
   2026-12-12: "the three mode doors wired into the main page"; five heads of its cast from
   2026-12-04 to 2026-12-12, three before) and, under
   them, the mode's rules, a head beside each line (owner, 2026-12-08; `ModeRules`,

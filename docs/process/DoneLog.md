@@ -3950,3 +3950,23 @@ drawn in its wall as main ruled, B-12 B; packs made again).
   in `pl_people.dart`. Record: docs/features/Translation.md, "Cat names"; lists:
   output/scratch/cat_names_all.txt. No pack or book changed.
 - Release APK output/apk/bravo_rc2.apk.
+
+## Board scenes on the mode doors; bravo rc3 (2026-12-14, worktree agent, more94)
+
+- The owner's ruling of 2026-12-14: the three door pictures of the main page are tiny board scenes
+  that show the rule under them (APP-UX-017). Each is a small case of `lib/data/door_scenes.dart`
+  (three rows by four, its silent piece in the solution and not shown) drawn by `CaseGrid` with
+  the new `scene` (no crosses, no area names, nobody selected, the grid lines at 35%) and `tints`
+  (rows and columns washed under the people), in `DoorScene` (`lib/widgets/door_scene.dart`), at
+  `ModeDoor.pictureSize`: the doors keep their sizes upright, small and on their side.
+- Detective: Anna inside the Living Room beside its door, Ben in the Garden, rows and columns in
+  gold and blue; the floor lamp breathes. Cats: a cat on the Orchard's meadow beside the Pond
+  (closed), a duck bobbing, the water rippling. Christmas: Frosty on the Snowy Lane below the
+  Bakery's door, fir tree, lantern, sledge; the id `door-frosty` snows from the start (the first id
+  tried, `door-christmas`, has no weather).
+- Tests: `test/widgets/door_scene_test.dart` (the scenes read and show their rule; each door builds
+  its scene, alive, and still with reduced motion; the main page at 412x915, 360x780, 915x412);
+  `doors_test` checks the scene in place of the drawing. No pack or book change.
+- A scene's clock follows `BoardLife.allowed` as it changes (the start-up test of `edges_test`
+  turns it off after `main` turned it on, or the doors never settle). `GridMarks` moved to
+  `lib/widgets/grid_marks.dart` (exported by `case_grid.dart`), which stays under 2000 lines.

@@ -2890,3 +2890,10 @@ in docs/History.md). Every item named here says what is left.
     Dexter, Ernie, Freddie, George, Harvey went); no pack or book change; the ten lists in
     output/scratch/cat_names_all.txt; APK output/apk/bravo_rc2.apk. Left: the owner's look.
 - Owner 2026-12-14: the three door pictures on the main page redone as tiny board scenes in the game's art with real heads, each showing its rule: Detective two people on separate rows and columns (one in a room beside its door, one outside) with faint row/column tints; Cats a cat on the bank beside water, not in it; Christmas Frosty outdoors in the snow by a village street; gently animated (ripples, falling snow, a flickering lamp), still with reduced motion.
+  - [x] **Done 2026-12-14 (worktree agent):** each mode door shows a 3 x 4 board drawn by the board
+    itself (`DoorScene`, `lib/data/door_scenes.dart`, `CaseGrid.scene`: faint lines, no names, no
+    crosses, no numbers) in the 192 x 128 of the drawn doors: Anna in the Living Room by its door and
+    Ben in the Garden, their rows and columns washed gold and blue; a cat on the meadow at a pond with
+    a duck; Frosty on the snowy village lane under the Bakery's door, a fir tree, a lantern, a sledge.
+    Lamp, ripples, duck and snow live; still with reduced motion. Pictures in output/scratch/more94;
+    APK output/apk/bravo_rc3.apk. The drawn doors `ui/door_*` stay in the bundle, unused.

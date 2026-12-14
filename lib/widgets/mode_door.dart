@@ -2,8 +2,8 @@
 /// small screen of that mode in the kit of APP-UX-012 and the mode's look
 /// of APP-UX-015: a card whose top is the wooden bar, with the mode's bar
 /// ornaments on its band and the mode's name in cream, and under it the
-/// mode's paper with the mode's drawn door (`ModeDoor.picture`; owner,
-/// 2026-12-12: "the three mode doors wired into the main page") or, on the
+/// mode's paper with the mode's scene (`ModeDoor.picture`: a tiny board
+/// showing its rule, owner 2026-12-14; a drawn door from 2026-12-12) or, on the
 /// Book door, a row of drawings (`ModeDoor.heads`) and, under them, the
 /// mode's rules (owner, 2026-12-08: "the panels should contain the rules
 /// inline below the characters"; `ModeDoor.rules`). The door is as tall as
@@ -40,10 +40,10 @@ class ModeDoor extends StatefulWidget {
   /// (`people_heads/anna`); a head not drawn is left out.
   final List<String> heads;
 
-  /// The drawn door shown on the paper in place of [heads], by the name of
-  /// its drawing (`ui/door_cats`), [pictureSize] large; not drawn, its room
-  /// is kept, so that the door is as tall with its art as without.
-  final String? picture;
+  /// The picture shown on the paper in place of [heads], [pictureSize]
+  /// large: the mode's scene (`DoorScene`, owner 2026-12-14). Until then
+  /// the name of a drawn door (`ui/door_cats`, 2026-12-12).
+  final Widget? picture;
 
   final VoidCallback onPressed;
 
@@ -63,10 +63,10 @@ class ModeDoor extends StatefulWidget {
   /// gaps are shrunk together to the door's width when they do not fit.
   static const double headGap = 6;
 
-  /// The size of a drawn door on the paper: its 192 x 128 pixels one to one,
-  /// two to a pixel of its drawing (it is drawn on a grid of 2), as the
-  /// kit's pixels are (the agent's choice, 2026-12-12). Shrunk to the
-  /// door's width when it does not fit.
+  /// The size of the picture on the paper: the 192 x 128 of the drawn doors
+  /// of 2026-12-12 (the agent's choice then), kept for the scenes of
+  /// 2026-12-14 so that the doors keep their sizes. Shrunk to the door's
+  /// width when it does not fit.
   static const Size pictureSize = Size(192, 128);
 
   /// The wood of the bar when its panel is not drawn.
@@ -172,12 +172,10 @@ class _ModeDoorState extends State<ModeDoor> {
                 rules == null ? ModeDoor.paperRoom : ModeDoor.rulesGap,
               ),
               child: picture != null
-                  ? RawImage(
+                  ? SizedBox.fromSize(
                       key: const ValueKey<String>('door-picture'),
-                      image: art?.drawing(picture),
-                      width: ModeDoor.pictureSize.width,
-                      height: ModeDoor.pictureSize.height,
-                      filterQuality: UiArt.panelFilter,
+                      size: ModeDoor.pictureSize,
+                      child: picture,
                     )
                   : Row(
                       key: const ValueKey<String>('door-heads'),

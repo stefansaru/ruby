@@ -97,7 +97,8 @@ void main() {
           final heads = tester.getRect(
             find.descendant(
               of: door(mode),
-              // The drawn door since 2026-12-12, the heads before.
+              // The scene since 2026-12-14, the drawn door from 2026-12-12,
+              // the heads before.
               matching: find.byKey(const ValueKey<String>('door-picture')),
             ),
           );
