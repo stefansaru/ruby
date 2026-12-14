@@ -2878,3 +2878,4 @@ in docs/History.md). Every item named here says what is left.
     touches the board's edge and the huts and is seldom ringed by ice: "Pine Point" (a point is
     land running into a lake, joined to the shore; its pines, rocks and logs fit) is proposed;
     not renamed (not a data mistake: a name to choose).
+- Owner 2026-12-14: cat names approved (Romanian list to be shown for a native check); the winter lake's "Island" renamed "Pine Point" (every language); where a beside statement already names 'the X', the same-area phrase is ", in its area" ("She was beside the round rug, in its area."), with 'a X' it stays ", in the same area as the X".
