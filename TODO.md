@@ -2883,3 +2883,4 @@ in docs/History.md). Every item named here says what is left.
     drafts; Romanian "Promontoriul cu pini"), the Christmas pack and the book cases made again;
     ", in its area" after "the" in every language (GEN-106); the Romanian cat names in
     output/scratch/ro_cat_names.txt for the native check; APK output/apk/bravo_rc.apk.
+- Owner 2026-12-14: Romanian cat names Bianca, Ema, Ionuț, Iris, Jasmina, Jimmy to change (too human / unfit); every language's cat names reviewed with ChatGPT (typical, gentle pet-cat names in that language, the right letter and sex, not people's names).
