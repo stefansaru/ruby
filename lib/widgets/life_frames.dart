@@ -69,6 +69,70 @@ List<Uint8List>? flameFrames(Uint8List rgba) {
   ];
 }
 
+/// How many flame pixels a drawing needs for [flameFrames] to be seen: the
+/// black lantern had four (owner, 2026-12-14, input/18.jpeg: its light at
+/// R2C1 and R4C4 "did not" flicker), which no eye catches on a phone.
+const int flameAtLeast = 20;
+
+/// The warm glow a lamp's light pixels are tinted towards ([glowFrames]).
+const int glowWarm = 0xFFE7A0;
+
+/// Whether a pixel is a lamp's light: warm and bright (a flame, a lit shade,
+/// lit glass), or pale glass in the drawing's upper part, where a street
+/// lamp's head is ([upper]).
+bool isLampLight(int r, int g, int b, {required bool upper}) {
+  if (r >= 200 && g >= 140 && b <= 175 && r - b >= 40) return true;
+  if (!upper) return false;
+  final hi = math.max(r, math.max(g, b));
+  final lo = math.min(r, math.min(g, b));
+  return lo >= 150 && hi - lo <= 32;
+}
+
+/// Three states of every lamp's light in [rgba] (straight RGBA, [width]
+/// pixels across), for a light kind whose drawing has too few flame pixels
+/// for [flameFrames] (owner, 2026-12-14: "every lamp flickers"): the light
+/// pixels ([isLampLight]) tinted towards [glowWarm] by 30%, 55% and 15%,
+/// so the light wavers while the frame and post stay as drawn. Null when
+/// the drawing has no light pixel.
+List<Uint8List>? glowFrames(Uint8List rgba, int width) {
+  if (width <= 0) return null;
+  final height = rgba.length ~/ (4 * width);
+  final light = <int>[];
+  for (var i = 0; i + 3 < rgba.length; i += 4) {
+    if (rgba[i + 3] < 128) continue;
+    final y = (i ~/ 4) ~/ width;
+    final upper = y < height * 0.55;
+    if (isLampLight(rgba[i], rgba[i + 1], rgba[i + 2], upper: upper)) {
+      light.add(i);
+    }
+  }
+  if (light.isEmpty) return null;
+  Uint8List tinted(double share) {
+    final out = Uint8List.fromList(rgba);
+    for (final i in light) {
+      for (var k = 0; k < 3; k++) {
+        final to = (glowWarm >> (16 - 8 * k)) & 0xFF;
+        out[i + k] = (rgba[i + k] + (to - rgba[i + k]) * share).round();
+      }
+    }
+    return out;
+  }
+
+  return <Uint8List>[tinted(0.30), tinted(0.55), tinted(0.15)];
+}
+
+/// The frames of a light kind's drawing: its flame's palette swap where it
+/// has flame enough ([flameAtLeast]), else its light's glow ([glowFrames]).
+List<Uint8List>? lightFrames(Uint8List rgba, int width) {
+  var flame = 0;
+  for (var i = 0; i + 3 < rgba.length; i += 4) {
+    if (rgba[i + 3] < 128) continue;
+    final (r, g, b) = (rgba[i], rgba[i + 1], rgba[i + 2]);
+    if (_near(r, g, b, brassLight) || _near(r, g, b, redLight)) flame++;
+  }
+  return flame >= flameAtLeast ? flameFrames(rgba) : glowFrames(rgba, width);
+}
+
 /// The water ramp's lightest step, the falling water's lit streak
 /// (docs/ArtStyle.md 5).
 const int waterFoam = 0xDFF6FB;

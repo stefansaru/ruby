@@ -139,7 +139,7 @@ class Art {
   }
 
   /// The file names of the fire kinds' drawings (`board_life.dart`,
-  /// `fireKinds`).
+  /// `fireKinds`), every light kind among them since 2026-12-14.
   static const Set<String> fireArt = <String>{
     'fireplace',
     'campfire',
@@ -147,6 +147,10 @@ class Art {
     'lantern',
     'stove',
     'bread_oven',
+    'street_lamp',
+    'floor_lamp',
+    'reading_lamp',
+    'fir_tree',
   };
 
   /// The visible part of the find's drawing [image] as shares of its width
@@ -449,7 +453,7 @@ class Art {
       if (data == null) continue;
       final rgba = data.buffer.asUint8List();
       final made = kind == 'flame'
-          ? flameFrames(rgba)
+          ? lightFrames(rgba, image.width)
           : fallFrames(rgba, image.width);
       if (made == null) continue;
       out[image] = <ui.Image>[

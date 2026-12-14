@@ -1156,8 +1156,6 @@ class _GridPainter extends CustomPainter {
     // The decor hills on the floor of a hills area, before the objects and
     // the people (docs/ArtStyle.md 22).
     if (art != null) paintDecorHills(canvas, _hills, g, art!);
-    // The Piste's edge poles, under every object (GEN-103).
-    paintPistePoles(canvas, c, gridIndex, g);
     // The weather on the floors in the open, the ice's glint, and the
     // reflections on ice and water (docs/ArtStyle.md 11), under the lines.
     // A station's rails, its platforms' edges, its buffer stops and its cars'

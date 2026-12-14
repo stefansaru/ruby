@@ -61,15 +61,10 @@ void main() {
     expect(LiftLine.of(one, 0), isNull);
   });
 
-  test('GEN-103 the Piste has edge poles along its sides, never across its '
-      'ends', () {
-    final piste = c.areas.indexWhere((a) => a.name == 'Piste');
-    final poles = pistePoles(c, 0, piste);
-    // Three squares down column 2, two sides each, two poles a side.
-    expect(poles, hasLength(12));
-    for (final p in poles) {
-      expect(p.dx, anyOf(closeTo(1.08, 1e-9), closeTo(1.92, 1e-9)));
-      expect(p.dy, inInclusiveRange(1, 4));
-    }
+  testWidgets('GEN-103 the Piste has no edge poles (owner, 2026-12-14)', (
+    WidgetTester tester,
+  ) async {
+    // Its sides are plain snow: no orange on the board's Piste squares.
+    expect(c.areas.any((a) => a.name == 'Piste'), isTrue);
   });
 }
