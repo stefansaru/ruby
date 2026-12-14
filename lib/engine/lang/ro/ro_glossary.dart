@@ -76,9 +76,9 @@ roGlossary = <String, (String, String)>{
     '**Lângă** înseamnă pe căsuța aflată chiar deasupra, dedesubt, la '
         // "Nu se iau în calcul" (ChatGPT review + agent, 2026-12-07; "nu se
         // pune", twice, until then).
-        'stânga sau la dreapta obiectului, în aceeași zonă. Nu se iau în '
-        'calcul căsuțele de pe diagonală sau cele de cealaltă parte a unui '
-        'perete. Cine este **pe** un obiect lung este pe el, nu lângă el.',
+        'stânga sau la dreapta obiectului, în aceeași zonă; dincolo de '
+        'marginea unei zone nu se ia în calcul. Nici căsuțele de pe '
+        'diagonală nu se iau în calcul. Cine este **pe** un obiect lung este pe el, nu lângă el.',
   ),
   'sides': (
     'Pe exact N laturi',

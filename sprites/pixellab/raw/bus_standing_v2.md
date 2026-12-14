@@ -4,10 +4,10 @@ id: bus_standing
 variant: v2
 kind: bus
 group: object
-shows: "redrawn narrow: 38 px wide, 102 tall, down one column"
+shows: "a red city bus heading down, the windscreen and headlights at the bottom, the long red roof running up, windows along both sides; redrawn 2026-12-14 (round r11, PixelLab pro flash 64 x 192) to fill its three squares"
 matches_name: yes
-canvas: 192x192
-object_box: 38x102
+canvas: 64x192
+object_box: 53x155
 squares: 3
 orientation: standing
 front_on: yes
@@ -23,7 +23,7 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: [red roof, windscreen, grille, headlights, mirrors]
+contains: [red roof, windscreen, headlights, side windows, mirrors]
 contains_other_kinds: []
 issues: []
 status: draft

@@ -300,19 +300,23 @@ mixin PtStatements on WordingBase, PtNames, PtCommon {
             ? '$nao$estava ${term('on', 'em')} ${nenhum(n)} $obj'
             : '$estava ${emUmTerm('on', n)} $obj';
       case BesideKind(:final int kind, :final int? exactly):
+        // Its area where it matters (GEN-106).
+        final area = !now && besideCrossesAreas(c, kind)
+            ? besideSameArea(c, kind)
+            : '';
         if (exactly == null && onlyOne(c, kind)) {
           // "ao lado do **carro**" (GEN-074).
           return '$nao$estava ${term('beside', 'ao lado')} '
-              '${umObjeto(c, kind, de: true)}';
+              '${umObjeto(c, kind, de: true)}$area';
         }
         if (exactly == null) {
           return '$nao$estava ${term('beside', 'ao lado de')} '
-              '${umObjeto(c, kind, denied: neg)}';
+              '${umObjeto(c, kind, denied: neg)}$area';
         }
         // "tinha uma mesa em exatamente 2 lados".
         final sides = term('sides', exactly == 1 ? 'lado' : 'lados');
         return '$nao$tinha ${umObjeto(c, kind)} em exatamente '
-            '**$exactly** $sides';
+            '**$exactly** $sides$area';
       case FrontOf(:final bool door):
         final n = nounOf(NameKind.opening, door ? 'door' : 'window');
         return '$nao$estava ${term('front', 'em frente a')} '

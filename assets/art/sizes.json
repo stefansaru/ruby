@@ -21927,7 +21927,7 @@
   },
   "wide/bus_v2.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "PixelLab pro flash, redrawn 2026-12-14 (round r11) to fill its squares; laid by tool/pixellab/fill_footprints.py",
    "per_square": 64,
    "rise": 0,
    "size": [
@@ -28601,7 +28601,7 @@
   },
   "wide/park_bench_v2.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "PixelLab pro flash, redrawn 2026-12-14 (round r11) to fill its squares; laid by tool/pixellab/fill_footprints.py",
    "per_square": 64,
    "rise": 0,
    "size": [
@@ -32178,7 +32178,7 @@
   },
   "wide/steps_v1.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "PixelLab pro flash, redrawn 2026-12-14 (round r11) to fill its squares; laid by tool/pixellab/fill_footprints.py",
    "per_square": 64,
    "rise": 0,
    "size": [

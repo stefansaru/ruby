@@ -56,8 +56,9 @@ deGlossary = <String, (String, String)>{
   'beside': (
     'Neben',
     '**Neben** heißt: auf einem Feld direkt über, unter, links oder rechts '
-        'vom Gegenstand, im selben Bereich. Ein Feld schräg dazu zählt '
-        'nicht. Ein Feld auf der anderen Seite einer Wand zählt auch nicht. Wer **auf** '
+        'vom Gegenstand, im selben Bereich; über die Grenze eines Bereichs '
+        'hinweg zählt es nicht. Ein Feld schräg dazu zählt auch '
+        'nicht. Wer **auf** '
         'einem langen Gegenstand ist, ist auf ihm, nicht neben ihm.',
   ),
   'sides': (

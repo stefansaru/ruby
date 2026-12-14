@@ -4,10 +4,10 @@ id: steps_standing
 variant: v1
 kind: steps
 group: object
-shows: "redrawn narrow: 47 px wide, 74 tall, down one column"
+shows: "a long straight flight of grey stone steps down a column, about fourteen steps between low stone kerbs; redrawn 2026-12-14 (round r11, PixelLab pro flash 64 x 192) to fill its three squares"
 matches_name: yes
-canvas: 192x192
-object_box: 47x74
+canvas: 64x192
+object_box: 36x140
 squares: 3
 orientation: standing
 front_on: yes
@@ -23,7 +23,7 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: [stone steps, stone side walls]
+contains: [stone steps, kerbs]
 contains_other_kinds: []
 issues: []
 status: draft

@@ -433,6 +433,14 @@ class MarkedWording extends WordingEnGb {
   @override
   String hintOnNotBeside(CaseDef c, int cell, int kind, Mode mode) =>
       _m(const WordingEnGb().hintOnNotBeside(c, cell, kind, mode));
+
+  @override
+  String hintOtherArea(CaseDef c, int area, int kind, Mode mode) =>
+      _m(const WordingEnGb().hintOtherArea(c, area, kind, mode));
+
+  @override
+  String besideSameArea(CaseDef c, int kind, {bool several = false}) =>
+      _m(const WordingEnGb().besideSameArea(c, kind, several: several));
   @override
   String hintTakeOff(CaseDef c, int person, Mode mode) =>
       _m(const WordingEnGb().hintTakeOff(c, person, mode));

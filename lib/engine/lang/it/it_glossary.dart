@@ -39,9 +39,9 @@ itGlossary = <String, (String, String)>{
   'beside': (
     'Accanto a',
     '**Accanto a** un oggetto vuol dire in una casella subito sopra, sotto, '
-        "a sinistra o a destra dell'oggetto, nella stessa zona. Una casella "
-        "in diagonale non conta. Una casella dall'altra parte di un muro "
-        'nemmeno. Chi è **su** una delle caselle di un oggetto lungo è su '
+        "a sinistra o a destra dell'oggetto, nella stessa zona; oltre il "
+        'confine di una zona non conta. Una casella in diagonale nemmeno. '
+        'Chi è **su** una delle caselle di un oggetto lungo è su '
         "quell'oggetto, non accanto.",
   ),
   'sides': (

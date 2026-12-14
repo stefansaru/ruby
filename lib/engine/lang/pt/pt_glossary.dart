@@ -36,7 +36,7 @@ brGlossary = <String, (String, String)>{
   ),
   'beside': (
     'Ao lado de',
-    '**Ao lado de** um objeto quer dizer no quadrado logo acima, abaixo, à esquerda ou à direita dele, na mesma área. Um quadrado na diagonal não conta. Um quadrado do outro lado de uma parede também não conta. Quem está **em** um objeto comprido está nele, não ao lado dele.',
+    '**Ao lado de** um objeto quer dizer no quadrado logo acima, abaixo, à esquerda ou à direita dele, na mesma área; do outro lado da fronteira de uma área não conta. Um quadrado na diagonal também não conta. Quem está **em** um objeto comprido está nele, não ao lado dele.',
   ),
   'sides': (
     'Em exatamente N lados',
@@ -258,7 +258,7 @@ ptGlossary = <String, (String, String)>{
   ),
   'beside': (
     'Ao lado de',
-    '**Ao lado de** um objeto quer dizer no quadrado logo acima, abaixo, à esquerda ou à direita dele, na mesma área. Um quadrado na diagonal não conta. Um quadrado do outro lado de uma parede também não conta. Quem está **num** objeto comprido está nele, não ao lado dele.',
+    '**Ao lado de** um objeto quer dizer no quadrado logo acima, abaixo, à esquerda ou à direita dele, na mesma área; do outro lado da fronteira de uma área não conta. Um quadrado na diagonal também não conta. Quem está **num** objeto comprido está nele, não ao lado dele.',
   ),
   'sides': (
     'Em exatamente N lados',

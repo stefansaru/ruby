@@ -312,6 +312,19 @@ mixin ItHints on WordingBase, ItNames, ItCommon, ItStatements, ItStory {
 
   /// "La casella **colonna 5, riga 2** ha il **divano**: stare **sul**
   /// divano non è stare **accanto al** divano." (GEN-068, 2026-12-04.)
+  /// The squares of another area are not beside it (GEN-106; owner,
+  /// 2026-12-14; an agent draft).
+  @override
+  String hintOtherArea(CaseDef c, int area, int kind, Mode mode) =>
+      "Le caselle ${inArea(c, area)} sono in un'altra zona, quindi non "
+      'contano come **accanto**.';
+
+  /// What a statement about being beside an object adds where its area
+  /// matters (GEN-106; an agent draft).
+  @override
+  String besideSameArea(CaseDef c, int kind, {bool several = false}) =>
+      ', ${term('samearea', 'nella stessa zona')}';
+
   @override
   String hintOnNotBeside(CaseDef c, int cell, int kind, Mode mode) {
     final n = objectOf(c, kind);

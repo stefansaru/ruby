@@ -62,9 +62,13 @@ enGlossary = <String, (String, String)>{
   ),
   'beside': (
     'Beside',
+    // "in the same area; across an area's border it does not count" (owner,
+    // 2026-12-14, GEN-106: "Why is 'beside the plank bridge' not valid on
+    // the Path?"; "A square across a wall does not count either." until
+    // then).
     '**Beside** means the square directly above, below, left or right of '
-        'the object, in the same area. A diagonal square does not count. '
-        'A square across a wall does not count either. Someone **on** a '
+        "the object, in the same area; across an area's border it does not "
+        'count. A diagonal square does not count either. Someone **on** a '
         'long object is on it, not beside it.',
   ),
   'sides': (

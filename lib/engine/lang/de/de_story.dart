@@ -316,6 +316,19 @@ mixin DeHints on WordingBase, DeCommon, DeStatements, DeStory {
 
   /// "Auf **Spalte 5, Zeile 2** steht der **Sitz mit Tisch**, und **auf**
   /// ist nicht **neben**." (GEN-047, GEN-068.)
+  /// The squares of another area are not beside it (GEN-106; owner,
+  /// 2026-12-14; an agent draft).
+  @override
+  String hintOtherArea(CaseDef c, int area, int kind, Mode mode) =>
+      'Die Felder ${inAreaPlain(c, area)} gehören zu einem anderen Bereich, '
+      'also zählen sie nicht als **neben**.';
+
+  /// What a statement about being beside an object adds where its area
+  /// matters (GEN-106; an agent draft).
+  @override
+  String besideSameArea(CaseDef c, int kind, {bool several = false}) =>
+      ' ${term('samearea', 'im selben Bereich')}';
+
   @override
   String hintOnNotBeside(CaseDef c, int cell, int kind, Mode mode) {
     final n = objectNoun(c, kind);

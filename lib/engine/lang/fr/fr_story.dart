@@ -351,6 +351,20 @@ mixin FrHints on WordingBase, FrCommon, FrStatements, FrStory {
   /// n'est pas être à côté. » (GEN-068, 2026-12-04; agent draft; the
   /// object first since 2026-12-09, owner, R42: « La case ... est sur la
   /// chaise » until then.)
+  /// The squares of another area are not beside it (GEN-106; owner,
+  /// 2026-12-14; an agent draft).
+  @override
+  String hintOtherArea(CaseDef c, int area, int kind, Mode mode) => frTypo(
+    'Les cases ${inAreaPlain(c, area)} sont dans une autre zone : elles ne '
+    'comptent pas comme **à côté**.',
+  );
+
+  /// What a statement about being beside an object adds where its area
+  /// matters (GEN-106; an agent draft).
+  @override
+  String besideSameArea(CaseDef c, int kind, {bool several = false}) =>
+      ', ${term('samearea', 'dans la même zone')}';
+
   @override
   String hintOnNotBeside(CaseDef c, int cell, int kind, Mode mode) {
     final n = objectNoun(c, kind);

@@ -123,3 +123,4 @@ Conventions:
 | [GEN-103](GEN-103.md) | A ski resort's lift: pylons in one line from the Car Park to the Summit, a ski chair between each two, the Piste along it |
 | [GEN-104](GEN-104.md) | A station's engine has no window |
 | [GEN-105](GEN-105.md) | A case made on request follows the filter of the mode's list |
+| [GEN-106](GEN-106.md) | "Beside" says its area where it matters |

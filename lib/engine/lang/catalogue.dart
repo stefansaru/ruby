@@ -1044,6 +1044,16 @@ List<Saying> catalogue() {
         (Wording w) => w.hintOnNotBeside(d, 7, kind, mode),
       );
     }
+    // GEN-106 (2026-12-14): the squares of another area are not beside it.
+    hint(
+      'the squares of another area are not beside an object',
+      (Wording w) => w.hintOtherArea(d, 1, 0, mode),
+    );
+    hint(
+      'what a statement about being beside an object adds where its area '
+      'matters',
+      (Wording w) => w.besideSameArea(d, 0),
+    );
   }
 
   // On a wrong square: the last line of a card, for her, for him, and in

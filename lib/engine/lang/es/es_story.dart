@@ -311,6 +311,19 @@ mixin EsHints on WordingBase, EsNames, EsCommon, EsStatements, EsStory {
 
   /// "La casilla **columna 5, fila 2** tiene ...: estar **encima** no es
   /// estar **junto a** él." (GEN-068, 2026-12-04; agent draft.)
+  /// The squares of another area are not beside it (GEN-106; owner,
+  /// 2026-12-14; an agent draft).
+  @override
+  String hintOtherArea(CaseDef c, int area, int kind, Mode mode) =>
+      'Las casillas ${inArea(c, area)} son de otra zona, así que no cuentan '
+      'como **junto a**.';
+
+  /// What a statement about being beside an object adds where its area
+  /// matters (GEN-106; an agent draft).
+  @override
+  String besideSameArea(CaseDef c, int kind, {bool several = false}) =>
+      ', ${term('samearea', 'en la misma zona')}';
+
   @override
   String hintOnNotBeside(CaseDef c, int cell, int kind, Mode mode) {
     // "tiene la **silla**" when the case has one, "tiene una **silla**"
