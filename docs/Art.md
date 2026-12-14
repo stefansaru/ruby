@@ -5639,3 +5639,9 @@ design (stage 7).
 
 PixelLab this round: two tile sheets (30 generations) and three pro flash objects (18).
 Pictures: `output/scratch/more93/`.
+
+**The four first critters (2026-12-14, owner: "why are the old critters shown (bird, snail)
+instead of the new generated ones?").** `tool/pixellab/install_first_critters.py` installs
+`life_bird_v2`, `life_snail_crawl`, `life_butterfly_v1` and `life_bee_v1` (left out on
+2026-12-12), each set moved down to the canvas's foot; drawn at half a 32nd a pixel, so they
+keep the old size on the board ("Small, like now"). Drafts.

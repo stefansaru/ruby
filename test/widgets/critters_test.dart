@@ -94,7 +94,7 @@ void main() {
       expect(Critter.lifeSize, 1.5);
       for (final k in Critter.values) {
         if (k.way == CritterWay.first) {
-          expect(k.pixel, 1 / gridArt);
+          expect(k.pixel, 1 / (2 * gridArt));
           continue;
         }
         // Its drawing's visible width on the board, in squares.

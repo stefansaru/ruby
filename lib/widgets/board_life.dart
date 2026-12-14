@@ -905,7 +905,7 @@ CritterAt critterAt(LifeSpot spot, double age, double left, [Offset? perch]) {
         // Gliding in and slowing to land, or speeding up as it leaves.
         final u = flying / flightTime;
         final off = u * u * flightReach;
-        final flap = 1 + (age * 10).floor() % 2;
+        final flap = 1 + (age * 16).floor() % 5;
         // Each visit flies in from one side and off to one side, by its
         // square and its length (the same through the visit).
         final visit = mix(s, ((age + left) * 1000).round());
@@ -927,7 +927,7 @@ CritterAt critterAt(LifeSpot spot, double age, double left, [Offset? perch]) {
       final hop = 6 + 6 * unitOf(mix(s, (age / 12).floor()));
       final local = age % hop;
       if (local < 0.4) {
-        const flaps = <int>[1, 2, 1, 2];
+        const flaps = <int>[1, 2, 3, 4];
         return _at(
           spot,
           flaps[(local / 0.1).floor()],
@@ -943,18 +943,18 @@ CritterAt critterAt(LifeSpot spot, double age, double left, [Offset? perch]) {
       if (perch != null) {
         // Landed on its flower: there, its wings opening and closing
         // slowly; in from above and off up.
-        final frame = (age / 0.5).floor() % 2;
+        final frame = (age / 0.25).floor() % 4;
         return _at(spot, frame, perch - Offset(0, away * 24), false, 1);
       }
       final x = 16 + 5.5 * math.sin(2 * math.pi * age / 4);
       final y = 12 + 3 * math.sin(4 * math.pi * age / 4) - away * 24;
-      final frame = (age / 0.12).floor() % 2;
+      final frame = (age / 0.06).floor() % 4;
       return _at(spot, frame, Offset(x, y), false, 1);
     case Critter.bee when perch != null:
       // On its flower, buzzing; in from above and off up.
       final tick = (age / 0.09).floor();
       final right = mix(s, 0xBE).isOdd;
-      return _at(spot, tick % 2, perch - Offset(0, away * 24), right, 1);
+      return _at(spot, tick % 4, perch - Offset(0, away * 24), right, 1);
     case Critter.bee:
       final side = mix(s, 0xBE).isEven ? -1 : 1;
       final tick = (age / 0.09).floor();
@@ -962,7 +962,7 @@ CritterAt critterAt(LifeSpot spot, double age, double left, [Offset? perch]) {
       final jy = mix(s, tick + 7) % 3 - 1;
       final x = 16.0 + side * 8 + jx;
       final y = 14.0 + jy - away * 24;
-      return _at(spot, tick % 2, Offset(x, y), side > 0, 1);
+      return _at(spot, tick % 4, Offset(x, y), side > 0, 1);
     case Critter.snail:
       final steps = (age / 0.8).floor();
       const room = 14;
@@ -970,7 +970,9 @@ CritterAt critterAt(LifeSpot spot, double age, double left, [Offset? perch]) {
       final along = steps % room;
       final x = 9.0 + (turn ? room - along : along);
       final fade = math.min(1.0, math.min(age, left));
-      return _at(spot, steps % 2, Offset(x, 31), turn, fade);
+      // Its body stretches and draws up as it creeps.
+      final crawl = (age / 0.3).floor() % 9;
+      return _at(spot, crawl, Offset(x, 31), turn, fade);
     default:
       // The PixelLab critters move by their way ([critterNow]).
       return _at(spot, 0, const Offset(16, 29), false, 1);

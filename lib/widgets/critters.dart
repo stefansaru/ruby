@@ -66,10 +66,10 @@ enum CritterWay {
 /// rest `<file>_<motion>_f1.png`... (PixelLab, 2026-12-12), each motion
 /// on its own canvas (32 or 48 pixels), the critter at its foot.
 enum Critter {
-  sparrow('bird', <(String, int)>[('', 3)], CritterWay.first),
-  butterfly('butterfly', <(String, int)>[('', 2)], CritterWay.first),
-  bee('bee', <(String, int)>[('', 2)], CritterWay.first),
-  snail('snail', <(String, int)>[('', 2)], CritterWay.first),
+  sparrow('bird', <(String, int)>[('', 9)], CritterWay.first),
+  butterfly('butterfly', <(String, int)>[('', 5)], CritterWay.first),
+  bee('bee', <(String, int)>[('', 5)], CritterWay.first),
+  snail('snail', <(String, int)>[('', 9)], CritterWay.first),
   mouse(
     'mouse',
     <(String, int)>[('scurry', 4), ('sniff', 4)],
@@ -315,9 +315,9 @@ enum Critter {
 
   /// One pixel of its drawings on the board, in squares: one and a half
   /// times its width in life ([lifeSize]) over its drawing's visible
-  /// width; for the four first ones, drawn on canvases of one square, a
-  /// 32nd.
-  double get pixel => seen == 0 ? 1 / gridArt : lifeSize * width / 64 / seen;
+  /// width; for the four first ones, drawn on canvases of half a square,
+  /// a 64th.
+  double get pixel => seen == 0 ? 1 / (2 * gridArt) : lifeSize * width / 64 / seen;
 
   /// All its frames, every motion's in order.
   int get frames => motions.fold<int>(0, (int n, (String, int) m) => n + m.$2);
@@ -832,7 +832,7 @@ CritterAt critterNow(
     final frame = switch (k.way) {
       CritterWay.flier => k.frameOf(1, (tapped / 0.08).floor()),
       CritterWay.first when k == Critter.sparrow =>
-        1 + (tapped / 0.08).floor() % 2,
+        1 + (tapped / 0.08).floor() % 5,
       _ => at.frame,
     };
     at = _with(at, frame: frame, foot: at.foot - Offset(0, hop));
