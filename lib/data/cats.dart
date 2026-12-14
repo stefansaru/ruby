@@ -331,7 +331,10 @@ const List<SettingDef> catPlaces = <SettingDef>[
       AreaSpec('Laundry', 'w13gz2', must: 'w'),
       AreaSpec('Roof Terrace', 'ucp45g', indoor: false, grid: 1),
       AreaSpec('Courtyard', 'naib6g74', indoor: false, grid: 0),
-      AreaSpec('Cellar', 'dlh89zX', grid: 0),
+      // The Cellar with its log piles gave way to two rooms, one a case
+      // (owner, 2026-12-14, R26-6: "both, for variety"; [eitherAreas]).
+      AreaSpec('Basement', 'd2h8zjX', grid: 0),
+      AreaSpec('Wine Cellar', 'lhWgj5', must: 'W', grid: 0),
     ],
     <KindSpec>[
       KindSpec('p', 'plant', sit: false),
@@ -364,7 +367,6 @@ const List<SettingDef> catPlaces = <SettingDef>[
       KindSpec('l', 'barrel', sit: false),
       KindSpec('h', 'shelf', sit: false),
       KindSpec('8', 'ladder', sit: false, shape: Shape.three),
-      KindSpec('9', 'log pile', sit: false, shape: Shape.three),
       // Drawn on 2026-12-02 night (docs/Art.md 12.25), out of `awaited`.
       KindSpec('k', 'scratching post', sit: false),
       KindSpec('y', 'cat bed', sit: true),
@@ -377,6 +379,8 @@ const List<SettingDef> catPlaces = <SettingDef>[
       KindSpec('Z', 'floor lamp', sit: false),
       KindSpec('Y', 'reading lamp', sit: false),
       KindSpec('X', 'candle', sit: false),
+      // The Wine Cellar's rack (R26-6, PixelLab draft); no cat sits on it.
+      KindSpec('W', 'wine rack', sit: false),
     ],
     // Flats round their stairwell (GEN-090; the audit, section 17): the
     // laundry small.
@@ -385,7 +389,8 @@ const List<SettingDef> catPlaces = <SettingDef>[
       weights: <String, int>{
         'Living Room': 3,
         'Bedroom': 2,
-        'Cellar': 2,
+        'Basement': 2,
+        'Wine Cellar': 2,
         'Laundry': 1,
       },
       caps: <String, int>{'Laundry': 4},
@@ -484,7 +489,8 @@ const List<SettingDef> catPlaces = <SettingDef>[
       AreaSpec('Bakery', 'stuvwxy', must: 'wy', grid: 1),
       // Out of `awaitedAreas` with its roof tiles and washing line
       // (2026-12-03, docs/Art.md 12.27).
-      AreaSpec('Roofs', 'beacd', must: 'a', indoor: false, grid: 0),
+      // Roof things, no potted plant (owner, 2026-12-14, R26-4).
+      AreaSpec('Roofs', '67eacd', must: 'a', indoor: false, grid: 0),
       AreaSpec('Back Yard', 'pjfrhzd', indoor: false, grid: 1),
     ],
     <KindSpec>[
@@ -509,6 +515,10 @@ const List<SettingDef> catPlaces = <SettingDef>[
       KindSpec('z', 'hedge', sit: false, shape: Shape.two, also: Shape.ell),
       // Drawn on 2026-12-02 night (docs/Art.md 12.25), out of `awaited`.
       KindSpec('a', 'chimney', sit: false),
+      // Owner, 2026-12-14 (R26-4): what stands on a roof; no cat sits on
+      // either.
+      KindSpec('6', 'aerial', sit: false),
+      KindSpec('7', 'satellite dish', sit: false),
       KindSpec('c', 'skylight', sit: false, shape: Shape.two),
       KindSpec('k', 'cardboard box', sit: false),
       // Drawn in every way it lies on 2026-12-03 (docs/Art.md 12.27).
@@ -633,6 +643,7 @@ const Map<String, bool> catCanBeOn = <String, bool>{
   'ball basket': false, 'beach ball': false,
   'beach grass': false, 'bicycle': false, 'bin': false, 'blackboard': false,
   'bush': false, 'cargo net': false, 'chimney': false,
+  'aerial': false, 'satellite dish': false, 'wine rack': false,
   'clothes rack': false, 'cow': false,
   'flower bed': false, 'food bowl': false, 'fountain': false, 'hedge': false,
   'ladder': false, 'street lamp': false,
@@ -733,7 +744,8 @@ bool catSits(KindSpec kind) {
 const Map<String, String> catFloorOfArea = <String, String>{
   'Stairwell': 'stone',
   'Laundry': 'tile',
-  'Cellar': 'concrete',
+  'Basement': 'concrete',
+  'Wine Cellar': 'stone',
   'Boulevard': 'cobble',
   'Bistro': 'wood',
   'Terrace': 'stone',

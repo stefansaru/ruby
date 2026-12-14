@@ -98,6 +98,9 @@ const Map<String, N> brPlurals = <String, N>{
   'cargo net': ('redes de carga', 'fp'),
   'cart': ('carrinhos', 'mp'),
   'chimney': ('chaminés', 'fp'),
+  'wine rack': ('suportes de vinhos', 'mp'),
+  'aerial': ('antenas de TV', 'fp'),
+  'satellite dish': ('antenas parabólicas', 'fp'),
   'clothes rack': ('araras de roupas', 'fp'),
   'corner bench': ('bancos de canto', 'mp'),
   'corner cafe counter': ('bares de canto', 'mp'),
@@ -312,6 +315,8 @@ const Map<String, N> brObjects = <String, N>{
   'cardboard box': ('caixa de papelão', 'f'),
   'cat tunnel': ('túnel para gatos', 'm'),
   'chimney': ('chaminé', 'f'),
+  'aerial': ('antena de TV', 'f'),
+  'satellite dish': ('antena parabólica', 'f'),
   'skylight': ('claraboia', 'f'),
   // Drawn in every way they lie on 2026-12-03 (docs/Art.md 12.27), in
   // the packs since: agent drafts (TODO 142).
@@ -405,6 +410,7 @@ const Map<String, N> brObjects = <String, N>{
   'suitcase': ('mala', 'f'),
   'stove': ('fogão', 'm'),
   'barrel': ('barril', 'm'),
+  'wine rack': ('suporte de vinhos', 'm'),
   'lifeboat': ('bote salva-vidas', 'm'),
   // The Ship's deck things (2026-12-04): agent draft (TODO 142).
   'deck hatch': ('escotilha', 'f'),
@@ -684,7 +690,8 @@ const Map<String, N> brAreas = <String, N>{
   'Roof Terrace': ('Terraço', 'm'),
   // ChatGPT + Gemini review, 2026-12-06 (13 letters).
   'Courtyard': ('Pátio', 'm'),
-  'Cellar': ('Porão', 'm'),
+  'Basement': ('Porão', 'm'),
+  'Wine Cellar': ('Adega', 'f'),
   // Paris
   'Boulevard': ('Bulevar', 'm'),
   'Bistro': ('Bistrô', 'm'),

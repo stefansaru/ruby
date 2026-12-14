@@ -293,10 +293,17 @@ const Map<String, String> _kitchenCorners = <String, String>{
 const String _pinePoint =
     'owner, 2026-12-14: the point is named for its pines, a pine tree on it';
 
+const String _wineCellar =
+    'owner, 2026-12-14 (R26-6): the Wine Cellar holds its wine rack';
+const String _notOneWord =
+    'two words that only begin alike (wine, window; sous-sol, soleil)';
+
 const Map<String, Map<String, String>>
 approvedOverlaps = <String, Map<String, String>>{
   'en-GB': <String, String>{
     'frozenlake|Pine Point / pine tree': _pinePoint,
+    'flats|Wine Cellar / wine rack': _wineCellar,
+    'flats|Wine Cellar / window seat': _notOneWord,
     ..._gardenBenches,
     ..._kitchenCorners,
     'school|Canteen / canteen counter': _canteenCounter,
@@ -320,6 +327,8 @@ approvedOverlaps = <String, Map<String, String>>{
   },
   'en-US': <String, String>{
     'frozenlake|Pine Point / pine tree': _pinePoint,
+    'flats|Wine Cellar / wine rack': _wineCellar,
+    'flats|Wine Cellar / window seat': _notOneWord,
     ..._gardenBenches,
     ..._kitchenCorners,
     // en-US "Cafeteria / cafeteria counter" (owner, 2026-12-12, the
@@ -361,6 +370,7 @@ approvedOverlaps = <String, Map<String, String>>{
   },
   'pl': <String, String>{
     'frozenlake|Pine Point / pine tree': _pinePoint,
+    'flats|Wine Cellar / wine rack': _wineCellar,
     'catcafe|Garden / garden bench': _gardenBench,
     'flowers|Tulip Beds / garden bench': _gardenBench,
     'museum|Garden / garden bench': _gardenBench,
@@ -511,6 +521,7 @@ approvedOverlaps = <String, Map<String, String>>{
   },
   'fr': <String, String>{
     'frozenlake|Pine Point / pine tree': _pinePoint,
+    'flats|Basement / sunbed': _notOneWord,
     'catcafe|Garden / garden bench': _gardenBench,
     'flowers|Tea Garden / garden bench': _gardenBench,
     'flowers|Tulip Beds / garden bench': _gardenBench,

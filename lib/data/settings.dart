@@ -732,6 +732,13 @@ const int waterRoomMin = 4;
 /// Break Room a feast hall, three beds a dormitory.
 const int kindsPerRoom = 2;
 
+/// Two areas of a place of which a case has one (owner, 2026-12-14, R26-6:
+/// the flats' Basement and Wine Cellar, "for variety"): of the two, the
+/// one later in the shuffled pool leaves it. No random call.
+const Map<String, String> eitherAreas = <String, String>{
+  'Wine Cellar': 'Basement',
+};
+
 /// What may stand on an ice floor (GEN-058; owner, 2026-12-02: "no
 /// furniture on ice floors"), judged from the drawings: a sledge, a snow
 /// pile and an ice hole belong on the ice, reeds stand frozen in it and a

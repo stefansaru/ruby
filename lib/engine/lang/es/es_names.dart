@@ -128,6 +128,9 @@ const Map<String, EsNoun> esPlurals = <String, EsNoun>{
   'cargo net': EsNoun.fp('redes de carga'),
   'cart': EsNoun.mp('carros'),
   'chimney': EsNoun.fp('chimeneas exteriores'),
+  'wine rack': EsNoun.mp('botelleros'),
+  'aerial': EsNoun.fp('antenas de televisión'),
+  'satellite dish': EsNoun.fp('antenas parabólicas'),
   'clothes rack': EsNoun.mp('percheros'),
   'corner bench': EsNoun.mp('bancos de esquina'),
   'corner cafe counter': EsNoun.fp('barras de esquina'),
@@ -231,6 +234,7 @@ const Map<String, EsNoun> esObjects = <String, EsNoun>{
   'apple tree': EsNoun.m('manzano'),
   'armchair': EsNoun.m('sillón'),
   'barrel': EsNoun.m('barril'),
+  'wine rack': EsNoun.m('botellero'),
   'bathtub': EsNoun.f('bañera'),
   'beach ball': EsNoun.f('pelota de playa'),
   'beanbag': EsNoun.m('puf'),
@@ -300,6 +304,8 @@ const Map<String, EsNoun> esObjects = <String, EsNoun>{
   // ChatGPT + Gemini (second opinion), 2026-12-06: apart from the fireplace
   // "chimenea" without the Rooftops' "Tejados". "chimenea" until then.
   'chimney': EsNoun.f('chimenea exterior'),
+  'aerial': EsNoun.f('antena de televisión'),
+  'satellite dish': EsNoun.f('antena parabólica'),
   'skylight': EsNoun.f('claraboya'),
   // Drawn in every way they lie on 2026-12-03 (docs/Art.md 12.27), in
   // the packs since: agent drafts (TODO 142).
@@ -564,7 +570,8 @@ const Map<String, EsNoun> esAreas = <String, EsNoun>{
   'Caravan Camp': EsNoun.m('Campamento'),
   'Carpet Shop': EsNoun.f('Tienda de alfombras'),
   'Cave': EsNoun.f('Cueva'),
-  'Cellar': EsNoun.m('Sótano'),
+  'Basement': EsNoun.m('Sótano'),
+  'Wine Cellar': EsNoun.f('Bodega'),
   'Cells': EsNoun.fp('Celdas'),
   'Chalet': EsNoun.m('Chalet'),
   'Chapel': EsNoun.f('Capilla'),

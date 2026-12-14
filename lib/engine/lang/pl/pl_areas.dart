@@ -211,7 +211,8 @@ const Map<String, Place> plAreas = <String, Place>{
   // review; "Dach" until then).
   'Roof Terrace': Place('Taras', 'na', 'tarasie'),
   'Courtyard': Place('Dziedziniec', 'na', 'dziedzińcu'),
-  'Cellar': Place('Piwnica', 'w', 'piwnicy'),
+  'Basement': Place('Piwnica', 'w', 'piwnicy'),
+  'Wine Cellar': Place('Piwniczka na wino', 'w', 'piwniczce na wino'),
   // paris
   'Boulevard': Place('Bulwar', 'na', 'bulwarze'),
   'Bistro': Place('Bistro', 'w', 'bistro'),

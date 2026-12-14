@@ -34,6 +34,8 @@ const keep = <String, String>{
 const thin = <String, String>{
   'surfboard': 'a board lying flat',
   'lane_rope': 'a rope with floats on the water',
+  'park_bench':
+      'a slim seat, centred in its squares (owner, 2026-12-14, R26-8)',
 };
 
 bool _of(String name, Iterable<String> kinds) =>

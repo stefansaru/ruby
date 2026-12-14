@@ -480,6 +480,22 @@ const Map<String, Thing> plObjects = <String, Thing>{
     'tunelu dla kota',
   ),
   'chimney': Thing(G.m, 'komin', 'komina', 'komin', 'na', 'kominie'),
+  'aerial': Thing(
+    G.f,
+    'antena telewizyjna',
+    'anteny telewizyjnej',
+    'antenę telewizyjną',
+    'na',
+    'antenie telewizyjnej',
+  ),
+  'satellite dish': Thing(
+    G.f,
+    'antena satelitarna',
+    'anteny satelitarnej',
+    'antenę satelitarną',
+    'na',
+    'antenie satelitarnej',
+  ),
   // Problem 80 (2026-12-04): not "okno dachowe" beside the Dachy.
   'skylight': Thing(
     G.m,
@@ -915,6 +931,14 @@ const Map<String, Thing> plObjects = <String, Thing>{
   'suitcase': Thing(G.f, 'walizka', 'walizki', 'walizkę', 'na', 'walizce'),
   'stove': Thing(G.m, 'piecyk', 'piecyka', 'piecyk', 'na', 'piecyku'),
   'barrel': Thing(G.f, 'beczka', 'beczki', 'beczkę', 'na', 'beczce'),
+  'wine rack': Thing(
+    G.m,
+    'stojak na wino',
+    'stojaka na wino',
+    'stojak na wino',
+    'na',
+    'stojaku na wino',
+  ),
   'lifeboat': Thing(G.f, 'szalupa', 'szalupy', 'szalupę', 'w', 'szalupie'),
   // The Ship's deck things (2026-12-04): agent draft (TODO 142).
   'deck hatch': Thing(G.m, 'luk', 'luku', 'luk', 'na', 'luku'),

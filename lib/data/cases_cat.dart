@@ -276,32 +276,32 @@ solution A=1:2:4 B=1:4:1 C=1:1:2 V=1:3:3
   '''
 case cat-tutorial-010
 setting flats
-area A Courtyard
-area B Roof Terrace
-area C Living Room
+area A Basement
+area B Courtyard
+area C Roof Terrace
+kind h block shelf
 kind 6 block hedge
-kind c sit stool
-kind s sit two-seat sofa
-kind r sit round rug
+kind 5 sit corner bench
+climb h
 grid Apartment_Building 4 4
-A61 A.. Cs2 Cs2
-A61 C.. Cr. B..
-A.. C.. Bc. Bc.
-C.. C.. B.. B..
-open Apartment_Building 4 1 N door
-open Apartment_Building 1 3 W window
-open Apartment_Building 1 4 E window
-open Apartment_Building 2 3 S window
-person A Adam m
+B.. B61 B61 B..
+B.. C52 C.. C..
+A.. C52 C52 C..
+Ah. A.. C.. C..
+open Apartment_Building 3 1 N door closed
+open Apartment_Building 3 1 E window
+open Apartment_Building 4 1 S window
+person A Anna f
 person B Ben m
-person C Cora f
-silent V Victor m
-clue A is in A
-clue B is in C
-clue C is on c
-clue C is col 3
-extra B is row 4
-solution A=1:1:2 B=1:4:1 C=1:3:3 V=1:2:4
+person C Carl m
+silent V Vera f
+clue A is on 5
+clue B is in B
+clue C is col 1
+clue C is beside h
+extra A is col 2
+extra B is beside 6
+solution A=1:2:2 B=1:1:4 C=1:3:1 V=1:4:3
 ''',
   '''
 case cat-tutorial-011
@@ -339,31 +339,26 @@ solution A=1:2:4 B=1:1:1 C=1:3:3 V=1:4:2
   '''
 case cat-tutorial-012
 setting rooftops
-area A Balcony
-area B Attic
+area A Roofs
+area B Balcony
 area C Alley
+kind a block chimney
 kind b block plant
-kind i block trunk
-kind j block crate
-climb i j
+kind p block bin
 grid Rooftops 4 4
-C.. Cj. C.. Cj.
-C.. C.. C.. C..
-B.. B.. A.. A..
-Bi. B.. A.. Ab.
-open Rooftops 3 1 W window
-open Rooftops 3 2 N window
+A.. A.. C.. C..
+B.. A.. Cp. C..
+Bb. A.. C.. Cp.
+B.. A.. Aa. C..
 person A Anna f
-person B Ben m
+person B Bea f
 person C Cora f
 silent V Val m
-clue A is beside i
-clue A is col 2
-clue B is in B
-clue C is beside j
-clue C is row 1
-extra B is col 1
-solution A=1:4:2 B=1:3:1 C=1:1:3 V=1:2:4
+clue A is beside b
+clue B is in A
+clue B is row 2
+clue C is row 3
+solution A=1:4:1 B=1:2:2 C=1:3:3 V=1:1:4
 ''',
   '''
 case cat-tutorial-013
@@ -633,35 +628,35 @@ solution A=1:1:2 B=1:3:1 C=1:2:3 V=1:4:4
   '''
 case cat-tutorial-022
 setting flats
-area A Cellar
-area B Laundry
+area A Basement
+area B Stairwell
 area C Living Room
-kind d block crate
-kind w block washer
-kind q sit long sofa
+kind h block shelf
+kind p block plant
+kind s sit two-seat sofa
 kind r sit round rug
-climb d w
+climb h
 grid Apartment_Building 4 4
-Bw. B.. B.. Ad.
-B.. Cq1 C.. A..
-B.. Cq1 C.. C..
-B.. Cq1 Cr. C..
-open Apartment_Building 2 3 N door
-open Apartment_Building 2 4 S door
-open Apartment_Building 1 4 N window
+Ah. A.. B.. Bp.
+A.. Cs1 B.. B..
+A.. Cs1 Cr. C..
+A.. C.. C.. C..
+open Apartment_Building 1 2 E door closed
+open Apartment_Building 3 4 N door closed
 open Apartment_Building 1 2 N window
 open Apartment_Building 4 1 S window
+open Apartment_Building 1 4 E window
 open Apartment_Building 3 4 E window
 open Apartment_Building 4 4 S window
-person A Anna f
-person B Ben m
+person A Adam m
+person B Bea f
 person C Carl m
-silent V Victor m
-clue A is beside q
-clue A is row 4
-clue B is beside w
-clue C is on d
-solution A=1:4:3 B=1:2:1 C=1:1:4 V=1:3:2
+silent V Vera f
+clue A is on h
+clue B is beside r
+clue B is row 4
+clue C is beside p
+solution A=1:1:1 B=1:4:3 C=1:2:4 V=1:3:2
 ''',
   '''
 case cat-tutorial-023
@@ -700,28 +695,30 @@ solution A=1:4:1 B=1:1:3 C=1:3:2 V=1:2:4
   '''
 case cat-tutorial-024
 setting rooftops
-area A Back Yard
+area A Balcony
 area B Alley
-area C Roofs
-kind j block crate
-kind p block bin
-kind a block chimney
-climb j
+area C Bakery
+kind b block plant
+kind q sit barrel
+kind w block till counter
+climb w
 grid Rooftops 4 4
-B.. A.. Aj. B..
-B.. B.. Bp. B..
-Bp. C.. C.. Ca.
-C.. Ca. C.. C..
-person A Adam m
-person B Bea f
+Cw1 Cw1 C.. Bq.
+A.. C.. B.. B..
+A.. C.. B.. B..
+Ab. C.. C.. Bq.
+open Rooftops 1 1 S window
+open Rooftops 2 2 W window
+open Rooftops 3 2 E window
+person A Anna f
+person B Ben m
 person C Cora f
-silent V Val m
-clue A is row 3
-clue B is beside p
-clue B is col 2
-clue C is col 1
-clue C is in B
-solution A=1:3:3 B=1:2:2 C=1:1:1 V=1:4:4
+silent V Vicky f
+clue A is on q
+clue B is in C
+clue B is row 3
+clue C is on w
+solution A=1:4:4 B=1:3:2 C=1:1:1 V=1:2:3
 ''',
   '''
 case cat-tutorial-025
@@ -1003,32 +1000,33 @@ case cat-tutorial-034
 setting flats
 area A Laundry
 area B Living Room
-area C Cellar
+area C Roof Terrace
 kind w block washer
 kind s sit two-seat sofa
 kind r sit round rug
-kind X block candle
+kind 4 block planter
 climb w
 grid Apartment_Building 4 4
-B.. Bs1 Bs1 B..
-B.. B.. Br. B..
-CX. A.. A.. A..
-C.. C.. A.. Aw.
-open Apartment_Building 3 4 N door
-open Apartment_Building 4 2 N door
-open Apartment_Building 4 4 E window
-open Apartment_Building 1 3 N window
-open Apartment_Building 2 4 E window
-open Apartment_Building 4 1 S window
+C.. C.. C.. B..
+C42 C42 Bs1 Br.
+Aw. A.. Bs1 B..
+A.. A.. B.. B..
+open Apartment_Building 4 2 E door
+open Apartment_Building 1 4 W door
+open Apartment_Building 3 1 N window
+open Apartment_Building 4 1 W window
+open Apartment_Building 2 3 N window
+open Apartment_Building 3 4 E window
+open Apartment_Building 4 3 S window
 person A Anna f
-person B Bea f
-person C Carl m
-silent V Val m
-clue A is beside w
-clue B is beside X
-clue C is col 2
-clue C is on s
-solution A=1:3:4 B=1:4:1 C=1:1:2 V=1:2:3
+person B Ben m
+person C Cora f
+silent V Vanda f
+clue A is in C
+clue A is col 1
+clue B is beside w
+clue C is beside r
+solution A=1:1:1 B=1:3:2 C=1:2:3 V=1:4:4
 ''',
   '''
 case cat-tutorial-035
@@ -1066,31 +1064,30 @@ solution A=1:1:3 B=1:4:1 C=1:3:2 V=1:2:4
   '''
 case cat-tutorial-036
 setting rooftops
-area A Back Yard
-area B Roofs
-area C Bakery
-kind j block crate
+area A Balcony
+area B Attic
+area C Roofs
+kind b block plant
+kind 0 block candle
 kind a block chimney
 kind c block skylight
-kind w block till counter
-climb j w
 grid Rooftops 4 4
-B.. Bc1 Ba. C..
-B.. Bc1 Cw2 Cw2
-B.. B.. C.. Aj.
-B.. C.. C.. A..
-open Rooftops 1 4 E window
-open Rooftops 2 4 S window
-open Rooftops 4 3 S window
-person A Anna f
+Ca. C.. A.. A..
+C.. Cc1 A.. Ab.
+C.. Cc1 A.. B0.
+C.. C.. Ab. B..
+open Rooftops 3 4 E window
+open Rooftops 3 4 W window
+person A Adam m
 person B Ben m
-person C Cora f
-silent V Val m
-clue A is beside w
+person C Carl m
+silent V Vicky f
+clue A is in A
+clue A is row 3
 clue B is beside c
-clue C is row 4
-clue C is in B
-solution A=1:1:4 B=1:3:2 C=1:4:1 V=1:2:3
+clue B is row 4
+clue C is row 1
+solution A=1:3:3 B=1:4:2 C=1:1:4 V=1:2:1
 ''',
   '''
 case cat-tutorial-037
@@ -1366,32 +1363,36 @@ solution A=1:4:1 B=1:2:3 C=1:3:4 V=1:1:2
   '''
 case cat-tutorial-046
 setting flats
-area A Bedroom
+area A Laundry
 area B Stairwell
-area C Roof Terrace
-kind e sit bed
+area C Living Room
+kind w block washer
+kind g sit long bench
+kind s sit two-seat sofa
 kind r sit round rug
-kind c sit stool
+climb w
 grid Apartment_Building 4 4
-A.. A.. A.. B..
-Ae1 A.. A.. Br.
-Ae1 C.. C.. C..
-Cc. C.. Cc. C..
-open Apartment_Building 1 3 E door
-open Apartment_Building 2 3 S door
-open Apartment_Building 1 2 N window
-open Apartment_Building 2 2 S window
-open Apartment_Building 3 1 W window
-open Apartment_Building 2 4 S window
+A.. A.. C.. C..
+Aw. B.. Cr. Cs2
+Bg1 Bg1 Bg1 Cs2
+B.. B.. B.. B..
+open Apartment_Building 1 2 S door
+open Apartment_Building 1 3 W door
+open Apartment_Building 2 1 W window
+open Apartment_Building 4 2 S window
+open Apartment_Building 4 4 S window
+open Apartment_Building 1 4 E window
+open Apartment_Building 2 4 E window
 person A Anna f
-person B Bea f
-person C Cora f
-silent V Victor m
-clue A is on c
-clue B is on e
-clue B is row 2
-clue C is beside r
-solution A=1:4:3 B=1:2:1 C=1:1:4 V=1:3:2
+person B Ben m
+person C Carl m
+silent V Vince m
+clue A is row 1
+clue A is beside r
+clue B is on g
+clue C is col 1
+clue C is beside g
+solution A=1:1:3 B=1:3:2 C=1:4:1 V=1:2:4
 ''',
   '''
 case cat-tutorial-047
@@ -1430,28 +1431,30 @@ solution A=1:2:4 B=1:1:1 C=1:3:2 V=1:4:3
   '''
 case cat-tutorial-048
 setting rooftops
-area A Roofs
-area B Back Yard
-area C Alley
-kind a block chimney
-kind p block bin
-kind j block crate
-climb j
+area A Back Yard
+area B Balcony
+area C Attic
+kind h sit long bench
+kind f block bicycle
+kind m block bookcase
+climb m
 grid Rooftops 4 4
-Bp. B.. B.. A..
-B.. B.. C.. Aa.
-B.. C.. C.. C..
-Bp. Cj. C.. Cj.
-person A Anna f
+Cm2 Cm2 A.. Ah1
+Bf. C.. A.. Ah1
+B.. C.. A.. Ah1
+B.. C.. A.. A..
+open Rooftops 1 1 S window
+open Rooftops 1 2 E window
+open Rooftops 4 2 W window
+person A Adam m
 person B Bea f
 person C Carl m
-silent V Val m
-clue A is on j
-clue B is row 1
-clue B is beside p
-clue C is in C
-clue C is row 3
-solution A=1:4:4 B=1:1:2 C=1:3:3 V=1:2:1
+silent V Vicky f
+clue A is on h
+clue A is row 3
+clue B is in B
+clue C is beside m
+solution A=1:3:4 B=1:4:1 C=1:2:2 V=1:1:3
 ''',
   '''
 case cat-tutorial-049
@@ -1732,34 +1735,35 @@ solution A=1:3:4 B=1:4:1 C=1:2:2 V=1:1:3
   '''
 case cat-tutorial-058
 setting flats
-area A Stairwell
-area B Roof Terrace
-area C Laundry
-kind r sit round rug
-kind 4 block planter
-kind w block washer
-climb w
+area A Bedroom
+area B Stairwell
+area C Wine Cellar
+kind e sit bed
+kind p block plant
+kind W block wine rack
 grid Apartment_Building 4 4
-C.. C.. A.. A..
-Cw. A.. A.. B..
-Ar. A.. B.. B..
-Ar. A.. B41 B41
-open Apartment_Building 1 2 E door
-open Apartment_Building 3 2 E door
-open Apartment_Building 1 4 N window
-open Apartment_Building 3 1 W window
-open Apartment_Building 4 2 S window
+CW. C.. B.. B..
+C.. Bp. B.. Ae1
+C.. B.. A.. Ae1
+B.. Bp. A.. A..
+open Apartment_Building 3 1 E door
+open Apartment_Building 3 3 N door
+open Apartment_Building 4 3 S window
+open Apartment_Building 4 4 E window
+open Apartment_Building 1 3 N window
+open Apartment_Building 1 4 E window
+open Apartment_Building 1 1 W window
 open Apartment_Building 2 1 W window
 person A Adam m
-person B Bea f
-person C Cora f
-silent V Victor m
-clue A is on r
-clue B is in C
-clue C is col 4
-clue C is beside 4
-extra B is row 1
-solution A=1:4:1 B=1:1:2 C=1:3:4 V=1:2:3
+person B Ben m
+person C Carl m
+silent V Viola f
+clue A is in A
+clue B is on e
+clue C is beside W
+clue C is col 1
+extra A is row 4
+solution A=1:4:3 B=1:3:4 C=1:2:1 V=1:1:2
 ''',
   '''
 case cat-tutorial-059
@@ -1796,30 +1800,30 @@ solution A=1:4:1 B=1:3:4 C=1:2:2 V=1:1:3
   '''
 case cat-tutorial-060
 setting rooftops
-area A Back Yard
-area B Attic
-area C Alley
-kind j block crate
-kind i block trunk
+area A Roofs
+area B Alley
+area C Attic
+kind a block chimney
 kind g block planter
-climb j i
+kind k block cardboard box
+climb k
 grid Rooftops 4 4
-B.. Bi. B.. B..
-B.. Bi. C.. C..
-A.. A.. C.. Cg1
-A.. Aj. C.. Cg1
-open Rooftops 1 3 N window
-open Rooftops 1 3 S window
-open Rooftops 2 2 S window
+A.. A.. Bg1 Bg1
+A.. A.. B.. B..
+Aa. Aa. B.. B..
+C.. Ck. B.. B..
+open Rooftops 4 1 W window
+open Rooftops 4 2 N window
 person A Adam m
-person B Ben m
-person C Cora f
-silent V Vlad m
-clue A is col 4
-clue B is on j
-clue C is beside i
+person B Bea f
+person C Carl m
+silent V Vince m
+clue A is col 1
+clue B is on k
+clue C is beside g
 clue C is col 3
-solution A=1:2:4 B=1:4:2 C=1:1:3 V=1:3:1
+extra A is in A
+solution A=1:1:1 B=1:4:2 C=1:2:3 V=1:3:4
 ''',
   '''
 case cat-tutorial-061
@@ -2085,34 +2089,35 @@ solution A=1:1:4 B=1:4:3 C=1:2:2 V=1:3:1
   '''
 case cat-tutorial-070
 setting flats
-area A Bedroom
-area B Stairwell
-area C Cellar
-kind e sit bed
+area A Wine Cellar
+area B Laundry
+area C Living Room
+kind W block wine rack
+kind w block washer
+kind o sit corner sofa
 kind r sit round rug
-kind l sit barrel
+climb w
 grid Apartment_Building 4 4
-C.. C.. Ae1 A..
-C.. Cl. Ae1 A..
-C.. B.. B.. A..
-Cl. C.. Br. B..
-open Apartment_Building 4 2 N door closed
-open Apartment_Building 3 4 S door closed
+C.. C.. C.. A..
+Cr. B.. B.. A..
+Co1 C.. B.. AW.
+Co1 Co1 Bw. B..
+open Apartment_Building 1 4 W door closed
+open Apartment_Building 2 2 S door
+open Apartment_Building 2 4 E window
+open Apartment_Building 4 3 S window
+open Apartment_Building 1 1 W window
 open Apartment_Building 1 3 N window
-open Apartment_Building 1 4 E window
-open Apartment_Building 4 4 E window
-open Apartment_Building 2 1 W window
-open Apartment_Building 4 1 W window
+open Apartment_Building 3 1 W window
 person A Anna f
-person B Ben m
-person C Carl m
-silent V Victor m
-clue A is in A
-clue B is on e
-clue C is on l
-clue C is col 2
-extra A is col 4
-solution A=1:3:4 B=1:1:3 C=1:2:2 V=1:4:1
+person B Bea f
+person C Cora f
+silent V Val m
+clue A is beside W
+clue B is beside w
+clue C is on o
+clue C is col 1
+solution A=1:2:4 B=1:3:3 C=1:4:1 V=1:1:2
 ''',
   '''
 case cat-tutorial-071
@@ -2148,27 +2153,31 @@ solution A=1:3:4 B=1:4:1 C=1:1:3 V=1:2:2
   '''
 case cat-tutorial-072
 setting rooftops
-area A Balcony
+area A Attic
 area B Roofs
 area C Alley
-kind g block planter
-kind a block chimney
 kind k block cardboard box
+kind a block chimney
+kind c block skylight
 climb k
 grid Rooftops 4 4
-Ag1 Ag1 A.. A..
-A.. A.. B.. A..
-C.. C.. Ba. B..
-C.. Ck. B.. B..
+C.. C.. Bc1 B..
+Ck. A.. Bc1 Ba.
+A.. A.. B.. B..
+A.. Ak. B.. B..
+open Rooftops 2 2 W window
+open Rooftops 3 1 W window
+open Rooftops 4 1 S window
 person A Adam m
 person B Bea f
-person C Cora f
-silent V Vera f
-clue A is beside g
-clue B is on k
-clue C is in C
-extra C is row 3
-solution A=1:1:3 B=1:4:2 C=1:3:1 V=1:2:4
+person C Carl m
+silent V Vlad m
+clue A is in C
+clue A is col 2
+clue B is in B
+clue C is beside c
+extra B is row 4
+solution A=1:1:2 B=1:4:4 C=1:3:3 V=1:2:1
 ''',
   '''
 case cat-tutorial-073
@@ -2441,34 +2450,34 @@ solution A=1:3:3 B=1:1:4 C=1:2:1 V=1:4:2
   '''
 case cat-tutorial-082
 setting flats
-area A Courtyard
-area B Living Room
-area C Stairwell
-kind 4 block planter
-kind s sit two-seat sofa
+area A Basement
+area B Stairwell
+area C Courtyard
+kind 2 block cardboard box
 kind r sit round rug
-kind b block bicycle
+kind 6 block hedge
+climb 2
 grid Apartment_Building 4 4
-A41 A41 A.. C..
-A.. A.. A.. Cb.
-Br. Bs2 Bs2 C..
 B.. B.. B.. B..
-open Apartment_Building 4 4 N door closed
-open Apartment_Building 1 4 W door
-open Apartment_Building 3 2 N window
-open Apartment_Building 3 3 N window
-open Apartment_Building 4 1 S window
-open Apartment_Building 1 4 E window
-open Apartment_Building 2 4 W window
+B.. B.. Br. Br.
+A2. A.. C.. C61
+A.. A.. C.. C61
+open Apartment_Building 3 2 N door closed
+open Apartment_Building 3 2 E door
+open Apartment_Building 4 1 W window
+open Apartment_Building 4 2 E window
+open Apartment_Building 1 1 N window
+open Apartment_Building 1 2 N window
+open Apartment_Building 2 3 S window
 person A Adam m
-person B Ben m
+person B Bea f
 person C Carl m
-silent V Vlad m
-clue A is in C
-clue B is beside r
-clue C is beside 4
-clue C is col 3
-solution A=1:3:4 B=1:4:1 C=1:1:3 V=1:2:2
+silent V Vince m
+clue A is row 1
+clue A is beside r
+clue B is on 2
+clue C is in C
+solution A=1:1:4 B=1:3:1 C=1:4:3 V=1:2:2
 ''',
   '''
 case cat-tutorial-083
@@ -2809,33 +2818,36 @@ solution A=1:1:3 B=1:4:2 C=1:3:1 V=1:2:4
   '''
 case cat-tutorial-094
 setting flats
-area A Laundry
-area B Bedroom
-area C Roof Terrace
-kind w block washer
+area A Bedroom
+area B Laundry
+area C Basement
 kind e sit bed
-kind c sit stool
-climb w
+kind w block washer
+kind d block crate
+climb w d
 grid Apartment_Building 4 4
-C.. C.. Cc. C..
-C.. Cc. C.. C..
-A.. A.. Aw. Be1
-A.. B.. B.. Be1
-open Apartment_Building 4 2 N door
-open Apartment_Building 3 1 N door closed
-open Apartment_Building 3 1 W window
-open Apartment_Building 3 2 N window
-open Apartment_Building 3 4 E window
-open Apartment_Building 4 3 S window
+B.. B.. B.. B..
+A.. A.. Bw. B..
+Ae1 A.. Cd. C..
+Ae1 A.. C.. C..
+open Apartment_Building 2 2 N door closed
+open Apartment_Building 3 4 N door
+open Apartment_Building 2 1 W window
+open Apartment_Building 4 2 S window
+open Apartment_Building 1 2 N window
+open Apartment_Building 1 4 E window
+open Apartment_Building 4 4 S window
 person A Anna f
 person B Bea f
 person C Carl m
-silent V Val m
-clue A is beside c
-clue A is row 2
-clue B is on e
-clue C is on w
-solution A=1:2:1 B=1:4:4 C=1:3:3 V=1:1:2
+silent V Vince m
+clue A is on w
+clue B is in A
+clue C is on e
+clue C is row 4
+extra B is beside e
+extra B is col 2
+solution A=1:2:3 B=1:3:2 C=1:4:1 V=1:1:4
 ''',
   '''
 case cat-tutorial-095
@@ -2872,31 +2884,34 @@ solution A=1:3:3 B=1:4:1 C=1:2:2 V=1:1:4
   '''
 case cat-tutorial-096
 setting rooftops
-area A Roofs
-area B Alley
-area C Bakery
+area A Attic
+area B Bakery
+area C Roofs
+kind l block wardrobe
+kind y block kitchen corner counter
 kind a block chimney
-kind p block bin
-kind w block till counter
-climb w
+climb l y
 grid Rooftops 4 4
-Aa. A.. C.. C..
-B.. A.. A.. C..
-B.. B.. Cw1 Cw1
-Bp. B.. Bp. C..
-open Rooftops 1 3 N window
-open Rooftops 2 4 W window
-open Rooftops 4 4 E window
-person A Adam m
+Al1 Al1 A.. A..
+A.. B.. C.. Ca.
+B.. B.. By2 C..
+B.. B.. By2 By2
+open Rooftops 1 2 N window
+open Rooftops 1 3 S window
+open Rooftops 1 4 E window
+open Rooftops 3 3 E window
+open Rooftops 4 2 S window
+open Rooftops 4 4 S window
+person A Anna f
 person B Bea f
-person C Carl m
-silent V Vicky f
-clue A is row 4
-clue B is in C
-clue C is col 4
-clue C is on w
-extra B is col 3
-solution A=1:4:2 B=1:1:3 C=1:3:4 V=1:2:1
+person C Cora f
+silent V Val m
+clue A is in A
+clue A is col 3
+clue B is beside l
+clue C is on y
+extra C is row 4
+solution A=1:1:3 B=1:2:1 C=1:4:4 V=1:3:2
 ''',
   '''
 case cat-tutorial-097
@@ -3161,37 +3176,34 @@ solution A=1:2:2 B=1:4:1 C=1:3:4 V=1:1:3
   '''
 case cat-tutorial-106
 setting flats
-area A Courtyard
-area B Cellar
-area C Living Room
-kind n sit garden bench
-kind d block crate
-kind s sit two-seat sofa
-kind r sit round rug
-climb d
+area A Wine Cellar
+area B Bedroom
+area C Laundry
+kind W block wine rack
+kind e sit bed
+kind w block washer
+climb w
 grid Apartment_Building 4 4
-C.. Cs1 Cs1 Cr.
-C.. C.. An. C..
+B.. Be1 Be1 B..
 B.. A.. A.. A..
-Bd. B.. B.. A..
-open Apartment_Building 3 1 N door
-open Apartment_Building 4 3 E door
-open Apartment_Building 3 1 W window
-open Apartment_Building 4 1 S window
-open Apartment_Building 4 3 S window
+B.. AW. C.. A..
+C.. C.. Cw. C..
+open Apartment_Building 2 4 N door
+open Apartment_Building 4 1 N door
+open Apartment_Building 3 4 E window
+open Apartment_Building 1 1 N window
 open Apartment_Building 1 3 N window
-open Apartment_Building 1 4 E window
-open Apartment_Building 2 1 W window
-person A Adam m
-person B Ben m
+open Apartment_Building 4 1 W window
+open Apartment_Building 4 3 S window
+person A Anna f
+person B Bea f
 person C Carl m
-silent V Val m
-clue A is in A
-clue B is beside n
-clue C is beside s
+silent V Vera f
+clue A is on w
+clue B is beside W
+clue C is beside e
 clue C is col 1
-extra A is col 4
-solution A=1:4:4 B=1:3:3 C=1:1:1 V=1:2:2
+solution A=1:4:3 B=1:2:2 C=1:1:1 V=1:3:4
 ''',
   '''
 case cat-tutorial-107
@@ -3534,99 +3546,94 @@ solution A=1:1:3 B=1:4:1 C=1:2:4 V=1:3:2
   '''
 case cat-tutorial-118
 setting flats
-area A Cellar
-area B Courtyard
-area C Laundry
-kind l sit barrel
+area A Courtyard
+area B Basement
+area C Stairwell
 kind i block bin
-kind w block washer
-climb w
+kind d block crate
+kind r sit round rug
+climb d
 grid Apartment_Building 4 4
-A.. Al. A.. A..
-A.. Al. C.. Cw.
-Bi. B.. C.. C..
-B.. C.. C.. C..
-open Apartment_Building 2 3 N door
-open Apartment_Building 4 2 N door closed
+B.. C.. C.. A..
+Bd. C.. C.. A..
+B.. Cr. Ai. A..
+B.. C.. A.. A..
+open Apartment_Building 4 1 E door closed
+open Apartment_Building 1 3 E door
 open Apartment_Building 1 1 W window
-open Apartment_Building 1 2 N window
-open Apartment_Building 1 4 E window
-open Apartment_Building 3 4 E window
-open Apartment_Building 4 2 W window
-open Apartment_Building 4 3 S window
-person A Anna f
+open Apartment_Building 3 1 W window
+open Apartment_Building 2 3 S window
+open Apartment_Building 4 2 S window
+person A Adam m
 person B Bea f
 person C Cora f
-silent V Vicky f
-clue A is in C
-clue B is on l
-clue B is row 2
-clue C is beside w
-extra A is row 4
-solution A=1:4:3 B=1:2:2 C=1:3:4 V=1:1:1
+silent V Val m
+clue A is in A
+clue A is row 1
+clue B is on d
+clue C is row 3
+solution A=1:1:4 B=1:2:1 C=1:3:2 V=1:4:3
 ''',
   '''
 case cat-tutorial-119
 setting catcafe
-area A Kitchen
+area A Reading Nook
 area B Hall
 area C Cafe Room
-kind v block kitchen worktop
-kind x block clothes rack
+kind r block bookshelf
+kind i block cardboard box
 kind b block small table
 kind a sit stool
-climb v b
+climb r i b
 grid Cat_Cafe 4 4
-Av1 Cb. Ca. C..
-Av1 Bx2 C.. C..
-A.. Bx2 B.. B..
-A.. B.. B.. B..
-open Cat_Cafe 4 1 E door
-open Cat_Cafe 2 3 S door
-open Cat_Cafe 1 1 N window
-open Cat_Cafe 2 1 W window
-open Cat_Cafe 4 2 S window
-open Cat_Cafe 4 3 S window
-open Cat_Cafe 1 4 N window
+B.. B.. Bi. B..
+B.. Bi. B.. Ar.
+Ca. C.. C.. A..
+Cb. C.. A.. A..
+open Cat_Cafe 3 3 N door closed
+open Cat_Cafe 3 4 W door
 open Cat_Cafe 2 4 E window
+open Cat_Cafe 3 4 E window
+open Cat_Cafe 1 3 N window
+open Cat_Cafe 1 4 N window
+open Cat_Cafe 4 1 W window
 person A Adam m
-person B Bea f
-person C Carl m
-silent V Val m
-clue A is beside a
-clue A is row 2
-clue B is beside x
-clue C is on v
-solution A=1:2:3 B=1:4:2 C=1:1:1 V=1:3:4
+person B Ben m
+person C Cora f
+silent V Vlad m
+clue A is on r
+clue B is row 3
+clue B is beside b
+clue C is on i
+solution A=1:2:4 B=1:3:1 C=1:1:3 V=1:4:2
 ''',
   '''
 case cat-tutorial-120
 setting rooftops
-area A Bakery
-area B Attic
-area C Alley
-kind w block till counter
-kind 0 block candle
-kind q sit barrel
-climb w
+area A Back Yard
+area B Alley
+area C Attic
+kind f block bicycle
+kind j block crate
+climb j
 grid Rooftops 4 4
-C.. B.. B.. B0.
-C.. Cq. A.. A..
-C.. Cq. Aw1 Aw1
-C.. C.. A.. A..
-open Rooftops 2 3 W window
+Af. A.. B.. Bj.
+A.. A.. B.. C..
+Af. A.. C.. Cj.
+A.. Cj. C.. C..
 open Rooftops 2 4 E window
-open Rooftops 1 2 W window
-open Rooftops 1 4 E window
-person A Anna f
-person B Bea f
+open Rooftops 3 3 N window
+open Rooftops 3 4 E window
+person A Adam m
+person B Ben m
 person C Cora f
-silent V Victor m
-clue A is on w
-clue B is beside 0
-clue C is beside q
-clue C is col 1
-solution A=1:3:4 B=1:1:3 C=1:2:1 V=1:4:2
+silent V Viola f
+clue A is in B
+clue A is col 4
+clue B is col 1
+clue C is row 4
+clue C is beside j
+solution A=1:1:4 B=1:2:1 C=1:4:3 V=1:3:2
 ''',
   '''
 case cat-tutorial-121
@@ -3896,36 +3903,32 @@ solution A=1:1:3 B=1:4:1 C=1:2:2 V=1:3:4
   '''
 case cat-tutorial-130
 setting flats
-area A Roof Terrace
-area B Living Room
-area C Cellar
+area A Courtyard
+area B Roof Terrace
+area C Living Room
+kind 4 block planter
 kind u sit sunbed
-kind s sit two-seat sofa
+kind q sit long sofa
 kind r sit round rug
-kind X block candle
 grid Apartment_Building 4 4
-C.. C.. C.. A..
-C.. CX. C.. Au.
-B.. Bs1 Bs1 B..
-B.. B.. Br. B..
+A41 A41 A.. A..
+A.. A.. Bu. B..
+C.. Cq2 Cq2 Cq2
+C.. C.. C.. Cr.
 open Apartment_Building 3 1 N door
-open Apartment_Building 1 3 E door
-open Apartment_Building 3 4 E window
-open Apartment_Building 4 2 S window
-open Apartment_Building 4 4 E window
-open Apartment_Building 1 2 N window
-open Apartment_Building 2 3 E window
-person A Adam m
-person B Bea f
-person C Cora f
-silent V Victor m
-clue A is col 3
-clue A is in C
-clue B is col 1
-clue B is beside X
-clue C is beside r
-clue C is col 4
-solution A=1:1:3 B=1:2:1 C=1:4:4 V=1:3:2
+open Apartment_Building 3 3 N window
+open Apartment_Building 4 1 S window
+open Apartment_Building 4 3 S window
+person A Anna f
+person B Ben m
+person C Carl m
+silent V Vince m
+clue A is beside q
+clue A is row 3
+clue B is beside u
+clue C is in A
+extra C is beside 4
+solution A=1:3:1 B=1:2:4 C=1:1:3 V=1:4:2
 ''',
   '''
 case cat-tutorial-131
@@ -3964,30 +3967,30 @@ solution A=1:3:1 B=1:2:4 C=1:1:2 V=1:4:3
   '''
 case cat-tutorial-132
 setting rooftops
-area A Bakery
-area B Roofs
-area C Balcony
-kind w block till counter
-kind a block chimney
-kind b block plant
-climb w
+area A Balcony
+area B Attic
+area C Alley
+kind g block planter
+kind o sit window seat
+kind k block cardboard box
+climb k
 grid Rooftops 4 4
-A.. B.. Ba. B..
-A.. C.. C.. B..
-Aw1 Aw1 C.. Cb.
-A.. A.. A.. C..
-open Rooftops 1 1 W window
-open Rooftops 3 2 N window
-open Rooftops 4 3 N window
-person A Anna f
+B.. Bo2 Ag1 A..
+B.. Bo2 Ag1 A..
+C.. C.. C.. A..
+C.. C.. Ck. C..
+open Rooftops 1 2 E window
+open Rooftops 2 2 E window
+open Rooftops 2 2 S window
+person A Adam m
 person B Bea f
 person C Carl m
-silent V Vera f
-clue A is beside a
-clue B is in C
-clue B is row 4
-clue C is on w
-solution A=1:1:2 B=1:4:4 C=1:3:1 V=1:2:3
+silent V Victor m
+clue A is beside g
+clue A is row 2
+clue B is on o
+clue C is beside k
+solution A=1:2:4 B=1:1:2 C=1:3:3 V=1:4:1
 ''',
   '''
 case cat-tutorial-133
@@ -4270,33 +4273,34 @@ solution A=1:2:3 B=1:3:1 C=1:4:4 V=1:1:2
   '''
 case cat-tutorial-142
 setting flats
-area A Roof Terrace
+area A Bedroom
 area B Laundry
-area C Cellar
-kind p block plant
+area C Wine Cellar
+kind e sit bed
 kind w block washer
-kind 9 sit log pile
+kind W block wine rack
 climb w
 grid Apartment_Building 4 4
-C91 C91 C91 C..
-C.. C.. C.. C..
-Bw. B.. B.. B..
-A.. A.. Ap. B..
-open Apartment_Building 3 3 N door
-open Apartment_Building 3 2 S door closed
-open Apartment_Building 3 1 S window
-open Apartment_Building 3 3 S window
-open Apartment_Building 1 2 N window
-open Apartment_Building 2 4 E window
-person A Anna f
+C.. C.. C.. CW.
+Ae1 C.. CW. C..
+Ae1 A.. A.. Bw.
+A.. A.. A.. B..
+open Apartment_Building 3 2 N door
+open Apartment_Building 4 4 W door
+open Apartment_Building 4 1 S window
+open Apartment_Building 4 3 S window
+open Apartment_Building 4 4 S window
+open Apartment_Building 1 1 N window
+open Apartment_Building 1 3 N window
+person A Adam m
 person B Bea f
 person C Cora f
-silent V Victor m
-clue A is on w
-clue B is row 4
-clue C is beside 9
-clue C is col 2
-solution A=1:3:1 B=1:4:4 C=1:2:2 V=1:1:3
+silent V Vanda f
+clue A is on e
+clue B is beside W
+clue B is col 2
+clue C is beside w
+solution A=1:3:1 B=1:2:2 C=1:4:4 V=1:1:3
 ''',
   '''
 case cat-tutorial-143
@@ -4334,27 +4338,25 @@ solution A=1:4:3 B=1:3:4 C=1:2:1 V=1:1:2
   '''
 case cat-tutorial-144
 setting rooftops
-area A Balcony
-area B Alley
+area A Alley
+area B Back Yard
 area C Roofs
-kind g block planter
 kind p block bin
 kind a block chimney
 grid Rooftops 4 4
-A.. A.. C.. Ca.
-A.. Ag1 Ag1 A..
-A.. B.. B.. B..
-A.. B.. B.. Bp.
+Ap. A.. A.. Ca.
+A.. Ap. A.. C..
+A.. Bp. C.. C..
+B.. B.. Ca. C..
 person A Adam m
 person B Ben m
 person C Cora f
-silent V Vlad m
-clue A is row 4
-clue B is beside g
-clue B is col 1
+silent V Vera f
+clue A is col 2
+clue B is row 4
+clue B is in C
 clue C is beside a
-extra A is in B
-solution A=1:4:2 B=1:2:1 C=1:1:3 V=1:3:4
+solution A=1:1:2 B=1:4:4 C=1:3:3 V=1:2:1
 ''',
   '''
 case cat-tutorial-145
@@ -4627,29 +4629,29 @@ solution A=1:3:1 B=1:4:2 C=1:2:4 V=1:1:3
 case cat-tutorial-154
 setting flats
 area A Courtyard
-area B Laundry
+area B Bedroom
 area C Roof Terrace
-kind n sit garden bench
-kind w block washer
-kind 4 block planter
-climb w
+kind b block bicycle
+kind e sit bed
+kind 5 sit corner bench
 grid Apartment_Building 4 4
-An. C.. C.. C..
-An. C41 C41 C..
-A.. A.. Bw. C..
-A.. A.. B.. B..
-open Apartment_Building 4 3 W door
-open Apartment_Building 3 3 N window
-open Apartment_Building 4 4 E window
-person A Anna f
+C.. C.. C.. C..
+Ab. A.. C52 C52
+A.. B.. Be1 C52
+A.. B.. Be1 C..
+open Apartment_Building 3 2 N door
+open Apartment_Building 3 2 W window
+open Apartment_Building 3 3 E window
+person A Adam m
 person B Ben m
-person C Carl m
-silent V Vicky f
-clue A is on n
-clue B is beside 4
-clue B is row 1
-clue C is beside w
-solution A=1:2:1 B=1:1:2 C=1:4:3 V=1:3:4
+person C Cora f
+silent V Vince m
+clue A is on 5
+clue A is col 4
+clue B is in A
+clue B is row 4
+clue C is beside e
+solution A=1:2:4 B=1:4:1 C=1:3:2 V=1:1:3
 ''',
   '''
 case cat-tutorial-155
@@ -4690,26 +4692,24 @@ area A Back Yard
 area B Attic
 area C Balcony
 kind p block bin
-kind 0 block candle
+kind n sit long rug
 kind b block plant
 grid Rooftops 4 4
-Ap. Cb. B.. B..
-A.. C.. B.. B0.
-Ap. A.. B.. B..
-A.. A.. B.. B0.
-open Rooftops 1 4 E window
-open Rooftops 2 4 E window
-open Rooftops 4 3 S window
-person A Anna f
+B.. B.. C.. Cb.
+Bn1 Bn1 Bn1 B..
+A.. A.. A.. B..
+A.. Ap. Ap. B..
+open Rooftops 1 1 N window
+open Rooftops 2 3 N window
+open Rooftops 3 4 W window
+person A Adam m
 person B Ben m
-person C Carl m
-silent V Vanda f
+person C Cora f
+silent V Vince m
 clue A is in C
-clue B is row 1
-clue B is beside 0
-clue C is in A
-extra C is row 4
-solution A=1:2:2 B=1:1:4 C=1:4:1 V=1:3:3
+clue B is col 2
+clue C is beside n
+solution A=1:1:3 B=1:3:2 C=1:2:4 V=1:4:1
 ''',
   '''
 case cat-tutorial-157
@@ -4990,33 +4990,36 @@ solution A=1:2:1 B=1:1:2 C=1:4:4 V=1:3:3
   '''
 case cat-tutorial-166
 setting flats
-area A Cellar
-area B Bedroom
-area C Stairwell
-kind d block crate
-kind e sit bed
-kind p block plant
-climb d
+area A Living Room
+area B Laundry
+area C Courtyard
+kind s sit two-seat sofa
+kind r sit round rug
+kind w block washer
+kind b block bicycle
+climb w
 grid Apartment_Building 4 4
-B.. B.. Be1 Be1
-B.. B.. B.. B..
-A.. A.. Cp. C..
-A.. Ad. C.. C..
-open Apartment_Building 2 4 S door
-open Apartment_Building 3 1 N door
+B.. Bw. C.. C..
+A.. A.. C.. C..
+As1 A.. C.. Cb.
+As1 Ar. A.. C..
+open Apartment_Building 2 1 N door
+open Apartment_Building 4 3 N door closed
+open Apartment_Building 2 1 W window
+open Apartment_Building 3 2 E window
 open Apartment_Building 4 1 S window
 open Apartment_Building 1 2 N window
-open Apartment_Building 2 4 E window
-open Apartment_Building 3 4 E window
-person A Adam m
+person A Anna f
 person B Bea f
-person C Carl m
-silent V Viola f
-clue A is beside d
-clue B is in C
+person C Cora f
+silent V Vlad m
+clue A is row 2
+clue A is beside b
+clue B is on s
 clue B is row 3
-clue C is on e
-solution A=1:4:1 B=1:3:4 C=1:1:3 V=1:2:2
+clue C is in C
+extra C is col 3
+solution A=1:2:4 B=1:3:1 C=1:1:3 V=1:4:2
 ''',
   '''
 case cat-tutorial-167
@@ -5052,28 +5055,30 @@ solution A=1:4:4 B=1:1:1 C=1:3:2 V=1:2:3
   '''
 case cat-tutorial-168
 setting rooftops
-area A Back Yard
-area B Roofs
-area C Balcony
-kind j block crate
+area A Roofs
+area B Bakery
+area C Alley
 kind a block chimney
-kind h sit long bench
-climb j
+kind w block till counter
+kind g block planter
+climb w
 grid Rooftops 4 4
-C.. C.. B.. B..
-Ch1 Ch1 Ch1 Ba.
-C.. C.. C.. Aj.
-A.. A.. A.. A..
-person A Adam m
+C.. Cg2 Cg2 C..
+C.. B.. C.. A..
+Bw1 Bw1 B.. Aa.
+B.. B.. B.. A..
+open Rooftops 2 2 E window
+open Rooftops 3 1 W window
+open Rooftops 4 3 E window
+person A Anna f
 person B Ben m
 person C Carl m
-silent V Vera f
-clue A is on j
-clue B is col 3
-clue B is in A
-clue C is col 2
-clue C is beside h
-solution A=1:3:4 B=1:4:3 C=1:1:2 V=1:2:1
+silent V Vanda f
+clue A is on w
+clue B is row 4
+clue B is beside a
+clue C is row 1
+solution A=1:3:2 B=1:4:4 C=1:1:1 V=1:2:3
 ''',
   '''
 case cat-tutorial-169
@@ -5353,33 +5358,35 @@ solution A=1:4:4 B=1:1:3 C=1:3:1 V=1:2:2
   '''
 case cat-tutorial-178
 setting flats
-area A Courtyard
-area B Cellar
+area A Basement
+area B Stairwell
 area C Bedroom
-kind 6 block hedge
-kind z block wardrobe
+kind h block shelf
+kind p block plant
 kind e sit bed
-climb z
+kind y sit cat bed
+climb h
 grid Apartment_Building 4 4
-B.. B.. B.. B..
-B.. Bz2 C.. Ce3
-B.. Bz2 C.. Ce3
-A61 A61 A.. A..
-open Apartment_Building 2 3 N door
-open Apartment_Building 3 3 S door
-open Apartment_Building 1 1 W window
-open Apartment_Building 1 3 N window
-open Apartment_Building 3 1 W window
-open Apartment_Building 3 4 S window
-person A Anna f
+C.. C.. B.. Bp.
+Cy. C.. B.. B..
+Ce1 C.. A.. Ah.
+Ce1 C.. A.. A..
+open Apartment_Building 2 2 E door closed
+open Apartment_Building 3 3 N door closed
+open Apartment_Building 4 4 E window
+open Apartment_Building 1 4 N window
+open Apartment_Building 2 1 W window
+open Apartment_Building 4 1 S window
+person A Adam m
 person B Ben m
 person C Cora f
-silent V Vince m
-clue A is on z
-clue B is in A
-clue C is on e
-clue C is row 2
-solution A=1:3:2 B=1:4:3 C=1:2:4 V=1:1:1
+silent V Val m
+clue A is beside h
+clue B is in B
+clue C is beside e
+clue C is row 4
+extra B is beside p
+solution A=1:3:3 B=1:2:4 C=1:4:2 V=1:1:1
 ''',
   '''
 case cat-tutorial-179
@@ -5417,31 +5424,30 @@ solution A=1:3:1 B=1:2:2 C=1:4:3 V=1:1:4
   '''
 case cat-tutorial-180
 setting rooftops
-area A Attic
-area B Alley
-area C Balcony
-kind j block crate
-kind q sit barrel
-kind g block planter
-climb j
+area A Back Yard
+area B Bakery
+area C Alley
+kind f block bicycle
+kind w block till counter
+kind p block bin
+climb w
 grid Rooftops 4 4
-C.. C.. A.. A..
-C.. B.. Bq. A..
-C.. Cg1 B.. Aj.
-C.. Cg1 A.. Aj.
-open Rooftops 1 3 W window
-open Rooftops 3 4 W window
-open Rooftops 4 3 N window
+A.. Af. A.. A..
+B.. A.. Af. Cp.
+Bw1 Bw1 B.. C..
+B.. B.. B.. C..
+open Rooftops 3 1 W window
+open Rooftops 3 2 N window
+open Rooftops 4 1 S window
 person A Adam m
 person B Bea f
-person C Carl m
-silent V Viola f
-clue A is beside g
-clue B is beside j
+person C Cora f
+silent V Val m
+clue A is on w
+clue A is col 1
 clue B is col 3
-clue C is in B
-extra C is beside q
-solution A=1:3:1 B=1:4:3 C=1:2:2 V=1:1:4
+clue C is in C
+solution A=1:3:1 B=1:1:3 C=1:4:4 V=1:2:2
 ''',
   '''
 case cat-tutorial-181
@@ -5707,32 +5713,34 @@ solution A=1:1:3 B=1:4:2 C=1:3:4 V=1:2:1
   '''
 case cat-tutorial-190
 setting flats
-area A Cellar
-area B Stairwell
-area C Bedroom
-kind X block candle
-kind Z block floor lamp
-kind e sit bed
+area A Stairwell
+area B Roof Terrace
+area C Living Room
+kind p block plant
+kind s sit two-seat sofa
+kind r sit round rug
 grid Apartment_Building 4 4
-BZ. C.. C.. A..
-B.. Ce1 A.. A..
-C.. Ce1 AX. A..
-C.. C.. A.. AX.
-open Apartment_Building 3 1 N door closed
-open Apartment_Building 1 4 W door
-open Apartment_Building 1 4 N window
+A.. A.. Ap. A..
+A.. Ap. Cs1 C..
+A.. Bp. Cs1 Cr.
+B.. B.. C.. C..
+open Apartment_Building 2 4 N door closed
+open Apartment_Building 3 1 S door
+open Apartment_Building 1 3 N window
+open Apartment_Building 2 1 W window
+open Apartment_Building 2 2 S window
 open Apartment_Building 4 3 S window
-open Apartment_Building 1 1 N window
-open Apartment_Building 1 2 N window
-open Apartment_Building 4 1 W window
+open Apartment_Building 4 4 S window
 person A Anna f
 person B Ben m
 person C Carl m
-silent V Vera f
-clue A is in B
-clue B is row 4
-clue C is on e
-solution A=1:2:1 B=1:4:3 C=1:3:2 V=1:1:4
+silent V Vanda f
+clue A is beside s
+clue A is col 3
+clue B is col 2
+clue C is in A
+clue C is row 3
+solution A=1:4:3 B=1:1:2 C=1:3:1 V=1:2:4
 ''',
   '''
 case cat-tutorial-191
@@ -5772,35 +5780,30 @@ solution A=1:4:1 B=1:3:2 C=1:1:3 V=1:2:4
   '''
 case cat-tutorial-192
 setting rooftops
-area A Bakery
-area B Attic
+area A Attic
+area B Alley
 area C Roofs
-kind w block till counter
-kind o sit window seat
+kind k block cardboard box
+kind q sit barrel
 kind a block chimney
-climb w
+climb k
 grid Rooftops 4 4
+B.. C.. Ca. C..
+B.. B.. C.. C..
 B.. B.. C.. Ca.
-Bo2 B.. A.. A..
-Bo2 B.. Aw1 Aw1
-B.. B.. A.. A..
-open Rooftops 2 1 W window
-open Rooftops 3 1 W window
-open Rooftops 3 4 E window
-open Rooftops 4 3 S window
-open Rooftops 1 2 N window
-open Rooftops 1 2 E window
+B.. Bq. A.. Ak.
+open Rooftops 4 3 W window
+open Rooftops 4 4 N window
 person A Anna f
-person B Bea f
+person B Ben m
 person C Cora f
-silent V Victor m
-clue A is row 4
-clue A is beside o
-clue B is in A
-clue C is beside w
-clue C is col 3
-extra B is on w
-solution A=1:4:1 B=1:3:4 C=1:2:3 V=1:1:2
+silent V Val m
+clue A is on q
+clue B is in B
+clue B is row 2
+clue C is col 4
+extra C is in C
+solution A=1:4:2 B=1:2:1 C=1:1:4 V=1:3:3
 ''',
   '''
 case cat-tutorial-193
@@ -6100,37 +6103,36 @@ case cat-easy-002
 setting farm_cat
 area A Yard
 area B Pond
-area C House
-area D Orchard
+area C Barn
+area D Field
 closed B
-kind u block trough
-kind e block duck
-kind l block long table
-kind c sit stool
-kind x sit apple tree
-climb l
+kind n sit wagon
+kind j sit raft
+kind o block cow
+kind f sit fence
 grid Farm 5 5
-B.. B.. B.. Dx. D..
-Be. B.. B.. D.. D..
-A.. A.. A.. Au1 Au1
-C.. Cc. Cl2 Cl2 C..
-C.. C.. C.. C.. C..
-open Farm 4 1 N door closed
-open Farm 4 1 W window
-open Farm 4 2 N window
-open Farm 5 1 S window
-person A Adam m
-person B Bea f
+B.. B.. C.. C.. Co.
+Bj2 Bj2 C.. C.. C..
+A.. A.. A.. An1 An1
+D.. D.. D.. D.. D..
+Df3 Df3 Df3 D.. D..
+open Farm 2 3 S door closed
+open Farm 1 4 N window
+open Farm 1 5 N window
+open Farm 2 5 E window
+person A Anna f
+person B Ben m
 person C Carl m
 person D Dan m
-silent V Vanda f
-clue A is beside l
-clue B is beside x
-clue B is col 4
-clue C is in A
-clue D is on c
-extra A is row 5
-solution A=1:5:3 B=1:2:4 C=1:3:1 D=1:4:2 V=1:1:5
+silent V Val m
+clue A is beside o
+clue A is row 2
+clue B is col 2
+clue B is beside f
+clue C is in C
+clue D is on n
+extra C is row 1
+solution A=1:2:5 B=1:4:2 C=1:1:3 D=1:3:4 V=1:5:1
 ''',
   '''
 case book-cat-01-05
@@ -6411,41 +6413,45 @@ solution A=1:3:3 B=1:1:4 C=1:4:1 D=1:2:5 V=1:5:2
   '''
 case cat-easy-010
 setting flats
-area A Roof Terrace
-area B Courtyard
-area C Stairwell
-area D Living Room
-kind p block plant
-kind a sit tree
-kind j sit steps
-kind o sit corner sofa
+area A Stairwell
+area B Living Room
+area C Laundry
+area D Wine Cellar
+kind b block bicycle
+kind q sit long sofa
 kind r sit round rug
+kind w block washer
+kind W block wine rack
+climb w
 grid Apartment_Building 5 5
-Cj1 Cj1 Cj1 C.. A..
-C.. C.. C.. C.. A..
-D.. D.. D.. D.. Ap.
-Do2 Do2 D.. D.. B..
-D.. Do2 Dr. D.. Ba.
-open Apartment_Building 3 3 N door
-open Apartment_Building 1 4 E door closed
-open Apartment_Building 1 3 N window
-open Apartment_Building 2 1 W window
-open Apartment_Building 3 4 E window
-open Apartment_Building 4 4 E window
+DW. DW. D.. C.. Cw.
+D.. D.. D.. C.. C..
+Ab. A.. Ab. A.. A..
+Bq1 Bq1 Bq1 Br. B..
+B.. B.. B.. B.. B..
+open Apartment_Building 2 2 S door
+open Apartment_Building 2 5 S door
+open Apartment_Building 4 5 N door
+open Apartment_Building 3 5 E window
+open Apartment_Building 4 5 E window
 open Apartment_Building 5 1 W window
+open Apartment_Building 5 4 S window
+open Apartment_Building 2 5 E window
+open Apartment_Building 1 2 N window
+open Apartment_Building 1 3 N window
 person A Anna f
-person B Bea f
+person B Ben m
 person C Cora f
 person D Dana f
-silent V Vanda f
-clue A is in C
-clue A is col 2
-clue B is row 3
-clue B is beside o
-clue C is row 1
-clue C is beside j
-clue D is beside a
-solution A=1:2:2 B=1:3:1 C=1:1:4 D=1:4:5 V=1:5:3
+silent V Viola f
+clue A is col 4
+clue A is beside w
+clue B is beside q
+clue C is beside b
+clue D is col 3
+clue D is in D
+extra B is row 5
+solution A=1:1:4 B=1:5:1 C=1:3:2 D=1:2:3 V=1:4:5
 ''',
   '''
 case book-cat-01-07
@@ -6499,37 +6505,37 @@ solution A=1:3:1 B=1:1:4 C=1:2:2 D=1:6:3 E=1:5:5 V=1:4:6
   '''
 case cat-easy-012
 setting rooftops
-area A Roofs
-area B Balcony
-area C Attic
-area D Alley
-kind a block chimney
-kind b block plant
+area A Alley
+area B Roofs
+area C Bakery
+area D Back Yard
 kind k block cardboard box
-kind r sit fence
-climb k
+kind a block chimney
+kind c block skylight
+kind w block till counter
+kind f block bicycle
+climb k w
 grid Rooftops 5 5
-Aa. A.. B.. B.. C..
-Aa. A.. B.. B.. Ck.
-A.. A.. B.. Bb. C..
-A.. D.. D.. D.. D..
-A.. Dr1 Dr1 Dr1 D..
-open Rooftops 1 5 N window
-open Rooftops 1 5 E window
-person A Anna f
+B.. Bc1 A.. Ak. A..
+B.. Bc1 A.. A.. Ak.
+B.. Ba. B.. B.. C..
+Df. D.. D.. Cw2 Cw2
+D.. D.. C.. C.. C..
+open Rooftops 3 5 W window
+open Rooftops 5 3 S window
+open Rooftops 5 3 W window
+person A Adam m
 person B Ben m
 person C Cora f
-person D Dan m
+person D Dana f
 silent V Val m
-clue A is on r
-clue A is col 4
-clue B is row 2
-clue B is in B
-clue C is in C
-clue D is beside a
-clue D is col 1
-extra C is beside k
-solution A=1:5:4 B=1:2:3 C=1:1:5 D=1:3:1 V=1:4:2
+clue A is beside c
+clue B is on w
+clue C is in D
+clue D is row 1
+clue D is on k
+extra C is row 5
+solution A=1:2:1 B=1:4:5 C=1:5:2 D=1:1:4 V=1:3:3
 ''',
   '''
 case cat-easy-013
@@ -6814,38 +6820,37 @@ solution A=1:2:4 B=1:1:3 C=1:4:1 D=1:3:2 V=1:5:5
 case book-cat-02-13
 setting farm_cat
 area A Yard
-area B House
-area C Field
-area D Orchard
-kind n sit wagon
-kind w block wardrobe
-kind t block small table
-kind c sit stool
-kind 3 block hedge
+area B Orchard
+area C House
+area D Barn
+kind h sit hay bale
 kind x sit apple tree
-climb w t
+kind 3 block hedge
+kind c sit stool
 grid Farm 5 5
-D.. Dx. C.. C.. C..
-D.. D.. C33 C33 C..
-An1 An1 A.. A.. A..
+D.. D.. D.. C.. C..
+D.. D.. Dh. C.. Cc.
+Ah. A.. Ah. A.. A..
 B.. B.. B.. B.. B..
-B.. Bw2 Bw2 Bc. Bt.
-open Farm 4 5 N door
-open Farm 4 1 W window
-open Farm 4 2 N window
-open Farm 5 1 W window
-person A Anna f
-person B Ben m
+Bx. B.. B31 B31 B..
+open Farm 2 2 S door closed
+open Farm 2 4 S door
+open Farm 1 5 E window
+open Farm 2 5 E window
+open Farm 1 3 N window
+open Farm 2 1 S window
+person A Adam m
+person B Bea f
 person C Cora f
 person D Dana f
-silent V Vince m
-clue A is beside n
-clue B is col 5
-clue B is in C
-clue C is beside c
-clue D is col 2
-clue D is beside x
-solution A=1:3:3 B=1:1:5 C=1:4:4 D=1:2:2 V=1:5:1
+silent V Vlad m
+clue A is beside c
+clue B is col 2
+clue B is in A
+clue C is on h
+clue D is on x
+extra C is col 3
+solution A=1:1:5 B=1:3:2 C=1:2:3 D=1:5:1 V=1:4:4
 ''',
   '''
 case cat-easy-021
@@ -6887,37 +6892,36 @@ area A Roof Terrace
 area B Courtyard
 area C Stairwell
 area D Living Room
-kind u sit sunbed
+kind c sit stool
 kind b block bicycle
-kind j sit steps
-kind o sit corner sofa
 kind r sit round rug
+kind o sit corner sofa
 grid Apartment_Building 5 5
+Ac. A.. A.. B.. Bb.
+Cr. C.. D.. D.. D..
+C.. C.. D.. Dr. Do1
+Cr. C.. D.. Do1 Do1
 C.. C.. D.. D.. D..
-Cj1 C.. D.. D.. D..
-Cj1 C.. D.. Dr. Do2
-Cj1 C.. D.. Do2 Do2
-A.. A.. Au. B.. Bb.
-open Apartment_Building 4 3 W door closed
-open Apartment_Building 4 2 S door
-open Apartment_Building 1 1 N window
-open Apartment_Building 1 1 W window
-open Apartment_Building 1 3 N window
+open Apartment_Building 3 3 W door closed
+open Apartment_Building 2 2 N door
+open Apartment_Building 3 1 W window
+open Apartment_Building 5 2 S window
+open Apartment_Building 2 4 N window
 open Apartment_Building 2 5 E window
-open Apartment_Building 4 5 E window
-person A Adam m
+open Apartment_Building 5 5 S window
+person A Anna f
 person B Bea f
-person C Cora f
+person C Carl m
 person D Dana f
-silent V Val m
-clue A is beside j
-clue A is row 3
-clue B is beside b
-clue C is on o
-clue D is corner
-extra C is col 5
-extra D is col 1
-solution A=1:3:2 B=1:5:4 C=1:4:5 D=1:1:1 V=1:2:3
+silent V Vicky f
+clue A is on r
+clue B is in B
+clue C is beside r
+clue C is row 4
+clue D is beside o
+extra A is col 1
+extra D is col 5
+solution A=1:2:1 B=1:1:4 C=1:4:2 D=1:5:5 V=1:3:3
 ''',
   '''
 case cat-easy-023
@@ -7347,44 +7351,41 @@ solution A=1:5:5 B=1:2:2 C=1:1:4 D=1:3:3 V=1:4:1
   '''
 case cat-easy-034
 setting flats
-area A Stairwell
-area B Laundry
-area C Living Room
-area D Cellar
-kind Z block floor lamp
-kind w block washer
+area A Roof Terrace
+area B Courtyard
+area C Stairwell
+area D Living Room
+kind p block plant
+kind i block bin
+kind j sit steps
 kind s sit two-seat sofa
 kind r sit round rug
-kind d block crate
-climb w d
 grid Apartment_Building 5 5
-D.. D.. D.. B.. B..
-Dd. D.. Dd. Bw. B..
-A.. A.. AZ. A.. A..
-C.. Cs1 Cs1 C.. C..
-C.. Cr. C.. C.. C..
-open Apartment_Building 2 2 S door closed
-open Apartment_Building 2 5 S door
-open Apartment_Building 4 1 N door closed
-open Apartment_Building 3 1 W window
-open Apartment_Building 1 5 N window
-open Apartment_Building 4 1 W window
-open Apartment_Building 5 2 S window
-open Apartment_Building 5 5 E window
-open Apartment_Building 1 1 W window
-open Apartment_Building 1 2 N window
-person A Adam m
-person B Bea f
+A.. C.. C.. C.. C..
+A.. C.. Cj1 Cj1 Cj1
+Ap. D.. Ds2 Ds2 Dr.
+Bi. D.. D.. D.. D..
+B.. D.. D.. D.. D..
+open Apartment_Building 3 2 N door
+open Apartment_Building 1 2 W door
+open Apartment_Building 1 4 N window
+open Apartment_Building 2 5 E window
+open Apartment_Building 3 5 E window
+open Apartment_Building 5 2 W window
+open Apartment_Building 5 3 S window
+person A Anna f
+person B Ben m
 person C Cora f
-person D Dan m
-silent V Vlad m
-clue A is on s
-clue B is beside Z
+person D Dana f
+silent V Vicky f
+clue A is in B
+clue B is on j
+clue B is col 5
+clue C is col 2
 clue C is in D
-clue D is row 2
-clue D is beside d
-extra C is col 1
-solution A=1:4:3 B=1:3:4 C=1:1:1 D=1:2:2 V=1:5:5
+clue D is beside s
+clue D is col 4
+solution A=1:5:1 B=1:2:5 C=1:3:2 D=1:4:4 V=1:1:3
 ''',
   '''
 case cat-easy-035
@@ -7429,86 +7430,80 @@ solution A=1:5:1 B=1:2:4 C=1:3:5 D=1:1:3 V=1:4:2
   '''
 case cat-easy-036
 setting rooftops
-area A Attic
-area B Alley
+area A Bakery
+area B Balcony
 area C Roofs
-area D Bakery
-kind j block crate
-kind k block cardboard box
+area D Alley
+kind w block till counter
+kind b block plant
 kind a block chimney
-kind y block kitchen corner counter
-kind u block bread rack
-climb j k y
+kind k block cardboard box
+climb w k
 grid Rooftops 5 5
-Bk. B.. B.. Bk. Aj.
-Dy1 Dy1 B.. B.. A..
-D.. Dy1 D.. B.. A..
-D.. D.. D.. C.. C..
-Du. D.. D.. C.. Ca.
-open Rooftops 2 5 E window
-open Rooftops 2 5 W window
-open Rooftops 2 2 E window
-open Rooftops 4 3 E window
-open Rooftops 5 3 S window
-person A Adam m
+D.. D.. Aw1 Aw1 A..
+Dk. D.. A.. A.. A..
+B.. Bb. B.. Aw2 Aw2
+B.. B.. C.. A.. A..
+C.. Ca. C.. A.. A..
+open Rooftops 1 5 E window
+open Rooftops 4 4 W window
+open Rooftops 5 5 S window
+person A Anna f
 person B Bea f
-person C Carl m
+person C Cora f
 person D Dan m
-silent V Vera f
-clue A is beside u
-clue B is in A
-clue B is row 3
-clue C is row 4
-clue C is in C
-clue D is beside k
-extra D is row 1
-solution A=1:5:2 B=1:3:5 C=1:4:4 D=1:1:3 V=1:2:1
+silent V Val m
+clue A is col 2
+clue A is beside b
+clue B is in D
+clue C is beside w
+clue C is col 4
+clue D is in C
+extra B is row 1
+extra D is beside a
+solution A=1:4:2 B=1:1:1 C=1:2:4 D=1:5:3 V=1:3:5
 ''',
   '''
 case book-cat-02-17
 setting farm_cat
 area A Yard
-area B Field
-area C House
+area B Pond
+area C Orchard
 area D Barn
-area E Pond
-closed E
-kind u block trough
-kind o block cow
-kind l block long table
-kind c sit stool
+area E Field
+area F Stream
+closed B F
+kind h sit hay bale
 kind k sit small rock
-climb l
+kind x sit apple tree
+kind u block trough
+kind a sit tractor
+kind 6 sit plank bridge
 grid Farm 6 6
-E.. E.. E.. D.. D.. D..
-E.. E.. Ek. Do. D.. D..
-A.. A.. Au1 Au1 A.. A..
-B.. B.. Bo. Cl2 Cl2 C..
-B.. B.. B.. C.. Cc. C..
-B.. B.. Bo. C.. C.. C..
+Bk. B.. B.. Du1 Du1 D..
+B.. B.. Bk. D.. D.. D..
+A.. Ah. A.. Ah. A.. A..
+F.. F.. F.. F6. F.. F6.
+E.. E.. E.. Cx. C.. C..
+E.. Ea2 Ea2 C.. C.. C..
 open Farm 2 6 S door
-open Farm 4 6 N door closed
-open Farm 4 6 E window
-open Farm 6 4 S window
-open Farm 6 6 E window
 open Farm 1 5 N window
 open Farm 1 6 N window
-open Farm 2 4 W window
-person A Anna f
+open Farm 1 6 E window
+person A Adam m
 person B Ben m
-person C Carl m
+person C Cora f
 person D Dan m
-person E Eva f
-silent V Vince m
-clue A is row 6
-clue A is beside c
-clue B is in A
-clue C is corner
-clue D is in E
-clue E is beside o
-extra C is col 6
-extra E is col 2
-solution A=1:6:5 B=1:3:1 C=1:1:6 D=1:2:3 E=1:4:2 V=1:5:4
+person E Eli m
+silent V Victor m
+clue A is on a
+clue B is beside u
+clue B is row 1
+clue C is in D
+clue D is on 6
+clue E is on h
+extra C is row 2
+solution A=1:6:3 B=1:1:6 C=1:2:5 D=1:4:4 E=1:3:2 V=1:5:1
 ''',
   '''
 case cat-easy-038
@@ -7801,43 +7796,40 @@ solution A=1:5:5 B=1:2:1 C=1:1:4 D=1:3:2 V=1:4:3
   '''
 case cat-easy-046
 setting flats
-area A Courtyard
-area B Stairwell
-area C Bedroom
-area D Cellar
-kind 6 block hedge
-kind Z block floor lamp
-kind e sit bed
-kind y sit cat bed
-kind d block crate
-climb d
+area A Roof Terrace
+area B Courtyard
+area C Stairwell
+area D Living Room
+kind c sit stool
+kind i block bin
+kind f sit long rug
+kind q sit long sofa
+kind r sit round rug
 grid Apartment_Building 5 5
-A61 C.. C.. B.. D..
-A61 Ce2 C.. B.. D..
-A.. Ce2 Cy. B.. D..
-A.. C.. C.. B.. Dd.
-A.. C.. C.. BZ. D..
-open Apartment_Building 4 3 E door
-open Apartment_Building 1 5 W door
-open Apartment_Building 5 2 W door
-open Apartment_Building 1 4 N window
-open Apartment_Building 1 2 W window
-open Apartment_Building 2 2 W window
-open Apartment_Building 4 2 W window
+A.. A.. Ac. B.. Bi.
+Cf1 C.. D.. D.. Dq2
+Cf1 C.. D.. D.. Dq2
+Cf1 C.. D.. D.. Dq2
+C.. C.. D.. D.. Dr.
+open Apartment_Building 2 3 W door
+open Apartment_Building 2 2 N door
+open Apartment_Building 2 1 W window
+open Apartment_Building 4 1 W window
+open Apartment_Building 2 4 N window
 open Apartment_Building 2 5 E window
-open Apartment_Building 4 5 E window
+open Apartment_Building 5 3 S window
 person A Anna f
-person B Ben m
+person B Bea f
 person C Carl m
 person D Dana f
-silent V Vanda f
-clue A is on e
-clue A is row 3
-clue B is corner
-clue C is in A
-clue D is beside Z
-extra B is in D
-solution A=1:3:2 B=1:1:5 C=1:5:1 D=1:4:4 V=1:2:3
+silent V Vince m
+clue A is row 2
+clue A is beside f
+clue B is on q
+clue B is beside r
+clue C is on f
+clue D is on c
+solution A=1:2:2 B=1:4:5 C=1:3:1 D=1:1:3 V=1:5:4
 ''',
   '''
 case cat-easy-047
@@ -7885,35 +7877,34 @@ solution A=1:3:1 B=1:1:3 C=1:5:2 D=1:2:5 V=1:4:4
 case cat-easy-048
 setting rooftops
 area A Attic
-area B Back Yard
-area C Balcony
+area B Roofs
+area C Back Yard
 area D Alley
-kind i block trunk
-kind z block hedge
-kind f block bicycle
-kind b block plant
-kind g block planter
+kind l block wardrobe
+kind a block chimney
+kind p block bin
 kind q sit barrel
-climb i
+climb l
 grid Rooftops 5 5
-B.. Bz1 Bf. Cb. C..
-B.. Bz1 B.. C.. A..
-D.. B.. B.. Dq. Ai.
-D.. D.. D.. D.. D..
-Dg2 Dg2 D.. D.. D..
-open Rooftops 2 5 E window
-open Rooftops 2 5 W window
+Ba. B.. Dq. D.. D..
+Ba. B.. D.. D.. D..
+B.. B.. Dq. A.. D..
+B.. B.. A.. A.. A..
+Cp. C.. Al1 Al1 A..
+open Rooftops 3 4 W window
+open Rooftops 4 5 E window
+open Rooftops 5 3 S window
 person A Adam m
 person B Bea f
-person C Cora f
+person C Carl m
 person D Dana f
-silent V Vlad m
-clue A is in C
-clue B is row 5
+silent V Victor m
+clue A is col 1
+clue B is on l
 clue C is corner
-clue D is on i
-extra C is row 1
-solution A=1:2:4 B=1:5:3 C=1:1:1 D=1:3:5 V=1:4:2
+clue D is in A
+clue D is row 3
+solution A=1:4:1 B=1:5:3 C=1:1:5 D=1:3:4 V=1:2:2
 ''',
   '''
 case book-cat-03-22
@@ -8720,41 +8711,40 @@ solution A=1:4:3 B=1:3:1 C=1:1:4 D=1:2:2 V=1:5:5
   '''
 case cat-easy-070
 setting flats
-area A Roof Terrace
-area B Courtyard
-area C Stairwell
+area A Courtyard
+area B Stairwell
+area C Laundry
 area D Bedroom
-kind c sit stool
-kind a sit tree
-kind j sit steps
+kind 4 block planter
+kind r sit round rug
+kind w block washer
 kind e sit bed
-kind Y block reading lamp
+climb w
 grid Apartment_Building 5 5
-A.. Cj1 Cj1 Cj1 C..
-A.. C.. C.. C.. C..
-Ac. D.. D.. De2 De2
-Ba. D.. D.. D.. D..
-B.. D.. DY. D.. D..
-open Apartment_Building 3 2 N door
-open Apartment_Building 2 2 W door
-open Apartment_Building 1 3 N window
+A41 C.. C.. Cw. B..
+A41 D.. De2 De2 B..
+A.. D.. D.. D.. Br.
+A.. D.. D.. D.. B..
+A.. D.. D.. D.. B..
+open Apartment_Building 5 4 E door
+open Apartment_Building 1 2 S door
+open Apartment_Building 3 2 W door closed
 open Apartment_Building 1 5 E window
-open Apartment_Building 3 2 W window
-open Apartment_Building 4 5 E window
+open Apartment_Building 5 5 E window
+open Apartment_Building 1 3 N window
 open Apartment_Building 5 2 S window
+open Apartment_Building 5 4 S window
 person A Anna f
-person B Bea f
+person B Ben m
 person C Cora f
-person D Dana f
-silent V Vanda f
-clue A is beside j
-clue A is col 4
-clue B is on a
-clue C is beside Y
-clue D is col 5
-clue D is in C
-extra C is row 5
-solution A=1:2:4 B=1:4:1 C=1:5:2 D=1:1:5 V=1:3:3
+person D Dan m
+silent V Vlad m
+clue A is beside 4
+clue B is beside e
+clue C is corner
+clue D is on w
+extra C is col 5
+solution A=1:3:1 B=1:2:2 C=1:5:5 D=1:1:4 V=1:4:3
 ''',
   '''
 case book-cat-04-31
@@ -8806,40 +8796,39 @@ solution A=1:5:2 B=1:1:5 C=1:2:6 D=1:4:3 E=1:3:4 V=1:6:1
   '''
 case cat-easy-072
 setting rooftops
-area A Alley
-area B Attic
+area A Attic
+area B Alley
 area C Roofs
-area D Bakery
-kind e sit steps
-kind i block trunk
+area D Balcony
+kind l block wardrobe
+kind k block cardboard box
+kind p block bin
 kind a block chimney
-kind y block kitchen corner counter
-climb i y
+kind f block bicycle
+climb l k
 grid Rooftops 5 5
-Ae1 A.. A.. B.. B..
-Ae1 A.. A.. Bi. B..
-Ae1 A.. A.. D.. Dy2
-C.. D.. D.. Dy2 Dy2
-Ca. C.. D.. D.. D..
-open Rooftops 1 4 N window
-open Rooftops 2 5 E window
-open Rooftops 3 4 W window
-open Rooftops 4 2 S window
-open Rooftops 5 3 W window
+A.. Ak. A.. A.. A..
+Al1 A.. A.. D.. A..
+Al1 A.. A.. D.. Df.
+C.. Ca. Ca. C.. D..
+C.. C.. C.. B.. Bp.
+open Rooftops 1 2 N window
+open Rooftops 1 5 N window
+open Rooftops 2 1 W window
 person A Anna f
-person B Bea f
+person B Ben m
 person C Cora f
 person D Dana f
-silent V Victor m
-clue A is in D
-clue B is beside i
-clue B is col 5
-clue C is row 3
-clue C is beside e
-clue D is beside y
-clue D is row 4
-extra A is row 5
-solution A=1:5:4 B=1:2:5 C=1:3:2 D=1:4:3 V=1:1:1
+silent V Vince m
+clue A is beside l
+clue A is beside k
+clue B is col 1
+clue B is beside a
+clue C is in C
+clue D is in D
+extra C is row 5
+extra D is beside f
+solution A=1:2:2 B=1:4:1 C=1:5:3 D=1:3:4 V=1:1:5
 ''',
   '''
 case cat-easy-073
@@ -9210,41 +9199,42 @@ solution A=1:3:2 B=1:2:4 C=1:1:5 D=1:5:1 V=1:4:3
   '''
 case cat-easy-082
 setting flats
-area A Courtyard
+area A Roof Terrace
 area B Stairwell
-area C Laundry
-area D Cellar
-kind 6 block hedge
-kind r sit round rug
-kind w block washer
-kind l sit barrel
+area C Wine Cellar
+area D Laundry
+kind u sit sunbed
+kind p block plant
+kind W block wine rack
 kind h block shelf
-climb w h
+kind w block washer
+climb h w
 grid Apartment_Building 5 5
-A.. C.. Br. D.. D..
-A.. C.. B.. D.. D..
-A.. C.. B.. D.. Dh.
-A61 Cw. B.. Dl. D..
-A61 C.. B.. Dl. D..
-open Apartment_Building 3 2 E door closed
-open Apartment_Building 3 4 W door
-open Apartment_Building 1 2 W door closed
-open Apartment_Building 5 3 S window
+C.. CW. Bp. Dw. A..
+C.. C.. B.. D.. A..
+C.. C.. B.. D.. A..
+CW. C.. B.. D.. A..
+C.. Ch. B.. D.. Au.
+open Apartment_Building 2 2 E door
+open Apartment_Building 5 4 W door
+open Apartment_Building 2 4 E door closed
+open Apartment_Building 1 3 N window
 open Apartment_Building 1 2 N window
-open Apartment_Building 2 2 W window
-open Apartment_Building 1 4 N window
-open Apartment_Building 3 5 E window
-open Apartment_Building 5 5 S window
-person A Adam m
-person B Bea f
-person C Carl m
-person D Dana f
-silent V Vince m
-clue A is beside r
-clue B is beside 6
-clue C is on l
-clue D is on w
-solution A=1:2:3 B=1:3:1 C=1:5:4 D=1:4:2 V=1:1:5
+open Apartment_Building 4 1 W window
+open Apartment_Building 5 2 S window
+open Apartment_Building 3 4 E window
+open Apartment_Building 4 4 E window
+person A Anna f
+person B Ben m
+person C Cora f
+person D Dan m
+silent V Vlad m
+clue A is beside p
+clue B is on w
+clue C is row 4
+clue D is in A
+clue D is row 3
+solution A=1:2:3 B=1:1:4 C=1:4:2 D=1:3:5 V=1:5:1
 ''',
   '''
 case book-cat-04-34
@@ -9298,38 +9288,34 @@ solution A=1:2:3 B=1:6:2 C=1:3:6 D=1:1:1 E=1:5:5 V=1:4:4
 case cat-easy-084
 setting rooftops
 area A Back Yard
-area B Attic
-area C Balcony
-area D Roofs
+area B Alley
+area C Roofs
+area D Balcony
 kind p block bin
-kind o sit window seat
-kind j block crate
-kind f block bicycle
+kind e sit steps
 kind a block chimney
-climb j
+kind g block planter
+kind f block bicycle
 grid Rooftops 5 5
-Bo1 Cf. C.. C.. Cf.
-Bo1 C.. C.. C.. Da.
-B.. A.. Ap. D.. D..
-B.. B.. B.. D.. Da.
-B.. B.. Bj. D.. D..
-open Rooftops 1 1 W window
-open Rooftops 2 1 W window
-open Rooftops 3 1 E window
-open Rooftops 4 3 E window
-person A Adam m
-person B Bea f
-person C Cora f
-person D Dan m
-silent V Viola f
-clue A is in C
-clue A is col 3
-clue B is beside o
-clue C is beside f
-clue C is row 2
-clue D is corner
-extra D is row 5
-solution A=1:1:3 B=1:3:1 C=1:2:2 D=1:5:5 V=1:4:4
+D.. Dg2 Dg2 C.. C..
+D.. D.. D.. C.. Ca.
+D.. Df. D.. D.. B..
+Ap. B.. Be1 Be1 Be1
+A.. B.. B.. B.. B..
+person A Anna f
+person B Ben m
+person C Carl m
+person D Dana f
+silent V Victor m
+clue A is in B
+clue B is beside g
+clue C is beside e
+clue C is row 4
+clue D is col 5
+clue D is in C
+extra A is row 5
+extra B is row 2
+solution A=1:5:4 B=1:2:3 C=1:4:2 D=1:1:5 V=1:3:1
 ''',
   '''
 case cat-easy-085
@@ -9692,38 +9678,39 @@ setting flats
 area A Courtyard
 area B Roof Terrace
 area C Stairwell
-area D Bedroom
-kind n sit garden bench
-kind c sit stool
-kind Z block floor lamp
-kind e sit bed
-kind Y block reading lamp
+area D Basement
+kind a sit tree
+kind p block plant
+kind f sit long rug
+kind z block wardrobe
+kind h block shelf
+climb z h
 grid Apartment_Building 5 5
-C.. CZ. C.. CZ. A..
-C.. C.. C.. C.. An.
-De1 De1 D.. D.. A..
-D.. D.. D.. DY. B..
-D.. D.. D.. D.. Bc.
-open Apartment_Building 3 4 N door closed
-open Apartment_Building 3 4 E door closed
+C.. C.. D.. D.. D..
+C.. Cf1 Dz2 Dz2 D..
+C.. Cf1 D.. D.. D..
+C.. Cf1 Dh. D.. D..
+A.. A.. Aa. Bp. B..
+open Apartment_Building 1 3 W door closed
+open Apartment_Building 4 1 S door closed
 open Apartment_Building 1 2 N window
-open Apartment_Building 2 4 E window
-open Apartment_Building 3 1 W window
-open Apartment_Building 5 1 S window
-open Apartment_Building 5 4 E window
+open Apartment_Building 2 1 W window
+open Apartment_Building 1 3 N window
+open Apartment_Building 2 5 E window
+open Apartment_Building 3 5 E window
 person A Anna f
 person B Bea f
-person C Carl m
-person D Dana f
-silent V Vera f
-clue A is beside Z
-clue A is col 3
-clue B is in D
-clue B is col 2
+person C Cora f
+person D Dan m
+silent V Victor m
+clue A is beside f
+clue A is row 3
+clue B is in C
+clue B is row 1
 clue C is in B
-clue D is beside Y
-clue D is row 5
-solution A=1:1:3 B=1:3:2 C=1:4:5 D=1:5:4 V=1:2:1
+clue D is on z
+clue D is col 3
+solution A=1:3:1 B=1:1:2 C=1:5:5 D=1:2:3 V=1:4:4
 ''',
   '''
 case cat-easy-095
@@ -10201,51 +10188,53 @@ solution A=1:4:3 B=1:2:5 C=1:1:1 D=1:3:4 E=1:5:2 V=1:6:6
   '''
 case cat-easy-106
 setting flats
-area A Courtyard
-area B Stairwell
+area A Stairwell
+area B Bedroom
 area C Laundry
-area D Living Room
-area E Bedroom
-kind 6 block hedge
-kind r sit round rug
-kind w block washer
-kind o sit corner sofa
+area D Basement
+area E Living Room
+kind Z block floor lamp
 kind e sit bed
-climb w
+kind w block washer
+kind 2 block cardboard box
+kind o sit corner sofa
+kind r sit round rug
+climb w 2
 grid Apartment_Building 6 6
-A.. A.. A.. A61 A61 A..
-Cw. C.. E.. E.. Ee3 Ee3
-C.. C.. E.. E.. E.. E..
-B.. Br. B.. Br. B.. B..
-D.. D.. Do2 Do2 D.. D..
-D.. D.. Do2 Dr. D.. D..
-open Apartment_Building 3 1 S door
-open Apartment_Building 3 6 S door
-open Apartment_Building 5 6 N door closed
-open Apartment_Building 2 2 N door
-open Apartment_Building 4 6 E window
+C.. C.. B.. B.. B.. Be1
+C.. Cw. B.. B.. B.. Be1
+A.. A.. A.. AZ. AZ. A..
+D.. D.. D.. E.. Er. E..
+D.. D.. D2. E.. Eo2 E..
+D.. D2. D.. Eo2 Eo2 E..
+open Apartment_Building 2 1 S door
+open Apartment_Building 2 3 S door closed
+open Apartment_Building 4 2 N door
+open Apartment_Building 4 6 N door closed
 open Apartment_Building 3 1 W window
-open Apartment_Building 5 1 W window
+open Apartment_Building 1 3 N window
+open Apartment_Building 1 5 N window
+open Apartment_Building 2 1 W window
 open Apartment_Building 6 1 S window
+open Apartment_Building 6 1 W window
 open Apartment_Building 6 4 S window
-open Apartment_Building 2 3 N window
-open Apartment_Building 3 6 E window
-person A Anna f
+open Apartment_Building 6 6 S window
+person A Adam m
 person B Ben m
 person C Carl m
 person D Dana f
-person E Eli m
-silent V Vera f
-clue A is on e
-clue A is col 6
-clue B is beside 6
-clue C is on r
-clue D is beside r
-clue D is row 6
-clue E is in E
-extra C is in B
-extra E is col 4
-solution A=1:2:6 B=1:1:3 C=1:4:2 D=1:6:5 E=1:3:4 V=1:5:1
+person E Eva f
+silent V Vlad m
+clue A is corner
+clue B is on r
+clue C is in C
+clue D is in A
+clue E is on e
+clue E is row 1
+extra A is row 6
+extra C is row 2
+extra D is beside Z
+solution A=1:6:1 B=1:4:5 C=1:2:2 D=1:3:3 E=1:1:6 V=1:5:4
 ''',
   '''
 case cat-easy-107
@@ -10297,92 +10286,96 @@ solution A=1:4:6 B=1:3:3 C=1:5:5 D=1:6:1 E=1:1:4 V=1:2:2
   '''
 case cat-easy-108
 setting rooftops
-area A Balcony
+area A Alley
 area B Back Yard
-area C Alley
-area D Attic
-area E Roofs
+area C Bakery
+area D Balcony
+area E Attic
+kind p block bin
+kind y block kitchen corner counter
+kind u block bread rack
+kind s block small table
+kind t sit stool
 kind b block plant
-kind g block planter
-kind f block bicycle
-kind e sit steps
-kind k block cardboard box
-kind a block chimney
-climb k
+kind m block bookcase
+climb y s m
 grid Rooftops 6 6
-Ag1 A.. A.. B.. B.. B..
-Ag1 A.. Bf. Bf. E.. Ea.
-A.. A.. A.. B.. E.. E..
-A.. A.. Ab. Dk. D.. E..
-Ce2 Ce2 Ce2 D.. D.. D..
-C.. C.. C.. C.. C.. Dk.
+Em2 Em2 Cy1 Cy1 C.. Cu.
+E.. E.. Cy1 Cs. C.. C..
+E.. A.. A.. Ct. C.. C..
+Ap. A.. A.. C.. C.. C..
+D.. D.. D.. C.. C.. B..
+D.. D.. Db. D.. Bp. B..
+open Rooftops 1 5 N window
+open Rooftops 2 6 E window
 open Rooftops 4 4 W window
-open Rooftops 5 4 W window
-open Rooftops 6 6 W window
-person A Adam m
-person B Ben m
-person C Carl m
-person D Dana f
+open Rooftops 1 1 W window
+open Rooftops 3 1 E window
+person A Anna f
+person B Bea f
+person C Cora f
+person D Dan m
 person E Eva f
-silent V Val m
-clue A is beside a
-clue B is beside g
-clue C is in C
-clue D is on e
-clue D is col 2
-clue E is beside f
-extra C is beside e
-solution A=1:2:5 B=1:3:1 C=1:6:3 D=1:5:2 E=1:1:4 V=1:4:6
+silent V Victor m
+clue A is in E
+clue B is on t
+clue C is in A
+clue D is corner
+clue E is beside m
+clue E is col 1
+extra A is on m
+extra C is row 4
+extra D is row 6
+solution A=1:1:2 B=1:3:4 C=1:4:3 D=1:6:6 E=1:2:1 V=1:5:5
 ''',
   '''
 case book-cat-05-44
 setting school
 area A Yard
 area B Hall
-area C Classroom
-area D Gym
-area E Canteen
-kind h block hedge
-kind t block small table
-kind c sit stool
-kind k block blackboard
-kind m sit mat
+area C Canteen
+area D Library
+area E Gym
+kind e sit tree
+kind u block floor lamp
 kind l block long table
-climb t l
+kind c sit stool
+kind o block bookcase
+kind m sit mat
+climb l o
 grid School 6 6
-C.. C.. C.. C.. C.. A..
-Ck2 Ck2 C.. C.. C.. A..
-D.. Dm. B.. El3 E.. A..
-D.. D.. B.. El3 Ec. A..
-D.. D.. Bc. E.. E.. Ah1
-D.. Dm. Bt. E.. E.. Ah1
-open School 2 3 S door
-open School 4 2 E door closed
-open School 3 5 N door closed
-open School 2 5 E door closed
-open School 6 3 S window
-open School 1 2 N window
-open School 1 4 N window
-open School 1 5 E window
+A.. A.. A.. A.. A.. Ae.
+D.. D.. D.. E.. E.. E..
+Do2 Do2 D.. Em. E.. E..
+B.. B.. Bu. B.. B.. B..
+C.. C.. Cl1 Cc. C.. C..
+C.. C.. Cl1 C.. C.. C..
+open School 3 6 S door closed
+open School 5 2 N door
+open School 2 3 E door closed
+open School 2 3 N door
+open School 4 1 W window
 open School 5 1 W window
-open School 6 1 W window
-open School 4 5 E window
-open School 6 5 S window
+open School 5 6 E window
+open School 6 3 S window
+open School 2 1 N window
+open School 2 2 N window
+open School 2 5 N window
+open School 2 6 N window
 person A Adam m
-person B Ben m
-person C Carl m
-person D Dan m
-person E Eli m
-silent V Vera f
-clue A is beside c
-clue B is row 2
-clue C is in B
-clue C is row 3
-clue D is on m
-clue E is beside h
-extra A is col 5
-extra B is in C
-solution A=1:5:5 B=1:2:4 C=1:3:3 D=1:6:2 E=1:4:6 V=1:1:1
+person B Bea f
+person C Cora f
+person D Dana f
+person E Eva f
+silent V Vanda f
+clue A is on e
+clue B is beside l
+clue B is beside c
+clue C is in C
+clue C is col 2
+clue D is on o
+clue E is in B
+solution A=1:1:6 B=1:6:4 C=1:5:2 D=1:3:1 E=1:4:5 V=1:2:3
 ''',
   '''
 case cat-easy-110
@@ -10794,97 +10787,95 @@ solution A=1:2:3 B=1:1:2 C=1:3:5 D=1:5:1 E=1:6:4 V=1:4:6
   '''
 case cat-easy-119
 setting catcafe
-area A Hall
-area B Kitchen
+area A Garden
+area B Hall
 area C Cafe Room
-area D Nap Room
-area E Reading Nook
-kind w block plant
-kind v block kitchen worktop
-kind a sit stool
+area D Reading Nook
+area E Kitchen
+kind 0 sit tree
+kind 5 block floor lamp
+kind d block till counter
 kind b block small table
-kind j sit cat bed
-kind r block bookshelf
-climb v b r
+kind a sit stool
+kind s block bookcase
+kind o sit armchair
+kind v block kitchen worktop
+climb d b s v
 grid Cat_Cafe 6 6
-D.. D.. D.. D.. B.. B..
-Dj. D.. Dj. D.. B.. B..
-A.. Aw. A.. A.. B.. Bv1
-C.. Cb. Er. E.. Ba. Bv1
-C.. Ca. E.. Er. B.. B..
-C.. C.. E.. E.. B.. B..
-open Cat_Cafe 2 4 S door
-open Cat_Cafe 3 5 W door
-open Cat_Cafe 4 1 N door closed
-open Cat_Cafe 4 4 N door
+C.. C.. Do. D.. E.. E..
+Cd1 Cd1 Ds2 Ds2 E.. E..
+Ca. Cb. D.. D.. Ev3 E..
+C.. C.. D.. D.. Ev3 E..
+B.. B.. B5. B.. B.. B5.
+A0. A.. A.. A.. A0. A..
+open Cat_Cafe 4 1 S door
+open Cat_Cafe 4 4 S door closed
+open Cat_Cafe 1 5 W door closed
+open Cat_Cafe 5 4 S door
+open Cat_Cafe 5 1 S window
+open Cat_Cafe 5 6 E window
+open Cat_Cafe 1 1 W window
 open Cat_Cafe 3 1 W window
-open Cat_Cafe 1 6 N window
+open Cat_Cafe 1 3 N window
 open Cat_Cafe 1 6 E window
 open Cat_Cafe 3 6 E window
-open Cat_Cafe 4 1 W window
-open Cat_Cafe 5 1 W window
-open Cat_Cafe 1 1 N window
-open Cat_Cafe 1 1 W window
-open Cat_Cafe 6 4 S window
-person A Anna f
-person B Ben m
-person C Carl m
-person D Dana f
-person E Eva f
-silent V Vlad m
-clue A is in C
-clue A is row 6
-clue B is beside b
-clue B is on a
-clue C is beside w
-clue D is corner
-clue E is beside j
-extra D is in B
-extra E is row 2
-solution A=1:6:1 B=1:5:2 C=1:3:3 D=1:1:6 E=1:2:4 V=1:4:5
-''',
-  '''
-case cat-easy-120
-setting rooftops
-area A Back Yard
-area B Attic
-area C Roofs
-area D Alley
-area E Bakery
-kind p block bin
-kind 0 block candle
-kind a block chimney
-kind g block planter
-kind w block till counter
-climb w
-grid Rooftops 6 6
-B.. B0. Dg1 Dg1 D.. D..
-B.. B.. E.. Ew2 Ew2 Ap.
-B.. E.. E.. E.. E.. Ap.
-B.. B.. C.. C.. A.. A..
-B.. C.. C.. C.. C.. A..
-B0. C.. C.. Ca. Ca. A..
-open Rooftops 1 1 W window
-open Rooftops 1 2 N window
-open Rooftops 4 1 W window
-open Rooftops 2 5 N window
-open Rooftops 2 5 E window
 person A Adam m
 person B Bea f
 person C Cora f
 person D Dan m
 person E Eli m
-silent V Victor m
+silent V Vlad m
 clue A is col 4
-clue A is beside a
-clue B is on w
-clue C is in C
-clue D is corner
+clue A is beside s
+clue B is beside d
+clue B is row 1
+clue C is in B
+clue D is on d
+clue D is beside a
 clue E is beside 0
-extra C is row 4
-extra D is col 6
-extra E is col 1
-solution A=1:5:4 B=1:2:5 C=1:4:3 D=1:6:6 E=1:1:1 V=1:3:2
+extra C is beside 5
+solution A=1:3:4 B=1:1:2 C=1:5:5 D=1:2:1 E=1:6:6 V=1:4:3
+''',
+  '''
+case cat-easy-120
+setting rooftops
+area A Roofs
+area B Attic
+area C Back Yard
+area D Alley
+area E Balcony
+kind a block chimney
+kind o sit window seat
+kind l block wardrobe
+kind j block crate
+kind q sit barrel
+kind b block plant
+climb l j
+grid Rooftops 6 6
+A.. A.. B.. E.. Eb. Dq.
+A.. Aa. B.. B.. D.. D..
+B.. B.. B.. B.. D.. D..
+Cj. C.. B.. B.. B.. Dq.
+C.. Cj. B.. Bl2 Bl2 Bo1
+C.. C.. C.. B.. B.. Bo1
+open Rooftops 5 6 E window
+open Rooftops 6 6 E window
+open Rooftops 2 4 E window
+open Rooftops 3 2 S window
+person A Adam m
+person B Ben m
+person C Cora f
+person D Dana f
+person E Eva f
+silent V Viola f
+clue A is in B
+clue A is col 1
+clue B is on j
+clue C is in E
+clue D is on q
+clue E is in C
+extra E is row 6
+solution A=1:3:1 B=1:5:2 C=1:1:4 D=1:4:6 E=1:6:3 V=1:2:5
 ''',
   '''
 case cat-easy-121
@@ -10894,45 +10885,47 @@ area B Hall
 area C Living Room
 area D Bathroom
 area E Bedroom
-kind e sit tree
+kind p block plant
+kind 8 block cardboard box
+kind f sit corner sofa
 kind r sit round rug
-kind d sit two-seat sofa
-kind Z block floor lamp
 kind z block bathtub
 kind b sit bed
+climb 8
 grid Home 6 6
-A.. Ae. A.. Ae. A.. A..
-Eb3 Eb3 E.. C.. C.. C..
-E.. E.. E.. Cd1 C.. C..
-Br. B.. B.. Cd1 Cr. C..
-Dz2 Dz2 D.. C.. C.. C..
-D.. D.. D.. C.. C.. CZ.
-open Home 3 2 S door closed
-open Home 5 3 N door
-open Home 2 4 W door
-open Home 2 5 N door
-open Home 4 1 W window
-open Home 2 6 E window
-open Home 4 6 E window
+A.. C.. Cr. Cf1 C.. C..
+A.. C.. Cf1 Cf1 C.. C..
+A.. D.. D.. B.. E.. Eb3
+Ap. D.. D.. B.. E.. Eb3
+Ap. Dz2 D.. B.. E.. E..
+A.. Dz2 D.. B8. E.. E..
+open Home 5 3 E door
+open Home 5 5 W door closed
+open Home 2 2 S door
+open Home 2 2 W door
 open Home 6 4 S window
-open Home 6 1 W window
-open Home 6 2 S window
-open Home 2 1 N window
-open Home 2 1 W window
+open Home 1 2 N window
+open Home 1 3 N window
+open Home 1 4 N window
+open Home 5 2 W window
+open Home 6 3 S window
+open Home 5 6 E window
+open Home 6 5 S window
 person A Anna f
-person B Ben m
+person B Bea f
 person C Cora f
 person D Dan m
 person E Eli m
-silent V Val m
-clue A is col 2
-clue A is in D
-clue B is beside d
-clue C is in B
-clue D is beside e
+silent V Vlad m
+clue A is beside b
+clue A is col 5
+clue B is row 2
+clue B is beside r
+clue C is on f
+clue D is beside p
 clue E is beside z
-extra B is col 4
-solution A=1:6:2 B=1:2:4 C=1:4:1 D=1:1:5 E=1:5:3 V=1:3:6
+extra C is col 4
+solution A=1:3:5 B=1:2:3 C=1:1:4 D=1:6:1 E=1:4:2 V=1:5:6
 ''',
   '''
 case book-cat-06-52
@@ -11400,46 +11393,43 @@ solution A=1:2:3 B=1:4:4 C=1:3:5 D=1:6:1 E=1:5:2 V=1:1:6
   '''
 case cat-easy-132
 setting rooftops
-area A Attic
-area B Bakery
-area C Balcony
-area D Back Yard
-area E Roofs
-kind l block wardrobe
-kind w block till counter
-kind b block plant
+area A Alley
+area B Back Yard
+area C Roofs
+area D Balcony
+area E Bakery
+kind k block cardboard box
 kind p block bin
 kind a block chimney
-kind c block skylight
-climb l w
+kind h sit long bench
+kind w block till counter
+climb k w
 grid Rooftops 6 6
-Ec3 B.. Bw2 Bw2 B.. B..
-Ec3 E.. Ea. E.. E.. E..
-A.. E.. E.. E.. C.. Cb.
-A.. E.. E.. E.. Dp. D..
-A.. A.. E.. E.. Dp. D..
-Al1 Al1 A.. Ea. D.. D..
-open Rooftops 4 1 E window
-open Rooftops 5 1 W window
-open Rooftops 6 2 S window
-open Rooftops 1 2 W window
-open Rooftops 1 4 S window
-open Rooftops 1 5 N window
+Ak. D.. Dh1 Dh1 Dh1 D..
+A.. D.. D.. D.. D.. B..
+A.. Ak. A.. Bp. B.. Bp.
+A.. A.. C.. B.. E.. E..
+Ca. C.. C.. B.. B.. E..
+C.. C.. Ca. Ew2 Ew2 E..
+open Rooftops 4 5 W window
+open Rooftops 4 6 N window
+open Rooftops 5 6 E window
 person A Anna f
-person B Ben m
+person B Bea f
 person C Carl m
-person D Dana f
-person E Eva f
-silent V Viola f
-clue A is beside w
-clue B is row 5
+person D Dan m
+person E Eli m
+silent V Val m
+clue A is col 2
+clue A is beside k
 clue B is in D
-clue C is beside a
-clue C is col 3
-clue D is in A
-clue E is beside p
-extra D is col 1
-solution A=1:1:2 B=1:5:6 C=1:3:3 D=1:4:1 E=1:6:5 V=1:2:4
+clue C is beside h
+clue C is col 5
+clue D is beside w
+clue E is in B
+extra B is on h
+extra E is row 5
+solution A=1:4:2 B=1:1:3 C=1:2:5 D=1:6:6 E=1:5:4 V=1:3:1
 ''',
   '''
 case cat-easy-133
@@ -11629,51 +11619,50 @@ case cat-easy-137
 setting school
 area A Yard
 area B Hall
-area C Library
-area D Gym
-area E Canteen
-kind h block hedge
-kind u block floor lamp
-kind o block bookcase
-kind v block volleyball net
-kind s block ball basket
-kind l block long table
+area C Classroom
+area D Canteen
+area E Library
+kind i block bin
+kind a block clothes rack
+kind k block blackboard
+kind x block canteen counter
 kind c sit stool
-climb o l
+kind o block bookcase
+climb x o
 grid School 6 6
-Ds. D.. D.. C.. Co2 Co2
-D.. D.. D.. C.. C.. C..
-Dv3 Dv3 Dv3 Bu. B.. B..
-D.. D.. D.. El4 Ec. E..
-D.. D.. Ds. El4 E.. E..
-Ah1 Ah1 A.. A.. A.. A..
-open School 2 5 S door closed
-open School 4 6 N door
+E.. E.. E.. C.. C.. C..
+E.. Eo4 Eo4 C.. Ck2 Ck2
+Ba1 Ba1 B.. B.. B.. B..
+D.. D.. D.. D.. D.. Dx3
+D.. D.. D.. D.. Dc. Dx3
+A.. A.. A.. Ai. A.. Ai.
+open School 2 4 S door closed
+open School 4 4 N door closed
 open School 1 3 E door
-open School 5 6 S door
-open School 3 6 E window
-open School 1 5 N window
-open School 1 6 N window
-open School 1 2 N window
+open School 5 1 S door
 open School 3 1 W window
-open School 5 2 S window
-open School 4 6 E window
+open School 1 6 N window
+open School 2 6 E window
+open School 5 1 W window
 open School 5 4 S window
+open School 5 5 S window
+open School 1 1 N window
+open School 1 2 N window
 person A Adam m
-person B Bea f
-person C Cora f
-person D Dana f
-person E Eli m
-silent V Vince m
-clue A is beside u
-clue B is col 2
-clue B is beside v
-clue C is on l
+person B Ben m
+person C Carl m
+person D Dan m
+person E Eva f
+silent V Vanda f
+clue A is beside i
+clue B is row 1
+clue B is beside o
 clue C is beside c
-clue D is in A
-clue E is in C
-extra E is on o
-solution A=1:3:5 B=1:2:2 C=1:4:4 D=1:6:3 E=1:1:6 V=1:5:1
+clue C is beside x
+clue D is in D
+clue D is col 4
+clue E is in B
+solution A=1:6:3 B=1:1:2 C=1:4:5 D=1:5:4 E=1:3:6 V=1:2:1
 ''',
   '''
 case cat-easy-138
@@ -11861,52 +11850,54 @@ solution A=1:6:6 B=1:4:3 C=1:3:4 D=1:5:5 E=1:1:2 V=1:2:1
   '''
 case cat-easy-142
 setting flats
-area A Courtyard
-area B Stairwell
-area C Living Room
-area D Laundry
-area E Cellar
-kind 6 block hedge
+area A Stairwell
+area B Living Room
+area C Wine Cellar
+area D Bedroom
+area E Laundry
 kind p block plant
-kind s sit two-seat sofa
+kind o sit corner sofa
 kind r sit round rug
-kind Z block floor lamp
+kind W block wine rack
+kind e sit bed
 kind w block washer
-kind z block wardrobe
-climb w z
+climb w
 grid Apartment_Building 6 6
-A.. D.. Dw. B.. C.. C..
-A.. D.. D.. Bp. C.. Cs2
-A61 E.. E.. Bp. C.. Cs2
-A61 E.. Ez3 B.. C.. Cr.
-A.. E.. Ez3 B.. CZ. C..
-A.. E.. E.. B.. C.. C..
-open Apartment_Building 6 5 W door
-open Apartment_Building 6 3 E door
-open Apartment_Building 2 2 S door closed
-open Apartment_Building 1 2 W door
+C.. C.. C.. E.. B.. B..
+CW. CW. C.. Ew. Bo1 Br.
+C.. C.. C.. E.. Bo1 Bo1
+A.. Ap. A.. A.. B.. B..
+D.. De2 De2 D.. B.. B..
+D.. D.. D.. D.. B.. B..
+open Apartment_Building 3 1 S door
+open Apartment_Building 3 4 S door closed
+open Apartment_Building 4 5 W door
+open Apartment_Building 5 4 N door closed
+open Apartment_Building 4 1 W window
+open Apartment_Building 1 6 N window
+open Apartment_Building 1 6 E window
+open Apartment_Building 2 6 E window
+open Apartment_Building 1 1 W window
+open Apartment_Building 2 1 W window
+open Apartment_Building 6 1 S window
+open Apartment_Building 6 2 S window
 open Apartment_Building 1 4 N window
-open Apartment_Building 1 5 N window
-open Apartment_Building 4 6 E window
-open Apartment_Building 6 5 S window
-open Apartment_Building 1 2 N window
-open Apartment_Building 5 2 W window
-open Apartment_Building 6 2 W window
-person A Anna f
-person B Bea f
-person C Carl m
+person A Adam m
+person B Ben m
+person C Cora f
 person D Dana f
-person E Eli m
-silent V Vince m
-clue A is row 3
-clue A is in E
-clue B is beside p
-clue C is beside 6
+person E Eva f
+silent V Vlad m
+clue A is beside e
+clue A is row 6
+clue B is on w
+clue C is col 3
+clue C is in C
+clue D is beside o
 clue D is row 1
-clue D is corner
-clue E is row 5
-clue E is beside z
-solution A=1:3:3 B=1:4:4 C=1:2:1 D=1:1:6 E=1:5:2 V=1:6:5
+clue E is in D
+extra E is row 5
+solution A=1:6:2 B=1:2:4 C=1:3:3 D=1:1:5 E=1:5:1 V=1:4:6
 ''',
   '''
 case book-cat-07-63
@@ -11955,90 +11946,90 @@ solution A=1:5:5 B=1:2:3 C=1:1:2 D=1:6:4 E=1:3:1 V=1:4:6
 case cat-easy-144
 setting rooftops
 area A Roofs
-area B Balcony
-area C Alley
-area D Back Yard
-area E Attic
+area B Alley
+area C Back Yard
+area D Attic
+area E Bakery
 kind a block chimney
-kind h sit long bench
-kind b block plant
-kind j block crate
-climb j
+kind c block skylight
+kind k block cardboard box
+kind g block planter
+kind p block bin
+kind 0 block candle
+kind w block till counter
+climb k w
 grid Rooftops 6 6
-D.. E.. E.. Ej. Cj. C..
-Dj. E.. A.. Aa. Bh1 C..
-E.. Ej. A.. A.. Bh1 C..
-B.. B.. B.. B.. Bh1 C..
-B.. B.. B.. Bb. C.. Cj.
-B.. B.. B.. C.. C.. C..
-open Rooftops 1 3 S window
-open Rooftops 1 4 E window
-open Rooftops 3 1 S window
-person A Adam m
+Ac1 Bg2 Bg2 B.. B.. Bk.
+Ac1 A.. B.. B.. B.. B..
+A.. A.. B.. B.. B.. Bk.
+A.. Aa. B.. Cp. C.. C..
+A.. Aa. Ew3 Ew3 E.. D..
+A.. A.. E.. E.. E.. D0.
+open Rooftops 5 6 N window
+open Rooftops 5 3 N window
+open Rooftops 5 4 N window
+person A Anna f
 person B Ben m
 person C Carl m
 person D Dan m
 person E Eli m
-silent V Vicky f
-clue A is in B
-clue A is row 6
-clue B is beside a
-clue C is beside b
-clue D is on j
-clue E is row 2
-clue E is in E
-extra D is in C
-solution A=1:6:1 B=1:3:4 C=1:5:3 D=1:1:5 E=1:2:2 V=1:4:6
+silent V Vanda f
+clue A is col 6
+clue A is beside k
+clue B is on w
+clue C is beside g
+clue D is beside c
+clue E is row 4
+extra E is in C
+solution A=1:2:6 B=1:5:3 C=1:1:4 D=1:3:1 E=1:4:5 V=1:6:2
 ''',
   '''
 case cat-easy-145
 setting home_cat
-area A Hall
-area B Garage
+area A Garden
+area B Hall
 area C Living Room
-area D Bathroom
+area D Kitchen
 area E Bedroom
+kind p block plant
+kind q block bookshelf
+kind d sit two-seat sofa
 kind r sit round rug
-kind a sit car
-kind f sit corner sofa
-kind z block bathtub
+kind k block kitchen worktop
 kind b sit bed
-kind 3 sit cat bed
+climb q k
 grid Home 6 6
-B.. B.. B.. D.. D.. Dz3
-Ba1 Ba1 B.. D.. D.. Dz3
-Ar. A.. Ar. A.. A.. A..
-Cr. C.. C.. E.. E.. E..
-Cf2 Cf2 C.. E.. E.. Eb4
-C.. Cf2 C.. E3. E.. Eb4
-open Home 2 4 S door closed
-open Home 4 2 N door
-open Home 4 4 N door
-open Home 2 3 E door
-open Home 3 1 W window
-open Home 1 1 N window
+B.. Bq. B.. B.. B.. Bq.
+C.. C.. D.. D.. E.. Eb3
+C.. Cd1 D.. Dk2 E.. Eb3
+Cr. Cd1 D.. Dk2 E.. E..
+C.. C.. D.. D.. E.. E..
+A.. A.. Ap. A.. A.. Ap.
+open Home 2 1 N door
+open Home 2 3 N door
+open Home 2 5 N door closed
+open Home 5 1 S door
 open Home 1 2 N window
-open Home 5 1 W window
-open Home 6 1 W window
-open Home 1 6 N window
-open Home 2 6 E window
-open Home 5 6 E window
-open Home 6 6 E window
-person A Adam m
-person B Ben m
-person C Carl m
-person D Dana f
-person E Eli m
-silent V Vanda f
-clue A is on a
-clue B is beside f
-clue B is beside r
-clue C is beside z
-clue D is corner
-clue E is on r
-extra D is row 6
-extra E is in A
-solution A=1:2:1 B=1:4:2 C=1:1:5 D=1:6:6 E=1:3:3 V=1:5:4
+open Home 1 6 E window
+open Home 3 1 W window
+open Home 4 1 W window
+open Home 5 4 S window
+open Home 3 6 E window
+open Home 5 5 S window
+person A Anna f
+person B Bea f
+person C Cora f
+person D Dan m
+person E Eva f
+silent V Viola f
+clue A is beside d
+clue A is row 2
+clue B is on k
+clue C is beside q
+clue D is col 5
+clue D is beside b
+clue E is row 6
+solution A=1:2:2 B=1:4:4 C=1:1:3 D=1:3:5 E=1:6:1 V=1:5:6
 ''',
   '''
 case cat-easy-146
@@ -12175,49 +12166,51 @@ case cat-easy-149
 setting school
 area A Yard
 area B Hall
-area C Library
-area D Canteen
-area E Classroom
-kind h block hedge
+area C Canteen
+area D Gym
+area E Library
+kind n sit garden bench
 kind u block floor lamp
-kind o block bookcase
-kind t block small table
+kind l block long table
 kind c sit stool
-kind d block school desk
-climb o t d
+kind m sit mat
+kind q block bookshelf
+kind t block small table
+climb l q t
 grid School 6 6
-A.. Ah1 Ah1 A.. A.. A..
-C.. C.. D.. D.. Ed. Ec.
-Co2 Co2 D.. D.. Ec. E..
-C.. C.. D.. D.. Ed. E..
-C.. C.. Dc. Dt. E.. E..
-Bu. B.. B.. B.. B.. Bu.
-open School 5 2 S door
-open School 5 5 S door
-open School 2 3 W door
-open School 2 1 N door
+Ec. Et. E.. Eq. E.. A..
+E.. Eq. E.. E.. E.. A..
+D.. Dm. B.. Cl1 Cl1 An.
+D.. Dm. Bu. C.. Cc. A..
+D.. D.. B.. C.. C.. A..
+D.. D.. B.. C.. C.. An.
+open School 2 3 S door closed
+open School 5 2 E door
+open School 6 4 W door
+open School 2 5 E door
 open School 6 3 S window
-open School 6 4 S window
-open School 2 2 N window
-open School 5 1 W window
-open School 2 4 N window
-open School 2 6 N window
-open School 4 6 E window
-person A Adam m
+open School 4 5 E window
+open School 5 5 E window
+open School 4 1 W window
+open School 6 1 S window
+open School 1 1 N window
+open School 1 1 W window
+open School 1 4 N window
+person A Anna f
 person B Ben m
-person C Carl m
+person C Cora f
 person D Dana f
-person E Eva f
-silent V Vlad m
-clue A is beside d
-clue A is row 4
-clue B is on t
-clue C is on c
-clue D is in A
-clue E is beside u
-extra C is in E
-extra D is beside h
-solution A=1:4:6 B=1:5:4 C=1:3:5 D=1:1:1 E=1:6:2 V=1:2:3
+person E Eli m
+silent V Viola f
+clue A is col 1
+clue A is beside c
+clue B is in D
+clue B is row 6
+clue C is in C
+clue D is on n
+clue E is on c
+extra C is col 4
+solution A=1:2:1 B=1:6:2 C=1:5:4 D=1:3:6 E=1:4:5 V=1:1:3
 ''',
   '''
 case cat-easy-150
@@ -12402,99 +12395,98 @@ solution A=1:6:1 B=1:2:3 C=1:5:2 D=1:4:5 E=1:1:4 V=1:3:6
 case cat-easy-154
 setting flats
 area A Courtyard
-area B Roof Terrace
-area C Stairwell
-area D Bedroom
-area E Cellar
-kind b block bicycle
-kind c sit stool
+area B Stairwell
+area C Laundry
+area D Living Room
+area E Basement
+kind 4 block planter
+kind p block plant
+kind w block washer
+kind q sit long sofa
 kind r sit round rug
-kind e sit bed
-kind Y block reading lamp
-kind 8 block ladder
+kind h block shelf
+climb w h
 grid Apartment_Building 6 6
-D.. D.. De1 De1 D.. DY.
-D.. D.. DY. D.. D.. D..
-C.. C.. C.. Cr. C.. C..
-E.. E.. E.. E.. E.. E..
-E.. E.. E82 E82 E82 E..
-A.. A.. Ab. Bc. B.. B..
-open Apartment_Building 2 6 S door
-open Apartment_Building 4 1 N door
-open Apartment_Building 5 2 S door
+B.. C.. Cw. C.. C.. A..
+Bp. D.. D.. D.. Dq2 A..
+B.. D.. D.. Dr. Dq2 A..
+B.. D.. D.. D.. Dq2 A..
+B.. E.. E.. E.. Eh. A41
+B.. E.. E.. E.. Eh. A41
+open Apartment_Building 1 2 W door
+open Apartment_Building 3 2 W door
+open Apartment_Building 6 2 W door
+open Apartment_Building 1 5 E door
+open Apartment_Building 2 1 W window
 open Apartment_Building 3 1 W window
-open Apartment_Building 1 1 W window
 open Apartment_Building 1 2 N window
-open Apartment_Building 1 3 N window
-open Apartment_Building 4 6 E window
-open Apartment_Building 5 1 W window
-open Apartment_Building 5 6 E window
-person A Anna f
+open Apartment_Building 1 4 N window
+open Apartment_Building 4 5 E window
+open Apartment_Building 6 3 S window
+open Apartment_Building 6 5 E window
+person A Adam m
 person B Bea f
 person C Cora f
-person D Dana f
-person E Eva f
-silent V Viola f
-clue A is beside 8
-clue B is beside c
-clue C is in C
-clue C is col 1
-clue D is col 2
-clue D is beside e
-clue E is col 3
-extra A is row 5
-solution A=1:5:6 B=1:6:5 C=1:3:1 D=1:1:2 E=1:4:3 V=1:2:4
+person D Dan m
+person E Eli m
+silent V Vera f
+clue A is beside h
+clue A is row 6
+clue B is in B
+clue C is on q
+clue C is beside r
+clue D is beside w
+clue E is beside 4
+solution A=1:6:4 B=1:5:1 C=1:3:5 D=1:1:2 E=1:4:6 V=1:2:3
 ''',
   '''
 case cat-easy-155
 setting catcafe
-area A Garden
-area B Hall
-area C Play Room
-area D Nap Room
-area E Cafe Room
-kind w block plant
-kind k sit cat tree
+area A Hall
+area B Nap Room
+area C Kitchen
+area D Cafe Room
+area E Play Room
+kind 5 block floor lamp
 kind j sit cat bed
-kind b block small table
-kind a sit stool
-climb b
+kind v block kitchen worktop
+kind d block till counter
+kind c block food bowl
+kind k sit cat tree
+climb v d
 grid Cat_Cafe 6 6
-A.. E.. E.. B.. D.. D..
-A.. E.. E.. B.. Dj. D..
-Aw. Ea. Eb. B.. D.. D..
-A.. E.. E.. Bw. D.. Dj.
-Aw. C.. C.. C.. C.. C..
-A.. Cj. Ck1 Ck1 C.. C..
-open Cat_Cafe 1 3 E door
-open Cat_Cafe 3 5 W door
-open Cat_Cafe 5 2 N door
-open Cat_Cafe 4 2 W door closed
-open Cat_Cafe 1 4 N window
+Cv1 C.. C.. E.. Ek3 E..
+Cv1 C.. C.. E.. Ek3 E..
+A.. A5. A.. A5. A.. A..
+B.. B.. Dd2 Dd2 D.. D..
+Bj. Bj. D.. D.. D.. Dc.
+B.. B.. D.. D.. D.. D..
+open Cat_Cafe 2 3 S door
+open Cat_Cafe 2 6 S door
+open Cat_Cafe 4 1 N door closed
+open Cat_Cafe 4 6 N door closed
+open Cat_Cafe 3 1 W window
+open Cat_Cafe 6 1 S window
+open Cat_Cafe 6 2 S window
+open Cat_Cafe 1 1 W window
+open Cat_Cafe 1 2 N window
 open Cat_Cafe 5 6 E window
-open Cat_Cafe 6 2 W window
 open Cat_Cafe 6 6 S window
+open Cat_Cafe 1 6 N window
 open Cat_Cafe 1 6 E window
-open Cat_Cafe 4 6 E window
-open Cat_Cafe 1 3 N window
-open Cat_Cafe 2 2 W window
-person A Adam m
+person A Anna f
 person B Bea f
-person C Carl m
-person D Dana f
-person E Eli m
-silent V Victor m
-clue A is beside k
-clue B is corner
+person C Cora f
+person D Dan m
+person E Eva f
+silent V Vanda f
+clue A is beside 5
+clue B is beside v
+clue C is on k
 clue C is row 2
-clue C is beside b
-clue D is in D
-clue D is row 3
-clue E is row 1
-clue E is beside j
-extra A is row 5
-extra B is in A
-solution A=1:5:4 B=1:6:1 C=1:2:3 D=1:3:6 E=1:1:5 V=1:4:2
+clue D is on d
+clue E is on j
+solution A=1:3:3 B=1:1:2 C=1:2:5 D=1:4:4 E=1:5:1 V=1:6:6
 ''',
   '''
 case book-cat-08-72
@@ -12546,50 +12538,51 @@ solution A=1:5:2 B=1:1:4 C=1:2:5 D=1:3:1 E=1:4:3 V=1:6:6
   '''
 case cat-easy-157
 setting home_cat
-area A Garden
-area B Hall
-area C Garage
+area A Hall
+area B Garage
+area C Bathroom
 area D Bedroom
-area E Bathroom
-kind e sit tree
-kind Z block floor lamp
+area E Living Room
+kind p block plant
 kind a sit car
-kind b sit bed
-kind 3 sit cat bed
 kind z block bathtub
+kind b sit bed
+kind f sit corner sofa
+kind r sit round rug
 grid Home 6 6
-C.. C.. B.. D.. D.. A..
-C.. C.. BZ. Db2 D.. A..
-Ca1 Ca1 BZ. Db2 D.. Ae.
-E.. Ez3 B.. D.. D.. A..
-E.. Ez3 B.. D.. D.. A..
-E.. E.. B.. D.. D3. A..
-open Home 1 2 E door closed
-open Home 1 4 W door closed
-open Home 6 2 E door
-open Home 2 5 E door closed
-open Home 6 3 S window
+Ba1 B.. B.. C.. C.. Cz2
+Ba1 B.. B.. C.. C.. Cz2
+A.. A.. A.. A.. A.. Ap.
+E.. E.. E.. D.. Db3 Db3
+Ef4 Ef4 E.. D.. D.. D..
+Ef4 Er. E.. D.. D.. D..
+open Home 2 2 S door
+open Home 2 5 S door
+open Home 4 2 N door closed
+open Home 4 4 N door
+open Home 3 6 E window
 open Home 1 1 W window
-open Home 3 1 W window
-open Home 1 5 E window
-open Home 4 5 E window
-open Home 5 5 E window
-open Home 4 1 W window
+open Home 1 2 N window
+open Home 1 4 N window
+open Home 1 5 N window
+open Home 5 6 E window
+open Home 6 6 S window
 open Home 5 1 W window
-person A Adam m
+open Home 6 2 S window
+person A Anna f
 person B Bea f
 person C Cora f
-person D Dana f
-person E Eli m
-silent V Victor m
-clue A is beside Z
-clue B is col 2
-clue B is beside z
-clue C is beside a
-clue D is on b
-clue E is corner
-extra E is row 1
-solution A=1:4:3 B=1:6:2 C=1:2:1 D=1:3:4 E=1:1:6 V=1:5:5
+person D Dan m
+person E Eva f
+silent V Vicky f
+clue A is beside r
+clue B is on b
+clue C is beside p
+clue D is on a
+clue E is beside a
+clue E is row 1
+extra A is row 6
+solution A=1:6:3 B=1:4:6 C=1:3:5 D=1:2:1 E=1:1:2 V=1:5:4
 ''',
   '''
 case cat-easy-158
@@ -12949,145 +12942,143 @@ solution A=1:1:1 B=1:5:4 C=1:2:5 D=1:3:2 E=1:4:3 V=1:6:6
 case cat-easy-166
 setting flats
 area A Roof Terrace
-area B Stairwell
-area C Laundry
-area D Cellar
-area E Living Room
-kind 4 block planter
-kind p block plant
-kind w block washer
-kind 9 sit log pile
-kind s sit two-seat sofa
+area B Courtyard
+area C Stairwell
+area D Living Room
+area E Laundry
+kind u sit sunbed
+kind a sit tree
 kind r sit round rug
+kind q sit long sofa
+kind w block washer
+kind 3 block clothes rack
 climb w
 grid Apartment_Building 6 6
-A.. A.. A.. A41 A41 A..
-D.. D92 D92 D92 C.. Cw.
-D.. D.. D.. D.. C.. C..
-Bp. Bp. B.. B.. B.. B..
-E.. E.. E.. E.. E.. Es3
-E.. E.. E.. E.. Er. Es3
-open Apartment_Building 3 3 S door closed
-open Apartment_Building 3 5 S door closed
-open Apartment_Building 5 5 N door
-open Apartment_Building 2 1 N door closed
-open Apartment_Building 4 6 E window
-open Apartment_Building 2 5 N window
-open Apartment_Building 2 2 N window
-open Apartment_Building 3 1 W window
-open Apartment_Building 5 1 W window
+D.. D.. Cr. E.. E.. A..
+D.. D.. C.. E.. E.. A..
+Dq1 D.. Cr. E.. E32 Au.
+Dq1 Dr. C.. E.. E32 B..
+Dq1 D.. C.. Ew. E.. B..
+D.. D.. C.. E.. E.. Ba.
+open Apartment_Building 5 2 E door
+open Apartment_Building 6 4 W door
+open Apartment_Building 1 5 E door closed
+open Apartment_Building 1 3 N window
+open Apartment_Building 1 1 N window
+open Apartment_Building 2 1 W window
 open Apartment_Building 6 2 S window
-open Apartment_Building 6 3 S window
+open Apartment_Building 2 5 E window
+open Apartment_Building 3 5 E window
+open Apartment_Building 6 5 E window
 person A Adam m
 person B Ben m
 person C Cora f
-person D Dan m
+person D Dana f
 person E Eli m
 silent V Vanda f
 clue A is in C
-clue B is on s
-clue B is beside r
-clue C is beside p
-clue D is col 4
-clue D is on 9
-clue E is corner
-extra A is col 5
-extra E is in A
-solution A=1:3:5 B=1:6:6 C=1:4:3 D=1:2:4 E=1:1:1 V=1:5:2
+clue A is row 4
+clue B is beside q
+clue C is beside 3
+clue D is on u
+clue E is beside r
+extra B is col 1
+extra C is col 5
+extra E is col 2
+solution A=1:4:3 B=1:6:1 C=1:2:5 D=1:3:6 E=1:5:2 V=1:1:4
 ''',
   '''
 case cat-easy-167
 setting catcafe
 area A Garden
 area B Hall
-area C Cafe Room
-area D Kitchen
-area E Play Room
-kind w block plant
+area C Nap Room
+area D Cafe Room
+area E Reading Nook
+kind 0 sit tree
 kind x block clothes rack
+kind j sit cat bed
+kind g sit window seat
 kind b block small table
 kind a sit stool
-kind u block kitchen corner counter
-kind k sit cat tree
-kind j sit cat bed
-climb b u
+kind r block bookshelf
+climb b r
 grid Cat_Cafe 6 6
-B.. Cb. Ca. C.. C.. A..
-Bx1 C.. C.. C.. C.. A..
-Bx1 D.. Du2 Du2 D.. A..
-B.. D.. D.. Du2 D.. A..
-B.. E.. E.. Ek3 E.. Aw.
-B.. E.. Ej. Ek3 E.. Aw.
-open Cat_Cafe 4 2 W door
-open Cat_Cafe 6 2 W door
-open Cat_Cafe 2 2 S door closed
-open Cat_Cafe 1 5 E door closed
-open Cat_Cafe 2 1 W window
-open Cat_Cafe 6 1 S window
+A.. D.. D.. Bx1 C.. C..
+A0. D.. D.. Bx1 C.. Cg2
+A.. Db. D.. B.. Cj. Cg2
+A.. Da. D.. B.. C.. C..
+A0. E.. E.. E.. E.. Er.
+A.. E.. Er. E.. E.. E..
+open Cat_Cafe 3 3 E door
+open Cat_Cafe 4 5 W door closed
+open Cat_Cafe 5 4 N door
+open Cat_Cafe 1 2 W door
+open Cat_Cafe 2 6 E window
+open Cat_Cafe 3 6 E window
 open Cat_Cafe 1 4 N window
-open Cat_Cafe 2 5 E window
-open Cat_Cafe 3 5 E window
-open Cat_Cafe 5 5 E window
-open Cat_Cafe 6 3 S window
-person A Adam m
-person B Ben m
-person C Carl m
-person D Dana f
-person E Eva f
-silent V Victor m
-clue A is in B
-clue B is on u
-clue C is on k
-clue C is beside j
-clue D is beside a
-clue E is beside w
-extra B is row 3
-extra D is row 1
-solution A=1:5:1 B=1:3:3 C=1:6:4 D=1:1:2 E=1:4:6 V=1:2:5
-''',
-  '''
-case cat-easy-168
-setting rooftops
-area A Attic
-area B Alley
-area C Back Yard
-area D Balcony
-area E Bakery
-kind j block crate
-kind k block cardboard box
-kind g block planter
-kind f block bicycle
-kind e sit steps
-kind w block till counter
-kind s block small table
-kind t sit stool
-climb j k w s
-grid Rooftops 6 6
-De2 De2 De2 C.. C.. C..
-D.. B.. D.. D.. C.. Cf.
-B.. B.. D.. D.. D.. D..
-B.. Bg1 E.. Ew3 Ew3 E..
-B.. Bg1 A.. Es. Et. E..
-B.. Bk. A.. Aj. A.. E..
-open Rooftops 6 3 S window
-open Rooftops 6 5 S window
-open Rooftops 4 4 N window
-open Rooftops 4 6 N window
-open Rooftops 6 6 E window
+open Cat_Cafe 4 6 E window
+open Cat_Cafe 1 2 N window
+open Cat_Cafe 4 2 W window
+open Cat_Cafe 6 2 S window
+open Cat_Cafe 6 2 W window
+open Cat_Cafe 6 5 S window
 person A Anna f
 person B Bea f
 person C Cora f
 person D Dana f
+person E Eva f
+silent V Vera f
+clue A is in D
+clue A is row 1
+clue B is beside 0
+clue C is on b
+clue D is beside r
+clue D is col 4
+clue E is beside j
+extra E is col 5
+solution A=1:1:3 B=1:4:1 C=1:3:2 D=1:6:4 E=1:2:5 V=1:5:6
+''',
+  '''
+case cat-easy-168
+setting rooftops
+area A Roofs
+area B Bakery
+area C Balcony
+area D Back Yard
+area E Alley
+kind a block chimney
+kind w block till counter
+kind g block planter
+kind z block hedge
+kind k block cardboard box
+kind p block bin
+climb w k
+grid Rooftops 6 6
+C.. Cg2 C.. C.. E.. E..
+C.. Cg2 Bw1 Bw1 E.. E..
+A.. C.. B.. B.. E.. Ep.
+A.. A.. A.. D.. Dz3 Ep.
+A.. Aa. A.. D.. Dz3 E..
+Aa. A.. D.. D.. Ek. E..
+open Rooftops 2 4 N window
+open Rooftops 3 3 S window
+person A Anna f
+person B Bea f
+person C Carl m
+person D Dan m
 person E Eli m
-silent V Vicky f
-clue A is on e
-clue B is in A
-clue C is on k
-clue D is beside s
-clue E is in C
-extra B is col 3
-extra E is beside f
-solution A=1:1:1 B=1:5:3 C=1:6:2 D=1:4:4 E=1:2:5 V=1:3:6
+silent V Vince m
+clue A is beside p
+clue B is in B
+clue B is row 3
+clue C is beside z
+clue D is row 1
+clue E is beside a
+clue E is col 1
+extra A is col 6
+extra D is in E
+solution A=1:2:6 B=1:3:3 C=1:4:4 D=1:1:5 E=1:5:1 V=1:6:2
 ''',
   '''
 case book-cat-09-82
@@ -13441,241 +13432,242 @@ solution A=1:6:3 B=1:2:5 C=1:4:1 D=1:5:4 E=1:3:2 V=1:1:6
   '''
 case book-cat-10-91
 setting flats
-area A Roof Terrace
-area B Courtyard
+area A Courtyard
+area B Roof Terrace
 area C Stairwell
-area D Laundry
-area E Living Room
-kind p block plant
-kind i block bin
+area D Wine Cellar
+area E Bedroom
+kind b block bicycle
+kind c sit stool
 kind r sit round rug
-kind w block washer
-kind z block wardrobe
-kind q sit long sofa
-climb w z
+kind W block wine rack
+kind e sit bed
+kind y sit cat bed
 grid Apartment_Building 6 6
-E.. E.. E.. Eq2 Eq2 Eq2
-E.. E.. E.. E.. E.. Er.
-Cr. C.. C.. C.. Cr. C..
-D.. Dw. D.. D.. D.. D..
-Dz1 Dz1 D.. D.. D.. D..
-Ap. A.. A.. B.. Bi. B..
-open Apartment_Building 2 3 S door
-open Apartment_Building 4 4 N door
+A.. A.. Ab. B.. B.. Bc.
+D.. D.. D.. E.. Ee1 Ee1
+D.. D.. DW. E.. E.. E..
+D.. D.. D.. E.. Ey. E..
+D.. D.. DW. E.. E.. Ey.
+C.. C.. C.. C.. Cr. C..
+open Apartment_Building 5 2 S door
 open Apartment_Building 5 4 S door
-open Apartment_Building 3 6 E window
-open Apartment_Building 5 1 S window
-open Apartment_Building 5 3 S window
-open Apartment_Building 5 6 E window
-open Apartment_Building 1 3 N window
-open Apartment_Building 1 6 N window
-open Apartment_Building 1 6 E window
-person A Anna f
+open Apartment_Building 2 2 N door closed
+open Apartment_Building 6 1 W window
+open Apartment_Building 6 3 S window
+open Apartment_Building 2 3 N window
+open Apartment_Building 4 1 W window
+open Apartment_Building 2 6 E window
+open Apartment_Building 4 6 E window
+person A Adam m
 person B Ben m
 person C Carl m
 person D Dan m
-person E Eva f
-silent V Victor m
-clue A is on q
-clue A is col 4
-clue B is on r
-clue C is beside p
-clue D is beside z
-clue E is in E
-clue E is col 1
-extra B is in C
-solution A=1:1:4 B=1:3:5 C=1:6:2 D=1:5:3 E=1:2:1 V=1:4:6
+person E Eli m
+silent V Vlad m
+clue A is on y
+clue A is col 6
+clue B is beside W
+clue B is row 2
+clue C is in D
+clue C is row 3
+clue D is beside r
+clue E is beside b
+solution A=1:5:6 B=1:2:3 C=1:3:1 D=1:6:4 E=1:1:2 V=1:4:5
 ''',
   '''
 case cat-easy-178
 setting flats
-area A Courtyard
-area B Stairwell
-area C Laundry
-area D Bedroom
-area E Cellar
-kind 6 block hedge
+area A Roof Terrace
+area B Courtyard
+area C Stairwell
+area D Laundry
+area E Wine Cellar
+kind u sit sunbed
 kind b block bicycle
+kind r sit round rug
 kind w block washer
-kind e sit bed
-kind c sit stool
-kind X block candle
-climb w
+kind z block wardrobe
+kind 2 block cardboard box
+kind W block wine rack
+climb w z 2
 grid Apartment_Building 6 6
-A.. C.. C.. B.. EX. E..
-A.. Cw. C.. B.. E.. E..
-A61 D.. D.. B.. E.. E..
-A61 D.. Dc. Bb. E.. E..
-A.. D.. De2 Bb. E.. EX.
-A.. D.. De2 B.. E.. E..
-open Apartment_Building 2 3 E door
-open Apartment_Building 3 5 W door closed
-open Apartment_Building 3 3 E door
-open Apartment_Building 5 2 W door closed
+Au. E.. EW. C.. D.. Dz1
+A.. E.. E.. C.. D.. Dz1
+A.. E.. E.. Cr. D.. D2.
+B.. E.. E.. C.. D.. D..
+Bb. E.. EW. Cr. D.. Dw.
+B.. E.. E.. C.. D.. D..
+open Apartment_Building 6 3 E door
+open Apartment_Building 2 5 W door
+open Apartment_Building 2 2 W door
 open Apartment_Building 1 4 N window
-open Apartment_Building 1 2 W window
-open Apartment_Building 3 2 W window
-open Apartment_Building 6 2 W window
 open Apartment_Building 1 6 N window
-open Apartment_Building 2 6 E window
-open Apartment_Building 5 6 E window
-person A Anna f
+open Apartment_Building 1 6 E window
+open Apartment_Building 3 6 E window
+open Apartment_Building 1 2 N window
+open Apartment_Building 3 2 W window
+open Apartment_Building 5 2 W window
+person A Adam m
 person B Bea f
-person C Cora f
+person C Carl m
 person D Dan m
 person E Eli m
 silent V Val m
-clue A is in B
-clue B is on e
-clue C is beside X
+clue A is on u
+clue B is beside z
+clue C is in E
+clue C is row 6
 clue D is row 5
-clue D is in A
-clue E is corner
-extra A is beside b
-extra C is col 5
-extra E is in E
-solution A=1:3:4 B=1:6:3 C=1:2:5 D=1:5:1 E=1:1:6 V=1:4:2
+clue D is beside W
+clue E is on r
+extra B is col 5
+solution A=1:1:1 B=1:2:5 C=1:6:3 D=1:5:2 E=1:3:4 V=1:4:6
 ''',
   '''
 case cat-easy-179
 setting catcafe
 area A Garden
 area B Hall
-area C Cafe Room
+area C Nap Room
 area D Reading Nook
-area E Kitchen
-kind 1 block hedge
-kind x block clothes rack
-kind d block till counter
+area E Play Room
+kind 0 sit tree
+kind w block plant
+kind j sit cat bed
 kind s block bookcase
-kind n sit round rug
-kind v block kitchen worktop
-climb d s v
+kind k sit cat tree
+kind i block cardboard box
+climb s i
 grid Cat_Cafe 6 6
-Ev5 Ev5 B.. D.. D.. A..
-E.. E.. B.. D.. D.. A..
-C.. C.. Bx2 Dn. D.. A..
-Cd3 Cd3 Bx2 Ds4 Ds4 A11
-C.. C.. B.. D.. D.. A11
-C.. C.. B.. D.. D.. A..
-open Cat_Cafe 2 2 E door
-open Cat_Cafe 6 4 W door closed
-open Cat_Cafe 6 2 E door
-open Cat_Cafe 6 5 E door closed
+Ei. E.. E.. E.. C.. C..
+E.. E.. Ek2 Ek2 C.. C..
+B.. Bw. B.. B.. C.. Cj.
+D.. Ds1 Ds1 D.. C.. C..
+D.. D.. D.. D.. Cj. C..
+A.. A.. A.. A.. A0. A0.
+open Cat_Cafe 2 1 S door closed
+open Cat_Cafe 3 5 W door
+open Cat_Cafe 4 4 N door
+open Cat_Cafe 5 1 S door closed
+open Cat_Cafe 3 1 W window
+open Cat_Cafe 1 5 N window
+open Cat_Cafe 1 6 N window
+open Cat_Cafe 5 6 E window
+open Cat_Cafe 5 1 W window
+open Cat_Cafe 5 3 S window
+open Cat_Cafe 1 1 N window
 open Cat_Cafe 1 3 N window
-open Cat_Cafe 4 1 W window
-open Cat_Cafe 6 1 W window
-open Cat_Cafe 1 5 E window
-open Cat_Cafe 4 5 E window
-open Cat_Cafe 6 5 S window
-open Cat_Cafe 1 1 W window
 person A Anna f
-person B Ben m
+person B Bea f
 person C Cora f
 person D Dana f
-person E Eva f
-silent V Vera f
-clue A is row 2
-clue A is beside n
-clue B is on v
-clue C is on d
-clue C is col 2
-clue D is corner
-clue E is beside x
-extra D is in A
-solution A=1:2:4 B=1:1:1 C=1:4:2 D=1:6:6 E=1:5:3 V=1:3:5
+person E Eli m
+silent V Vanda f
+clue A is in B
+clue A is col 4
+clue B is col 5
+clue B is beside j
+clue C is beside k
+clue C is col 3
+clue D is beside s
+clue E is on 0
+extra D is row 5
+solution A=1:3:4 B=1:4:5 C=1:1:3 D=1:5:2 E=1:6:6 V=1:2:1
 ''',
   '''
 case cat-easy-180
 setting rooftops
-area A Attic
-area B Back Yard
-area C Bakery
-area D Alley
-area E Roofs
+area A Bakery
+area B Attic
+area C Balcony
+area D Back Yard
+area E Alley
+kind w block till counter
+kind l block wardrobe
 kind j block crate
+kind h sit long bench
+kind b block plant
 kind f block bicycle
-kind y block kitchen corner counter
-kind u block bread rack
-kind p block bin
-kind a block chimney
-climb j y
+kind g block planter
+climb w l j
 grid Rooftops 6 6
-C.. B.. Aj. Dp. D.. D..
-Cu. Bf. A.. D.. B.. D..
-C.. B.. B.. D.. B.. Ea.
-C.. C.. B.. Bf. B.. E..
-C.. Cy1 C.. C.. B.. E..
-C.. Cy1 Cy1 C.. C.. E..
-open Rooftops 1 3 E window
-open Rooftops 1 3 W window
-open Rooftops 1 1 N window
-open Rooftops 3 1 E window
-open Rooftops 4 2 E window
-person A Adam m
-person B Bea f
-person C Cora f
+B.. B.. B.. Bj. E.. E..
+Bl2 Bl2 B.. D.. E.. E..
+C.. C.. B.. D.. Eg4 E..
+C.. C.. B.. Df. Eg4 E..
+C.. C.. C.. Cb. Aw1 Aw1
+Ch3 Ch3 Ch3 A.. A.. A..
+open Rooftops 5 6 N window
+open Rooftops 5 6 E window
+open Rooftops 6 4 W window
+open Rooftops 1 4 E window
+open Rooftops 2 3 E window
+open Rooftops 3 3 W window
+person A Anna f
+person B Ben m
+person C Carl m
 person D Dan m
-person E Eva f
-silent V Vanda f
-clue A is beside a
+person E Eli m
+silent V Victor m
+clue A is in E
 clue B is in A
-clue C is corner
-clue D is beside f
-clue E is col 5
-clue E is beside p
-extra C is in C
-extra D is col 2
-solution A=1:4:6 B=1:2:3 C=1:6:1 D=1:3:2 E=1:1:5 V=1:5:4
+clue C is beside b
+clue D is beside g
+clue D is row 3
+clue E is on l
+clue E is col 2
+extra A is col 5
+extra B is row 6
+solution A=1:1:5 B=1:6:4 C=1:5:3 D=1:3:6 E=1:2:2 V=1:4:1
 ''',
   '''
 case book-cat-10-92
 setting flats
-area A Courtyard
-area B Roof Terrace
-area C Stairwell
-area D Laundry
-area E Cellar
-kind n sit garden bench
-kind p block plant
-kind Z block floor lamp
+area A Roof Terrace
+area B Stairwell
+area C Basement
+area D Bedroom
+area E Laundry
+kind 4 block planter
+kind b block bicycle
+kind j sit steps
+kind e sit bed
 kind w block washer
-kind z block wardrobe
-kind 8 block ladder
-kind l sit barrel
-climb w z
+climb w
 grid Apartment_Building 6 6
-E.. E.. C.. D.. Dz1 A..
-E.. E.. C.. D.. Dz1 An.
-E.. El. C.. D.. D.. A..
-E82 E.. CZ. D.. Dw. Bp.
-E82 E.. C.. D.. D.. B..
-E82 E.. C.. D.. D.. B..
-open Apartment_Building 1 2 E door
-open Apartment_Building 3 4 W door closed
-open Apartment_Building 5 5 E door closed
+Ew. E.. Bb. De4 De4 A..
+E.. E.. B.. D.. D.. A..
+C.. Cj2 B.. D.. D.. A..
+C.. Cj2 B.. De3 D.. A..
+C.. Cj2 B.. De3 D.. A41
+C.. C.. Bb. D.. D.. A41
+open Apartment_Building 2 2 E door
+open Apartment_Building 2 4 W door closed
+open Apartment_Building 3 1 N door closed
+open Apartment_Building 2 5 E door
 open Apartment_Building 6 3 S window
-open Apartment_Building 1 5 N window
-open Apartment_Building 3 5 E window
-open Apartment_Building 6 5 E window
-open Apartment_Building 1 1 W window
-open Apartment_Building 4 1 W window
-open Apartment_Building 6 1 S window
+open Apartment_Building 3 1 W window
+open Apartment_Building 6 2 S window
+open Apartment_Building 1 5 E window
+open Apartment_Building 5 5 E window
+open Apartment_Building 6 5 S window
+open Apartment_Building 1 2 N window
 person A Anna f
 person B Bea f
-person C Carl m
+person C Cora f
 person D Dan m
 person E Eva f
-silent V Vicky f
-clue A is beside Z
-clue B is in B
+silent V Vlad m
+clue A is beside b
 clue B is corner
-clue C is col 2
-clue C is beside 8
-clue D is in E
-clue D is row 2
-clue E is on w
-solution A=1:3:3 B=1:6:6 C=1:5:2 D=1:2:1 E=1:4:5 V=1:1:4
+clue C is in E
+clue D is on e
+clue D is col 5
+clue E is beside 4
+extra B is col 1
+extra C is row 2
+solution A=1:5:3 B=1:6:1 C=1:2:2 D=1:1:5 E=1:4:6 V=1:3:4
 ''',
   '''
 case cat-easy-182
@@ -13866,49 +13858,50 @@ case book-cat-11-101
 setting catcafe
 area A Garden
 area B Hall
-area C Play Room
-area D Reading Nook
+area C Kitchen
+area D Play Room
 area E Cafe Room
-kind 1 block hedge
-kind i block cardboard box
+kind 0 sit tree
+kind x block clothes rack
+kind v block kitchen worktop
 kind k sit cat tree
-kind r block bookshelf
-kind o sit armchair
 kind b block small table
 kind a sit stool
-climb i r b
+climb v b
 grid Cat_Cafe 6 6
-E.. E.. E.. E.. Dr. D..
-Ea. Eb. E.. E.. D.. D..
-B.. B.. Bi. B.. Do. Dr.
-C.. C.. C.. C.. D.. D..
-Ck2 Ck2 C.. C.. D.. D..
-A.. A.. A.. A.. A11 A11
-open Cat_Cafe 2 4 S door closed
-open Cat_Cafe 4 4 N door
-open Cat_Cafe 2 5 W door
-open Cat_Cafe 5 4 S door closed
-open Cat_Cafe 3 1 W window
+B.. C.. Cv2 Cv2 C.. A..
+Bx1 C.. C.. C.. C.. A..
+Bx1 D.. D.. D.. D.. A0.
+B.. Dk3 Dk3 D.. D.. A..
+B.. E.. E.. E.. E.. A0.
+B.. E.. E.. Ea. Eb. A..
+open Cat_Cafe 1 2 W door
+open Cat_Cafe 5 2 W door
+open Cat_Cafe 3 3 N door
+open Cat_Cafe 1 5 E door closed
+open Cat_Cafe 2 1 W window
 open Cat_Cafe 4 1 W window
-open Cat_Cafe 5 3 S window
-open Cat_Cafe 1 6 N window
-open Cat_Cafe 3 6 E window
-open Cat_Cafe 5 5 S window
-open Cat_Cafe 1 1 W window
-open Cat_Cafe 1 3 N window
-person A Anna f
-person B Bea f
-person C Carl m
+open Cat_Cafe 1 2 N window
+open Cat_Cafe 1 5 N window
+open Cat_Cafe 4 5 E window
+open Cat_Cafe 6 2 S window
+open Cat_Cafe 6 5 S window
+person A Adam m
+person B Ben m
+person C Cora f
 person D Dan m
-person E Eli m
-silent V Vanda f
-clue A is beside a
-clue B is beside o
-clue C is beside i
-clue D is on b
-clue E is row 6
-extra B is col 5
-solution A=1:1:1 B=1:4:5 C=1:3:4 D=1:2:2 E=1:6:3 V=1:5:6
+person E Eva f
+silent V Vera f
+clue A is in D
+clue A is col 5
+clue B is corner
+clue C is beside k
+clue C is col 3
+clue D is on 0
+clue E is beside v
+clue E is row 1
+extra B is in B
+solution A=1:4:5 B=1:6:1 C=1:3:3 D=1:5:6 E=1:1:2 V=1:2:4
 ''',
   '''
 case cat-easy-187
@@ -14041,52 +14034,52 @@ case book-cat-11-102
 setting catcafe
 area A Garden
 area B Hall
-area C Nap Room
-area D Reading Nook
-area E Cafe Room
-kind 0 sit tree
-kind r block bookshelf
+area C Kitchen
+area D Nap Room
+area E Play Room
+kind 1 block hedge
+kind w block plant
+kind v block kitchen worktop
 kind j sit cat bed
-kind p sit two-seat sofa
-kind o sit armchair
-kind 5 block floor lamp
-kind d block till counter
-climb r d
+kind g sit window seat
+kind k sit cat tree
+climb v
 grid Cat_Cafe 6 6
-Dr. D.. E.. Ed2 Ed2 E..
-D5. D.. E.. E.. E.. E..
-D.. Dr. B.. B.. Br. B..
-D.. D.. C.. Cp1 Cp1 C..
-D.. D.. Cj. Co. C.. C..
-A.. A0. A.. A.. A.. A..
-open Cat_Cafe 2 4 S door
-open Cat_Cafe 4 6 N door
-open Cat_Cafe 2 2 E door
-open Cat_Cafe 5 6 S door
+A.. A11 A11 A.. A.. A..
+E.. E.. E.. E.. D.. D..
+Ek4 Ek4 E.. E.. Dj. Dg3
+B.. Bw. B.. B.. D.. Dg3
+C.. Cv2 Cv2 C.. D.. D..
+C.. C.. C.. C.. D.. D..
+open Cat_Cafe 3 4 S door
+open Cat_Cafe 4 5 W door closed
+open Cat_Cafe 5 1 N door closed
+open Cat_Cafe 2 1 N door
 open Cat_Cafe 3 6 E window
 open Cat_Cafe 4 6 E window
-open Cat_Cafe 5 4 S window
-open Cat_Cafe 1 2 N window
 open Cat_Cafe 4 1 W window
-open Cat_Cafe 5 2 S window
-open Cat_Cafe 1 5 N window
-open Cat_Cafe 1 6 N window
+open Cat_Cafe 6 1 S window
+open Cat_Cafe 6 3 S window
+open Cat_Cafe 2 6 N window
+open Cat_Cafe 6 5 S window
+open Cat_Cafe 2 3 N window
+open Cat_Cafe 2 4 N window
 person A Anna f
 person B Bea f
 person C Cora f
 person D Dana f
 person E Eli m
 silent V Victor m
-clue A is beside d
-clue A is col 4
-clue B is beside p
-clue C is in D
-clue C is row 4
-clue D is beside r
-clue E is on 0
-extra B is row 5
-extra D is in B
-solution A=1:2:4 B=1:5:5 C=1:4:1 D=1:3:6 E=1:6:2 V=1:1:3
+clue A is on g
+clue A is row 3
+clue B is beside 1
+clue C is beside k
+clue D is in C
+clue E is beside v
+clue E is col 1
+extra C is row 2
+extra D is col 3
+solution A=1:3:6 B=1:1:4 C=1:2:2 D=1:6:3 E=1:5:1 V=1:4:5
 ''',
   '''
 case cat-easy-191
@@ -14140,144 +14133,136 @@ solution A=1:6:4 B=1:4:5 C=1:5:1 D=1:2:3 E=1:3:2 V=1:1:6
   '''
 case cat-easy-192
 setting rooftops
-area A Back Yard
-area B Roofs
-area C Attic
+area A Attic
+area B Balcony
+area C Back Yard
 area D Bakery
 area E Alley
-kind j block crate
-kind a block chimney
 kind i block trunk
+kind g block planter
+kind p block bin
 kind y block kitchen corner counter
-kind u block bread rack
+kind v sit basket
+kind k block cardboard box
 kind q sit barrel
-climb j i y
+climb i y k
 grid Rooftops 6 6
-Du. D.. D.. Dy1 D.. D..
-E.. Eq. D.. Dy1 Dy1 D..
-E.. E.. D.. B.. B.. B..
-C.. E.. D.. C.. Ba. B..
-C.. C.. Ci. C.. B.. A..
-C.. Ci. C.. C.. A.. Aj.
-open Rooftops 4 1 W window
-open Rooftops 5 1 W window
-open Rooftops 6 4 S window
-open Rooftops 1 1 W window
-open Rooftops 1 2 N window
-open Rooftops 2 6 E window
+A.. Dv. C.. E.. E.. E..
+Ai. D.. Cp. E.. Ek. E..
+A.. D.. E.. E.. Eq. E..
+D.. D.. D.. Dy2 D.. Ek.
+D.. D.. Dy2 Dy2 B.. B..
+D.. D.. B.. B.. Bg1 Bg1
+open Rooftops 1 1 N window
+open Rooftops 4 3 N window
+open Rooftops 4 5 E window
+open Rooftops 6 1 W window
 person A Anna f
 person B Bea f
-person C Carl m
+person C Cora f
 person D Dana f
 person E Eva f
-silent V Victor m
-clue A is in D
-clue B is row 4
-clue B is in E
-clue C is col 5
-clue C is beside y
-clue D is in B
-clue E is beside i
-clue E is row 5
-extra A is row 2
-extra D is row 3
-solution A=1:2:3 B=1:4:2 C=1:1:5 D=1:3:6 E=1:5:4 V=1:6:1
+silent V Vicky f
+clue A is on v
+clue B is on q
+clue C is col 6
+clue D is on i
+clue E is beside y
+extra E is row 4
+solution A=1:1:2 B=1:3:5 C=1:5:6 D=1:2:1 E=1:4:3 V=1:6:4
 ''',
   '''
 case cat-easy-193
 setting home_cat
 area A Hall
-area B Garage
-area C Kitchen
-area D Bathroom
-area E Bedroom
-kind 8 block cardboard box
+area B Living Room
+area C Garage
+area D Bedroom
+area E Kitchen
+kind w block wardrobe
+kind g sit long sofa
+kind r sit round rug
 kind a sit car
-kind n block kitchen corner counter
-kind z block bathtub
 kind b sit bed
-kind Y block reading lamp
-climb 8 n
+kind c sit stool
+kind k block kitchen worktop
+climb w k
 grid Home 6 6
-E.. E.. B.. B.. D.. Dz3
-E.. EY. Ba1 B.. D.. Dz3
-E.. E.. Ba1 B.. D.. D..
-E.. E.. A.. A.. A.. A8.
-Eb4 E.. C.. C.. Cn2 C..
-Eb4 E.. C.. Cn2 Cn2 C..
-open Home 4 2 E door
-open Home 3 4 S door closed
-open Home 3 5 S door
-open Home 5 4 N door closed
+B.. B.. Bg2 D.. Db4 Db4
+B.. B.. Bg2 D.. Dc. D..
+B.. Br. Bg2 D.. D.. D..
+A.. A.. A.. Aw1 Aw1 A..
+C.. C.. C.. Ek5 Ek5 E..
+Ca3 Ca3 C.. E.. E.. E..
+open Home 3 1 S door
+open Home 3 6 S door
+open Home 5 1 N door
+open Home 5 6 N door closed
 open Home 4 6 E window
-open Home 1 3 N window
+open Home 1 1 W window
+open Home 1 2 N window
+open Home 6 1 W window
+open Home 6 3 S window
+open Home 1 4 N window
+open Home 1 5 N window
 open Home 5 6 E window
 open Home 6 4 S window
-open Home 1 5 N window
-open Home 2 6 E window
-open Home 1 2 N window
-open Home 2 1 W window
-open Home 6 2 S window
-person A Adam m
-person B Bea f
-person C Cora f
-person D Dan m
+person A Anna f
+person B Ben m
+person C Carl m
+person D Dana f
 person E Eva f
-silent V Victor m
-clue A is row 2
-clue A is beside a
-clue B is in C
-clue C is on 8
-clue D is beside z
-clue E is corner
-extra B is row 5
-extra D is col 5
-extra E is in E
-solution A=1:2:4 B=1:5:3 C=1:4:6 D=1:1:5 E=1:6:1 V=1:3:2
+silent V Vanda f
+clue A is in D
+clue B is on w
+clue C is col 5
+clue C is beside b
+clue D is beside a
+clue D is col 3
+clue E is on r
+extra A is on b
+solution A=1:1:6 B=1:4:4 C=1:2:5 D=1:6:3 E=1:3:2 V=1:5:1
 ''',
   '''
 case book-cat-12-111
 setting rooftops
-area A Bakery
-area B Roofs
-area C Balcony
-area D Attic
+area A Balcony
+area B Back Yard
+area C Roofs
+area D Bakery
 area E Alley
-kind w block till counter
+kind b block plant
+kind p block bin
 kind a block chimney
-kind c block skylight
-kind f block bicycle
-kind i block trunk
-kind g block planter
-climb w i
+kind w block till counter
+kind u block bread rack
+kind j block crate
+climb w j
 grid Rooftops 6 6
-C.. Cf. E.. Eg3 Eg3 E..
-C.. C.. Cf. D.. E.. E..
-C.. C.. Di. D.. A.. A..
-C.. B.. Bc2 Ba. Aw1 Aw1
-C.. B.. Bc2 B.. B.. A..
-B.. B.. B.. B.. B.. B..
-open Rooftops 3 6 N window
-open Rooftops 3 6 E window
-open Rooftops 5 6 S window
-open Rooftops 2 4 N window
-open Rooftops 3 3 W window
+A.. Ab. A.. Ca. B.. B..
+D.. Dw1 Dw1 C.. Bp. B..
+D.. D.. D.. C.. C.. C..
+D.. D.. D.. E.. Ej. E..
+Du. D.. D.. E.. E.. E..
+D.. D.. D.. D.. E.. Ej.
+open Rooftops 2 1 W window
+open Rooftops 3 1 W window
+open Rooftops 6 3 S window
 person A Adam m
 person B Ben m
-person C Cora f
-person D Dan m
+person C Carl m
+person D Dana f
 person E Eva f
-silent V Victor m
-clue A is col 6
-clue A is in E
-clue B is col 1
-clue B is beside f
-clue C is row 4
-clue D is col 3
-clue E is in C
-extra C is in A
-extra E is row 3
-solution A=1:2:6 B=1:1:1 C=1:4:5 D=1:6:3 E=1:3:2 V=1:5:4
+silent V Vince m
+clue A is in A
+clue B is in C
+clue C is row 5
+clue C is beside j
+clue D is beside u
+clue D is row 4
+clue E is beside p
+extra B is col 4
+solution A=1:1:3 B=1:3:4 C=1:5:5 D=1:4:1 E=1:2:6 V=1:6:2
 ''',
   '''
 case cat-easy-195
@@ -14372,94 +14357,96 @@ solution A=1:6:6 B=1:3:2 C=1:2:5 D=1:1:4 E=1:4:1 V=1:5:3
   '''
 case cat-easy-197
 setting school
-area A Hall
-area B Canteen
-area C Gym
-area D Library
-area E Classroom
-kind q block bookshelf
+area A Yard
+area B Hall
+area C Canteen
+area D Classroom
+area E Gym
+kind i block bin
 kind t block small table
 kind c sit stool
-kind l block long table
+kind d block school desk
 kind m sit mat
-kind o block bookcase
-kind k block blackboard
-climb q t l o
+climb t d
 grid School 6 6
-C.. C.. E.. E.. B.. B..
-Cm. C.. E.. Ek3 B.. Bc.
-C.. C.. E.. Ek3 Bl1 Bl1
-A.. A.. A.. Aq. Bc. Bt.
-D.. D.. Do2 Do2 B.. B..
-D.. D.. D.. D.. B.. B..
-open School 3 1 S door
-open School 3 3 S door
-open School 5 2 N door closed
-open School 1 5 W door
+A.. Ai. Ai. A.. A.. A..
+Dc. D.. D.. E.. E.. E..
+Dd. D.. D.. Em. E.. Em.
+B.. Bc. Bt. B.. B.. B..
+C.. Cc. C.. C.. C.. Cc.
+C.. Ct. C.. C.. C.. Ct.
+open School 3 5 S door
+open School 5 4 N door
+open School 2 3 E door
+open School 2 6 N door closed
 open School 4 1 W window
-open School 1 5 N window
-open School 3 6 E window
-open School 4 6 E window
-open School 1 2 N window
-open School 3 1 W window
+open School 5 1 W window
+open School 6 1 S window
 open School 6 1 W window
-open School 6 2 S window
-open School 1 4 N window
-person A Anna f
+open School 2 1 N window
+open School 2 1 W window
+open School 2 4 N window
+open School 3 6 E window
+person A Adam m
 person B Ben m
-person C Cora f
-person D Dan m
-person E Eva f
+person C Carl m
+person D Dana f
+person E Eli m
 silent V Vince m
-clue A is on c
-clue B is beside q
-clue C is in C
-clue D is row 1
-clue D is in B
-clue E is corner
-extra C is row 3
-extra E is row 6
-solution A=1:2:6 B=1:4:3 C=1:3:2 D=1:1:5 E=1:6:1 V=1:5:4
+clue A is corner
+clue B is row 2
+clue B is beside c
+clue C is beside m
+clue D is beside t
+clue E is in A
+clue E is col 6
+extra A is in C
+extra D is row 4
+solution A=1:6:1 B=1:2:2 C=1:3:5 D=1:4:4 E=1:1:6 V=1:5:3
 ''',
   '''
 case book-cat-12-112
 setting rooftops
-area A Alley
-area B Balcony
-area C Roofs
-area D Back Yard
-area E Attic
-kind q sit barrel
-kind b block plant
-kind a block chimney
-kind f block bicycle
-kind n sit long rug
+area A Back Yard
+area B Roofs
+area C Attic
+area D Alley
+area E Bakery
+kind z block hedge
 kind j block crate
-climb j
+kind a block chimney
+kind c block skylight
+kind o sit window seat
+kind k block cardboard box
+kind y block kitchen corner counter
+climb j k y
 grid Rooftops 6 6
-E.. E.. D.. D.. D.. Aq.
-E.. E.. E.. Df. D.. A..
-E.. E.. E.. E.. E.. Ej.
-Ej. En1 En1 En1 E.. C..
-E.. B.. B.. C.. C.. C..
-B.. Bb. Ca. C.. Ca. C..
-open Rooftops 1 2 E window
-open Rooftops 2 3 E window
-open Rooftops 3 1 W window
+Ba. B.. D.. Dk. A.. A..
+Bc2 Bc2 B.. B.. Aj. A..
+Co3 Co3 B.. B.. Az1 Az1
+C.. E.. E.. E.. A.. A..
+C.. Ey4 Ey4 E.. E.. A..
+C.. Ey4 E.. E.. E.. A..
+open Rooftops 3 1 N window
+open Rooftops 3 2 N window
+open Rooftops 6 1 W window
+open Rooftops 5 5 N window
+open Rooftops 5 5 E window
+open Rooftops 6 5 E window
 person A Anna f
 person B Ben m
 person C Carl m
 person D Dana f
 person E Eli m
-silent V Vicky f
-clue A is beside q
-clue B is corner
-clue C is beside f
-clue D is beside a
-clue E is on n
-clue E is col 3
-extra B is row 6
-solution A=1:2:6 B=1:6:1 C=1:1:4 D=1:5:5 E=1:4:3 V=1:3:2
+silent V Viola f
+clue A is in C
+clue B is beside j
+clue C is in D
+clue D is on y
+clue E is beside o
+extra A is on o
+extra D is row 5
+solution A=1:3:2 B=1:2:6 C=1:1:4 D=1:5:3 E=1:4:1 V=1:6:5
 ''',
   '''
 case cat-easy-199
@@ -15012,55 +14999,52 @@ solution A=1:6:5 B=1:5:4 C=1:3:1 D=1:1:3 E=1:4:6 V=1:2:2
   '''
 case cat-normal-010
 setting flats
-area A Stairwell
-area B Living Room
-area C Bedroom
-area D Cellar
-area E Laundry
+area A Courtyard
+area B Roof Terrace
+area C Stairwell
+area D Bedroom
+area E Wine Cellar
+kind i block bin
+kind p block plant
 kind Z block floor lamp
-kind o sit corner sofa
-kind r sit round rug
 kind e sit bed
-kind y sit cat bed
-kind z block wardrobe
-kind w block washer
-climb z w
+kind v block bookcase
+kind W block wine rack
+kind l sit barrel
+climb v
 grid Apartment_Building 6 6
-E.. E.. C.. Ce2 Ce2 C..
-Ew. E.. Cy. C.. C.. C..
-A.. AZ. A.. AZ. A.. A..
-D.. D.. D.. B.. B.. B..
-D.. D.. Dz3 B.. Bo1 Br.
-D.. D.. Dz3 Bo1 Bo1 B..
-open Apartment_Building 2 5 S door
-open Apartment_Building 4 3 N door
-open Apartment_Building 4 6 N door
-open Apartment_Building 1 2 E door closed
-open Apartment_Building 3 6 E window
-open Apartment_Building 4 6 E window
-open Apartment_Building 6 4 S window
-open Apartment_Building 1 4 N window
-open Apartment_Building 2 6 E window
+A.. Ai. A.. Bp. B.. B..
+CZ. C.. C.. CZ. C.. C..
+D.. Dv2 Dv2 EW. E.. E..
+D.. D.. D.. E.. E.. E..
+D.. D.. De1 E.. El. E..
+D.. D.. De1 E.. E.. EW.
+open Apartment_Building 3 6 N door closed
+open Apartment_Building 4 3 E door
+open Apartment_Building 2 6 N door
+open Apartment_Building 2 1 N window
+open Apartment_Building 2 2 N window
 open Apartment_Building 4 1 W window
-open Apartment_Building 6 3 S window
-open Apartment_Building 1 1 N window
-person A Adam m
+open Apartment_Building 6 1 S window
+open Apartment_Building 3 6 E window
+open Apartment_Building 6 6 S window
+person A Anna f
 person B Bea f
 person C Cora f
 person D Dana f
-person E Eli m
-silent V Viola f
-clue A offset E 2 *
-clue A is not on z
-clue B offset C * 2
-clue B is row 4
-clue C only beside w
-clue D is on e
-clue E is line col r
-extra A is line row z
-extra B is line col e
-extra E is front door
-solution A=1:5:1 B=1:4:4 C=1:2:2 D=1:1:5 E=1:3:6 V=1:6:3
+person E Eva f
+silent V Victor m
+clue A dir B -1 1
+clue B is beside Z
+clue C is on l
+clue D is in E
+clue D is areacorner
+clue E is col 2
+clue E is not on v
+extra A is in B
+extra B is line col v
+extra E is in D
+solution A=1:1:6 B=1:2:3 C=1:5:5 D=1:6:4 E=1:4:2 V=1:3:1
 ''',
   '''
 case cat-normal-011
@@ -15588,54 +15572,51 @@ case cat-normal-022
 setting flats
 area A Courtyard
 area B Stairwell
-area C Cellar
-area D Laundry
-area E Bedroom
-kind n sit garden bench
+area C Living Room
+area D Bedroom
+area E Wine Cellar
+kind b block bicycle
 kind p block plant
-kind X block candle
-kind w block washer
+kind s sit two-seat sofa
+kind r sit round rug
 kind e sit bed
-kind c sit stool
-climb w
+kind W block wine rack
 grid Apartment_Building 6 6
-A.. An. A.. A.. A.. An.
-C.. C.. CX. C.. D.. D..
-C.. C.. C.. CX. Dw. D..
-B.. B.. B.. Bp. Bp. B..
-E.. E.. E.. Ee1 Ee1 E..
-Ec. E.. E.. E.. E.. Ec.
-open Apartment_Building 3 3 S door closed
-open Apartment_Building 3 6 S door
-open Apartment_Building 5 6 N door
-open Apartment_Building 2 4 N door
-open Apartment_Building 4 6 E window
+C.. C.. E.. E.. E.. E..
+Cr. Cs1 EW. E.. E.. EW.
+C.. Cs1 B.. Bp. B.. B..
+C.. C.. D.. D.. D.. De2
+C.. C.. D.. D.. D.. De2
+A.. A.. A.. A.. A.. Ab.
+open Apartment_Building 2 5 S door
+open Apartment_Building 4 3 N door
+open Apartment_Building 1 2 E door
+open Apartment_Building 5 5 S door
+open Apartment_Building 3 6 E window
+open Apartment_Building 1 1 N window
+open Apartment_Building 1 2 N window
 open Apartment_Building 2 1 W window
-open Apartment_Building 2 3 N window
-open Apartment_Building 2 5 N window
-open Apartment_Building 5 1 W window
-open Apartment_Building 6 2 S window
-open Apartment_Building 6 3 S window
+open Apartment_Building 5 4 S window
+open Apartment_Building 5 6 S window
+open Apartment_Building 1 4 N window
+open Apartment_Building 1 5 N window
 person A Adam m
-person B Bea f
+person B Ben m
 person C Cora f
-person D Dana f
-person E Eli m
-silent V Val m
-clue A offset D * 2
-clue A is in C
-clue B is not beside c
-clue C is on c
-clue D dir B 0 1
-clue D is line row p
-clue E is areacorner
-extra A is front door
-extra B is col 1
-extra B is line col c
-extra D is line col n
-extra E is row 3
-extra E is in D
-solution A=1:2:4 B=1:1:1 C=1:6:6 D=1:4:2 E=1:3:5 V=1:5:3
+person D Dan m
+person E Eva f
+silent V Vanda f
+clue A is on s
+clue B offset D * -3
+clue B is line row b
+clue C offset E 1 *
+clue C is col 5
+clue D is row 4
+clue E is col 4
+extra C is line row s
+extra D is line col W
+extra E is border
+solution A=1:3:2 B=1:6:3 C=1:2:5 D=1:4:6 E=1:1:4 V=1:5:1
 ''',
   '''
 case cat-normal-023
@@ -15693,51 +15674,46 @@ solution A=1:3:3 B=1:5:4 C=1:6:6 D=1:1:5 E=1:4:1 V=1:2:2
   '''
 case cat-normal-024
 setting rooftops
-area A Bakery
-area B Balcony
+area A Roofs
+area B Back Yard
 area C Alley
-area D Attic
-area E Roofs
-kind w block till counter
-kind v sit basket
-kind f block bicycle
-kind q sit barrel
-kind o sit window seat
-kind k block cardboard box
+area D Balcony
+area E Attic
 kind a block chimney
-climb w k
+kind 7 block satellite dish
+kind z block hedge
+kind p block bin
+kind q sit barrel
+kind g block planter
+kind k block cardboard box
+climb k
 grid Rooftops 6 6
-A.. A.. A.. Dk. D.. D..
-A.. Av. A.. D.. D.. Do2
-Aw1 Aw1 A.. D.. D.. Do2
-A.. B.. B.. Bf. B.. Bf.
-C.. C.. Cq. B.. Ea. E..
-C.. E.. E.. Ea. E.. E..
-open Rooftops 2 6 E window
-open Rooftops 3 6 E window
-open Rooftops 1 2 N window
-open Rooftops 1 3 N window
-open Rooftops 3 1 W window
-open Rooftops 1 6 N window
-open Rooftops 3 6 S window
+B.. B.. Bz1 Bp. D.. D..
+B.. E.. Bz1 B.. D.. Cq.
+Ek. Ek. E.. B.. D.. C..
+E.. E.. E.. B.. Dg2 Dg2
+A.. A.. A.. A.. A.. A7.
+A.. A.. Aa. A.. Aa. A..
+open Rooftops 2 2 E window
+open Rooftops 3 3 N window
+open Rooftops 4 2 S window
 person A Anna f
-person B Bea f
-person C Carl m
-person D Dana f
+person B Ben m
+person C Cora f
+person D Dan m
 person E Eva f
-silent V Viola f
-clue A is on o
-clue B is areacorner
-clue C offset B 1 *
-clue C is not in B
-clue D dir C 1 1
-clue D is line row q
-clue E is corner
-extra B is line col q
-extra C only beside w
-extra D is line col f
-extra E is line row a
-solution A=1:3:6 B=1:1:3 C=1:2:2 D=1:5:4 E=1:6:1 V=1:4:5
+silent V Vicky f
+clue A is areacorner
+clue A only on k
+clue B offset E * -1
+clue B is line row g
+clue C is on q
+clue D is line row a
+clue E is line row p
+extra B is not border
+extra D is line col k
+extra E is in D
+solution A=1:3:1 B=1:4:4 C=1:2:6 D=1:6:2 E=1:1:5 V=1:5:3
 ''',
   '''
 case cat-normal-025
@@ -16171,49 +16147,54 @@ setting flats
 area A Roof Terrace
 area B Courtyard
 area C Stairwell
-area D Cellar
+area D Bedroom
 area E Living Room
-kind p block plant
+kind c sit stool
 kind b block bicycle
-kind 8 block ladder
-kind o sit corner sofa
+kind p block plant
+kind e sit bed
+kind z block wardrobe
+kind s sit two-seat sofa
 kind r sit round rug
-kind Z block floor lamp
+climb z
 grid Apartment_Building 6 6
-A.. C.. E.. E.. E.. EZ.
-Ap. C.. E.. E.. E.. E..
-A.. Cb. E.. E.. E.. Eo2
-B.. C.. E.. Er. Eo2 Eo2
-Bb. D.. D81 D81 D81 D..
-B.. D.. D.. D.. D.. D..
-open Apartment_Building 1 3 W door
-open Apartment_Building 5 2 N door
-open Apartment_Building 1 2 W door
-open Apartment_Building 1 2 N window
-open Apartment_Building 2 2 W window
-open Apartment_Building 6 2 S window
-open Apartment_Building 6 2 W window
-open Apartment_Building 6 5 S window
-open Apartment_Building 1 4 N window
-open Apartment_Building 1 6 N window
-person A Adam m
-person B Bea f
+A.. A.. Ac. B.. B.. Bb.
+E.. E.. Es3 Es3 E.. E..
+E.. E.. E.. Er. E.. E..
+C.. C.. C.. C.. Cp. Cp.
+De1 D.. D.. D.. D.. D..
+De1 D.. D.. Dz2 Dz2 D..
+open Apartment_Building 3 3 S door closed
+open Apartment_Building 5 3 N door closed
+open Apartment_Building 2 1 N door
+open Apartment_Building 4 1 W window
+open Apartment_Building 5 1 W window
+open Apartment_Building 6 1 W window
+open Apartment_Building 6 4 S window
+open Apartment_Building 2 1 W window
+open Apartment_Building 2 5 N window
+open Apartment_Building 2 6 E window
+person A Anna f
+person B Ben m
 person C Cora f
 person D Dan m
-person E Eva f
-silent V Vlad m
-clue A is line col r
-clue B is front window
-clue C dir A 0 -1
-clue D is row 2
-clue D is beside b
-clue E is corner
-extra A is not border
-extra B is in D
-extra C is row 4
-extra C is line col 8
-extra E is line col p
-solution A=1:3:4 B=1:6:5 C=1:4:3 D=1:2:2 E=1:1:1 V=1:5:6
+person E Eli m
+silent V Victor m
+clue A alone
+clue A is line col e
+clue B offset D 2 *
+clue C is beside e
+clue C is row 5
+clue D is in E
+clue D is border
+clue E offset B * 2
+clue E is not in D
+extra A is front door
+extra B is line col c
+extra B is line col s
+extra D is front window
+extra E is line col z
+solution A=1:1:1 B=1:4:3 C=1:5:2 D=1:2:6 E=1:3:5 V=1:6:4
 ''',
   '''
 case book-cat-03-30
@@ -16271,49 +16252,50 @@ solution A=1:7:4 B=1:3:3 C=1:1:6 D=1:5:1 E=1:2:5 F=1:4:7 V=1:6:2
   '''
 case cat-normal-036
 setting rooftops
-area A Alley
-area B Balcony
-area C Bakery
-area D Attic
-area E Back Yard
-kind k block cardboard box
+area A Balcony
+area B Back Yard
+area C Alley
+area D Bakery
+area E Attic
 kind f block bicycle
-kind w block till counter
-kind m block bookcase
 kind z block hedge
-kind p block bin
-climb k w m
+kind j block crate
+kind w block till counter
+kind s block small table
+kind t sit stool
+kind i block trunk
+climb j w s i
 grid Rooftops 6 6
-Cw1 Cw1 B.. B.. Bf. E..
-C.. D.. B.. B.. E.. Ep.
-C.. D.. D.. A.. A.. E..
-C.. D.. Dm3 Dm3 Ak. E..
-D.. D.. D.. D.. E.. E..
-D.. Dm2 Dm2 D.. Ez4 Ez4
-open Rooftops 1 2 E window
-open Rooftops 2 1 W window
-open Rooftops 2 2 E window
+A.. A.. E.. E.. Ei. Ei.
+Af. Af. A.. Cj. E.. E..
+A.. A.. C.. C.. Cj. C..
+D.. D.. C.. C.. C.. C..
+Dw2 Dw2 D.. D.. B.. Bz1
+Ds. Dt. D.. D.. B.. Bz1
+open Rooftops 4 2 N window
+open Rooftops 4 2 E window
 open Rooftops 5 1 W window
-open Rooftops 5 4 E window
+open Rooftops 1 3 N window
+open Rooftops 1 4 S window
+open Rooftops 2 5 S window
 person A Anna f
 person B Ben m
 person C Cora f
-person D Dan m
+person D Dana f
 person E Eli m
-silent V Val m
-clue A is not border
-clue A is beside p
-clue B offset E -2 *
-clue C only on w
-clue D dir E 0 -1
-clue D only beside m
-clue E with B
-extra B is on m
-extra B is row 4
-extra D is col 2
-extra E is in D
-extra E is col 3
-solution A=1:2:5 B=1:4:4 C=1:1:1 D=1:5:2 E=1:6:3 V=1:3:6
+silent V Vanda f
+clue A is in E
+clue A is col 4
+clue B dir D -1 1
+clue B is border
+clue C offset B -2 *
+clue C is line col i
+clue D is col 1
+clue E is on w
+extra B is line col z
+extra C is beside i
+extra D only beside w
+solution A=1:1:4 B=1:4:6 C=1:2:5 D=1:6:1 E=1:5:2 V=1:3:3
 ''',
   '''
 case cat-normal-037
@@ -16321,54 +16303,49 @@ setting home_cat
 area A Garden
 area B Hall
 area C Living Room
-area D Bedroom
-area E Bathroom
+area D Kitchen
+area E Bedroom
 kind h block hedge
-kind o block bookcase
-kind d sit two-seat sofa
-kind r sit round rug
-kind b sit bed
-kind z block bathtub
 kind p block plant
-climb o
+kind f sit corner sofa
+kind r sit round rug
+kind k block kitchen worktop
+kind b sit bed
+climb k
 grid Home 6 6
-D.. Db4 Db4 D.. C.. C..
-D.. D.. D.. D.. C.. C..
-B.. B.. Bo2 Bo2 C.. Cr.
-E.. Ez5 Ez5 E.. C.. Cd3
-E.. E.. E.. Ep. C.. Cd3
-Ah1 Ah1 A.. A.. A.. A..
-open Home 2 2 S door closed
-open Home 4 1 N door closed
-open Home 2 5 W door
-open Home 5 5 S door
-open Home 3 1 W window
-open Home 1 5 N window
-open Home 1 6 E window
-open Home 5 6 S window
-open Home 1 1 W window
-open Home 1 2 N window
+A.. Ah1 Ah1 A.. A.. A..
+Cf2 Cf2 D.. D.. E.. E..
+Cf2 Cr. Dk3 D.. E.. Eb4
+C.. C.. Dk3 D.. E.. Eb4
+C.. C.. D.. D.. E.. E..
+B.. B.. B.. Bp. Bp. B..
+open Home 5 1 S door
+open Home 5 3 S door
+open Home 5 6 S door closed
+open Home 2 5 N door closed
+open Home 6 2 S window
+open Home 6 6 E window
+open Home 2 1 W window
 open Home 5 1 W window
-open Home 5 4 S window
-person A Adam m
+open Home 2 3 N window
+open Home 2 6 N window
+open Home 5 6 E window
+person A Anna f
 person B Bea f
 person C Cora f
-person D Dan m
+person D Dana f
 person E Eva f
-silent V Vlad m
-clue A offset B -1 *
-clue A alone
-clue B dir C 1 1
-clue C is beside b
-clue D is line col p
-clue D is not border
-clue E only on r
-extra A is line row d
-extra B is border
-extra B is line col z
-extra C is line col h
-extra D is line col o
-solution A=1:5:2 B=1:6:3 C=1:1:1 D=1:2:4 E=1:3:6 V=1:4:5
+silent V Vince m
+clue A dir E 0 1
+clue B is on f
+clue B is not beside r
+clue C only on b
+clue D dir A 1 1
+clue D is line row r
+clue E is beside p
+extra A only beside h
+extra D is line row k
+solution A=1:1:4 B=1:2:1 C=1:4:6 D=1:3:5 E=1:6:3 V=1:5:2
 ''',
   '''
 case cat-normal-038
@@ -16517,54 +16494,53 @@ case cat-normal-041
 setting school
 area A Yard
 area B Hall
-area C Classroom
-area D Gym
-area E Canteen
-kind e sit tree
+area C Canteen
+area D Classroom
+area E Gym
+kind n sit garden bench
+kind a block clothes rack
 kind t block small table
 kind c sit stool
-kind d block school desk
-kind m sit mat
-climb t d
+kind j block corner desk
+kind v block volleyball net
+climb t j
 grid School 6 6
-A.. A.. Ae. Ae. A.. A..
-D.. Dm. D.. Et. Ec. E..
-D.. D.. D.. E.. E.. E..
-B.. B.. B.. Bc. Bt. B..
-C.. Cc. C.. C.. C.. C..
-C.. Cd. Cc. Cd. C.. C..
-open School 3 1 S door
-open School 3 6 S door
-open School 5 1 N door closed
-open School 2 1 N door closed
-open School 4 6 E window
-open School 5 1 W window
-open School 5 6 E window
-open School 6 2 S window
-open School 2 1 W window
-open School 3 1 W window
-open School 2 5 N window
+A.. B.. C.. Ct. Cc. C..
+A.. B.. C.. C.. C.. C..
+A.. B.. Dj2 Dj2 D.. D..
+An. B.. Dj2 Dc. D.. D..
+An. Ba1 E.. E.. E.. E..
+A.. Ba1 E.. Ev3 Ev3 Ev3
+open School 1 3 W door
+open School 3 5 N door
+open School 5 5 N door
+open School 1 2 W door closed
+open School 1 2 N window
+open School 6 2 W window
+open School 1 5 N window
 open School 2 6 E window
+open School 4 6 E window
+open School 6 4 S window
+open School 6 6 E window
 person A Adam m
-person B Bea f
+person B Ben m
 person C Cora f
-person D Dana f
+person D Dan m
 person E Eva f
-silent V Viola f
-clue A is on c
-clue B offset A 1 *
-clue B is front door
-clue C is col 5
-clue D is line col d
-clue E with C
+silent V Vera f
+clue A dir D 1 0
+clue A is in B
+clue B dir A -1 0
+clue B is areacorner
+clue C is line col v
+clue D is beside n
 clue E is line row t
-extra A is beside t
-extra B is line row c
-extra C is not border
+extra A is line row j
+extra B is in C
 extra C is line col t
-extra D is in A
-extra E is row 2
-solution A=1:4:4 B=1:5:1 C=1:3:5 D=1:1:2 E=1:2:6 V=1:6:3
+extra D is line col n
+extra E is front window
+solution A=1:4:2 B=1:2:6 C=1:5:4 D=1:3:1 E=1:1:5 V=1:6:3
 ''',
   '''
 case cat-normal-042
@@ -16770,105 +16746,110 @@ case cat-normal-046
 setting flats
 area A Courtyard
 area B Stairwell
-area C Laundry
-area D Living Room
-area E Cellar
+area C Bedroom
+area D Laundry
+area E Living Room
 kind a sit tree
-kind r sit round rug
+kind Z block floor lamp
+kind e sit bed
 kind w block washer
-kind q sit long sofa
-kind 9 sit log pile
+kind o sit corner sofa
+kind r sit round rug
 climb w
 grid Apartment_Building 6 6
-A.. Aa. A.. Aa. A.. A..
-C.. D.. D.. Dq1 E.. E92
-C.. D.. D.. Dq1 E.. E92
-C.. D.. Dr. Dq1 E.. E92
-Cw. D.. D.. D.. E.. E..
-Br. B.. B.. B.. B.. B..
-open Apartment_Building 5 4 S door
-open Apartment_Building 5 6 S door closed
-open Apartment_Building 2 1 E door closed
-open Apartment_Building 2 1 N door closed
-open Apartment_Building 6 2 S window
-open Apartment_Building 6 6 E window
-open Apartment_Building 3 1 W window
-open Apartment_Building 4 1 W window
-open Apartment_Building 2 2 N window
+A.. A.. Aa. Aa. A.. A..
+D.. D.. C.. C.. Ce1 Ce1
+D.. Dw. C.. C.. C.. C..
+BZ. B.. BZ. B.. B.. B..
+E.. E.. Er. Eo2 Eo2 E..
+E.. E.. E.. Eo2 E.. E..
+open Apartment_Building 3 6 S door closed
+open Apartment_Building 5 6 N door
+open Apartment_Building 2 2 E door closed
+open Apartment_Building 2 2 N door closed
+open Apartment_Building 4 6 E window
+open Apartment_Building 2 4 N window
 open Apartment_Building 2 6 N window
-open Apartment_Building 2 6 E window
+open Apartment_Building 2 1 W window
+open Apartment_Building 6 1 S window
+open Apartment_Building 6 1 W window
+open Apartment_Building 6 3 S window
 person A Adam m
 person B Ben m
 person C Carl m
 person D Dana f
-person E Eli m
+person E Eva f
 silent V Vanda f
-clue A is corner
-clue B is on q
-clue C offset B -2 *
-clue C is not in D
-clue D dir B 1 0
-clue D is beside 9
-clue E is beside a
-extra A is in B
-extra C is in E
-extra D is areacorner
-extra E is line col r
-solution A=1:6:1 B=1:4:4 C=1:2:5 D=1:5:6 E=1:1:3 V=1:3:2
+clue A is line row r
+clue B offset A * 3
+clue B is row 2
+clue C is not border
+clue D dir C -1 1
+clue D only beside a
+clue E is line row w
+clue E is col 3
+extra A is border
+extra B is in C
+extra C is beside Z
+extra D is line row a
+solution A=1:5:1 B=1:2:4 C=1:4:2 D=1:1:5 E=1:3:3 V=1:6:6
 ''',
   '''
 case cat-normal-047
 setting catcafe
 area A Hall
-area B Cafe Room
-area C Nap Room
-area D Play Room
-area E Reading Nook
-kind x block clothes rack
-kind d block till counter
-kind c block food bowl
+area B Nap Room
+area C Reading Nook
+area D Kitchen
+area E Play Room
+kind 5 block floor lamp
 kind j sit cat bed
-kind k sit cat tree
 kind s block bookcase
-climb d s
+kind v block kitchen worktop
+kind k sit cat tree
+kind i block cardboard box
+climb s v i
 grid Cat_Cafe 6 6
-E.. E.. E.. D.. D.. D..
-Es4 Es4 E.. Dk3 Dk3 D..
-A.. A.. A.. Ax1 Ax1 A..
-C.. C.. B.. Bd2 Bd2 B..
-Cj. C.. B.. B.. B.. B..
-C.. C.. Bc. B.. B.. B..
-open Cat_Cafe 2 3 S door closed
-open Cat_Cafe 2 6 S door
-open Cat_Cafe 4 1 N door
-open Cat_Cafe 4 6 N door
+C.. C.. C.. C.. E.. E..
+C.. C.. Cs1 Cs1 E.. Ek3
+A.. A.. A.. A5. E.. Ek3
+B.. B.. D.. D.. E.. Ei.
+B.. Bj. D.. Dv2 E.. E..
+B.. B.. D.. Dv2 E.. Ei.
+open Cat_Cafe 2 1 S door
+open Cat_Cafe 4 2 N door
+open Cat_Cafe 4 3 N door closed
+open Cat_Cafe 1 5 W door closed
 open Cat_Cafe 3 1 W window
-open Cat_Cafe 6 3 S window
-open Cat_Cafe 6 5 S window
-open Cat_Cafe 5 1 W window
+open Cat_Cafe 4 1 W window
 open Cat_Cafe 6 2 S window
-open Cat_Cafe 1 4 N window
-open Cat_Cafe 1 5 N window
 open Cat_Cafe 1 1 W window
-open Cat_Cafe 1 3 N window
+open Cat_Cafe 1 2 N window
+open Cat_Cafe 6 3 S window
+open Cat_Cafe 1 6 E window
+open Cat_Cafe 4 6 E window
+open Cat_Cafe 6 6 E window
 person A Adam m
-person B Ben m
+person B Bea f
 person C Carl m
 person D Dana f
-person E Eli m
-silent V Vince m
-clue A dir B 0 -1
-clue A alone
-clue B is beside d
-clue C is line col s
-clue C is front door
-clue D is beside x
-clue E offset B * -3
-clue E is beside s
-extra A is line col x
-extra B is line col d
-extra E is border
-solution A=1:2:4 B=1:5:5 C=1:4:1 D=1:3:3 E=1:1:2 V=1:6:6
+person E Eva f
+silent V Victor m
+clue A dir B -1 0
+clue A is col 5
+clue B is in B
+clue C dir A -1 0
+clue C is line col j
+clue D is not in A
+clue D is front door
+clue E only beside s
+extra A is line row v
+extra B is col 1
+extra B is line row i
+extra C is line row k
+extra D is line col s
+extra E is row 1
+solution A=1:5:5 B=1:6:1 C=1:3:2 D=1:4:3 E=1:1:4 V=1:2:6
 ''',
   '''
 case book-cat-04-38
@@ -17374,146 +17355,158 @@ solution A=1:4:3 B=1:6:4 C=1:3:1 D=1:5:2 E=1:2:7 F=1:1:6 V=1:7:5
 case cat-normal-058
 setting flats
 area A Courtyard
-area B Stairwell
-area C Cellar
-area D Bedroom
-area E Laundry
-kind 6 block hedge
-kind Z block floor lamp
-kind 9 sit log pile
-kind e sit bed
+area B Roof Terrace
+area C Stairwell
+area D Laundry
+area E Basement
+kind b block bicycle
 kind p block plant
+kind Z block floor lamp
 kind w block washer
+kind 3 block clothes rack
+kind j sit steps
 climb w
 grid Apartment_Building 6 6
-C.. C.. C.. C.. Ew. E..
-C92 C92 C92 C.. E.. E..
-B.. B.. B.. B.. BZ. BZ.
-D.. D.. D.. De3 De3 D..
-Dp. D.. D.. D.. D.. Dp.
-A.. A.. A.. A.. A61 A61
-open Apartment_Building 2 4 S door closed
-open Apartment_Building 4 1 N door closed
-open Apartment_Building 2 5 W door closed
-open Apartment_Building 5 4 S door
-open Apartment_Building 3 6 E window
-open Apartment_Building 1 1 N window
-open Apartment_Building 1 2 N window
-open Apartment_Building 5 1 S window
-open Apartment_Building 5 2 S window
-open Apartment_Building 5 3 S window
-open Apartment_Building 1 6 E window
+A.. A.. Ab. B.. B.. Bp.
+E.. E.. Ej2 Ej2 Ej2 E..
+E.. E.. E.. E.. E.. E..
+C.. C.. CZ. CZ. C.. C..
+D.. D.. Dw. D.. D.. D..
+D.. D.. D.. D.. D31 D31
+open Apartment_Building 3 2 S door
+open Apartment_Building 5 2 N door
+open Apartment_Building 2 1 N door closed
+open Apartment_Building 4 6 E window
+open Apartment_Building 5 1 W window
+open Apartment_Building 6 1 S window
+open Apartment_Building 6 2 S window
+open Apartment_Building 2 3 N window
+open Apartment_Building 2 4 N window
+open Apartment_Building 2 5 N window
 person A Anna f
 person B Bea f
-person C Carl m
+person C Cora f
 person D Dana f
 person E Eva f
-silent V Vince m
-clue A is on 9
-clue B only on w
-clue C is front door
-clue D is col 3
-clue E is beside 6
-extra A is not border
-extra C is in B
-extra D is front window
-solution A=1:2:2 B=1:1:5 C=1:3:1 D=1:5:3 E=1:6:4 V=1:4:6
+silent V Val m
+clue A offset C -1 *
+clue B is line col 3
+clue B is line row b
+clue C dir A 0 1
+clue C is beside Z
+clue D only beside 3
+clue E is front window
+extra A is row 3
+extra A is areacorner
+extra D is border
+extra E is in E
+extra E is line col Z
+solution A=1:3:1 B=1:1:5 C=1:4:2 D=1:5:6 E=1:2:4 V=1:6:3
 ''',
   '''
 case cat-normal-059
 setting catcafe
 area A Hall
-area B Reading Nook
-area C Play Room
-area D Nap Room
-area E Cafe Room
-kind x block clothes rack
-kind r block bookshelf
-kind k sit cat tree
+area B Nap Room
+area C Cafe Room
+area D Kitchen
+area E Play Room
+kind i block cardboard box
 kind j sit cat bed
 kind b block small table
 kind a sit stool
-climb r b
+kind v block kitchen worktop
+kind k sit cat tree
+climb i b v
 grid Cat_Cafe 6 6
-E.. E.. E.. E.. B.. B..
-E.. E.. Eb. E.. B.. Br.
-Ea. Eb. Ea. E.. B.. B..
-A.. Ax1 Ax1 A.. A.. A..
-C.. C.. C.. D.. D.. D..
-C.. Ck2 Ck2 Dj. Dj. D..
+Cb. Ca. Dv1 D.. E.. Ej.
+C.. C.. Dv1 D.. E.. E..
+C.. C.. D.. D.. E.. E..
+A.. A.. Ai. A.. E.. E..
+B.. B.. Bj. B.. E.. Ek2
+Bj. B.. B.. B.. E.. Ek2
+open Cat_Cafe 3 1 S door closed
 open Cat_Cafe 3 4 S door
-open Cat_Cafe 3 5 S door
-open Cat_Cafe 5 1 N door closed
+open Cat_Cafe 4 5 W door closed
 open Cat_Cafe 5 4 N door
 open Cat_Cafe 4 1 W window
-open Cat_Cafe 1 6 N window
-open Cat_Cafe 3 6 E window
-open Cat_Cafe 5 1 W window
-open Cat_Cafe 6 1 W window
-open Cat_Cafe 6 4 S window
-open Cat_Cafe 6 5 S window
-open Cat_Cafe 1 1 N window
+open Cat_Cafe 6 1 S window
+open Cat_Cafe 6 2 S window
 open Cat_Cafe 1 1 W window
-person A Adam m
-person B Bea f
+open Cat_Cafe 2 1 W window
+open Cat_Cafe 1 3 N window
+open Cat_Cafe 1 6 N window
+open Cat_Cafe 2 6 E window
+open Cat_Cafe 3 6 E window
+person A Anna f
+person B Ben m
 person C Carl m
 person D Dan m
-person E Eli m
+person E Eva f
 silent V Vera f
-clue A is not on a
-clue A alone
-clue B is col 5
-clue B is line row r
-clue C is on j
-clue D only beside k
-clue E offset A 1 *
-extra A is beside a
-extra D is row 5
-extra E is beside x
-solution A=1:3:2 B=1:2:5 C=1:6:4 D=1:5:3 E=1:4:1 V=1:1:6
+clue A is areacorner
+clue B is on j
+clue C dir D -1 -1
+clue C is line row i
+clue D is front window
+clue D with B
+clue E is line row j
+extra A is row 3
+extra A is not border
+extra B is in B
+extra C is front door
+extra D is row 6
+extra E is line row b
+extra E is line row v
+solution A=1:3:4 B=1:5:3 C=1:4:1 D=1:6:2 E=1:1:5 V=1:2:6
 ''',
   '''
 case cat-normal-060
 setting rooftops
-area A Back Yard
-area B Roofs
-area C Balcony
-area D Bakery
-area E Alley
+area A Balcony
+area B Attic
+area C Bakery
+area D Alley
+area E Roofs
+kind f block bicycle
+kind 0 block candle
+kind y block kitchen corner counter
+kind e sit steps
 kind p block bin
 kind a block chimney
-kind c block skylight
-kind g block planter
-kind w block till counter
-climb w
+climb y
 grid Rooftops 6 6
-E.. Eg4 Dw3 Dw3 A.. Ap.
-E.. Eg4 E.. D.. A.. A..
-E.. E.. D.. D.. A.. A..
-E.. B.. Bc1 B.. A.. Ap.
-B.. Ba. Bc1 C.. C.. C..
-B.. B.. B.. C.. Cg2 Cg2
-open Rooftops 1 3 W window
-open Rooftops 1 4 E window
-open Rooftops 2 4 E window
+C.. C.. C.. De2 De2 De2
+Cy1 Cy1 C.. C.. Dp. D..
+A.. Cy1 E.. E.. D.. D..
+Af. C.. Ea. Ea. D.. D..
+B.. B0. E.. E.. D.. D..
+B.. B.. B.. E.. D.. D..
+open Rooftops 5 2 E window
+open Rooftops 6 1 S window
+open Rooftops 6 3 S window
+open Rooftops 1 3 E window
+open Rooftops 2 4 N window
+open Rooftops 4 2 W window
 person A Adam m
 person B Bea f
 person C Cora f
 person D Dan m
-person E Eli m
-silent V Viola f
-clue A is corner
-clue B with A
-clue C is beside p
-clue D is line row c
-clue E is beside c
-clue E is col 2
-extra B is beside g
-extra B is line row g
-extra C is col 6
-extra D is in C
-extra D is line col g
-solution A=1:1:1 B=1:2:3 C=1:3:6 D=1:5:5 E=1:4:2 V=1:6:4
+person E Eva f
+silent V Vanda f
+clue A is border
+clue B offset C -1 *
+clue B is not in E
+clue C alone
+clue D is line col p
+clue D is line row a
+clue E is beside e
+extra A is line col a
+extra A is row 1
+extra B is beside 0
+extra C is in E
+extra C is col 4
+solution A=1:1:3 B=1:5:1 C=1:6:4 D=1:4:5 E=1:2:6 V=1:3:2
 ''',
   '''
 case cat-normal-061
@@ -17986,53 +17979,52 @@ solution A=1:5:2 B=1:3:4 C=1:6:6 D=1:1:5 E=1:2:1 V=1:4:3
 case cat-normal-070
 setting flats
 area A Roof Terrace
-area B Courtyard
-area C Stairwell
-area D Living Room
-area E Cellar
-kind p block plant
+area B Stairwell
+area C Laundry
+area D Bedroom
+area E Wine Cellar
+kind 4 block planter
 kind b block bicycle
-kind Z block floor lamp
-kind q sit long sofa
-kind r sit round rug
-kind 9 sit log pile
-kind h block shelf
-climb h
+kind w block washer
+kind e sit bed
+kind y sit cat bed
+kind W block wine rack
+climb w
 grid Apartment_Building 6 6
-A.. Ap. A.. Bb. B.. B..
-D.. Dq1 Dq1 Dq1 D.. D..
-D.. D.. D.. Dr. D.. D..
-C.. C.. C.. CZ. CZ. C..
-E.. E.. E.. E.. Eh. E..
-E.. E92 E92 E92 E.. E..
-open Apartment_Building 3 3 S door
-open Apartment_Building 5 2 N door
-open Apartment_Building 2 5 N door
-open Apartment_Building 4 1 W window
-open Apartment_Building 2 2 N window
-open Apartment_Building 2 4 N window
-open Apartment_Building 2 6 N window
-open Apartment_Building 5 6 E window
-open Apartment_Building 6 1 W window
-open Apartment_Building 6 6 E window
+A.. C.. C.. Cw. C.. B..
+A.. De2 D.. D.. D.. B..
+A.. De2 Dy. D.. D.. Bb.
+A.. D.. D.. D.. D.. B..
+A41 E.. E.. E.. E.. B..
+A41 EW. E.. EW. E.. B..
+open Apartment_Building 1 5 E door closed
+open Apartment_Building 2 5 E door
+open Apartment_Building 5 5 E door
+open Apartment_Building 1 2 W door closed
+open Apartment_Building 1 6 N window
+open Apartment_Building 3 6 E window
+open Apartment_Building 1 3 N window
+open Apartment_Building 1 4 N window
+open Apartment_Building 4 2 W window
+open Apartment_Building 6 2 S window
+open Apartment_Building 6 4 S window
 person A Anna f
 person B Ben m
 person C Carl m
 person D Dana f
 person E Eli m
-silent V Victor m
-clue A dir D -1 -1
-clue A is not border
-clue B is on q
-clue B is col 2
-clue C is in B
-clue D dir C 0 -1
-clue D is not beside h
-clue E only beside q
-extra A is in C
-extra D is in E
-extra E is line col 9
-solution A=1:4:3 B=1:2:2 C=1:1:6 D=1:5:5 E=1:3:4 V=1:6:1
+silent V Vanda f
+clue A is line col e
+clue B is beside 4
+clue C offset D -3 *
+clue C only beside y
+clue D is line row 4
+clue E is line row W
+extra C is line row e
+extra D is beside W
+extra D is not border
+extra E is areacorner
+solution A=1:1:2 B=1:4:1 C=1:2:3 D=1:5:4 E=1:6:6 V=1:3:5
 ''',
   '''
 case book-cat-06-55
@@ -18092,46 +18084,46 @@ solution A=1:5:6 B=1:3:1 C=1:1:4 D=1:6:2 E=1:2:5 V=1:4:3
   '''
 case cat-normal-072
 setting rooftops
-area A Attic
-area B Roofs
+area A Roofs
+area B Attic
 area C Balcony
 area D Alley
-area E Bakery
-kind l block wardrobe
+area E Back Yard
 kind a block chimney
+kind j block crate
 kind b block plant
-kind p block bin
-kind w block till counter
-climb l w
+kind g block planter
+kind z block hedge
+climb j
 grid Rooftops 6 6
-Al1 Al1 B.. Cb. C.. C..
-A.. A.. Ba. C.. C.. Cb.
-B.. B.. Ba. C.. C.. C..
-B.. B.. B.. B.. D.. D..
-B.. B.. B.. B.. D.. Dp.
-B.. Ew2 Ew2 E.. E.. E..
-open Rooftops 1 2 N window
-open Rooftops 2 2 E window
-open Rooftops 6 3 N window
-open Rooftops 6 3 S window
-open Rooftops 6 5 S window
-person A Anna f
+Bj. B.. B.. B.. A.. A..
+E.. B.. Bj. B.. Aa. A..
+E.. E.. Ez3 C.. C.. A..
+D.. D.. Ez3 C.. C.. A..
+D.. Dg2 D.. C.. Cg1 C..
+D.. Dg2 C.. C.. Cg1 Cb.
+open Rooftops 1 1 W window
+open Rooftops 2 2 S window
+open Rooftops 2 4 E window
+person A Adam m
 person B Bea f
-person C Cora f
-person D Dana f
-person E Eva f
-silent V Vanda f
-clue A is line row p
-clue B dir A -1 1
-clue B is on l
-clue C only beside p
-clue D is areacorner
-clue E is front window
-extra A is line col l
-extra D is row 3
-extra D is in C
-extra E is row 6
-solution A=1:5:1 B=1:1:2 C=1:4:6 D=1:3:4 E=1:6:3 V=1:2:5
+person C Carl m
+person D Dan m
+person E Eli m
+silent V Viola f
+clue A dir E 1 -1
+clue B alone
+clue B is beside g
+clue C is in A
+clue D is front window
+clue E only beside z
+extra A is in D
+extra A is areacorner
+extra B is in C
+extra C is line row j
+extra C is line col b
+extra D is beside j
+solution A=1:6:1 B=1:4:5 C=1:1:6 D=1:2:4 E=1:3:2 V=1:5:3
 ''',
   '''
 case cat-normal-073
@@ -18603,153 +18595,149 @@ solution A=1:2:3 B=1:1:5 C=1:5:6 D=1:4:2 E=1:3:4 V=1:6:1
   '''
 case cat-normal-082
 setting flats
-area A Courtyard
+area A Roof Terrace
 area B Stairwell
-area C Laundry
-area D Cellar
-area E Bedroom
-kind n sit garden bench
+area C Wine Cellar
+area D Bedroom
+area E Living Room
+kind c sit stool
 kind p block plant
-kind w block washer
-kind 9 sit log pile
+kind W block wine rack
 kind e sit bed
-climb w
+kind s sit two-seat sofa
+kind r sit round rug
 grid Apartment_Building 6 6
-A.. A.. An. A.. A.. An.
-D.. D.. D.. D.. Cw. C..
-D.. D91 D91 D91 C.. C..
-B.. Bp. B.. B.. B.. Bp.
-E.. E.. Ee2 Ee2 E.. E..
-E.. E.. E.. Ep. E.. Ep.
-open Apartment_Building 3 1 S door closed
-open Apartment_Building 3 5 S door closed
-open Apartment_Building 5 1 N door closed
-open Apartment_Building 2 1 N door closed
-open Apartment_Building 4 6 E window
-open Apartment_Building 2 6 E window
-open Apartment_Building 2 3 N window
-open Apartment_Building 3 1 W window
-open Apartment_Building 6 1 W window
-open Apartment_Building 6 4 S window
+E.. Es2 Es2 E.. E.. A..
+E.. Er. E.. E.. E.. A..
+De1 D.. B.. C.. CW. A..
+De1 D.. Bp. C.. C.. Ac.
+D.. D.. B.. CW. C.. Ac.
+Dp. D.. B.. C.. C.. A..
+open Apartment_Building 2 3 S door closed
+open Apartment_Building 3 2 E door
+open Apartment_Building 3 4 W door
+open Apartment_Building 2 5 E door closed
+open Apartment_Building 6 3 S window
+open Apartment_Building 3 5 E window
 open Apartment_Building 6 5 S window
+open Apartment_Building 4 1 W window
+open Apartment_Building 5 1 W window
+open Apartment_Building 1 1 W window
+open Apartment_Building 1 2 N window
+open Apartment_Building 1 5 N window
 person A Anna f
 person B Bea f
-person C Carl m
+person C Cora f
 person D Dan m
-person E Eli m
-silent V Viola f
-clue A is line col 9
-clue B alone
-clue B is line col w
-clue C is front window
-clue D is beside 9
-clue D is border
-clue E with D
-extra A is line row p
-extra A is in E
-extra B is front door
-extra C is line col e
-extra E is line row w
-extra E is in D
-solution A=1:6:2 B=1:4:5 C=1:1:3 D=1:3:1 E=1:2:4 V=1:5:6
+person E Eva f
+silent V Vicky f
+clue A is in D
+clue B offset D * -1
+clue B is in B
+clue C offset A 1 *
+clue C is line col c
+clue D is row 2
+clue E is beside e
+extra A is line row W
+extra A is col 1
+extra B is not border
+extra C is beside c
+extra D is in E
+extra D is line row r
+extra E is line col r
+solution A=1:5:1 B=1:3:3 C=1:6:6 D=1:2:4 E=1:4:2 V=1:1:5
 ''',
   '''
 case cat-normal-083
 setting catcafe
-area A Hall
-area B Cafe Room
-area C Reading Nook
-area D Kitchen
-area E Nap Room
-kind x block clothes rack
+area A Garden
+area B Hall
+area C Cafe Room
+area D Reading Nook
+area E Play Room
+kind 1 block hedge
+kind i block cardboard box
 kind b block small table
 kind a sit stool
 kind s block bookcase
-kind n sit round rug
-kind v block kitchen worktop
-kind j sit cat bed
-kind g sit window seat
-climb b s v
+kind k sit cat tree
+climb i b s
 grid Cat_Cafe 6 6
-E.. E.. Dv3 Dv3 B.. B..
-Eg4 Ej. D.. D.. Bb. Ba.
-Eg4 E.. D.. D.. B.. B..
-E.. E.. A.. A.. Ax1 Ax1
-E.. E.. C.. C.. Cn. C..
-E.. Ej. C.. Cs2 Cs2 C..
-open Cat_Cafe 4 2 E door
-open Cat_Cafe 3 4 S door closed
-open Cat_Cafe 5 4 N door
-open Cat_Cafe 3 5 W door closed
-open Cat_Cafe 2 1 W window
+E.. E.. E.. C.. C.. C..
+Ek3 Ek3 E.. C.. Ca. Cb.
+Bi. B.. B.. C.. C.. C..
+D.. D.. D.. C.. C.. Cb.
+Ds2 Ds2 D.. C.. C.. Ca.
+A.. A11 A11 A.. A.. A..
+open Cat_Cafe 2 3 S door closed
+open Cat_Cafe 3 4 W door
+open Cat_Cafe 4 2 N door closed
+open Cat_Cafe 5 4 S door
 open Cat_Cafe 3 1 W window
-open Cat_Cafe 4 6 E window
 open Cat_Cafe 1 6 N window
-open Cat_Cafe 2 6 E window
-open Cat_Cafe 5 6 E window
-open Cat_Cafe 6 6 E window
-open Cat_Cafe 1 3 N window
-open Cat_Cafe 4 1 W window
-open Cat_Cafe 6 1 W window
-person A Adam m
-person B Ben m
-person C Carl m
+open Cat_Cafe 4 6 E window
+open Cat_Cafe 5 5 S window
+open Cat_Cafe 5 1 S window
+open Cat_Cafe 5 3 S window
+open Cat_Cafe 1 1 W window
+open Cat_Cafe 2 1 W window
+person A Anna f
+person B Bea f
+person C Cora f
 person D Dana f
 person E Eli m
-silent V Vlad m
-clue A offset E -3 *
-clue A is beside g
-clue B is in A
-clue C is on s
-clue D is line row g
-clue E is col 4
-extra A is not border
-extra D is areacorner
-extra E is line col s
-extra E is line col v
-solution A=1:2:2 B=1:4:3 C=1:6:5 D=1:3:6 E=1:5:4 V=1:1:1
+silent V Vanda f
+clue A dir D 1 0
+clue A is in E
+clue B only beside 1
+clue C is on b
+clue D is line col i
+clue E is on s
+extra A is line row a
+extra D is corner
+solution A=1:2:3 B=1:6:4 C=1:4:6 D=1:1:1 E=1:5:2 V=1:3:5
 ''',
   '''
 case cat-normal-084
 setting rooftops
 area A Back Yard
-area B Alley
-area C Roofs
-area D Balcony
-area E Bakery
-kind p block bin
-kind k block cardboard box
-kind a block chimney
+area B Roofs
+area C Balcony
+area D Alley
+area E Attic
 kind f block bicycle
-kind w block till counter
-climb k w
+kind a block chimney
+kind b block plant
+kind r sit fence
+kind k block cardboard box
+kind i block trunk
+climb k i
 grid Rooftops 6 6
-C.. C.. C.. C.. C.. C..
-A.. Ca. C.. C.. C.. C..
-A.. A.. C.. C.. Ca. C..
-A.. Ap. B.. Bk. E.. E..
-Df. Ap. B.. E.. Ew1 Ew1
-D.. D.. Df. D.. E.. E..
-open Rooftops 4 6 N window
-open Rooftops 5 6 E window
-open Rooftops 6 5 W window
-person A Adam m
-person B Ben m
+Ba. B.. Ei. A.. Af. A..
+B.. B.. E.. A.. C.. A..
+D.. D.. A.. A.. C.. C..
+D.. Dk. D.. Af. C.. C..
+D.. D.. D.. D.. C.. Cb.
+D.. Dr1 Dr1 Dr1 Cb. C..
+open Rooftops 1 3 W window
+open Rooftops 2 3 S window
+person A Anna f
+person B Bea f
 person C Carl m
-person D Dana f
-person E Eva f
-silent V Victor m
-clue A offset D * -2
-clue B is beside w
-clue C only beside f
-clue D only beside k
-clue E is not beside a
-clue E is row 2
-extra A is in A
-extra A is line col f
-extra B is not border
-extra E is in C
-solution A=1:3:1 B=1:5:4 C=1:6:2 D=1:4:3 E=1:2:6 V=1:1:5
+person D Dan m
+person E Eli m
+silent V Val m
+clue A is col 5
+clue B dir E -1 0
+clue B dir C 1 -1
+clue C only on i
+clue D is line col a
+clue D is beside k
+clue E is in A
+extra B is in B
+extra E is line col r
+extra E is beside f
+solution A=1:5:5 B=1:2:2 C=1:1:3 D=1:4:1 E=1:3:4 V=1:6:6
 ''',
   '''
 case book-cat-06-56
@@ -19271,50 +19259,44 @@ solution A=1:5:4 B=1:4:5 C=1:2:2 D=1:3:6 E=1:6:3 V=1:1:1
 case cat-normal-096
 setting rooftops
 area A Balcony
-area B Bakery
-area C Roofs
-area D Alley
-area E Attic
+area B Alley
+area C Attic
+area D Back Yard
+area E Roofs
 kind b block plant
-kind y block kitchen corner counter
-kind s block small table
-kind t sit stool
-kind a block chimney
 kind p block bin
-kind o sit window seat
-climb y s
+kind 0 block candle
+kind m block bookcase
+kind z block hedge
+kind a block chimney
+climb m
 grid Rooftops 6 6
-By1 B.. Ca. C.. Ca. C..
-By1 By1 B.. C.. C.. C..
-Bs. Bt. B.. B.. Eo2 A..
-D.. D.. B.. B.. Eo2 A..
-Dp. D.. D.. E.. E.. A..
-D.. E.. E.. E.. E.. Ab.
-open Rooftops 3 5 E window
-open Rooftops 4 5 E window
-open Rooftops 1 1 N window
-open Rooftops 2 1 W window
-open Rooftops 2 3 N window
-open Rooftops 5 5 E window
-open Rooftops 6 3 S window
+E.. E.. Ea. E.. Ea. E..
+E.. A.. A.. A.. C.. C..
+Ab. Ab. C.. C.. C.. C..
+A.. Cm1 Cm1 C.. C.. Dz2
+B.. B.. C0. D.. D.. Dz2
+B.. Bp. D.. D.. D.. Dp.
+open Rooftops 2 5 N window
+open Rooftops 3 6 S window
+open Rooftops 4 2 N window
 person A Adam m
 person B Ben m
 person C Cora f
 person D Dan m
-person E Eva f
-silent V Victor m
-clue A offset B 3 *
-clue A is in D
-clue B dir E 0 1
-clue C is on y
-clue D alone
-clue E only beside o
-extra A is beside p
-extra B is line row t
-extra C is row 2
-extra D is line row a
-extra D is beside a
-solution A=1:6:1 B=1:3:6 C=1:2:2 D=1:1:4 E=1:5:5 V=1:4:3
+person E Eli m
+silent V Vince m
+clue A only beside a
+clue B dir A 0 -1
+clue C dir B -1 1
+clue C is line col 0
+clue D is corner
+clue E only beside m
+extra A is line col p
+extra B is not border
+extra B is line col m
+extra D is col 1
+solution A=1:1:6 B=1:5:2 C=1:2:3 D=1:6:1 E=1:4:4 V=1:3:5
 ''',
   '''
 case cat-normal-097
@@ -19793,61 +19775,59 @@ solution A=1:7:1 B=1:5:5 C=1:6:4 D=1:2:3 E=1:1:6 F=1:3:2 V=1:4:7
   '''
 case cat-normal-106
 setting flats
-area A Courtyard
-area B Roof Terrace
+area A Roof Terrace
+area B Courtyard
 area C Stairwell
-area D Bedroom
-area E Laundry
-area F Cellar
-kind b block bicycle
+area D Basement
+area E Bedroom
+area F Laundry
 kind p block plant
+kind b block bicycle
+kind z block wardrobe
+kind X block candle
 kind e sit bed
-kind c sit stool
+kind y sit cat bed
 kind w block washer
-kind 8 block ladder
-kind l sit barrel
-climb w
+climb z w
 grid Apartment_Building 7 7
-D.. Dc. D.. C.. F82 F.. A..
-D.. D.. D.. Cp. F82 F.. A..
-D.. Dc. De1 Cp. F82 Fl. A..
-D.. D.. De1 C.. F.. F.. Ab.
-D.. D.. D.. C.. F.. F.. B..
-D.. D.. D.. C.. F.. F.. Bp.
-E.. E.. Ew. C.. F.. F.. B..
-open Apartment_Building 6 3 E door
-open Apartment_Building 7 5 W door closed
-open Apartment_Building 7 2 N door
-open Apartment_Building 1 6 E door
-open Apartment_Building 7 4 S window
-open Apartment_Building 1 2 N window
-open Apartment_Building 3 1 W window
-open Apartment_Building 6 1 W window
-open Apartment_Building 7 2 S window
+F.. D.. D.. D.. D.. D.. D..
+F.. D.. D.. D.. D.. D.. DX.
+Fw. Dz2 Dz2 D.. Dz1 Dz1 D..
+C.. Cp. C.. C.. C.. Cp. C..
+Ee3 Ee3 E.. E.. Ey. E.. E..
+E.. Ey. E.. E.. E.. E.. E..
+A.. A.. A.. Ap. B.. B.. Bb.
+open Apartment_Building 3 4 S door
+open Apartment_Building 5 3 N door
+open Apartment_Building 2 1 E door
+open Apartment_Building 6 1 S door
+open Apartment_Building 4 1 W window
+open Apartment_Building 1 4 N window
 open Apartment_Building 1 6 N window
-open Apartment_Building 4 6 E window
-open Apartment_Building 5 6 E window
+open Apartment_Building 3 7 E window
+open Apartment_Building 6 1 W window
+open Apartment_Building 6 4 S window
+open Apartment_Building 6 5 S window
+open Apartment_Building 1 1 N window
 person A Adam m
 person B Ben m
-person C Carl m
-person D Dan m
-person E Eli m
+person C Cora f
+person D Dana f
+person E Eva f
 person F Finn m
-silent V Vicky f
-clue A offset B * 2
-clue A is row 5
-clue B only on w
-clue C dir F 1 -1
-clue C is col 2
-clue D is on l
-clue E is front door
-clue F is line row e
-extra A is not border
-extra C is line row p
-extra E is line col p
-extra E is areacorner
-extra F is row 4
-solution A=1:5:5 B=1:7:3 C=1:6:2 D=1:3:6 E=1:1:7 F=1:4:4 V=1:2:1
+silent V Victor m
+clue A dir C -1 1
+clue B is not beside e
+clue B is col 2
+clue C is on y
+clue D dir F 1 0
+clue D is on z
+clue E is beside b
+clue F is areacorner
+extra A is in C
+extra B is line col z
+extra F is in F
+solution A=1:4:7 B=1:2:2 C=1:5:5 D=1:3:3 E=1:7:6 F=1:1:1 V=1:6:4
 ''',
   '''
 case book-cat-08-74
@@ -19899,57 +19879,55 @@ solution A=1:5:5 B=1:1:6 C=1:2:1 D=1:4:2 E=1:3:4 V=1:6:3
   '''
 case cat-normal-108
 setting rooftops
-area A Attic
-area B Back Yard
-area C Alley
-area D Balcony
-area E Bakery
-area F Roofs
-kind k block cardboard box
-kind j block crate
-kind p block bin
-kind f block bicycle
+area A Bakery
+area B Balcony
+area C Back Yard
+area D Attic
+area E Roofs
+area F Alley
 kind w block till counter
+kind u block bread rack
+kind x block pastry case
+kind s block small table
+kind t sit stool
+kind h sit long bench
+kind p block bin
+kind 0 block candle
 kind a block chimney
-kind c block skylight
-climb k j w
+climb w x s
 grid Rooftops 7 7
-F.. Fa. Fa. Fc2 C.. C.. Cp.
-F.. F.. F.. Fc2 C.. C.. E..
-A.. F.. F.. F.. E.. E.. E..
-A.. A.. Aj. F.. Ew1 Ew1 E..
-A.. A.. Ak. Ak. E.. Bj. B..
-A.. A.. D.. A.. E.. B.. B..
-D.. D.. Df. D.. B.. B.. B..
-open Rooftops 3 1 W window
+Cp. C.. C.. A.. A.. Au. B..
+E.. E.. Ea. A.. Au. B.. B..
+E.. A.. A.. A.. A.. B.. B..
+A.. Aw1 Aw1 As. A.. B.. B..
+D0. Ax2 Ax2 At. Fp. F.. Bh3
+D.. A.. A.. F.. F.. B.. Bh3
+A.. A.. A.. F.. F.. Fp. Bh3
+open Rooftops 1 6 N window
+open Rooftops 2 4 W window
+open Rooftops 5 4 S window
 open Rooftops 5 1 W window
-open Rooftops 6 4 W window
-open Rooftops 2 7 E window
-open Rooftops 3 5 N window
-open Rooftops 4 6 S window
 person A Adam m
 person B Ben m
 person C Carl m
 person D Dan m
 person E Eli m
 person F Finn m
-silent V Victor m
-clue A with D
-clue B is col 2
-clue C offset A * -3
-clue C is in D
-clue D is col 5
-clue D with F
-clue E is line col c
-clue F is beside w
-extra A is col 6
-extra A is line col j
-extra B is in F
-extra C is areacorner
-extra D is in E
-extra E is line col k
-extra F is line row j
-solution A=1:3:6 B=1:2:2 C=1:6:3 D=1:5:5 E=1:7:4 F=1:4:7 V=1:1:1
+silent V Vanda f
+clue A dir D 1 -1
+clue A is col 2
+clue B only on x
+clue C alone
+clue D is in F
+clue E is row 3
+clue F is beside s
+extra A is line col w
+extra C is line col p
+extra C is line row u
+extra D is line col s
+extra E is line col u
+extra F is areacorner
+solution A=1:7:2 B=1:5:3 C=1:2:1 D=1:6:4 E=1:3:6 F=1:4:5 V=1:1:7
 ''',
   '''
 case cat-normal-109
@@ -19963,53 +19941,55 @@ area F Living Room
 kind p block plant
 kind w block wardrobe
 kind k block kitchen worktop
+kind x block food bowl
 kind a sit car
 kind b sit bed
 kind d sit two-seat sofa
 kind r sit round rug
 climb w k
 grid Home 7 7
-A.. D.. Da3 Da3 B.. E.. E..
-A.. D.. D.. D.. Bw1 E.. E..
-A.. F.. F.. F.. Bw1 E.. Eb4
-A.. F.. F.. F.. B.. E.. Eb4
-A.. F.. F.. Fr. B.. Ck2 Ck2
-Ap. F.. F.. Fd5 B.. C.. C..
-Ap. F.. F.. Fd5 B.. C.. C..
-open Home 1 6 W door
-open Home 4 4 E door
-open Home 7 6 W door
-open Home 2 2 S door closed
-open Home 5 2 W door closed
-open Home 1 5 N window
+A.. Ap. A.. A.. A.. A.. Ap.
+F.. F.. F.. F.. Fd6 D.. D..
+Fd5 F.. F.. Fr. Fd6 Da3 D..
+Fd5 Fr. F.. F.. F.. Da3 D..
+B.. B.. Bw1 Bw1 B.. B.. B..
+C.. Ck2 Ck2 C.. Eb4 E.. E..
+C.. Cx. C.. C.. Eb4 E.. E..
+open Home 4 5 S door closed
+open Home 4 7 S door closed
+open Home 6 1 N door
+open Home 6 6 N door closed
+open Home 2 3 N door
+open Home 5 7 E window
+open Home 7 1 S window
+open Home 7 4 S window
+open Home 2 7 N window
+open Home 3 7 E window
 open Home 6 7 E window
-open Home 7 7 E window
-open Home 1 2 N window
-open Home 1 3 N window
-open Home 1 7 N window
-open Home 1 7 E window
-open Home 4 2 W window
-open Home 7 2 W window
-person A Adam m
-person B Ben m
-person C Carl m
+open Home 7 7 S window
+open Home 2 1 N window
+open Home 2 2 N window
+person A Anna f
+person B Bea f
+person C Cora f
 person D Dan m
 person E Eli m
-person F Faye f
-silent V Vince m
-clue A dir E -1 1
-clue B is beside k
-clue B is col 7
-clue C is line col p
-clue D is in E
-clue E only beside a
-clue F is line row w
-clue F is col 3
-extra A is beside w
-extra D only beside b
-extra D is col 6
-extra E is not border
-solution A=1:1:5 B=1:6:7 C=1:5:1 D=1:4:6 E=1:2:4 F=1:3:3 V=1:7:2
+person F Finn m
+silent V Vlad m
+clue A offset D * 1
+clue A only beside d
+clue B is in F
+clue C is line col k
+clue D is on w
+clue E is on b
+clue E is row 7
+clue F is beside p
+extra A is on r
+extra B is line row r
+extra B only on d
+extra C is line col r
+extra C is line row d
+solution A=1:3:4 B=1:4:1 C=1:2:2 D=1:5:3 E=1:7:5 F=1:1:6 V=1:6:7
 ''',
   '''
 case cat-normal-110
@@ -20463,64 +20443,63 @@ solution A=1:7:7 B=1:6:3 C=1:4:5 D=1:2:2 E=1:1:6 F=1:5:1 V=1:3:4
   '''
 case cat-normal-118
 setting flats
-area A Courtyard
-area B Roof Terrace
+area A Roof Terrace
+area B Courtyard
 area C Stairwell
-area D Laundry
-area E Cellar
-area F Bedroom
-kind a sit tree
-kind c sit stool
-kind b block bicycle
-kind w block washer
-kind z block wardrobe
-kind X block candle
+area D Basement
+area E Bedroom
+area F Living Room
+kind p block plant
+kind i block bin
+kind Z block floor lamp
+kind 8 block ladder
 kind e sit bed
-kind y sit cat bed
-climb w z
+kind Y block reading lamp
+kind s sit two-seat sofa
+kind r sit round rug
 grid Apartment_Building 7 7
-A.. F.. F.. C.. EX. E.. E..
-Aa. F.. F.. C.. E.. E.. E..
-A.. F.. F.. C.. E.. EX. E..
-A.. F.. Fe2 Cb. E.. E.. E..
-B.. F.. Fe2 C.. E.. Ez1 Ez1
-Bc. Fy. F.. Cb. E.. E.. E..
-B.. F.. F.. C.. D.. Dw. D..
-open Apartment_Building 3 3 E door closed
-open Apartment_Building 2 5 W door
-open Apartment_Building 7 5 W door
-open Apartment_Building 1 2 W door closed
-open Apartment_Building 7 4 S window
-open Apartment_Building 7 7 E window
+D.. D81 D81 D81 D.. D.. Ap.
+D.. D.. D.. D.. D.. D.. A..
+E.. EY. C.. Fr. F.. F.. A..
+E.. E.. C.. Fs3 F.. F.. A..
+Ee2 E.. C.. Fs3 F.. F.. Bi.
+Ee2 E.. CZ. F.. F.. F.. B..
+E.. E.. C.. F.. F.. F.. B..
+open Apartment_Building 2 3 S door
+open Apartment_Building 5 2 E door
+open Apartment_Building 7 4 W door closed
+open Apartment_Building 4 6 E door
+open Apartment_Building 7 3 S window
+open Apartment_Building 1 1 N window
+open Apartment_Building 1 5 N window
 open Apartment_Building 1 6 N window
-open Apartment_Building 1 7 N window
-open Apartment_Building 1 7 E window
-open Apartment_Building 1 3 N window
-open Apartment_Building 2 2 W window
-open Apartment_Building 3 2 W window
-person A Adam m
-person B Ben m
+open Apartment_Building 5 1 W window
+open Apartment_Building 7 1 S window
+open Apartment_Building 5 6 E window
+open Apartment_Building 6 6 E window
+person A Anna f
+person B Bea f
 person C Carl m
 person D Dan m
-person E Eli m
+person E Eva f
 person F Faye f
-silent V Vera f
-clue A is in F
-clue B offset C * -1
-clue B only beside c
-clue C is line row X
-clue D is on w
-clue E dir A 1 1
-clue E is row 2
-clue F is beside z
-clue F is line row e
-extra A is border
-extra A is line col e
-extra C is front window
-extra C is row 3
-extra E is front door
-extra F is line row b
-solution A=1:1:3 B=1:5:1 C=1:3:2 D=1:7:6 E=1:2:4 F=1:4:7 V=1:6:5
+silent V Victor m
+clue A is line col Z
+clue B offset A 2 *
+clue C is row 6
+clue C is line col i
+clue D is col 5
+clue E with F
+clue F with D
+clue F only beside s
+extra A is not border
+extra A is front door
+extra B only beside Y
+extra D is in F
+extra E is line row s
+extra E is line row e
+extra F is line col s
+solution A=1:2:3 B=1:4:2 C=1:6:7 D=1:7:5 E=1:5:6 F=1:3:4 V=1:1:1
 ''',
   '''
 case cat-normal-119
@@ -20528,111 +20507,117 @@ setting catcafe
 area A Garden
 area B Hall
 area C Nap Room
-area D Kitchen
-area E Cafe Room
+area D Play Room
+area E Kitchen
 area F Reading Nook
 kind w block plant
-kind 5 block floor lamp
+kind x block clothes rack
 kind j sit cat bed
+kind 5 block floor lamp
+kind k sit cat tree
 kind v block kitchen worktop
-kind d block till counter
-kind c block food bowl
-kind r block bookshelf
-climb v d r
+kind s block bookcase
+climb v s
 grid Cat_Cafe 7 7
-A.. Fr. F.. F.. B.. D.. D..
-A.. F.. F.. F.. B5. D.. D..
-Aw. Ed2 Ed2 E.. B.. D.. Dv1
-Aw. Ec. E.. E.. B.. D.. Dv1
-A.. E.. E.. E.. B.. D.. D..
-A.. C5. C.. Cj. C.. C.. C..
-A.. C.. C.. C.. C.. Cj. C..
-open Cat_Cafe 1 4 E door
-open Cat_Cafe 5 6 W door closed
-open Cat_Cafe 4 4 E door
+F.. F.. F.. B.. E.. E.. A..
+F.. Fs4 Fs4 B.. E.. E.. A..
+D.. D.. Dk2 B.. E.. Ev3 A..
+D.. D.. Dk2 Bx1 E.. Ev3 A..
+D.. D.. D.. Bx1 E.. E.. A..
+C.. C.. Cj. C.. C.. C.. A..
+C.. C5. C.. C.. Cj. C.. Aw.
+open Cat_Cafe 1 3 E door
+open Cat_Cafe 3 5 W door
+open Cat_Cafe 3 1 N door closed
 open Cat_Cafe 6 5 N door
-open Cat_Cafe 2 2 W door closed
-open Cat_Cafe 1 5 N window
-open Cat_Cafe 6 2 W window
-open Cat_Cafe 6 7 E window
-open Cat_Cafe 7 4 S window
-open Cat_Cafe 1 7 N window
-open Cat_Cafe 4 7 E window
-open Cat_Cafe 4 2 W window
-open Cat_Cafe 1 2 N window
+open Cat_Cafe 5 6 E door
 open Cat_Cafe 1 4 N window
-person A Adam m
-person B Ben m
+open Cat_Cafe 6 1 W window
+open Cat_Cafe 7 1 S window
+open Cat_Cafe 7 5 S window
+open Cat_Cafe 4 1 W window
+open Cat_Cafe 1 6 N window
+open Cat_Cafe 4 6 E window
+open Cat_Cafe 1 1 N window
+open Cat_Cafe 1 1 W window
+person A Anna f
+person B Bea f
 person C Carl m
-person D Dana f
+person D Dan m
 person E Eli m
-person F Finn m
-silent V Vicky f
-clue A is on d
-clue A alone
-clue B dir E -1 1
-clue C is on r
-clue D only beside w
-clue E is row 5
-clue F is corner
-extra B only beside v
-extra E is front door
-extra F is col 7
-solution A=1:3:3 B=1:4:6 C=1:1:2 D=1:2:1 E=1:5:5 F=1:7:7 V=1:6:4
+person F Faye f
+silent V Victor m
+clue A dir D -1 1
+clue B offset A -1 *
+clue B is front door
+clue C is col 6
+clue D alone
+clue D is in E
+clue E is on s
+clue E is line col j
+clue F only beside j
+extra A is line row v
+extra A is border
+extra B is line row k
+extra C is in C
+extra D is line row x
+extra F is line row w
+solution A=1:4:7 B=1:3:1 C=1:6:6 D=1:5:5 E=1:2:3 F=1:7:4 V=1:1:2
 ''',
   '''
 case cat-normal-120
 setting rooftops
-area A Attic
+area A Roofs
 area B Bakery
-area C Back Yard
-area D Roofs
-area E Alley
-area F Balcony
-kind 0 block candle
-kind w block till counter
-kind v sit basket
-kind j block crate
-kind p block bin
+area C Alley
+area D Attic
+area E Balcony
+area F Back Yard
 kind a block chimney
-kind e sit steps
-climb w j
+kind 7 block satellite dish
+kind y block kitchen corner counter
+kind p block bin
+kind o sit window seat
+kind j block crate
+kind f block bicycle
+kind z block hedge
+climb y j
 grid Rooftops 7 7
-B.. B.. F.. F.. F.. F.. F..
-B.. B.. F.. F.. Fe2 Fe2 Fe2
-B.. B.. C.. C.. C.. C.. Cj.
-Bw1 Bw1 C.. Cp. C.. Cp. C..
-B.. Bv. D.. C.. C.. Cj. C..
-B.. Da. D.. A.. C.. C.. E..
-D.. D.. D.. A0. E.. Ep. E..
-open Rooftops 6 4 E window
-open Rooftops 6 4 W window
-open Rooftops 1 1 W window
-open Rooftops 4 1 W window
-open Rooftops 6 1 E window
+C.. Cp. C.. D.. D.. E.. Ef.
+C.. C.. Dj. D.. D.. E.. E..
+B.. D.. D.. D.. Do2 Ef. E..
+B.. B.. F.. F.. Do2 E.. A..
+By1 Fz3 Fz3 F.. F.. F.. A..
+By1 By1 Fz3 Aa. A.. A.. Aa.
+B.. B.. F.. A7. A.. A.. A..
+open Rooftops 3 5 E window
+open Rooftops 4 5 E window
+open Rooftops 4 2 E window
+open Rooftops 6 1 W window
+open Rooftops 7 1 W window
+open Rooftops 2 3 W window
+open Rooftops 3 2 N window
 person A Adam m
 person B Bea f
 person C Cora f
-person D Dan m
+person D Dana f
 person E Eva f
 person F Finn m
-silent V Vince m
-clue A is col 7
-clue B offset E 1 *
-clue B is front window
-clue C with A
-clue D is row 5
-clue E is in B
-clue F is line col 0
-clue F only beside e
-extra A is in E
-extra B is col 1
-extra C is line col e
-extra C is col 5
-extra D is line col p
-extra E is line col a
-extra E is beside w
-solution A=1:6:7 B=1:4:1 C=1:7:5 D=1:5:6 E=1:3:2 F=1:2:4 V=1:1:3
+silent V Viola f
+clue A is line col 7
+clue B is line col p
+clue B alone
+clue C only on j
+clue D is row 6
+clue D only beside a
+clue E is not border
+clue E is beside f
+clue F dir C 0 -1
+extra A is in F
+extra B is in B
+extra F is line row p
+extra F is in C
+solution A=1:5:4 B=1:7:2 C=1:2:3 D=1:6:5 E=1:4:6 F=1:1:1 V=1:3:7
 ''',
   '''
 case book-cat-08-77
@@ -21201,178 +21186,175 @@ case cat-normal-131
 setting catcafe
 area A Garden
 area B Hall
-area C Reading Nook
-area D Play Room
-area E Cafe Room
-area F Kitchen
+area C Play Room
+area D Reading Nook
+area E Nap Room
+area F Cafe Room
 kind w block plant
-kind x block clothes rack
-kind r block bookshelf
 kind k sit cat tree
+kind s block bookcase
+kind j sit cat bed
 kind d block till counter
+kind b block small table
 kind a sit stool
-kind v block kitchen worktop
-climb r d v
+climb s d b
 grid Cat_Cafe 7 7
-E.. E.. E.. B.. D.. Dk2 A..
-Ed3 Ed3 E.. B.. D.. Dk2 A..
-E.. E.. Ea. Bx1 D.. D.. A..
-E.. E.. E.. Bx1 D.. D.. Aw.
-C.. C.. Cr. B.. F.. F.. A..
-C.. C.. C.. B.. Fv4 F.. A..
-Cr. C.. C.. B.. Fv4 F.. Aw.
+A.. E.. E.. B.. D.. D.. D..
+A.. E.. Ej. Bw. D.. D.. D..
+Aw. E.. Ej. B.. D.. Ds2 Ds2
+A.. C.. C.. B.. F.. Fd3 Fd3
+A.. C.. C.. B.. F.. F.. F..
+A.. C.. Ck1 B.. F.. F.. F..
+A.. C.. Ck1 Bw. F.. Fb. Fa.
 open Cat_Cafe 1 3 E door
 open Cat_Cafe 1 5 W door
-open Cat_Cafe 7 3 E door
+open Cat_Cafe 5 3 E door
 open Cat_Cafe 5 5 W door
-open Cat_Cafe 5 6 E door
-open Cat_Cafe 7 4 S window
-open Cat_Cafe 7 1 S window
-open Cat_Cafe 7 1 W window
-open Cat_Cafe 1 5 N window
-open Cat_Cafe 1 6 N window
-open Cat_Cafe 1 1 W window
-open Cat_Cafe 1 2 N window
-open Cat_Cafe 6 6 E window
+open Cat_Cafe 4 2 W door closed
+open Cat_Cafe 1 4 N window
+open Cat_Cafe 6 2 W window
+open Cat_Cafe 7 3 S window
+open Cat_Cafe 1 7 N window
+open Cat_Cafe 1 7 E window
+open Cat_Cafe 1 2 W window
+open Cat_Cafe 1 3 N window
+open Cat_Cafe 7 5 S window
 open Cat_Cafe 7 6 S window
 person A Anna f
-person B Bea f
+person B Ben m
 person C Cora f
-person D Dana f
+person D Dan m
 person E Eli m
 person F Finn m
-silent V Val m
-clue A offset C 1 *
-clue A is in B
-clue B is front window
-clue C is in E
-clue C alone
-clue D is beside w
-clue E is line col a
-clue F is row 1
-clue F is line row k
-extra A is front door
-extra B is corner
-extra C is not border
-extra E is line col r
-extra E is in C
+silent V Vince m
+clue A is on k
+clue B dir E -1 0
+clue C offset D * -3
+clue C is row 4
+clue D only beside b
+clue E is on s
+clue E alone
+clue F is col 1
+clue F is not beside w
+extra B is col 2
+extra B is line row j
+extra C is line col w
+extra D is line col d
 extra F is areacorner
-solution A=1:5:4 B=1:7:1 C=1:4:2 D=1:3:7 E=1:6:3 F=1:1:5 V=1:2:6
+solution A=1:6:3 B=1:2:2 C=1:4:4 D=1:7:7 E=1:3:6 F=1:1:1 V=1:5:5
 ''',
   '''
 case cat-normal-132
 setting rooftops
-area A Balcony
-area B Back Yard
-area C Roofs
-area D Alley
-area E Bakery
+area A Alley
+area B Roofs
+area C Balcony
+area D Bakery
+area E Back Yard
 area F Attic
-kind e sit steps
-kind b block plant
 kind j block crate
 kind a block chimney
 kind c block skylight
 kind g block planter
-kind p block bin
+kind b block plant
 kind w block till counter
+kind d block washing line
 climb j w
 grid Rooftops 7 7
-B.. F.. Fj. Ew4 Ew4 A.. A..
-B.. Bj. D.. E.. E.. A.. A..
-Bj. D.. Dg3 Dg3 D.. A.. Ae1
-B.. D.. D.. D.. Dp. Ab. Ae1
-C.. D.. C.. C.. C.. A.. Ae1
-Ca. C.. Cc2 Cc2 Ca. A.. A..
-C.. C.. C.. C.. C.. C.. A..
-open Rooftops 1 5 N window
-open Rooftops 1 5 E window
-open Rooftops 1 2 W window
-open Rooftops 1 3 N window
+D.. D.. E.. E.. E.. E.. E..
+D.. Dw3 Dw3 Ed4 Ed4 Ed4 E..
+D.. D.. C.. Aj. A.. A.. B..
+C.. C.. C.. A.. Ba. Ba. Bc1
+F.. Cb. Cg2 A.. B.. B.. Bc1
+Fj. C.. Cg2 B.. B.. B.. B..
+C.. C.. C.. B.. B.. B.. B..
+open Rooftops 1 1 W window
+open Rooftops 2 3 E window
+open Rooftops 3 1 S window
+open Rooftops 5 1 W window
+open Rooftops 6 1 W window
 person A Anna f
 person B Ben m
 person C Cora f
 person D Dana f
 person E Eli m
 person F Finn m
-silent V Val m
-clue A is beside b
-clue B only beside a
-clue C is row 5
-clue D offset E * 1
-clue D is line row b
-clue E is in B
-clue E is not border
-clue F alone
-extra A is line row e
-extra B is row 7
-extra C is line col g
-extra D is in D
-extra F is on w
-solution A=1:3:6 B=1:7:1 C=1:5:4 D=1:4:3 E=1:2:2 F=1:1:5 V=1:6:7
+silent V Vince m
+clue A dir C -1 1
+clue A is not in A
+clue B is col 6
+clue C is line col j
+clue D is in E
+clue D is line col c
+clue E is row 6
+clue F is line row d
+clue F is not on w
+extra A is beside a
+extra B is line row j
+extra C is in B
+extra E is not border
+solution A=1:5:5 B=1:3:6 C=1:7:4 D=1:1:7 E=1:6:2 F=1:2:1 V=1:4:3
 ''',
   '''
 case cat-normal-133
 setting home_cat
 area A Hall
-area B Garage
-area C Bathroom
+area B Bathroom
+area C Kitchen
 area D Bedroom
-area E Kitchen
+area E Garage
 area F Living Room
-kind Z block floor lamp
-kind a sit car
-kind z block bathtub
-kind b sit bed
-kind n block kitchen corner counter
-kind g sit long sofa
 kind r sit round rug
-climb n
+kind z block bathtub
+kind k block kitchen worktop
+kind b sit bed
+kind 3 sit cat bed
+kind a sit car
+kind g sit long sofa
+climb k
 grid Home 7 7
-Ba1 B.. B.. E.. E.. En4 En4
-Ba1 B.. B.. E.. E.. En4 E..
-A.. AZ. A.. A.. A.. AZ. A..
-F.. F.. F.. D.. Db3 Cz2 C..
-Fg5 Fr. F.. D.. Db3 Cz2 C..
-Fg5 F.. F.. D.. D.. C.. C..
-Fg5 F.. F.. D.. D.. C.. C..
-open Home 2 3 S door
-open Home 2 7 S door
-open Home 4 3 N door
-open Home 4 4 N door
-open Home 4 7 N door closed
-open Home 3 1 W window
-open Home 1 1 N window
-open Home 2 1 W window
-open Home 6 7 E window
+F.. F.. Ck2 Ck2 D.. D.. Db3
+F.. F.. C.. C.. D.. D.. Db3
+F.. F.. C.. C.. D.. D3. D..
+Fg5 F.. C.. C.. D.. D.. D..
+Fg5 F.. A.. A.. A.. Ar. A..
+Fg5 Fr. E.. E.. E.. B.. Bz1
+F.. F.. Ea4 Ea4 E.. B.. Bz1
+open Home 5 2 E door
+open Home 4 3 S door closed
+open Home 4 7 S door closed
+open Home 6 5 N door closed
+open Home 6 6 W door
+open Home 5 7 E window
 open Home 7 7 S window
-open Home 7 5 S window
-open Home 1 6 N window
+open Home 1 3 N window
 open Home 1 7 N window
-open Home 5 1 W window
+open Home 1 7 E window
+open Home 7 5 S window
+open Home 1 2 N window
+open Home 4 1 W window
 open Home 7 1 S window
-person A Adam m
-person B Ben m
-person C Carl m
+person A Anna f
+person B Bea f
+person C Cora f
 person D Dan m
 person E Eva f
 person F Faye f
-silent V Vlad m
-clue A dir E 1 0
-clue A is in B
-clue B is in D
-clue B is row 6
-clue C offset D -2 *
+silent V Vera f
+clue A is on 3
+clue B dir F 1 1
+clue B is beside r
+clue C dir B 0 -1
 clue C is front door
-clue D is beside g
-clue E is line col b
-clue F is beside z
-extra A only on a
-extra C is not border
-extra D is line row b
-extra E is beside n
-extra F is border
-solution A=1:2:1 B=1:6:4 C=1:3:3 D=1:5:2 E=1:1:5 F=1:4:7 V=1:7:6
+clue D only beside a
+clue E is line row k
+clue E is col 5
+clue F is line col g
+extra B is border
+extra C is row 4
+extra D is row 6
+extra F is line row b
+solution A=1:3:6 B=1:5:7 C=1:4:3 D=1:6:4 E=1:1:5 F=1:2:1 V=1:7:2
 ''',
   '''
 case cat-normal-134
@@ -21843,243 +21825,245 @@ setting flats
 area A Courtyard
 area B Roof Terrace
 area C Stairwell
-area D Living Room
-area E Laundry
-area F Cellar
-kind b block bicycle
+area D Bedroom
+area E Wine Cellar
+area F Living Room
+kind 4 block planter
 kind u sit sunbed
+kind b block bicycle
+kind e sit bed
+kind c sit stool
+kind W block wine rack
+kind o sit corner sofa
 kind r sit round rug
-kind q sit long sofa
-kind w block washer
-kind z block wardrobe
-kind h block shelf
-climb w z h
 grid Apartment_Building 7 7
-Ab. Fz2 F.. Cr. Dq1 Dq1 Dq1
-A.. Fz2 F.. C.. D.. D.. Dr.
-A.. Fh. F.. C.. D.. D.. D..
-A.. F.. F.. C.. D.. D.. D..
-B.. F.. F.. C.. D.. D.. D..
-B.. F.. F.. C.. D.. D.. D..
-Bu. F.. F.. Cr. Ew. E.. E..
-open Apartment_Building 5 3 E door
-open Apartment_Building 2 5 W door closed
-open Apartment_Building 7 7 N door
-open Apartment_Building 5 2 W door
-open Apartment_Building 7 4 S window
-open Apartment_Building 1 5 N window
-open Apartment_Building 2 7 E window
+A41 De2 De2 Dc. D.. D.. D..
+A41 Dc. D.. D.. D.. D.. D..
+A.. F.. F.. F.. C.. E.. E..
+A.. F.. Fo3 Fr. C.. E.. EW.
+Bu. F.. Fo3 Fo3 Cb. E.. E..
+B.. F.. F.. F.. C.. E.. E..
+B.. F.. F.. F.. Cb. E.. EW.
+open Apartment_Building 2 5 S door
+open Apartment_Building 6 4 E door
+open Apartment_Building 4 6 W door closed
+open Apartment_Building 3 2 W door closed
+open Apartment_Building 7 5 S window
+open Apartment_Building 1 2 W window
+open Apartment_Building 1 6 N window
+open Apartment_Building 1 7 E window
 open Apartment_Building 5 7 E window
 open Apartment_Building 7 7 E window
-open Apartment_Building 1 2 W window
-open Apartment_Building 2 2 W window
-open Apartment_Building 6 2 W window
+open Apartment_Building 4 2 W window
+open Apartment_Building 7 3 S window
 person A Adam m
 person B Bea f
-person C Cora f
-person D Dan m
-person E Eva f
-person F Faye f
+person C Carl m
+person D Dana f
+person E Eli m
+person F Finn m
 silent V Victor m
-clue A offset D * -3
-clue A is in B
-clue B is front door
-clue C is beside z
-clue D is row 1
-clue E is in F
-clue E is row 2
-clue F is on w
-extra A is line col u
-extra B is in D
-extra C is not border
-extra D is line row q
-extra D is line row z
-solution A=1:5:1 B=1:6:7 C=1:3:2 D=1:1:4 E=1:2:3 F=1:7:5 V=1:4:6
+clue A dir F 0 -1
+clue A is in C
+clue B only on c
+clue B is line col e
+clue C is line row b
+clue D is line row u
+clue E only beside W
+clue F dir E -1 -1
+clue F is not border
+extra A is beside b
+extra C is in B
+extra D is on o
+extra E is line col W
+extra F is in E
+solution A=1:4:5 B=1:2:2 C=1:7:1 D=1:5:4 E=1:6:7 F=1:3:6 V=1:1:3
 ''',
   '''
 case cat-normal-143
 setting catcafe
 area A Garden
 area B Hall
-area C Kitchen
-area D Cafe Room
-area E Play Room
-area F Nap Room
+area C Reading Nook
+area D Nap Room
+area E Cafe Room
+area F Kitchen
 kind 1 block hedge
-kind n sit round rug
-kind v block kitchen worktop
-kind t block shelf
+kind x block clothes rack
+kind s block bookcase
+kind r block bookshelf
+kind j sit cat bed
 kind b block small table
 kind a sit stool
-kind k sit cat tree
-kind i block cardboard box
-kind j sit cat bed
-climb v t b i
+kind v block kitchen worktop
+climb s r b v
 grid Cat_Cafe 7 7
-D.. D.. D.. B.. E.. Ei. A11
-Da. Db. D.. B.. E.. E.. A11
-D.. D.. D.. B.. E.. E.. A..
-F.. Fj. F.. B.. E.. Ek3 A..
-Fj. F.. F.. Bn. E.. Ek3 A..
-Cv2 Cv2 C.. C.. C.. C.. A..
-C.. Ct. C.. C.. C.. C.. A..
-open Cat_Cafe 2 3 E door closed
-open Cat_Cafe 1 5 W door closed
-open Cat_Cafe 4 3 E door closed
-open Cat_Cafe 6 5 N door
-open Cat_Cafe 6 6 E door
-open Cat_Cafe 1 4 N window
-open Cat_Cafe 7 1 S window
-open Cat_Cafe 7 1 W window
-open Cat_Cafe 7 6 E window
-open Cat_Cafe 1 1 W window
-open Cat_Cafe 2 1 W window
-open Cat_Cafe 1 6 E window
-open Cat_Cafe 5 6 E window
+A.. A.. A.. A.. A.. A11 A11
+E.. E.. Eb. F.. F.. C.. C..
+E.. Eb. Ea. F.. Fv4 Cs3 Cs3
+E.. Ea. E.. F.. Fv4 C.. C..
+B.. Bx2 Bx2 B.. B.. C.. C..
+D.. Dj. D.. D.. D.. C.. Cr.
+D.. D.. D.. D.. Dj. C.. C..
+open Cat_Cafe 4 1 S door closed
+open Cat_Cafe 4 4 S door closed
+open Cat_Cafe 5 6 W door
+open Cat_Cafe 6 4 N door
+open Cat_Cafe 2 1 N door
 open Cat_Cafe 5 1 W window
-person A Adam m
-person B Ben m
-person C Cora f
-person D Dana f
-person E Eli m
-person F Faye f
-silent V Victor m
-clue A offset E -2 *
-clue B is beside n
-clue C with D
-clue C is col 5
-clue D is line col j
-clue E offset D -1 *
-clue E only on k
-clue F is col 1
-clue F is not beside b
-extra A is row 3
-extra A is border
-extra C is in C
-extra D is beside t
-extra F is beside a
-solution A=1:3:7 B=1:4:4 C=1:7:5 D=1:6:2 E=1:5:6 F=1:1:1 V=1:2:3
-''',
-  '''
-case book-cat-10-93
-setting flats
-area A Courtyard
-area B Roof Terrace
-area C Stairwell
-area D Laundry
-area E Living Room
-area F Bedroom
-kind 4 block planter
-kind p block plant
-kind r sit round rug
-kind w block washer
-kind s sit two-seat sofa
-kind t block small table
-kind e sit bed
-kind y sit cat bed
-kind Y block reading lamp
-climb w t
-grid Apartment_Building 7 7
-Dw. D.. D.. C.. F.. F.. A..
-E.. E.. E.. Cr. F.. Fe3 A41
-Er. E.. E.. C.. F.. Fe3 A41
-Es2 Et. E.. C.. Fy. F.. A..
-Es2 Et. E.. C.. F.. FY. Bp.
-E.. E.. E.. C.. F.. F.. B..
-E.. E.. E.. Cr. F.. F.. B..
-open Apartment_Building 1 3 E door closed
-open Apartment_Building 1 5 W door
-open Apartment_Building 4 3 E door closed
-open Apartment_Building 1 6 E door
-open Apartment_Building 7 4 S window
-open Apartment_Building 1 3 N window
-open Apartment_Building 2 1 W window
-open Apartment_Building 6 1 W window
-open Apartment_Building 7 3 S window
-open Apartment_Building 2 6 E window
-open Apartment_Building 4 6 E window
-open Apartment_Building 7 6 E window
+open Cat_Cafe 2 6 N window
+open Cat_Cafe 3 7 E window
+open Cat_Cafe 7 6 S window
+open Cat_Cafe 7 2 S window
+open Cat_Cafe 7 4 S window
+open Cat_Cafe 2 1 W window
+open Cat_Cafe 4 1 W window
+open Cat_Cafe 2 4 N window
 person A Anna f
 person B Ben m
 person C Cora f
 person D Dan m
 person E Eva f
 person F Faye f
+silent V Vince m
+clue A is in A
+clue B only beside r
+clue C is beside a
+clue D dir C 0 -1
+clue D is row 2
+clue E is on j
+clue E with F
+clue F is line col v
+extra B is col 7
+extra C is areacorner
+extra C is line col x
+extra D is front window
+extra F is in D
+solution A=1:1:4 B=1:5:7 C=1:4:3 D=1:2:1 E=1:6:2 F=1:7:5 V=1:3:6
+''',
+  '''
+case book-cat-10-93
+setting flats
+area A Courtyard
+area B Stairwell
+area C Bedroom
+area D Basement
+area E Living Room
+area F Laundry
+kind 4 block planter
+kind p block plant
+kind e sit bed
+kind c sit stool
+kind 8 block ladder
+kind q sit long sofa
+kind r sit round rug
+kind w block washer
+climb w
+grid Apartment_Building 7 7
+A.. A.. A.. A41 A41 A.. A..
+C.. C.. D.. D83 D83 D83 D..
+Cc. C.. D.. D.. D.. D.. D..
+C.. C.. B.. B.. B.. Bp. Bp.
+Cc. C.. Fw. Eq4 Eq4 Eq4 E..
+Ce2 C.. F.. E.. Er. E.. E..
+Ce2 C.. F.. E.. E.. E.. E..
+open Apartment_Building 4 2 E door
+open Apartment_Building 3 5 S door
+open Apartment_Building 6 3 W door closed
+open Apartment_Building 6 4 W door
+open Apartment_Building 2 1 N door closed
+open Apartment_Building 4 7 E window
+open Apartment_Building 3 1 W window
+open Apartment_Building 6 1 W window
+open Apartment_Building 7 1 S window
+open Apartment_Building 2 4 N window
+open Apartment_Building 2 7 E window
+open Apartment_Building 5 7 E window
+open Apartment_Building 7 7 S window
+open Apartment_Building 7 3 S window
+person A Adam m
+person B Bea f
+person C Carl m
+person D Dan m
+person E Eva f
+person F Finn m
 silent V Viola f
-clue A is not in F
-clue B is line col t
-clue C dir E -1 0
-clue C is beside Y
-clue D offset A -1 *
-clue D only on r
-clue E is col 5
-clue F is line row y
-extra A is in E
-extra A is not border
-extra B is border
-extra C is line col e
-extra D is line row 4
-extra E is line row r
-extra F is front window
-solution A=1:3:3 B=1:1:2 C=1:6:6 D=1:2:4 E=1:7:5 F=1:4:7 V=1:5:1
+clue A is col 4
+clue B is row 4
+clue C only beside 4
+clue D dir A 1 0
+clue D is beside c
+clue E is line col q
+clue F only on r
+extra A is line row c
+extra B is in C
+extra D is col 2
+extra E is col 6
+extra E is line row e
+solution A=1:3:4 B=1:4:1 C=1:1:3 D=1:5:2 E=1:7:6 F=1:6:5 V=1:2:7
 ''',
   '''
 case cat-normal-145
 setting home_cat
-area A Garden
-area B Hall
-area C Bedroom
+area A Hall
+area B Bedroom
+area C Living Room
 area D Kitchen
-area E Garage
-area F Bathroom
-kind p block plant
+area E Bathroom
+area F Garage
 kind 8 block cardboard box
 kind b sit bed
-kind Y block reading lamp
+kind 3 sit cat bed
+kind g sit long sofa
+kind r sit round rug
 kind k block kitchen worktop
-kind a sit car
 kind z block bathtub
+kind a sit car
 climb 8 k
 grid Home 7 7
-A.. E.. Ea3 Ea3 B8. F.. Fz4
-A.. E.. E.. E.. B8. F.. Fz4
-A.. C.. C.. C.. B.. F.. F..
-A.. CY. C.. C.. B.. D.. D..
-A.. C.. C.. C.. B.. Dk2 D..
-A.. C.. CY. Cb1 B.. Dk2 D..
-Ap. C.. C.. Cb1 B.. D.. D..
-open Home 3 6 W door closed
-open Home 3 4 E door
-open Home 7 6 W door
-open Home 2 3 S door closed
-open Home 6 2 W door closed
-open Home 1 5 N window
-open Home 5 2 W window
-open Home 7 3 S window
-open Home 6 7 E window
-open Home 7 7 E window
-open Home 1 2 W window
-open Home 1 4 N window
-open Home 1 7 E window
+E.. E.. D.. Dk3 B.. B.. Bb1
+E.. Ez4 D.. Dk3 B.. B.. Bb1
+E.. Ez4 D.. D.. B3. B.. B..
+A.. A.. A8. A.. A8. A.. A..
+F.. F.. C.. Cg2 Cg2 Cg2 Cr.
+F.. F.. C.. C.. C.. C.. C..
+Fa5 Fa5 C.. C.. C.. C.. C..
+open Home 3 1 S door closed
+open Home 3 4 S door closed
+open Home 3 6 S door closed
+open Home 5 1 N door
+open Home 6 3 W door closed
+open Home 4 7 E window
+open Home 1 7 N window
 open Home 3 7 E window
-person A Anna f
-person B Ben m
+open Home 6 7 E window
+open Home 7 3 S window
+open Home 1 4 N window
+open Home 1 1 W window
+open Home 2 1 W window
+open Home 5 1 W window
+open Home 6 1 W window
+person A Adam m
+person B Bea f
 person C Cora f
-person D Dana f
-person E Eva f
+person D Dan m
+person E Eli m
 person F Finn m
-silent V Vera f
-clue A only beside Y
-clue B is corner
-clue C only on 8
-clue D is front door
-clue E is on a
-clue F offset A 1 *
-clue F with A
-extra A is col 2
-extra D is line row k
-extra F is line row Y
-solution A=1:3:2 B=1:7:7 C=1:2:5 D=1:6:1 E=1:1:3 F=1:4:4 V=1:5:6
+silent V Vicky f
+clue A dir C -1 0
+clue A is beside 8
+clue B offset A * -2
+clue B alone
+clue C is corner
+clue D only on 3
+clue E only beside r
+clue F is col 2
+extra A is front door
+extra B is line col g
+extra C is row 7
+extra F is areacorner
+extra F is line col a
+solution A=1:4:6 B=1:2:4 C=1:7:1 D=1:3:5 E=1:6:7 F=1:1:2 V=1:5:3
 ''',
   '''
 case cat-normal-146
@@ -22196,61 +22180,61 @@ solution A=1:7:2 B=1:3:4 C=1:4:5 D=1:2:6 E=1:5:3 F=1:1:7 V=1:6:1
 case book-cat-10-94
 setting flats
 area A Roof Terrace
-area B Stairwell
-area C Laundry
-area D Bedroom
-area E Living Room
-area F Cellar
-kind c sit stool
-kind r sit round rug
-kind w block washer
-kind e sit bed
+area B Courtyard
+area C Stairwell
+area D Laundry
+area E Wine Cellar
+area F Living Room
+kind 4 block planter
+kind n sit garden bench
 kind p block plant
+kind w block washer
+kind W block wine rack
+kind j sit steps
 kind o sit corner sofa
-kind X block candle
+kind r sit round rug
 climb w
 grid Apartment_Building 7 7
-E.. E.. E.. B.. D.. Dp. A..
-E.. E.. E.. B.. D.. D.. A..
-E.. Er. Eo2 B.. D.. D.. A..
-E.. Eo2 Eo2 B.. D.. De1 Ac.
-F.. F.. F.. B.. D.. De1 A..
-F.. FX. F.. Br. C.. C.. A..
-F.. FX. F.. Br. Cw. C.. Ac.
-open Apartment_Building 2 3 E door
-open Apartment_Building 5 5 W door closed
-open Apartment_Building 5 3 E door
-open Apartment_Building 6 5 N door closed
-open Apartment_Building 3 6 E door
-open Apartment_Building 1 4 N window
-open Apartment_Building 7 6 S window
-open Apartment_Building 1 6 N window
-open Apartment_Building 2 6 E window
-open Apartment_Building 1 2 N window
+A41 A41 A.. A.. Bn. B.. B..
+Dw. F.. F.. F.. F.. Fo3 Fo3
+D.. F.. F.. F.. F.. F.. Fo3
+D.. F.. F.. F.. F.. F.. Fr.
+Cp. C.. C.. Cp. C.. C.. C..
+E.. E.. E.. E.. EW. E.. E..
+Ej2 Ej2 Ej2 E.. E.. E.. E..
+open Apartment_Building 4 6 S door closed
+open Apartment_Building 6 7 N door
+open Apartment_Building 3 1 E door closed
+open Apartment_Building 2 3 N door
+open Apartment_Building 5 1 W window
 open Apartment_Building 3 1 W window
 open Apartment_Building 7 1 S window
-open Apartment_Building 7 1 W window
+open Apartment_Building 7 3 S window
+open Apartment_Building 7 7 E window
+open Apartment_Building 2 4 N window
+open Apartment_Building 2 7 N window
+open Apartment_Building 2 7 E window
 person A Anna f
-person B Ben m
-person C Carl m
-person D Dan m
+person B Bea f
+person C Cora f
+person D Dana f
 person E Eva f
-person F Finn m
-silent V Vera f
-clue A is line row o
-clue A only beside o
-clue B is on e
+person F Faye f
+silent V Vlad m
+clue A is front door
+clue B dir A -1 -1
 clue C offset B 2 *
-clue C is corner
-clue D is front window
-clue E dir D -1 0
-clue E is in E
-clue F is on r
-extra C is line row w
-extra D is row 2
-extra E is border
-extra F is not border
-solution A=1:3:2 B=1:5:6 C=1:7:1 D=1:2:7 E=1:1:3 F=1:6:4 V=1:4:5
+clue C alone
+clue D only on r
+clue E is col 4
+clue E with D
+clue F is beside W
+extra A is line row p
+extra B is col 3
+extra B is line col j
+extra C is line col w
+extra E is front window
+solution A=1:5:6 B=1:1:3 C=1:3:1 D=1:4:7 E=1:2:4 F=1:7:5 V=1:6:2
 ''',
   '''
 case cat-normal-149
@@ -22487,63 +22471,61 @@ solution A=1:4:6 B=1:6:5 C=1:3:4 D=1:1:3 E=1:5:7 F=1:7:1 V=1:2:2
 case book-cat-10-95
 setting flats
 area A Roof Terrace
-area B Courtyard
-area C Stairwell
-area D Bedroom
-area E Cellar
-area F Laundry
-kind p block plant
-kind b block bicycle
-kind e sit bed
-kind Y block reading lamp
-kind y sit cat bed
-kind 8 block ladder
-kind d block crate
+area B Stairwell
+area C Wine Cellar
+area D Living Room
+area E Laundry
+area F Bedroom
+kind 4 block planter
+kind Z block floor lamp
+kind W block wine rack
+kind l sit barrel
+kind o sit corner sofa
+kind r sit round rug
 kind w block washer
-climb d w
+kind e sit bed
+climb w
 grid Apartment_Building 7 7
-A.. A.. Ap. A.. B.. Bb. B..
-C.. C.. Cp. Cp. C.. C.. C..
-DY. De1 De1 E.. E.. E82 F..
-D.. D.. Dy. E.. E.. E82 Fw.
-D.. D.. D.. E.. E.. E82 F..
-D.. D.. D.. E.. Ed. E.. F..
-D.. D.. D.. E.. E.. E.. F..
-open Apartment_Building 3 5 N door closed
-open Apartment_Building 3 7 N door closed
-open Apartment_Building 6 3 E door
-open Apartment_Building 2 2 N door
-open Apartment_Building 2 3 N window
-open Apartment_Building 2 5 N window
+A.. A41 A41 A.. A.. A.. A..
+Fe3 F.. F.. D.. Do2 Do2 D..
+Fe3 F.. F.. D.. D.. Do2 D..
+F.. F.. F.. D.. D.. Dr. D..
+B.. B.. B.. B.. B.. BZ. BZ.
+Ew. E.. C.. C.. CW. C.. CW.
+E.. E.. C.. C.. Cl. C.. C..
+open Apartment_Building 4 1 S door
+open Apartment_Building 4 4 S door closed
+open Apartment_Building 6 2 N door
+open Apartment_Building 6 3 N door closed
+open Apartment_Building 2 4 N door
+open Apartment_Building 5 7 E window
+open Apartment_Building 6 7 E window
+open Apartment_Building 7 5 S window
 open Apartment_Building 2 7 N window
-open Apartment_Building 4 1 W window
-open Apartment_Building 7 2 S window
-open Apartment_Building 7 4 S window
-open Apartment_Building 3 7 E window
-open Apartment_Building 4 7 E window
+open Apartment_Building 2 7 E window
+open Apartment_Building 7 1 S window
+open Apartment_Building 2 2 N window
+open Apartment_Building 2 3 N window
 person A Adam m
-person B Ben m
+person B Bea f
 person C Cora f
 person D Dan m
 person E Eva f
-person F Finn m
-silent V Viola f
-clue A is corner
-clue B is col 6
-clue C dir D 1 0
-clue C is line row e
-clue D is not on w
-clue E dir B 0 1
-clue E is in C
-clue F is beside d
-extra A is line col Y
-extra B is in E
-extra C is not border
-extra D is line row b
-extra D is beside p
-extra E is front door
-extra F is line col d
-solution A=1:7:1 B=1:6:6 C=1:3:4 D=1:1:2 E=1:2:7 F=1:5:5 V=1:4:3
+person F Faye f
+silent V Val m
+clue A is row 2
+clue B is line row l
+clue C is col 2
+clue D offset A * 1
+clue D only beside W
+clue E is line col w
+clue E is line row r
+clue F is beside 4
+extra A only on o
+extra B is line col 4
+extra C is front door
+extra D is line col Z
+solution A=1:2:5 B=1:7:3 C=1:5:2 D=1:6:6 E=1:4:1 F=1:1:4 V=1:3:7
 ''',
   '''
 case cat-normal-154
@@ -22551,233 +22533,236 @@ setting flats
 area A Courtyard
 area B Roof Terrace
 area C Stairwell
-area D Living Room
-area E Bedroom
-area F Laundry
-kind b block bicycle
-kind u sit sunbed
-kind r sit round rug
-kind o sit corner sofa
-kind e sit bed
-kind 0 block corner desk
-kind c sit stool
+area D Laundry
+area E Living Room
+area F Bedroom
+kind i block bin
+kind p block plant
+kind Z block floor lamp
 kind w block washer
-climb 0 w
+kind q sit long sofa
+kind r sit round rug
+kind k block scratching post
+kind e sit bed
+kind Y block reading lamp
+climb w
 grid Apartment_Building 7 7
-F.. F.. Fw. C.. E.. E.. Ab.
-D.. D.. D.. C.. Ee2 E.. A..
-Do1 Do1 D.. Cr. Ee2 E03 A..
-Dr. Do1 D.. C.. E03 E03 A..
-D.. D.. D.. C.. E.. Ec. B..
-D.. D.. D.. Cr. E.. E.. B..
-D.. D.. D.. C.. E.. E.. Bu.
-open Apartment_Building 5 5 W door
-open Apartment_Building 7 3 E door
-open Apartment_Building 1 2 S door closed
-open Apartment_Building 2 6 E door
+A.. C.. D.. D.. D.. D.. Dw.
+Ai. C.. E.. Eq1 Eq1 Eq1 Er.
+A.. C.. E.. E.. E.. E.. E..
+A.. CZ. E.. Ek. E.. E.. E..
+B.. CZ. E.. E.. E.. E.. E..
+B.. C.. Fe2 F.. F.. F.. F..
+Bp. C.. Fe2 FY. F.. F.. F..
+open Apartment_Building 1 3 W door closed
+open Apartment_Building 3 3 W door closed
+open Apartment_Building 6 4 N door
+open Apartment_Building 3 2 W door closed
+open Apartment_Building 1 2 W window
+open Apartment_Building 5 2 W window
+open Apartment_Building 7 2 S window
+open Apartment_Building 1 3 N window
+open Apartment_Building 1 4 N window
+open Apartment_Building 3 7 E window
 open Apartment_Building 7 4 S window
-open Apartment_Building 3 1 W window
-open Apartment_Building 6 1 W window
-open Apartment_Building 7 1 W window
-open Apartment_Building 1 6 N window
-open Apartment_Building 5 6 E window
-open Apartment_Building 7 6 E window
-open Apartment_Building 1 1 W window
-person A Adam m
-person B Bea f
+open Apartment_Building 7 6 S window
+person A Anna f
+person B Ben m
 person C Carl m
 person D Dana f
-person E Eli m
+person E Eva f
 person F Finn m
-silent V Vicky f
-clue A is in A
-clue B is front window
-clue C is line row o
-clue D is col 5
-clue D is line row r
-clue E is beside r
-clue E offset F 3 *
-clue F is on 0
-extra A is line row e
-extra B is line row w
-extra C is in D
-extra D is line col e
-extra E is front door
-extra F is col 6
-solution A=1:2:7 B=1:1:1 C=1:3:3 D=1:6:5 E=1:7:4 F=1:4:6 V=1:5:2
+silent V Vanda f
+clue A is line col Y
+clue B offset F * 2
+clue B is in E
+clue C is row 2
+clue D is line row k
+clue D is col 6
+clue E is in A
+clue F only beside q
+extra A is front door
+extra B is row 5
+extra C is line row r
+extra C is line row q
+extra E only beside i
+extra F is line col q
+solution A=1:6:4 B=1:5:7 C=1:2:2 D=1:4:6 E=1:1:1 F=1:3:5 V=1:7:3
 ''',
   '''
 case cat-normal-155
 setting catcafe
-area A Garden
-area B Hall
-area C Play Room
-area D Kitchen
+area A Hall
+area B Kitchen
+area C Nap Room
+area D Reading Nook
 area E Cafe Room
-area F Nap Room
-kind w block plant
+area F Play Room
 kind x block clothes rack
-kind k sit cat tree
-kind h block scratching post
 kind v block kitchen worktop
-kind d block till counter
-kind c block food bowl
 kind j sit cat bed
-climb v d
+kind s block bookcase
+kind n sit round rug
+kind b block small table
+kind a sit stool
+kind k sit cat tree
+climb v s b
 grid Cat_Cafe 7 7
-Aw. A.. Aw. A.. A.. A.. A..
-F.. F.. Fj. C.. C.. Ch. C..
-F.. F.. Fj. Ck2 Ck2 C.. C..
-B.. B.. B.. B.. Bx1 Bx1 B..
-D.. D.. Dv3 E.. E.. Ed4 Ed4
-D.. D.. Dv3 E.. E.. E.. Ec.
-D.. D.. D.. E.. E.. E.. E..
-open Cat_Cafe 3 2 S door
-open Cat_Cafe 3 7 S door closed
-open Cat_Cafe 5 1 N door
-open Cat_Cafe 5 4 N door
-open Cat_Cafe 2 4 N door closed
+E.. E.. C.. C.. F.. F.. F..
+Ea. Eb. C.. Cj. F.. F.. Fk4
+E.. E.. C.. C.. F.. F.. Fk4
+E.. E.. A.. A.. A.. Ax1 Ax1
+E.. E.. D.. D.. D.. B.. B..
+Eb. Ea. D.. Ds3 Ds3 B.. Bv2
+E.. E.. D.. D.. Dn. B.. Bv2
+open Cat_Cafe 4 2 E door closed
+open Cat_Cafe 3 4 S door closed
+open Cat_Cafe 3 5 S door
+open Cat_Cafe 5 5 N door
+open Cat_Cafe 5 6 W door
 open Cat_Cafe 4 7 E window
-open Cat_Cafe 2 6 N window
-open Cat_Cafe 2 7 E window
-open Cat_Cafe 6 1 W window
-open Cat_Cafe 7 3 S window
-open Cat_Cafe 6 7 E window
+open Cat_Cafe 5 7 E window
+open Cat_Cafe 7 7 E window
+open Cat_Cafe 1 4 N window
 open Cat_Cafe 7 4 S window
+open Cat_Cafe 1 1 N window
 open Cat_Cafe 2 1 W window
-open Cat_Cafe 2 3 N window
-person A Anna f
-person B Bea f
-person C Cora f
-person D Dan m
-person E Eli m
-person F Faye f
-silent V Victor m
-clue A is beside x
-clue B with E
-clue B is front door
-clue C is line col k
-clue D with B
-clue E is on v
-clue F only beside w
-extra B is line row d
-extra C is in C
-extra D is in D
-extra D is row 7
-solution A=1:4:7 B=1:5:1 C=1:2:5 D=1:7:2 E=1:6:3 F=1:1:4 V=1:3:6
-''',
-  '''
-case cat-normal-156
-setting rooftops
-area A Roofs
-area B Alley
-area C Bakery
-area D Back Yard
-area E Attic
-area F Balcony
-kind a block chimney
-kind r sit fence
-kind j block crate
-kind y block kitchen corner counter
-kind 0 block candle
-kind k block cardboard box
-kind f block bicycle
-climb j y k
-grid Rooftops 7 7
-E.. E.. A.. Aa. A.. F.. Ff.
-E0. E.. E.. E.. A.. F.. F..
-E.. E0. Ek. E.. Br1 Br1 Br1
-C.. E.. D.. Dj. B.. B.. B..
-Cy2 C.. D.. D.. Bj. B.. B..
-Cy2 Cy2 C.. C.. B.. B.. B..
-C.. C.. C.. C.. B.. B.. B..
-open Rooftops 6 1 W window
-open Rooftops 7 1 S window
-open Rooftops 7 1 W window
-open Rooftops 1 1 N window
-open Rooftops 1 1 W window
-open Rooftops 2 4 E window
-person A Anna f
-person B Bea f
-person C Carl m
-person D Dana f
-person E Eli m
-person F Faye f
-silent V Viola f
-clue A is in F
-clue B is line col 0
-clue C is beside r
-clue D offset B -2 *
-clue D only beside j
-clue E is line col r
-clue F offset A 2 *
-clue F is line col y
-extra A is border
-extra B is col 2
-extra B is in C
-extra D is line row y
-extra E is line col j
-extra F is in E
-solution A=1:1:6 B=1:7:2 C=1:4:7 D=1:5:4 E=1:2:5 F=1:3:1 V=1:6:3
-''',
-  '''
-case book-cat-10-96
-setting flats
-area A Courtyard
-area B Roof Terrace
-area C Stairwell
-area D Cellar
-area E Bedroom
-area F Laundry
-kind i block bin
-kind c sit stool
-kind r sit round rug
-kind 8 block ladder
-kind h block shelf
-kind e sit bed
-kind Y block reading lamp
-kind w block washer
-climb h w
-grid Apartment_Building 7 7
-D.. D.. D.. D.. Dh. D.. F..
-D.. D.. D.. D.. D.. D.. F..
-D81 D81 D81 D.. D.. D.. Fw.
-Cr. C.. C.. C.. C.. Cr. C..
-EY. E.. E.. E.. E.. E.. Ee2
-E.. E.. E.. EY. E.. E.. Ee2
-Ai. A.. A.. A.. B.. B.. Bc.
-open Apartment_Building 3 5 S door closed
-open Apartment_Building 5 5 N door closed
-open Apartment_Building 1 7 W door
-open Apartment_Building 6 2 S door
-open Apartment_Building 4 1 W window
-open Apartment_Building 1 2 N window
-open Apartment_Building 1 4 N window
-open Apartment_Building 2 1 W window
-open Apartment_Building 5 7 E window
-open Apartment_Building 6 1 S window
-open Apartment_Building 6 7 E window
-open Apartment_Building 2 7 E window
+open Cat_Cafe 5 1 W window
+open Cat_Cafe 1 5 N window
+open Cat_Cafe 1 6 N window
 person A Adam m
 person B Ben m
 person C Carl m
 person D Dan m
 person E Eva f
 person F Faye f
-silent V Vanda f
-clue A dir C 1 -1
-clue A alone
-clue B offset A * 2
-clue B only on h
-clue C is not beside w
-clue D is row 5
-clue E is on w
-clue F is beside c
-extra A is line col 8
-extra C is row 2
-extra C is line col Y
-extra D is beside Y
-solution A=1:4:3 B=1:1:5 C=1:2:4 D=1:5:2 E=1:3:7 F=1:7:6 V=1:6:1
+silent V Viola f
+clue A is front door
+clue B only beside j
+clue C is in A
+clue D offset E 3 *
+clue D is not border
+clue E is front window
+clue F with E
+clue F is row 6
+extra A is line row k
+extra B is line col j
+extra D is in B
+extra E is beside b
+extra F is line row b
+solution A=1:3:5 B=1:1:4 C=1:4:3 D=1:5:6 E=1:2:1 F=1:6:2 V=1:7:7
+''',
+  '''
+case cat-normal-156
+setting rooftops
+area A Bakery
+area B Back Yard
+area C Attic
+area D Roofs
+area E Balcony
+area F Alley
+kind w block till counter
+kind j block crate
+kind k block cardboard box
+kind a block chimney
+kind g block planter
+kind b block plant
+kind e sit steps
+climb w j k
+grid Rooftops 7 7
+B.. B.. B.. B.. Ck. D.. D..
+B.. B.. B.. B.. C.. D.. D..
+Bj. B.. D.. D.. D.. D.. Da.
+B.. Bj. Fe3 F.. D.. Da. D..
+B.. F.. Fe3 F.. F.. E.. E..
+B.. F.. Fe3 Eg2 Eg2 Eb. E..
+A.. A.. Aw1 Aw1 E.. E.. E..
+open Rooftops 7 1 W window
+open Rooftops 7 2 N window
+open Rooftops 7 2 S window
+open Rooftops 1 5 N window
+open Rooftops 1 5 E window
+person A Anna f
+person B Ben m
+person C Cora f
+person D Dan m
+person E Eli m
+person F Finn m
+silent V Vince m
+clue A is in E
+clue A is not beside b
+clue B is row 4
+clue C is line col a
+clue C with E
+clue D only beside j
+clue E offset B * 2
+clue F is in A
+extra A is col 7
+extra B is in F
+extra C is in D
+extra D is col 1
+extra E is line row a
+extra E is line col k
+extra F is on w
+solution A=1:5:7 B=1:4:3 C=1:1:6 D=1:2:1 E=1:3:5 F=1:7:4 V=1:6:2
+''',
+  '''
+case book-cat-10-96
+setting flats
+area A Roof Terrace
+area B Courtyard
+area C Stairwell
+area D Laundry
+area E Wine Cellar
+area F Bedroom
+kind p block plant
+kind b block bicycle
+kind w block washer
+kind W block wine rack
+kind 5 sit corner bench
+kind e sit bed
+kind y sit cat bed
+climb w
+grid Apartment_Building 7 7
+Ap. A.. A.. A.. B.. Bb. B..
+E.. E.. E.. E.. E.. EW. Dw.
+E.. E.. E51 E.. EW. E.. D..
+E.. E.. E51 E51 E.. E.. D..
+C.. Cp. C.. C.. C.. C.. Cp.
+F.. F.. F.. F.. F.. F.. Fe2
+F.. Fy. Fy. F.. F.. F.. Fe2
+open Apartment_Building 4 5 S door closed
+open Apartment_Building 6 4 N door closed
+open Apartment_Building 4 7 W door closed
+open Apartment_Building 2 2 N door
+open Apartment_Building 5 1 W window
+open Apartment_Building 3 7 E window
+open Apartment_Building 2 1 N window
+open Apartment_Building 2 1 W window
+open Apartment_Building 3 1 W window
+open Apartment_Building 7 1 W window
+open Apartment_Building 7 3 S window
+open Apartment_Building 7 5 S window
+person A Anna f
+person B Bea f
+person C Carl m
+person D Dana f
+person E Eli m
+person F Faye f
+silent V Vera f
+clue A offset F * -1
+clue B is front window
+clue C is beside 5
+clue D is in A
+clue E only beside p
+clue E is line col y
+clue F is on y
+extra A is in E
+extra A is line col p
+extra B is line row 5
+extra C is beside W
+extra D is line col 5
+solution A=1:2:1 B=1:3:7 C=1:4:5 D=1:1:4 E=1:5:3 F=1:7:2 V=1:6:6
 ''',
   '''
 case cat-normal-158
@@ -23008,61 +22993,61 @@ solution A=1:1:6 B=1:3:5 C=1:5:2 D=1:7:3 E=1:4:4 F=1:2:7 V=1:6:1
   '''
 case book-cat-10-97
 setting flats
-area A Courtyard
+area A Roof Terrace
 area B Stairwell
 area C Laundry
-area D Living Room
+area D Wine Cellar
 area E Bedroom
-area F Cellar
-kind n sit garden bench
-kind b block bicycle
-kind w block washer
-kind q sit long sofa
+area F Living Room
+kind p block plant
 kind r sit round rug
+kind w block washer
+kind W block wine rack
 kind e sit bed
-kind l sit barrel
+kind Y block reading lamp
+kind o sit corner sofa
 climb w
 grid Apartment_Building 7 7
-A.. Ee2 Ee2 Bb. D.. D.. Dq1
-A.. E.. E.. B.. D.. D.. Dq1
-A.. E.. E.. B.. D.. Dr. Dq1
-A.. E.. E.. B.. D.. D.. D..
-A.. E.. E.. B.. F.. F.. Fl.
-An. C.. C.. Bb. F.. Fl. F..
-A.. C.. Cw. B.. F.. F.. F..
-open Apartment_Building 5 3 E door closed
-open Apartment_Building 2 5 W door
-open Apartment_Building 7 5 W door closed
-open Apartment_Building 6 2 N door
-open Apartment_Building 5 2 W door
-open Apartment_Building 1 4 N window
-open Apartment_Building 7 2 S window
-open Apartment_Building 1 7 N window
-open Apartment_Building 2 7 E window
-open Apartment_Building 1 2 W window
-open Apartment_Building 4 2 W window
+F.. F.. Fo2 B.. DW. D.. A..
+Fr. Fo2 Fo2 B.. D.. DW. Ap.
+F.. F.. F.. B.. D.. D.. Ap.
+F.. F.. F.. B.. D.. D.. A..
+E.. E.. E.. Br. D.. D.. A..
+Ee1 EY. E.. B.. C.. Cw. A..
+Ee1 E.. E.. Br. C.. C.. A..
+open Apartment_Building 4 3 E door
+open Apartment_Building 3 5 W door
+open Apartment_Building 6 3 E door closed
+open Apartment_Building 6 5 W door
+open Apartment_Building 4 6 E door closed
+open Apartment_Building 7 4 S window
 open Apartment_Building 7 5 S window
-open Apartment_Building 7 6 S window
-person A Anna f
-person B Ben m
-person C Carl m
+open Apartment_Building 1 5 N window
+open Apartment_Building 5 6 E window
+open Apartment_Building 6 1 W window
+open Apartment_Building 7 3 S window
+open Apartment_Building 1 1 N window
+open Apartment_Building 1 3 N window
+person A Adam m
+person B Bea f
+person C Cora f
 person D Dana f
 person E Eva f
 person F Faye f
-silent V Victor m
-clue A offset C 2 *
-clue A is col 5
-clue B offset D 2 *
-clue B is on w
-clue C is beside b
-clue D is in A
-clue E only on e
-clue F only beside l
-extra A is areacorner
-extra C is not border
-extra D only beside n
-extra F is line row n
-solution A=1:4:5 B=1:7:3 C=1:2:4 D=1:5:1 E=1:1:2 F=1:6:7 V=1:3:6
+silent V Vanda f
+clue A offset E -2 *
+clue B is line col e
+clue C is in C
+clue D only beside W
+clue D is areacorner
+clue E is beside Y
+clue F only on r
+extra A only beside p
+extra B is beside r
+extra C is line row r
+extra E is row 6
+extra F is col 4
+solution A=1:4:7 B=1:3:1 C=1:7:5 D=1:1:6 E=1:6:3 F=1:5:4 V=1:2:2
 ''',
   '''
 case cat-normal-163
@@ -23230,60 +23215,63 @@ case book-cat-11-103
 setting catcafe
 area A Garden
 area B Hall
-area C Kitchen
-area D Nap Room
-area E Reading Nook
-area F Play Room
-kind 0 sit tree
-kind i block cardboard box
-kind v block kitchen worktop
-kind j sit cat bed
+area C Reading Nook
+area D Cafe Room
+area E Play Room
+area F Nap Room
+kind 1 block hedge
+kind w block plant
 kind r block bookshelf
+kind s block bookcase
+kind d block till counter
+kind c block food bowl
 kind k sit cat tree
-kind h block scratching post
-climb i v r
+kind j sit cat bed
+climb r s d
 grid Cat_Cafe 7 7
-D.. Dj. D.. Fh. F.. F.. Fk2
-D.. D.. D.. Fh. F.. F.. Fk2
-Dj. D.. D.. F.. F.. F.. F..
-B.. Bi. B.. B.. Bi. B.. B..
-Er. E.. E.. E.. C.. C.. Cv1
-E.. E.. E.. Er. C.. C.. Cv1
-A.. A.. A.. A0. A.. A0. A..
-open Cat_Cafe 3 3 S door
-open Cat_Cafe 3 7 S door
-open Cat_Cafe 5 3 N door
-open Cat_Cafe 5 6 N door closed
-open Cat_Cafe 6 3 S door
-open Cat_Cafe 4 7 E window
-open Cat_Cafe 5 7 E window
-open Cat_Cafe 6 5 S window
-open Cat_Cafe 1 2 N window
-open Cat_Cafe 2 1 W window
-open Cat_Cafe 6 1 S window
-open Cat_Cafe 6 2 S window
+A.. E.. E.. B.. D.. D.. D..
+A.. Ek4 E.. B.. D.. D.. D..
+A.. Ek4 E.. B.. Dd3 Dd3 D..
+A.. E.. E.. B.. D.. Dc. D..
+A.. F.. F.. Bw. C.. C.. C..
+A11 F.. Fj. Bw. C.. Cr. C..
+A11 F.. F.. B.. Cs2 Cs2 C..
+open Cat_Cafe 1 3 E door closed
+open Cat_Cafe 1 5 W door
+open Cat_Cafe 7 3 E door closed
+open Cat_Cafe 5 7 N door
+open Cat_Cafe 1 2 W door closed
 open Cat_Cafe 1 4 N window
+open Cat_Cafe 6 7 E window
+open Cat_Cafe 7 6 S window
+open Cat_Cafe 1 6 N window
 open Cat_Cafe 3 7 E window
-person A Adam m
-person B Ben m
+open Cat_Cafe 1 2 N window
+open Cat_Cafe 4 2 W window
+open Cat_Cafe 7 2 S window
+open Cat_Cafe 7 2 W window
+person A Anna f
+person B Bea f
 person C Cora f
 person D Dan m
-person E Eva f
-person F Faye f
-silent V Viola f
-clue A dir D 0 1
-clue B is beside 0
-clue C offset F -1 *
-clue C is on v
-clue D only beside j
-clue D is col 3
-clue E is line col 0
-clue E is not in F
-clue F is line col j
-extra A only beside k
-extra E is line col h
-extra F is line row r
-solution A=1:2:6 B=1:7:5 C=1:5:7 D=1:1:3 E=1:4:4 F=1:6:2 V=1:3:1
+person E Eli m
+person F Finn m
+silent V Vicky f
+clue A offset E 2 *
+clue A alone
+clue B is line col c
+clue B only beside d
+clue C is in A
+clue D is not on d
+clue E with F
+clue F is row 1
+clue F is beside k
+extra A is beside r
+extra D is border
+extra D is line col w
+extra E is in E
+extra E is line row c
+solution A=1:6:7 B=1:2:6 C=1:5:1 D=1:7:4 E=1:4:3 F=1:1:2 V=1:3:5
 ''',
   '''
 case cat-normal-167
@@ -23352,118 +23340,121 @@ solution A=1:5:7 B=1:6:4 C=1:7:1 D=1:2:3 E=1:4:2 F=1:1:6 V=1:3:5
   '''
 case cat-normal-168
 setting rooftops
-area A Balcony
-area B Roofs
+area A Attic
+area B Alley
 area C Bakery
-area D Alley
-area E Back Yard
-area F Attic
-kind f block bicycle
-kind a block chimney
+area D Balcony
+area E Roofs
+area F Back Yard
+kind m block bookcase
+kind 0 block candle
+kind q sit barrel
 kind y block kitchen corner counter
-kind t sit stool
-kind r sit fence
-kind p block bin
-kind k block cardboard box
-climb y k
+kind b block plant
+kind a block chimney
+kind z block hedge
+kind f block bicycle
+climb m y
 grid Rooftops 7 7
-Ct. C.. C.. C.. C.. A.. A..
-E.. Ef. C.. C.. Cy1 A.. A..
-B.. C.. C.. Cy1 Cy1 Af. A..
-B.. F.. F.. A.. A.. A.. A..
-B.. D.. Fk. F.. A.. Af. A..
-Ba. Dr2 Dr2 Dr2 D.. D.. Dp.
-D.. D.. D.. D.. D.. D.. D..
-open Rooftops 1 2 N window
-open Rooftops 1 3 N window
-open Rooftops 3 2 W window
-open Rooftops 5 3 S window
-open Rooftops 5 4 E window
-person A Adam m
-person B Bea f
-person C Carl m
-person D Dan m
-person E Eli m
-person F Faye f
-silent V Viola f
-clue A offset D * 2
-clue A only beside f
-clue B dir D -1 1
-clue C is row 4
-clue D with F
-clue E is beside r
-clue F only on y
-extra A is in A
-extra B is line col p
-extra B is corner
-extra C is border
-extra D is line col r
-extra D is line row f
-extra E is col 2
-extra F is row 3
-solution A=1:5:5 B=1:1:7 C=1:4:1 D=1:2:3 E=1:7:2 F=1:3:4 V=1:6:6
+C.. E.. E.. E.. B.. B.. B..
+C.. C.. E.. Ea. A.. A.. Bq.
+C.. Cy2 F.. Ff. Am1 Am1 A..
+Cy2 Cy2 F.. F.. A.. A0. A..
+C.. C.. F.. Fz3 F.. D.. A..
+C.. C.. F.. Fz3 D.. Db. D..
+C.. C.. Db. D.. D.. D.. D..
+open Rooftops 2 5 N window
+open Rooftops 2 6 N window
+open Rooftops 4 6 S window
+open Rooftops 2 2 E window
+open Rooftops 4 2 E window
+open Rooftops 7 2 E window
+person A Anna f
+person B Ben m
+person C Cora f
+person D Dana f
+person E Eva f
+person F Finn m
+silent V Vera f
+clue A is line col b
+clue B is col 6
+clue C is beside m
+clue D is in D
+clue D is not beside b
+clue E is line row a
+clue F offset C -2 *
+clue F is col 2
+extra A is areacorner
+extra A is line row z
+extra B is front window
+extra B is not border
+extra C is line row y
+extra E is line col y
+extra F is border
+solution A=1:6:3 B=1:5:6 C=1:3:7 D=1:7:5 E=1:2:1 F=1:1:2 V=1:4:4
 ''',
   '''
 case cat-normal-169
 setting home_cat
 area A Garden
 area B Hall
-area C Living Room
-area D Kitchen
-area E Garage
-area F Bathroom
+area C Garage
+area D Bathroom
+area E Living Room
+area F Bedroom
 kind e sit tree
-kind Z block floor lamp
-kind d sit two-seat sofa
 kind r sit round rug
-kind n block kitchen corner counter
 kind a sit car
 kind z block bathtub
-climb n
+kind p block plant
+kind d sit two-seat sofa
+kind b sit bed
+kind Y block reading lamp
 grid Home 7 7
-F.. F.. B.. E.. Ea3 E.. A..
-F.. Fz4 B.. E.. Ea3 E.. A..
-F.. Fz4 B.. C.. C.. C.. A..
-D.. D.. B.. C.. C.. C.. Ae.
-D.. D.. BZ. C.. Cr. Cd1 A..
-D.. Dn2 B.. C.. C.. Cd1 A..
-Dn2 Dn2 B.. C.. C.. Cr. A..
-open Home 1 2 E door
-open Home 1 4 W door
-open Home 6 4 W door
-open Home 4 2 E door closed
-open Home 2 6 E door closed
-open Home 7 3 S window
-open Home 4 6 E window
-open Home 7 6 S window
+A.. A.. Ae. A.. A.. A.. Ae.
+C.. C.. Ca1 D.. Dz2 Dz2 D..
+C.. C.. Ca1 D.. Dp. D.. D..
+B.. B.. B.. Br. Br. B.. B..
+Er. E.. E.. E.. F.. Fb4 Fb4
+Ed3 E.. E.. E.. F.. F.. F..
+Ed3 E.. E.. E.. FY. F.. F..
+open Home 3 2 S door closed
+open Home 3 6 S door
+open Home 5 3 N door
+open Home 5 5 W door closed
+open Home 2 1 N door closed
 open Home 4 1 W window
+open Home 2 1 W window
+open Home 3 1 W window
+open Home 2 6 N window
+open Home 3 7 E window
+open Home 5 1 W window
 open Home 6 1 W window
-open Home 1 4 N window
-open Home 1 5 N window
-open Home 1 1 N window
-open Home 1 1 W window
+open Home 5 7 E window
+open Home 7 7 S window
 person A Adam m
 person B Ben m
 person C Cora f
 person D Dana f
-person E Eli m
-person F Faye f
-silent V Val m
-clue A is front window
-clue B is not on d
-clue B is col 6
-clue C is line row n
-clue C is line row r
-clue D offset F * 1
-clue D is beside a
-clue E is not border
-clue E is in E
-clue F is row 3
-extra A is in D
-extra B is line col r
-extra C is areacorner
-extra D is border
-solution A=1:6:1 B=1:4:6 C=1:7:7 D=1:1:4 E=1:2:5 F=1:3:3 V=1:5:2
+person E Eva f
+person F Finn m
+silent V Victor m
+clue A only on d
+clue A is beside r
+clue B dir D 1 -1
+clue B is on b
+clue C is not on a
+clue D is not in F
+clue E is row 1
+clue F offset C 1 *
+clue F is line col r
+extra C is line row z
+extra C is in C
+extra D is line col b
+extra D is line row r
+extra E is line col z
+extra F is line row p
+solution A=1:6:1 B=1:5:6 C=1:2:2 D=1:4:7 E=1:1:5 F=1:3:4 V=1:7:3
 ''',
   '''
 case cat-normal-170
@@ -23522,65 +23513,60 @@ solution A=1:2:6 B=1:3:4 C=1:1:2 D=1:5:7 E=1:7:1 F=1:4:5 V=1:6:3
   '''
 case book-cat-11-104
 setting catcafe
-area A Hall
-area B Reading Nook
-area C Nap Room
+area A Garden
+area B Hall
+area C Reading Nook
 area D Kitchen
-area E Cafe Room
-area F Play Room
+area E Play Room
+area F Nap Room
+kind w block plant
 kind i block cardboard box
-kind r block bookshelf
-kind j sit cat bed
-kind v block kitchen worktop
-kind b block small table
-kind a sit stool
+kind s block bookcase
+kind u block kitchen corner counter
 kind k sit cat tree
-climb i r v b
+kind j sit cat bed
+climb i s u
 grid Cat_Cafe 7 7
-D.. D.. B.. B.. E.. E.. E..
-D.. Dv1 B.. Br. E.. E.. Ea.
-Da. Dv1 Br. B.. E.. Ea. Eb.
-Db. D.. B.. B.. E.. Eb. E..
-A.. Ai. A.. A.. A.. Ai. A..
-Cj. C.. C.. Fk2 F.. F.. F..
-C.. Cj. C.. Fk2 F.. F.. F..
-open Cat_Cafe 4 3 S door closed
-open Cat_Cafe 4 7 S door
-open Cat_Cafe 6 3 N door
-open Cat_Cafe 6 5 N door
-open Cat_Cafe 1 2 E door
-open Cat_Cafe 5 7 E window
-open Cat_Cafe 1 4 N window
-open Cat_Cafe 6 1 W window
-open Cat_Cafe 7 1 W window
-open Cat_Cafe 1 2 N window
-open Cat_Cafe 3 1 W window
-open Cat_Cafe 1 5 N window
-open Cat_Cafe 1 7 N window
+D.. Du2 Du2 B.. F.. F.. A..
+D.. Du2 D.. B.. F.. Fj. A..
+D.. D.. D.. Bi. F.. Fj. A..
+Ei. E.. E.. B.. F.. F.. A..
+E.. E.. E.. Bi. C.. C.. A..
+E.. Ek3 E.. B.. Cs1 Cs1 Aw.
+E.. Ek3 E.. B.. C.. C.. Aw.
+open Cat_Cafe 2 3 E door
+open Cat_Cafe 1 5 W door
+open Cat_Cafe 7 3 E door
+open Cat_Cafe 7 5 W door closed
+open Cat_Cafe 1 6 E door
 open Cat_Cafe 7 4 S window
-open Cat_Cafe 7 6 S window
-person A Adam m
-person B Ben m
-person C Cora f
+open Cat_Cafe 5 6 E window
+open Cat_Cafe 7 6 E window
+open Cat_Cafe 1 1 N window
+open Cat_Cafe 1 3 N window
+open Cat_Cafe 4 1 W window
+open Cat_Cafe 7 1 S window
+open Cat_Cafe 1 6 N window
+open Cat_Cafe 4 6 E window
+person A Anna f
+person B Bea f
+person C Carl m
 person D Dan m
-person E Eli m
-person F Finn m
-silent V Val m
-clue A is line row i
-clue B offset E * 3
-clue B is not beside a
-clue C only beside j
-clue D is line col k
-clue D is front window
-clue E is beside v
-clue F is not border
-clue F is areacorner
-extra A is line col b
+person E Eva f
+person F Faye f
+silent V Vlad m
+clue A is on u
+clue B only beside i
+clue C is row 5
+clue D is on j
+clue E is in B
+clue F is front door
+extra A is border
 extra B is in E
-extra C is line col j
-extra E is beside b
-extra F is line col r
-solution A=1:5:7 B=1:2:5 C=1:7:1 D=1:1:4 E=1:4:2 F=1:6:3 V=1:3:6
+extra C is front window
+extra E is on i
+extra F is line row k
+solution A=1:1:3 B=1:4:2 C=1:5:7 D=1:2:6 E=1:3:4 F=1:7:5 V=1:6:1
 ''',
   '''
 case cat-normal-172
@@ -23827,58 +23813,56 @@ area B Hall
 area C Cafe Room
 area D Reading Nook
 area E Nap Room
-area F Play Room
-kind 1 block hedge
-kind n sit round rug
+area F Kitchen
+kind w block plant
+kind x block clothes rack
 kind b block small table
 kind a sit stool
-kind s block bookcase
+kind r block bookshelf
 kind j sit cat bed
-kind k sit cat tree
-climb b s
+kind v block kitchen worktop
+kind t block shelf
+climb b r v t
 grid Cat_Cafe 7 7
-E.. E.. E.. F.. F.. F.. F..
-Ej. E.. Ej. Fk3 Fk3 F.. F..
-Bn. B.. B.. B.. B.. B.. Bn.
-D.. Ds2 Ds2 C.. Ca. C.. C..
-D.. D.. D.. C.. Cb. C.. C..
-D.. D.. D.. C.. C.. Cb. Ca.
-A.. A.. A.. A11 A11 A.. A..
-open Cat_Cafe 2 2 S door
-open Cat_Cafe 2 6 S door closed
-open Cat_Cafe 4 4 N door
+E.. E.. E.. B.. F.. F.. Aw.
+E.. E.. E.. B.. Fv2 Ft. A..
+Ej. E.. Ej. Bx1 Fv2 F.. A..
+C.. Ca. C.. Bx1 F.. F.. A..
+C.. Cb. C.. B.. Dr. D.. Aw.
+C.. C.. C.. B.. D.. D.. A..
+C.. Cb. Ca. B.. D.. Dr. A..
+open Cat_Cafe 1 3 E door closed
+open Cat_Cafe 1 5 W door closed
 open Cat_Cafe 6 3 E door closed
-open Cat_Cafe 6 2 S door
-open Cat_Cafe 3 1 W window
-open Cat_Cafe 6 5 S window
-open Cat_Cafe 6 7 E window
-open Cat_Cafe 4 1 W window
+open Cat_Cafe 7 5 W door closed
+open Cat_Cafe 4 6 E door
+open Cat_Cafe 7 4 S window
 open Cat_Cafe 6 1 W window
+open Cat_Cafe 7 1 S window
+open Cat_Cafe 6 6 E window
+open Cat_Cafe 7 6 E window
+open Cat_Cafe 1 1 W window
 open Cat_Cafe 1 2 N window
-open Cat_Cafe 1 3 N window
-open Cat_Cafe 1 5 N window
-open Cat_Cafe 2 7 E window
+open Cat_Cafe 1 6 E window
+open Cat_Cafe 3 6 E window
 person A Adam m
-person B Bea f
-person C Carl m
+person B Ben m
+person C Cora f
 person D Dana f
-person E Eva f
+person E Eli m
 person F Faye f
-silent V Val m
-clue A is on n
-clue B with C
-clue C is line row k
-clue D is col 6
-clue E only beside b
-clue E is line col a
-clue F offset B 3 *
-clue F is col 2
-extra B is in F
-extra B is line col k
-extra C is border
-extra D is line col b
-extra F is in D
-solution A=1:3:1 B=1:1:4 C=1:2:7 D=1:7:6 E=1:6:5 F=1:4:2 V=1:5:3
+silent V Vince m
+clue A only on v
+clue B is beside x
+clue C with F
+clue D is front door
+clue E only on j
+clue E is not border
+clue F is on b
+extra C is in C
+extra C is row 6
+extra D is line row x
+solution A=1:2:5 B=1:5:4 C=1:6:1 D=1:4:7 E=1:3:3 F=1:7:2 V=1:1:6
 ''',
   '''
 case cat-normal-177
@@ -23939,246 +23923,242 @@ setting flats
 area A Roof Terrace
 area B Courtyard
 area C Stairwell
-area D Laundry
-area E Bedroom
-area F Living Room
-kind 4 block planter
-kind a sit tree
+area D Basement
+area E Living Room
+area F Laundry
+kind u sit sunbed
+kind n sit garden bench
+kind Z block floor lamp
+kind 8 block ladder
+kind X block candle
+kind s sit two-seat sofa
 kind r sit round rug
 kind w block washer
-kind e sit bed
-kind Y block reading lamp
-kind y sit cat bed
-kind s sit two-seat sofa
 climb w
 grid Apartment_Building 7 7
-A41 C.. D.. Dw. D.. D.. D..
-A41 Cr. E.. Ee2 Ee2 Ey. EY.
-A.. C.. E.. E.. E.. E.. E..
-A.. C.. E.. E.. E.. E.. E..
-Ba. Cr. F.. F.. F.. Fs3 Fs3
-B.. C.. F.. F.. F.. F.. Fr.
-B.. C.. F.. F.. F.. F.. F..
-open Apartment_Building 1 3 W door closed
-open Apartment_Building 3 3 W door closed
-open Apartment_Building 6 3 W door
-open Apartment_Building 3 2 W door
+D81 D.. C.. F.. Fw. F.. A..
+D81 DX. CZ. E.. Es2 Es2 A..
+D81 D.. C.. E.. E.. Er. Au.
+D.. D.. C.. E.. E.. E.. A..
+D.. D.. CZ. E.. E.. E.. B..
+D.. D.. C.. E.. E.. E.. B..
+D.. D.. C.. E.. E.. Er. Bn.
+open Apartment_Building 3 2 E door closed
+open Apartment_Building 1 4 W door
+open Apartment_Building 7 4 W door
+open Apartment_Building 5 6 E door
+open Apartment_Building 1 3 N window
 open Apartment_Building 1 2 N window
-open Apartment_Building 4 2 W window
-open Apartment_Building 6 2 W window
-open Apartment_Building 1 5 N window
-open Apartment_Building 1 7 N window
-open Apartment_Building 3 7 E window
-open Apartment_Building 7 3 S window
-open Apartment_Building 7 5 S window
+open Apartment_Building 4 1 W window
+open Apartment_Building 6 1 W window
+open Apartment_Building 4 6 E window
+open Apartment_Building 6 6 E window
+open Apartment_Building 7 4 S window
+open Apartment_Building 1 4 N window
 person A Adam m
-person B Ben m
+person B Bea f
 person C Carl m
-person D Dana f
+person D Dan m
 person E Eva f
 person F Finn m
-silent V Vicky f
-clue A is in F
-clue A is col 4
-clue B is front door
-clue C is not beside y
-clue D offset A -1 *
-clue D is col 6
-clue E only beside 4
-clue F is line row a
-clue F alone
-extra B is col 3
-extra C is line col Y
-extra C is line col r
-extra D is line row r
-extra F is line row s
-solution A=1:7:4 B=1:1:3 C=1:4:7 D=1:6:6 E=1:3:1 F=1:5:2 V=1:2:5
+silent V Val m
+clue A is on r
+clue B offset F * -1
+clue C is beside w
+clue D is not in E
+clue E is line col n
+clue E is row 4
+clue F is beside X
+extra B is line row Z
+extra B is in D
+extra D only beside Z
+solution A=1:7:6 B=1:5:1 C=1:1:4 D=1:6:3 E=1:4:7 F=1:3:2 V=1:2:5
 ''',
   '''
 case cat-normal-179
 setting catcafe
-area A Hall
-area B Cafe Room
-area C Kitchen
-area D Reading Nook
-area E Play Room
-area F Nap Room
+area A Garden
+area B Hall
+area C Nap Room
+area D Play Room
+area E Reading Nook
+area F Kitchen
+kind 1 block hedge
 kind 5 block floor lamp
-kind b block small table
-kind a sit stool
-kind v block kitchen worktop
-kind s block bookcase
-kind n sit round rug
-kind k sit cat tree
 kind j sit cat bed
-climb b v s
+kind k sit cat tree
+kind i block cardboard box
+kind s block bookcase
+kind o sit armchair
+kind u block kitchen corner counter
+climb i s u
 grid Cat_Cafe 7 7
-F.. F.. Cv1 C.. B.. Ba. Bb.
-F.. Fj. Cv1 C.. B.. B.. B..
-Fj. F.. C.. C.. B.. B.. B..
-A5. A.. A.. A.. A.. A5. A..
-D.. D.. D.. E.. E.. E.. E..
-D.. D.. Dn. E.. E.. E.. E..
-D.. Ds2 Ds2 Ej. Ek3 Ek3 E..
-open Cat_Cafe 3 2 S door
-open Cat_Cafe 3 3 S door
-open Cat_Cafe 3 7 S door closed
+A.. F.. F.. B.. E.. E.. E..
+A.. F.. F.. B.. Eo. E.. E..
+A.. Fu4 Fu4 B.. E.. Es3 Es3
+A.. F.. Fu4 B.. D.. D.. D..
+A.. C.. Cj. B5. Di. D.. Dk2
+A11 C.. C.. B5. D.. D.. Dk2
+A11 C.. Cj. B.. D.. D.. Di.
+open Cat_Cafe 1 3 E door closed
+open Cat_Cafe 1 5 W door
+open Cat_Cafe 4 5 W door
 open Cat_Cafe 5 2 N door
-open Cat_Cafe 5 5 N door
-open Cat_Cafe 4 7 E window
-open Cat_Cafe 1 6 N window
-open Cat_Cafe 1 7 E window
-open Cat_Cafe 1 3 N window
-open Cat_Cafe 6 1 W window
-open Cat_Cafe 7 1 W window
-open Cat_Cafe 5 7 E window
+open Cat_Cafe 1 2 W door closed
 open Cat_Cafe 7 4 S window
-open Cat_Cafe 1 1 W window
-open Cat_Cafe 2 1 W window
-person A Adam m
-person B Bea f
+open Cat_Cafe 7 2 S window
+open Cat_Cafe 7 2 W window
+open Cat_Cafe 6 7 E window
+open Cat_Cafe 7 7 E window
+open Cat_Cafe 1 6 N window
+open Cat_Cafe 2 7 E window
+open Cat_Cafe 1 3 N window
+open Cat_Cafe 4 2 W window
+person A Anna f
+person B Ben m
 person C Cora f
-person D Dan m
-person E Eva f
-person F Finn m
-silent V Viola f
-clue A dir B 1 1
-clue A is line col j
-clue B is row 1
-clue C is areacorner
-clue D is on n
-clue E offset A * -2
-clue E is line row v
-clue F is line col b
-clue F is row 4
-extra A is row 5
-extra B is line col 5
-extra C is col 5
-extra E is row 2
-solution A=1:5:4 B=1:1:1 C=1:3:5 D=1:6:3 E=1:2:2 F=1:4:7 V=1:7:6
+person D Dana f
+person E Eli m
+person F Faye f
+silent V Vlad m
+clue A offset B * 3
+clue A dir D 1 -1
+clue B is row 2
+clue C only beside u
+clue D is on i
+clue E is corner
+clue F is not in C
+clue F is line row 5
+extra A is line row j
+extra B is border
+extra C is col 2
+extra E is line col k
+extra F is line row 1
+solution A=1:7:4 B=1:2:1 C=1:4:2 D=1:5:5 E=1:1:7 F=1:6:6 V=1:3:3
 ''',
   '''
 case book-cat-11-106
 setting catcafe
 area A Garden
 area B Hall
-area C Play Room
+area C Kitchen
 area D Reading Nook
-area E Kitchen
-area F Nap Room
-kind 1 block hedge
-kind n sit round rug
-kind k sit cat tree
-kind j sit cat bed
+area E Nap Room
+area F Cafe Room
+kind w block plant
+kind r block bookshelf
+kind v block kitchen worktop
 kind s block bookcase
-kind u block kitchen corner counter
-climb s u
+kind 5 block floor lamp
+kind j sit cat bed
+kind b block small table
+kind a sit stool
+climb r v s b
 grid Cat_Cafe 7 7
-Fj. F.. F.. F.. D.. Ds3 Ds3
-Fj. F.. F.. F.. D.. D.. D..
-B.. B.. B.. Bn. Bn. B.. B..
-Eu4 Eu4 E.. C.. C.. Cj. C..
-E.. Eu4 E.. C.. Cj. C.. C..
-E.. E.. E.. C.. C.. Ck2 Ck2
-A.. A11 A11 A.. A.. A.. A..
-open Cat_Cafe 2 3 S door
-open Cat_Cafe 2 6 S door closed
-open Cat_Cafe 4 3 N door
-open Cat_Cafe 4 7 N door
-open Cat_Cafe 6 5 S door
-open Cat_Cafe 3 7 E window
-open Cat_Cafe 4 7 E window
-open Cat_Cafe 5 7 E window
-open Cat_Cafe 1 5 N window
-open Cat_Cafe 1 7 N window
+F.. Fa. F.. F.. D.. Ds2 Ds2
+F.. Fb. F.. F.. D.. D.. D5.
+Fb. Fa. F.. F.. D.. D.. D..
+B.. B.. B.. Br. B.. B.. B..
+C.. C.. C.. Cv1 E.. Ej. Ej.
+C.. C.. C.. Cv1 E.. E.. E..
+A.. A.. Aw. A.. A.. Aw. A..
+open Cat_Cafe 3 3 S door
+open Cat_Cafe 3 5 S door
+open Cat_Cafe 5 3 N door
+open Cat_Cafe 5 5 N door
+open Cat_Cafe 6 2 S door
+open Cat_Cafe 4 1 W window
 open Cat_Cafe 5 1 W window
-open Cat_Cafe 6 1 W window
-open Cat_Cafe 1 1 W window
-open Cat_Cafe 1 4 N window
-person A Adam m
-person B Ben m
+open Cat_Cafe 6 1 S window
+open Cat_Cafe 1 6 N window
+open Cat_Cafe 2 7 E window
+open Cat_Cafe 5 7 E window
+open Cat_Cafe 6 7 E window
+open Cat_Cafe 1 3 N window
+open Cat_Cafe 2 1 W window
+person A Anna f
+person B Bea f
 person C Cora f
 person D Dana f
 person E Eli m
 person F Faye f
-silent V Vanda f
-clue A is line col s
-clue B is beside u
-clue C dir B 1 1
-clue C is beside j
-clue D is row 3
-clue D is front window
-clue E is line row 1
-clue E is not beside 1
-clue F only on j
-clue F alone
-extra A is front door
-extra A is col 6
-extra B is col 3
-extra C is in C
+silent V Vera f
+clue A is on a
+clue B only beside v
+clue C is row 7
+clue C is front window
+clue D is line col s
+clue E offset A -1 *
+clue E is line col w
+clue F is beside j
+extra D is line row r
 extra E is line col j
-extra F is col 1
-solution A=1:2:6 B=1:4:3 C=1:5:4 D=1:3:7 E=1:7:5 F=1:1:1 V=1:6:2
+extra F is areacorner
+extra F is row 5
+solution A=1:3:2 B=1:6:3 C=1:7:1 D=1:4:7 E=1:2:6 F=1:5:5 V=1:1:4
 ''',
   '''
 case cat-normal-181
 setting home_cat
-area A Garden
-area B Hall
-area C Bedroom
-area D Kitchen
-area E Bathroom
+area A Hall
+area B Bedroom
+area C Kitchen
+area D Bathroom
+area E Living Room
 area F Garage
-kind h block hedge
-kind o block bookcase
+kind w block wardrobe
 kind b sit bed
-kind r sit round rug
-kind c sit stool
-kind k block kitchen worktop
+kind 3 sit cat bed
+kind n block kitchen corner counter
 kind z block bathtub
+kind f sit corner sofa
+kind r sit round rug
 kind a sit car
-climb o k
+climb w n
 grid Home 7 7
-A.. A.. A.. Ah1 Ah1 A.. A..
-E.. E.. Ez5 D.. D.. Dk4 Dk4
-E.. E.. Ez5 D.. D.. D.. D..
-B.. B.. Bo2 Bo2 B.. B.. B..
-F.. Fa6 Cb3 C.. C.. C.. Cc.
-F.. Fa6 Cb3 C.. C.. C.. C..
-F.. F.. C.. Cr. C.. C.. Cr.
-open Home 3 1 S door closed
-open Home 3 5 S door
+Cn3 C.. C.. F.. Fa6 Er. Ef5
+Cn3 Cn3 C.. F.. Fa6 Ef5 Ef5
+C.. C.. C.. F.. F.. E.. E..
+A.. A.. A.. Aw1 Aw1 E.. E..
+B.. B.. Bb2 D.. D.. E.. E..
+B.. B.. Bb2 D.. Dz4 E.. E..
+B.. B3. B.. D.. Dz4 E.. E..
+open Home 3 2 S door
 open Home 5 1 N door closed
-open Home 5 5 N door
-open Home 2 1 N door
+open Home 1 4 W door closed
+open Home 7 4 W door
+open Home 3 6 W door
 open Home 4 1 W window
+open Home 7 1 S window
+open Home 7 1 W window
+open Home 1 2 N window
+open Home 2 1 W window
+open Home 7 4 S window
+open Home 2 7 E window
 open Home 5 7 E window
 open Home 7 6 S window
-open Home 2 6 N window
-open Home 2 7 N window
-open Home 2 1 W window
-open Home 3 1 W window
-open Home 7 1 S window
-open Home 7 2 S window
+open Home 1 4 N window
 person A Anna f
 person B Bea f
 person C Cora f
-person D Dan m
+person D Dana f
 person E Eva f
-person F Finn m
+person F Faye f
 silent V Vicky f
-clue A is in F
-clue B offset F * -2
-clue C is beside k
-clue C is not border
-clue D is beside o
-clue E offset D * 2
-clue E only on r
-clue F is front door
-extra A is col 1
-extra B only beside h
-extra F is row 5
-solution A=1:6:1 B=1:1:3 C=1:3:6 D=1:4:2 E=1:7:4 F=1:5:5 V=1:2:7
+clue A dir C -1 -1
+clue A is front window
+clue B offset E * 2
+clue B is row 5
+clue C is line col r
+clue D only on n
+clue E is on a
+clue F is line row b
+extra A is line col n
+extra B is line col f
+extra C is line row z
+extra D is row 2
+extra F only beside z
+solution A=1:4:1 B=1:5:7 C=1:7:6 D=1:2:2 E=1:1:5 F=1:6:4 V=1:3:3
 ''',
   '''
 case cat-normal-182
@@ -24350,58 +24330,56 @@ solution A=1:1:6 B=1:4:2 C=1:7:7 D=1:3:5 E=1:2:4 F=1:5:3 V=1:6:1
 case book-cat-12-113
 setting rooftops
 area A Alley
-area B Back Yard
-area C Roofs
-area D Bakery
-area E Balcony
-area F Attic
+area B Roofs
+area C Attic
+area D Back Yard
+area E Bakery
+area F Balcony
+kind g block planter
 kind j block crate
-kind z block hedge
 kind a block chimney
-kind b block plant
+kind o sit window seat
+kind p block bin
 kind w block till counter
-kind u block bread rack
+kind t sit stool
 kind f block bicycle
-kind k block cardboard box
-climb j w k
+climb j w
 grid Rooftops 7 7
-D.. Du. D.. C.. C.. C.. Cb.
-F.. D.. Dw2 Dw2 C.. C.. C..
-F.. D.. D.. D.. C.. Ca. C..
-Fk. Fk. D.. D.. C.. C.. Cb.
-F.. F.. D.. D.. B.. B.. Ca.
-F.. Aj. A.. A.. Bz1 E.. E..
-A.. A.. A.. B.. Bz1 E.. Ef.
-open Rooftops 1 2 N window
-open Rooftops 1 3 N window
-open Rooftops 1 3 E window
-open Rooftops 4 1 W window
-open Rooftops 6 1 E window
-person A Adam m
-person B Ben m
-person C Cora f
-person D Dana f
-person E Eva f
+Co2 Ff. F.. A.. A.. A.. Aj.
+Co2 F.. F.. D.. A.. A.. Aj.
+C.. C.. C.. Dp. A.. A.. A..
+Ba. Ba. E.. E.. A.. Ag1 Ag1
+B.. B.. Ew4 Ew4 E.. Et. Et.
+B.. B.. E.. E.. Ew3 Ew3 E..
+B.. B.. E.. E.. E.. E.. E..
+open Rooftops 1 1 W window
+open Rooftops 2 1 W window
+open Rooftops 3 1 S window
+open Rooftops 3 3 N window
+open Rooftops 4 4 N window
+open Rooftops 4 4 E window
+open Rooftops 7 5 S window
+person A Anna f
+person B Bea f
+person C Carl m
+person D Dan m
+person E Eli m
 person F Finn m
-silent V Vince m
-clue A dir E -1 1
-clue B is not on j
-clue C offset F * 2
-clue C is row 4
-clue D is line row f
-clue E only beside w
-clue F is line row w
-clue F with B
-extra A is line col z
-extra A is in C
-extra B only beside k
-extra B is line col j
-extra C is in D
-extra D is areacorner
-extra E is line col w
-extra E is not border
-extra F is border
-solution A=1:1:5 B=1:5:2 C=1:4:3 D=1:7:6 E=1:3:4 F=1:2:1 V=1:6:7
+silent V Viola f
+clue A offset C * 1
+clue A is beside f
+clue B is line row t
+clue C is not in C
+clue D is in D
+clue E is line col j
+clue F is line col w
+clue F is in E
+extra B is in B
+extra C is line col a
+extra C is not border
+extra E is line col t
+extra F is line col g
+solution A=1:1:3 B=1:5:1 C=1:6:2 D=1:2:4 E=1:3:7 F=1:7:6 V=1:4:5
 ''',
   '''
 case cat-normal-186
@@ -24570,57 +24548,55 @@ solution A=1:3:4 B=1:1:5 C=1:5:2 D=1:7:7 E=1:4:1 F=1:2:6 V=1:6:3
 case book-cat-12-114
 setting rooftops
 area A Balcony
-area B Roofs
-area C Back Yard
-area D Alley
-area E Bakery
-area F Attic
-kind f block bicycle
+area B Alley
+area C Roofs
+area D Bakery
+area E Attic
+area F Back Yard
+kind b block plant
+kind p block bin
+kind g block planter
 kind a block chimney
-kind c block skylight
-kind j block crate
 kind y block kitchen corner counter
 kind t sit stool
-kind 0 block candle
-climb j y
+kind j block crate
+climb y j
 grid Rooftops 7 7
-C.. Cj. E.. A.. A.. F0. F..
-C.. C.. E.. A.. Af. Af. A..
-B.. B.. E.. A.. A.. A.. D..
-B.. B.. E.. Et. A.. Dj. D..
-Ba. B.. E.. E.. E.. E.. Ey2
-Bc1 B.. E.. E.. E.. Ey2 Ey2
-Bc1 B.. Ba. Et. E.. E.. E..
-open Rooftops 1 3 N window
-open Rooftops 4 3 W window
-open Rooftops 6 7 E window
-open Rooftops 1 6 W window
-open Rooftops 1 7 N window
-open Rooftops 1 2 E door closed
-open Rooftops 3 4 W door closed
-open Rooftops 7 3 E door closed
-person A Anna f
+B.. C.. C.. C.. C.. C.. Ca.
+B.. B.. C.. E.. Ej. E.. C..
+B.. B.. B.. Fj. Ab. A.. Ca.
+B.. B.. B.. F.. F.. D.. Dy2
+B.. B.. B.. D.. D.. Dy2 Dy2
+B.. B.. Bp. D.. D.. D.. D..
+Bg1 Bg1 Bp. D.. D.. Dt. D..
+open Rooftops 4 6 W window
+open Rooftops 4 7 N window
+open Rooftops 4 7 E window
+open Rooftops 2 5 N window
+open Rooftops 2 5 S window
+open Rooftops 2 3 E door
+open Rooftops 5 3 E door closed
+person A Adam m
 person B Ben m
-person C Carl m
-person D Dana f
+person C Cora f
+person D Dan m
 person E Eva f
 person F Finn m
-silent V Viola f
-clue A dir D 1 0
-clue B is line row 0
-clue C offset F * -2
-clue C is row 6
-clue D is front door
-clue E with A
-clue E is beside c
-clue F is line row a
-extra A is line row t
-extra A is line row j
-extra B is in A
-extra C is line row y
-extra D is row 3
-extra F is col 6
-solution A=1:4:1 B=1:1:5 C=1:6:4 D=1:3:3 E=1:7:2 F=1:5:6 V=1:2:7
+silent V Vanda f
+clue A is in D
+clue A is areacorner
+clue B is front door
+clue C only beside t
+clue D is beside b
+clue E alone
+clue F is on y
+extra A is line row y
+extra B is col 3
+extra C is border
+extra E is line col g
+extra E is line row p
+extra F is line col a
+solution A=1:5:4 B=1:2:3 C=1:7:5 D=1:3:6 E=1:6:1 F=1:4:7 V=1:1:2
 ''',
   '''
 case cat-normal-190
@@ -24628,289 +24604,288 @@ setting flats
 area A Courtyard
 area B Roof Terrace
 area C Stairwell
-area D Bedroom
-area E Laundry
-area F Cellar
-kind 4 block planter
-kind c sit stool
-kind p block plant
+area D Basement
+area E Living Room
+area F Bedroom
+kind a sit tree
+kind u sit sunbed
+kind Z block floor lamp
+kind z block wardrobe
+kind X block candle
+kind s sit two-seat sofa
+kind r sit round rug
 kind e sit bed
-kind w block washer
-kind l sit barrel
-kind h block shelf
-climb w h
+kind p block plant
+climb z
 grid Apartment_Building 7 7
-A.. F.. Fl. Cp. D.. D.. D..
-A41 F.. Fh. Cp. D.. D.. Dc.
-A41 F.. F.. C.. D.. D.. D..
-A.. F.. F.. C.. D.. D.. D..
-B.. F.. Fh. C.. De2 D.. D..
-Bc. F.. F.. C.. De2 D.. Dc.
-B.. Fl. F.. C.. E.. Ew. E..
-open Apartment_Building 6 3 E door closed
-open Apartment_Building 3 5 W door closed
-open Apartment_Building 7 5 W door closed
-open Apartment_Building 1 2 W door
-open Apartment_Building 7 4 S window
-open Apartment_Building 1 6 N window
-open Apartment_Building 1 7 N window
-open Apartment_Building 4 7 E window
+A.. A.. Aa. A.. Bu. B.. B..
+D.. D.. E.. E.. E.. F.. F..
+D.. Dz1 E.. E.. E.. Fe3 F..
+D.. Dz1 Es2 E.. E.. Fe3 F..
+D.. D.. Es2 Er. E.. F.. F..
+D.. DX. E.. E.. E.. Fp. F..
+C.. CZ. C.. CZ. C.. C.. C..
+open Apartment_Building 6 1 S door closed
+open Apartment_Building 6 3 S door
+open Apartment_Building 6 7 S door
+open Apartment_Building 2 1 N door
+open Apartment_Building 7 1 S window
+open Apartment_Building 7 1 W window
 open Apartment_Building 7 7 S window
-open Apartment_Building 1 3 N window
-open Apartment_Building 3 2 W window
-open Apartment_Building 5 2 W window
-person A Anna f
+open Apartment_Building 3 1 W window
+open Apartment_Building 4 1 W window
+open Apartment_Building 2 3 N window
+open Apartment_Building 2 7 N window
+open Apartment_Building 6 7 E window
+person A Adam m
 person B Ben m
-person C Cora f
-person D Dana f
-person E Eva f
-person F Finn m
-silent V Vanda f
-clue A is col 7
-clue A is line row p
-clue B offset A * -3
-clue B is line row 4
-clue C with F
-clue C is line row e
-clue D is front window
-clue E is on c
-clue F is col 5
-extra B is row 3
-extra C is in D
-extra D is areacorner
-extra D is row 1
-extra E is row 6
-extra F is line col e
-extra F is not border
-solution A=1:2:7 B=1:3:4 C=1:5:6 D=1:1:3 E=1:6:1 F=1:4:5 V=1:7:2
-''',
-  '''
-case cat-normal-191
-setting catcafe
-area A Hall
-area B Kitchen
-area C Nap Room
-area D Reading Nook
-area E Cafe Room
-area F Play Room
-kind x block clothes rack
-kind v block kitchen worktop
-kind j sit cat bed
-kind r block bookshelf
-kind b block small table
-kind a sit stool
-kind k sit cat tree
-kind h block scratching post
-climb v r b
-grid Cat_Cafe 7 7
-E.. E.. Eb. B.. B.. D.. D..
-E.. E.. Ea. B.. B.. Dr. D..
-Ea. E.. E.. Bv2 B.. D.. Dr.
-Eb. E.. E.. Bv2 B.. D.. D..
-A.. A.. A.. A.. Ax1 Ax1 A..
-F.. F.. F.. Fk3 C.. C.. C..
-F.. Fh. F.. Fk3 C.. Cj. C..
-open Cat_Cafe 4 3 S door
-open Cat_Cafe 4 7 S door
-open Cat_Cafe 6 3 N door
-open Cat_Cafe 6 7 N door closed
-open Cat_Cafe 3 5 E door closed
-open Cat_Cafe 5 1 W window
-open Cat_Cafe 1 4 N window
-open Cat_Cafe 7 5 S window
-open Cat_Cafe 7 7 E window
-open Cat_Cafe 1 6 N window
-open Cat_Cafe 1 7 E window
-open Cat_Cafe 1 1 N window
-open Cat_Cafe 2 1 W window
-open Cat_Cafe 6 1 W window
-open Cat_Cafe 7 4 S window
-person A Adam m
-person B Bea f
-person C Cora f
-person D Dana f
-person E Eli m
-person F Finn m
-silent V Viola f
-clue A offset C * 1
-clue A is in C
-clue B only beside x
-clue C is not on v
-clue D is front door
-clue E only on r
-clue E is line col j
-clue F is line col h
-clue F is beside h
-extra A is front window
-extra C is border
-extra C is line col v
-extra D is row 4
-solution A=1:7:5 B=1:5:7 C=1:1:4 D=1:4:3 E=1:2:6 F=1:6:2 V=1:3:1
-''',
-  '''
-case cat-normal-192
-setting rooftops
-area A Attic
-area B Bakery
-area C Back Yard
-area D Balcony
-area E Alley
-area F Roofs
-kind 0 block candle
-kind w block till counter
-kind f block bicycle
-kind b block plant
-kind p block bin
-kind a block chimney
-climb w
-grid Rooftops 7 7
-Ep. E.. B.. Bw1 Bw1 Cf. C..
-A.. E.. E.. B.. C.. C.. C..
-A.. E.. B.. B.. C.. C.. C..
-A0. E.. D.. D.. C.. Cf. C..
-E.. E.. D.. D.. D.. C.. C..
-Ep. E.. D.. D.. Db. Df. C..
-F.. Fa. Df. D.. Db. D.. C..
-open Rooftops 2 1 N window
-open Rooftops 3 1 W window
-open Rooftops 1 3 N window
-open Rooftops 1 5 E window
-open Rooftops 2 4 E window
-person A Adam m
-person B Bea f
 person C Carl m
 person D Dana f
 person E Eli m
 person F Faye f
-silent V Vlad m
-clue A dir E -1 0
-clue A only beside f
-clue B is not beside b
-clue C is line row p
-clue D offset B * -2
-clue E is beside 0
-clue F is on w
-extra A is line col f
-extra B is in C
-extra B is line row f
-extra C only beside p
-extra D is beside b
-extra D is areacorner
-solution A=1:2:6 B=1:7:7 C=1:6:2 D=1:5:5 E=1:3:1 F=1:1:4 V=1:4:3
+silent V Viola f
+clue A is on u
+clue B offset C * -2
+clue C only beside s
+clue D is line row X
+clue E is beside X
+clue F with D
+extra B only beside Z
+extra B is front door
+extra C is line row z
+extra D is border
+extra F is row 4
+extra F is line row s
+solution A=1:1:5 B=1:7:1 C=1:3:3 D=1:6:7 E=1:5:2 F=1:4:6 V=1:2:4
+''',
+  '''
+case cat-normal-191
+setting catcafe
+area A Garden
+area B Hall
+area C Play Room
+area D Nap Room
+area E Reading Nook
+area F Cafe Room
+kind w block plant
+kind 5 block floor lamp
+kind k sit cat tree
+kind j sit cat bed
+kind s block bookcase
+kind d block till counter
+kind a sit stool
+climb s d
+grid Cat_Cafe 7 7
+Aw. Aw. A.. A.. A.. A.. A..
+E.. E.. Fd3 Fd3 F.. D.. D..
+E.. E.. F.. F.. Fa. D.. D..
+E.. E5. F.. F.. F.. Dj. D..
+Es2 Es2 B.. B.. B.. B5. B..
+E.. E.. C.. C.. Ck1 Ck1 C..
+E.. E.. C.. C.. C.. C.. C..
+open Cat_Cafe 4 4 S door
+open Cat_Cafe 4 7 S door
+open Cat_Cafe 6 3 N door
+open Cat_Cafe 3 2 E door
+open Cat_Cafe 2 6 N door closed
+open Cat_Cafe 5 7 E window
+open Cat_Cafe 7 3 S window
+open Cat_Cafe 7 6 S window
+open Cat_Cafe 2 7 N window
+open Cat_Cafe 3 7 E window
+open Cat_Cafe 2 1 W window
+open Cat_Cafe 4 1 W window
+open Cat_Cafe 6 1 W window
+open Cat_Cafe 2 3 N window
+person A Anna f
+person B Bea f
+person C Carl m
+person D Dan m
+person E Eli m
+person F Faye f
+silent V Viola f
+clue A is in B
+clue B offset F * -2
+clue B is line col k
+clue C is on k
+clue D is front door
+clue D is line row j
+clue E dir D 1 -1
+clue E is col 2
+clue F is row 2
+extra A is line col d
+extra B is line col a
+extra E is line col s
+extra F is border
+solution A=1:5:3 B=1:1:5 C=1:6:6 D=1:4:4 E=1:7:2 F=1:2:7 V=1:3:1
+''',
+  '''
+case cat-normal-192
+setting rooftops
+area A Back Yard
+area B Alley
+area C Balcony
+area D Bakery
+area E Attic
+area F Roofs
+kind d block washing line
+kind p block bin
+kind h sit long bench
+kind b block plant
+kind f block bicycle
+kind w block till counter
+kind m block bookcase
+kind a block chimney
+climb w m
+grid Rooftops 7 7
+E.. Em4 Em4 C.. C.. Cf. Ch2
+E.. E.. A.. A.. A.. A.. Ch2
+E.. E.. A.. A.. A.. C.. Ch2
+F.. Ad1 Ad1 Ad1 C.. C.. C..
+Fa. F.. F.. C.. C.. C.. Cb.
+F.. F.. F.. D.. C.. C.. C..
+B.. Bp. Fa. D.. Dw3 Dw3 D..
+open Rooftops 6 4 N window
+open Rooftops 7 4 S window
+open Rooftops 7 7 S window
+open Rooftops 1 1 N window
+open Rooftops 1 3 S window
+open Rooftops 3 1 S window
+person A Adam m
+person B Bea f
+person C Carl m
+person D Dan m
+person E Eva f
+person F Finn m
+silent V Victor m
+clue A is on m
+clue B only beside w
+clue C dir D 0 1
+clue D is col 5
+clue D is not in C
+clue E is not beside h
+clue E alone
+clue F is beside a
+clue F is row 5
+extra C is line row h
+extra C is not border
+extra D is in A
+extra E is line col h
+solution A=1:1:3 B=1:7:4 C=1:2:6 D=1:3:5 E=1:6:7 F=1:5:2 V=1:4:1
 ''',
   '''
 case cat-normal-193
 setting home_cat
 area A Garden
 area B Hall
-area C Kitchen
+area C Bedroom
 area D Living Room
 area E Bathroom
-area F Bedroom
-kind e sit tree
-kind r sit round rug
-kind k block kitchen worktop
-kind f sit corner sofa
-kind z block bathtub
+area F Garage
+kind h block hedge
+kind w block wardrobe
 kind b sit bed
-kind 3 sit cat bed
-climb k
+kind f sit corner sofa
+kind r sit round rug
+kind z block bathtub
+kind a sit car
+climb w
 grid Home 7 7
-D.. D.. D.. D.. Dr. Df2 A..
-D.. D.. D.. D.. Df2 Df2 A..
-F.. F.. B.. Ez3 E.. E.. Ae.
-Fb4 F.. Br. Ez3 E.. E.. A..
-Fb4 F.. B.. C.. C.. Ck1 A..
-F.. F.. B.. C.. C.. Ck1 Ae.
-F.. F3. Br. C.. C.. C.. A..
-open Home 2 3 S door
-open Home 3 2 E door
-open Home 5 4 W door
-open Home 4 5 S door
-open Home 4 6 E door
-open Home 7 3 S window
-open Home 7 4 S window
+A.. C.. Cb3 B.. D.. D.. D..
+A.. C.. Cb3 Bw2 D.. D.. D..
+Ah1 C.. C.. Bw2 D.. D.. Dr.
+Ah1 C.. C.. B.. D.. Df4 Df4
+A.. E.. E.. B.. D.. D.. Df4
+A.. Ez5 E.. B.. F.. F.. F..
+A.. Ez5 E.. B.. F.. Fa6 Fa6
+open Home 4 3 E door closed
+open Home 5 5 W door
+open Home 7 3 E door closed
+open Home 6 5 W door
+open Home 1 2 W door
+open Home 1 4 N window
+open Home 2 2 W window
+open Home 4 2 W window
+open Home 1 6 N window
+open Home 4 7 E window
+open Home 5 2 W window
+open Home 6 2 W window
 open Home 7 5 S window
-open Home 1 1 W window
-open Home 1 3 N window
-open Home 1 6 E window
-open Home 3 6 E window
-open Home 3 1 W window
-open Home 7 1 W window
+open Home 7 7 E window
 person A Adam m
 person B Ben m
-person C Carl m
-person D Dan m
+person C Cora f
+person D Dana f
 person E Eva f
 person F Finn m
-silent V Viola f
-clue A dir B 0 -1
-clue B dir A -1 1
-clue B is line row k
-clue C is in B
-clue D is row 7
-clue D is line col b
-clue E only on e
-clue F is beside f
-clue F is row 1
-extra A is line col 3
-extra B is row 5
-extra C is line row z
-solution A=1:6:2 B=1:5:4 C=1:4:3 D=1:7:1 E=1:3:7 F=1:1:5 V=1:2:6
+silent V Vanda f
+clue A is beside w
+clue B offset D * -1
+clue B is front door
+clue C is line row a
+clue D is in F
+clue E is line row h
+clue E is not in C
+clue F is col 3
+clue F is border
+extra B is col 5
+extra D is beside a
+extra D is line col f
+extra E is in D
+solution A=1:4:4 B=1:5:5 C=1:7:1 D=1:6:6 E=1:3:7 F=1:1:3 V=1:2:2
 ''',
   '''
 case book-cat-12-115
 setting rooftops
-area A Roofs
+area A Alley
 area B Bakery
-area C Balcony
-area D Alley
-area E Back Yard
-area F Attic
-kind a block chimney
+area C Attic
+area D Balcony
+area E Roofs
+area F Back Yard
+kind e sit steps
 kind w block till counter
-kind f block bicycle
-kind q sit barrel
-kind d block washing line
 kind 0 block candle
-kind o sit window seat
-climb w
+kind b block plant
+kind a block chimney
+kind j block crate
+climb w j
 grid Rooftops 7 7
-E.. E.. E.. E.. E.. F.. F0.
-E.. E.. E.. E.. E.. F0. F..
-Dq. Ed2 Ed2 Ed2 C.. C.. Fo3
-D.. D.. Ef. Cf. C.. C.. Fo3
-A.. Aa. E.. Ef. Cf. C.. F..
-A.. B.. Bw1 Bw1 B.. F.. F..
-B.. B.. B.. B.. F.. F.. F..
-open Rooftops 3 7 W window
-open Rooftops 4 7 W window
-open Rooftops 6 2 W window
-open Rooftops 6 5 N window
-open Rooftops 7 1 N window
-open Rooftops 4 7 E window
-open Rooftops 7 5 S window
-open Rooftops 1 5 E door
+B.. B.. B.. B.. D.. D.. D..
+Bw2 Bw2 B.. B.. D.. De3 D..
+B.. E.. Ea. F.. F.. De3 D..
+C0. C.. E.. F.. F.. De3 D..
+A.. A.. E.. Ea. Fj. D.. D..
+A.. A.. E.. E.. F.. D.. D..
+A.. Ae1 Ae1 Ae1 A.. Db. D..
+open Rooftops 1 3 N window
+open Rooftops 1 4 N window
+open Rooftops 2 1 W window
+open Rooftops 4 1 W window
+open Rooftops 4 2 N window
 person A Adam m
-person B Ben m
-person C Carl m
+person B Bea f
+person C Cora f
 person D Dana f
 person E Eli m
 person F Faye f
-silent V Vera f
-clue A offset B * -2
-clue B is front door
-clue C is beside q
-clue D only on o
-clue E is in E
-clue E is not beside f
-clue F is not in F
-clue F is col 5
-extra A is line col d
-extra A is border
-extra E is line col a
-extra F is not border
-solution A=1:7:4 B=1:1:6 C=1:4:1 D=1:3:7 E=1:2:2 F=1:6:5 V=1:5:3
+silent V Viola f
+clue A is in F
+clue B is in C
+clue C dir E 0 1
+clue C is front window
+clue D is not border
+clue D is not beside w
+clue E is line row a
+clue F dir D 1 1
+clue F only on e
+extra A is areacorner
+extra A is col 5
+extra C is line col a
+extra D is in B
+extra E is line col 0
+extra F is line col b
+solution A=1:6:5 B=1:4:2 C=1:1:3 D=1:2:4 E=1:5:1 F=1:3:6 V=1:7:7
 ''',
   '''
 case cat-normal-195
@@ -25093,61 +25068,58 @@ solution A=1:2:4 B=1:3:6 C=1:4:3 D=1:5:1 E=1:1:5 F=1:7:7 V=1:6:2
   '''
 case book-cat-12-116
 setting rooftops
-area A Bakery
-area B Attic
-area C Roofs
-area D Alley
-area E Back Yard
-area F Balcony
-kind w block till counter
-kind t sit stool
-kind 0 block candle
-kind i block trunk
-kind a block chimney
-kind c block skylight
-kind g block planter
+area A Alley
+area B Back Yard
+area C Bakery
+area D Attic
+area E Balcony
+area F Roofs
 kind p block bin
-climb w i
+kind r sit fence
+kind w block till counter
+kind v sit basket
+kind o sit window seat
+kind f block bicycle
+kind a block chimney
+climb w
 grid Rooftops 7 7
-E.. Ep. E.. Bi. B.. C.. F..
-B.. B0. B.. B.. B.. C.. F..
-B.. B0. B.. C.. Ca. C.. Fg4
-A.. At. Cc2 Cc2 C.. F.. Fg4
-A.. A.. A.. C.. D.. F.. F..
-Aw1 Aw1 A.. A.. D.. Dg3 Dg3
-A.. A.. A.. D.. D.. D.. D..
-open Rooftops 4 2 E window
-open Rooftops 6 4 E window
+E.. Ef. E.. C.. C.. Cw2 Cw2
+B.. E.. E.. C.. Cv. C.. C..
+Br1 Br1 Br1 F.. F.. F.. C..
+B.. B.. B.. B.. F.. F.. Fa.
+D.. D.. A.. B.. F.. F.. F..
+Do3 D.. Ap. F.. F.. F.. F..
+Do3 D.. D.. F.. F.. Fa. F..
+open Rooftops 6 1 W window
+open Rooftops 7 1 W window
+open Rooftops 1 4 N window
+open Rooftops 1 6 N window
+open Rooftops 3 7 E window
+open Rooftops 5 1 W window
 open Rooftops 7 3 S window
-open Rooftops 1 5 E window
-open Rooftops 2 2 N window
-open Rooftops 3 1 W window
-open Rooftops 2 1 N door closed
-open Rooftops 2 4 S door
-open Rooftops 5 3 N door closed
+open Rooftops 1 4 W door closed
+open Rooftops 2 6 S door
+open Rooftops 4 1 S door closed
+open Rooftops 7 3 E door closed
 person A Adam m
 person B Ben m
-person C Carl m
+person C Cora f
 person D Dana f
 person E Eli m
-person F Finn m
-silent V Vince m
+person F Faye f
+silent V Vlad m
 clue A is front door
-clue B is line col g
-clue C is beside i
-clue D dir C -1 0
-clue E is corner
-clue E with F
-clue F dir D 0 1
-extra A is line col c
-extra A is areacorner
-extra B is line row 0
-extra B is in C
-extra D is beside p
-extra E is col 7
-extra F is beside g
-extra F is line row g
-solution A=1:5:3 B=1:3:6 C=1:2:4 D=1:1:1 E=1:7:7 F=1:6:5 V=1:4:2
+clue B is beside p
+clue C only on w
+clue D alone
+clue E is beside w
+clue E is col 7
+clue F is line row p
+clue F is areacorner
+extra A is col 1
+extra D is beside o
+extra D is line row o
+solution A=1:4:1 B=1:5:3 C=1:1:6 D=1:7:2 E=1:2:7 F=1:6:4 V=1:3:5
 ''',
   '''
 case cat-normal-199
@@ -25790,66 +25762,67 @@ solution A=1:7:6 B=1:4:7 C=1:2:1 D=1:3:5 E=1:6:4 F=1:5:2 V=1:1:3
   '''
 case cat-hard-010
 setting flats
-area A Courtyard
-area B Roof Terrace
-area C Stairwell
-area D Cellar
+area A Roof Terrace
+area B Stairwell
+area C Laundry
+area D Wine Cellar
 area E Living Room
-area F Laundry
-kind b block bicycle
-kind c sit stool
-kind p block plant
-kind z block wardrobe
-kind d block crate
-kind s sit two-seat sofa
-kind r sit round rug
-kind t block small table
+area F Bedroom
+kind 4 block planter
+kind Z block floor lamp
 kind w block washer
-climb z d t w
+kind W block wine rack
+kind h block shelf
+kind o sit corner sofa
+kind r sit round rug
+kind e sit bed
+climb w h
 grid Apartment_Building 7 7
-E.. E.. E.. Cp. Dd. D.. Ab.
-E.. E.. E.. C.. D.. D.. A..
-Et. Er. Es2 C.. D.. D.. A..
-E.. E.. Es2 Cp. D.. D.. A..
-E.. Et. E.. C.. D.. D.. B..
-E.. E.. E.. C.. Dz1 D.. B..
-F.. F.. Fw. C.. Dz1 D.. Bc.
-open Apartment_Building 5 3 E door closed
-open Apartment_Building 3 5 W door closed
-open Apartment_Building 7 1 N door closed
-open Apartment_Building 2 6 E door
-open Apartment_Building 7 4 S window
-open Apartment_Building 1 5 N window
-open Apartment_Building 4 6 E window
-open Apartment_Building 7 6 S window
-open Apartment_Building 1 2 N window
-open Apartment_Building 3 1 W window
-open Apartment_Building 5 1 W window
-open Apartment_Building 7 2 S window
-person A Anna f hat
-person B Ben m
-person C Cora f hat
-person D Dan m hat,glasses
-person E Eva f
-person F Finn m
-silent V Val m
-clue A is line col w
-clue B only beside d
-clue B is not areacorner
-clue C dir F 1 -1
-clue C is in C
-clue D dir A 1 1
-clue D is row 4
-clue E is in A|F
-clue F is in B|C
-clue * count 0 on s
-clue * count 0 on t
-extra A is areacorner
-extra C is line row z
-extra D is in B|D
-extra E is line row w
-extra F is line col c
-solution A=1:1:3 B=1:2:5 C=1:6:4 D=1:4:6 E=1:7:1 F=1:5:7 V=1:3:2
+Eo2 Eo2 E.. E.. F.. F.. F..
+Eo2 Er. E.. E.. Fe3 F.. F..
+E.. E.. E.. E.. Fe3 F.. F..
+B.. BZ. B.. B.. B.. BZ. B..
+DW. D.. Dh. DW. D.. C.. C..
+D.. D.. D.. D.. D.. C.. Cw.
+A41 A41 A.. A.. A.. A.. A..
+open Apartment_Building 3 1 S door
+open Apartment_Building 3 7 S door closed
+open Apartment_Building 5 5 N door closed
+open Apartment_Building 5 7 N door
+open Apartment_Building 6 5 S door
+open Apartment_Building 4 1 W window
+open Apartment_Building 5 7 E window
+open Apartment_Building 6 1 W window
+open Apartment_Building 6 2 S window
+open Apartment_Building 1 1 N window
+open Apartment_Building 1 3 N window
+open Apartment_Building 1 7 N window
+open Apartment_Building 2 7 E window
+person A Adam m hat
+person B Ben m glasses
+person C Cora f glasses
+person D Dana f hat
+person E Eva f glasses,scarf
+person F Faye f
+silent V Viola f
+clue A is not areacorner
+clue B dir C -1 0
+clue C others hat 1
+clue D offset B 3 -2
+clue E is line col Z
+clue E only beside r
+clue E alone
+clue F is in B|D
+clue * group glasses not border
+extra A is in A
+extra B is on e
+extra C is in A|D
+extra C is in D|F
+extra D is in C|D
+extra D is in D|E
+extra F is front window
+extra F is areacorner
+solution A=1:7:6 B=1:2:5 C=1:6:4 D=1:5:3 E=1:3:2 F=1:4:1 V=1:1:7
 ''',
   '''
 case cat-hard-011
@@ -25918,57 +25891,56 @@ solution A=1:4:3 B=1:7:7 C=1:6:1 D=1:5:2 E=1:1:4 F=1:3:6 V=1:2:5
   '''
 case cat-hard-012
 setting rooftops
-area A Back Yard
-area B Attic
-area C Roofs
+area A Balcony
+area B Roofs
+area C Back Yard
 area D Alley
-area E Balcony
+area E Attic
 area F Bakery
-kind j block crate
-kind o sit window seat
-kind a block chimney
 kind b block plant
-kind y block kitchen corner counter
-kind u block bread rack
-climb j y
+kind f block bicycle
+kind a block chimney
+kind z block hedge
+kind g block planter
+kind 0 block candle
+kind w block till counter
+climb w
 grid Rooftops 7 7
-Aj. A.. C.. C.. C.. F.. F..
-A.. A.. C.. Ca. C.. F.. Fy2
-D.. Dj. Bo1 Bo1 C.. Fy2 Fy2
-D.. D.. B.. B.. B.. F.. Fu.
-D.. E.. B.. Bj. B.. F.. F..
-Eb. E.. B.. B.. F.. F.. F..
-E.. E.. E.. E.. Eb. F.. F..
-open Rooftops 3 3 N window
-open Rooftops 3 4 N window
-open Rooftops 4 5 N window
-open Rooftops 6 3 W window
+A.. A.. C.. C.. C.. Fw3 Fw3
+A.. A.. Cz1 Cz1 C.. F.. F..
+A.. Af. Ab. Cz1 C.. F.. E..
+A.. Af. A.. C.. C.. E.. E..
+A.. A.. D.. D.. Dg2 E.. E0.
+A.. A.. D.. D.. Dg2 D.. D..
+A.. Ab. D.. D.. B.. B.. Ba.
+open Rooftops 4 6 W window
+open Rooftops 5 7 E window
+open Rooftops 1 7 N window
 open Rooftops 2 6 W window
-open Rooftops 3 7 E window
-open Rooftops 4 7 E window
-person A Adam m glasses,scarf
-person B Ben m hat,glasses,scarf
-person C Carl m
-person D Dana f
-person E Eli m scarf
-person F Finn m
+person A Adam m glasses
+person B Bea f hat
+person C Cora f scarf
+person D Dan m
+person E Eva f hat,glasses,scarf
+person F Faye f
 silent V Vanda f
-clue A only beside a
-clue A is line col b
-clue B offset A -1 *
-clue B is beside y
-clue C is in B|C
-clue C others scarf 1
-clue C is line row j
-clue D is col 2
-clue E is not border
-clue F is line row b
-clue F alone
-clue * count 1 on y
-extra D is beside j
-extra E is line col a
-extra F is areacorner
-solution A=1:2:5 B=1:1:7 C=1:5:3 D=1:4:2 E=1:6:4 F=1:7:1 V=1:3:6
+clue A dir C -1 -1
+clue B is in B|F
+clue C alonewith A D
+clue D is line row g
+clue E is corner
+clue F dir E 0 -1
+clue * group m beside f
+extra A is in A|D
+extra A is in A|C
+extra B is in B|C
+extra C is beside f
+extra C is line col b
+extra D is line col f
+extra E is row 1
+extra F is line col z
+extra F is row 6
+solution A=1:3:1 B=1:7:5 C=1:4:3 D=1:5:2 E=1:1:7 F=1:6:4 V=1:2:6
 ''',
   '''
 case cat-hard-013
@@ -26636,59 +26608,60 @@ solution A=1:7:4 B=1:4:1 C=1:2:2 D=1:5:5 E=1:3:3 F=1:6:7 V=1:1:6
   '''
 case cat-hard-024
 setting rooftops
-area A Back Yard
-area B Bakery
-area C Alley
-area D Attic
-area E Roofs
-area F Balcony
-kind f block bicycle
-kind w block till counter
-kind k block cardboard box
-kind p block bin
-kind r sit fence
-kind i block trunk
-kind m block bookcase
+area A Roofs
+area B Alley
+area C Back Yard
+area D Bakery
+area E Balcony
+area F Attic
 kind a block chimney
-climb w k i m
+kind g block planter
+kind j block crate
+kind y block kitchen corner counter
+kind f block bicycle
+kind k block cardboard box
+climb j y k
 grid Rooftops 7 7
-Ea. E.. Ck. C.. F.. F.. F..
-Cr2 Cr2 Cr2 C.. F.. F.. Ff.
-C.. C.. C.. F.. F.. F.. F..
-Ck. C.. C.. D.. F.. F.. Ff.
-C.. C.. C.. D.. Bw1 Bw1 B..
-Cp. D.. D.. Di. B.. Af. A..
-Dm3 Dm3 D.. D.. B.. A.. A..
-open Rooftops 5 6 N window
-open Rooftops 5 7 N window
-open Rooftops 6 5 E window
-open Rooftops 4 4 N window
-open Rooftops 6 2 W window
-open Rooftops 7 4 S window
-person A Adam m
-person B Ben m hat,scarf
+E.. Ef. E.. F.. F.. F.. Fk.
+Eg3 E.. E.. F.. F.. Fk. F..
+Eg3 E.. E.. Aa. F.. D.. D..
+E.. E.. E.. A.. C.. Dy2 D..
+E.. A.. A.. A.. C.. Dy2 Dy2
+A.. A.. A.. Aa. Cj. D.. D..
+B.. B.. B.. B.. Bg1 Bg1 D..
+open Rooftops 4 6 W window
+open Rooftops 5 7 E window
+open Rooftops 6 6 W window
+open Rooftops 1 6 N window
+open Rooftops 1 7 N window
+open Rooftops 1 7 E window
+open Rooftops 1 3 E door closed
+open Rooftops 3 6 W door
+open Rooftops 7 6 N door
+person A Adam m hat
+person B Ben m glasses,scarf
 person C Carl m hat
-person D Dan m
-person E Eva f hat
-person F Finn m
-silent V Viola f
-clue A is line row k
-clue B is beside f
-clue C is line col m
-clue D is col 1
-clue E is in A
-clue F alonewith A C
-clue F is line col i
-extra A is in A|C
-extra A is not border
-extra B is in F
-extra B is line row f
-extra C is in B|C
-extra C is line col r
-extra D is areacorner
-extra E is col 7
-extra F is in C|D
-solution A=1:4:3 B=1:2:6 C=1:5:2 D=1:7:1 E=1:6:7 F=1:1:4 V=1:3:5
+person D Dana f hat
+person E Eli m hat
+person F Finn m glasses,scarf
+silent V Vince m
+clue A is on j
+clue B dir C 0 1
+clue B is in B|E
+clue C is not front door
+clue D dir C 1 0
+clue E is col 4
+clue E is line row g
+clue F alonewith C
+clue * count 0 on y
+extra B is in B
+extra C is in C|E
+extra C is line col f
+extra D is in D|E
+extra D is in A|D
+extra F is border
+extra F is in A|E
+solution A=1:6:5 B=1:7:3 C=1:3:2 D=1:4:7 E=1:2:4 F=1:5:1 V=1:1:6
 ''',
   '''
 case cat-hard-025
@@ -27224,62 +27197,61 @@ solution A=1:3:4 B=1:6:1 C=1:7:3 D=1:1:2 E=1:5:5 F=1:2:7 V=1:4:6
   '''
 case cat-hard-034
 setting flats
-area A Courtyard
-area B Roof Terrace
+area A Roof Terrace
+area B Courtyard
 area C Stairwell
-area D Cellar
+area D Wine Cellar
 area E Laundry
-area F Living Room
+area F Bedroom
+kind c sit stool
+kind a sit tree
 kind b block bicycle
-kind u sit sunbed
-kind r sit round rug
-kind z block wardrobe
-kind l sit barrel
+kind W block wine rack
+kind g sit long bench
 kind w block washer
-kind o sit corner sofa
-climb z w
+kind e sit bed
+kind p block plant
+climb w
 grid Apartment_Building 7 7
-A.. Ab. A.. A.. Bu. B.. B..
-D.. D.. D.. D.. D.. Dz1 D..
-D.. D.. D.. Dl. D.. Dz1 D..
-C.. C.. Cr. C.. C.. Cr. C..
-F.. Fo2 F.. F.. F.. F.. E..
-F.. Fo2 Fo2 F.. F.. F.. E..
-F.. Fr. F.. Fr. F.. F.. Ew.
-open Apartment_Building 3 1 S door closed
-open Apartment_Building 5 4 N door
-open Apartment_Building 5 7 N door closed
-open Apartment_Building 2 3 N door
-open Apartment_Building 4 1 W window
-open Apartment_Building 2 1 W window
-open Apartment_Building 2 4 N window
+Fe2 F.. F.. F.. F.. F.. F..
+Fe2 F.. F.. F.. F.. F.. Fp.
+C.. C.. Cb. C.. C.. C.. C..
+E.. DW. D.. D.. D.. D.. D..
+E.. D.. D.. D.. D.. D.. DW.
+Ew. D.. D.. D.. Dg1 Dg1 Dg1
+A.. Ac. A.. A.. B.. B.. Ba.
+open Apartment_Building 2 2 S door
+open Apartment_Building 4 1 N door
+open Apartment_Building 4 7 N door
+open Apartment_Building 6 3 S door
 open Apartment_Building 3 7 E window
-open Apartment_Building 6 7 E window
-open Apartment_Building 7 1 S window
-open Apartment_Building 7 3 S window
-open Apartment_Building 7 4 S window
-person A Anna f glasses
-person B Bea f hat
-person C Carl m
+open Apartment_Building 5 7 E window
+open Apartment_Building 6 2 S window
+open Apartment_Building 6 7 S window
+open Apartment_Building 4 1 W window
+open Apartment_Building 1 2 N window
+open Apartment_Building 1 4 N window
+open Apartment_Building 1 5 N window
+person A Anna f hat,scarf
+person B Bea f glasses,scarf
+person C Carl m glasses
 person D Dana f hat,scarf
-person E Eli m hat,scarf
-person F Finn m glasses,scarf
-silent V Vlad m
-clue A is in A
-clue B only on o
-clue C dir A 1 -1
-clue C is row 2
-clue D offset F * 1
-clue D is on r
-clue E is col 4
-clue E is front door
-clue F is not in A
-extra A is beside b
-extra B is row 6
-extra C is front window
-extra D is in B|C
-extra F is line row w
-solution A=1:1:3 B=1:6:2 C=1:2:1 D=1:4:6 E=1:5:4 F=1:7:5 V=1:3:7
+person E Eli m hat
+person F Finn m hat,glasses
+silent V Val m
+clue A offset E * -2
+clue A notwith F
+clue A is not border
+clue B only beside e
+clue C offset D * 3
+clue D is front window
+clue E is line row b
+clue E is areacorner
+clue F is on g
+extra C is line row a
+extra C is line row c
+extra D is in C|E
+solution A=1:2:5 B=1:1:2 C=1:7:4 D=1:4:1 E=1:3:7 F=1:6:6 V=1:5:3
 ''',
   '''
 case cat-hard-035
@@ -27351,58 +27323,55 @@ solution A=1:4:5 B=1:1:2 C=1:7:7 D=1:6:4 E=1:3:6 F=1:5:1 V=1:2:3
 case cat-hard-036
 setting rooftops
 area A Alley
-area B Balcony
-area C Back Yard
-area D Bakery
-area E Roofs
-area F Attic
-kind q sit barrel
-kind f block bicycle
-kind p block bin
+area B Back Yard
+area C Bakery
+area D Roofs
+area E Attic
+area F Balcony
+kind j block crate
+kind h sit long bench
 kind w block till counter
 kind v sit basket
+kind u block bread rack
 kind a block chimney
-kind l block wardrobe
-kind k block cardboard box
-kind i block trunk
-climb w l k i
+kind b block plant
+climb j w
 grid Rooftops 7 7
-F.. F.. F.. F.. F.. Ea. E..
-F.. F.. F.. F.. C.. C.. Cp.
-F.. Fi. F.. Fk. F.. F.. F..
-Fi. Fl2 Fl2 Fk. Dv. F.. F..
-Bf. B.. B.. B.. D.. D.. D..
-B.. A.. A.. Aq. Dw1 Dw1 D..
-B.. Bf. A.. D.. D.. D.. D..
-open Rooftops 5 5 W window
-open Rooftops 7 4 S window
-open Rooftops 7 4 W window
-open Rooftops 1 1 W window
-open Rooftops 3 1 W window
-open Rooftops 4 4 S window
-person A Adam m
-person B Ben m
-person C Carl m glasses
+Fb. F.. F.. A.. A.. Aj. A..
+Ej. A.. A.. A.. A.. A.. A..
+E.. A.. Aj. C.. Cw2 Cw2 C..
+D.. D.. C.. C.. C.. C.. C..
+D.. Da. Da. Cu. C.. C.. Cv.
+D.. D.. B.. B.. B.. B.. B..
+D.. D.. B.. Bh1 Bh1 Bh1 B..
+open Rooftops 3 4 W window
+open Rooftops 3 6 N window
+open Rooftops 5 4 S window
+open Rooftops 2 1 N window
+open Rooftops 2 1 E window
+person A Anna f
+person B Ben m glasses
+person C Carl m
 person D Dan m hat,glasses
-person E Eva f hat,scarf
-person F Finn m hat
+person E Eli m hat
+person F Faye f glasses
 silent V Viola f
-clue A is beside k
-clue B is in A|F
-clue B is not areacorner
-clue C dir E 0 -1
-clue D only on v
-clue E is in A
-clue E others m 1
-clue F is line col i
-clue F is border
-extra A is col 4
-extra B is in C|F
-extra C is in A|C
-extra C is in A|E
-extra E is line col l
-extra F is in E|F
-solution A=1:2:4 B=1:3:6 C=1:6:2 D=1:4:5 E=1:7:3 F=1:1:1 V=1:5:7
+clue A dir D 1 0
+clue B offset F 3 2
+clue C is in A
+clue C is line row j
+clue D is front window
+clue E is on h
+clue E is line col j
+clue F is beside b
+clue * count 1 on v
+extra A is in C|D
+extra A is border
+extra B is line col h
+extra B is in C|E
+extra C is row 2
+extra D is line col a
+solution A=1:6:1 B=1:4:4 C=1:2:5 D=1:3:3 E=1:7:6 F=1:1:2 V=1:5:7
 ''',
   '''
 case cat-hard-037
@@ -27941,65 +27910,62 @@ solution A=1:3:7 B=1:7:5 C=1:6:4 D=1:4:6 E=1:2:3 F=1:5:1 V=1:1:2
   '''
 case cat-hard-046
 setting flats
-area A Roof Terrace
-area B Stairwell
-area C Laundry
-area D Living Room
-area E Bedroom
-area F Cellar
-kind u sit sunbed
-kind b block bicycle
-kind w block washer
-kind o sit corner sofa
+area A Courtyard
+area B Roof Terrace
+area C Stairwell
+area D Wine Cellar
+area E Laundry
+area F Bedroom
+kind 6 block hedge
+kind c sit stool
 kind r sit round rug
+kind W block wine rack
+kind 5 sit corner bench
+kind l sit barrel
+kind w block washer
 kind e sit bed
-kind Y block reading lamp
-kind X block candle
 climb w
 grid Apartment_Building 7 7
-A.. A.. A.. A.. A.. A.. Au.
-C.. C.. E.. E.. E.. E.. Ee2
-Cw. C.. EY. E.. E.. E.. Ee2
-B.. B.. B.. Bb. Bb. B.. B..
-F.. F.. F.. Dr. Do1 D.. D..
-FX. FX. F.. D.. Do1 Do1 D..
-F.. F.. F.. D.. D.. D.. D..
-open Apartment_Building 3 2 S door closed
-open Apartment_Building 3 6 S door closed
-open Apartment_Building 5 3 N door
-open Apartment_Building 5 7 N door closed
-open Apartment_Building 2 5 N door
-open Apartment_Building 4 1 W window
-open Apartment_Building 2 2 N window
-open Apartment_Building 5 7 E window
+A61 F.. F.. C.. Ew. E.. E..
+A61 F.. F.. C.. D.. D.. Dl.
+A.. Fe3 F.. C.. D.. D.. D..
+A.. Fe3 F.. Cr. D.. D.. D..
+B.. Fc. F.. C.. D.. D.. DW.
+Bc. Fc. F.. C.. D.. D.. D52
+B.. F.. F.. Cr. DW. D52 D52
+open Apartment_Building 2 3 E door
+open Apartment_Building 2 5 W door closed
+open Apartment_Building 1 6 S door
+open Apartment_Building 7 2 W door closed
+open Apartment_Building 7 4 S window
+open Apartment_Building 4 7 E window
 open Apartment_Building 6 7 E window
-open Apartment_Building 2 4 N window
-open Apartment_Building 3 7 E window
-open Apartment_Building 5 1 W window
-open Apartment_Building 6 1 W window
-person A Anna f hat
-person B Bea f scarf
-person C Cora f
-person D Dana f glasses,scarf
+open Apartment_Building 7 6 S window
+open Apartment_Building 1 7 E window
+open Apartment_Building 1 2 N window
+open Apartment_Building 1 3 N window
+open Apartment_Building 2 2 W window
+person A Adam m hat
+person B Ben m
+person C Cora f hat,glasses
+person D Dan m hat,scarf
 person E Eva f
-person F Faye f glasses,scarf
-silent V Val m
-clue A dir F -1 -1
-clue B is beside u
-clue C is in B|F
-clue D dir F 0 -1
-clue D is front window
-clue E only beside o
-clue E is not areacorner
-clue F is col 3
-extra A is in C|E
+person F Faye f scarf
+silent V Vicky f
+clue A only on c
+clue B dir A -1 0
+clue B is not in E
+clue C is beside e
+clue D is col 5
+clue E is line row 5
+clue F is on r
+clue * count 1 on 5
 extra A is in C|F
-extra C is in A|B
-extra C is front door
-extra D is in B|C
-extra E is not border
-extra F is in D|F
-solution A=1:3:1 B=1:1:6 C=1:4:7 D=1:2:2 E=1:6:4 F=1:7:3 V=1:5:5
+extra B is in D
+extra C is line row e
+extra D is line row 6
+extra E is in A|B
+solution A=1:5:2 B=1:2:6 C=1:3:3 D=1:1:5 E=1:7:1 F=1:4:4 V=1:6:7
 ''',
   '''
 case cat-hard-047
@@ -28135,64 +28101,62 @@ setting home_cat
 area A Garden
 area B Hall
 area C Bathroom
-area D Living Room
-area E Kitchen
-area F Garage
-kind p block plant
-kind r sit round rug
-kind z block bathtub
-kind g sit long sofa
+area D Kitchen
+area E Garage
+area F Living Room
+kind e sit tree
 kind Z block floor lamp
-kind n block kitchen corner counter
+kind z block bathtub
+kind k block kitchen worktop
 kind a sit car
-climb n
+kind f sit corner sofa
+kind r sit round rug
+climb k
 grid Home 7 7
-Ap. A.. Ap. A.. A.. A.. A..
-F.. F.. D.. D.. Dg2 Dg2 Dg2
-F.. F.. D.. D.. D.. Dr. DZ.
-Fa4 Fa4 D.. D.. D.. D.. D..
-B.. Br. B.. B.. Br. B.. B..
-C.. Cz1 Cz1 E.. En3 En3 E..
-C.. C.. C.. E.. E.. En3 E..
-open Home 4 4 S door closed
-open Home 6 1 N door closed
-open Home 6 7 N door closed
+C.. Cz1 B.. E.. Ea3 Ea3 Ae.
+C.. Cz1 BZ. E.. E.. E.. A..
+C.. C.. B.. F.. Fr. F.. A..
+D.. D.. B.. Ff4 Ff4 F.. A..
+D.. D.. B.. Ff4 F.. F.. A..
+Dk2 D.. B.. F.. F.. F.. Ae.
+Dk2 D.. B.. F.. F.. F.. A..
 open Home 3 2 E door closed
-open Home 2 2 N door
-open Home 5 7 E window
-open Home 6 1 W window
-open Home 7 3 S window
-open Home 2 5 N window
-open Home 2 7 E window
-open Home 6 7 E window
-open Home 7 7 E window
+open Home 1 4 W door closed
+open Home 7 4 W door
+open Home 4 2 E door
+open Home 3 6 E door
+open Home 1 3 N window
+open Home 1 2 N window
 open Home 2 1 W window
 open Home 4 1 W window
-person A Anna f
-person B Bea f hat,glasses
-person C Carl m glasses
-person D Dan m
-person E Eli m glasses
-person F Faye f scarf
-silent V Vlad m
-clue A with F
-clue A is on n
-clue B dir C 1 -1
-clue B is in B|E
-clue C dir E -1 0
-clue C is line col p
-clue D only beside p
-clue E is not beside a
-clue F is not border
-clue * count 1 on r
-extra A is col 6
-extra B is in A|B
-extra C is line row Z
-extra E is in E|F
-extra E is in A|F
-extra F is col 5
-extra F is in D|E
-solution A=1:7:6 B=1:5:2 C=1:3:3 D=1:1:4 E=1:4:1 F=1:6:5 V=1:2:7
+open Home 5 1 W window
+open Home 1 4 N window
+open Home 1 6 N window
+open Home 4 6 E window
+open Home 7 6 S window
+person A Adam m hat
+person B Bea f hat
+person C Cora f hat,glasses
+person D Dana f glasses
+person E Eli m glasses,scarf
+person F Faye f
+silent V Vera f
+clue A offset D 3 *
+clue A is in A|C
+clue B is row 5
+clue C is beside r
+clue D dir A -1 0
+clue E is beside a
+clue F is line col Z
+clue * count 1 on k
+clue * count 1 on e
+extra A is in A|B
+extra B is in C|D
+extra C is line col a
+extra D only beside f
+extra E is areacorner
+extra F only beside Z
+solution A=1:6:7 B=1:5:2 C=1:4:5 D=1:3:4 E=1:2:6 F=1:1:3 V=1:7:1
 ''',
   '''
 case cat-hard-050
@@ -28702,69 +28666,72 @@ setting flats
 area A Courtyard
 area B Roof Terrace
 area C Stairwell
-area D Laundry
-area E Bedroom
-area F Cellar
-area G Living Room
-kind n sit garden bench
-kind c sit stool
-kind g sit long bench
+area D Basement
+area E Living Room
+area F Laundry
+area G Bedroom
+kind i block bin
+kind u sit sunbed
+kind j sit steps
+kind z block wardrobe
+kind X block candle
+kind o sit corner sofa
+kind r sit round rug
 kind w block washer
 kind e sit bed
-kind h block shelf
-kind d block crate
-kind q sit long sofa
-kind r sit round rug
-kind k block scratching post
-climb w h d
+kind c sit stool
+climb z w
 grid Apartment_Building 8 8
-F.. F.. F.. Fd. C.. D.. Dw. A..
-F.. F.. F.. Fh. C.. D.. D.. An.
-F.. F.. F.. Fh. Cg1 Ee2 Ee2 A..
-G.. G.. G.. G.. Cg1 E.. E.. A..
-Gr. G.. G.. Gk. Cg1 E.. Ee3 B..
-Gq4 G.. G.. G.. C.. E.. Ee3 B..
-Gq4 G.. Gr. G.. C.. E.. E.. B..
-Gq4 G.. G.. G.. C.. E.. E.. Bc.
-open Apartment_Building 2 6 W door
-open Apartment_Building 8 6 W door
-open Apartment_Building 7 4 E door closed
-open Apartment_Building 3 2 S door
-open Apartment_Building 4 7 E door
-open Apartment_Building 1 5 N window
-open Apartment_Building 1 7 E window
-open Apartment_Building 6 7 E window
-open Apartment_Building 7 7 E window
-open Apartment_Building 1 1 N window
-open Apartment_Building 1 4 N window
+A.. A.. A.. Ai. B.. B.. B.. Bu.
+Fw. F.. D.. DX. D.. D.. D.. D..
+F.. F.. D.. D.. D.. D.. Dz2 Dz2
+C.. C.. C.. C.. C.. Cj1 Cj1 Cj1
+G.. Ge4 Ge4 E.. E.. E.. E.. E..
+G.. G.. G.. Er. Eo3 E.. E.. E..
+G.. G.. G.. Eo3 Eo3 E.. E.. E..
+Gc. G.. G.. E.. E.. E.. E.. E..
+open Apartment_Building 3 1 S door closed
+open Apartment_Building 3 3 S door
+open Apartment_Building 5 1 N door
+open Apartment_Building 5 4 N door closed
+open Apartment_Building 2 6 N door
 open Apartment_Building 4 1 W window
-open Apartment_Building 6 1 W window
+open Apartment_Building 2 7 N window
+open Apartment_Building 2 8 E window
+open Apartment_Building 5 8 E window
+open Apartment_Building 8 5 S window
+open Apartment_Building 8 6 S window
+open Apartment_Building 2 1 W window
+open Apartment_Building 5 1 W window
 open Apartment_Building 8 1 S window
 person A Adam m
-person B Ben m
+person B Ben m glasses
 person C Cora f
-person D Dana f hat,glasses,scarf
-person E Eva f hat,scarf
-person F Finn m
-person G Gus m
-silent V Victor m
-clue A offset E 2 -3
-clue B is line row n
-clue B is line col e
-clue C is beside q
-clue D is line col q
-clue D is not front window
-clue E only on e
-clue F is line row g
-clue F is in B
-clue G is in C|G
-extra A is line col h
-extra A is in A|G
-extra C is not border
-extra D is in F
-extra E is col 7
-extra G only on g
-solution A=1:8:4 B=1:2:6 C=1:7:2 D=1:3:1 E=1:6:7 F=1:5:8 G=1:4:5 V=1:1:3
+person D Dan m glasses
+person E Eli m
+person F Faye f hat
+person G Gus m scarf
+silent V Viola f
+clue A is in F
+clue B is in B|F
+clue C offset F -3 -1
+clue D is on j
+clue E is front window
+clue F is col 8
+clue G is in B|G
+clue * count 1 on r
+extra A is line col e
+extra B is areacorner
+extra B is row 1
+extra C is line col z
+extra C is in A|D
+extra D is not border
+extra E is line col w
+extra E is in F|G
+extra F is in C|E
+extra F is in D|E
+extra G is row 7
+solution A=1:3:2 B=1:1:5 C=1:2:7 D=1:4:6 E=1:8:1 F=1:5:8 G=1:7:3 V=1:6:4
 ''',
   '''
 case cat-hard-059
@@ -28843,65 +28810,66 @@ solution A=1:3:5 B=1:6:8 C=1:7:3 D=1:4:1 E=1:2:6 F=1:1:7 G=1:8:2 V=1:5:4
 case cat-hard-060
 setting rooftops
 area A Balcony
-area B Attic
-area C Back Yard
+area B Roofs
+area C Alley
 area D Bakery
-area E Alley
-area F Roofs
-kind f block bicycle
-kind i block trunk
-kind k block cardboard box
-kind p block bin
-kind w block till counter
+area E Back Yard
+area F Attic
+kind b block plant
 kind a block chimney
-kind e sit steps
-kind c block skylight
-climb i k w
+kind g block planter
+kind q sit barrel
+kind k block cardboard box
+kind w block till counter
+kind t sit stool
+kind u block bread rack
+kind p block bin
+kind j block crate
+kind o sit window seat
+climb k w j
 grid Rooftops 8 8
-A.. D.. Dw1 Dw1 D.. Cp. C.. C..
-Af. F.. D.. D.. D.. C.. Cf. C..
-F.. F.. F.. Fa. Fa. Fe2 C.. C..
-F.. F.. F.. F.. F.. Fe2 C.. C..
-F.. F.. F.. F.. F.. Fe2 Cf. Cp.
-Bk. B.. F.. F.. F.. Fc3 C.. C..
-Bi. B.. B.. B.. B.. Fc3 Ek. E..
-B.. B.. B.. B.. Bi. F.. E.. E..
-open Rooftops 6 1 N window
-open Rooftops 7 4 N window
-open Rooftops 8 2 S window
-open Rooftops 1 2 W window
-open Rooftops 1 5 E window
-open Rooftops 2 3 S window
-person A Anna f hat
-person B Ben m
+C.. C.. Cg1 C.. C.. C.. Ck. C..
+C.. C.. Cg1 C.. Cq. C.. C.. B..
+Cq. C.. C.. C.. Ck. C.. B.. B..
+D.. Fo4 Fo4 F.. C.. Cg2 Cg2 B..
+Dw3 Dw3 D.. F.. F.. F.. F.. B..
+D.. Dt. Fj. F.. F.. F.. Ba. Ba.
+D.. D.. D.. Du. E.. E.. E.. B..
+D.. D.. D.. D.. Ep. A.. Ab. A..
+open Rooftops 4 2 N window
+open Rooftops 4 3 N window
+open Rooftops 5 1 W window
+open Rooftops 7 4 E window
+open Rooftops 8 4 E window
+open Rooftops 5 7 N window
+open Rooftops 5 7 S window
+person A Anna f hat,glasses
+person B Ben m scarf
 person C Cora f hat,scarf
-person D Dan m glasses
-person E Eva f hat
-person F Finn m hat
-person G Gus m
-silent V Vera f
-clue A only beside f
-clue A is not beside p
-clue B offset D * -1
-clue B offset E * -3
-clue C is not border
-clue D dir G -1 0
-clue E alonewith F G
-clue E is beside c
-clue F is not areacorner
-clue G is col 2
-clue * count 0 on w
-extra A is in C|E
-extra B is in B
-extra C is row 7
-extra C is in B|C
-extra D is in D|F
-extra D is line col w
-extra E is col 6
-extra F is border
-extra F is line row e
-extra G is in F
-solution A=1:6:7 B=1:8:3 C=1:7:5 D=1:2:4 E=1:5:6 F=1:4:1 G=1:3:2 V=1:1:8
+person D Dana f hat
+person E Eli m scarf
+person F Faye f
+person G Gina f hat
+silent V Vince m
+clue A dir E 0 1
+clue B is line col j
+clue B offset G 2 *
+clue C is not in D
+clue C dir A 1 -1
+clue D is on o
+clue D with A
+clue E is in A|D
+clue E is not beside u
+clue F only on k
+clue G others f 0
+extra A is in B|F
+extra A is line col g
+extra B is in D|E
+extra C is front window
+extra E is in D|F
+extra G is in A|B
+extra G is in B|C
+solution A=1:6:6 B=1:5:3 C=1:7:5 D=1:4:2 E=1:8:1 F=1:1:7 G=1:3:8 V=1:2:4
 ''',
   '''
 case cat-hard-061
@@ -29492,73 +29460,73 @@ solution A=1:4:6 B=1:6:8 C=1:3:5 D=1:5:7 E=1:2:2 F=1:8:3 G=1:7:4 V=1:1:1
   '''
 case cat-hard-070
 setting flats
-area A Roof Terrace
-area B Courtyard
+area A Courtyard
+area B Roof Terrace
 area C Stairwell
 area D Laundry
-area E Living Room
+area E Wine Cellar
 area F Bedroom
-area G Cellar
+area G Living Room
+kind i block bin
 kind c sit stool
-kind 6 block hedge
-kind Z block floor lamp
+kind g sit long bench
 kind w block washer
-kind s sit two-seat sofa
-kind r sit round rug
-kind k block scratching post
-kind e sit bed
-kind p block plant
-kind 8 block ladder
+kind W block wine rack
 kind l sit barrel
+kind e sit bed
+kind o sit corner sofa
+kind r sit round rug
+kind Z block floor lamp
 climb w
 grid Apartment_Building 8 8
-G.. G.. G.. G.. G85 F.. F.. F..
-G.. G.. G.. Gl. G85 Fp. F.. Fe4
-G.. G.. G.. G.. G85 F.. F.. Fe4
-C.. CZ. C.. C.. C.. C.. C.. CZ.
-E.. Es2 Es2 E.. Er. Es3 Es3 D..
-E.. E.. Er. E.. E.. E.. E.. D..
-E.. E.. E.. E.. Ek. E.. E.. Dw.
-A.. A.. Ac. A.. B61 B61 B.. B..
-open Apartment_Building 3 3 S door
-open Apartment_Building 3 6 S door
-open Apartment_Building 5 1 N door
-open Apartment_Building 6 8 W door
+E.. EW. E.. EW. E.. E.. D.. Dw.
+El. E.. E.. E.. E.. E.. D.. D..
+Cg1 Cg1 Cg1 C.. C.. C.. C.. C..
+Gr. Go3 G.. G.. G.. F.. F.. F..
+G.. Go3 Go3 G.. GZ. F.. F.. Fe2
+G.. G.. G.. G.. G.. F.. F.. Fe2
+G.. G.. G.. G.. G.. F.. F.. F..
+A.. A.. A.. Ai. B.. B.. Bc. B..
+open Apartment_Building 2 4 S door closed
+open Apartment_Building 2 8 S door
+open Apartment_Building 4 4 N door
+open Apartment_Building 4 6 N door closed
 open Apartment_Building 7 1 S door
-open Apartment_Building 4 1 W window
-open Apartment_Building 6 8 E window
-open Apartment_Building 7 1 W window
-open Apartment_Building 7 2 S window
-open Apartment_Building 7 5 S window
+open Apartment_Building 3 8 E window
 open Apartment_Building 1 8 N window
-open Apartment_Building 1 8 E window
-open Apartment_Building 1 1 N window
-open Apartment_Building 1 4 N window
-person A Adam m hat
-person B Ben m glasses,scarf
-person C Cora f
-person D Dan m hat,scarf
-person E Eli m glasses,scarf
-person F Finn m
-person G Gina f scarf
+open Apartment_Building 1 1 W window
+open Apartment_Building 1 6 N window
+open Apartment_Building 5 8 E window
+open Apartment_Building 7 6 S window
+open Apartment_Building 6 1 W window
+open Apartment_Building 7 2 S window
+open Apartment_Building 7 3 S window
+person A Adam m hat,glasses,scarf
+person B Bea f hat,scarf
+person C Cora f glasses
+person D Dan m scarf
+person E Eva f glasses
+person F Faye f glasses,scarf
+person G Gus m hat
 silent V Vlad m
-clue A is beside k
-clue B is line col s
-clue C is row 3
-clue D is in B
-clue E is line col Z
-clue E is row 6
-clue F others m 2
-clue G dir B -1 1
-clue G only beside p
-clue * group f border
-extra A is line row k
-extra B is line row Z
-extra C is in A|G
-extra F is row 5
-extra F is in B|E
-extra G is line col 6
-solution A=1:7:4 B=1:4:3 C=1:3:1 D=1:8:7 E=1:6:2 F=1:5:5 G=1:1:6 V=1:2:8
+clue A is in A|F
+clue B is col 2
+clue C is in B|D
+clue D is line col g
+clue E is line row r
+clue E is not in G
+clue F is beside w
+clue G is front window
+clue G is border
+clue * count 1 on e
+extra A is line row Z
+extra B is in A|C
+extra C is line row c
+extra D is in C|E
+extra D is line col o
+extra E is not border
+extra G is in D|G
+solution A=1:5:8 B=1:3:2 C=1:8:5 D=1:2:3 E=1:4:6 F=1:1:7 G=1:6:1 V=1:7:4
 ''',
   '''
 case cat-hard-071
@@ -29637,64 +29605,65 @@ solution A=1:4:5 B=1:2:4 C=1:1:3 D=1:7:8 E=1:3:1 F=1:8:2 G=1:6:7 V=1:5:6
   '''
 case cat-hard-072
 setting rooftops
-area A Attic
-area B Alley
-area C Balcony
-area D Roofs
-area E Bakery
-area F Back Yard
-kind n sit long rug
-kind j block crate
-kind g block planter
-kind e sit steps
-kind b block plant
-kind f block bicycle
+area A Back Yard
+area B Roofs
+area C Alley
+area D Attic
+area E Balcony
+area F Bakery
+kind h sit long bench
 kind a block chimney
+kind 7 block satellite dish
+kind j block crate
+kind l block wardrobe
+kind f block bicycle
+kind g block planter
 kind y block kitchen corner counter
+kind s block small table
 kind t sit stool
-climb j y
+climb j l y s
 grid Rooftops 8 8
-C.. C.. C.. C.. Cf. Da. D.. D..
-Ce3 C.. C.. Cb. Cb. D.. D.. Da.
-Ce3 C.. C.. C.. C.. C.. D.. A..
-Ce3 Ey4 C.. C.. C.. Aj. D.. A..
-E.. Ey4 Ey4 E.. A.. A.. A.. A..
-E.. E.. A.. A.. A.. Aj. An1 A..
-E.. E.. E.. E.. B.. Bg2 An1 A..
-Et. E.. Fj. F.. B.. Bg2 An1 A..
-open Rooftops 4 6 E window
-open Rooftops 4 6 W window
-open Rooftops 5 8 E window
-open Rooftops 5 1 N window
-open Rooftops 6 1 W window
-open Rooftops 8 1 S window
-person A Anna f
-person B Bea f scarf
-person C Carl m glasses,scarf
-person D Dan m
-person E Eva f hat
-person F Faye f glasses,scarf
-person G Gina f glasses
-silent V Vicky f
-clue A alonewith E F
-clue B is beside j
-clue B is in D|F
-clue C is line row y
-clue D is col 7
-clue E is not border
-clue E is in D|E
-clue F offset A * 1
-clue G is line col f
-clue * group glasses not border
-clue * count 0 on y
+B.. B.. B.. Ef. E.. E.. E.. E..
+B.. B.. Ba. Eg3 Eg3 Ef. E.. E..
+B.. Ba. B.. A.. Ah1 Ah1 Ah1 E..
+B.. B7. A.. A.. A.. A.. A.. A..
+D.. D.. D.. D.. Cj. C.. F.. F..
+Dl2 Dl2 D.. D.. Ft. F.. F.. F..
+F.. F.. Ft. F.. F.. Fy4 F.. F..
+F.. F.. Fs. F.. F.. Fy4 Fy4 F..
+open Rooftops 5 1 W window
+open Rooftops 5 2 N window
+open Rooftops 5 7 N window
+open Rooftops 5 7 W window
+open Rooftops 8 1 W window
+person A Anna f hat
+person B Ben m
+person C Cora f
+person D Dana f
+person E Eli m glasses,scarf
+person F Finn m hat,glasses
+person G Gus m hat
+silent V Vanda f
+clue A is in B|F
+clue A is col 5
+clue B dir E -1 1
+clue C offset B 1 -2
+clue D is line col l
+clue E is line col y
+clue F is line col 7
+clue F is in D
+clue G is row 6
+clue * count 0 on h
 extra A is line col t
-extra A is in A|E
-extra C is col 6
-extra D is beside a
-extra E is in E
-extra F is beside y
-extra G is in C|F
-solution A=1:5:1 B=1:8:4 C=1:4:6 D=1:2:7 E=1:7:3 F=1:6:2 G=1:3:5 V=1:1:8
+extra B is areacorner
+extra B is col 8
+extra C is line col f
+extra C is in A|D
+extra D is line row f
+extra D is col 1
+extra E is beside y
+extra G is in B|D
+solution A=1:8:5 B=1:3:8 C=1:4:6 D=1:2:1 E=1:7:7 F=1:5:2 G=1:6:4 V=1:1:3
 ''',
   '''
 case cat-hard-073
@@ -30298,69 +30267,70 @@ setting flats
 area A Roof Terrace
 area B Courtyard
 area C Stairwell
-area D Cellar
-area E Bedroom
+area D Basement
+area E Living Room
 area F Laundry
-area G Living Room
-kind u sit sunbed
+area G Bedroom
+kind 4 block planter
 kind 6 block hedge
-kind Z block floor lamp
-kind 9 sit log pile
-kind e sit bed
-kind y sit cat bed
-kind w block washer
-kind q sit long sofa
+kind g sit long bench
+kind 2 block cardboard box
+kind z block wardrobe
+kind s sit two-seat sofa
 kind r sit round rug
-climb w
+kind w block washer
+kind e sit bed
+kind c sit stool
+climb 2 z w
 grid Apartment_Building 8 8
-A.. A.. Au. A.. B.. B.. B61 B61
-D.. D.. D92 D92 D92 D.. F.. F..
-D.. D.. D.. D.. D.. D.. Fw. F..
-CZ. C.. C.. C.. C.. C.. C.. CZ.
-G.. Gq4 Gq4 Gq4 G.. E.. E.. Ee3
-G.. G.. G.. Gr. G.. Ey. E.. Ee3
-Gr. G.. G.. G.. G.. E.. E.. E..
-G.. G.. G.. G.. G.. E.. E.. E..
-open Apartment_Building 3 5 S door closed
-open Apartment_Building 5 5 N door closed
-open Apartment_Building 5 7 N door
-open Apartment_Building 2 7 W door closed
-open Apartment_Building 2 1 N door closed
-open Apartment_Building 4 1 W window
-open Apartment_Building 2 3 N window
-open Apartment_Building 2 5 N window
-open Apartment_Building 7 8 E window
-open Apartment_Building 8 8 E window
-open Apartment_Building 2 8 N window
-open Apartment_Building 5 1 W window
-open Apartment_Building 8 1 S window
-open Apartment_Building 8 2 S window
-person A Anna f hat,glasses
-person B Ben m
-person C Cora f hat
-person D Dana f
-person E Eli m hat
-person F Faye f hat
-person G Gus m glasses
-silent V Viola f
-clue A only on e
-clue B is row 5
-clue C only beside u
-clue D is line col r
-clue E is front window
-clue F is line row 9
-clue F is in D
-clue G is in D|F
-clue * count 1 on q
-extra B is not border
-extra B is in C|G
-extra D is in A|C
-extra D is line col 9
-extra E is in F|G
-extra E is in E|G
-extra F is front door
-extra G is beside 9
-solution A=1:6:8 B=1:5:3 C=1:1:2 D=1:4:4 E=1:8:1 F=1:2:6 G=1:3:5 V=1:7:7
+D.. D.. Dz4 Dz4 D2. D.. F.. Fw.
+D.. D.. D.. D.. D2. D.. F.. F..
+C.. C.. C.. C.. Cg3 Cg3 Cg3 C..
+E.. Es5 Es5 Er. Es6 G.. G.. G..
+E.. Er. E.. E.. Es6 G.. G.. G..
+E.. E.. E.. E.. E.. G.. G.. Ge7
+E.. E.. E.. E.. E.. Gc. G.. Ge7
+A41 A41 A.. A.. B.. B.. B62 B62
+open Apartment_Building 2 3 S door
+open Apartment_Building 2 8 S door closed
+open Apartment_Building 4 1 N door closed
+open Apartment_Building 4 8 N door
+open Apartment_Building 7 4 S door
+open Apartment_Building 3 1 W window
+open Apartment_Building 1 3 N window
+open Apartment_Building 1 4 N window
+open Apartment_Building 6 1 W window
+open Apartment_Building 7 1 S window
+open Apartment_Building 7 5 S window
+open Apartment_Building 1 8 N window
+open Apartment_Building 6 8 E window
+open Apartment_Building 7 8 S window
+person A Anna f scarf
+person B Bea f glasses
+person C Carl m hat
+person D Dan m hat,scarf
+person E Eli m scarf
+person F Faye f
+person G Gus m hat
+silent V Val m
+clue A dir C -1 0
+clue A is in E
+clue A is not border
+clue B is line col r
+clue C is col 7
+clue C is not beside c
+clue D with G
+clue D only beside 2
+clue D is on z
+clue E is beside r
+clue F is in B|F
+clue G is line col z
+extra B is in C
+extra C is in B|G
+extra E is line row s
+extra F is in A|B
+extra G is line row 2
+solution A=1:4:5 B=1:3:2 C=1:6:7 D=1:1:4 E=1:5:1 F=1:8:6 G=1:2:3 V=1:7:8
 ''',
   '''
 case book-cat-09-88
@@ -30429,68 +30399,63 @@ solution A=1:7:5 B=1:1:4 C=1:3:6 D=1:6:7 E=1:4:3 F=1:2:1 V=1:5:2
   '''
 case cat-hard-084
 setting rooftops
-area A Roofs
-area B Balcony
-area C Bakery
-area D Alley
+area A Bakery
+area B Roofs
+area C Balcony
+area D Back Yard
 area E Attic
-area F Back Yard
+area F Alley
+kind y block kitchen corner counter
 kind a block chimney
 kind c block skylight
-kind f block bicycle
 kind b block plant
-kind w block till counter
-kind s block small table
-kind t sit stool
-kind p block bin
-kind 0 block candle
-kind z block hedge
+kind r sit fence
 kind j block crate
-climb w s j
+kind k block cardboard box
+kind m block bookcase
+kind g block planter
+kind p block bin
+climb y j k m
 grid Rooftops 8 8
-E.. E.. B.. A.. A.. A.. A.. Aa.
-E0. B.. Bf. B.. Ac1 Ac1 A.. A..
-E.. Bb. B.. B.. B.. A.. A.. A..
-E0. Fz4 F.. B.. B.. Ac2 Ac2 A..
-F.. Fz4 F.. B.. C.. C.. Cs. A..
-F.. F.. F.. F.. C.. C.. Ct. Aa.
-F.. Fj. F.. C.. Cw3 Cw3 C.. C..
-F.. Fj. F.. C.. C.. Dp. D.. D..
-open Rooftops 5 5 W window
-open Rooftops 5 7 N window
-open Rooftops 6 5 W window
-open Rooftops 1 2 N window
-open Rooftops 2 1 W window
-open Rooftops 3 1 W window
-person A Adam m scarf
-person B Ben m
-person C Cora f
-person D Dan m
-person E Eli m hat
-person F Faye f scarf
-person G Gina f
-silent V Vanda f
-clue A only beside t
-clue B is line row j
-clue C dir E 0 1
+B.. B.. B.. Dr3 Dr3 Dr3 D.. D..
+Ba. B.. B.. D.. D.. D.. D.. D..
+Cb. C.. B.. Bc2 Bc2 D.. D.. D..
+E.. E.. Ay1 Ay1 A.. F.. Fg6 F..
+E.. E.. E.. Ay1 A.. A.. Fg6 F..
+E.. Em4 Em4 A.. A.. E.. Fp. F..
+E.. E.. Ej. E.. Ek. E.. F.. F..
+E.. E.. Em5 Em5 Ek. E.. Ej. F..
+open Rooftops 4 5 N window
+open Rooftops 4 5 E window
+open Rooftops 4 2 N window
+open Rooftops 6 1 W window
+open Rooftops 6 6 E window
+person A Anna f scarf
+person B Bea f glasses,scarf
+person C Cora f hat
+person D Dana f glasses
+person E Eva f hat,scarf
+person F Finn m hat,glasses
+person G Gus m glasses
+silent V Vince m
+clue A is in B|F
+clue A is not beside p
+clue B only beside r
+clue C offset F * 2
 clue C is not border
-clue D dir C 1 1
-clue D alonewith A
-clue E notwith A
-clue F is not in E
-clue F is areacorner
-clue G is row 6
-clue G alonewith E
-clue * count 1 on s
-extra A is col 7
-extra B is in D|E
-extra C is in B
-extra D is in A|C
-extra E is line col f
-extra E is in C|F
-extra F is border
-extra G is in A|F
-solution A=1:5:7 B=1:8:8 C=1:3:5 D=1:7:6 E=1:4:3 F=1:1:4 G=1:6:1 V=1:2:2
+clue D is in E
+clue D is row 4
+clue E others glasses 1
+clue E is on y
+clue F is in E|F
+clue F is corner
+clue G dir B 0 -1
+extra A is border
+extra C is in B|C
+extra E is line col r
+extra G is in A|E
+extra G is in A|C
+solution A=1:7:8 B=1:1:7 C=1:2:3 D=1:4:2 E=1:5:4 F=1:8:1 G=1:6:5 V=1:3:6
 ''',
   '''
 case cat-hard-085
@@ -31095,69 +31060,67 @@ setting flats
 area A Courtyard
 area B Roof Terrace
 area C Stairwell
-area D Living Room
-area E Bedroom
+area D Bedroom
+area E Basement
 area F Laundry
-area G Cellar
+area G Living Room
 kind b block bicycle
 kind p block plant
-kind j sit steps
-kind s sit two-seat sofa
 kind r sit round rug
-kind k block scratching post
 kind e sit bed
+kind j sit steps
 kind w block washer
-kind z block wardrobe
-kind d block crate
-climb w z d
+kind s sit two-seat sofa
+kind k block scratching post
+climb w
 grid Apartment_Building 8 8
-E.. E.. C.. D.. D.. D.. D.. Ab.
-Ee3 E.. C.. D.. D.. D.. Dr. A..
-Ee3 E.. C.. D.. D.. Dk. Ds2 A..
-E.. E.. C.. D.. Dr. D.. Ds2 A..
-E.. E.. Cj1 D.. D.. D.. D.. B..
-E.. E.. Cj1 G.. G.. G.. Gd. B..
-F.. F.. Cj1 Gz4 G.. G.. G.. B..
-F.. Fw. C.. Gz4 G.. G.. G.. Bp.
-open Apartment_Building 2 2 E door closed
-open Apartment_Building 3 4 W door
-open Apartment_Building 7 1 N door
-open Apartment_Building 6 6 N door
-open Apartment_Building 5 7 E door closed
+A.. E.. E.. E.. E.. C.. F.. Fw.
+Ab. E.. Ej3 Ej3 Ej3 C.. F.. F..
+A.. E.. E.. E.. E.. C.. D.. D..
+A.. G.. G.. G.. Gs4 C.. De2 D..
+B.. G.. Gk. G.. Gs4 C.. De2 D..
+B.. G.. Gk. G.. Gr. Cr. D.. D..
+Bp. G.. G.. G.. G.. Cr. D.. De1
+B.. G.. G.. G.. G.. C.. D.. De1
+open Apartment_Building 1 5 E door closed
+open Apartment_Building 2 7 W door
+open Apartment_Building 3 7 W door
+open Apartment_Building 8 5 E door
+open Apartment_Building 5 2 W door
+open Apartment_Building 8 6 S window
+open Apartment_Building 4 8 E window
+open Apartment_Building 8 7 S window
 open Apartment_Building 1 3 N window
 open Apartment_Building 1 4 N window
-open Apartment_Building 1 5 N window
-open Apartment_Building 1 6 N window
-open Apartment_Building 1 1 W window
-open Apartment_Building 3 1 W window
-open Apartment_Building 8 1 W window
-open Apartment_Building 8 4 S window
-open Apartment_Building 8 5 S window
-person A Adam m hat
-person B Ben m glasses
-person C Carl m hat
+open Apartment_Building 1 8 E window
+open Apartment_Building 4 2 W window
+open Apartment_Building 8 2 S window
+open Apartment_Building 8 3 S window
+person A Anna f scarf
+person B Ben m
+person C Carl m
 person D Dana f
-person E Eli m
-person F Faye f
+person E Eva f
+person F Faye f hat
 person G Gina f hat
-silent V Victor m
-clue A is beside r
-clue B is on e
-clue C is row 5
-clue D offset E 3 2
-clue E is line row s
-clue F is front window
-clue G is on z
-clue * count 1 on j
-extra A is col 7
-extra C is in C|E
-extra C is not border
-extra D is in B|E
-extra D is line col p
-extra E is line row r
-extra E is in D|G
-extra F is in B|D
-solution A=1:3:7 B=1:2:1 C=1:5:3 D=1:7:8 E=1:4:6 F=1:1:5 G=1:8:4 V=1:6:2
+silent V Vlad m
+clue A dir B -1 0
+clue B is line col p
+clue C offset A * 2
+clue C is in A|E
+clue D offset E -2 2
+clue D is row 4
+clue E is not areacorner
+clue F is on j
+clue G others any 1
+clue G is on s
+extra A is in G
+extra A is row 7
+extra B is beside p
+extra C is in E|G
+extra D is border
+extra E is in C|F
+solution A=1:7:2 B=1:8:1 C=1:1:4 D=1:4:8 E=1:6:6 F=1:2:3 G=1:5:5 V=1:3:7
 ''',
   '''
 case cat-hard-095
@@ -31242,56 +31205,54 @@ area F Alley
 kind b block plant
 kind a block chimney
 kind c block skylight
-kind k block cardboard box
-kind o sit window seat
-kind w block till counter
-kind x block pastry case
+kind 6 block aerial
+kind j block crate
+kind y block kitchen corner counter
 kind u block bread rack
-kind f block bicycle
-kind r sit fence
-climb k w x
+kind g block planter
+kind k block cardboard box
+climb j y k
 grid Rooftops 8 8
-D.. Dw4 Dw4 D.. Bc2 Bc2 B.. Bc1
-D.. D.. Du. D.. B.. B.. B.. Bc1
-D.. D.. D.. Dx5 Ba. B.. B.. B..
-D.. D.. Du. Dx5 B.. B.. B.. B..
-A.. D.. D.. D.. C.. C.. Ck. F..
-A.. E.. Co3 C.. C.. F.. F.. F..
-A.. E.. Co3 C.. Fr6 Fr6 Fr6 F..
-Ab. Ef. E.. Fk. F.. F.. F.. F..
-open Rooftops 6 3 W window
-open Rooftops 7 3 W window
-open Rooftops 5 6 N window
+D.. D.. D.. D.. B6. B.. B6. Bc1
+Du. Du. D.. D.. B.. B.. B.. Bc1
+D.. D.. D.. D.. Ba. Ba. B.. B..
+D.. D.. Dy2 D.. B.. B.. B.. B..
+A.. Dy2 Dy2 D.. Cj. C.. C.. F..
+A.. E.. C.. C.. Cj. F.. F.. F..
+A.. E.. C.. C.. F.. F.. F.. F..
+Ab. Ej. E.. Fg3 Fg3 F.. Fk. F..
+open Rooftops 5 5 N window
 open Rooftops 5 7 N window
-open Rooftops 1 3 N window
-open Rooftops 1 4 N window
-open Rooftops 2 4 E window
-person A Anna f
-person B Bea f
-person C Cora f hat
-person D Dana f glasses,scarf
-person E Eli m
-person F Finn m hat
-person G Gina f
-silent V Vicky f
-clue A is in D|F
-clue A is areacorner
-clue B only beside w
-clue C others m 1
-clue C is col 3
-clue D only beside a
-clue E offset D 3 *
-clue E only on r
-clue F is beside u
-clue G is line col w
-extra A is in C|F
-extra B is line row w
-extra C is in A|D
-extra D is line row u
-extra E is line col c
-extra F is front window
-extra G is line row o
-solution A=1:8:8 B=1:1:1 C=1:5:3 D=1:4:5 E=1:7:6 F=1:2:4 G=1:6:2 V=1:3:7
+open Rooftops 7 4 S window
+open Rooftops 1 1 W window
+open Rooftops 3 1 W window
+open Rooftops 5 2 S window
+person A Adam m
+person B Bea f scarf
+person C Cora f glasses
+person D Dan m hat
+person E Eli m scarf
+person F Faye f hat
+person G Gus m glasses
+silent V Victor m
+clue A dir G 1 1
+clue B others hat 1
+clue B is border
+clue C is in C
+clue C is row 6
+clue D only beside u
+clue E is in C|E
+clue E is col 4
+clue F is on k
+clue G is col 3
+extra A is line col a
+extra A only beside a
+extra B is line col u
+extra C is line col g
+extra D is line col j
+extra G is in D|E
+extra G is in C|D
+solution A=1:2:6 B=1:4:1 C=1:6:5 D=1:3:2 E=1:7:4 F=1:8:7 G=1:1:3 V=1:5:8
 ''',
   '''
 case cat-hard-097
@@ -31860,70 +31821,66 @@ solution A=2:3:1 B=2:1:3 C=2:2:2 D=1:4:3 E=1:2:4 F=1:3:1 G=2:4:4 V=1:1:2
   '''
 case cat-hard-106
 setting flats
-area A Living Room
-area B Courtyard
-area C Cellar
+area A Courtyard
+area B Wine Cellar
+area C Bedroom
 area D Roof Terrace
-area E Laundry
-area F Bedroom
+area E Living Room
+area F Stairwell
+kind b block bicycle
+kind W block wine rack
+kind e sit bed
+kind u sit sunbed
 kind s sit two-seat sofa
 kind r sit round rug
-kind b block bicycle
-kind h block shelf
-kind p block plant
-kind w block washer
-kind 3 block clothes rack
-kind e sit bed
-climb h w
+kind Z block floor lamp
 grid Lower_Floors 4 4
-A.. A.. B.. Bb.
-A.. A.. Ch. B..
-As1 A.. C.. C..
-As1 Ar. Ch. C..
+C.. C.. B.. BW.
+C.. C.. B.. B..
+C.. Ce1 B.. B..
+C.. Ce1 A.. Ab.
 grid Upper_Floors 4 4
-E.. F.. F.. F..
-E.. E32 F.. Fe3
-D.. E32 E.. Fe3
-Dp. E.. E.. Ew.
-open Lower_Floors 3 3 W door
-open Lower_Floors 1 2 E door
-open Upper_Floors 1 2 W door
-open Upper_Floors 2 1 S door closed
-open Lower_Floors 1 1 W window
+FZ. F.. E.. D..
+F.. Er. E.. D..
+F.. Es2 D.. D..
+E.. Es2 Du. Du.
+open Lower_Floors 1 3 W door
+open Lower_Floors 3 3 S door
+open Upper_Floors 1 3 W door closed
+open Upper_Floors 1 3 E door
+open Lower_Floors 1 3 N window
+open Lower_Floors 3 4 E window
 open Lower_Floors 1 2 N window
-open Lower_Floors 3 1 W window
-open Lower_Floors 3 4 N window
-open Lower_Floors 4 3 S window
-open Upper_Floors 2 1 W window
-open Upper_Floors 4 2 S window
-open Upper_Floors 4 4 S window
-open Upper_Floors 1 4 N window
-open Upper_Floors 3 4 E window
+open Lower_Floors 4 1 S window
+open Lower_Floors 4 1 W window
+open Upper_Floors 1 3 N window
+open Upper_Floors 2 3 E window
+open Upper_Floors 4 1 W window
+open Upper_Floors 1 1 W window
+open Upper_Floors 3 1 W window
 person A Adam m
 person B Bea f
-person C Carl m
-person D Dan m
-person E Eva f
-person F Faye f
-person G Gina f
-silent V Vlad m
-clue A offset E 1 *
-clue B is in F
-clue B is line row e
-clue C is in B|D
-clue D is in C|D
-clue D dir C 0 1
-clue E only on e
-clue F samepos A
-clue G others f 1
-extra A is front window
-extra A is in D|E
-extra C is in B|F
-extra D is in B|C
-extra F is in A
-extra G is in A|F
-extra G is col 1
-solution A=2:4:2 B=2:2:3 C=1:1:3 D=1:3:4 E=2:3:4 F=1:4:2 G=1:2:1 V=2:1:1
+person C Cora f
+person D Dana f
+person E Eli m
+person F Finn m
+person G Gus m
+silent V Vince m
+clue A offset G -2 1
+clue B is corner
+clue C is line row e
+clue D alonewith A G
+clue E notwith A
+clue F is in A|F
+clue G is on s
+extra A is border
+extra A is in E|F
+extra B is in A|C
+extra C is in B|D
+extra D only beside s
+extra E is in D
+extra F is front door
+solution A=2:1:3 B=1:1:1 C=1:3:4 D=2:4:1 E=2:2:4 F=1:4:3 G=2:3:2 V=1:2:2
 ''',
   '''
 case cat-hard-107
@@ -31997,120 +31954,121 @@ solution A=1:2:2 B=2:1:2 C=2:3:1 D=1:4:1 E=2:2:3 F=2:4:4 G=1:3:4 V=1:1:3
   '''
 case cat-hard-108
 setting rooftops
-area A Balcony
-area B Roofs
-area C Attic
-area D Bakery
-area E Back Yard
-area F Alley
-kind g block planter
+area A Roofs
+area B Attic
+area C Balcony
+area D Back Yard
+area E Alley
+area F Bakery
 kind a block chimney
-kind 0 block candle
-kind w block till counter
-kind s block small table
-kind t sit stool
+kind k block cardboard box
+kind f block bicycle
 kind z block hedge
 kind p block bin
-climb w s
+kind w block till counter
+climb k w
 grid Roofs 4 4
-A.. A.. Ag1 Ag1
-A.. A.. A.. A..
-Ba. B.. B.. B..
-C.. C0. B.. Ba.
+C.. Cf. C.. C..
+Aa. A.. B.. B..
+A.. Aa. B.. B..
+A.. A.. A.. Bk.
 grid Street 4 4
-Ez3 Fp. Ds. D..
-Ez3 F.. Dt. D..
-E.. F.. Dw2 Dw2
-E.. F.. D.. D..
-open Roofs 4 1 S window
-open Roofs 4 1 W window
-open Street 1 3 W window
+D.. Ep. E.. E..
+D.. E.. E.. F..
+D.. D.. Fw2 Fw2
+Dz1 Dz1 F.. F..
+open Roofs 2 3 W window
+open Roofs 2 4 E window
+open Roofs 4 4 W window
 open Street 2 4 E window
-open Street 4 4 E window
+open Street 3 3 W window
+open Street 4 3 W window
 person A Adam m
 person B Bea f
-person C Carl m
+person C Cora f
 person D Dan m
-person E Eli m
+person E Eva f
 person F Finn m
-person G Gus m
-silent V Vince m
-clue A is on s
-clue B is in A|E
-clue C offset D -2 *
-clue D is front window
-clue E is not areacorner
-clue F samepos D
-clue G is beside p
-extra B is beside g
-extra C is in A
-extra D is row 4
-extra E is line row a
-extra F is in E
-solution A=2:1:3 B=1:1:2 C=1:2:4 D=1:4:1 E=1:3:3 F=2:4:1 G=2:2:2 V=2:3:4
+person G Gina f
+silent V Vicky f
+clue A is in E
+clue B dir G -1 1
+clue B offset D -3 *
+clue C offset E 2 *
+clue D is not front window
+clue E is line row a
+clue F is col 4
+clue G notwith E
+extra A is beside p
+extra B is in E|F
+extra C is line col a
+extra C is in A|F
+extra D is in D|F
+extra D is in C|F
+extra E is in B|E
+extra E is areacorner
+extra F is line col k
+extra G is line row w
+solution A=2:2:2 B=2:1:3 C=1:4:2 D=2:4:4 E=1:2:3 F=1:1:4 G=2:3:1 V=1:3:1
 ''',
   '''
 case book-cat-10-98
 setting flats
 area A Roof Terrace
 area B Stairwell
-area C Living Room
-area D Bedroom
-area E Laundry
-area F Cellar
-kind u sit sunbed
-kind b block bicycle
-kind s sit two-seat sofa
+area C Laundry
+area D Basement
+area E Bedroom
+area F Living Room
+kind p block plant
 kind r sit round rug
-kind e sit bed
-kind Y block reading lamp
 kind w block washer
-kind l sit barrel
-climb w
+kind d block crate
+kind e sit bed
+kind z block wardrobe
+kind o sit corner sofa
+climb w d z
 grid Apartment_Building 7 7
-F.. F.. F.. C.. Cs1 Cs1 Cr.
-F.. Fl. F.. C.. C.. C.. C..
-Fl. F.. F.. C.. C.. Cr. C..
-B.. Bb. B.. Bb. B.. B.. B..
-E.. E.. D.. D.. De2 De2 D..
-Ew. E.. D.. D.. D.. DY. D..
-A.. Au. A.. A.. A.. A.. Au.
+F.. F.. Fo3 Fo3 C.. E.. E..
+F.. F.. Fr. Fo3 Cw. E.. E..
+F.. F.. F.. F.. C.. Ee1 E..
+B.. B.. B.. B.. Br. Ee1 E..
+D.. D.. D.. Dd. D.. E.. E..
+Dd. D.. D.. D.. D.. Ez2 Ez2
+A.. A.. A.. Ap. A.. A.. Ap.
 open Apartment_Building 3 3 S door
-open Apartment_Building 3 7 S door
-open Apartment_Building 5 1 N door closed
-open Apartment_Building 5 7 N door closed
-open Apartment_Building 6 5 S door closed
-open Apartment_Building 4 7 E window
+open Apartment_Building 5 3 N door
+open Apartment_Building 3 5 W door closed
+open Apartment_Building 5 6 W door
+open Apartment_Building 6 3 S door closed
+open Apartment_Building 4 1 W window
 open Apartment_Building 1 5 N window
-open Apartment_Building 3 7 E window
-open Apartment_Building 6 3 S window
-open Apartment_Building 6 4 S window
+open Apartment_Building 6 1 S window
 open Apartment_Building 6 1 W window
-open Apartment_Building 1 1 N window
+open Apartment_Building 1 7 N window
+open Apartment_Building 1 7 E window
+open Apartment_Building 5 7 E window
+open Apartment_Building 1 3 N window
 open Apartment_Building 2 1 W window
-person A Anna f
-person B Bea f
-person C Cora f glasses
+person A Adam m hat
+person B Bea f hat,scarf
+person C Cora f glasses,scarf
 person D Dan m hat
-person E Eva f scarf
-person F Faye f scarf
-silent V Vince m
-clue A dir D -1 -1
-clue B is on l
-clue C is not beside e
-clue D offset B * 3
-clue D is line row e
-clue E is in C|E
-clue F is line row u
-clue F is col 3
-clue * count 1 on r
-extra A is row 2
-extra A is in F
-extra C is in B
-extra D is in D
-extra E is line col u
-extra E is in C
-solution A=1:2:2 B=1:3:1 C=1:4:6 D=1:5:4 E=1:1:7 F=1:7:3 V=1:6:5
+person E Eli m glasses
+person F Faye f glasses
+silent V Vanda f
+clue A is line col o
+clue B is on d
+clue C is beside z
+clue D is line col e
+clue E dir A -1 1
+clue E is row 1
+clue F only on w
+extra A is in B|F
+extra A is in A|B
+extra D is border
+extra E is areacorner
+solution A=1:4:3 B=1:6:1 C=1:5:7 D=1:7:6 E=1:1:4 F=1:2:5 V=1:3:2
 ''',
   '''
 case cat-hard-110
@@ -32614,68 +32572,72 @@ setting flats
 area A Roof Terrace
 area B Courtyard
 area C Stairwell
-area D Cellar
-area E Laundry
-area F Living Room
-area G Bedroom
-kind c sit stool
-kind 4 block planter
-kind Z block floor lamp
-kind 8 block ladder
-kind w block washer
-kind o sit corner sofa
-kind r sit round rug
+area D Wine Cellar
+area E Bedroom
+area F Laundry
+area G Living Room
+kind u sit sunbed
+kind 6 block hedge
+kind b block bicycle
+kind W block wine rack
+kind l sit barrel
 kind e sit bed
+kind p block plant
+kind w block washer
+kind s sit two-seat sofa
+kind r sit round rug
+kind k block scratching post
 climb w
 grid Apartment_Building 8 8
-G.. G.. G.. D.. D82 D.. D.. D..
-G.. G.. Ge4 D.. D82 D.. D.. D..
-G.. G.. Ge4 D.. D82 D.. D.. D..
-CZ. C.. C.. C.. C.. C.. CZ. C..
-E.. F.. F.. F.. F.. F.. F.. F..
-Ew. F.. F.. F.. F.. F.. Fo3 Fr.
-E.. F.. F.. F.. F.. Fo3 Fo3 F..
-A.. A.. A.. Ac. B.. B41 B41 B..
-open Apartment_Building 3 2 S door
+A.. E.. E.. E.. Ee2 Ee2 E.. E..
+A.. E.. Ep. Ep. E.. E.. E.. E..
+A.. Fw. F.. F.. F.. Cb. D.. D..
+Au. G.. G.. G.. G.. C.. Dl. D..
+B.. G.. G.. G.. Gr. C.. D.. DW.
+B61 G.. G.. G.. Gs3 C.. D.. D..
+B61 G.. G.. G.. Gs3 C.. DW. D..
+B.. Gr. G.. G.. Gk. C.. D.. D..
+open Apartment_Building 5 7 W door
+open Apartment_Building 4 5 E door
+open Apartment_Building 2 8 S door
 open Apartment_Building 3 4 S door
-open Apartment_Building 5 4 N door
-open Apartment_Building 5 1 E door
-open Apartment_Building 7 3 S door
-open Apartment_Building 4 1 W window
-open Apartment_Building 1 5 N window
-open Apartment_Building 2 8 E window
-open Apartment_Building 5 1 W window
+open Apartment_Building 2 2 W door
+open Apartment_Building 8 6 S window
+open Apartment_Building 5 8 E window
 open Apartment_Building 6 8 E window
-open Apartment_Building 7 6 S window
-open Apartment_Building 7 7 S window
-open Apartment_Building 1 1 N window
-open Apartment_Building 1 2 N window
+open Apartment_Building 1 2 W window
+open Apartment_Building 1 6 N window
+open Apartment_Building 1 7 N window
+open Apartment_Building 3 2 W window
+open Apartment_Building 4 2 W window
+open Apartment_Building 7 2 W window
+open Apartment_Building 8 5 S window
 person A Adam m scarf
-person B Bea f hat,scarf
+person B Ben m
 person C Cora f
 person D Dana f hat,scarf
-person E Eva f
-person F Faye f scarf
-person G Gina f hat
-silent V Vlad m
-clue A is front window
-clue B offset A -1 2
-clue C is not beside 4
-clue D is in E|G
-clue D is row 2
-clue E is line row Z
-clue E is front door
-clue F is beside o
-clue G only beside 4
-clue * count 0 on e
-extra A is on o
-extra B is row 6
-extra B is in F|G
-extra C is in D|E
-extra C is in D|G
-extra D is line row e
-extra F is line col 4
-solution A=1:7:6 B=1:6:8 C=1:3:4 D=1:2:1 E=1:4:2 F=1:5:7 G=1:8:5 V=1:1:3
+person E Eva f hat,scarf
+person F Finn m
+person G Gus m hat,glasses,scarf
+silent V Vera f
+clue A is line col s
+clue B dir F -1 -1
+clue B is line col p
+clue C is row 5
+clue D offset A 1 -3
+clue E is beside s
+clue F offset D 3 *
+clue G is beside W
+clue G is line row u
+extra A is in E
+extra B is in C|E
+extra C is in B|G
+extra C is line row r
+extra D is in D|F
+extra D is in B|F
+extra E is line row 6
+extra F is in C
+solution A=1:2:5 B=1:1:3 C=1:5:1 D=1:3:2 E=1:7:4 F=1:6:6 G=1:4:8 V=1:8:7
 ''',
   '''
 case cat-hard-119
@@ -32748,57 +32710,58 @@ setting rooftops
 area A Attic
 area B Roofs
 area C Balcony
-area D Bakery
-area E Alley
-area F Back Yard
-kind j block crate
+area D Alley
+area E Back Yard
+area F Bakery
+kind k block cardboard box
 kind a block chimney
-kind f block bicycle
+kind b block plant
+kind p block bin
+kind j block crate
 kind w block till counter
-kind g block planter
-climb j w
+climb k j w
 grid Roofs 4 4
-A.. A.. B.. B..
-A.. Aj. B.. Ba.
-C.. C.. B.. B..
-C.. Cf. B.. Ba.
+Ba. Ba. A.. A..
+B.. A.. Ak. Ak.
+B.. B.. Cb. A..
+B.. B.. C.. C..
 grid Street 4 4
-D.. E.. E.. Eg2
-Dw1 Dw1 E.. Eg2
-D.. D.. E.. E..
-Ff. F.. F.. F..
-open Roofs 1 2 E window
-open Roofs 2 1 S window
-open Street 1 1 W window
-open Street 2 2 N window
-open Street 2 2 E window
+F.. F.. E.. E..
+Fw1 Fw1 E.. E..
+F.. F.. Ej. E..
+F.. F.. Dp. D..
+open Roofs 1 3 N window
+open Roofs 2 2 N window
+open Roofs 2 2 S window
+open Street 1 2 N window
+open Street 3 2 E window
+open Street 4 2 E window
 person A Anna f
 person B Ben m
 person C Cora f
-person D Dana f
+person D Dan m
 person E Eli m
-person F Faye f
+person F Finn m
 person G Gina f
-silent V Val m
-clue A is not beside f
-clue B is line col w
-clue C dir D 0 -1
-clue D is in A|B
-clue E samepos B
-clue E others f 0
-clue F offset C -2 *
-clue G only beside w
-extra A is in B|F
-extra A is in D|F
-extra B is line row g
-extra C is beside f
-extra C is in C|E
-extra D is line col a
-extra E is col 2
-extra F is in B|C
-extra F is in B|D
-extra G is row 3
-solution A=2:4:4 B=2:1:2 C=1:4:1 D=1:3:4 E=1:1:2 F=1:2:3 G=2:3:1 V=2:2:3
+silent V Vera f
+clue A offset B -1 1
+clue B samegrid A
+clue C is row 3
+clue D offset F * 2
+clue D is in C|D
+clue E offset A 3 *
+clue F is on w
+clue G alonewith A B
+extra A is beside k
+extra B is in A|C
+extra B is not border
+extra C is areacorner
+extra C is in B|E
+extra D is col 4
+extra E is in B
+extra G is line row b
+extra G is border
+solution A=1:1:3 B=1:2:2 C=2:3:3 D=2:4:4 E=1:4:1 F=2:2:2 G=1:3:4 V=2:1:1
 ''',
   '''
 case cat-hard-121
@@ -33191,75 +33154,74 @@ solution A=2:4:2 B=1:4:3 C=1:2:1 D=2:2:3 E=2:1:1 F=1:1:4 G=2:3:4 V=1:3:2
   '''
 case book-cat-10-100
 setting flats
-area A Courtyard
-area B Roof Terrace
+area A Roof Terrace
+area B Courtyard
 area C Stairwell
-area D Cellar
-area E Laundry
+area D Laundry
+area E Basement
 area F Living Room
 area G Bedroom
-kind n sit garden bench
-kind p block plant
-kind f sit long rug
-kind X block candle
-kind d block crate
-kind w block washer
-kind s sit two-seat sofa
+kind 4 block planter
+kind 6 block hedge
 kind r sit round rug
+kind w block washer
+kind d block crate
+kind X block candle
+kind q sit long sofa
 kind t block small table
-kind k block scratching post
 kind e sit bed
-climb d w t
+kind Y block reading lamp
+climb w d t
 grid Apartment_Building 8 8
-A.. A.. A.. An. Bp. B.. B.. B..
-G.. G.. G.. D.. D.. D.. Dd. D..
-G.. G.. Ge3 D.. DX. D.. D.. Dd.
-G.. G.. Ge3 D.. D.. D.. DX. D..
-C.. C.. C.. C.. C.. Cf1 Cf1 Cf1
-E.. F.. F.. Fs2 Fs2 Fr. F.. F..
-E.. F.. F.. F.. Ft. F.. F.. F..
-Ew. F.. F.. F.. F.. F.. Fk. F..
-open Apartment_Building 4 1 S door closed
-open Apartment_Building 4 5 S door
-open Apartment_Building 6 1 N door
-open Apartment_Building 6 3 N door closed
-open Apartment_Building 2 3 N door closed
-open Apartment_Building 5 8 E window
-open Apartment_Building 2 4 N window
-open Apartment_Building 2 8 N window
-open Apartment_Building 8 1 W window
-open Apartment_Building 8 2 S window
-open Apartment_Building 8 3 S window
+A.. G.. Ge4 Ge4 C.. D.. D.. Dw.
+A.. G.. G.. GY. C.. F.. F.. F..
+A41 G.. G.. G.. Cr. Fr. F.. F..
+A41 EX. EX. E.. C.. Fq3 F.. F..
+B.. E.. E.. E.. C.. Fq3 F.. F..
+B62 E.. E.. E.. C.. Fq3 F.. F..
+B62 Ed. Ed. E.. Cr. F.. F.. Ft.
+B.. E.. E.. E.. C.. F.. Ft. F..
+open Apartment_Building 1 6 W door
+open Apartment_Building 2 6 W door
+open Apartment_Building 4 4 E door
+open Apartment_Building 3 4 S door closed
+open Apartment_Building 2 2 W door
+open Apartment_Building 1 5 N window
+open Apartment_Building 1 8 N window
+open Apartment_Building 7 2 W window
+open Apartment_Building 8 2 W window
+open Apartment_Building 3 8 E window
+open Apartment_Building 4 8 E window
 open Apartment_Building 8 6 S window
-open Apartment_Building 2 2 N window
-open Apartment_Building 3 1 W window
-person A Anna f scarf
-person B Bea f scarf
-person C Carl m glasses
-person D Dana f
-person E Eva f
-person F Faye f
-person G Gina f scarf
-silent V Victor m
-clue A is in A|B
-clue B is row 3
-clue C offset D -1 *
-clue C is line col k
-clue D with E
-clue E is corner
-clue F is line col w
-clue G is beside e
-clue G is col 3
-clue * count 1 on n
-clue * count 1 on s
-extra A is in A
-extra A is front window
-extra B is in B|D
-extra C is in B|C
-extra D is on s
-extra E is in A|F
-extra F is in B|E
-solution A=1:1:4 B=1:3:6 C=1:5:7 D=1:6:5 E=1:8:8 F=1:7:1 G=1:2:3 V=1:4:2
+open Apartment_Building 1 2 N window
+open Apartment_Building 1 2 W window
+person A Adam m scarf
+person B Bea f
+person C Carl m hat
+person D Dan m hat
+person E Eli m
+person F Finn m scarf
+person G Gina f hat,scarf
+silent V Vince m
+clue A offset G * 1
+clue A is in E|F
+clue B is beside e
+clue C is line row t
+clue C is line col Y
+clue D dir A 1 1
+clue D is row 3
+clue D is front window
+clue E is in A|F
+clue F notwith E
+clue G is not front door
+clue * count 1 on d
+extra A is in D|F
+extra E is line row X
+extra E is not border
+extra F is beside 6
+extra G is in C|F
+extra G is line row q
+solution A=1:2:6 B=1:1:2 C=1:8:4 D=1:3:8 E=1:4:7 F=1:5:1 G=1:6:5 V=1:7:3
 ''',
   '''
 case cat-hard-128
@@ -33388,71 +33350,73 @@ solution A=2:2:3 B=1:3:3 C=1:2:1 D=2:4:2 E=1:1:4 F=1:4:2 G=2:1:4 V=2:3:1
   '''
 case cat-hard-130
 setting flats
-area A Courtyard
-area B Cellar
-area C Living Room
+area A Wine Cellar
+area B Courtyard
+area C Bedroom
 area D Roof Terrace
 area E Laundry
-area F Stairwell
+area F Living Room
+kind W block wine rack
 kind b block bicycle
-kind d block crate
-kind q sit long sofa
-kind r sit round rug
+kind e sit bed
+kind Y block reading lamp
 kind c sit stool
 kind w block washer
-kind p block plant
-climb d w
+kind o sit corner sofa
+kind r sit round rug
+climb w
 grid Lower_Floors 4 4
-A.. A.. Ab. Ab.
-Cq1 C.. A.. A..
-Cq1 Cr. C.. Bd.
-Cq1 C.. C.. B..
+A.. AW. A.. A..
+C.. C.. AW. A..
+Ce1 C.. C.. CY.
+Ce1 C.. B.. Bb.
 grid Upper_Floors 4 4
-E.. E.. Dc. D..
-E.. Ew. D.. D..
-E.. E.. Fp. F..
-E.. E.. F.. F..
-open Lower_Floors 4 4 W door closed
-open Lower_Floors 3 3 N door
-open Upper_Floors 4 2 E door
-open Upper_Floors 3 4 N door
-open Lower_Floors 3 4 N window
-open Lower_Floors 2 1 N window
-open Lower_Floors 2 2 E window
+Fr. Fo2 F.. E..
+Fo2 Fo2 F.. E..
+D.. D.. F.. E..
+Dc. D.. F.. Ew.
+open Lower_Floors 2 1 N door
+open Lower_Floors 4 2 E door
+open Upper_Floors 1 4 W door closed
+open Upper_Floors 4 3 W door closed
+open Lower_Floors 1 2 N window
+open Lower_Floors 1 3 N window
 open Lower_Floors 3 1 W window
+open Lower_Floors 3 3 S window
+open Lower_Floors 4 2 S window
+open Upper_Floors 1 4 E window
+open Upper_Floors 2 4 E window
 open Upper_Floors 1 1 N window
-open Upper_Floors 2 1 W window
-open Upper_Floors 4 2 S window
-open Upper_Floors 3 3 N window
-open Upper_Floors 4 4 E window
+open Upper_Floors 1 3 N window
+open Upper_Floors 3 3 W window
 person A Adam m
-person B Ben m
-person C Carl m
-person D Dan m
+person B Bea f
+person C Cora f
+person D Dana f
 person E Eli m
 person F Finn m
 person G Gina f
-silent V Victor m
-clue A is row 2
-clue B is in E|F
-clue C is beside w
-clue C dir E 0 -1
-clue D is in A|B
-clue D samepos G
-clue E notwith D
-clue F is in C|D
-clue F is row 3
-clue F is line col b
-clue G offset B * -3
-extra A is beside b
-extra B is front window
-extra B is corner
-extra C is line col w
-extra D is in A|D
-extra E is line col c
-extra G is line row c
-extra G is in B|E
-solution A=1:2:4 B=2:4:4 C=2:3:2 D=1:1:1 E=2:2:3 F=1:3:3 G=2:1:1 V=1:4:2
+silent V Vanda f
+clue A alonewith G
+clue B samepos D
+clue C is line col Y
+clue D is not front door
+clue E offset B 3 *
+clue F is not border
+clue G is front window
+clue G offset D 2 *
+extra A is in A|C
+extra A is front door
+extra B is in D|F
+extra B is in A|F
+extra D is col 3
+extra D is line col W
+extra E is line row c
+extra E is in D|E
+extra F is in C|D
+extra F is row 3
+extra G is in C|F
+solution A=1:4:2 B=2:1:3 C=1:2:4 D=1:1:3 E=2:4:4 F=2:3:2 G=1:3:1 V=2:2:1
 ''',
   '''
 case cat-hard-131
@@ -33528,58 +33492,60 @@ solution A=2:4:4 B=2:2:1 C=1:2:3 D=2:3:2 E=2:1:3 F=1:4:2 G=1:1:4 V=1:3:1
 case cat-hard-132
 setting rooftops
 area A Balcony
-area B Roofs
-area C Attic
-area D Bakery
-area E Alley
-area F Back Yard
-kind b block plant
+area B Attic
+area C Roofs
+area D Alley
+area E Back Yard
+area F Bakery
+kind g block planter
+kind 0 block candle
 kind a block chimney
-kind l block wardrobe
-kind w block till counter
+kind p block bin
 kind j block crate
-climb l w j
+kind w block till counter
+climb j w
 grid Roofs 4 4
-Ab. A.. A.. A..
-C.. Cl1 Ba. B..
-C.. Cl1 C.. B..
-C.. C.. B.. B..
+C.. C.. Ag1 Ag1
+Ca. C.. C.. A..
+B.. A.. A.. A..
+B.. B0. A.. A..
 grid Street 4 4
-E.. E.. Ej. E..
-E.. E.. Ej. E..
-Dw2 Dw2 D.. F..
-D.. D.. F.. Fj.
-open Roofs 2 1 N window
-open Roofs 3 3 N window
-open Roofs 4 2 S window
-open Street 3 2 N window
-open Street 4 1 S window
-open Street 4 1 W window
-person A Adam m
+F.. F.. Fw2 Fw2
+F.. F.. F.. F..
+D.. D.. Ej. E..
+Dp. E.. E.. E..
+open Roofs 3 1 N window
+open Roofs 3 1 W window
+open Street 1 1 W window
+open Street 1 4 E window
+open Street 2 4 S window
+person A Anna f
 person B Ben m
-person C Cora f
-person D Dan m
+person C Carl m
+person D Dana f
 person E Eva f
 person F Faye f
 person G Gus m
-silent V Vanda f
-clue A offset F 1 *
-clue B is not beside b
-clue C is in A|E
-clue C samegrid E
-clue D is not front window
-clue D is beside l
-clue E is in A|D
-clue F samepos G
-clue G is beside a
-clue * group m border
-extra A is on w
-extra B is in A
-extra C is in E|F
-extra E is line col w
-extra F is row 2
-extra F is areacorner
-solution A=2:3:1 B=1:1:3 C=2:1:3 D=1:3:1 E=2:4:2 F=2:2:4 G=1:2:4 V=1:4:2
+silent V Victor m
+clue A offset B 1 *
+clue B diag D
+clue C is line col j
+clue D is not beside p
+clue E only beside a
+clue F alonewith G
+clue F is front window
+clue G is row 2
+extra A is in A|C
+extra A is corner
+extra B is line col 0
+extra B is areacorner
+extra C is line col w
+extra D is grid Roofs
+extra D is in C|D
+extra F is in A|F
+extra G is in B|F
+extra G is not border
+solution A=1:4:4 B=1:3:2 C=2:4:3 D=1:2:3 E=1:1:1 F=2:1:1 G=2:2:2 V=2:3:4
 ''',
   '''
 case cat-hard-133
@@ -34108,62 +34074,60 @@ solution A=1:2:2 B=1:6:1 C=1:1:3 D=1:5:7 E=1:3:6 V=1:4:8
   '''
 case cat-hard-142
 setting flats
-area A Roof Terrace
-area B Courtyard
+area A Courtyard
+area B Roof Terrace
 area C Stairwell
-area D Cellar
-area E Laundry
-area F Bedroom
-kind u sit sunbed
+area D Bedroom
+area E Basement
+area F Laundry
 kind i block bin
-kind r sit round rug
-kind 8 block ladder
-kind h block shelf
-kind w block washer
+kind p block plant
+kind f sit long rug
 kind e sit bed
 kind c sit stool
-climb h w
+kind y sit cat bed
+kind 8 block ladder
+kind X block candle
+kind w block washer
+climb w
 grid Apartment_Building 6 8
-F.. F.. F.. F.. Fe2 Fe2 F.. A..
-Fc. F.. Fc. F.. F.. F.. F.. Au.
-C.. C.. Cr. C.. C.. Cr. C.. A..
-D.. D.. D.. D.. D.. D81 E.. B..
-D.. D.. D.. D.. Dh. D81 E.. Bi.
-Dh. D.. D.. D.. D.. D81 Ew. B..
-open Apartment_Building 2 2 S door
-open Apartment_Building 4 2 N door closed
-open Apartment_Building 4 7 N door
-open Apartment_Building 3 7 E door closed
-open Apartment_Building 3 1 W window
+A.. A.. Ai. A.. Bp. B.. B.. B..
+D.. D.. D.. D.. De2 De2 Fw. F..
+D.. D.. D.. Dy. D.. Dc. F.. F..
+C.. Cf1 Cf1 Cf1 C.. C.. C.. C..
+E.. E.. E.. E.. E83 E83 E83 EX.
+E.. EX. E.. E.. E.. E.. E.. E..
+open Apartment_Building 3 1 S door closed
+open Apartment_Building 3 8 S door
+open Apartment_Building 5 1 N door closed
+open Apartment_Building 2 1 N door
+open Apartment_Building 4 1 W window
+open Apartment_Building 2 2 N window
+open Apartment_Building 2 4 N window
 open Apartment_Building 5 1 W window
-open Apartment_Building 6 1 S window
-open Apartment_Building 6 2 S window
-open Apartment_Building 5 7 E window
-open Apartment_Building 1 1 N window
-open Apartment_Building 1 4 N window
-open Apartment_Building 2 7 E window
-person A Anna f hat,glasses
-person B Bea f
-person C Carl m hat
-person D Dan m hat
-person E Eva f hat,glasses,scarf
-silent V Vera f
-clue A dir C 0 -1
-clue A only beside e
-clue B is in B|C
-clue C offset B 1 -3
-clue D is beside r
-clue D is not areacorner
-clue E others m 1
-clue * count 2 on h
-clue * count 1 on c
-extra A is line row e
-extra B is in B|F
-extra C is in D|F
-extra C is in B|D
-extra E is line row 8
-extra E is in C|D
-solution A=1:1:4 B=1:4:8 C=1:5:5 D=1:3:2 E=1:6:1 V=1:2:3
+open Apartment_Building 6 3 S window
+open Apartment_Building 6 6 S window
+open Apartment_Building 2 7 N window
+person A Adam m scarf
+person B Ben m hat
+person C Carl m
+person D Dan m
+person E Eli m scarf
+silent V Vicky f
+clue A diag D
+clue B dir D 0 1
+clue B only beside X
+clue C is not on c
+clue C is beside e
+clue D is row 4
+clue E is in C|E
+clue E is line col w
+clue * count 1 on e
+extra A is in A|F
+extra A is in A|C
+extra B is line col X
+extra D is beside f
+solution A=1:1:4 B=1:5:2 C=1:3:5 D=1:4:1 E=1:6:7 V=1:2:6
 ''',
   '''
 case cat-hard-143
@@ -34805,57 +34769,60 @@ solution A=1:1:2 B=1:7:5 C=1:5:3 D=1:8:1 E=1:3:4 F=1:6:6 G=1:4:7 V=1:2:8
 case cat-hard-154
 setting flats
 area A Roof Terrace
-area B Stairwell
-area C Laundry
+area B Courtyard
+area C Stairwell
 area D Living Room
-area E Cellar
-area F Bedroom
+area E Laundry
+area F Basement
 kind 4 block planter
-kind Z block floor lamp
-kind w block washer
+kind a sit tree
+kind f sit long rug
 kind s sit two-seat sofa
 kind r sit round rug
+kind k block scratching post
+kind w block washer
 kind z block wardrobe
-kind e sit bed
 climb w z
 grid Apartment_Building 6 8
-A.. A.. A.. A.. A41 A41 A.. A..
-E.. E.. E.. E.. C.. C.. F.. F..
-E.. E.. Ez3 Ez3 Cw. C.. F.. F..
-B.. BZ. B.. B.. BZ. B.. Fe4 F..
-D.. D.. D.. D.. Dr. Ds2 Fe4 F..
-D.. DZ. D.. D.. D.. Ds2 F.. F..
-open Apartment_Building 3 1 S door
-open Apartment_Building 3 6 S door closed
-open Apartment_Building 5 1 N door closed
-open Apartment_Building 3 7 W door
-open Apartment_Building 2 4 N door
-open Apartment_Building 4 1 W window
-open Apartment_Building 2 5 N window
-open Apartment_Building 6 1 W window
-open Apartment_Building 6 6 S window
-open Apartment_Building 2 1 N window
-open Apartment_Building 2 3 N window
-open Apartment_Building 2 8 N window
-open Apartment_Building 5 8 E window
-open Apartment_Building 6 8 S window
-person A Adam m hat
-person B Bea f hat,scarf
-person C Carl m hat,scarf
-person D Dan m
-person E Eva f hat,scarf
-silent V Val m
-clue A is front door
-clue B is line row r
-clue B with D
-clue C is front window
-clue D is on e
-clue E only beside z
-clue E is row 2
-extra A is in A|C
-extra B is in C|F
-extra C is row 6
-solution A=1:1:4 B=1:5:8 C=1:6:6 D=1:4:7 E=1:2:3 V=1:3:1
+Fz4 F.. F.. F.. Fz5 Fz5 Ew. E..
+Fz4 F.. F.. F.. F.. F.. E.. E..
+Cf2 Cf2 Cf2 C.. C.. C.. C.. C..
+D.. D.. D.. D.. Ds3 Ds3 D.. D..
+D.. D.. Dk. D.. Dr. D.. D.. D..
+A.. A41 A41 A.. B.. Ba. B.. B..
+open Apartment_Building 2 5 S door closed
+open Apartment_Building 2 8 S door
+open Apartment_Building 4 7 N door
+open Apartment_Building 5 1 S door
+open Apartment_Building 3 1 W window
+open Apartment_Building 4 8 E window
+open Apartment_Building 5 2 S window
+open Apartment_Building 5 7 S window
+open Apartment_Building 2 8 E window
+open Apartment_Building 1 1 W window
+open Apartment_Building 1 6 N window
+person A Anna f glasses
+person B Ben m
+person C Cora f hat,glasses
+person D Dana f hat
+person E Eva f glasses
+silent V Vanda f
+clue A is in D
+clue B dir C 0 1
+clue B is col 5
+clue C is beside s
+clue D is border
+clue D is beside z
+clue E is line col a
+clue * group glasses not border
+clue * count 1 on z
+extra A is line row k
+extra A is not border
+extra B is in B|F
+extra C is row 4
+extra E is in C|D
+extra E is line col s
+solution A=1:5:7 B=1:6:5 C=1:4:4 D=1:1:2 E=1:3:6 V=1:2:1
 ''',
   '''
 case cat-hard-155
@@ -34920,54 +34887,54 @@ solution A=1:1:1 B=1:3:4 C=1:4:5 D=1:2:2 E=1:5:7 V=1:6:8
   '''
 case cat-hard-156
 setting rooftops
-area A Back Yard
-area B Attic
-area C Balcony
-area D Bakery
-area E Roofs
+area A Balcony
+area B Bakery
+area C Roofs
+area D Back Yard
+area E Attic
 area F Alley
 kind f block bicycle
-kind k block cardboard box
 kind y block kitchen corner counter
-kind s block small table
-kind t sit stool
-kind v sit basket
 kind a block chimney
-kind g block planter
-climb k y s
+kind j block crate
+kind m block bookcase
+kind p block bin
+climb y j m
 grid Rooftops 6 8
-B.. C.. E.. E.. Ea. E.. Fg2 Fg2
-B.. C.. Cf. D.. D.. D.. F.. F..
-Bk. C.. D.. D.. D.. D.. D.. D..
-A.. A.. A.. D.. D.. Dy1 Dy1 Ds.
-A.. Af. A.. D.. D.. Dv. Dy1 Dt.
-A.. Af. A.. Dt. Ds. D.. D.. D..
-open Rooftops 2 1 E window
-open Rooftops 3 1 S window
-open Rooftops 3 3 S window
-open Rooftops 3 8 E window
-open Rooftops 6 4 W window
-person A Anna f scarf
-person B Ben m
-person C Cora f hat,scarf
-person D Dan m hat,glasses
-person E Eva f hat
-silent V Victor m
-clue A others glasses 1
-clue A is line col v
-clue B offset C 3 *
-clue B is on y
-clue C is not areacorner
-clue D is row 2
-clue E is front window
-extra A is in D
-extra B is line row s
-extra C is col 4
-extra D is in D|F
-extra D is in B|D
-extra E is line row f
-extra E is in A|D
-solution A=1:3:6 B=1:4:7 C=1:1:4 D=1:2:5 E=1:6:3 V=1:5:1
+D.. Ca. Ca. C.. A.. Af. Fp. F..
+D.. C.. A.. A.. A.. F.. F.. F..
+D.. C.. A.. A.. A.. F.. F.. F..
+Dj. C.. A.. Af. A.. F.. F.. Fp.
+B.. By1 B.. B.. B.. E.. Em2 Em2
+By1 By1 B.. B.. B.. E.. E.. E..
+open Rooftops 5 2 N window
+open Rooftops 5 4 N window
+open Rooftops 6 3 S window
+open Rooftops 5 8 N window
+open Rooftops 5 8 E window
+person A Adam m hat
+person B Ben m hat
+person C Cora f glasses
+person D Dana f scarf
+person E Eva f hat,glasses
+silent V Vlad m
+clue A only beside p
+clue B is not in A
+clue C dir D -1 -1
+clue C offset B 1 -2
+clue D is line row f
+clue D is in C|F
+clue E is areacorner
+clue * group f not border
+clue * count 1 on y
+extra A is col 8
+extra B is line row p
+extra B is in A|C
+extra C is line col y
+extra D is line col f
+extra E is in B|F
+extra E is line row m
+solution A=1:3:8 B=1:1:4 C=1:2:2 D=1:4:6 E=1:5:5 V=1:6:1
 ''',
   '''
 case cat-hard-157
@@ -35474,59 +35441,58 @@ solution A=1:3:8 B=1:5:7 C=1:2:4 D=1:6:3 E=1:4:1 V=1:1:6
   '''
 case cat-hard-166
 setting flats
-area A Roof Terrace
-area B Courtyard
+area A Courtyard
+area B Roof Terrace
 area C Stairwell
-area D Living Room
-area E Cellar
-area F Laundry
-kind u sit sunbed
-kind n sit garden bench
-kind g sit long bench
+area D Bedroom
+area E Basement
+area F Living Room
+kind i block bin
+kind c sit stool
+kind Z block floor lamp
+kind e sit bed
+kind y sit cat bed
+kind 8 block ladder
 kind o sit corner sofa
 kind r sit round rug
-kind 8 block ladder
-kind d block crate
-kind w block washer
-climb d w
 grid Apartment_Building 6 8
-E.. Ed. E83 E83 E83 E.. F.. F..
-E.. E.. E.. E.. E.. E.. Fw. F..
-C.. C.. C.. C.. Cg1 Cg1 Cg1 C..
-D.. D.. Do2 Do2 D.. Dr. D.. D..
-D.. D.. Dr. Do2 D.. D.. D.. D..
-A.. A.. Au. A.. B.. B.. B.. Bn.
-open Apartment_Building 2 4 S door
-open Apartment_Building 2 8 S door closed
-open Apartment_Building 4 2 N door closed
-open Apartment_Building 5 5 S door closed
-open Apartment_Building 3 1 W window
+Ai. D.. De1 F.. F.. F.. F.. F..
+A.. D.. De1 F.. Fo3 F.. F.. F..
+A.. D.. Dy. Fr. Fo3 Fo3 F.. F..
+B.. D.. D.. C.. CZ. C.. C.. C..
+Bc. D.. D.. E.. E.. E.. E.. E..
+B.. D.. D.. E82 E82 E82 E.. E..
+open Apartment_Building 4 3 E door closed
+open Apartment_Building 3 7 S door
+open Apartment_Building 5 6 N door
+open Apartment_Building 2 2 W door
 open Apartment_Building 4 8 E window
-open Apartment_Building 5 2 S window
-open Apartment_Building 5 8 E window
-open Apartment_Building 1 1 N window
 open Apartment_Building 1 3 N window
-open Apartment_Building 1 8 N window
-person A Adam m glasses
-person B Ben m hat
-person C Cora f
+open Apartment_Building 5 2 W window
+open Apartment_Building 6 2 W window
+open Apartment_Building 6 6 S window
+open Apartment_Building 6 8 E window
+open Apartment_Building 1 4 N window
+open Apartment_Building 3 8 E window
+person A Anna f
+person B Ben m glasses
+person C Carl m glasses
 person D Dan m scarf
-person E Eli m
-silent V Vicky f
-clue A is line col r
-clue A is line row g
-clue B dir D 0 -1
-clue B offset E -2 *
-clue B is not beside o
-clue C is front door
-clue D others hat 1
-clue D is areacorner
-clue E is beside n
-clue * count 1 on d
-clue * count 0 on r
-extra C is line row w
-extra D is line row r
-solution A=1:3:3 B=1:4:1 C=1:2:4 D=1:5:8 E=1:6:7 V=1:1:2
+person E Eva f glasses
+silent V Viola f
+clue A dir B -1 0
+clue A is not in A
+clue B is in B|D
+clue C is row 1
+clue C only beside e
+clue D is beside r
+clue E is line row c
+clue * group f border
+clue * count 0 on o
+extra A is line col c
+extra B is row 6
+extra E is in B|E
+solution A=1:4:1 B=1:6:3 C=1:1:2 D=1:2:4 E=1:5:8 V=1:3:7
 ''',
   '''
 case cat-hard-167
@@ -35590,55 +35556,53 @@ solution A=1:3:8 B=1:5:5 C=1:4:7 D=1:6:4 E=1:1:1 V=1:2:2
   '''
 case cat-hard-168
 setting rooftops
-area A Bakery
-area B Alley
-area C Attic
-area D Back Yard
-area E Balcony
-area F Roofs
-kind y block kitchen corner counter
-kind k block cardboard box
-kind n sit long rug
+area A Attic
+area B Bakery
+area C Back Yard
+area D Roofs
+area E Alley
+area F Balcony
+kind m block bookcase
 kind j block crate
-kind 0 block candle
-kind b block plant
+kind w block till counter
+kind p block bin
 kind a block chimney
-climb y k j
+kind b block plant
+climb m j w
 grid Rooftops 6 8
-Dj. D.. B.. Bk. A.. A.. A.. A..
-D.. D.. B.. A.. A.. A.. Ay1 A..
-D.. C.. C.. C0. C.. A.. Ay1 Ay1
-C.. C.. C.. C.. Cn2 Cn2 Cn2 Eb.
-Cj. C.. C.. C.. F.. F.. F.. E..
-C.. C.. C0. C.. F.. Fa. F.. Fa.
-open Rooftops 1 5 W window
-open Rooftops 1 8 N window
-open Rooftops 3 8 S window
-open Rooftops 4 5 S window
-open Rooftops 4 7 E window
-open Rooftops 6 4 S window
-person A Anna f
-person B Bea f hat
-person C Cora f
-person D Dana f hat
+C.. Ej. E.. E.. A.. A.. A.. A..
+Cp. C.. E.. Ej. Am2 Am2 Aj. A..
+C.. Cp. C.. D.. D.. A.. A.. A..
+C.. B.. Da. Da. D.. Am1 Am1 A..
+Bw3 Bw3 B.. B.. D.. D.. F.. Fb.
+B.. B.. B.. B.. D.. D.. F.. F..
+open Rooftops 1 5 N window
+open Rooftops 2 5 S window
+open Rooftops 3 6 W window
+open Rooftops 5 1 W window
+open Rooftops 5 4 E window
+open Rooftops 6 2 S window
+person A Adam m
+person B Ben m glasses,scarf
+person C Carl m
+person D Dana f
 person E Eva f hat
-silent V Vicky f
-clue A offset D * 1
-clue A is line row a
-clue B is line row 0
-clue B is not on y
-clue C offset D -1 -2
-clue C is in D|F
-clue D is not front window
-clue E is front window
-clue * count 0 on n
-extra A is in A|C
-extra B is row 3
-extra C is in D
-extra D is row 2
-extra D is line col 0
-extra E is line col n
-solution A=1:6:4 B=1:3:6 C=1:1:1 D=1:2:3 E=1:5:5 V=1:4:2
+silent V Vlad m
+clue A is line row b
+clue B is in B
+clue C is in A|F
+clue C is in B|F
+clue D is line row j
+clue D offset A * -3
+clue E only beside m
+clue * group f not border
+extra A is in D
+extra B is col 2
+extra B is not border
+extra C is row 6
+extra D is in B|E
+extra E is col 7
+solution A=1:5:6 B=1:4:2 C=1:6:8 D=1:2:3 E=1:3:7 V=1:1:4
 ''',
   '''
 case cat-hard-169
@@ -35726,51 +35690,48 @@ kind f block bicycle
 kind g block planter
 kind j block crate
 kind a block chimney
+kind l block wardrobe
 kind i block trunk
-kind m block bookcase
 kind w block till counter
-kind s block small table
-kind t sit stool
-climb j i m w s
+kind u block bread rack
+climb j l i w
 grid Rooftops 7 7
 B.. Bg1 Bg1 B.. A.. Af. A..
-B.. B.. B.. E.. Em2 Em2 E..
-Cj. B.. E.. E.. E.. E.. E..
-C.. C.. C.. E.. Ei. E.. Ei.
-C.. C.. Cj. F.. F.. F.. F..
-Da. D.. D.. Fw3 Fw3 F.. F..
-Da. D.. D.. F.. Fs. Ft. F..
-open Rooftops 2 4 N window
-open Rooftops 2 7 N window
-open Rooftops 3 3 N window
-open Rooftops 5 7 E window
+B.. B.. B.. El2 E.. E.. E..
+Cj. B.. E.. El2 Ei. E.. E..
+C.. C.. C.. E.. E.. E.. E..
+C.. C.. Cj. F.. Fw3 Fw3 Fu.
+Da. D.. D.. F.. F.. F.. F..
+Da. D.. D.. F.. F.. F.. F..
+open Rooftops 2 4 W window
+open Rooftops 2 6 N window
+open Rooftops 2 7 E window
+open Rooftops 6 4 W window
 open Rooftops 6 7 E window
-open Rooftops 7 4 S window
-person A Adam m
-person B Ben m
-person C Cora f glasses
-person D Dan m hat
-person E Eli m glasses
-person F Faye f
-silent V Vince m
-clue A alone
-clue A is in E|F
-clue A is border
-clue B offset E -3 *
-clue B is line col j
-clue C is not in A
-clue D offset C * 2
-clue D is line row w
-clue E is not beside f
-clue F is line row i
-clue * group glasses border
-extra B is beside g
-extra C is line row g
-extra D is in A|F
-extra E is line col a
-extra E is areacorner
-extra F is line col g
-solution A=1:3:7 B=1:2:3 C=1:1:4 D=1:6:6 E=1:5:1 F=1:4:2 V=1:7:5
+open Rooftops 7 7 E window
+person A Adam m scarf
+person B Bea f hat
+person C Carl m hat
+person D Dan m scarf
+person E Eli m hat,glasses
+person F Finn m hat,scarf
+silent V Val m
+clue A dir C -1 0
+clue A others m 1
+clue A is line col g
+clue B is line col l
+clue C notwith B
+clue D dir E -1 1
+clue D is areacorner
+clue E is front window
+clue F only beside f
+extra B is line row a
+extra C is line col j
+extra C is line row j
+extra D is in A|E
+extra E is in D|E
+extra E is not border
+solution A=1:4:2 B=1:7:4 C=1:5:1 D=1:2:7 E=1:6:3 F=1:1:5 V=1:3:6
 ''',
   '''
 case cat-hard-171
@@ -36228,73 +36189,76 @@ solution A=1:7:2 B=1:3:8 C=1:2:4 D=1:1:3 E=1:6:6 F=1:5:5 G=1:8:1 V=1:4:7
   '''
 case cat-hard-178
 setting flats
-area A Roof Terrace
-area B Courtyard
+area A Courtyard
+area B Roof Terrace
 area C Stairwell
-area D Living Room
-area E Bedroom
-area F Laundry
-area G Cellar
-kind p block plant
+area D Bedroom
+area E Living Room
+area F Wine Cellar
+area G Laundry
 kind a sit tree
-kind b block bicycle
-kind q sit long sofa
-kind r sit round rug
+kind c sit stool
+kind j sit steps
 kind e sit bed
 kind y sit cat bed
+kind q sit long sofa
+kind r sit round rug
+kind W block wine rack
+kind h block shelf
 kind w block washer
-kind z block wardrobe
-kind l sit barrel
-climb w z
+climb h w
 grid Apartment_Building 8 8
-G.. G.. E.. E.. Ee2 Ee2 E.. ---
-Gl. G.. Ey. E.. E.. E.. E.. E..
-G.. G.. Cb. C.. C.. C.. Cb. C..
-G.. G.. D.. Dr. Dq1 Dq1 Dq1 Fw.
-Gl. G.. D.. D.. D.. D.. D.. F..
-Gz3 Gz3 D.. D.. D.. D.. Dr. F..
---- G.. D.. D.. D.. D.. D.. F..
---- --- A.. A.. Ap. B.. Ba. B..
-open Apartment_Building 2 6 S door closed
-open Apartment_Building 1 2 E door
-open Apartment_Building 7 3 W door
-open Apartment_Building 5 8 W door closed
-open Apartment_Building 7 4 S door closed
-open Apartment_Building 3 8 E window
-open Apartment_Building 7 3 S window
-open Apartment_Building 7 5 S window
-open Apartment_Building 1 4 N window
-open Apartment_Building 2 8 E window
-open Apartment_Building 4 8 E window
-open Apartment_Building 5 8 E window
+E.. Eq3 Eq3 Eq3 C.. D.. D.. ---
+E.. E.. Er. E.. Cj1 D.. Dy. A..
+E.. E.. E.. E.. Cj1 D.. D.. Aa.
+E.. E.. E.. E.. Cj1 De2 D.. A..
+E.. E.. E.. E.. C.. De2 D.. B..
+F.. F.. FW. F.. C.. D.. Dy. B..
+F.. Fh. F.. FW. C.. Gw. G.. Bc.
+F.. F.. F.. F.. C.. G.. G.. ---
+open Apartment_Building 5 4 E door
+open Apartment_Building 6 6 W door
+open Apartment_Building 8 4 E door
+open Apartment_Building 8 6 W door
+open Apartment_Building 4 7 E door closed
+open Apartment_Building 8 5 S window
+open Apartment_Building 1 7 E window
+open Apartment_Building 3 7 E window
 open Apartment_Building 1 1 W window
+open Apartment_Building 1 3 N window
 open Apartment_Building 2 1 W window
-open Apartment_Building 7 2 W window
-person A Anna f
+open Apartment_Building 8 1 W window
+open Apartment_Building 8 3 S window
+open Apartment_Building 8 6 S window
+person A Adam m
 person B Ben m
 person C Cora f
 person D Dana f
 person E Eva f
-person F Faye f
+person F Finn m
 person G Gina f
-silent V Vince m
-clue A is on z
-clue B is beside l
-clue C is in A|C
-clue C dir F -1 1
-clue C is front door
-clue D is front window
+silent V Viola f
+clue A offset B * -2
+clue A is line row j
+clue B only beside r
+clue C is on e
+clue D dir C -1 0
+clue D is in C|E
 clue E is line row y
-clue F is row 8
-clue G is line col r
-clue G is not areacorner
-clue G is row 1
-clue * count 1 on q
-extra B is col 2
-extra D is in D
-extra E is in D|E
-extra F is in A|E
-solution A=1:6:1 B=1:5:2 C=1:3:6 D=1:7:5 E=1:2:8 F=1:8:3 G=1:1:4 V=1:4:7
+clue F is in F|G
+clue G alone
+clue G is row 3
+clue * group m not border
+extra A is in E|F
+extra B is line col W
+extra B is not border
+extra D is areacorner
+extra E is in D|F
+extra E is in A|F
+extra F is in E|G
+extra F is line row c
+extra G is in A|D
+solution A=1:4:2 B=1:2:4 C=1:5:6 D=1:1:5 E=1:6:1 F=1:7:7 G=1:3:8 V=1:8:3
 ''',
   '''
 case book-cat-12-118
@@ -36310,113 +36274,116 @@ kind t sit stool
 kind 0 block candle
 kind a block chimney
 kind b block plant
-kind k block cardboard box
-kind h sit long bench
+kind g block planter
+kind q sit barrel
+kind d block washing line
+kind f block bicycle
 kind j block crate
-kind z block hedge
-climb w k j
+climb w j
 grid Rooftops 8 8
-F.. Fz3 F.. F.. F.. F.. Fj. F..
-F.. Fz3 Fz3 F.. F.. F.. Fj. F..
-Db. D.. F.. F.. Fh2 Fh2 Fh2 F..
-B.. D.. D.. D.. Db. A.. F.. F..
+F.. F.. F.. F.. F.. F.. F.. F..
+Ff. F.. F.. F.. F.. F.. F.. F..
+D.. D.. F.. Fd3 Fd3 Fd3 F.. F..
+B.. Db. D.. Db. D.. A.. Ff. Fj.
 B0. D.. D.. C.. Ca. A.. F.. F..
 B.. D.. D.. C.. C.. A.. Aw1 Aw1
-B.. D.. D.. At. A.. At. A.. A..
-E.. Ek. E.. A.. A.. A.. A.. A..
-open Rooftops 6 6 W window
+B.. Dg2 Dg2 At. A.. At. A.. A..
+E.. Eq. E.. A.. A.. A.. A.. A..
+open Rooftops 5 6 E window
 open Rooftops 7 4 W window
-open Rooftops 8 8 E window
+open Rooftops 8 4 S window
 open Rooftops 4 1 W window
 open Rooftops 6 1 E window
-open Rooftops 6 1 W window
-person A Anna f hat,glasses
-person B Ben m hat,glasses
-person C Cora f glasses
-person D Dan m hat,scarf
-person E Eva f scarf
+open Rooftops 7 1 W window
+person A Anna f
+person B Bea f glasses
+person C Cora f
+person D Dan m hat
+person E Eva f hat,scarf
 person F Finn m hat
-person G Gina f hat,scarf
+person G Gina f hat,glasses
 silent V Victor m
-clue A offset E -1 *
-clue A is line row a
-clue B is col 8
-clue C alonewith A D
-clue C is line col b
-clue D is not beside z
-clue E is in D
-clue F notwith C
-clue G is on t
-clue G is col 6
-extra A is line col w
-extra B is in A|D
-extra B is areacorner
-extra C is in B|F
-extra D is line row j
+clue A is line row g
+clue B dir F 0 -1
+clue B offset A * 1
+clue B with E
+clue C is not border
+clue C is row 3
+clue D others any 3
+clue E is in D|F
+clue F offset G -2 *
+clue G is beside a
+clue * group m border
+extra A only on t
+extra C is line col g
+extra D is areacorner
+extra D is in C|F
+extra E is in E|F
 extra E is col 3
-extra F only beside 0
-solution A=1:5:7 B=1:8:8 C=1:2:5 D=1:1:4 E=1:6:3 F=1:4:1 G=1:7:6 V=1:3:2
+extra F is line row f
+extra F is col 8
+solution A=1:7:6 B=1:5:7 C=1:3:2 D=1:1:1 E=1:2:3 F=1:4:8 G=1:6:5 V=1:8:4
 ''',
   '''
 case cat-hard-180
 setting rooftops
-area A Attic
-area B Balcony
-area C Back Yard
-area D Alley
-area E Bakery
+area A Back Yard
+area B Bakery
+area C Alley
+area D Attic
+area E Balcony
 area F Roofs
-kind j block crate
-kind e sit steps
-kind b block plant
-kind f block bicycle
+kind z block hedge
+kind w block till counter
+kind t sit stool
 kind g block planter
-kind y block kitchen corner counter
+kind q sit barrel
+kind l block wardrobe
+kind 0 block candle
+kind f block bicycle
 kind a block chimney
-climb j y
+kind e sit steps
+climb w l
 grid Rooftops 8 8
-Ey4 E.. E.. E.. Be1 B.. --- ---
-Ey4 Ey4 E.. B.. Be1 B.. B.. ---
-E.. E.. B.. B.. Be1 B.. B.. B..
-Bf. B.. B.. B.. B.. Bg2 B.. Bb.
-Cj. A.. D.. B.. Bf. Bg2 Bb. B..
-C.. Aj. D.. B.. B.. F.. F.. F..
---- A.. Dg3 B.. B.. F.. F.. F..
---- --- Dg3 Fa. F.. F.. Fa. F..
-open Rooftops 5 2 N window
-open Rooftops 7 2 S window
-open Rooftops 1 2 N window
-open Rooftops 1 3 N window
-open Rooftops 3 1 W window
-person A Anna f
-person B Ben m
-person C Carl m
-person D Dan m
+--- --- D.. D.. D.. F.. F.. ---
+--- B.. D.. D.. D.. D0. F.. F..
+Bt. B.. Dl5 Dl5 A.. D.. F.. F..
+B.. Bw2 Bw2 A.. A.. A.. E.. F..
+B.. B.. Bt. Az1 Az1 A.. E.. Fa.
+B.. B.. C.. C.. C.. A.. Ef. Fe6
+C.. C.. C.. Cq. C.. C.. C.. Fe6
+Cg4 Cg4 C.. Cg3 Cg3 C.. C.. Fe6
+open Rooftops 3 1 N window
+open Rooftops 4 1 W window
+open Rooftops 5 3 S window
+open Rooftops 1 4 N window
+open Rooftops 2 6 E window
+open Rooftops 3 4 E window
+person A Adam m
+person B Bea f
+person C Cora f
+person D Dana f
 person E Eli m
-person F Faye f
-person G Gina f
-silent V Vera f
-clue A offset C 1 -1
-clue B is row 7
-clue C is row 5
-clue D is line col a
-clue E is line col e
-clue F others m 1
-clue F is line col b
-clue G is corner
-clue * count 2 on y
-extra A is col 3
-extra A is in D|F
-extra B is in B|F
-extra B is in A|F
-extra C is in B
-extra D is in B|D
-extra D is col 7
-extra E is line row g
-extra E is in B|E
-extra F is beside a
-extra G is in E|F
-solution A=1:6:3 B=1:7:6 C=1:5:4 D=1:3:7 E=1:4:5 F=1:8:8 G=1:1:1 V=1:2:2
+person F Finn m
+person G Gus m
+silent V Vanda f
+clue A is beside a
+clue B offset G 1 *
+clue B is line row g
+clue C is col 3
+clue D is in D|E
+clue E offset F 2 -3
+clue E only on t
+clue F alone
+clue G is in C|E
+extra B is in A|C
+extra C is in C|F
+extra C is not border
+extra D is in E|F
+extra F is in A|D
+extra F is row 1
+extra G is line row q
+solution A=1:4:8 B=1:8:6 C=1:6:3 D=1:5:7 E=1:3:1 F=1:1:4 G=1:7:5 V=1:2:2
 ''',
   '''
 case cat-hard-181
@@ -36831,62 +36798,60 @@ solution A=1:4:3 B=1:6:7 C=1:8:5 D=1:2:4 E=1:7:1 F=1:1:2 G=1:5:6 V=1:3:8
 case book-cat-12-119
 setting rooftops
 area A Roofs
-area B Attic
-area C Alley
-area D Bakery
+area B Bakery
+area C Attic
+area D Alley
 area E Back Yard
 area F Balcony
 kind a block chimney
-kind k block cardboard box
-kind e sit steps
 kind w block till counter
 kind v sit basket
-kind h sit long bench
-kind p block bin
-kind b block plant
-climb k w
+kind k block cardboard box
+kind j block crate
+kind d block washing line
+kind f block bicycle
+climb w k j
 grid Rooftops 8 8
-C.. C.. C.. A.. A.. A.. F.. Fb.
-C.. C.. C.. A.. A.. F.. F.. B..
-C.. Ce1 C.. Aa. A.. F.. B.. Bk.
-C.. Ce1 C.. E.. Eh4 D.. D.. Dv.
-E.. Ce1 E.. E.. Eh4 E.. Dw2 Dw2
-E.. E.. E.. E.. Eh4 E.. D.. D..
-Eh3 Eh3 Eh3 E.. Ep. E.. E.. D..
-E.. E.. E.. E.. E.. E.. E.. D..
-open Rooftops 2 8 N window
-open Rooftops 3 7 W window
-open Rooftops 4 6 S window
-open Rooftops 5 7 W window
-open Rooftops 6 7 S window
-person A Adam m
-person B Ben m
-person C Cora f hat
-person D Dan m hat
-person E Eli m
+B.. B.. A.. A.. Aa. A.. A.. Aa.
+B.. B.. B.. B.. Bw1 Bw1 A.. C..
+B.. B.. Bv. B.. C.. C.. C.. C..
+B.. B.. B.. C.. Ck. Cj. C.. Ck.
+F.. B.. B.. Bv. E.. E.. C.. C..
+F.. F.. Ff. E.. E.. E.. Ed2 E..
+F.. F.. F.. Dk. E.. E.. Ed2 E..
+Ff. D.. D.. D.. E.. Ej. Ed2 E..
+open Rooftops 1 1 N window
+open Rooftops 2 1 W window
+open Rooftops 5 2 W window
+open Rooftops 2 8 W window
+open Rooftops 4 5 S window
+open Rooftops 5 8 S window
+person A Anna f hat,scarf
+person B Ben m scarf
+person C Carl m
+person D Dana f scarf
+person E Eli m hat,scarf
 person F Faye f
-person G Gina f glasses,scarf
-silent V Val m
-clue A is corner
-clue B others m 1
-clue C is beside a
-clue D offset C * -3
-clue E is line col e
-clue E others hat 1
-clue F is line row w
-clue G is in A
-clue * count 0 on h
-extra A is in D|E
-extra B is beside w
-extra B is areacorner
-extra D is line row v
-extra D is line row h
-extra E is in C
-extra F is in A|E
-extra F is line col h
-extra G is line col p
-extra G is not border
-solution A=1:8:8 B=1:6:7 C=1:2:4 D=1:4:1 E=1:1:2 F=1:5:3 G=1:3:5 V=1:7:6
+person G Gus m
+silent V Vanda f
+clue A dir C 1 1
+clue A is on j
+clue B is not front window
+clue B is line row f
+clue C is beside k
+clue D is corner
+clue E others f 2
+clue E is line row w
+clue F offset C -1 *
+clue G is in D|E
+clue * count 1 on v
+extra B is row 6
+extra C is row 4
+extra E is in B|D
+extra F is on v
+extra G is in C|E
+extra G is line row d
+solution A=1:8:6 B=1:6:5 C=1:4:4 D=1:1:1 E=1:2:2 F=1:3:3 G=1:7:8 V=1:5:7
 ''',
   '''
 case cat-hard-188
@@ -37027,77 +36992,73 @@ solution A=1:7:7 B=1:5:1 C=1:3:2 D=1:4:6 E=1:2:4 F=1:8:3 G=1:6:8 V=1:1:5
   '''
 case cat-hard-190
 setting flats
-area A Roof Terrace
-area B Courtyard
+area A Courtyard
+area B Roof Terrace
 area C Stairwell
 area D Laundry
-area E Living Room
-area F Cellar
-area G Bedroom
-kind p block plant
+area E Bedroom
+area F Wine Cellar
+area G Living Room
 kind n sit garden bench
-kind b block bicycle
+kind p block plant
+kind g sit long bench
 kind w block washer
-kind s sit two-seat sofa
-kind r sit round rug
-kind Z block floor lamp
-kind z block wardrobe
 kind e sit bed
-kind y sit cat bed
-climb w z
+kind W block wine rack
+kind h block shelf
+kind q sit long sofa
+kind r sit round rug
+climb w h
 grid Apartment_Building 8 8
---- --- Dw. C.. Gy. G.. G.. Ge3
---- D.. D.. C.. G.. G.. G.. Ge3
-A.. F.. F.. Cb. G.. Gy. G.. G..
-Ap. F.. F.. C.. E.. Er. Es1 Es1
-A.. F.. Fz2 C.. E.. E.. E.. E..
-Bn. F.. Fz2 C.. E.. E.. EZ. E..
-B.. F.. F.. C.. E.. E.. E.. E..
---- F.. F.. Cb. E.. E.. E.. EZ.
-open Apartment_Building 2 3 E door
-open Apartment_Building 2 5 W door
-open Apartment_Building 4 3 E door
-open Apartment_Building 7 5 W door
-open Apartment_Building 3 2 W door
-open Apartment_Building 1 4 N window
-open Apartment_Building 1 3 N window
-open Apartment_Building 4 8 E window
-open Apartment_Building 5 8 E window
-open Apartment_Building 8 6 S window
-open Apartment_Building 5 2 W window
-open Apartment_Building 6 2 W window
-open Apartment_Building 1 5 N window
-open Apartment_Building 1 8 E window
-person A Adam m
+--- --- An. A.. A.. B.. Bp. ---
+--- G.. G.. G.. Gq3 F.. F.. F..
+G.. G.. G.. Gr. Gq3 FW. F.. Fh.
+G.. G.. G.. G.. Gq3 F.. F.. FW.
+G.. G.. G.. G.. G.. F.. Fh. F..
+Cg1 Cg1 Cg1 C.. C.. C.. C.. C..
+E.. E.. E.. E.. Ee2 Ee2 Dw. D..
+E.. E.. E.. E.. Ep. Ep. D.. D..
+open Apartment_Building 5 5 S door
+open Apartment_Building 5 6 S door closed
+open Apartment_Building 7 4 N door closed
+open Apartment_Building 7 8 N door
+open Apartment_Building 2 4 N door closed
+open Apartment_Building 6 1 W window
+open Apartment_Building 7 8 E window
+open Apartment_Building 8 1 W window
+open Apartment_Building 8 4 S window
+open Apartment_Building 2 7 N window
+open Apartment_Building 2 8 E window
+open Apartment_Building 2 2 N window
+open Apartment_Building 2 3 N window
+open Apartment_Building 2 5 N window
+person A Anna f
 person B Ben m
 person C Carl m
 person D Dana f
-person E Eli m
+person E Eva f
 person F Finn m
 person G Gina f
-silent V Vanda f
-clue A is row 5
-clue B dir A -1 1
-clue B is not beside z
-clue C is in E|G
-clue C notwith G
-clue C dir E 1 0
-clue D offset E 1 *
-clue E is line row y
-clue E is in B|G
-clue F is beside Z
-clue F is not border
-clue G is line col Z
-clue G is in C|E
-clue * group f not border
-extra A is in A|F
-extra A is front window
-extra B is in F|G
-extra D is beside b
-extra E is line row w
-extra F is line row z
-extra G is line col s
-solution A=1:5:1 B=1:4:2 C=1:3:5 D=1:2:4 E=1:1:8 F=1:6:6 G=1:7:7 V=1:8:3
+silent V Viola f
+clue A is beside p
+clue B is in A|B
+clue C is row 4
+clue C is beside h
+clue D is front window
+clue E alonewith C
+clue F dir G 1 -1
+clue F is on e
+clue G is line col p
+clue * count 0 on h
+extra A is in A|E
+extra B is in A|G
+extra B is areacorner
+extra D is in B|G
+extra D is line row q
+extra E is in A|F
+extra E is line row h
+extra G is in C
+solution A=1:8:4 B=1:1:3 C=1:4:7 D=1:2:2 E=1:5:8 F=1:7:5 G=1:6:6 V=1:3:1
 ''',
   '''
 case cat-hard-191
@@ -37177,140 +37138,131 @@ solution A=1:2:3 B=1:8:4 C=1:4:1 D=1:7:5 E=1:1:6 F=1:3:2 G=1:5:8 V=1:6:7
   '''
 case cat-hard-192
 setting rooftops
-area A Back Yard
-area B Balcony
-area C Roofs
-area D Attic
-area E Alley
-area F Bakery
-kind z block hedge
-kind p block bin
-kind h sit long bench
+area A Balcony
+area B Roofs
+area C Bakery
+area D Alley
+area E Attic
+area F Back Yard
+kind g block planter
 kind a block chimney
-kind l block wardrobe
-kind k block cardboard box
 kind e sit steps
-kind j block crate
+kind c block skylight
 kind w block till counter
-climb l k j w
+kind j block crate
+kind k block cardboard box
+climb w j k
 grid Rooftops 8 8
---- --- E.. E.. E.. B.. Bh2 B..
---- E.. E.. E.. E.. B.. Bh2 B..
-F.. E.. Ej. Ee4 Ee4 Ee4 Bh2 B..
-Fw5 Fw5 E.. E.. A.. A.. Az1 A..
-F.. F.. D.. D.. D.. Ap. Az1 A..
-F.. F.. D.. Dl3 D.. D.. A.. A..
---- D.. D.. Dl3 D.. C.. A.. C..
---- --- D.. D.. Dk. C.. C.. Ca.
-open Rooftops 5 5 E window
-open Rooftops 7 2 W window
-open Rooftops 8 4 S window
-open Rooftops 3 1 W window
-open Rooftops 4 2 N window
-open Rooftops 6 1 S window
+--- B.. Cw4 Cw4 C.. C.. D.. D..
+B.. B.. B.. B.. C.. D.. Dj. Dj.
+Be2 B.. B.. Ba. B.. D.. D.. D..
+Be2 B.. Bc3 Bc3 B.. B.. Ba. D..
+Be2 B.. Ej. E.. B.. B.. B.. F..
+E.. E.. E.. E.. B.. A.. A.. F..
+E.. E.. Ej. E.. A.. A.. F.. Fj.
+E.. E.. Ek. A.. Ag1 Ag1 F.. ---
+open Rooftops 1 4 N window
+open Rooftops 1 4 S window
+open Rooftops 1 6 S window
+open Rooftops 5 3 W window
+open Rooftops 6 1 W window
+open Rooftops 7 1 W window
 person A Adam m
 person B Ben m
-person C Cora f
+person C Carl m
 person D Dana f
 person E Eva f
 person F Faye f
-person G Gus m
-silent V Vince m
-clue A is not in A
-clue B offset D -2 -2
-clue B is line row p
-clue C only beside j
-clue D dir F 1 -1
-clue D is line col h
-clue E is beside w
-clue F is row 2
-clue G with C
-extra A is line row a
-extra A is in C
-extra B is in D
-extra C is line col j
-extra D is in A|F
-extra E is col 1
-extra F is line row h
-extra F is in B
-extra G is in C|E
-extra G is line col l
-solution A=1:8:6 B=1:5:5 C=1:4:3 D=1:7:7 E=1:3:1 F=1:2:8 G=1:1:4 V=1:6:2
+person G Gina f
+silent V Vanda f
+clue A is in D|F
+clue A is row 1
+clue B with F
+clue B is front window
+clue C is line row e
+clue D is in D
+clue D is border
+clue E is line col a
+clue F is row 4
+clue F is beside c
+clue G is beside g
+extra B is in B|C
+extra C is beside a
+extra D is col 8
+extra E is in E
+extra G is line col g
+solution A=1:1:7 B=1:5:2 C=1:3:3 D=1:2:8 E=1:6:4 F=1:4:5 G=1:7:6 V=1:8:1
 ''',
   '''
 case cat-hard-193
 setting home_cat
 area A Garden
 area B Hall
-area C Kitchen
-area D Living Room
-area E Bathroom
-area F Bedroom
-area G Garage
+area C Garage
+area D Kitchen
+area E Bedroom
+area F Living Room
+area G Bathroom
 kind h block hedge
-kind i sit long bench
-kind n block kitchen corner counter
-kind f sit corner sofa
-kind r sit round rug
-kind c sit stool
-kind z block bathtub
-kind b sit bed
+kind 8 block cardboard box
 kind a sit car
-climb n
+kind k block kitchen worktop
+kind s block shelf
+kind b sit bed
+kind c sit stool
+kind g sit long sofa
+kind r sit round rug
+kind z block bathtub
+climb 8 k s
 grid Home 8 8
-C.. C.. C.. B.. D.. D.. D.. ---
-C.. Cn3 C.. B.. D.. D.. D.. Ah1
-C.. Cn3 Cn3 B.. D.. D.. D.. Ah1
-F.. F.. F.. B.. D.. D.. D.. A..
-Fb6 F.. F.. Bi2 D.. Df4 Dc. A..
-Fb6 F.. F.. Bi2 Dr. Df4 Df4 A..
-E.. E.. Ez5 Bi2 G.. G.. Ga7 A..
-E.. E.. Ez5 B.. G.. G.. Ga7 ---
-open Home 2 3 E door closed
-open Home 3 5 W door closed
-open Home 4 3 E door
-open Home 8 5 W door
-open Home 7 2 N door closed
-open Home 4 7 E door
-open Home 8 4 S window
-open Home 1 2 N window
-open Home 2 1 W window
-open Home 1 6 N window
-open Home 1 7 N window
-open Home 6 7 E window
-open Home 8 1 S window
-open Home 8 3 S window
+--- A.. A.. A.. Ah1 Ah1 --- ---
+C.. C.. C.. G.. G.. Gz6 Fg5 ---
+C.. Ca2 Ca2 G.. G.. Gz6 Fg5 F..
+B.. B.. B8. B.. B8. B.. Fg5 F..
+E.. E.. Ec. Ds. D.. Dk3 Fr. F..
+E.. E.. Eb4 D.. D.. Dk3 F.. F..
+E.. E.. Eb4 D.. D.. D.. F.. F..
+E.. E.. E.. D.. Ds. D.. F.. F..
+open Home 3 1 S door
+open Home 3 4 S door
+open Home 5 1 N door
+open Home 8 4 W door closed
+open Home 8 7 W door closed
+open Home 2 3 N door
 open Home 4 1 W window
-open Home 7 7 E window
-open Home 8 7 S window
-person A Anna f
+open Home 2 1 N window
+open Home 2 2 N window
+open Home 8 6 S window
+open Home 5 1 W window
+open Home 8 1 W window
+open Home 2 7 E window
+open Home 6 8 E window
+open Home 8 8 S window
+open Home 2 6 N window
+person A Adam m
 person B Ben m
 person C Cora f
-person D Dan m
-person E Eva f
+person D Dana f
+person E Eli m
 person F Finn m
-person G Gus m
-silent V Val m
-clue A is areacorner
-clue A offset G -2 3
-clue B is in G
-clue C offset F -1 -3
-clue D notwith F
-clue E is col 7
-clue F is line row r
-clue G only on n
-clue G alone
-extra A is in D|E
-extra B is line col f
-extra B is row 8
-extra C is in B|F
-extra C is in A|F
-extra D is in A|G
-extra D is front window
-extra E is line row h
-extra F is in A|B
-extra G is row 3
-solution A=1:1:5 B=1:8:6 C=1:5:1 D=1:7:8 E=1:2:7 F=1:6:4 G=1:3:2 V=1:4:3
+person G Gina f
+silent V Vera f
+clue A is on 8
+clue B is line row b
+clue B is col 1
+clue C only beside h
+clue D is line col c
+clue E dir G -1 1
+clue E is front window
+clue F only on g
+clue G is not on k
+clue * count 1 on a
+extra D is in C|G
+extra E is in A|F
+extra F is line row z
+extra G only beside s
+extra G is areacorner
+solution A=1:4:5 B=1:7:1 C=1:1:4 D=1:3:3 E=1:6:8 F=1:2:7 G=1:8:6 V=1:5:2
 ''',
   '''
 case cat-hard-194
@@ -37436,66 +37388,65 @@ solution A=1:4:3 B=1:1:6 C=1:5:2 D=1:2:4 E=1:6:1 F=1:3:7 G=1:8:5 V=1:7:8
   '''
 case book-cat-12-120
 setting rooftops
-area A Roofs
-area B Back Yard
-area C Attic
+area A Back Yard
+area B Attic
+area C Alley
 area D Bakery
-area E Alley
-area F Balcony
-kind a block chimney
-kind e sit steps
+area E Balcony
+area F Roofs
 kind p block bin
-kind j block crate
-kind o sit window seat
-kind 0 block candle
-kind y block kitchen corner counter
+kind l block wardrobe
+kind m block bookcase
+kind r sit fence
 kind q sit barrel
+kind y block kitchen corner counter
 kind b block plant
-climb j y
+kind a block chimney
+kind c block skylight
+climb l m y
 grid Rooftops 8 8
-Dy4 D.. D.. A.. A.. A.. F.. Eq.
-Dy4 Dy4 D.. A.. A.. A.. Fb. E..
-B.. D.. D.. A.. A.. A.. Aa. A..
-B.. C.. C.. C.. Ae1 Ae1 Ae1 A..
-Bp. C.. C.. C0. C.. A.. A.. A..
-C.. Cj. C0. C.. C.. C.. C.. Co3
-Co2 C.. C.. C.. Cj. C.. C.. Co3
-Co2 C.. C.. C.. C.. C.. C.. C..
-open Rooftops 6 8 E window
-open Rooftops 7 8 E window
+E.. E.. E.. Bl1 Bl1 B.. B.. B..
+E.. E.. E.. Eb. B.. B.. B.. B..
+E.. E.. Eb. E.. B.. A.. Ap. A..
+F.. F.. Fa. Fc5 Bm2 Bm2 C.. C..
+F.. F.. F.. Fc5 B.. Cr3 Cr3 Cr3
+F.. D.. D.. D.. C.. C.. Cp. C..
+D.. Dy4 Dy4 Cp. C.. C.. C.. C..
+D.. D.. Dy4 C.. Cq. C.. C.. C..
+open Rooftops 1 4 S window
+open Rooftops 1 6 N window
+open Rooftops 1 7 N window
+open Rooftops 6 3 N window
+open Rooftops 6 4 S window
 open Rooftops 7 1 W window
-open Rooftops 8 1 W window
-open Rooftops 4 4 N window
-open Rooftops 1 1 W window
-open Rooftops 2 1 S window
-open Rooftops 3 3 E window
-person A Adam m hat
-person B Ben m scarf
-person C Carl m hat,glasses
+person A Adam m
+person B Ben m glasses,scarf
+person C Carl m scarf
 person D Dana f scarf
-person E Eli m glasses
-person F Faye f hat,glasses
-person G Gina f glasses
-silent V Val m
-clue A is line row j
-clue B dir E 1 -1
-clue B is not areacorner
-clue C is in B|F
-clue D is in A|B
-clue D is line col j
-clue E is beside j
-clue F is line row e
-clue G is col 4
-clue * count 1 on o
-extra A is col 6
-extra B is in B|C
+person E Eli m hat
+person F Finn m scarf
+person G Gus m glasses
+silent V Viola f
+clue A alonewith G
+clue B offset A * 3
+clue C offset B * -1
+clue D only beside l
+clue E is col 7
+clue F is line row y
+clue G is row 7
+clue * count 0 on m
+clue * count 1 on y
+extra A is line col y
+extra A is beside y
+extra B only beside m
 extra C is areacorner
-extra D is line row y
-extra E is not border
-extra E is line col y
-extra F is line col 0
-extra G is line row o
-solution A=1:6:6 B=1:7:1 C=1:1:7 D=1:2:5 E=1:5:2 F=1:4:3 G=1:8:4 V=1:3:8
+extra C is in E|F
+extra E is line row c
+extra F is in C|F
+extra F is line row q
+extra G is in B|D
+extra G is not border
+solution A=1:6:2 B=1:5:5 C=1:3:4 D=1:1:6 E=1:4:7 F=1:8:8 G=1:7:3 V=1:2:1
 ''',
   '''
 case cat-hard-197
@@ -38380,70 +38331,71 @@ setting flats
 area A Roof Terrace
 area B Courtyard
 area C Stairwell
-area D Living Room
-area E Cellar
-area F Laundry
+area D Laundry
+area E Living Room
+area F Basement
 area G Bedroom
-kind 4 block planter
-kind 6 block hedge
-kind r sit round rug
-kind q sit long sofa
-kind t block small table
-kind X block candle
+kind c sit stool
+kind n sit garden bench
+kind g sit long bench
 kind w block washer
+kind o sit corner sofa
+kind r sit round rug
+kind k block scratching post
+kind X block candle
+kind z block wardrobe
 kind e sit bed
-kind p block plant
-climb t w
+kind y sit cat bed
+climb w z
 grid Apartment_Building 8 8
-A41 E.. E.. EX. C.. F.. Fw. F..
-A41 E.. E.. E.. C.. D.. D.. D..
-A.. E.. EX. E.. C.. D.. D.. D..
-A.. G.. Ge4 Ge4 C.. D.. D.. D..
-B.. G.. G.. G.. C.. D.. D.. Dq3
-B.. G.. G.. Gp. C.. D.. D.. Dq3
-B62 G.. G.. G.. Cr. Dt. D.. Dq3
-B62 G.. Gp. G.. Cr. D.. D.. Dr.
-open Apartment_Building 2 4 E door closed
-open Apartment_Building 1 6 W door closed
-open Apartment_Building 5 6 W door closed
-open Apartment_Building 5 4 E door
-open Apartment_Building 5 2 W door
-open Apartment_Building 8 5 S window
-open Apartment_Building 3 8 E window
-open Apartment_Building 5 8 E window
-open Apartment_Building 8 8 E window
-open Apartment_Building 1 2 N window
-open Apartment_Building 1 2 W window
-open Apartment_Building 1 8 N window
-open Apartment_Building 7 2 W window
-open Apartment_Building 8 4 S window
-person A Adam m
+G.. Ge4 Ge4 C.. E.. E.. E.. A..
+G.. Gy. G.. C.. E.. E.. E.. Ac.
+G.. G.. Gy. C.. Er. E.. E.. A..
+G.. G.. G.. C.. Eo2 Eo2 E.. A..
+G.. G.. G.. Cg1 Eo2 E.. E.. B..
+Fz3 Fz3 F.. Cg1 E.. E.. E.. B..
+F.. F.. F.. Cg1 E.. Ek. E.. Bn.
+F.. F.. FX. C.. Dw. D.. D.. B..
+open Apartment_Building 4 3 E door closed
+open Apartment_Building 1 5 W door
+open Apartment_Building 6 3 N door
+open Apartment_Building 8 7 N door
+open Apartment_Building 4 7 E door
+open Apartment_Building 1 4 N window
+open Apartment_Building 8 7 E window
+open Apartment_Building 1 7 N window
+open Apartment_Building 3 7 E window
+open Apartment_Building 5 7 E window
+open Apartment_Building 7 1 W window
+open Apartment_Building 8 2 S window
+open Apartment_Building 1 1 W window
+open Apartment_Building 1 3 N window
+person A Anna f
 person B Ben m
-person C Cora f scarf
-person D Dan m
-person E Eva f
-person F Finn m
-person G Gina f
-silent V Viola f
-clue A is col 3
-clue B is line row X
-clue C dist B 3
-clue C is in C
-clue D is on r
-clue E only on t
-clue F is line row p
-clue G is sees p
-clue * count 1 on e
-extra A only beside X
-extra B is not sees q
+person C Cora f
+person D Dana f
+person E Eli m hat
+person F Finn m hat
+person G Gus m glasses,scarf
+silent V Val m
+clue A only on w
+clue B with D
+clue B is line col X
+clue C dir E -1 0
+clue D is row 5
+clue D dist B 4
+clue E others f 1
+clue E diag C
+clue F is not on n
+clue G only beside o
 extra B is in D|G
-extra C is line col r
-extra D is front window
-extra F is not sees t
-extra F is not sees r
-extra G is line col X
-extra G is not sees 6
-solution A=1:1:3 B=1:3:7 C=1:2:5 D=1:8:8 E=1:7:6 F=1:6:1 G=1:4:4 V=1:5:2
+extra C is in C
+extra D is line col e
+extra E is not sees y
+extra F is in B
+extra F is line row g
+extra G is line row y
+solution A=1:8:5 B=1:2:3 C=1:1:4 D=1:5:2 E=1:4:1 F=1:6:8 G=1:3:6 V=1:7:7
 ''',
   '''
 case cat-expert-011
@@ -38523,69 +38475,57 @@ solution A=1:3:6 B=1:4:7 C=1:5:3 D=1:1:4 E=1:6:1 F=1:2:2 G=1:8:5 V=1:7:8
   '''
 case cat-expert-012
 setting rooftops
-area A Attic
-area B Bakery
-area C Balcony
-area D Roofs
-area E Back Yard
-area F Alley
-kind m block bookcase
-kind k block cardboard box
-kind o sit window seat
+area A Bakery
+area B Back Yard
+area C Attic
+area D Alley
+area E Balcony
+area F Roofs
 kind w block till counter
-kind v sit basket
-kind g block planter
-kind a block chimney
 kind p block bin
-climb m k w
+kind 0 block candle
+kind q sit barrel
+kind g block planter
+kind e sit steps
+kind a block chimney
+kind c block skylight
+kind 7 block satellite dish
+climb w
 grid Rooftops 8 8
-C.. C.. F.. F.. F.. Fk. F.. B..
-C.. Cg4 F.. F.. Fk. Fp. B.. B..
-C.. Cg4 C.. F.. F.. F.. Bw3 Bw3
-C.. C.. A.. Ao2 Ao2 A.. B.. B..
-C.. A.. A.. A.. A.. D.. D.. Bv.
-C.. A.. A.. Am1 Am1 D.. D.. B..
-A.. A.. A.. A.. Ak. E.. Da. B..
-A.. A.. E.. E.. E.. E.. Ep. B..
-open Rooftops 4 4 N window
-open Rooftops 4 5 N window
-open Rooftops 4 6 S window
-open Rooftops 8 1 S window
-open Rooftops 2 8 E window
-open Rooftops 4 8 E window
-open Rooftops 8 8 E window
-open Rooftops 2 7 W door
-open Rooftops 4 3 N door closed
-open Rooftops 7 3 S door closed
-open Rooftops 8 8 W door
-person A Adam m scarf
-person B Bea f hat
-person C Cora f hat
-person D Dana f glasses
-person E Eva f
+F.. F.. F.. A.. Aw1 Aw1 E.. E..
+Fc5 F.. F7. F.. C0. A.. E.. Eg4
+Fc5 F.. F.. F.. C.. E.. E.. Eg4
+B.. F.. Fa. F.. E.. Eg2 E.. E..
+Bp. B.. B.. B.. E.. Eg2 E.. E..
+Dq. D.. D.. E.. E.. E.. E.. E..
+D.. Dq. D.. Ee3 Ee3 Ee3 E.. E..
+D.. D.. D.. E.. E.. E.. E.. E..
+open Rooftops 1 4 W window
+open Rooftops 2 6 S window
+open Rooftops 3 5 W window
+person A Anna f
+person B Bea f glasses
+person C Cora f hat,glasses,scarf
+person D Dan m
+person E Eva f hat
 person F Finn m
-person G Gina f hat
-silent V Vicky f
-clue A dir E 0 -1
-clue B is in B|C
-clue B is not areacorner
-clue C dist A 10
-clue D dir C 0 1
-clue D with G
-clue E is col 4
-clue E is line row w
-clue F is beside p
-clue G is sees p
-extra A is line row k
-extra A is in A|D
-extra B is in A|C
-extra C is line col p
-extra C is in F
-extra D is areacorner
-extra F is on k
-extra G is row 8
-extra G is front door
-solution A=1:7:2 B=1:5:1 C=1:1:6 D=1:4:7 E=1:3:4 F=1:2:5 G=1:8:8 V=1:6:3
+person G Gus m
+silent V Vanda f
+clue A dist C 9
+clue A is line col w
+clue B is on w
+clue C is not beside 7
+clue D is beside q
+clue E is line col g
+clue F only beside p
+clue G is row 6
+extra A only beside e
+extra C only beside c
+extra D is line row e
+extra E is line row g
+extra E is in E|F
+extra G is in B|E
+solution A=1:8:6 B=1:1:5 C=1:3:2 D=1:7:3 E=1:5:8 F=1:4:1 G=1:6:7 V=1:2:4
 ''',
   '''
 case cat-expert-013
@@ -38593,73 +38533,76 @@ setting home_cat
 area A Garden
 area B Hall
 area C Living Room
-area D Garage
-area E Kitchen
-area F Bathroom
-area G Bedroom
+area D Kitchen
+area E Bedroom
+area F Garage
+area G Bathroom
+kind h block hedge
 kind p block plant
-kind w block wardrobe
-kind d sit two-seat sofa
+kind u sit long rug
+kind g sit long sofa
 kind r sit round rug
-kind c sit stool
-kind a sit car
-kind k block kitchen worktop
-kind t block small table
-kind z block bathtub
+kind Z block floor lamp
+kind n block kitchen corner counter
 kind b sit bed
-climb w k t
+kind Y block reading lamp
+kind a sit car
+kind z block bathtub
+climb n
 grid Home 8 8
-G.. G.. G.. B.. C.. C.. C.. A..
-G.. G.. Gb6 B.. Cd2 C.. Cc. A..
-G.. G.. Gb6 B.. Cd2 Cr. C.. Ap.
-D.. D.. Da3 B.. C.. C.. C.. A..
-D.. D.. Da3 B.. E.. E.. Ek4 Ap.
-F.. F.. F.. B.. E.. E.. Ek4 A..
-Fz5 F.. F.. Bw1 E.. Ec. E.. A..
-Fz5 F.. F.. Bw1 E.. Et. E.. A..
-open Home 1 3 E door closed
-open Home 4 5 W door
+D.. Dn4 Dn4 Bu2 C.. C.. C.. Ah1
+D.. D.. Dn4 Bu2 C.. C.. C.. Ah1
+D.. D.. D.. Bu2 Cg3 Cr. C.. A..
+EY. E.. E.. B.. Cg3 C.. C.. A..
+Eb5 E.. E.. B.. Cg3 C.. CZ. A..
+Eb5 E.. E.. B.. C.. C.. C.. A..
+G.. Gz7 Gz7 B.. F.. F.. F.. A..
+G.. G.. G.. B.. Fa6 Fa6 F.. Ap.
 open Home 6 5 W door closed
-open Home 6 3 E door closed
-open Home 4 2 N door closed
-open Home 1 7 E door closed
-open Home 8 4 S window
+open Home 5 3 E door
+open Home 8 3 E door
+open Home 7 5 W door closed
+open Home 3 3 S door
+open Home 4 7 E door closed
+open Home 1 4 N window
 open Home 1 5 N window
-open Home 1 7 N window
-open Home 5 1 W window
-open Home 5 7 E window
-open Home 8 7 E window
-open Home 6 1 W window
-open Home 8 2 S window
+open Home 1 7 E window
+open Home 3 7 E window
 open Home 1 1 N window
 open Home 3 1 W window
-person A Anna f glasses,scarf
-person B Ben m hat
-person C Cora f glasses,scarf
-person D Dan m
-person E Eva f hat
-person F Faye f scarf
-person G Gina f
-silent V Vera f
-clue A only on b
-clue B offset G -1 -3
-clue C is in B
-clue C is line row c
-clue D dist B 4
-clue E is not front window
-clue E is line row z
-clue F is in C|G
-clue G is in A|D
-clue * more F D
-extra B is in C|E
-extra B is not sees t
-extra D is in B|E
-extra D is sees c
-extra E is sees z
-extra F is in C
-extra F is not sees r
-extra G is in A|F
-solution A=1:3:3 B=1:5:5 C=1:2:4 D=1:8:6 E=1:7:2 F=1:4:7 G=1:6:8 V=1:1:1
+open Home 4 1 W window
+open Home 7 7 E window
+open Home 8 5 S window
+open Home 7 1 W window
+open Home 8 1 S window
+person A Anna f scarf
+person B Bea f glasses
+person C Cora f hat,glasses
+person D Dana f glasses
+person E Eli m hat
+person F Faye f hat
+person G Gina f hat
+silent V Vince m
+clue A is in A|B
+clue B is line row u
+clue B others hat 1
+clue C offset A 2 *
+clue C dir D -1 1
+clue C is on g
+clue D others f 0
+clue E is front window
+clue F dir D -1 -1
+clue F is line col n
+clue G is in B
+clue G is row 6
+extra A is sees p
+extra B is in D|G
+extra D is in E|G
+extra D is in A|G
+extra E is col 7
+extra E is not sees r
+extra F is not sees z
+solution A=1:3:8 B=1:1:1 C=1:5:5 D=1:8:3 E=1:7:7 F=1:2:2 G=1:6:4 V=1:4:6
 ''',
   '''
 case cat-expert-014
@@ -39189,71 +39132,71 @@ area A Courtyard
 area B Roof Terrace
 area C Stairwell
 area D Bedroom
-area E Living Room
-area F Cellar
-area G Laundry
-kind 4 block planter
+area E Basement
+area F Laundry
+area G Living Room
+kind 6 block hedge
+kind c sit stool
 kind p block plant
-kind j sit steps
 kind e sit bed
+kind z block wardrobe
+kind Y block reading lamp
+kind j sit steps
+kind X block candle
+kind w block washer
 kind o sit corner sofa
 kind r sit round rug
-kind 8 block ladder
-kind w block washer
-climb w
+kind Z block floor lamp
+climb z w
 grid Apartment_Building 8 8
-Gw. G.. C.. F.. F.. F.. F.. A41
-G.. G.. C.. F.. F85 F85 F85 A41
-D.. D.. Cj2 F.. F.. F.. F.. A..
-D.. D.. Cj2 E.. E.. E.. E.. A..
-D.. Dp. Cj2 E.. E.. E.. E.. B..
-D.. De3 C.. E.. Er. E.. E.. Bp.
-D.. De3 C.. Eo4 E.. E.. E.. B..
-D.. D.. C.. Eo4 Eo4 Er. E.. B..
-open Apartment_Building 1 2 E door closed
-open Apartment_Building 2 4 W door
-open Apartment_Building 8 2 E door
-open Apartment_Building 6 4 W door closed
-open Apartment_Building 7 7 E door
+A.. D.. Dz3 Dz3 D.. De2 De2 D..
+A61 D.. D.. D.. D.. D.. D.. DY.
+A61 E.. Ej4 E.. C.. G.. G.. G..
+A.. E.. Ej4 E.. Cp. G.. G.. G..
+B.. E.. Ej4 E.. Cp. G.. G.. G..
+B.. E.. E.. EX. C.. Go5 Go5 Gr.
+B.. E.. E.. EX. C.. G.. Go5 G..
+Bc. F.. Fw. F.. C.. G.. GZ. G..
+open Apartment_Building 2 5 S door closed
+open Apartment_Building 3 4 E door closed
+open Apartment_Building 7 6 W door closed
+open Apartment_Building 8 4 E door closed
+open Apartment_Building 7 2 W door closed
+open Apartment_Building 8 5 S window
 open Apartment_Building 1 3 N window
-open Apartment_Building 6 1 W window
-open Apartment_Building 8 2 S window
-open Apartment_Building 4 7 E window
-open Apartment_Building 5 7 E window
-open Apartment_Building 8 4 S window
 open Apartment_Building 1 4 N window
-open Apartment_Building 1 7 N window
-open Apartment_Building 2 1 W window
-person A Adam m hat
-person B Ben m scarf
-person C Cora f scarf
+open Apartment_Building 1 5 N window
+open Apartment_Building 4 2 W window
+open Apartment_Building 6 2 W window
+open Apartment_Building 8 4 S window
+open Apartment_Building 3 8 E window
+open Apartment_Building 6 8 E window
+open Apartment_Building 8 6 S window
+person A Anna f
+person B Bea f
+person C Carl m hat
 person D Dan m
 person E Eva f
-person F Finn m hat,scarf
-person G Gina f
-silent V Vicky f
-clue A is in D
-clue A is row 5
-clue B is line col p
-clue C is areacorner
-clue D offset F * -1
-clue D alone
-clue D is row 2
-clue E is in A|F
-clue F is not front door
-clue G dir E -1 -1
-clue G is not beside 8
-clue * more A B
+person F Finn m glasses
+person G Gus m
+silent V Vanda f
+clue A is front window
+clue A offset C * 1
+clue B is beside c
+clue C offset D -1 *
+clue C is in D
+clue D is line col e
+clue E is col 4
+clue F is not beside j
+clue F is row 4
+clue G only beside p
 clue * count 0 on r
-extra B is not sees p
-extra B is not sees e
-extra C is not sees o
-extra C is in C|E
-extra E is line col o
-extra E only beside 8
-extra F is in C|D
-extra G is front window
-solution A=1:5:1 B=1:4:8 C=1:8:7 D=1:2:2 E=1:3:5 F=1:7:3 G=1:1:4 V=1:6:6
+extra A is not sees Z
+extra C is sees z
+extra D is sees Y
+extra E is in E|F
+extra F is not sees 6
+solution A=1:3:8 B=1:7:1 C=1:1:7 D=1:2:6 E=1:8:4 F=1:4:3 G=1:6:5 V=1:5:2
 ''',
   '''
 case cat-expert-023
@@ -39334,63 +39277,67 @@ solution A=1:8:1 B=1:7:8 C=1:5:3 D=1:2:6 E=1:1:5 F=1:3:4 G=1:4:2 V=1:6:7
   '''
 case cat-expert-024
 setting rooftops
-area A Alley
-area B Back Yard
-area C Roofs
-area D Attic
+area A Back Yard
+area B Alley
+area C Attic
+area D Bakery
 area E Balcony
-area F Bakery
-kind p block bin
-kind a block chimney
-kind 0 block candle
-kind h sit long bench
+area F Roofs
+kind d block washing line
+kind j block crate
+kind n sit long rug
 kind w block till counter
-kind s block small table
-kind t sit stool
-climb w s
+kind g block planter
+kind a block chimney
+kind c block skylight
+kind 6 block aerial
+climb j w
 grid Rooftops 8 8
-E.. Eh1 E.. E.. Bp. B.. A.. Ap.
-E.. Eh1 E.. Bp. B.. B.. A.. Ap.
-D0. Eh1 E.. F.. F.. F.. A.. A..
-D.. E.. E.. E.. Fw2 Fw2 A.. A..
-D.. D.. E.. F.. F.. F.. F.. F..
-D.. D0. C.. Ca. C.. F.. F.. Ft.
-D.. C.. C.. Ca. C.. Ft. F.. Fs.
-C.. C.. C.. C.. C.. Fs. F.. F..
-open Rooftops 4 1 W window
-open Rooftops 6 1 W window
-open Rooftops 6 2 E window
-open Rooftops 4 5 W window
-open Rooftops 5 5 S window
-open Rooftops 5 8 N window
-open Rooftops 2 5 S door closed
-person A Adam m hat
-person B Ben m hat
+Dw3 Dw3 C.. Cn2 Cn2 Cn2 B.. B..
+D.. D.. D.. C.. C.. C.. Bj. B..
+D.. F.. F6. Fa. C.. C.. B.. Bj.
+Fa. F.. F.. Fc5 Fc5 F.. B.. B..
+F.. F.. F.. F.. A.. F.. F6. Eg4
+F.. F.. F.. F.. A.. A.. E.. Eg4
+F.. F.. Fc6 Ad1 Ad1 Ad1 E.. E..
+F.. F.. Fc6 A.. A.. A.. E.. E..
+open Rooftops 1 5 N window
+open Rooftops 1 6 N window
+open Rooftops 2 4 S window
+open Rooftops 1 1 N window
+open Rooftops 1 1 W window
+open Rooftops 2 3 S window
+open Rooftops 3 1 E door
+open Rooftops 3 5 S door
+person A Anna f
+person B Bea f glasses
 person C Carl m
-person D Dana f hat,glasses,scarf
-person E Eli m hat,scarf
-person F Finn m glasses
-person G Gus m
-silent V Vera f
-clue A dist G 7
-clue A is col 2
-clue B offset G * 3
-clue B notwith C
-clue C is not sees s
-clue D others any 1
-clue D is row 2
-clue E is beside t
-clue F is sees t
-clue F is on w
-clue G is beside h
-extra A is not sees h
-extra B is not sees 0
-extra C is in A|E
-extra C is not sees w
-extra D is in D|E
-extra E is col 7
-extra G is border
-solution A=1:7:2 B=1:5:4 C=1:3:8 D=1:2:3 E=1:6:7 F=1:4:6 G=1:1:1 V=1:8:5
+person D Dan m
+person E Eva f hat,scarf
+person F Faye f
+person G Gus m hat
+silent V Val m
+clue A is in A
+clue B offset G * 1
+clue B is row 7
+clue C is in B|C
+clue C is not sees n
+clue D is line row 6
+clue E is beside d
+clue F is not border
+clue F is beside n
+clue G dir B 1 0
+clue * count 0 on j
+extra A is line col c
+extra A is line row g
+extra B is in C|F
+extra C is not sees c
+extra D is in B|D
+extra D is in B|F
+extra E is col 6
+extra G is not sees j
+extra G is not sees g
+solution A=1:5:5 B=1:7:2 C=1:4:8 D=1:3:7 E=1:6:6 F=1:2:4 G=1:8:1 V=1:1:3
 ''',
   '''
 case cat-expert-025
@@ -40020,71 +39967,70 @@ setting flats
 area A Roof Terrace
 area B Courtyard
 area C Stairwell
-area D Living Room
-area E Bedroom
-area F Cellar
-area G Laundry
-kind p block plant
-kind i block bin
-kind f sit long rug
-kind s sit two-seat sofa
-kind r sit round rug
-kind t block small table
-kind e sit bed
-kind Y block reading lamp
-kind 9 sit log pile
+area D Wine Cellar
+area E Laundry
+area F Bedroom
+area G Living Room
+kind 4 block planter
+kind j sit steps
+kind W block wine rack
 kind l sit barrel
 kind w block washer
-climb t w
+kind e sit bed
+kind c sit stool
+kind q sit long sofa
+kind r sit round rug
+climb w
 grid Apartment_Building 8 8
-F.. F.. F.. C.. D.. D.. D.. A..
-Fl. F.. F.. C.. D.. D.. D.. A..
-F.. F.. F94 C.. Ds2 D.. D.. A..
-F.. Fl. F94 C.. Ds2 Dt. D.. Ap.
-F.. F.. F94 C.. Dr. Dt. D.. B..
-E.. E.. Ee3 Cf1 D.. D.. D.. B..
-E.. E.. Ee3 Cf1 D.. D.. D.. B..
-E.. EY. E.. Cf1 G.. Gw. G.. Bi.
-open Apartment_Building 1 3 E door
-open Apartment_Building 1 5 W door closed
-open Apartment_Building 6 1 N door
-open Apartment_Building 8 7 N door closed
-open Apartment_Building 2 7 E door closed
-open Apartment_Building 1 4 N window
-open Apartment_Building 1 7 N window
-open Apartment_Building 4 7 E window
-open Apartment_Building 7 7 E window
-open Apartment_Building 6 1 W window
-open Apartment_Building 7 1 W window
-open Apartment_Building 1 3 N window
-open Apartment_Building 5 1 W window
-open Apartment_Building 8 5 S window
-person A Adam m
-person B Ben m scarf
-person C Cora f scarf
-person D Dan m hat
-person E Eva f
-person F Finn m hat,glasses
-person G Gina f hat
-silent V Vera f
-clue A is col 4
-clue B is beside Y
-clue C is line row t
-clue D offset B -3 -1
-clue E others m 1
-clue F only beside s
-clue G is corner
-clue * count 1 on 9
-extra A only on f
-extra B is sees e
-extra C is not sees l
-extra C is not sees r
-extra D is line row l
-extra E is in B|D
-extra E is in D|G
-extra F is line col s
-extra G is row 1
-solution A=1:8:4 B=1:7:2 C=1:5:7 D=1:4:1 E=1:6:6 F=1:2:5 G=1:1:8 V=1:3:3
+E.. E.. DW. D.. D.. D.. Dl. D..
+E.. Ew. DW. D.. D.. D.. D.. D..
+C.. Cj3 Cj3 Cj3 C.. C.. C.. C..
+F.. F.. F.. G.. Gq5 Gq5 Gq5 G..
+F.. F.. F.. G.. G.. Gr. G.. G..
+Fe4 Fc. F.. G.. G.. G.. G.. G..
+Fe4 F.. F.. G.. G.. G.. G.. G..
+A.. A.. A41 A41 B.. B.. B42 B42
+open Apartment_Building 2 1 S door
+open Apartment_Building 2 5 S door closed
+open Apartment_Building 4 1 N door
+open Apartment_Building 4 8 N door
+open Apartment_Building 7 6 S door closed
+open Apartment_Building 3 8 E window
+open Apartment_Building 1 5 N window
+open Apartment_Building 2 8 E window
+open Apartment_Building 1 1 N window
+open Apartment_Building 4 1 W window
+open Apartment_Building 7 2 S window
+open Apartment_Building 6 8 E window
+open Apartment_Building 7 5 S window
+open Apartment_Building 7 7 S window
+person A Anna f scarf
+person B Bea f glasses
+person C Carl m glasses
+person D Dan m scarf
+person E Eva f hat,scarf
+person F Finn m
+person G Gina f glasses
+silent V Vanda f
+clue A is not sees j
+clue B is beside c
+clue B is border
+clue C is line row e
+clue C is not front window
+clue D is sees W
+clue D only beside l
+clue E offset G 2 *
+clue E is in D|F
+clue F offset G * -2
+clue G is line row w
+extra A is in B|C
+extra A is in B|E
+extra C is not sees c
+extra E is line col j
+extra F is not border
+extra F is not sees W
+extra G is line col 4
+solution A=1:8:5 B=1:6:1 C=1:7:8 D=1:1:6 E=1:4:3 F=1:3:2 G=1:2:4 V=1:5:7
 ''',
   '''
 case cat-expert-035
@@ -40165,63 +40111,68 @@ solution A=1:1:8 B=1:7:2 C=1:5:3 D=1:3:6 E=1:4:1 F=1:2:4 G=1:6:7 V=1:8:5
   '''
 case cat-expert-036
 setting rooftops
-area A Alley
-area B Back Yard
-area C Attic
-area D Balcony
-area E Roofs
-area F Bakery
-kind e sit steps
+area A Roofs
+area B Bakery
+area C Back Yard
+area D Alley
+area E Attic
+area F Balcony
+kind a block chimney
+kind y block kitchen corner counter
 kind p block bin
 kind z block hedge
-kind o sit window seat
+kind g block planter
+kind r sit fence
+kind q sit barrel
+kind 0 block candle
+kind m block bookcase
 kind f block bicycle
-kind b block plant
-kind a block chimney
-kind w block till counter
-climb w
+climb y m
 grid Rooftops 8 8
-F.. F.. C.. C.. Co3 E.. E.. B..
-Fw4 Fw4 F.. A.. Co3 Ea. E.. B..
-F.. A.. A.. A.. Ea. E.. Bz2 Bz2
-F.. Ae1 Ae1 Ae1 B.. Bp. B.. B..
-F.. A.. A.. A.. B.. B.. B.. B..
-Db. D.. A.. A.. B.. B.. B.. Bp.
-D.. Df. D.. A.. B.. D.. D.. D..
-D.. D.. D.. Db. Df. D.. D.. D..
-open Rooftops 1 5 E window
-open Rooftops 2 5 E window
-open Rooftops 2 5 S window
-open Rooftops 1 2 N window
-open Rooftops 2 1 W window
-open Rooftops 4 1 E window
-open Rooftops 1 3 W door closed
-open Rooftops 3 3 N door
-person A Adam m scarf
-person B Bea f scarf
-person C Carl m
-person D Dana f scarf
-person E Eli m hat,scarf
-person F Finn m
+Ff. Aa. A.. F.. D.. D.. D.. D..
+F.. F.. F.. Ff. Dr4 Dr4 Dr4 D..
+F.. F.. F.. B.. Dg3 Dg3 D.. D..
+C.. C.. B.. By1 By1 E.. D.. Dq.
+C.. C.. B.. B.. By1 E.. D.. D..
+Cz2 C.. C.. B.. B.. E.. E.. D..
+Cz2 C.. Cp. E.. E.. E.. E.. E..
+C.. E.. Em5 Em5 E.. E0. E.. E0.
+open Rooftops 3 4 E window
+open Rooftops 4 3 N window
+open Rooftops 6 4 W window
+open Rooftops 5 6 E window
+open Rooftops 8 2 W window
+open Rooftops 8 8 E window
+person A Anna f hat
+person B Bea f glasses
+person C Carl m hat,scarf
+person D Dana f hat
+person E Eli m glasses
+person F Finn m hat
 person G Gina f glasses
-silent V Vince m
-clue A is beside a
-clue B only on w
-clue C is sees o
-clue D is beside e
-clue E notwith C
-clue F offset A 3 *
-clue F with E
-clue G is col 7
-clue G alone
-extra A is not sees o
-extra C is in C
-extra D is line col f
-extra E is row 4
-extra E is sees z
-extra F is in B|C
-extra G is in B|D
-solution A=1:3:6 B=1:2:1 C=1:1:3 D=1:5:2 E=1:4:8 F=1:6:5 G=1:8:7 V=1:7:4
+silent V Val m
+clue A is line row g
+clue B dir A 0 1
+clue C is col 2
+clue C alone
+clue D is row 7
+clue E is not beside 0
+clue F others glasses 1
+clue F is front window
+clue G others f 0
+clue G offset A * 1
+clue * group m not border
+clue * more D F
+extra A is sees g
+extra A is not sees r
+extra B is in B|E
+extra B is line col g
+extra C is not sees p
+extra D is line col 0
+extra E is in B|C
+extra F is not sees 0
+extra G is line row f
+solution A=1:3:4 B=1:4:6 C=1:2:2 D=1:7:8 E=1:6:3 F=1:5:7 G=1:1:5 V=1:8:1
 ''',
   '''
 case cat-expert-037
@@ -40304,66 +40255,63 @@ solution A=1:1:2 B=1:3:7 C=1:7:4 D=1:6:8 E=1:2:5 F=1:5:1 G=1:8:6 V=1:4:3
 case cat-expert-038
 setting farm_cat
 area A Yard
-area B Orchard
+area B Field
 area C House
-area D Field
+area D Orchard
 area E Barn
 area F Pond
 closed F
 kind i sit log pile
-kind g block pig
-kind x sit apple tree
-kind s sit two-seat sofa
-kind t block small table
+kind o block cow
+kind b sit bed
 kind c sit stool
-kind h sit hay bale
-kind r block ladder
-kind e block duck
-climb t
+kind x sit apple tree
+kind p sit picnic blanket
+kind u block trough
+kind z sit basket
+kind d sit boat
 grid Farm 8 8
-D.. D.. D.. B.. B.. B.. F.. Fe.
-D.. D.. Dh. B.. B.. B.. Fe. F..
-Dh. D.. D.. B.. Bx. Bx. F.. F..
-A.. A.. Ai1 Ai1 Ai1 A.. A.. A..
-A.. Ag. A.. A.. A.. A.. A.. A..
-E.. E.. Er3 E.. E.. C.. Cs2 Cs2
-E.. E.. Er3 E.. Eh. C.. C.. Cc.
-E.. E.. Er3 E.. E.. C.. C.. Ct.
-open Farm 6 5 N door
+Bo. B.. Bo. C.. C.. C.. F.. F..
+B.. B.. B.. Cb2 C.. Cc. Fd6 Fd6
+B.. B.. B.. Cb2 C.. C.. F.. F..
+A.. Ai1 Ai1 Ai1 A.. A.. A.. A..
+A.. A.. A.. A.. A.. A.. A.. A..
+Dx. D.. D.. E.. E.. E.. E.. Eu5
+D.. D.. Dp3 Eu4 Eu4 E.. E.. Eu5
+D.. D.. Dp3 E.. E.. E.. E.. Ez.
+open Farm 3 6 S door
 open Farm 6 6 N door closed
+open Farm 1 5 N window
+open Farm 2 6 E window
+open Farm 3 4 W window
+open Farm 6 7 N window
 open Farm 6 8 E window
-open Farm 7 8 E window
-open Farm 8 8 E window
-open Farm 6 1 N window
-open Farm 7 1 W window
-open Farm 8 4 S window
-person A Anna f glasses
-person B Ben m hat,glasses
-person C Carl m
-person D Dan m
-person E Eli m
-person F Finn m hat
-person G Gus m scarf
-silent V Victor m
-clue A offset E 2 *
-clue A is front window
-clue B dist C 6
-clue C dir B -1 1
-clue C alonewith G
-clue D is sees h
-clue D is not in D
-clue E is in C
-clue F is line col i
-clue F is in A|C
-clue G only on x
-extra A is not sees g
-extra B is in D|E
-extra B is col 1
-extra C is not sees i
-extra D is beside h
-extra E is on s
-extra F is line col h
-solution A=1:8:8 B=1:2:1 C=1:1:6 D=1:7:4 E=1:6:7 F=1:5:3 G=1:3:5 V=1:4:2
+open Farm 8 5 S window
+person A Adam m glasses,scarf
+person B Ben m glasses,scarf
+person C Cora f scarf
+person D Dan m scarf
+person E Eli m glasses
+person F Finn m
+person G Gus m hat
+silent V Vince m
+clue A is on x
+clue B only beside i
+clue C is in A|E
+clue D dir G -1 0
+clue D is not sees c
+clue E dir D 0 -1
+clue F with E
+clue G is line col p
+clue G is line row d
+extra B is line col i
+extra C is not sees u
+extra C is col 8
+extra D is in C|D
+extra E is sees u
+extra F is col 7
+extra F is in B|E
+solution A=1:6:1 B=1:5:2 C=1:4:8 D=1:1:5 E=1:8:4 F=1:7:7 G=1:2:3 V=1:3:6
 ''',
   '''
 case cat-expert-039
@@ -40837,72 +40785,73 @@ setting flats
 area A Courtyard
 area B Roof Terrace
 area C Stairwell
-area D Living Room
-area E Cellar
-area F Bedroom
+area D Bedroom
+area E Basement
+area F Living Room
 area G Laundry
-kind a sit tree
-kind u sit sunbed
-kind j sit steps
-kind q sit long sofa
-kind r sit round rug
-kind 9 sit log pile
+kind b block bicycle
+kind 4 block planter
 kind e sit bed
-kind c sit stool
+kind y sit cat bed
+kind j sit steps
+kind s sit two-seat sofa
+kind r sit round rug
+kind Z block floor lamp
 kind w block washer
 climb w
 grid Apartment_Building 8 8
-A.. A.. A.. Aa. B.. B.. B.. Bu.
-G.. Gw. E.. E.. E.. E.. E.. E..
-G.. G.. E.. E93 E93 E93 E.. E..
-C.. C.. Cj1 Cj1 Cj1 C.. C.. C..
-F.. Fe4 Fe4 D.. D.. D.. D.. D..
-F.. Fc. F.. D.. D.. D.. Dr. Dq2
-F.. F.. Fc. D.. D.. Dr. D.. Dq2
-F.. F.. F.. D.. D.. D.. D.. Dq2
-open Apartment_Building 3 1 S door closed
-open Apartment_Building 3 8 S door closed
-open Apartment_Building 5 1 N door
-open Apartment_Building 5 6 N door closed
-open Apartment_Building 2 7 N door
-open Apartment_Building 4 8 E window
-open Apartment_Building 5 8 E window
-open Apartment_Building 8 5 S window
-open Apartment_Building 8 7 S window
-open Apartment_Building 2 4 N window
-open Apartment_Building 2 8 N window
-open Apartment_Building 7 1 W window
-open Apartment_Building 8 3 S window
-open Apartment_Building 2 1 N window
-person A Adam m scarf
-person B Ben m glasses
-person C Carl m
-person D Dana f scarf
-person E Eli m glasses
-person F Faye f hat
-person G Gus m hat,glasses,scarf
-silent V Vanda f
-clue A offset E * -3
-clue A is line col w
-clue B is not areacorner
-clue B is row 8
-clue C offset F * 2
-clue D only on e
-clue E is line row u
-clue F is not sees a
-clue G with B
-clue G is row 6
-clue * count 1 on 9
-extra A is not sees e
-extra B is in D|G
-extra C is in D|E
-extra C is col 8
-extra E is line col 9
-extra E is areacorner
-extra F is in A|E
-extra F is in C|E
-extra G is in D
-solution A=1:4:2 B=1:8:7 C=1:2:8 D=1:5:3 E=1:1:5 F=1:3:6 G=1:6:4 V=1:7:1
+E.. E.. C.. D.. D.. D.. D.. A..
+E.. E.. C.. De3 Dy. D.. De2 A..
+Ej4 E.. Cb. De3 D.. D.. De2 Ab.
+Ej4 E.. Cb. D.. D.. D.. D.. A..
+Ej4 E.. C.. G.. Gw. G.. G.. B..
+F.. F.. Fs5 Fs5 Fr. F.. F.. B..
+F.. F.. F.. F.. FZ. F.. F.. B41
+F.. F.. FZ. F.. F.. F.. F.. B41
+open Apartment_Building 2 2 E door closed
+open Apartment_Building 1 4 W door
+open Apartment_Building 5 4 W door
+open Apartment_Building 6 2 N door closed
+open Apartment_Building 4 7 E door
+open Apartment_Building 1 3 N window
+open Apartment_Building 1 6 N window
+open Apartment_Building 3 7 E window
+open Apartment_Building 1 2 N window
+open Apartment_Building 3 1 W window
+open Apartment_Building 8 1 S window
+open Apartment_Building 8 1 W window
+open Apartment_Building 8 2 S window
+open Apartment_Building 5 7 E window
+person A Anna f hat
+person B Ben m
+person C Cora f glasses
+person D Dana f
+person E Eli m
+person F Finn m hat,scarf
+person G Gus m
+silent V Viola f
+clue A is on j
+clue B is line col r
+clue C alonewith B E
+clue C only beside s
+clue D is row 2
+clue E offset G 3 *
+clue F is front door
+clue G offset A -1 *
+clue * more G C
+clue * count 0 on e
+extra A is line row b
+extra B is not sees e
+extra B is not sees y
+extra C is line col s
+extra D is not sees j
+extra D is line row e
+extra E is not sees b
+extra E is in C|F
+extra F is in F|G
+extra G is not sees Z
+extra G is not sees r
+solution A=1:4:1 B=1:8:5 C=1:7:3 D=1:2:8 E=1:6:7 F=1:5:4 G=1:3:6 V=1:1:2
 ''',
   '''
 case cat-expert-047
@@ -40980,142 +40929,144 @@ solution A=1:6:5 B=1:1:4 C=1:2:6 D=1:3:1 E=1:7:3 F=1:4:7 G=1:8:8 V=1:5:2
   '''
 case cat-expert-048
 setting rooftops
-area A Alley
-area B Roofs
-area C Attic
-area D Back Yard
-area E Balcony
-area F Bakery
-kind q sit barrel
+area A Back Yard
+area B Alley
+area C Roofs
+area D Attic
+area E Bakery
+area F Balcony
+kind f block bicycle
+kind e sit steps
 kind j block crate
 kind a block chimney
 kind l block wardrobe
-kind f block bicycle
-kind z block hedge
-kind h sit long bench
+kind k block cardboard box
 kind y block kitchen corner counter
-climb j l y
+kind u block bread rack
+kind g block planter
+climb j l k y
 grid Rooftops 8 8
-B.. D.. D.. D.. C.. C.. C.. C..
-B.. D.. D.. D.. D.. A.. C.. Cl1
-B.. D.. D.. D.. A.. Aj. Aj. Cl1
-Ba. Dz2 D.. Df. Df. A.. A.. A..
-B.. Dz2 Dz2 D.. D.. Aq. A.. A..
-D.. D.. F.. F.. F.. E.. A.. Aq.
-F.. F.. Fy4 Fy4 E.. E.. E.. A..
-F.. F.. Fy4 F.. Eh3 Eh3 Eh3 E..
-open Rooftops 1 5 W window
-open Rooftops 1 7 N window
+Ca. C.. A.. A.. D.. D.. D.. Dl2
+A.. A.. A.. Af. D.. D.. D.. Dl2
+A.. Af. A.. F.. F.. D.. D.. Dk.
+E.. E.. E.. Fg4 Ff. F.. F.. B..
+E.. Ey3 Ey3 Fg4 F.. B.. B.. B..
+E.. Ey3 E.. B.. B.. B.. B.. B..
+E.. E.. E.. B.. B.. B.. Bj. B..
+E.. Eu. E.. B.. Be1 Be1 Be1 B..
+open Rooftops 1 6 N window
 open Rooftops 1 8 N window
-open Rooftops 6 5 S window
-open Rooftops 7 1 N window
-open Rooftops 7 4 E window
-open Rooftops 3 7 N door
-open Rooftops 6 2 E door
-person A Anna f hat,glasses
-person B Ben m hat,glasses
-person C Carl m
+open Rooftops 3 6 S window
+open Rooftops 4 3 E window
+open Rooftops 6 3 E window
+open Rooftops 8 3 S window
+open Rooftops 3 2 S door
+open Rooftops 4 8 N door
+open Rooftops 7 4 W door closed
+person A Adam m hat,glasses
+person B Bea f hat
+person C Carl m hat,glasses
 person D Dan m hat,glasses
-person E Eli m hat,scarf
-person F Faye f hat
-person G Gus m hat
+person E Eva f
+person F Finn m
+person G Gina f
 silent V Vera f
-clue A is sees y
-clue A is line col f
-clue B is beside l
-clue C others hat 2
-clue C is border
-clue D dir B 0 1
-clue E is in A|F
-clue F only beside q
-clue G dist E 3
-clue G is not in D
-extra A is not sees h
-extra C is in B|F
-extra D is in C|E
-extra D is line col l
-extra E is col 2
-extra F is line row z
-extra F is line col j
-extra G is in B|E
-solution A=1:6:4 B=1:2:7 C=1:8:3 D=1:1:8 E=1:7:2 F=1:4:6 G=1:5:1 V=1:3:5
+clue A is front window
+clue A is not areacorner
+clue B dir F 1 -1
+clue C is not beside k
+clue D others m 2
+clue E is sees k
+clue E is areacorner
+clue F offset D -1 *
+clue F is beside l
+clue G is line col y
+clue G is line row j
+clue * group glasses not border
+extra A is not sees l
+extra B is not sees k
+extra B is sees y
+extra C is in C|D
+extra D is in D|E
+extra D is not sees y
+extra E is line col l
+extra F is line col e
+solution A=1:6:3 B=1:5:1 C=1:3:6 D=1:2:5 E=1:4:8 F=1:1:7 G=1:7:2 V=1:8:4
 ''',
   '''
 case cat-expert-049
 setting home_cat
 area A Garden
 area B Hall
-area C Living Room
-area D Bedroom
-area E Kitchen
-area F Garage
-area G Bathroom
-kind e sit tree
-kind i sit long bench
-kind d sit two-seat sofa
+area C Garage
+area D Bathroom
+area E Bedroom
+area F Living Room
+area G Kitchen
+kind h block hedge
+kind t block small table
+kind c sit stool
+kind w block wardrobe
 kind r sit round rug
-kind b sit bed
-kind n block kitchen corner counter
 kind a sit car
 kind z block bathtub
-climb n
+kind b sit bed
+kind o block bookcase
+kind f sit corner sofa
+kind n block kitchen corner counter
+climb t w o n
 grid Home 8 8
-G.. Gz6 Gz6 G.. B.. Fa5 Fa5 A..
-Gr. G.. G.. G.. B.. F.. F.. Ae.
-En4 En4 E.. E.. Bi1 F.. F.. A..
-E.. En4 E.. E.. Bi1 D.. D.. A..
-E.. E.. E.. E.. Bi1 D.. Db3 A..
-C.. Cd2 Cd2 C.. B.. D.. Db3 A..
-C.. C.. Cr. C.. B.. D.. D.. Ae.
-C.. C.. C.. C.. B.. D.. D.. A..
-open Home 2 4 E door closed
-open Home 2 6 W door closed
-open Home 7 6 W door
-open Home 7 4 E door closed
-open Home 3 3 N door closed
-open Home 4 7 E door
-open Home 8 5 S window
-open Home 8 1 S window
-open Home 8 3 S window
-open Home 5 7 E window
-open Home 8 7 S window
+Ah1 Ah1 A.. A.. A.. A.. Ac. At.
+F.. F.. F.. E.. E.. E.. D.. D..
+Ff7 Ff7 F.. Eb5 E.. E.. Dz4 D..
+Fr. Ff7 F.. Eb5 Eo6 Eo6 Dz4 D..
+F.. F.. F.. E.. E.. E.. D.. D..
+B.. Br. B.. Bw2 Bw2 B.. B.. B..
+C.. C.. C.. G.. G.. G.. Gn8 G..
+C.. Ca3 Ca3 G.. G.. G.. Gn8 Gn8
+open Home 5 3 S door
+open Home 5 6 S door
+open Home 5 8 S door
+open Home 7 1 N door
+open Home 7 8 N door
+open Home 2 5 N door
+open Home 6 8 E window
+open Home 8 1 W window
+open Home 8 2 S window
+open Home 2 8 N window
+open Home 5 8 E window
+open Home 2 6 N window
+open Home 2 1 N window
 open Home 5 1 W window
-open Home 1 7 N window
-open Home 3 7 E window
-open Home 1 2 N window
-open Home 1 4 N window
-person A Adam m glasses
-person B Ben m
-person C Cora f
-person D Dana f
-person E Eva f glasses
-person F Finn m scarf
-person G Gina f hat,scarf
-silent V Vicky f
-clue A with B
-clue A is row 8
-clue B dir C 0 -1
-clue C is in A|D
-clue D is not sees r
-clue D is line row r
-clue E is sees b
-clue E is line row i
-clue F notwith B
-clue G dist F 6
-clue * group m beside r
-clue * count 0 on d
-extra A is in C|E
-extra B is beside d
-extra B is line col d
-extra C is in A|B
-extra C is not sees b
-extra D is in B
-extra E is in B|D
-extra F is sees z
-extra F is line col n
-extra G is not sees e
-extra G is not sees i
-solution A=1:8:3 B=1:7:2 C=1:3:8 D=1:2:5 E=1:5:6 F=1:1:1 G=1:4:4 V=1:6:7
+open Home 8 4 S window
+open Home 8 7 S window
+person A Anna f scarf
+person B Ben m scarf
+person C Carl m
+person D Dana f glasses,scarf
+person E Eva f hat
+person F Faye f
+person G Gina f
+silent V Vera f
+clue A notwith B
+clue B is col 3
+clue C offset B 2 *
+clue D is sees o
+clue E is in C|E
+clue F offset A 3 2
+clue F only beside b
+clue G is line row r
+extra A is not sees r
+extra A is line col h
+extra B is not sees f
+extra B is not sees c
+extra C is in E|G
+extra C is not sees o
+extra D is sees h
+extra E is line col r
+extra F is line col b
+extra G is sees t
+solution A=1:2:2 B=1:6:3 C=1:8:7 D=1:1:5 E=1:7:1 F=1:5:4 G=1:4:8 V=1:3:6
 ''',
   '''
 case cat-expert-050
@@ -41638,75 +41589,76 @@ solution A=1:4:6 B=1:2:1 C=1:3:5 D=1:7:4 E=1:8:8 F=1:5:3 G=1:1:2 V=1:6:7
   '''
 case cat-expert-058
 setting flats
-area A Roof Terrace
-area B Courtyard
+area A Courtyard
+area B Roof Terrace
 area C Stairwell
-area D Living Room
+area D Basement
 area E Laundry
 area F Bedroom
-area G Cellar
+area G Living Room
+kind 4 block planter
 kind p block plant
-kind n sit garden bench
-kind s sit two-seat sofa
-kind r sit round rug
-kind v block bookcase
+kind f sit long rug
+kind 2 block cardboard box
+kind z block wardrobe
 kind w block washer
 kind e sit bed
-kind z block wardrobe
-kind l sit barrel
-climb v w z
+kind y sit cat bed
+kind q sit long sofa
+kind r sit round rug
+kind k block scratching post
+climb 2 z w
 grid Apartment_Building 8 8
-G.. G.. F.. F.. Fe3 Fe3 F.. F..
-G.. G.. Fp. F.. F.. Fp. F.. F..
-G.. G.. C.. C.. C.. C.. C.. Cp.
-G.. Gz4 E.. D.. D.. Dr. Ds1 Ds1
-G.. Gz4 E.. D.. D.. D.. D.. D..
-Gl. G.. Ew. D.. Dr. Dv2 Dv2 D..
-G.. G.. E.. D.. D.. D.. D.. D..
-A.. A.. Ap. A.. B.. Bn. B.. B..
-open Apartment_Building 3 2 E door closed
-open Apartment_Building 2 5 S door
-open Apartment_Building 4 3 N door
-open Apartment_Building 4 4 N door closed
-open Apartment_Building 7 5 S door closed
-open Apartment_Building 3 8 E window
-open Apartment_Building 6 8 E window
-open Apartment_Building 7 4 S window
-open Apartment_Building 7 8 E window
-open Apartment_Building 7 3 S window
-open Apartment_Building 1 5 N window
-open Apartment_Building 1 6 N window
-open Apartment_Building 1 1 W window
-open Apartment_Building 3 1 W window
+Gq5 G.. Gk. G.. C.. D.. D.. A41
+Gq5 Gr. G.. G.. C.. D.. D.. A41
+Gq5 G.. G.. G.. C.. D.. D.. A..
+G.. G.. Gk. G.. Cf2 D.. Dz3 A..
+G.. G.. G.. G.. Cf2 D.. Dz3 B..
+Fe4 Fe4 Fy. F.. Cf2 D.. D2. Bp.
+F.. F.. F.. F.. C.. E.. E.. B..
+Fy. F.. F.. F.. C.. Ew. E.. B..
+open Apartment_Building 3 4 E door closed
+open Apartment_Building 2 6 W door
+open Apartment_Building 8 4 E door
+open Apartment_Building 7 6 W door
+open Apartment_Building 7 7 E door
+open Apartment_Building 8 5 S window
+open Apartment_Building 1 7 N window
+open Apartment_Building 4 7 E window
+open Apartment_Building 8 7 S window
+open Apartment_Building 6 1 W window
 open Apartment_Building 7 1 W window
-person A Anna f hat,glasses,scarf
-person B Bea f glasses
-person C Cora f glasses
-person D Dana f glasses
-person E Eli m hat,glasses,scarf
-person F Faye f glasses
-person G Gina f scarf
-silent V Vicky f
-clue A dist G 4
-clue B with E
-clue B is areacorner
-clue C is sees w
-clue D is in A|F
-clue E is beside e
-clue F is not beside v
-clue F is not on v
+open Apartment_Building 1 1 N window
+open Apartment_Building 1 1 W window
+open Apartment_Building 5 1 W window
+person A Anna f scarf
+person B Ben m glasses
+person C Carl m hat,scarf
+person D Dana f hat,glasses,scarf
+person E Eli m
+person F Finn m hat
+person G Gina f hat,scarf
+silent V Vlad m
+clue A is not sees q
+clue A only beside k
+clue A is border
+clue B is line col e
+clue B is not sees r
+clue C dir B 0 1
+clue D only on f
+clue E is beside y
+clue F offset C 1 *
+clue F is in E|F
 clue G is front window
-clue * more A E
-extra A is not sees z
-extra A is not sees r
-extra B is in B|F
-extra C is front door
-extra D is beside p
-extra D is in A|G
-extra E is not sees p
-extra F is not sees l
-extra G is in C|G
-solution A=1:4:2 B=1:2:8 C=1:3:3 D=1:8:4 E=1:1:7 F=1:5:5 G=1:7:1 V=1:6:6
+clue G is in D|E
+extra B is in B|G
+extra C is not sees 2
+extra C is in B|D
+extra D is line row z
+extra E is line row 2
+extra F is line col k
+extra G is in C|D
+solution A=1:1:4 B=1:3:1 C=1:7:8 D=1:5:5 E=1:6:2 F=1:8:3 G=1:4:7 V=1:2:6
 ''',
   '''
 case cat-expert-059
@@ -41786,138 +41738,141 @@ solution A=1:1:6 B=1:7:4 C=1:6:3 D=1:2:1 E=1:8:8 F=1:4:5 G=1:3:2 V=1:5:7
   '''
 case cat-expert-060
 setting rooftops
-area A Attic
-area B Bakery
-area C Alley
-area D Roofs
-area E Back Yard
-area F Balcony
-kind 0 block candle
-kind y block kitchen corner counter
-kind k block cardboard box
-kind a block chimney
-kind c block skylight
-kind z block hedge
+area A Alley
+area B Attic
+area C Back Yard
+area D Balcony
+area E Bakery
+area F Roofs
+kind r sit fence
 kind j block crate
-kind h sit long bench
+kind o sit window seat
+kind p block bin
 kind f block bicycle
-climb y k j
+kind w block till counter
+kind a block chimney
+kind 6 block aerial
+climb j w
 grid Rooftops 8 8
-Ck. C.. C.. C.. Dc3 D.. D.. D..
-E.. C.. C.. A.. Dc3 D.. D.. D..
-E.. E.. C.. A.. D.. D.. D.. Da.
-E.. E.. E.. A0. D.. Da. D.. B..
-E.. E.. E.. E.. E.. D.. B.. B..
-Eh5 Eh5 Eh5 Dc2 Dc2 D.. B.. B..
-E.. Ej. E.. F.. Ff. Ff. B.. By1
-Ez4 Ez4 E.. Ej. F.. F.. By1 By1
-open Rooftops 2 4 E window
-open Rooftops 4 4 E window
-open Rooftops 4 8 N window
-open Rooftops 4 8 E window
-open Rooftops 8 7 S window
-person A Anna f glasses,scarf
-person B Bea f scarf
-person C Cora f glasses,scarf
-person D Dan m
-person E Eva f glasses,scarf
-person F Faye f hat
-person G Gus m glasses
+Ar1 Ar1 Ar1 A.. A.. A.. A.. A..
+A.. A.. A.. A.. A.. A.. D.. D..
+A.. A.. A.. A.. A.. C.. Df. D..
+Ew3 Ew3 A.. Aj. Aj. C.. D.. D..
+E.. E.. C.. C.. C.. Cp. C.. Df.
+B.. B.. Bo2 Bo2 C.. Cp. F.. F..
+B.. B.. F.. F.. F6. F.. Fa. F..
+Bj. B.. F.. F.. Fa. F.. F.. F..
+open Rooftops 6 3 N window
+open Rooftops 6 4 N window
+open Rooftops 6 1 W window
+open Rooftops 8 2 S window
+open Rooftops 4 1 N window
+open Rooftops 5 2 E window
+open Rooftops 6 2 N door
+open Rooftops 6 4 E door
+person A Adam m glasses,scarf
+person B Bea f hat
+person C Cora f hat
+person D Dana f
+person E Eva f
+person F Finn m
+person G Gus m hat
 silent V Vicky f
-clue A is line row y
-clue B is sees a
-clue C is beside c
-clue D dir F -1 0
-clue D is row 2
-clue E is in B|E
-clue E is line col c
-clue F with D
-clue G offset B * 1
-clue G only on y
-clue G is areacorner
-clue * more C B
-extra A is in A|F
-extra B is not sees c
-extra B is in D
-extra C is line col a
-extra D is not sees h
-extra E is not sees z
-extra F is in C|F
-extra F is in A|C
-solution A=1:7:4 B=1:4:7 C=1:1:6 D=1:2:2 E=1:5:5 F=1:3:3 G=1:8:8 V=1:6:1
+clue A others any 1
+clue A is line col w
+clue B is in A|E
+clue B alonewith F
+clue C dist G 4
+clue D is sees w
+clue D is front window
+clue E is line row f
+clue F is areacorner
+clue G dir D -1 0
+clue G is line col r
+extra A is in B|D
+extra B is sees j
+extra C is not sees a
+extra C is line row p
+extra D is in B|E
+extra E is in A|D
+extra E is not sees j
+extra F is in A
+extra G is in F
+solution A=1:6:1 B=1:1:4 C=1:5:5 D=1:8:2 E=1:3:8 F=1:2:6 G=1:7:3 V=1:4:7
 ''',
   '''
 case cat-expert-061
 setting home_cat
 area A Garden
 area B Hall
-area C Bathroom
-area D Garage
+area C Living Room
+area D Kitchen
 area E Bedroom
-area F Living Room
-area G Kitchen
-kind p block plant
-kind z block bathtub
-kind a sit car
-kind b sit bed
-kind d sit two-seat sofa
+area F Garage
+area G Bathroom
+kind e sit tree
+kind h block hedge
+kind i sit long bench
+kind g sit long sofa
 kind r sit round rug
-kind 4 block scratching post
-kind n block kitchen corner counter
-kind s block shelf
-climb n s
+kind k block kitchen worktop
+kind t block small table
+kind c sit stool
+kind b sit bed
+kind a sit car
+kind z block bathtub
+climb k t
 grid Home 8 8
-Ap. A.. Ap. A.. A.. A.. A.. A..
-C.. Cz1 Cz1 C.. E.. E.. Eb3 Eb3
-C.. C.. C.. C.. E.. E.. E.. E..
-B.. B.. B.. B.. B.. Bp. B.. Bp.
-G.. G.. Gn5 D.. F4. F.. F.. Fr.
-G.. Gn5 Gn5 Da2 F.. F.. Fr. Fd4
-G.. G.. G.. Da2 F.. F.. F.. Fd4
-G.. G.. Gs. D.. F.. F.. F.. F4.
-open Home 3 1 S door
-open Home 3 7 S door closed
-open Home 5 1 N door closed
-open Home 5 4 N door
-open Home 5 7 N door closed
-open Home 2 5 N door
-open Home 4 1 W window
-open Home 2 1 W window
-open Home 2 2 N window
-open Home 8 4 S window
-open Home 2 7 N window
-open Home 2 8 E window
-open Home 5 8 E window
-open Home 8 8 E window
+A.. Ah1 Ah1 Ae. A.. A.. A.. A..
+G.. G.. D.. Dk4 Dk4 Eb5 E.. E..
+G.. Gz7 Dc. D.. D.. Eb5 E.. E..
+G.. Gz7 Dt. D.. D.. E.. E.. Er.
+B.. Bi2 Bi2 Bi2 B.. B.. B.. B..
+F.. F.. C.. Cg3 Cg3 Cg3 Cr. C..
+F.. Fa6 C.. C.. C.. C.. C.. C..
+F.. Fa6 C.. C.. C.. C.. C.. C..
+open Home 4 1 S door closed
+open Home 4 5 S door closed
+open Home 4 7 S door
+open Home 6 1 N door
+open Home 6 8 N door
+open Home 2 7 N door closed
+open Home 5 1 W window
+open Home 7 8 E window
+open Home 8 6 S window
+open Home 8 7 S window
+open Home 2 5 N window
+open Home 2 6 N window
+open Home 3 8 E window
 open Home 6 1 W window
-open Home 8 3 S window
-person A Adam m hat,glasses
-person B Bea f
-person C Cora f glasses,scarf
-person D Dana f scarf
+open Home 8 2 S window
+open Home 2 1 W window
+open Home 4 1 W window
+person A Adam m hat
+person B Ben m glasses
+person C Carl m hat,glasses
+person D Dana f hat,scarf
 person E Eli m
-person F Finn m
-person G Gina f glasses
-silent V Viola f
-clue A others glasses 1
-clue B is not areacorner
-clue C only beside r
-clue C is line col 4
-clue D dir B 1 -1
-clue D is in A|C
-clue E is beside s
-clue F dist A 7
-clue G offset F * -2
-clue G is line col n
-extra A is line col p
-extra A is in D|F
-extra B is not sees r
-extra B is not sees d
-extra D is in C
-extra F is in A|G
-extra F is not sees z
-extra G is in B|G
-solution A=1:7:6 B=1:2:7 C=1:6:8 D=1:3:4 E=1:8:2 F=1:1:5 G=1:4:3 V=1:5:1
+person F Faye f glasses
+person G Gina f hat
+silent V Val m
+clue A is not sees i
+clue B with D
+clue C is front window
+clue D is line col k
+clue E offset B * -2
+clue E only on a
+clue F is beside h
+clue G offset C * 1
+clue G is line row r
+extra A is not sees z
+extra A is not sees c
+extra B is in B|D
+extra B is in D|E
+extra C is in C
+extra D is beside k
+extra G is not sees g
+solution A=1:5:3 B=1:2:4 C=1:8:6 D=1:3:5 E=1:7:2 F=1:1:1 G=1:4:7 V=1:6:8
 ''',
   '''
 case cat-expert-062
@@ -42468,76 +42423,82 @@ setting flats
 area A Roof Terrace
 area B Courtyard
 area C Stairwell
-area D Cellar
-area E Laundry
+area D Basement
+area E Bedroom
 area F Living Room
-area G Bedroom
-kind p block plant
+area G Laundry
+kind 4 block planter
+kind u sit sunbed
+kind 7 block flower bed
 kind b block bicycle
-kind f sit long rug
-kind z block wardrobe
-kind d block crate
-kind w block washer
-kind s sit two-seat sofa
-kind r sit round rug
-kind k block scratching post
+kind X block candle
 kind e sit bed
-kind v block bookcase
-climb z d w v
+kind y sit cat bed
+kind o sit corner sofa
+kind r sit round rug
+kind f sit long rug
+kind Z block floor lamp
+kind w block washer
+climb w
 grid Apartment_Building 9 9
-D.. D.. D.. D.. D.. Dz3 Dz3 E.. Ew.
-D.. Dz2 Dz2 D.. D.. Dd. D.. E.. E..
-C.. C.. C.. Cf1 Cf1 Cf1 C.. C.. C..
-F.. F.. Fs4 Fs4 F.. G.. G.. G.. G..
-Fr. F.. F.. Fr. F.. Ge5 G.. G.. G..
-F.. F.. F.. F.. F.. Ge5 G.. Gv6 Gv6
-F.. F.. F.. Fk. F.. G.. Gp. G.. G..
-A.. A.. A.. A.. Ap. Ap. A.. A.. A..
-B.. Bb. B.. B.. B.. B.. Bb. B.. B..
-open Apartment_Building 2 7 S door
-open Apartment_Building 2 8 S door
-open Apartment_Building 4 2 N door closed
-open Apartment_Building 4 7 N door closed
-open Apartment_Building 7 1 S door
-open Apartment_Building 3 9 E window
+E.. E.. C.. G.. G.. Gw. G.. A.. A..
+E.. E.. Cb. Ff5 Fo4 Fo4 F.. A.. Au.
+E.. E.. Cb. Ff5 F.. Fo4 Fr. A.. A41
+E.. Ee3 C.. Ff5 F.. F.. F.. A.. A41
+E.. Ee3 C.. F.. FZ. F.. F.. A.. B72
+Ey. E.. C.. F.. F.. F.. F.. B72 B72
+E.. E.. C.. F.. F.. F.. F.. B.. B..
+D.. D.. D.. D.. D.. D.. DX. B.. B..
+D.. D.. D.. D.. D.. DX. D.. B.. B..
+open Apartment_Building 7 2 E door
+open Apartment_Building 1 4 W door
+open Apartment_Building 6 4 W door closed
+open Apartment_Building 8 3 N door closed
+open Apartment_Building 2 7 E door
+open Apartment_Building 1 3 N window
+open Apartment_Building 8 7 E window
+open Apartment_Building 9 2 S window
+open Apartment_Building 9 7 E window
 open Apartment_Building 1 1 W window
+open Apartment_Building 1 2 N window
+open Apartment_Building 3 1 W window
+open Apartment_Building 5 7 E window
+open Apartment_Building 7 7 E window
 open Apartment_Building 1 4 N window
-open Apartment_Building 2 1 W window
-open Apartment_Building 1 9 N window
-open Apartment_Building 4 1 W window
-open Apartment_Building 7 1 W window
-open Apartment_Building 7 2 S window
-open Apartment_Building 6 9 E window
-open Apartment_Building 7 9 E window
+open Apartment_Building 1 5 N window
 person A Adam m hat
-person B Ben m hat,glasses
-person C Cora f glasses,scarf
-person D Dana f hat,scarf
-person E Eva f glasses
-person F Finn m hat
-person G Gina f glasses
-person H Hugo m hat
-silent V Viola f
-clue A offset B 1 *
-clue B dist H 12
-clue B is not areacorner
-clue C is in C|F
-clue D dir E 0 -1
-clue E is sees s
-clue F is beside d
-clue F only on z
-clue G is not in D
-clue G is in D|F
-clue G is front door
-clue H only beside b
-extra A is in G
-extra B is not sees r
-extra C is in B|F
-extra C is not sees k
-extra D is in A|G
-extra D is in A|F
-extra E is sees k
-solution A=1:4:9 B=1:3:2 C=1:6:5 D=1:8:3 E=1:5:4 F=1:1:6 G=1:7:1 H=1:9:8 V=1:2:7
+person B Ben m hat,scarf
+person C Carl m glasses
+person D Dan m hat,scarf
+person E Eli m
+person F Finn m
+person G Gina f hat,glasses,scarf
+person H Hugo m glasses,scarf
+silent V Vince m
+clue A dist F 3
+clue B is not sees b
+clue C is not in C
+clue C is line row 7
+clue D is sees u
+clue E is in B
+clue F with D
+clue G is line row Z
+clue G only on e
+clue H offset A * 3
+clue H is in B|C
+clue * group scarf not border
+clue * count 0 on o
+extra A only beside w
+extra B is not sees y
+extra B is not sees Z
+extra C is in D|F
+extra D is line col X
+extra E is sees X
+extra E is line col 4
+extra F is line row o
+extra F is sees o
+extra H is in B|G
+solution A=1:1:5 B=1:8:3 C=1:6:6 D=1:2:7 E=1:9:9 F=1:3:4 G=1:5:2 H=1:7:8 V=1:4:1
 ''',
   '''
 case cat-expert-071
@@ -42624,217 +42585,224 @@ case cat-expert-072
 setting rooftops
 area A Back Yard
 area B Bakery
-area C Alley
+area C Roofs
 area D Attic
-area E Roofs
+area E Alley
 area F Balcony
-kind p block bin
-kind w block till counter
-kind s block small table
-kind t sit stool
-kind 0 block candle
+kind z block hedge
+kind j block crate
+kind y block kitchen corner counter
 kind a block chimney
-kind c block skylight
-kind b block plant
-kind d block washing line
+kind 6 block aerial
+kind o sit window seat
+kind i block trunk
+kind r sit fence
+kind k block cardboard box
 kind e sit steps
-kind g block planter
-kind f block bicycle
-climb w s
+kind b block plant
+climb j y i k
 grid Rooftops 9 9
-E.. Eb. E.. E.. Ea. E.. B.. B.. B..
-E.. E.. E.. E.. E.. E.. E.. B.. B..
-Ec3 Ec3 E.. E.. E.. Ed4 Ea. B.. Bt.
-F.. E.. E.. E.. E.. Ed4 E.. B.. Bs.
-Fg6 Fg6 F.. E.. E.. Ed4 Ec2 Bw1 Bw1
-F.. F.. F.. F.. Fe5 F.. Ec2 B.. B..
-Cp. C.. F.. Ff. Fe5 F.. E.. E.. B..
-Ap. A.. F.. F.. Fe5 F.. E.. E.. B..
-A.. A.. A.. D.. D0. F.. E.. Eb. B..
-open Rooftops 1 9 N window
-open Rooftops 1 9 E window
-open Rooftops 9 9 E window
-open Rooftops 9 4 S window
-open Rooftops 9 4 W window
-open Rooftops 9 5 E door closed
-person A Anna f hat
-person B Bea f
-person C Cora f hat
-person D Dan m hat,glasses
+E.. E.. E.. E.. E.. E.. C.. C.. C..
+D.. E.. Ek. E.. Ej. Ej. E.. C.. Ca.
+D.. Do3 Er4 Er4 Er4 B.. B.. Ca. C..
+Di. Do3 E.. E.. F.. B.. C.. C6. C..
+D.. D.. D.. E.. F.. B.. B.. B.. B..
+D.. D.. F.. F.. F.. F.. B.. B.. B..
+A.. A.. A.. F.. F.. F.. F.. By2 By2
+Aj. A.. A.. A.. F.. F.. F.. F.. By2
+A.. Aj. Az1 Az1 Fe5 Fe5 Fe5 F.. Fb.
+open Rooftops 3 2 E window
+open Rooftops 4 2 E window
+open Rooftops 4 6 W window
+open Rooftops 5 6 S window
+open Rooftops 6 7 W window
+open Rooftops 2 1 E window
+open Rooftops 5 3 N window
+person A Adam m hat
+person B Ben m
+person C Carl m scarf
+person D Dana f scarf
 person E Eva f
-person F Finn m
-person G Gus m hat,scarf
-person H Hana f
-silent V Vicky f
-clue A is line row f
-clue B is row 5
-clue C dist H 5
-clue C only beside f
-clue D dist E 3
-clue D is line row b
-clue D is sees w
+person F Faye f hat
+person G Gina f scarf
+person H Hugo m
+silent V Val m
+clue A is not beside 6
+clue B offset F -3 *
+clue B alonewith A
+clue B is row 4
+clue C dist A 8
+clue C is beside z
+clue D only beside o
 clue E is line row a
-clue F is beside a
-clue G is not beside e
-clue H is in A|D
-clue * count 0 on e
-extra A is in B|F
-extra A is in C|F
-extra B is areacorner
-extra C is sees e
-extra E is in B
-extra E is not sees t
-extra F is row 2
-extra G is not sees e
-extra G is not sees w
-extra H is line col b
-solution A=1:7:6 B=1:5:3 C=1:6:4 D=1:1:8 E=1:3:9 F=1:2:5 G=1:4:1 H=1:9:2 V=1:8:7
+clue E is in C
+clue F with G
+clue G is not areacorner
+clue H is areacorner
+clue * more B F
+extra A is line col j
+extra A is beside j
+extra C is line col z
+extra D is col 1
+extra F is in B|C
+extra F is not sees e
+extra G is not sees j
+extra G is not sees r
+extra H is not sees y
+extra H is not sees z
+solution A=1:1:5 B=1:4:3 C=1:8:4 D=1:3:1 E=1:2:8 F=1:7:9 G=1:5:7 H=1:6:6 V=1:9:2
 ''',
   '''
 case cat-expert-073
 setting home_cat
 area A Garden
 area B Hall
-area C Living Room
-area D Bedroom
-area E Kitchen
-area F Bathroom
-area G Garage
+area C Bathroom
+area D Kitchen
+area E Garage
+area F Bedroom
+area G Living Room
 kind h block hedge
-kind e sit tree
-kind w block wardrobe
-kind d sit two-seat sofa
+kind t block small table
+kind c sit stool
 kind r sit round rug
+kind z block bathtub
+kind n block kitchen corner counter
+kind a sit car
 kind b sit bed
 kind Y block reading lamp
-kind k block kitchen worktop
-kind x block food bowl
-kind z block bathtub
-kind a sit car
-climb w k
+kind g sit long sofa
+climb t n
 grid Home 9 9
-Ah1 A.. F.. Fz7 Fz7 F.. B.. G.. G..
-Ah1 A.. F.. F.. F.. F.. B.. G.. Ga8
-A.. A.. E.. E.. E.. E.. Bw3 G.. Ga8
-A.. A.. E.. E.. E.. Ek6 Bw3 Db5 D..
-Ae. A.. E.. Ex. E.. Ek6 B.. Db5 D..
-Ae. A.. Cr. C.. C.. C.. B.. D.. DY.
-A.. A.. Cd4 C.. C.. C.. B.. D.. D..
-A.. A.. Cd4 C.. C.. C.. B.. D.. D..
-Ah2 Ah2 C.. C.. C.. C.. B.. D.. D..
-open Home 1 6 E door closed
-open Home 2 8 W door
-open Home 7 8 W door
-open Home 8 6 E door closed
-open Home 3 5 N door closed
-open Home 3 3 W door
-open Home 1 7 N window
-open Home 8 3 W window
-open Home 9 5 S window
-open Home 6 9 E window
-open Home 9 9 E window
-open Home 4 3 W window
-open Home 1 4 N window
-open Home 1 5 N window
-open Home 1 8 N window
-open Home 1 9 N window
-person A Anna f glasses
-person B Bea f hat
-person C Cora f hat
-person D Dana f hat
-person E Eva f hat
+Cz2 Cz2 C.. B.. F.. F.. F.. A.. A..
+C.. C.. C.. Br. F.. F.. FY. At. Ac.
+Ea4 Ea4 E.. B.. F.. F.. F.. Ac. At.
+E.. E.. E.. Br. F.. F.. Fb5 A.. Ah1
+Gg6 G.. G.. B.. FY. F.. Fb5 A.. Ah1
+Gg6 Gr. G.. B.. Dn3 Dn3 D.. A.. A..
+Gg6 G.. G.. B.. D.. Dn3 D.. A.. A..
+G.. G.. G.. B.. D.. D.. D.. A.. A..
+G.. G.. G.. B.. D.. D.. D.. A.. A..
+open Home 1 3 E door
+open Home 1 5 W door
+open Home 3 3 E door closed
+open Home 5 3 E door
+open Home 7 5 W door
+open Home 9 7 E door closed
+open Home 9 4 S window
+open Home 1 1 N window
+open Home 2 1 W window
+open Home 7 7 E window
+open Home 9 6 S window
+open Home 3 1 W window
+open Home 1 7 E window
+open Home 4 7 E window
+open Home 7 1 W window
+open Home 9 1 W window
+person A Adam m
+person B Bea f glasses,scarf
+person C Cora f scarf
+person D Dan m glasses,scarf
+person E Eva f hat,glasses,scarf
 person F Finn m hat
-person G Gus m scarf
-person H Hana f hat,glasses,scarf
-silent V Vicky f
-clue A is on e
-clue B is line row z
-clue B is corner
-clue C offset F * -1
-clue C with H
-clue D is row 7
-clue D is in C|D
-clue E is in D
-clue F dist E 7
-clue F is line row d
-clue G is not beside w
-clue H is front door
-extra C is row 4
-extra D is in C|G
-extra E is on b
-extra F is not border
-extra G is line row h
-extra G is not sees b
-extra H is in E
-solution A=1:6:1 B=1:1:9 C=1:4:3 D=1:7:6 E=1:5:8 F=1:8:4 G=1:9:7 H=1:3:5 V=1:2:2
+person G Gina f
+person H Hugo m glasses
+silent V Victor m
+clue A is in D
+clue A is line col n
+clue B dist G 7
+clue B is in A|E
+clue B offset C * -1
+clue C is row 9
+clue D is line row a
+clue E is in C|D
+clue F is on n
+clue F is areacorner
+clue G is not beside n
+clue H is sees z
+clue H is sees c
+extra A only beside n
+extra C is in F|G
+extra D is not sees c
+extra D is not sees Y
+extra E is col 3
+extra G is not border
+extra G is not sees z
+solution A=1:8:6 B=1:4:1 C=1:9:2 D=1:3:4 E=1:2:3 F=1:6:5 G=1:5:7 H=1:1:9 V=1:7:8
 ''',
   '''
 case cat-expert-074
 setting farm_cat
 area A Yard
 area B Pond
-area C Barn
-area D Orchard
+area C Field
+area D Barn
 area E House
-area F Field
-area G Stream
-closed B G
-kind u block trough
-kind h sit hay bale
+area F Orchard
+closed B
+kind n sit wagon
+kind g block pig
 kind j sit raft
 kind k sit small rock
-kind o block cow
-kind n sit wagon
+kind h sit hay bale
+kind u block trough
+kind w block wardrobe
+kind 1 block food bowl
 kind x sit apple tree
-kind s sit two-seat sofa
-kind 5 block reading lamp
-kind 3 block hedge
-kind 6 sit plank bridge
+kind p sit picnic blanket
+climb w
 grid Farm 9 9
-Bk. B.. B.. C.. Cn4 Cn4 E.. E.. E..
-Bj3 B.. B.. C.. C.. Co. Es5 E.. E..
-Bj3 B.. B.. C.. C.. C.. Es5 E5. E..
-Bk. B.. B.. C.. C.. C.. E.. E.. E..
-A.. A.. Ah. Au1 Au1 A.. A.. Ah. A..
-A.. A.. A.. A.. A.. A.. Au2 Au2 A..
-G6. G.. G.. G.. G.. G.. G.. G.. G6.
-F.. F.. F.. F.. F.. D.. D.. Dx. Dx.
-F.. F.. F.. F36 F36 D.. D.. D.. D..
-open Farm 4 6 S door
-open Farm 4 7 S door closed
-open Farm 1 5 N window
-open Farm 1 6 N window
-open Farm 4 4 W window
-open Farm 1 9 N window
-open Farm 1 9 E window
-open Farm 2 9 E window
-person A Adam m
-person B Bea f hat,glasses
-person C Carl m scarf
-person D Dana f hat
-person E Eli m glasses
-person F Finn m glasses,scarf
-person G Gus m
-person H Hana f glasses
-silent V Vanda f
-clue A diag G
-clue B is not beside s
-clue B is front door
-clue C is on 6
-clue D only on x
-clue E is not on k
-clue F is in B|G
-clue F is line row 5
-clue G dir H 0 -1
-clue H is line row u
-clue H is line col n
-extra A is border
-extra A is not sees 6
-extra B is sees o
-extra E is in F|G
-extra G is in A|C
-extra H is not sees h
-solution A=1:1:7 B=1:4:6 C=1:7:9 D=1:8:8 E=1:9:2 F=1:3:1 G=1:5:3 H=1:6:5 V=1:2:4
+C.. C.. C.. B.. B.. B.. F.. F.. F..
+Ch. C.. C.. Bj2 Bj2 B.. F.. F.. F..
+Cn3 Cn3 C.. Bk. B.. B.. Fx. F.. F..
+C.. Ch. C.. B.. B.. B.. Fp7 Fp7 F..
+A.. A.. A.. Ag. A.. A.. A.. A.. An1
+A.. A.. A.. A.. A.. Ag. A.. A.. An1
+D.. D.. D.. D.. D.. E1. E.. E.. E..
+D.. D.. Du4 Du4 Dn5 E.. E.. E.. E..
+D.. D.. D.. D.. Dn5 Ew6 Ew6 E.. E1.
+open Farm 7 1 N door
+open Farm 7 7 N door closed
+open Farm 7 3 N window
+open Farm 7 5 N window
+open Farm 9 3 S window
+open Farm 7 9 E window
+open Farm 9 7 S window
+open Farm 9 8 S window
+person A Anna f
+person B Ben m scarf
+person C Cora f scarf
+person D Dan m glasses
+person E Eli m
+person F Faye f hat,scarf
+person G Gina f glasses,scarf
+person H Hana f scarf
+silent V Viola f
+clue A is beside x
+clue A is areacorner
+clue B dir G -1 -1
+clue B is on n
+clue C dist F 8
+clue C is not sees p
+clue C is in F
+clue D is not sees 1
+clue E is line col n
+clue F is row 1
+clue G alonewith H
+clue G is border
+clue H is line col g
+clue * more F E
+extra B is not sees g
+extra D is line row u
+extra D is in C|E
+extra E is in A|F
+extra E is col 5
+extra F is in A|C
+extra F is not sees h
+extra G is line row w
+extra H is in A|D
+extra H is in B|D
+solution A=1:4:7 B=1:3:1 C=1:2:9 D=1:8:8 E=1:6:5 F=1:1:2 G=1:9:3 H=1:7:4 V=1:5:6
 ''',
   '''
 case cat-expert-075
@@ -43359,230 +43327,235 @@ setting flats
 area A Roof Terrace
 area B Courtyard
 area C Stairwell
-area D Cellar
+area D Bedroom
 area E Laundry
-area F Bedroom
-area G Living Room
+area F Living Room
+area G Basement
+kind u sit sunbed
 kind g sit long bench
-kind 6 block hedge
-kind f sit long rug
-kind 9 sit log pile
-kind h block shelf
-kind w block washer
+kind p block plant
 kind e sit bed
-kind c sit stool
-kind q sit long sofa
+kind Y block reading lamp
+kind w block washer
+kind o sit corner sofa
 kind r sit round rug
-kind t block small table
-climb h w t
+kind Z block floor lamp
+kind j sit steps
+kind d block crate
+climb w d
 grid Apartment_Building 9 9
-A.. A.. A.. Ag1 Ag1 Ag1 A.. A.. A..
-B.. B.. B62 B62 B.. B.. B.. B.. B..
-G.. Gq6 Gq6 Gq6 G.. F.. Fe5 Fe5 F..
-G.. Gr. G.. G.. G.. F.. F.. Fc. F..
-Gt. G.. G.. G.. Gt. F.. F.. F.. F..
-G.. G.. G.. G.. G.. F.. Fc. F.. F..
-C.. C.. C.. C.. C.. Cf3 Cf3 Cf3 C..
-D.. D.. D94 D94 D94 D.. D.. Ew. E..
-D.. D.. Dh. D.. D.. D.. D.. E.. E..
-open Apartment_Building 6 2 S door
-open Apartment_Building 6 9 S door
-open Apartment_Building 8 2 N door
-open Apartment_Building 8 9 N door
-open Apartment_Building 3 1 N door
+A.. A.. A.. A.. A.. Au. A.. A.. Au.
+B.. B.. B.. B.. B.. Bg1 Bg1 Bg1 B..
+E.. F.. F.. F.. Fr. Fo3 F.. D.. D..
+E.. F.. F.. F.. Fo3 Fo3 F.. D.. D..
+Ew. F.. F.. F.. F.. F.. F.. D.. D..
+E.. F.. FZ. FZ. F.. F.. F.. DY. D..
+C.. Cp. C.. C.. Cp. C.. C.. D.. De2
+Gd. G.. G.. Gj4 Gj4 Gj4 G.. D.. De2
+G.. Gd. G.. G.. G.. G.. G.. D.. D..
+open Apartment_Building 6 1 S door
+open Apartment_Building 6 7 S door
+open Apartment_Building 7 8 W door
+open Apartment_Building 8 7 N door closed
+open Apartment_Building 3 2 N door
+open Apartment_Building 7 1 W window
+open Apartment_Building 3 9 E window
 open Apartment_Building 7 9 E window
-open Apartment_Building 8 1 W window
-open Apartment_Building 9 3 S window
-open Apartment_Building 9 4 S window
 open Apartment_Building 9 9 S window
-open Apartment_Building 3 8 N window
-open Apartment_Building 5 9 E window
-open Apartment_Building 3 3 N window
+open Apartment_Building 3 1 W window
+open Apartment_Building 4 1 W window
 open Apartment_Building 3 4 N window
 open Apartment_Building 3 5 N window
-person A Adam m
-person B Bea f glasses
-person C Carl m glasses,scarf
-person D Dan m hat
-person E Eva f hat
-person F Finn m hat,scarf
-person G Gina f scarf
-person H Hugo m glasses
-silent V Vince m
-clue A dir F 0 1
-clue A is line row h
-clue B is areacorner
-clue C only on t
-clue D diag E
-clue D alonewith C G
-clue E offset H -1 -1
-clue F is line col h
-clue G is front window
-clue G is not sees 6
-clue H is sees 6
-extra A is in D|G
-extra B is line row c
-extra B is border
-extra D is not sees e
-extra E only beside g
-extra F is not sees t
-extra F is not sees h
-extra G is line col 9
-extra H is line col f
-solution A=1:9:6 B=1:6:9 C=1:5:1 D=1:4:4 E=1:1:7 F=1:7:3 G=1:3:5 H=1:2:8 V=1:8:2
+open Apartment_Building 9 1 S window
+open Apartment_Building 9 4 S window
+open Apartment_Building 9 6 S window
+person A Anna f hat
+person B Ben m hat,glasses
+person C Carl m
+person D Dana f
+person E Eli m scarf
+person F Faye f hat
+person G Gus m scarf
+person H Hugo m hat
+silent V Victor m
+clue A offset E 2 *
+clue A is beside Y
+clue B is front window
+clue B is not beside d
+clue C with A
+clue C is areacorner
+clue D others m 1
+clue D is sees j
+clue E is col 5
+clue F is not front window
+clue G dist F 8
+clue G is on g
+clue H is line col g
+extra A is beside e
+extra B is not sees Z
+extra C is not sees d
+extra D is line row e
+extra E is in E|F
+extra E is line col r
+extra F is not sees Y
+extra F is not sees e
+extra H is in A|F
+extra H is in A|G
+solution A=1:6:9 B=1:9:4 C=1:3:8 D=1:8:1 E=1:4:5 F=1:7:3 G=1:2:6 H=1:1:7 V=1:5:2
 ''',
   '''
 case cat-expert-083
 setting catcafe
 area A Garden
 area B Hall
-area C Kitchen
-area D Play Room
-area E Nap Room
-area F Cafe Room
-area G Reading Nook
-kind 3 block flower bed
+area C Reading Nook
+area D Nap Room
+area E Cafe Room
+area F Kitchen
+area G Play Room
 kind 0 sit tree
-kind z sit garden bench
-kind y sit long bench
-kind v block kitchen worktop
-kind a sit stool
-kind k sit cat tree
+kind 2 sit fence
+kind m sit long rug
+kind s block bookcase
+kind n sit round rug
 kind j sit cat bed
 kind b block small table
-kind s block bookcase
-kind o sit armchair
-climb v b s
+kind a sit stool
+kind f block long table
+kind u block kitchen corner counter
+kind k sit cat tree
+climb s b f u
 grid Cat_Cafe 9 9
-A.. A.. A31 A31 A.. A.. A.. A.. A..
-A0. A.. A31 A0. A.. A.. A.. A.. Az.
-F.. F.. F.. F.. C.. Cv3 Cv3 Gs5 Gs5
-F.. F.. Fa. Fb. C.. C.. C.. G.. G..
-F.. F.. F.. Fa. Ca. C.. C.. G.. G..
-F.. F.. F.. Fb. C.. C.. C.. G.. Go.
-B.. By2 By2 By2 B.. B.. B.. B.. B..
-D.. D.. D.. D.. D.. E.. E.. E.. Ej.
-D.. Dk4 Dk4 D.. D.. Ej. E.. E.. E..
-open Cat_Cafe 6 1 S door
-open Cat_Cafe 6 6 S door
-open Cat_Cafe 6 8 S door closed
-open Cat_Cafe 8 5 N door
-open Cat_Cafe 8 7 N door closed
-open Cat_Cafe 3 2 N door
-open Cat_Cafe 7 1 W window
-open Cat_Cafe 3 6 N window
-open Cat_Cafe 9 2 S window
-open Cat_Cafe 9 3 S window
-open Cat_Cafe 8 9 E window
-open Cat_Cafe 9 8 S window
-open Cat_Cafe 3 4 N window
-open Cat_Cafe 4 1 W window
-open Cat_Cafe 3 9 N window
-open Cat_Cafe 5 9 E window
-person A Anna f hat,glasses
-person B Ben m hat
-person C Carl m hat
-person D Dan m hat
-person E Eva f scarf
-person F Finn m hat,glasses,scarf
-person G Gina f glasses
-person H Hugo m hat
-silent V Vlad m
-clue A dir D -1 -1
-clue A is beside 3
-clue B is line col k
-clue B is row 8
-clue C is sees z
-clue D dir H 1 -1
-clue E dir A 0 1
-clue E is border
-clue F with H
-clue F only beside v
-clue G only beside j
-clue H is not beside a
-extra A is line col y
-extra C is line col s
-extra D is not sees y
-extra D is not sees 3
-extra E is not sees v
-extra F is not sees a
-extra G is line row k
-extra H is not sees o
-extra H is not sees z
-solution A=1:1:2 B=1:8:3 C=1:2:8 D=1:6:4 E=1:7:9 F=1:4:6 G=1:9:7 H=1:5:5 V=1:3:1
+E.. E.. E.. E.. C.. C.. C.. F.. F..
+E.. E.. E.. Ea. C.. C.. Cn. Fu5 Fu5
+E.. E.. E.. Ef4 C.. Cs3 Cs3 F.. Fu5
+E.. Eb. Ea. Ef4 C.. Cn. C.. F.. F..
+B.. B.. B.. B.. Bm2 Bm2 Bm2 B.. B..
+Gk6 G.. G.. G.. G.. D.. D.. D.. D..
+Gk6 Gj. G.. G.. G.. D.. Dj. Dj. D..
+A.. A.. A.. A.. A.. A.. A21 A21 A21
+A.. A0. A0. A.. A.. A.. A.. A.. A..
+open Cat_Cafe 4 1 S door closed
+open Cat_Cafe 4 8 S door closed
+open Cat_Cafe 6 2 N door closed
+open Cat_Cafe 6 8 N door
+open Cat_Cafe 1 5 W door
+open Cat_Cafe 7 5 S door closed
+open Cat_Cafe 5 1 W window
+open Cat_Cafe 1 5 N window
+open Cat_Cafe 7 6 S window
+open Cat_Cafe 7 7 S window
+open Cat_Cafe 1 1 N window
+open Cat_Cafe 3 1 W window
+open Cat_Cafe 1 9 E window
+open Cat_Cafe 3 9 E window
+open Cat_Cafe 6 1 W window
+open Cat_Cafe 7 1 S window
+person A Anna f glasses,scarf
+person B Ben m scarf
+person C Carl m
+person D Dan m scarf
+person E Eli m
+person F Faye f hat
+person G Gina f scarf
+person H Hugo m
+silent V Vera f
+clue A with B
+clue B dir H 1 1
+clue C is on 0
+clue D is on a
+clue D only beside b
+clue E others scarf 1
+clue F is border
+clue G offset B -2 -2
+clue G is col 7
+clue H is sees n
+clue * more F G
+clue * count 0 on f
+extra A is not sees s
+extra A is not sees b
+extra B is not sees u
+extra B is line col u
+extra E is not sees a
+extra E is not sees j
+extra F only beside u
+extra F is row 1
+extra G is line col s
+extra H is col 5
+solution A=1:6:6 B=1:7:9 C=1:9:2 D=1:4:3 E=1:3:1 F=1:1:8 G=1:5:7 H=1:2:5 V=1:8:4
 ''',
   '''
 case cat-expert-084
 setting rooftops
-area A Bakery
-area B Roofs
-area C Balcony
+area A Balcony
+area B Back Yard
+area C Roofs
 area D Alley
-area E Attic
-area F Back Yard
-kind y block kitchen corner counter
-kind u block bread rack
-kind s block small table
-kind t sit stool
-kind a block chimney
-kind c block skylight
+area E Bakery
+area F Attic
 kind b block plant
-kind d block washing line
-kind q sit barrel
-kind i block trunk
+kind p block bin
 kind j block crate
+kind z block hedge
+kind a block chimney
 kind r sit fence
-kind f block bicycle
-climb y s i j
+kind k block cardboard box
+kind w block till counter
+kind u block bread rack
+kind x block pastry case
+kind t sit stool
+kind l block wardrobe
+climb j k w x l
 grid Rooftops 9 9
-Cb. A.. Dq. D.. D.. Au. A.. F.. F..
-C.. A.. A.. E.. E.. Ei. At. Fj. F..
-A.. A.. A.. A.. Ay1 A.. As. F.. F..
-A.. A.. A.. Ay1 Ay1 A.. F.. F.. F..
-A.. B.. B.. F.. F.. F.. F.. F.. Fj.
-A.. B.. B.. F.. Fr5 Fr5 Fr5 Ff. Ff.
-B.. Bc4 B.. B.. B.. B.. Ba. B.. B..
-B.. Bc4 B.. Bb. Bc2 B.. B.. B.. Bb.
-B.. B.. B.. Ba. Bc2 B.. Bd3 Bd3 Bd3
-open Rooftops 1 2 N window
-open Rooftops 2 7 E window
-open Rooftops 3 1 W window
-open Rooftops 2 4 N window
-open Rooftops 1 2 E door
-open Rooftops 3 5 N door
-open Rooftops 4 6 E door closed
-open Rooftops 4 2 S door
-person A Adam m
-person B Ben m
-person C Carl m
-person D Dana f glasses,scarf
-person E Eva f scarf
-person F Finn m
-person G Gina f hat,scarf
-person H Hugo m
-silent V Vera f
-clue A is on j
-clue B diag C
-clue C is sees c
-clue C dir E 1 0
-clue D is sees b
-clue E notwith H
-clue E is in A|C
-clue E is areacorner
-clue F notwith C
-clue F is line row a
-clue G offset H 1 2
-clue H is in A|D
+B.. B.. Bj. B.. B.. Bz1 Bz1 B.. Bp.
+B.. Bj. B.. B.. B.. Bz1 D.. D.. D..
+B.. B.. B.. E.. B.. B.. D.. D.. D..
+B.. B.. B.. E.. E.. E.. Dr2 Dr2 Dr2
+Bp. B.. E.. E.. E.. E.. E.. Ab. D..
+Fl5 Fl5 E.. E.. E.. Et. E.. A.. D..
+F.. F.. F.. E.. Eu. E.. E.. A.. Dk.
+C.. Ca. C.. Ca. Eu. E.. E.. Ew3 Ew3
+C.. C.. C.. C.. E.. E.. E.. Ex4 Ex4
+open Rooftops 5 3 N window
+open Rooftops 5 7 E window
+open Rooftops 9 9 S window
+open Rooftops 6 1 N window
+open Rooftops 6 1 W window
+open Rooftops 4 7 S door
+open Rooftops 6 8 W door
+open Rooftops 8 2 N door closed
+person A Adam m glasses
+person B Bea f hat,scarf
+person C Cora f hat
+person D Dan m glasses
+person E Eva f hat,glasses,scarf
+person F Finn m hat
+person G Gus m glasses,scarf
+person H Hugo m hat,glasses,scarf
+silent V Victor m
+clue A is beside l
+clue A is areacorner
+clue B dist F 5
+clue C is line row p
+clue C is in A|D
+clue C alone
+clue D is not on w
+clue E offset C -2 *
+clue F only beside z
+clue F alonewith B E
+clue G is sees r
+clue G is line row t
+clue H notwith D
+clue H is line row a
 extra B is in B|C
-extra C is line row y
-extra D is in B|E
-extra D only beside b
-extra F is not sees c
-extra G is line col r
-extra G is not sees j
-extra H is in D
-extra H is line col y
-solution A=1:5:9 B=1:7:5 C=1:4:2 D=1:8:8 E=1:3:1 F=1:9:3 G=1:2:6 H=1:1:4 V=1:6:7
+extra B is in A|B
+extra D is in E
+extra D is not sees w
+extra E is not sees r
+extra E is not sees z
+extra F is not sees j
+extra H is in C|F
+solution A=1:7:1 B=1:2:4 C=1:5:9 D=1:4:6 E=1:3:5 F=1:1:8 G=1:6:7 H=1:8:3 V=1:9:2
 ''',
   '''
 case cat-expert-085
@@ -44269,76 +44242,74 @@ area B Courtyard
 area C Stairwell
 area D Laundry
 area E Living Room
-area F Cellar
+area F Basement
 area G Bedroom
+kind 4 block planter
 kind c sit stool
-kind g sit long bench
+kind i block bin
 kind f sit long rug
 kind w block washer
 kind s sit two-seat sofa
 kind r sit round rug
-kind 8 block ladder
+kind Z block floor lamp
+kind v block bookcase
+kind j sit steps
 kind e sit bed
 kind Y block reading lamp
-climb w
+climb w v
 grid Apartment_Building 9 9
-A.. A.. F85 F85 F85 C.. D.. D.. Dw.
-A.. A.. F.. F.. F.. C.. Er. Es4 Es4
-A.. Ac. F.. F.. F.. Cf2 E.. E.. E..
-A.. A.. F.. F.. F.. Cf2 E.. E.. E..
-Ac. B.. G.. G.. G.. Cf2 E.. E.. E..
-B.. B.. G.. G.. G.. C.. E.. Er. Es3
-Bg1 B.. G.. G.. G.. C.. E.. E.. Es3
-Bg1 B.. G.. G.. Ge6 C.. E.. E.. E..
-Bg1 B.. GY. G.. Ge6 C.. E.. E.. E..
-open Apartment_Building 2 5 E door
-open Apartment_Building 1 7 W door closed
-open Apartment_Building 9 7 W door
-open Apartment_Building 7 5 E door
-open Apartment_Building 7 3 W door
-open Apartment_Building 9 6 S window
-open Apartment_Building 1 9 N window
-open Apartment_Building 2 9 E window
+F.. F.. F.. F.. F.. Ge6 G.. GY. G..
+F.. Fj5 Fj5 Fj5 F.. Ge6 G.. G.. G..
+F.. F.. F.. F.. F.. G.. G.. GY. G..
+C.. C.. Cf2 Cf2 Cf2 C.. C.. C.. C..
+E.. E.. E.. E.. E.. Es3 Es3 E.. D..
+Ev4 Ev4 E.. E.. E.. E.. Er. EZ. Dw.
+E.. Er. E.. E.. E.. E.. E.. E.. D..
+A.. A.. A41 A41 A.. A.. A.. Ac. A..
+B.. B.. B.. B.. B.. B.. Bi. Bi. B..
+open Apartment_Building 3 2 S door closed
+open Apartment_Building 3 6 S door closed
+open Apartment_Building 5 1 N door
+open Apartment_Building 5 9 N door closed
+open Apartment_Building 7 6 S door closed
+open Apartment_Building 4 9 E window
 open Apartment_Building 6 9 E window
-open Apartment_Building 9 8 S window
-open Apartment_Building 1 4 N window
-open Apartment_Building 3 3 W window
-open Apartment_Building 8 3 W window
-open Apartment_Building 9 4 S window
-person A Anna f
-person B Bea f
-person C Cora f hat
-person D Dan m scarf
-person E Eli m hat,scarf
-person F Faye f glasses
-person G Gus m glasses
-person H Hugo m
-silent V Vlad m
-clue A is sees g
-clue A offset E * -3
-clue A is not beside Y
-clue B offset E 3 *
-clue C is beside r
-clue C is line row f
-clue D is not sees e
-clue E is in C
-clue F is in A|F
-clue F is border
-clue G is line row r
-clue H offset G -3 2
-clue * count 0 on e
-extra B is not sees w
-extra B is not sees f
-extra D is line row g
-extra D is in B
-extra E is not sees g
-extra E is line col f
-extra F is line col g
-extra G is in D|E
-extra G is row 6
-extra H only beside s
-extra H is line col w
-solution A=1:7:3 B=1:4:5 C=1:5:8 D=1:9:2 E=1:1:6 F=1:2:1 G=1:6:7 H=1:3:9 V=1:8:4
+open Apartment_Building 5 1 W window
+open Apartment_Building 7 2 S window
+open Apartment_Building 7 4 S window
+open Apartment_Building 1 1 W window
+open Apartment_Building 1 3 N window
+open Apartment_Building 1 8 N window
+open Apartment_Building 2 9 E window
+person A Anna f hat
+person B Ben m hat,glasses
+person C Carl m
+person D Dan m
+person E Eva f scarf
+person F Finn m hat,scarf
+person G Gina f scarf
+person H Hana f glasses
+silent V Victor m
+clue A dist E 9
+clue B is line col Y
+clue C dir A -1 -1
+clue C alonewith D
+clue D is not border
+clue E dir F -1 -1
+clue F is beside 4
+clue G is sees r
+clue G is front window
+clue H is line row Z
+extra A is in B|E
+extra A is in B|F
+extra B is in C|G
+extra C is in A|F
+extra D is in D|F
+extra E is in C|F
+extra E is in C|D
+extra H is not sees 4
+extra H is not sees s
+solution A=1:9:6 B=1:2:8 C=1:1:1 D=1:3:3 E=1:4:2 F=1:8:5 G=1:7:4 H=1:6:9 V=1:5:7
 ''',
   '''
 case cat-expert-095
@@ -44425,74 +44396,73 @@ solution A=1:4:3 B=1:6:8 C=1:3:7 D=1:9:5 E=1:8:4 F=1:7:9 G=1:2:2 H=1:5:1 V=1:1:6
   '''
 case cat-expert-096
 setting rooftops
-area A Attic
-area B Bakery
-area C Roofs
-area D Balcony
-area E Alley
-area F Back Yard
-kind j block crate
-kind y block kitchen corner counter
-kind x block pastry case
+area A Roofs
+area B Back Yard
+area C Bakery
+area D Alley
+area E Attic
+area F Balcony
 kind a block chimney
-kind c block skylight
-kind b block plant
-kind g block planter
 kind r sit fence
-kind k block cardboard box
-kind p block bin
-climb j y x k
+kind y block kitchen corner counter
+kind v sit basket
+kind e sit steps
+kind q sit barrel
+kind i block trunk
+kind l block wardrobe
+kind b block plant
+climb y i l
 grid Rooftops 9 9
-D.. D.. D.. D.. B.. B.. B.. B.. B..
-D.. D.. Db. D.. B.. By1 By1 Bx2 Bx2
-D.. D.. D.. Db. B.. B.. By1 F.. F..
-D.. D.. Dg4 Dg4 B.. B.. F.. F.. Fp.
-D.. D.. E.. B.. B.. C.. F.. Ca. E..
-A.. D.. E.. E.. C.. C.. C.. C.. E..
-A.. A.. A.. E.. E.. C.. Cc3 Cc3 E..
-Aj. A.. A.. E.. E.. E.. E.. E.. E..
-A.. Aj. A.. Ej. Er5 Er5 Er5 Ek. E..
-open Rooftops 6 1 W window
-open Rooftops 8 1 W window
-open Rooftops 9 1 S window
-open Rooftops 1 8 N window
-open Rooftops 2 5 W window
-open Rooftops 2 8 S window
-open Rooftops 3 7 E door closed
-open Rooftops 9 3 E door
-person A Adam m glasses
-person B Ben m hat,scarf
-person C Carl m glasses
-person D Dan m glasses
-person E Eli m glasses
-person F Finn m hat
-person G Gus m hat,glasses
-person H Hana f
-silent V Vera f
-clue A dist H 6
-clue A is in C|D
-clue B is in D
-clue C diag E
-clue D is in A|B
-clue E is not areacorner
-clue E is in B|F
-clue F is row 5
-clue F alonewith E
-clue G is not sees y
-clue G is row 3
-clue G others m 0
-clue H is not beside b
-clue * more D A
-extra A is in A|C
-extra B is not sees g
-extra B is line row b
-extra C is not sees j
-extra C is in A|D
-extra D is col 3
-extra E is col 5
-extra F is in B|D
-extra H is sees k
-solution A=1:6:6 B=1:2:1 C=1:1:2 D=1:7:3 E=1:4:5 F=1:5:4 G=1:3:8 H=1:9:9 V=1:8:7
+D.. Dq. Dq. D.. E.. E.. Fb. E.. E..
+D.. D.. D.. E.. E.. E.. F.. F.. E..
+D.. De4 E.. El5 E.. El6 Ei. Ei. E..
+D.. De4 Cy3 El5 E.. El6 B.. B.. B..
+D.. De4 Cy3 Cy3 B.. B.. Br1 Br1 Br1
+D.. D.. C.. C.. Cy2 B.. B.. B.. Aa.
+D.. D.. C.. Cy2 Cy2 C.. B.. A.. A..
+C.. C.. C.. C.. C.. C.. C.. Aa. A..
+Cv. Cv. C.. C.. C.. C.. C.. C.. A..
+open Rooftops 5 3 W window
+open Rooftops 8 7 N window
+open Rooftops 9 8 E window
+open Rooftops 1 8 S window
+open Rooftops 2 9 W window
+open Rooftops 3 8 N window
+open Rooftops 3 2 E door
+open Rooftops 1 8 W door
+open Rooftops 6 3 W door
+open Rooftops 6 6 W door
+person A Anna f hat,scarf
+person B Bea f
+person C Carl m hat
+person D Dana f hat,glasses,scarf
+person E Eli m scarf
+person F Faye f
+person G Gus m glasses
+person H Hana f hat,glasses
+silent V Val m
+clue A notwith B
+clue B dir H 1 0
+clue B with F
+clue C alone
+clue C dist B 6
+clue D diag A
+clue D is beside l
+clue E is sees y
+clue E is col 1
+clue F only on v
+clue G is in B|F
+clue G is sees r
+clue H is line col l
+clue * more C B
+extra A is line col b
+extra A is in E|F
+extra B is line row a
+extra C is in A|F
+extra D is line col y
+extra G only beside r
+extra H is row 1
+solution A=1:2:7 B=1:8:3 C=1:7:8 D=1:4:5 E=1:6:1 F=1:9:2 G=1:5:6 H=1:1:4 V=1:3:9
 ''',
   '''
 case cat-expert-097
@@ -45166,82 +45136,81 @@ solution A=1:1:4 B=1:4:2 C=1:6:8 D=1:9:7 E=1:3:3 F=1:8:9 G=1:7:5 H=1:5:1 V=1:2:6
   '''
 case cat-expert-106
 setting flats
-area A Courtyard
-area B Roof Terrace
+area A Roof Terrace
+area B Courtyard
 area C Stairwell
 area D Bedroom
-area E Laundry
-area F Cellar
-area G Living Room
-kind 6 block hedge
-kind a sit tree
-kind u sit sunbed
-kind p block plant
-kind e sit bed
-kind c sit stool
-kind w block washer
-kind z block wardrobe
-kind h block shelf
-kind s sit two-seat sofa
+area E Living Room
+area F Wine Cellar
+area G Laundry
+kind g sit long bench
+kind 7 block flower bed
 kind r sit round rug
-kind f sit long rug
-kind Z block floor lamp
-climb w z h
+kind e sit bed
+kind p block plant
+kind s sit two-seat sofa
+kind k block scratching post
+kind m sit cat tree
+kind W block wine rack
+kind j sit steps
+kind w block washer
+climb w
 grid Apartment_Building 9 9
-A.. A.. A.. A61 A61 A.. Aa. A.. A..
-B.. B.. B.. B.. Bu. Bu. B.. B.. B..
-Gs4 Gs4 Gf5 E.. D.. D.. D.. D.. D..
-Gr. G.. Gf5 Ew. D.. D.. D.. D.. De2
-GZ. G.. Gf5 E.. Dp. D.. D.. Dc. De2
-G.. G.. G.. Cp. C.. C.. C.. C.. C..
-G.. G.. G.. F.. Fh. Fh. F.. Fz3 Fz3
-G.. G.. G.. F.. F.. F.. F.. F.. F..
-G.. G.. G.. F.. F.. F.. F.. F.. F..
-open Apartment_Building 5 7 S door closed
-open Apartment_Building 7 7 N door
-open Apartment_Building 3 4 E door
-open Apartment_Building 8 3 E door closed
-open Apartment_Building 3 7 N door
+A.. A.. E.. E.. E.. E.. Em5 Er. Es4
+A.. A.. E.. E.. E.. E.. Em5 E.. Es4
+Ag1 A.. E.. Ek. E.. Ek. E.. E.. E..
+Ag1 A.. D.. D.. D.. C.. F.. F.. Fj6
+Ag1 B.. D.. Dp. D.. Cr. F.. F.. Fj6
+B.. B.. D.. D.. D.. C.. F.. F.. Fj6
+B.. B72 De3 D.. D.. C.. F.. F.. F..
+B72 B72 De3 D.. D.. Cr. F.. F.. FW.
+B.. B.. G.. Gw. G.. C.. F.. F.. F..
+open Apartment_Building 6 5 E door closed
+open Apartment_Building 6 7 W door closed
+open Apartment_Building 9 5 E door
+open Apartment_Building 3 5 S door
+open Apartment_Building 1 3 W door closed
+open Apartment_Building 9 6 S window
+open Apartment_Building 4 3 W window
+open Apartment_Building 7 3 W window
+open Apartment_Building 1 4 N window
+open Apartment_Building 1 9 N window
+open Apartment_Building 3 9 E window
 open Apartment_Building 6 9 E window
-open Apartment_Building 3 8 N window
-open Apartment_Building 5 9 E window
-open Apartment_Building 3 4 N window
-open Apartment_Building 7 9 E window
-open Apartment_Building 8 9 E window
+open Apartment_Building 9 7 S window
 open Apartment_Building 9 9 S window
-open Apartment_Building 3 3 N window
-open Apartment_Building 8 1 W window
-open Apartment_Building 9 1 S window
-person A Adam m
-person B Bea f hat,scarf
-person C Carl m hat
-person D Dan m hat
-person E Eva f
-person F Finn m scarf
-person G Gina f glasses,scarf
-person H Hugo m hat,glasses
-silent V Vera f
-clue A is beside h
-clue B offset D 2 *
-clue B is line col Z
-clue C others hat 1
-clue C is col 6
-clue D dir F 0 -1
-clue E only on w
-clue F is in B|G
-clue G is line col s
-clue H only beside 6
-clue * count 1 on c
-extra A is line col p
-extra A is line col u
-extra B is sees Z
-extra C is in D|G
-extra D is sees e
-extra D is sees p
-extra F is not sees c
-extra F is in B|E
-extra G is row 6
-solution A=1:8:5 B=1:7:1 C=1:3:6 D=1:5:8 E=1:4:4 F=1:2:9 G=1:6:2 H=1:1:3 V=1:9:7
+open Apartment_Building 9 3 S window
+person A Anna f
+person B Ben m hat,scarf
+person C Cora f glasses
+person D Dana f glasses
+person E Eli m scarf
+person F Faye f
+person G Gus m hat
+person H Hana f
+silent V Val m
+clue A diag B
+clue B dir C 0 -1
+clue C others m 2
+clue C is on m
+clue D is areacorner
+clue E offset D 1 *
+clue E is in A|E
+clue F is on r
+clue G is front window
+clue H alone
+clue * group hat border
+extra A is line row j
+extra A is in F
+extra B is not sees r
+extra B is not sees p
+extra D is front door
+extra D is in D|G
+extra E is on g
+extra F is in C|D
+extra G is sees k
+extra H is beside 7
+solution A=1:6:8 B=1:1:3 C=1:2:7 D=1:4:5 E=1:5:1 F=1:8:6 G=1:3:9 H=1:9:2 V=1:7:4
 ''',
   '''
 case cat-expert-107
@@ -45249,144 +45218,145 @@ setting catcafe
 area A Garden
 area B Hall
 area C Reading Nook
-area D Cafe Room
-area E Kitchen
-area F Nap Room
-area G Play Room
+area D Nap Room
+area E Play Room
+area F Kitchen
+area G Cafe Room
+kind 1 block hedge
 kind w block plant
-kind y sit long bench
-kind s block bookcase
-kind o sit armchair
+kind x block clothes rack
+kind r block bookshelf
+kind j sit cat bed
+kind k sit cat tree
+kind u block kitchen corner counter
 kind b block small table
 kind a sit stool
-kind 4 block corner cafe counter
-kind u block kitchen corner counter
-kind j sit cat bed
-kind p sit two-seat sofa
-kind n sit round rug
-kind k sit cat tree
-climb s b 4 u
+kind e sit corner bench
+climb r u b
 grid Cat_Cafe 9 9
-Gk7 G.. G.. G.. G.. E.. E.. E.. Eu5
-Gk7 G.. G.. G.. G.. E.. E.. Eu5 Eu5
-B.. B.. B.. By2 By2 By2 B.. B.. B..
-D.. D.. D.. D.. C.. C.. C.. F.. Fj.
-D44 D44 D.. D.. Cs3 Cs3 C.. Fn. Fp6
-D44 D.. Db. Da. C.. C.. C.. F.. Fp6
-D.. D.. D.. D.. C.. Co. C.. F.. F..
-A.. A.. A.. A.. A.. Aw. A.. A.. A..
-A.. Aw. A.. A.. Ay1 Ay1 Ay1 A.. A..
-open Cat_Cafe 2 3 S door closed
-open Cat_Cafe 2 7 S door
-open Cat_Cafe 4 3 N door
-open Cat_Cafe 4 7 N door closed
-open Cat_Cafe 4 8 N door closed
-open Cat_Cafe 7 2 S door
-open Cat_Cafe 3 9 E window
-open Cat_Cafe 7 7 S window
-open Cat_Cafe 6 1 W window
-open Cat_Cafe 7 4 S window
-open Cat_Cafe 1 7 N window
-open Cat_Cafe 1 9 E window
-open Cat_Cafe 6 9 E window
-open Cat_Cafe 7 8 S window
+D.. D.. B.. F.. F.. F.. Fu4 A.. A..
+D.. D.. Bx2 F.. F.. Fu4 Fu4 A.. A..
+D.. D.. Bx2 F.. F.. F.. F.. A.. Aw.
+Dj. Dj. B.. C.. Cr. C.. C.. A.. A11
+E.. Ek3 B.. Cr. C.. C.. C.. A.. A11
+E.. Ek3 B.. Ga. Gb. G.. G.. Aw. A..
+E.. E.. B.. G.. G.. G.. G.. A.. A..
+E.. E.. B.. Ge5 Ge5 G.. G.. A.. A..
+E.. E.. B.. Ge5 G.. G.. G.. A.. A..
+open Cat_Cafe 1 2 E door
+open Cat_Cafe 1 4 W door
+open Cat_Cafe 4 4 W door
+open Cat_Cafe 7 2 E door closed
+open Cat_Cafe 7 4 W door closed
+open Cat_Cafe 8 7 E door closed
+open Cat_Cafe 9 3 S window
+open Cat_Cafe 4 7 E window
 open Cat_Cafe 1 1 N window
-open Cat_Cafe 1 3 N window
-person A Anna f glasses
-person B Bea f
-person C Carl m glasses
-person D Dana f
-person E Eli m hat
-person F Faye f glasses
-person G Gus m
-person H Hugo m hat,glasses,scarf
-silent V Vlad m
-clue A offset C * -2
-clue A is in B|D
-clue B dist F 7
-clue B is beside y
-clue C dist D 6
-clue D is sees w
-clue D is row 5
-clue E is in F|G
-clue F alone
-clue F is line row 4
-clue G is on k
-clue G is front window
-clue H is line col p
-extra A is in B
-extra B is in A
-extra C is in C|D
-extra C is in C|G
-extra E is sees k
-extra E is row 2
-extra F is not sees 4
-extra H is in A|E
-extra H is not sees y
-solution A=1:3:5 B=1:9:4 C=1:4:7 D=1:5:2 E=1:2:3 F=1:6:8 G=1:1:1 H=1:8:9 V=1:7:6
+open Cat_Cafe 4 1 W window
+open Cat_Cafe 6 1 W window
+open Cat_Cafe 9 1 W window
+open Cat_Cafe 1 6 N window
+open Cat_Cafe 1 7 E window
+open Cat_Cafe 7 7 E window
+open Cat_Cafe 9 7 E window
+person A Anna f
+person B Ben m
+person C Cora f scarf
+person D Dana f scarf
+person E Eli m hat,glasses
+person F Finn m glasses
+person G Gina f hat,glasses
+person H Hana f
+silent V Val m
+clue A others m 0
+clue B is in B|G
+clue C is sees u
+clue C is in B|F
+clue C alone
+clue D is row 8
+clue E offset A 3 1
+clue F is in A
+clue F is front window
+clue F is row 9
+clue G dist C 4
+clue H is beside u
+clue * count 1 on a
+extra A is line col r
+extra A is in F
+extra B is beside b
+extra D is border
+extra E is in A|C
+extra E is not sees 1
+extra G is in D
+extra H is line col u
+extra H is line row x
+solution A=1:2:5 B=1:6:4 C=1:1:3 D=1:8:1 E=1:5:6 F=1:9:8 G=1:4:2 H=1:3:7 V=1:7:9
 ''',
   '''
 case cat-expert-108
 setting rooftops
-area A Alley
+area A Back Yard
 area B Balcony
-area C Roofs
-area D Attic
-area E Back Yard
-area F Bakery
+area C Bakery
+area D Alley
+area E Attic
+area F Roofs
+kind d block washing line
+kind f block bicycle
+kind y block kitchen corner counter
+kind t sit stool
 kind g block planter
-kind b block plant
+kind l block wardrobe
+kind i block trunk
+kind j block crate
 kind a block chimney
-kind c block skylight
-kind 0 block candle
-kind p block bin
-kind w block till counter
-climb w
+climb y l i j
 grid Rooftops 9 9
-Cb. C.. D.. D.. D.. D.. D.. D.. D..
-Ca. C.. C.. C.. D.. D.. D0. D0. D..
-C.. C.. C.. C.. C.. C.. C.. A.. A..
-C.. C.. C.. Ca. Cc2 C.. C.. A.. A..
-C.. C.. C.. E.. Cc2 C.. C.. A.. Ag1
-E.. E.. E.. E.. C.. Cc3 F.. A.. Ag1
-E.. E.. E.. E.. C.. Cc3 F.. Bb. A..
-E.. E.. E.. E.. Ep. Fw4 Fw4 B.. B..
-E.. E.. E.. Ep. F.. F.. F.. B.. B..
-open Rooftops 1 4 S window
-open Rooftops 1 9 N window
-open Rooftops 2 5 S window
-open Rooftops 7 7 E window
-open Rooftops 8 6 W window
-open Rooftops 9 6 S window
-person A Anna f glasses
+D.. D.. E.. E.. E.. E.. E.. E.. E..
+D.. Dg3 Dg3 Ei. E.. E.. El4 El4 E..
+C.. C.. E.. E.. E.. E.. E.. E.. Ei.
+C.. C.. C.. E.. F.. E.. E.. E.. E..
+Ct. C.. F.. Fa. F.. Ej. E.. E.. E..
+C.. Cy2 Bf. B.. F.. E.. E.. E.. El5
+Cy2 Cy2 B.. B.. A.. A.. E.. E.. El5
+C.. C.. C.. A.. A.. A.. A.. E.. Ej.
+Ct. C.. C.. A.. Ad1 Ad1 Ad1 A.. A..
+open Rooftops 4 1 W window
+open Rooftops 4 3 S window
+open Rooftops 9 2 S window
+open Rooftops 1 9 E window
+open Rooftops 2 9 E window
+open Rooftops 7 7 W window
+open Rooftops 6 3 W door closed
+open Rooftops 8 7 N door closed
+person A Anna f scarf
 person B Ben m hat
-person C Carl m hat,glasses,scarf
-person D Dan m hat,glasses
-person E Eli m scarf
-person F Finn m hat
-person G Gina f hat,scarf
-person H Hugo m hat,glasses,scarf
-silent V Viola f
-clue A is row 6
-clue B is beside a
-clue C is in A|B
-clue C is line row a
-clue D dist F 5
-clue E is line col a
-clue F is in B
-clue G only beside c
-clue H is col 1
-extra A is not sees w
-extra A is in E|F
-extra B is not border
-extra D is not sees 0
-extra D is col 5
-extra E is in C|D
-extra E is line col p
-extra F is line row w
-extra G is line row g
-extra H is sees a
-solution A=1:6:3 B=1:2:2 C=1:4:8 D=1:9:5 E=1:1:4 F=1:8:9 G=1:5:6 H=1:3:1 V=1:7:7
+person C Cora f
+person D Dana f
+person E Eva f
+person F Faye f
+person G Gus m scarf
+person H Hana f hat
+silent V Vanda f
+clue A only beside g
+clue B offset H 3 *
+clue B is line row d
+clue C is on j
+clue D is line row i
+clue D is col 3
+clue E is in B|D
+clue F dir A 1 1
+clue G is sees l
+clue H is beside l
+extra B is in A|D
+extra E is col 4
+extra F is row 4
+extra F is not sees i
+extra G is col 7
+extra G is not sees j
+extra H is col 8
+extra H is line row l
+solution A=1:2:1 B=1:9:9 C=1:5:6 D=1:3:3 E=1:7:4 F=1:4:2 G=1:1:7 H=1:6:8 V=1:8:5
 ''',
   '''
 case cat-expert-109
@@ -45962,61 +45932,59 @@ solution A=1:3:3 B=1:5:4 C=1:1:5 D=1:7:2 E=1:4:7 F=1:2:6 V=1:6:1
 case cat-expert-118
 setting flats
 rule liar
-area A Courtyard
-area B Stairwell
-area C Cellar
+area A Roof Terrace
+area B Courtyard
+area C Stairwell
 area D Living Room
-area E Laundry
+area E Basement
 area F Bedroom
-kind 6 block hedge
+kind 4 block planter
+kind i block bin
+kind p block plant
+kind o sit corner sofa
 kind r sit round rug
 kind z block wardrobe
-kind l sit barrel
-kind s sit two-seat sofa
-kind w block washer
 kind e sit bed
-climb z w
+climb z
 grid Apartment_Building 7 7
-Dr. Ds3 Ds3 B.. C.. C.. A..
-D.. D.. D.. B.. C.. C.. A..
-D.. D.. D.. B.. Cz2 Cz2 A61
-D.. D.. D.. B.. Cl. C.. A61
-Fe4 Fe4 F.. B.. C.. C.. A..
-F.. F.. F.. Br. E.. E.. A..
-F.. F.. F.. Br. E.. Ew. A..
-open Apartment_Building 4 3 E door
-open Apartment_Building 5 5 W door
-open Apartment_Building 5 3 E door closed
-open Apartment_Building 6 5 N door
-open Apartment_Building 1 6 E door
-open Apartment_Building 1 4 N window
-open Apartment_Building 1 6 N window
-open Apartment_Building 2 6 E window
-open Apartment_Building 1 1 W window
+D.. D.. Cp. F.. Fe5 Fe5 A..
+D.. D.. C.. F.. F.. F.. A41
+D.. D.. C.. F.. F.. F.. A41
+Dr. Do2 C.. E.. E.. E.. A..
+Do2 Do2 C.. E.. E.. Ez3 B..
+D.. D.. Cp. E.. E.. Ez3 Bi.
+D.. D.. C.. Ez4 Ez4 E.. B..
+open Apartment_Building 2 2 E door
+open Apartment_Building 2 4 W door
+open Apartment_Building 5 4 W door closed
+open Apartment_Building 4 6 E door
+open Apartment_Building 1 3 N window
+open Apartment_Building 2 1 W window
 open Apartment_Building 3 1 W window
+open Apartment_Building 4 1 W window
+open Apartment_Building 6 6 E window
 open Apartment_Building 7 6 E window
-open Apartment_Building 5 1 W window
-open Apartment_Building 7 1 S window
-person A Adam m
-person B Bea f
-person C Carl m
-person D Dan m
-person E Eli m
+open Apartment_Building 1 5 N window
+open Apartment_Building 1 6 N window
+person A Anna f
+person B Ben m
+person C Cora f
+person D Dana f
+person E Eva f
 person F Finn m
-silent V Vince m
-clue A is on w
-clue A is front door
-clue B is not in B
-clue C is in B|F
-clue C is line row z
-clue D offset B -3 1
-clue D is line row 6
-clue D is not areacorner
-clue E is sees l
+silent V Vera f
+clue A is line row o
+clue B is on z
+clue B is in D
+clue B is line row r
+clue C others f 1
+clue C is row 2
+clue D is beside e
+clue E is not beside z
+clue E is not sees i
 clue E is in A|E
-clue F only beside 6
-clue F is front window
-solution A=1:1:6 B=1:7:1 C=1:3:4 D=1:4:2 E=1:6:5 F=1:2:7 V=1:5:3
+clue F diag B
+solution A=1:5:7 B=1:4:2 C=1:2:6 D=1:1:4 E=1:7:5 F=1:3:3 V=1:6:1
 ''',
   '''
 case cat-expert-119
@@ -46024,110 +45992,108 @@ setting catcafe
 rule liar
 area A Garden
 area B Hall
-area C Nap Room
-area D Play Room
-area E Reading Nook
-area F Cafe Room
-kind 1 block hedge
+area C Cafe Room
+area D Reading Nook
+area E Play Room
+area F Nap Room
+kind 0 sit tree
 kind n sit round rug
-kind j sit cat bed
-kind p sit two-seat sofa
-kind o sit armchair
-kind k sit cat tree
+kind b block small table
+kind a sit stool
 kind r block bookshelf
-kind d block till counter
-climb r d
+kind k sit cat tree
+kind i block cardboard box
+kind j sit cat bed
+climb b r i
 grid Cat_Cafe 7 7
-A.. C.. Cj. C.. C.. Cp2 Cp2
-A.. C.. C.. C.. C.. C.. Co.
-A.. Dk3 D.. B.. E.. E.. E..
-A.. Dk3 D.. Bn. E.. Er. Er.
-A.. D.. D.. B.. Fd4 Fd4 F..
-A11 D.. D.. B.. F.. F.. F..
-A11 D.. D.. B.. F.. F.. F..
-open Cat_Cafe 2 4 S door
-open Cat_Cafe 3 3 E door
-open Cat_Cafe 3 5 W door
-open Cat_Cafe 6 5 W door closed
-open Cat_Cafe 1 2 W door closed
-open Cat_Cafe 7 4 S window
-open Cat_Cafe 1 4 N window
+E.. Ei. Bn. C.. C.. C.. A..
+E.. E.. B.. C.. Ca. Cb. A..
+E.. Ek1 B.. Ca. C.. C.. A..
+E.. Ek1 B.. Cb. C.. C.. A..
+Fj. Fj. B.. Dr. D.. D.. A0.
+F.. F.. B.. D.. Dr. D.. A..
+F.. F.. Bn. D.. D.. D.. A0.
+open Cat_Cafe 2 2 E door
+open Cat_Cafe 2 4 W door
+open Cat_Cafe 6 2 E door
+open Cat_Cafe 6 4 W door closed
+open Cat_Cafe 4 6 E door
+open Cat_Cafe 1 3 N window
 open Cat_Cafe 1 6 N window
-open Cat_Cafe 2 7 E window
-open Cat_Cafe 5 2 W window
+open Cat_Cafe 1 6 E window
+open Cat_Cafe 6 6 E window
+open Cat_Cafe 7 6 E window
+open Cat_Cafe 1 1 N window
+open Cat_Cafe 1 2 N window
+open Cat_Cafe 7 1 S window
 open Cat_Cafe 7 2 S window
-open Cat_Cafe 4 7 E window
-open Cat_Cafe 7 5 S window
-open Cat_Cafe 7 7 E window
-person A Anna f
-person B Ben m
-person C Carl m
+person A Adam m
+person B Bea f
+person C Cora f
 person D Dan m
 person E Eli m
 person F Faye f
-silent V Vera f
-clue A offset E 1 2
-clue B only beside p
-clue C is in B|E
-clue D offset E 2 *
-clue E is beside p
-clue E is sees k
-clue E with A
-clue F is front window
-solution A=1:4:7 B=1:2:6 C=1:6:4 D=1:5:1 E=1:3:5 F=1:7:2 V=1:1:3
+silent V Vlad m
+clue A is not on n
+clue B is on r
+clue B is sees a
+clue C is on a
+clue D is beside 0 x2
+clue E only on j
+clue F is line col r
+clue F is sees 0
+clue * group m border
+solution A=1:1:2 B=1:2:3 C=1:3:4 D=1:6:7 E=1:5:1 F=1:7:5 V=1:4:6
 ''',
   '''
 case cat-expert-120
 setting rooftops
 rule liar
-area A Roofs
-area B Balcony
-area C Alley
-area D Back Yard
-area E Attic
-area F Bakery
-kind a block chimney
-kind b block plant
+area A Back Yard
+area B Alley
+area C Balcony
+area D Attic
+area E Bakery
+area F Roofs
+kind f block bicycle
+kind g block planter
 kind j block crate
-kind p block bin
-kind m block bookcase
+kind l block wardrobe
 kind w block till counter
-climb j m w
+kind a block chimney
+kind d block washing line
+kind 6 block aerial
+climb j l w
 grid Rooftops 7 7
-E.. E.. E.. A.. A.. Aa. Aa.
-Ej. E.. E.. Em1 Em1 A.. A..
-E.. E.. Ej. E.. A.. A.. A..
-E.. E.. D.. D.. Dj. Dj. Cj.
-F.. F.. D.. D.. D.. D.. C..
-Fw2 Fw2 D.. D.. D.. D.. C..
-F.. F.. F.. Dp. B.. Bb. C..
-open Rooftops 1 3 E window
-open Rooftops 2 1 W window
-open Rooftops 3 3 S window
+F.. Fd4 Fa. F.. B.. Bg1 B..
+Fa. Fd4 F.. F.. B.. Bg1 Bj.
+F6. Fd4 F.. F.. B.. B.. B..
+F.. F.. F.. B.. B.. Bj. B..
+D.. F.. F.. A.. A.. A.. A..
+Dl2 D.. E.. E.. Af. Cf. C..
+Dl2 E.. E.. E.. Ew3 Ew3 C..
 open Rooftops 6 1 W window
-open Rooftops 7 1 S window
-open Rooftops 7 2 S window
-open Rooftops 6 3 S door closed
-person A Anna f
-person B Bea f
+open Rooftops 6 2 N window
+open Rooftops 6 3 N window
+open Rooftops 6 4 E window
+open Rooftops 7 6 S window
+person A Adam m
+person B Ben m
 person C Cora f
 person D Dana f
 person E Eva f
-person F Faye f
-silent V Vlad m
-clue A is not sees m
-clue A with D
-clue A is border
-clue B is col 6
-clue B dir E 0 -1
-clue C is row 5
-clue C is line col j
-clue D is sees a
-clue E is beside a
-clue E notwith B
-clue E is on j
-clue F only beside w
-solution A=1:3:1 B=1:2:6 C=1:5:5 D=1:1:3 E=1:4:7 F=1:7:2 V=1:6:4
+person F Finn m
+silent V Vicky f
+clue A is beside l
+clue A only beside a
+clue A alonewith B
+clue B dir E 1 0
+clue C others m 1
+clue D is col 7
+clue E offset A -1 *
+clue F is in D
+clue F is not sees l
+solution A=1:2:3 B=1:3:4 C=1:6:2 D=1:5:7 E=1:1:5 F=1:7:1 V=1:4:6
 ''',
   '''
 case cat-expert-121
@@ -46632,59 +46598,60 @@ case cat-expert-130
 setting flats
 rule liar
 area A Roof Terrace
-area B Stairwell
-area C Cellar
-area D Laundry
-area E Bedroom
-area F Living Room
-kind 4 block planter
-kind b block bicycle
-kind 9 sit log pile
+area B Courtyard
+area C Stairwell
+area D Basement
+area E Laundry
+area F Bedroom
+kind p block plant
+kind n sit garden bench
+kind Z block floor lamp
+kind j sit steps
+kind X block candle
 kind w block washer
 kind e sit bed
-kind c sit stool
-kind o sit corner sofa
-kind r sit round rug
+kind y sit cat bed
 climb w
 grid Apartment_Building 7 7
-E.. E.. E.. Fr. Fo4 F.. F..
-Ee3 E.. E.. Fo4 Fo4 F.. F..
-Ee3 E.. Ec. F.. F.. F.. F..
-Bb. B.. B.. B.. Bb. B.. B..
-D.. D.. C.. C.. C.. C.. C..
-Dw. D.. C.. C.. C92 C92 C92
-A.. A.. A.. A41 A41 A.. A..
-open Apartment_Building 3 2 S door closed
-open Apartment_Building 3 4 S door
-open Apartment_Building 5 2 N door
-open Apartment_Building 5 3 N door closed
-open Apartment_Building 6 2 S door closed
+Ap. A.. A.. A.. B.. B.. Bn.
+C.. C.. CZ. C.. C.. CZ. C..
+D.. DX. D.. Ew. Fy. F.. F..
+D.. D.. D.. E.. F.. F.. F..
+D.. D.. D.. E.. F.. F.. F..
+DX. D.. D.. E.. Fe2 F.. F..
+Dj1 Dj1 Dj1 E.. Fe2 F.. F..
+open Apartment_Building 3 1 N door
+open Apartment_Building 3 7 N door
+open Apartment_Building 6 4 W door
+open Apartment_Building 2 4 N door
+open Apartment_Building 2 2 N window
+open Apartment_Building 2 6 N window
+open Apartment_Building 2 7 N window
+open Apartment_Building 4 1 W window
+open Apartment_Building 7 2 S window
+open Apartment_Building 7 4 S window
 open Apartment_Building 4 7 E window
-open Apartment_Building 6 5 S window
-open Apartment_Building 6 7 S window
-open Apartment_Building 6 1 S window
-open Apartment_Building 1 1 N window
-open Apartment_Building 3 1 W window
-open Apartment_Building 1 6 N window
-open Apartment_Building 2 7 E window
-person A Anna f
+open Apartment_Building 7 5 S window
+person A Adam m
 person B Bea f
 person C Carl m
-person D Dan m
-person E Eli m
+person D Dana f
+person E Eva f
 person F Finn m
-silent V Vanda f
-clue A is sees c
-clue A is not beside c
-clue B is beside c
-clue C is line col 4
+silent V Vlad m
+clue A is beside n
+clue A is sees n
+clue A is in B
+clue B offset F * 3
+clue B is not sees e
+clue B is line col Z
+clue C is not in E
 clue D is row 3
-clue E dist B 4
-clue E is line col w
-clue F dir C -1 0
-clue F is areacorner
-clue F is front window
-solution A=1:1:3 B=1:6:4 C=1:5:5 D=1:3:6 E=1:7:1 F=1:4:7 V=1:2:2
+clue E offset C * -1
+clue E is beside X
+clue F others m 0
+clue F is on j
+solution A=1:1:5 B=1:4:6 C=1:2:2 D=1:3:4 E=1:5:1 F=1:7:3 V=1:6:7
 ''',
   '''
 case cat-expert-131
@@ -46753,53 +46720,56 @@ solution A=1:7:5 B=1:5:1 C=1:1:6 D=1:3:3 E=1:6:4 F=1:2:7 V=1:4:2
 case cat-expert-132
 setting rooftops
 rule liar
-area A Attic
-area B Alley
-area C Roofs
-area D Balcony
+area A Roofs
+area B Attic
+area C Bakery
+area D Alley
 area E Back Yard
-area F Bakery
-kind k block cardboard box
-kind g block planter
+area F Balcony
 kind a block chimney
+kind o sit window seat
+kind w block till counter
+kind u block bread rack
+kind s block small table
+kind t sit stool
+kind q sit barrel
+kind z block hedge
 kind f block bicycle
-kind p block bin
-kind y block kitchen corner counter
-climb k y
+climb w s
 grid Rooftops 7 7
-C.. Ca. C.. C.. C.. C.. C..
-C.. Ca. C.. Bg1 B.. B.. B..
-Ep. E.. C.. Bg1 B.. D.. D..
-F.. Fy2 C.. B.. Bk. D.. D..
-Fy2 Fy2 F.. B.. B.. A.. Df.
-F.. F.. F.. B.. Ak. A.. A..
-F.. F.. F.. A.. Ak. A.. A..
-open Rooftops 6 5 N window
-open Rooftops 7 4 N window
-open Rooftops 7 5 S window
-open Rooftops 4 2 E window
-open Rooftops 5 1 W window
-open Rooftops 7 3 S window
-open Rooftops 3 2 S door
-open Rooftops 6 7 N door
-person A Anna f
-person B Bea f
+C.. C.. C.. C.. C.. B.. Bo1
+C.. Cw2 Cw2 C.. C.. B.. Bo1
+Cs. Ct. C.. C.. C.. B.. B..
+A.. Aa. A.. A.. C.. B.. B..
+A.. A.. A.. Aa. Cu. F.. F..
+E.. Ez3 D.. D.. Ff. F.. Ff.
+E.. Ez3 D.. D.. Dq. F.. F..
+open Rooftops 1 7 E window
+open Rooftops 2 7 E window
+open Rooftops 4 7 E window
+open Rooftops 1 1 N window
+open Rooftops 1 2 N window
+open Rooftops 1 5 N window
+open Rooftops 4 6 S door
+open Rooftops 5 5 S door closed
+person A Adam m
+person B Ben m
 person C Cora f
 person D Dana f
-person E Eli m
-person F Finn m
-silent V Vera f
-clue A is sees f
-clue B dist C 3
-clue B is line col p
-clue C with D
-clue C is front door
-clue D is row 7
-clue E is on k
-clue E is not areacorner
-clue F is in D
-clue * more F A
-solution A=1:6:7 B=1:2:1 C=1:4:2 D=1:7:3 E=1:5:4 F=1:3:6 V=1:1:5
+person E Eva f
+person F Faye f
+silent V Vlad m
+clue A is in A|D
+clue B is in A
+clue B is line row t
+clue C dir E -1 -1
+clue D is front window
+clue D is line col s
+clue D notwith B
+clue E is col 3
+clue E is sees q
+clue F is beside o
+solution A=1:6:4 B=1:3:7 C=1:5:2 D=1:1:1 E=1:7:3 F=1:2:6 V=1:4:5
 ''',
   '''
 case cat-expert-133
@@ -47299,59 +47269,59 @@ solution A=1:7:2 B=1:6:4 C=1:5:6 D=1:1:5 E=1:2:7 F=1:4:3 V=1:3:1
 case cat-expert-142
 setting flats
 rule liar
-area A Roof Terrace
-area B Courtyard
+area A Courtyard
+area B Roof Terrace
 area C Stairwell
-area D Laundry
+area D Bedroom
 area E Living Room
-area F Cellar
-kind u sit sunbed
-kind b block bicycle
-kind p block plant
-kind w block washer
-kind q sit long sofa
+area F Wine Cellar
+kind 6 block hedge
+kind c sit stool
 kind r sit round rug
-kind k block scratching post
-kind z block wardrobe
-kind d block crate
-kind l sit barrel
-climb w z d
+kind e sit bed
+kind Y block reading lamp
+kind o sit corner sofa
+kind W block wine rack
+kind h block shelf
+climb h
 grid Apartment_Building 7 7
-D.. E.. E.. E.. Eq1 Eq1 Eq1
-D.. E.. E.. E.. E.. Ek. Er.
-Dw. E.. E.. E.. E.. E.. E..
-C.. Cp. C.. C.. C.. C.. Cp.
-F.. Fd. F.. F.. F.. F.. F..
-F.. F.. Fz2 Fz2 F.. Fl. F..
-Au. A.. A.. A.. Bb. B.. B..
-open Apartment_Building 3 5 S door
-open Apartment_Building 5 5 N door closed
-open Apartment_Building 2 1 E door
-open Apartment_Building 6 2 S door closed
-open Apartment_Building 4 1 W window
-open Apartment_Building 2 1 W window
-open Apartment_Building 1 3 N window
-open Apartment_Building 1 4 N window
-open Apartment_Building 1 7 E window
-open Apartment_Building 5 1 W window
-open Apartment_Building 6 3 S window
-open Apartment_Building 6 4 S window
-person A Adam m
+D.. D.. De2 De2 D.. C.. A..
+DY. D.. D.. D.. D.. C.. A..
+E.. E.. E.. E.. E.. C.. A61
+E.. E.. Eo3 Eo3 E.. Cr. A61
+E.. E.. E.. Eo3 Er. Cr. Bc.
+FW. Fh. FW. F.. F.. C.. B..
+F.. F.. F.. F.. F.. C.. B..
+open Apartment_Building 2 5 E door closed
+open Apartment_Building 3 5 E door closed
+open Apartment_Building 7 5 E door
+open Apartment_Building 2 6 E door closed
+open Apartment_Building 1 6 E window
+open Apartment_Building 4 6 E window
+open Apartment_Building 7 6 S window
+open Apartment_Building 1 1 W window
+open Apartment_Building 1 5 N window
+open Apartment_Building 3 1 W window
+open Apartment_Building 6 1 W window
+open Apartment_Building 7 4 S window
+person A Anna f
 person B Bea f
 person C Carl m
 person D Dana f
-person E Eva f
-person F Finn m
-silent V Vera f
-clue A is beside q
-clue B dir F 1 1
-clue B is line row l
-clue C is corner
-clue D only beside k
-clue E is line col d
-clue F is beside w
-clue F is col 6
-solution A=1:1:4 B=1:6:7 C=1:7:1 D=1:2:5 E=1:3:2 F=1:4:6 V=1:5:3
+person E Eli m
+person F Faye f
+silent V Vicky f
+clue A is in A|B
+clue B is in F
+clue B is border
+clue C is not sees Y
+clue C dist F 2
+clue D is in D
+clue E is front window
+clue F offset D -3 2
+clue F is line row e
+clue * count 1 on h
+solution A=1:5:7 B=1:7:4 C=1:2:6 D=1:4:3 E=1:3:1 F=1:1:5 V=1:6:2
 ''',
   '''
 case cat-expert-143
@@ -47426,46 +47396,46 @@ area D Alley
 area E Bakery
 area F Back Yard
 kind a block chimney
+kind h sit long bench
 kind e sit steps
-kind b block plant
 kind l block wardrobe
 kind k block cardboard box
 kind w block till counter
 kind t sit stool
-kind p block bin
-climb l k w
+kind j block crate
+climb l k w j
 grid Rooftops 7 7
-B.. B.. B.. B.. B.. Be1 B..
-B.. Fp. B.. B.. B.. Be1 B..
-A.. F.. B.. B.. Bb. Be1 C..
-A.. F.. E.. E.. E.. E.. C..
-A.. D.. Ew3 Ew3 Et. C.. C..
-Aa. Dk. E.. E.. C.. C.. C..
-A.. A.. E.. E.. E.. Cl2 Cl2
-open Rooftops 3 7 N window
+B.. B.. B.. B.. Be2 Be2 Be2
+B.. F.. B.. B.. Bh1 Bh1 Bh1
+A.. Fj. B.. B.. B.. B.. Cl3
+A.. F.. E.. Et. Et. E.. Cl3
+A.. Dk. Ew4 Ew4 E.. C.. C..
+Aa. D.. E.. E.. C.. Ck. C..
+A.. Aa. E.. E.. E.. C.. C..
 open Rooftops 3 7 E window
-open Rooftops 5 7 E window
-open Rooftops 4 3 W window
-open Rooftops 4 4 N window
-open Rooftops 7 5 S window
+open Rooftops 3 7 W window
+open Rooftops 7 7 S window
+open Rooftops 4 3 N window
+open Rooftops 4 5 N window
+open Rooftops 7 4 S window
+open Rooftops 7 2 E door
 person A Adam m
-person B Ben m
+person B Bea f
 person C Cora f
 person D Dana f
 person E Eva f
 person F Finn m
-silent V Vicky f
-clue A is beside a
-clue A is sees w
-clue A is front window
-clue B is not areacorner
-clue C is not on t
-clue D is line row k
-clue E offset C -1 *
-clue E is on e
-clue F is beside k
-clue * more A E
-solution A=1:3:4 B=1:4:1 C=1:2:3 D=1:6:5 E=1:1:6 F=1:5:2 V=1:7:7
+silent V Val m
+clue A is on t
+clue A is line row j
+clue B is in A
+clue C is col 6
+clue C is line row k
+clue D with A
+clue E is sees a
+clue E is front window
+clue F offset D -1 -1
+solution A=1:3:5 B=1:4:1 C=1:5:6 D=1:2:3 E=1:7:4 F=1:1:2 V=1:6:7
 ''',
   '''
 case cat-expert-145
@@ -47969,58 +47939,59 @@ case cat-expert-154
 setting flats
 rule liar
 area A Roof Terrace
-area B Stairwell
-area C Living Room
-area D Laundry
-area E Cellar
-area F Bedroom
-kind p block plant
-kind r sit round rug
-kind o sit corner sofa
-kind w block washer
-kind 9 sit log pile
+area B Courtyard
+area C Stairwell
+area D Bedroom
+area E Wine Cellar
+area F Laundry
+kind u sit sunbed
+kind n sit garden bench
+kind Z block floor lamp
 kind e sit bed
-climb w
+kind v block bookcase
+kind c sit stool
+kind W block wine rack
+kind h block shelf
+kind w block washer
+climb v h w
 grid Apartment_Building 7 7
-F.. F.. Fe3 B.. D.. Dw. A..
-F.. F.. Fe3 Br. D.. D.. Ap.
-F.. F.. F.. Br. E.. E92 Ap.
-C.. C.. Co1 B.. E.. E92 A..
-Cr. Co1 Co1 B.. E.. E92 A..
-C.. C.. C.. B.. E.. E.. A..
-C.. C.. C.. B.. E.. E.. A..
-open Apartment_Building 1 5 W door
-open Apartment_Building 4 5 W door
-open Apartment_Building 6 3 E door closed
-open Apartment_Building 3 2 S door
-open Apartment_Building 6 6 E door closed
-open Apartment_Building 7 4 S window
-open Apartment_Building 5 1 W window
-open Apartment_Building 7 2 S window
-open Apartment_Building 2 6 E window
-open Apartment_Building 5 6 E window
+A.. F.. F.. Fw. C.. E.. E..
+A.. De1 D.. D.. CZ. E.. E..
+A.. De1 Dv2 Dv2 C.. E.. E..
+Au. D.. D.. D.. CZ. Eh. E..
+B.. D.. D.. D.. C.. E.. E..
+Bn. D.. D.. D.. C.. EW. E..
+B.. D.. D.. Dc. C.. EW. E..
+open Apartment_Building 3 6 W door closed
+open Apartment_Building 5 4 E door
+open Apartment_Building 1 3 S door
+open Apartment_Building 7 2 W door closed
 open Apartment_Building 7 5 S window
-open Apartment_Building 1 1 N window
-open Apartment_Building 1 2 N window
-person A Anna f
-person B Bea f
-person C Carl m
-person D Dan m
-person E Eli m
-person F Finn m
-silent V Val m
-clue A only beside r
-clue B is line row r
-clue C is in D
-clue C is line row p
-clue C is on e
-clue D dir C 0 1
-clue D offset B * -2
-clue D is not sees 9
-clue E is in B|F
-clue E is row 7
-clue F is sees o
-solution A=1:4:1 B=1:5:7 C=1:2:3 D=1:6:5 E=1:7:4 F=1:1:2 V=1:3:6
+open Apartment_Building 3 2 W window
+open Apartment_Building 6 2 W window
+open Apartment_Building 7 4 S window
+open Apartment_Building 1 6 N window
+open Apartment_Building 2 7 E window
+open Apartment_Building 5 7 E window
+open Apartment_Building 1 3 N window
+person A Adam m
+person B Ben m
+person C Cora f
+person D Dana f
+person E Eva f
+person F Faye f
+silent V Vicky f
+clue A is in B|C
+clue B is line row W
+clue C is line row c
+clue C is not sees v
+clue D only on w
+clue E dist F 8
+clue E dir A -1 0
+clue F is on n
+clue F is in A
+clue F is line col u
+solution A=1:5:5 B=1:6:3 C=1:7:2 D=1:1:4 E=1:4:7 F=1:2:1 V=1:3:6
 ''',
   '''
 case cat-expert-155
@@ -48086,56 +48057,54 @@ solution A=1:3:1 B=1:2:5 C=1:4:7 D=1:1:4 E=1:6:2 F=1:7:6 V=1:5:3
 case cat-expert-156
 setting rooftops
 rule liar
-area A Attic
-area B Bakery
-area C Alley
-area D Roofs
-area E Back Yard
-area F Balcony
-kind k block cardboard box
-kind w block till counter
-kind j block crate
+area A Roofs
+area B Alley
+area C Balcony
+area D Back Yard
+area E Attic
+area F Bakery
 kind a block chimney
-kind f block bicycle
-kind g block planter
-climb k w j
+kind p block bin
+kind b block plant
+kind h sit long bench
+kind i block trunk
+kind w block till counter
+kind s block small table
+kind t sit stool
+climb i w s
 grid Rooftops 7 7
-F.. F.. F.. A.. A.. A.. A..
-Fg2 C.. C.. Cj. A.. A.. A..
-Fg2 C.. C.. C.. A.. Da. D..
-E.. E.. Ef. B.. Ak. D.. D..
-E.. E.. B.. B.. Ak. D.. D..
-E.. E.. Bw1 Bw1 D.. Da. D..
-Ef. E.. B.. B.. D.. D.. D..
-open Rooftops 1 6 N window
-open Rooftops 2 7 E window
-open Rooftops 5 5 S window
-open Rooftops 5 3 N window
-open Rooftops 7 3 S window
-open Rooftops 7 4 E window
-open Rooftops 2 7 S door
-open Rooftops 5 3 W door closed
-open Rooftops 4 5 W door
+Fs. F.. F.. F.. Ft. F.. F..
+Ft. D.. F.. F.. Fs. F.. F..
+Dh1 D.. D.. D.. Fw2 Fw2 F..
+Dh1 D.. D.. C.. F.. F.. F..
+Dh1 C.. C.. C.. Ei. E.. Aa.
+B.. B.. C.. Cb. Cb. A.. A..
+B.. Bp. B.. C.. A.. A.. A..
+open Rooftops 5 6 S window
+open Rooftops 1 2 S window
+open Rooftops 1 5 N window
+open Rooftops 2 3 S window
+open Rooftops 5 4 E door
+open Rooftops 5 5 N door closed
 person A Anna f
 person B Bea f
 person C Cora f
 person D Dana f
 person E Eli m
-person F Faye f
-silent V Victor m
-clue A offset F -1 -2
-clue A is line row a
-clue B is in C|D
-clue B alone
-clue C is row 1
-clue D is beside f
-clue D is border
-clue E is not areacorner
-clue F dist E 6
-clue F is sees a
-clue F only beside a
-clue * count 1 on k
-solution A=1:6:4 B=1:3:3 C=1:1:1 D=1:2:7 E=1:5:2 F=1:7:6 V=1:4:5
+person F Finn m
+silent V Vince m
+clue A is sees s
+clue B is not sees h
+clue C others f 1
+clue C only beside h
+clue C is row 3
+clue D only beside a
+clue E is beside i
+clue F is in A
+clue F is in B|D
+clue F is in B|C
+clue * count 0 on t
+solution A=1:1:4 B=1:4:1 C=1:3:2 D=1:6:7 E=1:5:6 F=1:7:3 V=1:2:5
 ''',
   '''
 case cat-expert-157
@@ -48143,73 +48112,75 @@ setting home_cat
 rule notouch
 area A Garden
 area B Hall
-area C Garage
-area D Kitchen
-area E Living Room
-area F Bathroom
-area G Bedroom
-kind h block hedge
-kind Z block floor lamp
+area C Bathroom
+area D Garage
+area E Kitchen
+area F Bedroom
+area G Living Room
+kind e sit tree
+kind 8 block cardboard box
+kind z block bathtub
 kind a sit car
-kind k block kitchen worktop
+kind n block kitchen corner counter
 kind c sit stool
+kind b sit bed
 kind d sit two-seat sofa
 kind r sit round rug
-kind p block plant
-kind z block bathtub
-kind b sit bed
-climb k
+climb 8 n
 grid Home 8 8
-Ah1 Ah1 A.. A.. A.. A.. A.. A..
-Gb6 Gb6 G.. F.. F.. F.. E.. E..
-Gc. G.. G.. Fz5 Fr. F.. E.. E..
-G.. G.. G.. Fz5 F.. F.. E.. Er.
-B.. B.. B.. BZ. B.. B.. E.. Ed4
-Ca2 C.. D.. D.. D.. D.. E.. Ed4
-Ca2 C.. Dc. D.. D.. Dk3 E.. E..
-C.. C.. D.. D.. D.. Dk3 Ep. E..
-open Home 4 3 S door closed
-open Home 4 5 S door closed
-open Home 5 7 W door closed
-open Home 6 2 N door
-open Home 6 6 N door
-open Home 2 5 N door
-open Home 5 1 W window
-open Home 7 1 W window
-open Home 8 1 W window
+G.. G.. Gd5 Gd5 Gr. G.. G.. A..
+G.. G.. G.. G.. G.. G.. G.. A..
+E.. E.. E.. B.. C.. C.. C.. A..
+E.. E.. E.. B.. C.. C.. Cz1 A..
+En3 Ec. E.. B8. C.. C.. Cz1 Ae.
+En3 En3 E.. B.. F.. F.. F.. A..
+D.. Da2 Da2 B8. Fb4 F.. F.. Ae.
+D.. D.. D.. B.. Fb4 F.. F.. A..
+open Home 2 4 S door
+open Home 6 3 E door
+open Home 4 5 W door
+open Home 6 5 W door closed
+open Home 8 3 E door closed
+open Home 1 7 E door
 open Home 8 4 S window
-open Home 2 7 N window
-open Home 3 8 E window
-open Home 8 8 S window
-open Home 2 6 N window
-open Home 2 1 N window
-open Home 2 3 N window
-person A Adam m
+open Home 5 7 E window
+open Home 8 1 W window
+open Home 8 3 S window
+open Home 5 1 W window
+open Home 7 7 E window
+open Home 8 7 E window
+open Home 1 2 N window
+open Home 1 3 N window
+open Home 1 7 N window
+person A Anna f
 person B Ben m
 person C Carl m
-person D Dan m
+person D Dana f
 person E Eli m
 person F Finn m
-person G Gina f
-silent V Val m
-clue A only beside r
-clue B offset A * -3
-clue C is in F|G
-clue D dir B 1 0
-clue E is in C|E
-clue E is border
-clue F is beside c
-clue F is on b
-clue G is sees r
-extra A is in B|F
-extra B is in D
-extra C is row 4
-extra C is in G
-extra D is not sees d
-extra D is not sees Z
-extra E is line col d
-extra G is in A|E
-solution A=1:3:6 B=1:6:3 C=1:4:2 D=1:8:4 E=1:7:8 F=1:2:1 G=1:1:5 V=1:5:7
+person G Gus m
+silent V Vicky f
+clue A is sees 8
+clue B dist A 9
+clue B only beside a
+clue C dir F -1 1
+clue C is line row e
+clue C is in D|E
+clue D is line col e
+clue E is not front window
+clue F notwith E
+clue G dist D 4
+extra A is in G
+extra B is line col n
+extra D is beside e
+extra D is not sees b
+extra E is in D|F
+extra E is line row 8
+extra F is not sees d
+extra F is not sees r
+extra G is in C|D
+extra G is line col b
+solution A=1:1:4 B=1:8:2 C=1:5:3 D=1:4:8 E=1:7:6 F=1:6:1 G=1:3:5 V=1:2:7
 ''',
   '''
 case cat-expert-158
@@ -48757,73 +48728,71 @@ rule notouch
 area A Courtyard
 area B Roof Terrace
 area C Stairwell
-area D Cellar
-area E Bedroom
-area F Living Room
-area G Laundry
-kind 4 block planter
-kind u sit sunbed
-kind b block bicycle
-kind z block wardrobe
-kind X block candle
-kind e sit bed
-kind Y block reading lamp
-kind q sit long sofa
-kind r sit round rug
-kind Z block floor lamp
+area D Laundry
+area E Living Room
+area F Wine Cellar
+area G Bedroom
+kind n sit garden bench
+kind c sit stool
+kind p block plant
 kind w block washer
-climb z w
+kind s sit two-seat sofa
+kind r sit round rug
+kind k block scratching post
+kind W block wine rack
+kind l sit barrel
+kind e sit bed
+kind z block wardrobe
+climb w z
 grid Apartment_Building 8 8
-G.. F.. F.. F.. F.. F.. Dz2 DX.
-G.. F.. FZ. F.. Fr. Fq4 Dz2 D..
-G.. F.. F.. F.. F.. Fq4 D.. D..
-Gw. F.. F.. F.. FZ. Fq4 D.. D..
-Cb. C.. C.. C.. C.. Cb. D.. D..
-E.. E.. Ee3 Ee3 E.. E.. D.. D..
-EY. E.. E.. E.. E.. E.. D.. D..
-A41 A41 A.. A.. B.. B.. Bu. B..
-open Apartment_Building 4 3 S door
-open Apartment_Building 6 5 N door
-open Apartment_Building 1 1 E door
-open Apartment_Building 6 7 W door
-open Apartment_Building 7 3 S door closed
-open Apartment_Building 5 1 W window
-open Apartment_Building 2 8 E window
-open Apartment_Building 6 8 E window
-open Apartment_Building 7 7 S window
-open Apartment_Building 7 1 W window
-open Apartment_Building 7 6 S window
-open Apartment_Building 1 2 N window
-open Apartment_Building 1 4 N window
-open Apartment_Building 1 1 W window
-open Apartment_Building 2 1 W window
-person A Adam m
-person B Ben m
+An. Dw. D.. D.. C.. E.. E.. E..
+A.. F.. F.. F.. C.. Es1 E.. E..
+A.. F.. F.. F.. C.. Es1 E.. E..
+A.. FW. F.. F.. Cp. Er. E.. E..
+B.. FW. F.. F.. Cp. E.. E.. E..
+Bc. F.. F.. Fl. C.. Ek. Ek. E..
+B.. G.. Ge2 Ge2 G.. G.. G.. G..
+B.. G.. G.. Gz3 Gz3 G.. G.. G..
+open Apartment_Building 1 4 E door
+open Apartment_Building 1 6 W door
+open Apartment_Building 3 4 E door closed
+open Apartment_Building 7 5 N door closed
+open Apartment_Building 3 2 W door closed
+open Apartment_Building 1 5 N window
+open Apartment_Building 1 2 W window
+open Apartment_Building 1 7 N window
+open Apartment_Building 1 8 N window
+open Apartment_Building 3 8 E window
+open Apartment_Building 2 2 W window
+open Apartment_Building 5 2 W window
+open Apartment_Building 7 2 W window
+open Apartment_Building 7 8 E window
+open Apartment_Building 8 5 S window
+person A Anna f
+person B Bea f
 person C Cora f
 person D Dana f
-person E Eva f
+person E Eli m
 person F Finn m
 person G Gina f
-silent V Val m
-clue A is border
-clue B offset C * 1
-clue C offset E 1 *
-clue D is front door
-clue E is line row w
-clue F only beside r
-clue F with A
-clue G is not border
-clue G is not front window
-clue * count 0 on q
-extra A is in F
-extra B is in D|E
-extra C is not sees Y
-extra C is not sees e
-extra D is in A|G
-extra E is areacorner
-extra F is line row Z
-extra G is in C|E
-solution A=1:1:6 B=1:3:8 C=1:5:7 D=1:8:3 E=1:4:2 F=1:2:4 G=1:7:5 V=1:6:1
+silent V Vlad m
+clue A is in F|G
+clue B is row 5
+clue B is not sees k
+clue C alonewith D E
+clue C is areacorner
+clue D offset G * 1
+clue E is not on n
+clue F is on z
+clue G is in A|E
+clue G is front door
+extra A is line row e
+extra B is not sees l
+extra C is sees l
+extra D is col 2
+extra E is in A|F
+extra E is in E|F
+solution A=1:7:7 B=1:5:8 C=1:2:4 D=1:6:2 E=1:4:3 F=1:8:5 G=1:3:1 V=1:1:6
 ''',
   '''
 case cat-expert-167
@@ -48903,65 +48872,62 @@ solution A=1:7:2 B=1:1:3 C=1:5:4 D=1:2:5 E=1:6:6 F=1:4:1 G=1:3:8 V=1:8:7
 case cat-expert-168
 setting rooftops
 rule notouch
-area A Attic
-area B Balcony
-area C Bakery
-area D Back Yard
-area E Roofs
-area F Alley
-kind l block wardrobe
-kind 0 block candle
-kind f block bicycle
+area A Bakery
+area B Alley
+area C Back Yard
+area D Roofs
+area E Balcony
+area F Attic
 kind w block till counter
-kind v sit basket
-kind u block bread rack
-kind z block hedge
-kind a block chimney
 kind e sit steps
-climb l w
+kind p block bin
+kind h sit long bench
+kind a block chimney
+kind g block planter
+kind l block wardrobe
+climb w l
 grid Rooftops 8 8
-C.. C.. Cu. A.. A.. A.. E.. E..
-C.. Cw2 Cw2 A.. A.. A.. E.. E..
-Cu. Cv. C.. A.. A.. Al1 Ea. E..
-C.. C.. C.. A.. A.. Al1 E.. E..
-C.. C.. A.. A.. A.. A.. E.. E..
-C.. C.. F.. A.. A0. A0. E.. Ea.
-Fe4 Fe4 Fe4 F.. D.. D.. Dz3 Bf.
-F.. F.. F.. F.. F.. D.. Dz3 B..
-open Rooftops 1 6 E window
-open Rooftops 3 6 E window
-open Rooftops 6 4 W window
-open Rooftops 1 1 W window
-open Rooftops 4 1 W window
-open Rooftops 6 1 W window
-open Rooftops 5 3 W door
-open Rooftops 6 4 S door
-open Rooftops 6 2 E door
-person A Adam m
+E.. E.. E.. A.. A.. F.. D.. D..
+Eg5 E.. Aw1 Aw1 A.. F.. D.. D..
+Eg5 E.. A.. A.. A.. F.. D.. Da.
+E.. E.. E.. Fl6 Fl6 F.. C.. C..
+Eg4 E.. B.. B.. B.. B.. C.. C..
+Eg4 E.. Be2 B.. B.. B.. C.. Ch3
+E.. B.. Be2 B.. B.. Bp. C.. Ch3
+E.. B.. Be2 Bp. B.. B.. B.. Ch3
+open Rooftops 2 3 N window
+open Rooftops 2 3 W window
+open Rooftops 2 6 E window
+open Rooftops 4 4 S window
+open Rooftops 4 5 S window
+open Rooftops 3 3 W door
+person A Anna f
 person B Bea f
-person C Cora f
+person C Carl m
 person D Dana f
 person E Eva f
-person F Faye f
+person F Finn m
 person G Gus m
-silent V Viola f
-clue A offset D -1 *
-clue B is in D
-clue C only on v
-clue D is col 8
-clue E is border
-clue F is line col 0
-clue G alonewith C
-clue G is not sees 0
-extra A is not sees v
-extra A is not sees f
-extra B is line row f
+silent V Vera f
+clue A dir E -1 1
+clue A is not sees h
+clue B is sees g
+clue B is col 3
+clue C dist A 6
+clue C only beside g
+clue D is line row p
+clue E is not beside e
+clue E is row 7
+clue F with A
+clue G is in B|F
+extra A is row 4
+extra C is line row g
 extra D is in E|F
-extra E is sees e
-extra F is in A
-extra F is not sees a
-extra G is in A|C
-solution A=1:1:4 B=1:7:5 C=1:3:2 D=1:2:8 E=1:8:3 F=1:4:6 G=1:5:1 V=1:6:7
+extra E is line row h
+extra F is in C
+extra G is line col p
+extra G is in A|F
+solution A=1:4:7 B=1:3:3 C=1:5:2 D=1:8:1 E=1:7:5 F=1:6:8 G=1:2:6 V=1:1:4
 ''',
   '''
 case cat-expert-169
@@ -49573,72 +49539,73 @@ solution A=1:1:4 B=1:8:3 C=1:7:6 D=1:6:8 E=1:2:1 F=1:3:7 G=1:4:2 V=1:5:5
 case cat-expert-178
 setting flats
 rule notouch
-area A Roof Terrace
-area B Courtyard
+area A Courtyard
+area B Roof Terrace
 area C Stairwell
-area D Living Room
+area D Basement
 area E Bedroom
-area F Laundry
-area G Cellar
-kind c sit stool
+area F Living Room
+area G Laundry
 kind n sit garden bench
-kind f sit long rug
-kind s sit two-seat sofa
-kind r sit round rug
+kind 4 block planter
+kind Z block floor lamp
+kind z block wardrobe
+kind X block candle
 kind e sit bed
-kind Y block reading lamp
+kind y sit cat bed
+kind o sit corner sofa
+kind r sit round rug
+kind t block small table
 kind w block washer
-kind 8 block ladder
-climb w
+climb z t w
 grid Apartment_Building 8 8
-A.. A.. A.. Ac. B.. Bn. B.. B..
-F.. Fw. E.. E.. Ee4 Ee4 E.. E..
-F.. F.. EY. E.. EY. E.. E.. E..
-C.. C.. Cf1 Cf1 Cf1 C.. C.. C..
-G.. G.. G.. Ds2 Ds2 Dr. D.. D..
-G.. G.. G.. D.. Df3 D.. D.. D..
-G.. G.. G.. D.. Df3 D.. D.. D..
-G85 G85 G85 D.. Df3 D.. D.. D..
-open Apartment_Building 3 2 S door
-open Apartment_Building 3 6 S door
-open Apartment_Building 5 1 N door
-open Apartment_Building 5 8 N door
-open Apartment_Building 2 8 N door
-open Apartment_Building 4 1 W window
-open Apartment_Building 6 8 E window
-open Apartment_Building 8 4 S window
-open Apartment_Building 8 7 S window
-open Apartment_Building 2 3 N window
-open Apartment_Building 2 4 N window
+Dz2 Dz2 D.. D.. D.. D.. E.. E..
+D.. D.. D.. D.. DX. D.. E.. Ee3
+CZ. C.. CZ. C.. C.. C.. E.. Ee3
+G.. F.. F.. Ft. F.. F.. E.. E..
+G.. F.. Fo4 Fo4 F.. F.. E.. E..
+Gw. F.. Fo4 F.. F.. F.. E.. E..
+G.. F.. Fr. F.. F.. F.. Ey. E..
+A.. A.. A.. An. B.. B41 B41 B..
+open Apartment_Building 2 4 S door closed
+open Apartment_Building 3 7 W door
+open Apartment_Building 4 2 N door
+open Apartment_Building 5 1 E door
+open Apartment_Building 7 2 S door closed
 open Apartment_Building 3 1 W window
-open Apartment_Building 6 1 W window
-open Apartment_Building 8 2 S window
-person A Adam m
+open Apartment_Building 1 1 N window
+open Apartment_Building 1 1 W window
+open Apartment_Building 1 7 N window
+open Apartment_Building 1 8 E window
+open Apartment_Building 7 8 E window
+open Apartment_Building 7 4 S window
+open Apartment_Building 7 5 S window
+open Apartment_Building 5 1 W window
+open Apartment_Building 7 1 S window
+person A Anna f
 person B Ben m
-person C Carl m
-person D Dana f
+person C Cora f
+person D Dan m
 person E Eli m
 person F Faye f
-person G Gus m
-silent V Viola f
-clue A is not areacorner
-clue A is in C
-clue B offset D 3 *
-clue B with C
-clue C is sees f
-clue D is line col w
-clue E is corner
-clue F is line col r
-clue G is line col c
-extra A is not sees w
-extra B is in D|F
-extra C is in A|D
-extra C is not sees r
-extra D is in D|G
-extra E is line row n
-extra F is in A|E
-extra G is in E|G
-solution A=1:4:7 B=1:8:5 C=1:6:8 D=1:5:2 E=1:1:1 F=1:2:6 G=1:3:4 V=1:7:3
+person G Gina f
+silent V Vicky f
+clue A offset B * -2
+clue B is beside Z
+clue C is in E|G
+clue C offset E 3 -1
+clue D only beside n
+clue E is not beside z
+clue F offset B 3 *
+clue G is beside w
+clue * count 1 on z
+extra A is in C|D
+extra A is in B|D
+extra C is col 7
+extra E is in C|E
+extra E is in E|F
+extra F is in F
+solution A=1:1:2 B=1:3:4 C=1:7:7 D=1:8:3 E=1:4:8 F=1:6:5 G=1:5:1 V=1:2:6
 ''',
   '''
 case cat-expert-179
@@ -49717,65 +49684,64 @@ solution A=1:8:5 B=1:2:1 C=1:5:6 D=1:4:3 E=1:6:4 F=1:7:2 G=1:1:7 V=1:3:8
 case cat-expert-180
 setting rooftops
 rule notouch
-area A Attic
-area B Roofs
-area C Alley
-area D Balcony
-area E Back Yard
-area F Bakery
-kind 0 block candle
+area A Roofs
+area B Alley
+area C Bakery
+area D Back Yard
+area E Attic
+area F Balcony
 kind a block chimney
-kind e sit steps
 kind q sit barrel
 kind j block crate
-kind z block hedge
-kind y block kitchen corner counter
-climb j y
+kind w block till counter
+kind l block wardrobe
+kind k block cardboard box
+kind g block planter
+climb j w l k
 grid Rooftops 8 8
-Ej. B.. B.. B.. B.. D.. D.. De2
-E.. B.. B.. B.. Ba. D.. D.. De2
-E.. E.. B.. Ba. B.. D.. D.. De2
-F.. E.. E.. E.. E.. A.. A.. A..
-F.. F.. E.. Ez4 E.. Ez3 A.. A0.
-F.. F.. F.. Ez4 C.. Ez3 C.. C..
-F.. Fy5 Ce1 Ce1 Ce1 C.. Cq. C..
-Fy5 Fy5 F.. C.. C.. C.. C.. C..
-open Rooftops 4 6 S window
-open Rooftops 4 8 N window
-open Rooftops 5 8 E window
-open Rooftops 4 1 N window
-open Rooftops 5 2 E window
-open Rooftops 8 3 N window
-open Rooftops 5 3 S door
-open Rooftops 4 7 N door closed
-person A Anna f
-person B Ben m
-person C Carl m
-person D Dana f
-person E Eli m
+D.. D.. D.. Dj. B.. B.. Bj. B..
+Dj. D.. D.. B.. B.. B.. Bq. B..
+E.. F.. Fg4 C.. Cw1 Cw1 Bq. B..
+E.. F.. Fg4 E.. C.. C.. B.. Bj.
+El2 El2 E.. E.. E.. E.. E.. E..
+Ej. E.. E.. E.. E.. E.. Aa. A..
+E.. E.. E.. E.. E.. E.. A.. A..
+E.. E.. Ej. El3 El3 Ek. A.. Aa.
+open Rooftops 3 5 N window
+open Rooftops 3 6 E window
+open Rooftops 3 1 E window
+open Rooftops 5 8 S window
+open Rooftops 8 3 S window
+open Rooftops 2 1 S door
+open Rooftops 3 4 W door
+open Rooftops 4 8 S door
+person A Adam m
+person B Bea f
+person C Cora f
+person D Dan m
+person E Eva f
 person F Faye f
 person G Gina f
-silent V Vanda f
-clue A is line row j
-clue B is in A|D
-clue B is not areacorner
-clue C only beside a
-clue D only beside y
-clue E offset G -3 *
-clue F is in F
-clue F is sees z
-clue G is border
-clue * group m not border
-extra A is line row e
-extra A is in C|D
-extra B is line col q
-extra C is beside a x2
-extra D is line row y
-extra E is not sees z
-extra E is in D|E
-extra G is line col 0
-extra G is in B|C
-solution A=1:1:6 B=1:4:7 C=1:2:4 D=1:8:3 E=1:3:2 F=1:5:1 G=1:6:8 V=1:7:5
+silent V Vince m
+clue A is sees a
+clue B is in A|C
+clue C only beside j
+clue C alone
+clue D only on w
+clue E dist A 6
+clue F is not in A
+clue G is line row a
+clue G is beside l
+extra A is col 8
+extra A is not sees l
+extra B is line col a
+extra C is not sees k
+extra E is not sees a
+extra E is not sees w
+extra F is not sees j
+extra F is in A|E
+extra G is border
+solution A=1:4:8 B=1:8:7 C=1:2:2 D=1:3:6 E=1:5:3 F=1:7:4 G=1:6:1 V=1:1:5
 ''',
   '''
 case cat-expert-181
@@ -49783,76 +49749,73 @@ setting home_cat
 rule notouch
 area A Garden
 area B Hall
-area C Living Room
+area C Bedroom
 area D Bathroom
-area E Kitchen
-area F Garage
-area G Bedroom
-kind e sit tree
-kind w block wardrobe
-kind d sit two-seat sofa
-kind r sit round rug
-kind 6 sit cat tree
-kind z block bathtub
-kind k block kitchen worktop
-kind a sit car
+area E Living Room
+area F Kitchen
+area G Garage
+kind h block hedge
+kind i sit long bench
 kind b sit bed
-climb w k
+kind z block bathtub
+kind r sit round rug
+kind f sit corner sofa
+kind n block kitchen corner counter
+kind a sit car
+climb n
 grid Home 8 8
-A.. A.. A.. A.. A.. Ae. Ae. A..
-D.. D.. F.. C.. C.. C.. C.. C..
-D.. D.. Fa7 C.. C.. C.. C64 Cd2
-Dz5 D.. Fa7 C.. C.. C.. C64 Cd2
-Dz5 D.. F.. C63 C63 C.. C.. Cr.
-Bw1 Bw1 B.. B.. B.. B.. B.. B..
-G.. Gb8 Gb8 G.. E.. Ek6 Ek6 E..
-G.. G.. G.. G.. E.. E.. E.. E..
-open Home 5 3 S door
-open Home 5 7 S door closed
-open Home 7 4 N door
-open Home 7 5 N door
-open Home 5 2 E door closed
-open Home 2 5 N door closed
-open Home 6 8 E window
-open Home 2 6 N window
-open Home 2 7 N window
-open Home 2 8 E window
-open Home 2 1 W window
-open Home 3 1 W window
+G.. G.. G.. C.. C.. C.. C.. Cb3
+G.. Ga7 Ga7 C.. C.. C.. C.. Cb3
+B.. B.. B.. B.. Bi2 Bi2 Bi2 B..
+D.. D.. F.. F.. F.. E.. E.. E..
+D.. D.. F.. F.. F.. E.. E.. E..
+D.. Dz4 Fn6 Fn6 F.. E.. Er. Ef5
+Dr. Dz4 F.. Fn6 F.. E.. Ef5 Ef5
+Ah1 Ah1 A.. A.. A.. A.. A.. A..
+open Home 2 1 S door
+open Home 2 4 S door
+open Home 4 1 N door closed
+open Home 4 3 N door
+open Home 4 8 N door closed
+open Home 7 5 S door
+open Home 3 8 E window
+open Home 1 4 N window
+open Home 1 8 E window
+open Home 6 1 W window
+open Home 7 1 W window
+open Home 7 6 S window
 open Home 7 8 E window
-open Home 8 5 S window
-open Home 2 3 N window
-open Home 8 1 W window
-open Home 8 3 S window
-person A Anna f
-person B Bea f
+open Home 7 3 S window
+open Home 1 1 W window
+open Home 1 2 N window
+person A Adam m
+person B Ben m
 person C Carl m
-person D Dan m
+person D Dana f
 person E Eva f
 person F Finn m
 person G Gina f
-silent V Val m
-clue A offset F -1 *
-clue A is in B|D
-clue B dist G 10
-clue C is not in B
-clue D dist G 6
-clue E is col 7
-clue F is border
-clue G is not beside d
-clue G is in C
-clue G is line row 6
-extra A is not sees z
-extra B is not sees e
-extra B is not sees 6
-extra C is in F
-extra D is not sees d
-extra D is line row z
-extra E is not sees k
-extra E is not sees r
-extra F is in E
-extra F is front window
-solution A=1:6:5 B=1:8:1 C=1:2:3 D=1:5:2 E=1:1:7 F=1:7:8 G=1:3:6 V=1:4:4
+silent V Viola f
+clue A only beside n
+clue B is in D|E
+clue B is line col b
+clue C dist B 6
+clue D alonewith G
+clue E is sees n
+clue F is line row n
+clue G dir A -1 1
+extra A is line col i
+extra B is areacorner
+extra C is not sees z
+extra C is not sees b
+extra D is front window
+extra D is in C|F
+extra E is line col a
+extra E is in B|F
+extra F is in A|D
+extra G is not sees i
+extra G is not sees n
+solution A=1:6:5 B=1:4:8 C=1:8:6 D=1:1:4 E=1:3:3 F=1:7:1 G=1:2:7 V=1:5:2
 ''',
   '''
 case cat-expert-182
@@ -50400,71 +50363,71 @@ rule notouch
 area A Courtyard
 area B Roof Terrace
 area C Stairwell
-area D Living Room
+area D Wine Cellar
 area E Bedroom
-area F Laundry
-area G Cellar
+area F Living Room
+area G Laundry
 kind 4 block planter
 kind p block plant
-kind q sit long sofa
-kind r sit round rug
+kind W block wine rack
+kind h block shelf
 kind e sit bed
+kind s sit two-seat sofa
+kind r sit round rug
+kind f sit long rug
 kind w block washer
-kind 9 sit log pile
-kind l sit barrel
-climb w
+climb h w
 grid Apartment_Building 8 8
-A41 A41 A.. A.. B.. B42 B42 B..
-E.. Ep. E.. Ee4 Ee4 E.. G.. G..
-E.. E.. E.. E.. E.. Ep. G.. G..
-Cp. Cp. C.. C.. C.. C.. G.. G..
-F.. Dr. Dq3 Dq3 Dq3 D.. G.. G..
-F.. D.. D.. D.. D.. D.. Gl. G95
-Fw. D.. D.. D.. D.. D.. G.. G95
-F.. D.. Dr. D.. D.. D.. G.. G95
-open Apartment_Building 3 4 S door
-open Apartment_Building 4 7 W door
-open Apartment_Building 5 6 N door
-open Apartment_Building 8 1 E door
-open Apartment_Building 2 3 N door
-open Apartment_Building 4 1 W window
-open Apartment_Building 8 2 S window
-open Apartment_Building 8 4 S window
-open Apartment_Building 2 4 N window
-open Apartment_Building 3 1 W window
+F.. Ff4 Ff4 Ff4 Fs3 Ee2 E.. Ep.
+F.. F.. F.. Fr. Fs3 Ee2 E.. E..
+F.. F.. F.. F.. F.. E.. E.. E..
+F.. F.. F.. F.. F.. E.. Ep. E..
+Cp. C.. C.. C.. C.. C.. Cp. C..
+DW. D.. D.. D.. D.. D.. G.. G..
+DW. D.. Dh. D.. D.. D.. Gw. G..
+A.. A.. A41 A41 B.. B.. B.. Bp.
+open Apartment_Building 4 4 S door closed
+open Apartment_Building 4 6 S door
+open Apartment_Building 6 4 N door
+open Apartment_Building 6 8 N door
+open Apartment_Building 7 6 S door
 open Apartment_Building 5 1 W window
-open Apartment_Building 8 1 W window
-open Apartment_Building 3 8 E window
+open Apartment_Building 6 1 W window
+open Apartment_Building 7 4 S window
+open Apartment_Building 1 7 N window
 open Apartment_Building 4 8 E window
-open Apartment_Building 8 7 S window
-person A Anna f
+open Apartment_Building 1 1 N window
+open Apartment_Building 1 2 N window
+open Apartment_Building 1 5 N window
+open Apartment_Building 7 8 S window
+person A Adam m
 person B Bea f
-person C Cora f
+person C Carl m
 person D Dan m
-person E Eli m
+person E Eva f
 person F Finn m
 person G Gina f
-silent V Vince m
-clue A dir D 0 -1
-clue A is beside e
-clue B is beside 4
-clue C others any 2
-clue D is not beside p
-clue E is line row r
-clue E is in C|G
-clue F offset G * 2
-clue F is beside q
-clue G is sees e
-extra A only beside p
-extra B is in B
-extra C is in A|D
-extra C is not sees q
-extra D is in D|F
-extra E only beside 9
-extra F is line col 4
-extra G is not border
-extra G is line col e
-solution A=1:2:3 B=1:1:8 C=1:6:2 D=1:7:5 E=1:8:7 F=1:5:6 G=1:4:4 V=1:3:1
+silent V Vera f
+clue A is beside p
+clue A is line row p
+clue B dir G 1 1
+clue C only on e
+clue C is border
+clue D offset F * -2
+clue D is col 2
+clue D others f 0
+clue E is not border
+clue E is not beside f
+clue F is in C|D
+clue G is line col s
+clue * more B G
+extra A is in E
+extra B is in B|E
+extra B is in B|G
+extra E is in F|G
+extra F is beside h
+extra G is in B|C
+solution A=1:4:8 B=1:8:7 C=1:1:6 D=1:6:2 E=1:3:3 F=1:7:4 G=1:5:5 V=1:2:1
 ''',
   '''
 case cat-expert-191
@@ -50544,40 +50507,40 @@ case cat-expert-192
 setting rooftops
 rule notouch
 area A Balcony
-area B Roofs
+area B Back Yard
 area C Bakery
-area D Back Yard
-area E Alley
-area F Attic
-kind g block planter
+area D Attic
+area E Roofs
+area F Alley
+kind b block plant
 kind f block bicycle
-kind a block chimney
 kind w block till counter
-kind v sit basket
-kind u block bread rack
-kind j block crate
-kind e sit steps
-kind p block bin
-kind q sit barrel
+kind x block pastry case
 kind 0 block candle
-climb w j
+kind l block wardrobe
+kind a block chimney
+kind e sit steps
+kind 7 block satellite dish
+kind g block planter
+climb w x l
 grid Rooftops 8 8
-C.. C.. C.. E.. E.. Eq. E.. E..
-D.. D.. C.. Cv. E.. E.. E.. E..
-Dj. D.. C.. C.. E.. E.. Eq. Ee3
-D.. Dj. C.. Cw2 Cw2 E.. E.. Ee3
-D.. Cu. C.. F.. C.. E.. Ep. Ee3
-Af. A.. A.. F0. B.. E.. E.. E..
-A.. A.. A.. B.. Ba. B.. B.. B..
-A.. Ag1 Ag1 B.. B.. B.. Ba. B..
-open Rooftops 1 1 N window
-open Rooftops 1 2 S window
-open Rooftops 2 4 E window
-open Rooftops 6 4 S window
-open Rooftops 5 2 W door
-open Rooftops 4 5 N door closed
-open Rooftops 6 2 N door
-person A Anna f
+D.. D.. E.. Ea. E.. E.. E.. E7.
+D.. D.. D.. E.. E.. E.. E.. E..
+Ab. D.. D0. Ee4 Ee4 Ee4 E.. Ea.
+A.. D.. Dl3 Dl3 E.. E.. E.. E..
+B.. Bf. D.. F.. C.. C.. C.. C..
+B.. B.. D.. F.. C.. C.. Cw1 Cw1
+B.. B.. B.. F.. F.. C.. C.. Cx2
+B.. Bf. B.. Fg5 Fg5 C.. C.. Cx2
+open Rooftops 5 6 N window
+open Rooftops 5 8 N window
+open Rooftops 6 5 W window
+open Rooftops 1 2 E window
+open Rooftops 2 1 S window
+open Rooftops 4 2 W window
+open Rooftops 4 4 N door
+open Rooftops 7 3 N door
+person A Adam m
 person B Bea f
 person C Carl m
 person D Dan m
@@ -50585,26 +50548,25 @@ person E Eva f
 person F Faye f
 person G Gina f
 silent V Victor m
-clue A notwith C
-clue B dir C 1 -1
-clue B is beside g
-clue B dist A 8
-clue C is in C|F
-clue D is line row a
-clue E is sees w
-clue F is not sees q
-clue F is in A|E
-clue G is sees u
-extra A is sees p
-extra A is col 7
-extra C is in C
-extra C is not sees u
-extra D is sees a
-extra D is line row g
-extra E is line row j
-extra F is not sees f
-extra G is line row u
-solution A=1:4:7 B=1:7:2 C=1:1:3 D=1:8:6 E=1:3:4 F=1:2:8 G=1:5:1 V=1:6:5
+clue A is line col w
+clue B is not beside g
+clue C is areacorner
+clue C is line col a
+clue D with F
+clue E is col 5
+clue E is border
+clue F is not sees f
+clue G is front window
+clue * group m border
+extra A is line row g
+extra B only beside f
+extra C is not sees l
+extra D is in B|D
+extra D is sees b
+extra F is in D|E
+extra F is col 3
+extra G is line row w
+solution A=1:8:7 B=1:7:2 C=1:5:8 D=1:2:1 E=1:1:5 F=1:4:3 G=1:6:4 V=1:3:6
 ''',
   '''
 case cat-expert-193
@@ -50612,76 +50574,73 @@ setting home_cat
 rule notouch
 area A Garden
 area B Hall
-area C Garage
-area D Bathroom
+area C Bathroom
+area D Living Room
 area E Kitchen
-area F Living Room
+area F Garage
 area G Bedroom
-kind e sit tree
-kind r sit round rug
-kind a sit car
+kind p block plant
+kind w block wardrobe
 kind z block bathtub
-kind k block kitchen worktop
 kind f sit corner sofa
-kind l block long table
+kind r sit round rug
+kind t block small table
 kind c sit stool
+kind k block kitchen worktop
+kind a sit car
 kind b sit bed
-climb k l
+climb w t k
 grid Home 8 8
-Ae. Dz2 Dz2 D.. B.. Ff4 Ff4 F..
-A.. D.. D.. D.. Br. F.. Ff4 F..
-A.. E.. Ek3 Ek3 B.. F.. Fr. F..
-A.. E.. E.. E.. B.. F.. Fl5 Fl5
-A.. E.. E.. E.. B.. F.. F.. Fc.
-A.. G.. G.. Gb6 B.. F.. F.. F..
-A.. G.. G.. Gb6 B.. C.. C.. C..
-Ae. G.. G.. Gr. Br. Ca1 Ca1 C..
-open Home 1 4 E door
-open Home 6 6 W door
-open Home 4 4 E door
-open Home 7 6 W door closed
-open Home 6 2 N door
-open Home 5 2 W door closed
-open Home 8 5 S window
+A.. A.. A.. A.. A.. Ap. A.. Ap.
+E.. E.. Ek4 Fa5 D.. D.. D.. Df3
+E.. E.. Ek4 Fa5 D.. D.. Df3 Df3
+E.. E.. E.. F.. D.. D.. D.. Dr.
+Ec. Et. E.. F.. D.. D.. Dc. Dt.
+B.. B.. B.. Bw1 Bw1 B.. B.. B..
+C.. C.. Cz2 Cz2 G.. Gb6 Gb6 G..
+C.. C.. C.. C.. Gc. G.. G.. G..
+open Home 5 3 S door closed
+open Home 5 6 S door closed
+open Home 7 2 N door
+open Home 7 8 N door
+open Home 5 4 W door
+open Home 2 2 N door closed
+open Home 6 8 E window
+open Home 8 1 W window
+open Home 8 3 S window
+open Home 2 6 N window
+open Home 5 8 E window
+open Home 2 1 N window
+open Home 5 1 W window
+open Home 2 4 N window
 open Home 8 6 S window
 open Home 8 7 S window
-open Home 1 2 N window
-open Home 1 3 N window
-open Home 3 2 W window
-open Home 1 7 N window
-open Home 1 8 N window
-open Home 3 8 E window
-open Home 6 2 W window
-open Home 7 2 W window
 person A Anna f
-person B Bea f
+person B Ben m
 person C Cora f
 person D Dan m
 person E Eli m
-person F Finn m
+person F Faye f
 person G Gina f
-silent V Vanda f
-clue A is line row f
-clue B is not areacorner
-clue C alonewith G
-clue C is areacorner
-clue D offset G 2 *
-clue D is line col k
-clue E is in B
-clue F offset A * 2
-clue F is sees k
-clue G is not beside l
-extra A is in A|E
-extra B is in C|E
-extra B is in C|D
-extra C is in D|F
-extra D is not sees z
-extra E is beside r
-extra E is not border
-extra F is col 3
-extra G is in E|F
-extra G is not sees k
-solution A=1:2:1 B=1:8:7 C=1:1:8 D=1:7:4 E=1:3:5 F=1:4:3 G=1:5:6 V=1:6:2
+silent V Vince m
+clue A is line row a
+clue B is beside t
+clue B is col 2
+clue C only beside z
+clue C dir A 0 1
+clue D is not sees w
+clue E dist B 6
+clue F is sees a
+clue G is in E|G
+extra A is sees c
+extra C is line col z
+extra D is in B|E
+extra D is not sees t
+extra E is not sees p
+extra E is in D|G
+extra G only beside b
+extra G is border
+solution A=1:2:1 B=1:4:2 C=1:8:3 D=1:6:5 E=1:5:7 F=1:1:4 G=1:7:8 V=1:3:6
 ''',
   '''
 case cat-expert-194
@@ -51884,85 +51843,83 @@ setting flats
 area A Roof Terrace
 area B Courtyard
 area C Stairwell
-area D Living Room
-area E Laundry
-area F Cellar
-area G Bedroom
-kind 4 block planter
+area D Basement
+area E Bedroom
+area F Living Room
+area G Laundry
+kind u sit sunbed
 kind 6 block hedge
-kind i block bin
-kind g sit long bench
-kind q sit long sofa
-kind r sit round rug
-kind t block small table
-kind w block washer
-kind 9 sit log pile
-kind X block candle
+kind f sit long rug
+kind z block wardrobe
+kind h block shelf
 kind e sit bed
-kind c sit stool
-climb t w
+kind y sit cat bed
+kind o sit corner sofa
+kind r sit round rug
+kind Z block floor lamp
+kind w block washer
+climb z h w
 grid Apartment_Building 10 10
-A.. A.. E.. E.. C.. G.. Ge7 Ge7 G.. G..
-A.. A.. E.. Ew. Cg3 G.. G.. G.. G.. G..
-A.. A.. F.. F.. Cg3 G.. G.. G.. G.. Ge8
-A41 A.. F.. F.. Cg3 G.. G.. G.. Gc. Ge8
-A41 A.. F.. F.. C.. D.. Dr. Dq4 Dq4 Dq4
-B.. Bi. FX. F.. C.. D.. D.. D.. D.. D..
-B.. B.. F96 F.. C.. D.. D.. D.. D.. D..
-B.. B.. F96 F.. C.. Dq5 D.. D.. D.. D..
-B62 B62 F96 F.. C.. Dq5 D.. D.. D.. Dt.
-B.. B.. F.. F.. C.. Dq5 Dr. D.. D.. Dt.
-open Apartment_Building 1 4 E door closed
-open Apartment_Building 1 6 W door
-open Apartment_Building 8 4 E door
-open Apartment_Building 6 6 W door closed
-open Apartment_Building 3 3 W door
-open Apartment_Building 1 5 N window
-open Apartment_Building 6 10 E window
-open Apartment_Building 8 10 E window
-open Apartment_Building 10 10 E window
-open Apartment_Building 1 3 W window
+A.. A.. G.. Gw. C.. E.. E.. Ee4 Ee4 E..
+Au. A.. G.. G.. C.. E.. E.. Ey. E.. E..
+A.. A.. Dz3 Dh. C.. E.. E.. E.. E.. E..
+Au. A.. Dz3 D.. C.. E.. E.. Ef5 Ef5 Ef5
+A.. A.. D.. D.. C.. F.. F.. F.. FZ. F..
+B.. B.. D.. D.. C.. F.. F.. F.. F.. F..
+B.. B.. D.. D.. C.. F.. F.. F.. F.. F..
+B.. B61 D.. D.. Cf2 F.. Fo6 F.. F.. F..
+B.. B61 D.. D.. Cf2 Fo6 Fo6 Fr. F.. F..
+B.. B.. D.. D.. Cf2 FZ. F.. F.. F.. F..
+open Apartment_Building 2 4 E door closed
+open Apartment_Building 3 6 W door closed
+open Apartment_Building 7 4 E door
+open Apartment_Building 7 6 W door
+open Apartment_Building 6 3 W door
+open Apartment_Building 10 5 S window
+open Apartment_Building 3 3 W window
 open Apartment_Building 4 3 W window
-open Apartment_Building 8 3 W window
 open Apartment_Building 9 3 W window
-open Apartment_Building 1 7 N window
+open Apartment_Building 1 8 N window
 open Apartment_Building 1 10 N window
-open Apartment_Building 2 10 E window
-person A Anna f hat
-person B Bea f
-person C Carl m glasses,scarf
-person D Dan m hat
-person E Eli m glasses
-person F Faye f
-person G Gina f hat
-person H Hugo m hat,glasses
-person I Ivan m hat
-silent V Victor m
-clue A is line row c
-clue A is col 7
-clue B is not sees e
-clue B notwith I
-clue C others f 0
-clue C is areacorner
-clue D dist F 10
-clue D is col 9
-clue E only on 9
-clue F with A
-clue G dist I 12
-clue G is beside 6
-clue H is on g
-clue I others m 1
-extra B is in C|G
+open Apartment_Building 1 10 E window
+open Apartment_Building 7 10 E window
+open Apartment_Building 9 10 E window
+open Apartment_Building 10 10 S window
+open Apartment_Building 1 3 N window
+person A Adam m scarf
+person B Ben m glasses
+person C Cora f
+person D Dan m hat,glasses,scarf
+person E Eva f glasses
+person F Finn m hat,scarf
+person G Gus m
+person H Hana f glasses
+person I Ivan m
+silent V Val m
+clue A dir H 1 -1
+clue B is not on e
+clue B only beside y
+clue C is sees u
+clue C alonewith F
+clue D only beside z
+clue E is beside Z
+clue F is line row Z
+clue G is on f
+clue G is col 10
+clue H others glasses 1
+clue I is in C|E
+clue I is row 6
+clue * count 2 on o
+extra A is in F|G
+extra A is not sees o
+extra B is row 2
 extra C is in A|B
-extra D is sees t
-extra E is line row q
-extra F is in A|G
-extra F is in D|G
-extra G is line row t
-extra H is line row e
-extra I is not sees X
-extra I is not sees 6
-solution A=1:4:7 B=1:1:8 C=1:5:2 D=1:9:9 E=1:8:3 F=1:2:6 G=1:10:1 H=1:3:5 I=1:7:10 V=1:6:4
+extra D is not sees h
+extra E is sees r
+extra F is line col 6
+extra H is not sees Z
+extra H is not sees 6
+solution A=1:8:7 B=1:2:9 C=1:1:1 D=1:3:4 E=1:9:6 F=1:5:2 G=1:4:10 H=1:7:8 I=1:6:5 V=1:10:3
 ''',
   '''
 case cat-huge-011
@@ -52055,164 +52012,167 @@ solution A=1:10:8 B=1:6:1 C=1:9:3 D=1:3:10 E=1:4:2 F=1:5:6 G=1:2:9 H=1:8:4 I=1:7
   '''
 case cat-huge-012
 setting rooftops
-area A Attic
-area B Balcony
-area C Bakery
+area A Back Yard
+area B Bakery
+area C Balcony
 area D Roofs
 area E Alley
-area F Back Yard
+area F Attic
 kind j block crate
+kind y block kitchen corner counter
+kind s block small table
+kind t sit stool
 kind g block planter
 kind b block plant
-kind y block kitchen corner counter
-kind t sit stool
-kind u block bread rack
 kind a block chimney
-kind z block hedge
-kind f block bicycle
-climb j y
+kind 7 block satellite dish
+kind e sit steps
+kind q sit barrel
+kind n sit long rug
+kind k block cardboard box
+climb j y s k
 grid Rooftops 10 10
-F.. F.. F.. F.. F.. D.. Da. D.. A.. A..
-F.. F.. F.. F.. F.. F.. F.. D.. Aj. A..
-F.. F.. F.. F.. F.. F.. Da. D.. A.. Aj.
-Ff. F.. F.. Ff. Fz6 Fz6 C.. B.. Bg1 B..
-Fz5 Fz5 F.. Ct. Cy3 Cy3 C.. B.. Bg1 B..
-Ej. E.. C.. C.. C.. Cy3 C.. Cy2 B.. B..
-E.. E.. C.. C.. C.. C.. Cy2 Cy2 Bb. B..
-E.. E.. C.. C.. Ct. C.. C.. C.. C.. C..
-E.. Eg4 Eg4 C.. C.. C.. C.. C.. C.. C..
-E.. E.. C.. C.. C.. C.. Cu. C.. Cu. C..
-open Rooftops 1 9 W window
-open Rooftops 1 10 N window
-open Rooftops 3 9 W window
-open Rooftops 6 3 W window
-open Rooftops 8 3 S window
-open Rooftops 8 10 N window
-person A Adam m glasses
-person B Bea f glasses
-person C Cora f hat
-person D Dan m glasses,scarf
-person E Eva f
-person F Faye f hat,glasses
-person G Gus m hat,glasses
-person H Hana f hat,scarf
-person I Ivan m hat
-silent V Vlad m
-clue A dist F 17
-clue B only beside y
-clue C is not areacorner
-clue D with A
-clue D is not front window
-clue E is beside t
-clue E is row 9
-clue F dir H 1 0
-clue G is on y
-clue G is line row b
-clue H alonewith C
-clue H is col 7
-clue I is in C
-clue * count 1 on y
-extra A is border
-extra A is not sees y
-extra B is line row g
-extra C is not sees z
-extra C is not sees g
-extra D is in A|B
-extra F is not sees u
-extra F is not sees t
-extra H is line col y
-extra I is sees t
-extra I is line col z
-solution A=1:1:9 B=1:5:4 C=1:4:3 D=1:3:10 E=1:9:5 F=1:10:1 G=1:7:8 H=1:2:7 I=1:8:6 V=1:6:2
+E.. C.. C.. Cg2 C.. C.. B.. B.. B.. B..
+E.. C.. C.. Cg2 E.. C.. C.. By1 Bs. Bt.
+E.. Cb. C.. C.. E.. Eq. Ee4 By1 By1 B..
+E.. E.. Eg5 Eg5 E.. E.. Ee4 E.. B.. B..
+A.. E.. E.. E.. E.. Eg6 Ee4 E.. E.. F..
+Aj. D.. E.. E.. E.. Eg6 E.. E.. F.. F..
+A.. D.. E.. E.. E.. Ej. E.. F.. Fk. F..
+D7. D.. D.. Ee3 Ee3 Ee3 E.. Fn7 Fn7 Fn7
+Da. D.. Da. E.. E.. E.. E.. E.. F.. F..
+D.. D.. D.. Ej. Eq. E.. E.. F.. F.. F..
+open Rooftops 1 7 N window
+open Rooftops 2 8 W window
+open Rooftops 2 10 E window
+open Rooftops 7 8 W window
+open Rooftops 8 10 E window
+open Rooftops 10 10 S window
+open Rooftops 4 10 S door
+open Rooftops 8 7 E door
+person A Anna f
+person B Ben m hat,glasses
+person C Carl m glasses
+person D Dana f
+person E Eli m
+person F Finn m
+person G Gina f
+person H Hana f scarf
+person I Ida f glasses,scarf
+silent V Victor m
+clue A offset H -2 *
+clue A is border
+clue B alonewith A H
+clue B is line row e
+clue C diag H
+clue C is in D|F
+clue D is beside n
+clue D is line col t
+clue E is line col n
+clue F only beside a
+clue G is sees e
+clue H dir G -1 -1
+clue I is col 5
+extra A is not sees g
+extra B is beside e
+extra C is row 7
+extra E is in F
+extra F is not sees 7
+extra F is line col a
+extra G is row 8
+extra H is col 4
+extra I is not sees q
+extra I is line col q
+solution A=1:3:1 B=1:4:6 C=1:7:2 D=1:9:10 E=1:6:9 F=1:10:3 G=1:8:8 H=1:5:4 I=1:1:5 V=1:2:7
 ''',
   '''
 case cat-huge-013
 setting home_cat
 area A Garden
 area B Hall
-area C Bathroom
-area D Garage
-area E Bedroom
-area F Living Room
-area G Kitchen
-kind h block hedge
+area C Living Room
+area D Kitchen
+area E Bathroom
+area F Garage
+area G Bedroom
+kind p block plant
+kind i sit long bench
 kind c sit stool
-kind e sit tree
-kind u sit long rug
+kind 8 block cardboard box
+kind g sit long sofa
+kind r sit round rug
+kind k block kitchen worktop
+kind s block shelf
 kind z block bathtub
 kind a sit car
 kind b sit bed
 kind 3 sit cat bed
-kind w block wardrobe
-kind g sit long sofa
-kind r sit round rug
-kind Z block floor lamp
-kind k block kitchen worktop
-kind x block food bowl
-climb w k
+climb 8 k s
 grid Home 10 10
-A.. A.. F.. F.. F.. F.. F.. B.. C.. C..
-A.. A.. Fg7 F.. F.. F.. F.. B.. C.. C..
-A.. A.. Fg7 F.. FZ. F.. F.. B.. Cz3 C..
-A.. A.. Fg7 FZ. F.. F.. F.. Bu2 Cz3 C..
-A.. Ac. Fr. F.. F.. F.. F.. Bu2 C.. C..
-A.. Ae. Da4 Da4 D.. D.. D.. Bu2 G.. G..
-A.. A.. E.. E.. Eb5 Eb5 E.. B.. Gk8 G..
-A.. A.. E.. E.. E.. Ew6 E.. B.. Gk8 G..
-Ah1 Ah1 E.. E.. E.. Ew6 E.. B.. Gx. G..
-Ae. Ac. E.. E3. E.. E.. E.. B.. G.. G..
-open Home 1 7 E door closed
-open Home 2 9 W door closed
-open Home 10 9 W door closed
-open Home 8 7 E door
-open Home 6 7 N door closed
-open Home 7 3 W door
-open Home 1 8 N window
-open Home 1 10 N window
-open Home 3 10 E window
-open Home 6 3 W window
-open Home 8 3 W window
-open Home 10 3 S window
-open Home 10 3 W window
-open Home 1 4 N window
-open Home 1 7 N window
-open Home 3 3 W window
+A.. A.. E.. E.. E.. Bp. C.. C.. C.. Cg2
+A.. Ai1 E.. E.. Ez4 B.. C.. C.. C.. Cg2
+A.. Ai1 E.. E.. Ez4 B.. C.. C.. C.. Cg2
+A.. Ai1 E.. E.. Ep. B.. C.. C.. C.. Cr.
+A.. A.. E.. E.. E.. B.. C.. C.. C.. C..
+A.. A.. Gb6 G.. G.. B.. F.. F.. Fa5 Fa5
+A.. Ac. Gb6 G.. Gr. B.. Ds. Dk3 Dk3 D..
+A.. A.. G.. G3. G.. B.. D.. D.. D.. D..
+Ap. A.. G.. G3. G.. B.. D.. D.. D.. D..
+Ap. A.. G.. G.. G.. B8. D.. Ds. D.. D..
+open Home 5 5 E door closed
+open Home 3 7 W door
+open Home 8 5 E door closed
+open Home 6 7 W door
+open Home 8 7 W door closed
+open Home 9 3 W door closed
+open Home 1 6 N window
+open Home 1 9 N window
+open Home 1 10 E window
+open Home 2 10 E window
 open Home 7 10 E window
-open Home 10 10 E window
-person A Anna f hat
-person B Ben m
+open Home 9 10 E window
+open Home 1 3 W window
+open Home 1 4 N window
+open Home 6 10 E window
+open Home 7 3 W window
+open Home 8 3 W window
+person A Anna f
+person B Ben m glasses,scarf
 person C Cora f hat
-person D Dan m scarf
-person E Eva f hat,glasses
+person D Dana f
+person E Eli m hat,scarf
 person F Faye f
 person G Gina f
 person H Hugo m
-person I Ida f scarf
-silent V Vera f
-clue A others m 1
-clue B with F
-clue C is line row w
-clue D is row 2
-clue E dist D 6
-clue E only beside e
-clue F dist D 3
-clue F is row 1
-clue G is sees u
-clue G is line row h
-clue H is line col x
-clue H is row 10
-clue I is line row z
+person I Ivan m
+silent V Vicky f
+clue A diag G
+clue A only beside c
+clue B notwith I
+clue C dir H -1 -1
+clue C is in B|G
+clue D is line row r
+clue E with H
+clue E is line row c
+clue E only beside s
+clue F is col 7
+clue G offset D * 1
+clue H is not beside p
+clue I others f 0
 clue I is beside r
-extra A is line row u
-extra A is areacorner
-extra B is line row Z
-extra B is in F
-extra C is line col 3
-extra D is not sees z
-extra D is not sees c
-extra E is not sees b
-extra F is not sees u
-solution A=1:6:10 B=1:3:6 C=1:8:4 D=1:2:5 E=1:5:2 F=1:1:7 G=1:9:8 H=1:10:9 I=1:4:3 V=1:7:1
+clue * group scarf not border
+extra A is not sees i
+extra B is in D|E
+extra C is line col 8
+extra D is in A|E
+extra D is not border
+extra F is line row b
+extra G is not sees 8
+extra G is not sees g
+extra H is in A|D
+extra H is in D|G
+extra I is in C
+solution A=1:8:2 B=1:5:5 C=1:2:6 D=1:4:3 E=1:7:8 F=1:6:7 G=1:10:4 H=1:9:9 I=1:3:10 V=1:1:1
 ''',
   '''
 case cat-huge-014
@@ -52846,93 +52806,86 @@ solution A=1:2:8 B=1:4:7 C=1:1:2 D=1:9:10 E=1:10:4 F=1:3:1 G=1:5:3 H=1:8:5 I=1:7
   '''
 case cat-huge-022
 setting flats
-area A Courtyard
-area B Roof Terrace
+area A Roof Terrace
+area B Courtyard
 area C Stairwell
-area D Living Room
-area E Bedroom
+area D Bedroom
+area E Living Room
 area F Laundry
-area G Cellar
+area G Basement
 kind 4 block planter
+kind 6 block hedge
 kind b block bicycle
-kind p block plant
-kind u sit sunbed
-kind j sit steps
+kind f sit long rug
+kind e sit bed
+kind 0 block corner desk
+kind c sit stool
 kind o sit corner sofa
 kind r sit round rug
 kind Z block floor lamp
-kind t block small table
-kind x sit window seat
-kind e sit bed
-kind c sit stool
+kind m sit cat tree
 kind w block washer
-kind 9 sit log pile
-climb t w
+kind 8 block ladder
+kind d block crate
+kind h block shelf
+climb 0 w d h
 grid Apartment_Building 10 10
-G.. G.. G.. G.. D.. Dx4 Dx4 D.. D.. D..
-G.. G97 G97 G97 D.. D.. Dr. D.. D.. D..
-G.. G.. G.. G.. DZ. Do3 Do3 DZ. D.. D..
-G96 G96 G96 G.. D.. D.. Do3 D.. D.. D..
-G.. G.. G.. G.. D.. D.. D.. Dt. D.. D..
-C.. Cj2 Cj2 Cj2 C.. C.. C.. C.. C.. C..
-F.. Fw. Ee5 E.. E.. E.. E.. E.. E.. E..
-F.. F.. Ee5 Ec. E.. E.. E.. E.. E.. Ec.
-A.. A.. Ab. A.. A.. A41 A41 A.. A.. A..
-B.. B.. B.. B.. B.. Bp. Bu. B.. Bp. B..
-open Apartment_Building 5 1 S door
-open Apartment_Building 5 5 S door
-open Apartment_Building 7 1 N door
-open Apartment_Building 7 7 N door
-open Apartment_Building 8 8 S door closed
+G.. G.. G.. Gh. E.. E.. E.. E.. Er. Eo6
+G.. G.. G89 G.. E.. Em7 Em7 E.. Eo6 Eo6
+G.. G.. G89 G.. Eo8 Eo8 E.. E.. E.. E..
+G.. G.. G89 Gd. E.. Eo8 Er. E.. E.. E..
+G.. G.. Gh. G.. E.. EZ. E.. E.. E.. E..
+C.. C.. C.. C.. Cf3 Cf3 Cf3 C.. C.. C..
+F.. F.. D.. D.. D05 D05 Dc. D.. De4 De4
+F.. Fw. D.. D.. D.. D05 D.. D.. D.. D..
+A.. A.. A.. A41 A41 A.. A.. A.. A.. A..
+B.. B.. B.. B.. Bb. B.. B62 B62 B.. B..
+open Apartment_Building 5 4 S door
+open Apartment_Building 5 9 S door
+open Apartment_Building 7 2 N door
+open Apartment_Building 7 4 N door
+open Apartment_Building 8 7 S door
+open Apartment_Building 6 10 E window
+open Apartment_Building 7 10 E window
+open Apartment_Building 8 5 S window
+open Apartment_Building 8 8 S window
 open Apartment_Building 1 6 N window
 open Apartment_Building 1 7 N window
-open Apartment_Building 6 10 E window
-open Apartment_Building 1 8 N window
-open Apartment_Building 5 10 E window
-open Apartment_Building 8 3 S window
-open Apartment_Building 8 4 S window
-open Apartment_Building 8 6 S window
-open Apartment_Building 8 1 S window
-open Apartment_Building 1 1 W window
+open Apartment_Building 2 10 E window
+open Apartment_Building 8 2 S window
+open Apartment_Building 1 2 N window
 open Apartment_Building 2 1 W window
 open Apartment_Building 3 1 W window
-person A Adam m hat
-person B Ben m
-person C Carl m scarf
-person D Dan m
-person E Eva f hat,glasses,scarf
-person F Faye f scarf
-person G Gus m hat,glasses
-person H Hugo m hat
-person I Ivan m glasses
-silent V Vince m
-clue A is border
-clue A is beside c
-clue B offset F * 3
-clue B only beside r
-clue B is line col r
-clue C dist H 9
-clue C is line row j
-clue D dir E -1 1
-clue E is not in E
-clue F notwith I
-clue G is in D|F
-clue G is line col 4
-clue H is not in C
-clue I is in A|F
-clue I is not sees b
-clue * group f beside 9
-clue * count 0 on 9
-extra C is not sees 9
-extra D is not sees x
-extra D is not sees r
-extra E is in G
-extra F is line col c
-extra F is sees 9
-extra G is not sees Z
-extra H is line row p
-extra I is in A|E
-solution A=1:7:10 B=1:3:7 C=1:6:8 D=1:1:2 E=1:2:1 F=1:4:4 G=1:5:6 H=1:10:3 I=1:9:9 V=1:8:5
+person A Anna f scarf
+person B Ben m scarf
+person C Cora f glasses
+person D Dan m glasses,scarf
+person E Eva f scarf
+person F Finn m
+person G Gus m hat
+person H Hugo m hat,glasses
+person I Ivan m hat
+silent V Vanda f
+clue A is on w
+clue B only on o
+clue C is beside c
+clue D is col 8
+clue E is front window
+clue F is line col 8
+clue G is on f
+clue H only beside r
+clue I is row 4
+extra B is line row m
+extra C is line col f
+extra D is in A|E
+extra E is not sees h
+extra E is in B|G
+extra F is in B|D
+extra G is line col o
+extra H is line col c
+extra I is not border
+extra I is not sees 8
+solution A=1:8:2 B=1:2:10 C=1:7:6 D=1:9:8 E=1:3:1 F=1:10:3 G=1:6:5 H=1:5:7 I=1:4:9 V=1:1:4
 ''',
   '''
 case cat-huge-023
@@ -52940,161 +52893,160 @@ setting catcafe
 area A Garden
 area B Hall
 area C Reading Nook
-area D Kitchen
-area E Nap Room
-area F Cafe Room
-area G Play Room
-kind 1 block hedge
-kind z sit garden bench
+area D Nap Room
+area E Play Room
+area F Kitchen
+area G Cafe Room
 kind w block plant
+kind 1 block hedge
+kind 3 block flower bed
 kind i block cardboard box
 kind r block bookshelf
-kind 5 block floor lamp
-kind v block kitchen worktop
-kind a sit stool
 kind j sit cat bed
-kind p sit two-seat sofa
-kind o sit armchair
-kind d block till counter
-kind c block food bowl
 kind k sit cat tree
-climb i r v d
+kind h block scratching post
+kind v block kitchen worktop
+kind d block till counter
+kind f block long table
+kind a sit stool
+climb i r v d f
 grid Cat_Cafe 10 10
-E.. E.. E.. E.. E.. Bi. Dv2 Dv2 A.. A..
-Ep3 Ej. E.. Ej. E.. B.. D.. D.. A.. Az.
-Ep3 Eo. E.. E.. E.. B.. D.. D.. A.. A..
-C.. C.. Cr. C.. C.. B.. Da. D.. A.. Aw.
-C.. Cr. C5. C.. C.. Br. G.. G.. A.. A..
-C.. C.. C.. C.. C.. B.. G.. Gi. A.. A..
-F.. F.. F.. F.. Fc. B.. Gj. Gk6 Az. A..
-F.. F.. Fd4 Fd4 F.. B.. G.. Gk6 A11 A11
-Fd5 Fd5 F.. F.. F.. B.. G.. G.. A.. A..
-F.. F.. F.. F.. F.. Bi. G.. G.. A.. A..
-open Cat_Cafe 3 5 E door closed
-open Cat_Cafe 3 7 W door closed
-open Cat_Cafe 4 5 E door
-open Cat_Cafe 9 7 W door closed
-open Cat_Cafe 9 5 E door closed
-open Cat_Cafe 4 8 E door closed
-open Cat_Cafe 10 6 S window
-open Cat_Cafe 4 1 W window
-open Cat_Cafe 1 8 N window
-open Cat_Cafe 3 8 E window
-open Cat_Cafe 1 1 N window
+Fv5 Fv5 F.. F.. C.. Cr. C.. G.. G.. G..
+F.. F.. F.. F.. C.. Cr. C.. G.. G.. G..
+B.. B.. B.. Bi. B.. B.. Bi. G.. Gd6 Gd6
+D.. Dj. D.. Ek3 E.. E.. E.. G.. G.. Ga.
+Dj. D.. D.. Ek3 E.. E.. E.. G.. G.. G..
+D.. D.. D.. E.. E.. E.. E.. G.. G.. Gf7
+D.. D.. D.. Ek4 Ek4 E.. E.. G.. Ga. Gf7
+D.. D.. D.. Ei. Eh. E.. E.. G.. G.. G..
+A.. A.. A.. A.. A32 A32 A11 A11 Aw. A..
+A.. A.. A.. A.. A32 A.. A.. A.. A.. A..
+open Cat_Cafe 2 3 S door closed
+open Cat_Cafe 2 5 S door
+open Cat_Cafe 4 3 N door
+open Cat_Cafe 4 6 N door closed
+open Cat_Cafe 1 8 W door
+open Cat_Cafe 8 2 S door closed
+open Cat_Cafe 3 1 W window
+open Cat_Cafe 1 7 N window
+open Cat_Cafe 5 1 W window
+open Cat_Cafe 6 1 W window
+open Cat_Cafe 8 5 S window
 open Cat_Cafe 1 2 N window
-open Cat_Cafe 9 1 W window
-open Cat_Cafe 10 1 S window
-open Cat_Cafe 10 3 S window
-open Cat_Cafe 5 8 E window
-open Cat_Cafe 9 8 E window
-person A Anna f hat,scarf
-person B Bea f glasses
-person C Cora f scarf
-person D Dana f scarf
-person E Eva f glasses
-person F Faye f scarf
-person G Gina f hat
-person H Hana f hat
-person I Ivan m
-silent V Vlad m
-clue A is not sees w
-clue A is line col 1
-clue B is beside d
-clue B is not beside c
-clue C dir H 1 0
-clue C is in A
-clue D only beside a
-clue E is sees r
-clue E is row 6
-clue F offset G -1 *
-clue G is line row i
-clue H is in C|F
-clue H is col 4
-clue I others any 2
-clue I is line col r
+open Cat_Cafe 1 4 N window
+open Cat_Cafe 1 10 N window
+open Cat_Cafe 6 10 E window
+open Cat_Cafe 8 10 E window
+person A Anna f
+person B Bea f
+person C Carl m hat,glasses,scarf
+person D Dana f glasses
+person E Eli m
+person F Faye f
+person G Gus m
+person H Hana f scarf
+person I Ida f scarf
+silent V Vince m
+clue A dir B -1 1
+clue A is line col i
+clue B is on k
+clue C is not beside k
+clue C is on i
+clue D is line row j
+clue D with B
+clue E is line col d
+clue F is in B|D
+clue G is beside j
+clue G is not border
+clue G is not front door
+clue H dir E 0 -1
+clue I only beside d
 clue * count 1 on v
-extra A is sees z
-extra B is border
-extra C is line col w
-extra F is not sees d
-extra F is front door
-extra G is in F|G
-extra G is not sees j
-extra H is line col d
-extra I is line row j
-solution A=1:2:9 B=1:8:1 C=1:5:10 D=1:3:7 E=1:6:2 F=1:9:6 G=1:10:5 H=1:4:4 I=1:7:3 V=1:1:8
+extra A is in E|F
+extra B is not sees i
+extra B is line row a
+extra D is in E
+extra E is in A|C
+extra E is line col f
+extra F is in D|E
+extra F is not sees j
+extra H is in A|F
+extra I is line row r
+solution A=1:6:7 B=1:7:5 C=1:3:4 D=1:4:6 E=1:9:10 F=1:8:3 G=1:5:2 H=1:1:1 I=1:2:9 V=1:10:8
 ''',
   '''
 case cat-huge-024
 setting rooftops
-area A Alley
+area A Roofs
 area B Back Yard
 area C Bakery
 area D Balcony
-area E Roofs
-area F Attic
-kind g block planter
-kind p block bin
-kind y block kitchen corner counter
-kind v sit basket
-kind t sit stool
-kind b block plant
+area E Attic
+area F Alley
 kind a block chimney
-kind d block washing line
-kind c block skylight
+kind j block crate
+kind y block kitchen corner counter
+kind u block bread rack
+kind v sit basket
+kind b block plant
 kind k block cardboard box
-climb y k
+kind n sit long rug
+kind e sit steps
+kind p block bin
+kind q sit barrel
+climb j y k
 grid Rooftops 10 10
-Ag1 Ag1 A.. A.. C.. E.. E.. Ed5 E.. E..
-A.. A.. Cv. Cy2 C.. E.. E.. Ed5 E.. E..
-C.. C.. Cy2 Cy2 C.. E.. E.. Ed5 E.. E..
-F.. Cv. C.. C.. C.. E.. E.. Ea. E.. Ea.
-F.. C.. Ct. C.. C.. Ed4 Ed4 Ed4 E.. E..
-F.. F.. C.. C.. C.. Ec6 E.. Dg3 D.. Db.
-F.. F.. C.. C.. E.. Ec6 E.. Dg3 D.. D..
-F.. F.. C.. C.. E.. E.. D.. D.. D.. D..
-F.. F.. C.. C.. E.. E.. B.. D.. D.. D..
-Fk. F.. Fk. E.. E.. E.. B.. Bp. D.. D..
-open Rooftops 2 3 W window
-open Rooftops 4 5 E window
-open Rooftops 6 5 S window
-open Rooftops 4 1 W window
-open Rooftops 9 1 W window
-open Rooftops 10 1 S window
-open Rooftops 7 4 E door closed
-open Rooftops 3 1 S door
-person A Anna f glasses
-person B Ben m hat,glasses
-person C Cora f hat
-person D Dan m scarf
-person E Eli m hat
-person F Finn m hat
-person G Gina f hat
+Fk. Fq. Cu. Cu. C.. C.. C.. C.. C.. A..
+F.. Fp. F.. C.. Cy1 C.. C.. C.. C.. A..
+F.. F.. Fq. Cy1 Cy1 C.. C.. C.. C.. A..
+F.. F.. Cv. C.. C.. C.. C.. C.. C.. Aa.
+F.. F.. F.. C.. Cv. C.. C.. Aa. A.. A..
+F.. F.. F.. E.. E.. E.. Ek. E.. B.. B..
+F.. F.. F.. F.. E.. E.. E.. Ek. B.. Bj.
+F.. Fp. F.. F.. E.. E.. E.. En2 En2 En2
+F.. Fe3 Fe3 Fe3 F.. D.. E.. E.. E.. E..
+F.. F.. F.. F.. F.. D.. D.. Db. D.. E..
+open Rooftops 1 6 N window
+open Rooftops 2 4 W window
+open Rooftops 4 3 N window
+open Rooftops 7 5 W window
+open Rooftops 8 9 N window
+open Rooftops 9 7 W window
+open Rooftops 4 3 S door closed
+person A Anna f scarf
+person B Ben m glasses,scarf
+person C Carl m glasses
+person D Dana f glasses
+person E Eli m hat,scarf
+person F Faye f hat
+person G Gus m glasses,scarf
 person H Hugo m
 person I Ida f hat
-silent V Viola f
-clue A is row 1
-clue B is beside v
-clue C is not sees y
-clue D offset G -3 *
-clue D is line col c
-clue E is in C|D
-clue E is line row p
-clue F notwith D
-clue G is beside a
-clue H dist C 8
-clue H only beside y
-clue I is beside k
-extra A is in D|E
-extra B only on y
-extra C is not sees b
-extra C is in A|D
-extra D is not sees v
-extra F is in C|E
-extra F is in A|C
-extra G is line row d
-extra H is row 4
-solution A=1:1:7 B=1:3:3 C=1:8:8 D=1:2:6 E=1:10:9 F=1:6:5 G=1:5:10 H=1:4:4 I=1:9:1 V=1:7:2
+silent V Vlad m
+clue A dist C 10
+clue A is col 5
+clue B is front door
+clue C is not beside j
+clue D offset I 2 *
+clue D is beside y
+clue E alonewith C D
+clue F is not areacorner
+clue G is on k
+clue H only beside p
+clue I alone
+clue * group scarf not border
+extra A is not sees n
+extra C is sees u
+extra C is line row k
+extra D is beside v
+extra E is in C|F
+extra E is not sees p
+extra F is in B|F
+extra F is line row b
+extra G is in E
+extra H is line row n
+extra I is in A|F
+solution A=1:9:5 B=1:5:3 C=1:1:7 D=1:4:4 E=1:3:9 F=1:10:2 G=1:7:8 H=1:8:1 I=1:2:10 V=1:6:6
 ''',
   '''
 case cat-huge-025
@@ -53817,91 +53769,88 @@ solution A=1:1:10 B=1:4:5 C=1:5:4 D=1:10:8 E=1:8:9 F=1:7:6 G=1:2:2 H=1:6:3 I=1:9
   '''
 case cat-huge-034
 setting flats
-area A Roof Terrace
-area B Courtyard
+area A Courtyard
+area B Roof Terrace
 area C Stairwell
-area D Laundry
-area E Bedroom
-area F Living Room
-area G Cellar
+area D Bedroom
+area E Living Room
+area F Laundry
+area G Wine Cellar
+kind 4 block planter
 kind u sit sunbed
-kind g sit long bench
-kind j sit steps
-kind w block washer
+kind f sit long rug
 kind e sit bed
-kind Y block reading lamp
-kind s sit two-seat sofa
-kind r sit round rug
-kind t block small table
 kind v block bookcase
-kind 9 sit log pile
-kind d block crate
-kind X block candle
-climb w t v d
+kind c sit stool
+kind o sit corner sofa
+kind r sit round rug
+kind k block scratching post
+kind w block washer
+kind W block wine rack
+kind g sit long bench
+climb v w
 grid Apartment_Building 10 10
-Ee3 Ee3 E.. E.. E.. E.. E.. E.. D.. D..
-E.. E.. E.. E.. EY. EY. E.. E.. D.. Dw.
-C.. C.. C.. Cj2 Cj2 Cj2 C.. C.. C.. C..
-Fs4 F.. F.. F.. F.. F.. G.. GX. G.. G..
-Fs4 F.. F.. Fv5 Fv5 F.. G.. G.. G.. G..
-Fr. Ft. F.. Ft. F.. F.. G.. GX. G.. G..
-F.. F.. F.. F.. F.. F.. Gd. G96 G96 G96
-F.. F.. F.. F.. F.. F.. G.. G.. G.. G..
-A.. A.. A.. A.. A.. A.. Au. A.. Au. A..
-B.. Bg1 Bg1 Bg1 B.. B.. B.. B.. B.. B..
-open Apartment_Building 2 2 S door closed
-open Apartment_Building 2 9 S door closed
-open Apartment_Building 4 3 N door
-open Apartment_Building 4 10 N door closed
-open Apartment_Building 8 1 S door closed
-open Apartment_Building 3 1 W window
-open Apartment_Building 2 10 E window
-open Apartment_Building 1 2 N window
+A.. A.. D.. D.. D.. D.. C.. Er. E.. E..
+A41 A41 D.. D.. D.. D.. C.. E.. E.. E..
+A.. A.. D.. D.. D.. De4 C.. E.. E.. E..
+A.. A.. D.. D.. D.. De4 Cf3 E.. Ek. E..
+A.. A.. Dv5 Dv5 D.. D.. Cf3 E.. E.. E..
+B.. B.. D.. Dc. D.. D.. Cf3 E.. E.. E..
+B.. B.. G.. G.. G.. G.. C.. Er. E.. E..
+B.. Bu. Gg7 G.. G.. GW. C.. Eo6 Eo6 E..
+B42 B.. Gg7 G.. G.. G.. C.. E.. Eo6 E..
+B42 B.. Gg7 G.. G.. G.. C.. F.. F.. Fw.
+open Apartment_Building 2 6 E door
+open Apartment_Building 9 8 W door
+open Apartment_Building 10 6 E door
+open Apartment_Building 10 8 W door
+open Apartment_Building 3 3 W door
+open Apartment_Building 10 7 S window
+open Apartment_Building 1 3 N window
+open Apartment_Building 1 3 W window
 open Apartment_Building 1 4 N window
-open Apartment_Building 2 1 W window
-open Apartment_Building 6 1 W window
-open Apartment_Building 7 1 W window
-open Apartment_Building 8 2 S window
+open Apartment_Building 1 10 E window
 open Apartment_Building 4 10 E window
 open Apartment_Building 5 10 E window
-open Apartment_Building 8 10 E window
-person A Adam m
-person B Bea f glasses
-person C Cora f hat,glasses,scarf
-person D Dan m hat,scarf
-person E Eli m hat
-person F Faye f hat,scarf
-person G Gus m
-person H Hugo m
-person I Ivan m glasses,scarf
-silent V Vera f
-clue A offset F 3 -2
-clue A is line col u
-clue B is sees Y
-clue C diag D
-clue C is sees u
-clue D is not sees t
-clue E is not sees w
-clue F is not beside j
-clue G alonewith D I
-clue G is line row X
-clue G is on s
-clue H only beside 9
-clue I is not sees 9
-clue * count 1 on t
-clue * count 1 on e
-extra A is in B|G
-extra B is not border
-extra C is beside u
-extra D is not sees j
-extra D is not sees X
-extra E is on j
-extra F is not sees r
-extra F is not sees v
-extra H is row 8
-extra I is in C|F
-extra I is in E|F
-solution A=1:10:7 B=1:2:3 C=1:9:10 D=1:5:6 E=1:3:5 F=1:7:9 G=1:4:1 H=1:8:8 I=1:6:4 V=1:1:2
+open Apartment_Building 10 10 E window
+open Apartment_Building 9 3 W window
+open Apartment_Building 10 3 S window
+person A Adam m scarf
+person B Bea f hat,scarf
+person C Carl m
+person D Dan m hat
+person E Eli m scarf
+person F Faye f
+person G Gina f
+person H Hugo m glasses
+person I Ida f
+silent V Vanda f
+clue A is sees o
+clue B is in D|E
+clue C dist F 7
+clue C is not beside r
+clue C is line row f
+clue D dir I 0 1
+clue D is in D|G
+clue E is line col o
+clue F others f 2
+clue G is line row k
+clue G is col 1
+clue H is sees g
+clue I is sees c
+clue I is on v
+clue * more F B
+clue * count 0 on r
+extra A is front door
+extra B is col 3
+extra D is sees W
+extra E is beside r
+extra E is not border
+extra F is line col W
+extra F is not sees W
+extra H is in E|F
+extra H is line row w
+solution A=1:9:7 B=1:2:3 C=1:6:10 D=1:8:5 E=1:7:9 F=1:3:6 G=1:4:1 H=1:10:8 I=1:5:4 V=1:1:2
 ''',
   '''
 case cat-huge-035
@@ -53992,76 +53941,78 @@ solution A=1:4:5 B=1:9:1 C=1:8:9 D=1:5:10 E=1:3:4 F=1:6:8 G=1:1:2 H=1:10:3 I=1:2
 case cat-huge-036
 setting rooftops
 area A Alley
-area B Roofs
-area C Back Yard
-area D Attic
-area E Balcony
-area F Bakery
-kind p block bin
-kind a block chimney
-kind e sit steps
+area B Back Yard
+area C Bakery
+area D Balcony
+area E Roofs
+area F Attic
+kind g block planter
+kind j block crate
+kind y block kitchen corner counter
+kind v sit basket
+kind h sit long bench
+kind f block bicycle
 kind b block plant
+kind a block chimney
 kind d block washing line
 kind l block wardrobe
-kind j block crate
-kind g block planter
-kind f block bicycle
-kind h sit long bench
-kind w block till counter
-climb l j w
+kind i block trunk
+kind k block cardboard box
+climb j y l i k
 grid Rooftops 10 10
-F.. F.. F.. F.. D.. D.. Bb. B.. B.. B..
-Fw9 Fw9 D.. D.. D.. Ba. Ba. B.. B.. B..
-F.. F.. D.. D.. D.. D.. B.. B.. Bb. Be1
-F.. D.. Dj. Dl3 Dl3 D.. B.. B.. B.. Be1
-A.. A.. Ap. A.. E.. E.. B.. B.. B.. Be1
-E.. Ef. E.. E.. E.. E.. E.. E.. E.. Eg4
-E.. Ee5 C.. Cd2 C.. E.. E.. E.. E.. Eg4
-Eh8 Ee5 C.. Cd2 C.. C.. E.. E.. E.. E..
-Eh8 Ee5 C.. Cd2 E.. E.. E.. E.. E.. E..
-Eh8 E.. Ee6 Ee6 Ee6 E.. Eg7 Eg7 E.. Ef.
-open Rooftops 1 6 N window
-open Rooftops 1 6 S window
-open Rooftops 4 6 E window
-open Rooftops 1 1 W window
-open Rooftops 1 3 N window
-open Rooftops 4 1 W window
-open Rooftops 2 4 N door
-person A Anna f hat,glasses
-person B Ben m
-person C Carl m scarf
+B.. Fk. F.. F.. F.. Fk. D.. Dh3 Dh3 Dh3
+Bj. Fi. Fj. F.. F.. F.. Db. D.. D.. D..
+Fl5 Fi. F.. F.. Fj. F.. D.. D.. D.. D..
+Fl5 F.. F.. F.. D.. D.. D.. D.. D.. C..
+F.. F.. F.. F.. F.. A.. D.. D.. D.. C..
+E.. E.. F.. F.. A.. A.. Df. D.. Db. C..
+E.. E.. E.. A.. Ag1 A.. A.. D.. Cy2 C..
+E.. Ed4 E.. A.. Ag1 A.. C.. C.. Cy2 Cy2
+E.. Ed4 Ea. A.. C.. C.. Cv. C.. C.. C..
+E.. Ed4 E.. E.. C.. C.. Cv. C.. C.. C..
+open Rooftops 4 10 E window
+open Rooftops 7 9 W window
+open Rooftops 9 10 E window
+open Rooftops 1 2 N window
+open Rooftops 3 1 N window
+open Rooftops 6 3 W window
+open Rooftops 4 5 W door closed
+open Rooftops 5 10 W door
+open Rooftops 6 2 N door
+open Rooftops 10 5 W door
+person A Adam m scarf
+person B Bea f
+person C Cora f hat,glasses,scarf
 person D Dana f hat
-person E Eli m glasses
-person F Faye f hat,glasses,scarf
-person G Gus m
-person H Hana f hat,glasses
-person I Ida f hat
-silent V Vlad m
-clue A is in A|E
-clue B is line col p
-clue B is row 8
-clue C alonewith H
-clue C is line row a
-clue D dist B 3
-clue D is on e
-clue E is front window
-clue F is not areacorner
-clue G only beside g
-clue H is line row p
-clue I is not sees f
-clue I is col 8
-clue * count 1 on h
-extra A is not sees g
-extra A is sees e
-extra C is sees a
-extra D is sees g
-extra E is in A|D
-extra F is beside w
-extra G is line row f
-extra G is line col b
-extra H is in B|C
-extra I is in E
-solution A=1:9:1 B=1:8:3 C=1:2:10 D=1:10:4 E=1:4:6 F=1:1:2 G=1:6:9 H=1:5:7 I=1:7:8 V=1:3:5
+person E Eva f hat
+person F Finn m hat
+person G Gina f
+person H Hugo m glasses
+person I Ivan m
+silent V Victor m
+clue A diag B
+clue B is line col d
+clue B is areacorner
+clue C is not beside b
+clue D dist G 11
+clue D is on y
+clue E only beside b
+clue E only beside f
+clue F is corner
+clue G is in C|F
+clue H dist C 3
+clue H is row 7
+clue I is row 4
+clue I is sees j
+extra A is not sees k
+extra A is not border
+extra C is not sees h
+extra C is not sees b
+extra D is line row d
+extra F is line col j
+extra G is beside j
+extra H is line col b
+solution A=1:3:4 B=1:1:2 C=1:5:6 D=1:8:10 E=1:6:8 F=1:10:1 G=1:2:5 H=1:7:7 I=1:4:3 V=1:9:9
 ''',
   '''
 case cat-huge-037
@@ -54155,75 +54106,77 @@ solution A=1:9:3 B=1:7:8 C=1:8:6 D=1:1:2 E=1:4:4 F=1:10:10 G=1:2:1 H=1:5:9 I=1:3
 case cat-huge-038
 setting farm_cat
 area A Yard
-area B Pond
+area B Orchard
 area C House
-area D Barn
-area E Field
-area F Orchard
-closed B
-kind u block trough
-kind f sit fence
-kind k sit small rock
-kind d sit boat
-kind l block long table
-kind c sit stool
-kind o block cow
+area D Field
+area E Barn
+area F Pond
+closed F
+kind n sit wagon
 kind a sit tractor
+kind g block pig
 kind x sit apple tree
-climb l
+kind p sit picnic blanket
+kind w block wardrobe
+kind 0 sit cat bed
+kind o block cow
+kind 3 block hedge
+kind u block trough
+kind e block duck
+kind k sit small rock
+climb w
 grid Farm 10 10
-Fx. F.. F.. D.. D.. D.. D.. Bd3 Bd3 B..
-F.. F.. F.. Do. D.. D.. D.. B.. B.. Bk.
-F.. F.. F.. Da5 Da5 D.. D.. B.. B.. B..
-Fx. F.. F.. D.. D.. Do. D.. B.. B.. Bk.
-A.. A.. A.. A.. A.. A.. A.. A.. A.. A..
-A.. A.. A.. Af2 Af2 Af2 Au1 Au1 A.. A..
-E.. E.. E.. E.. E.. Eo. Cc. C.. C.. C..
-Ef6 Ef6 Ef6 Eo. E.. E.. Cl4 C.. C.. Cc.
-E.. E.. E.. E.. E.. E.. Cl4 C.. C.. C..
-E.. E.. E.. E.. E.. E.. C.. C.. C.. C..
-open Farm 4 5 S door
-open Farm 7 9 N door
-open Farm 7 10 N window
-open Farm 7 10 E window
-open Farm 9 10 E window
+C0. C.. C.. C.. E.. E.. E.. E.. E.. E..
+Cw4 Cw4 C.. C.. Eg. E.. Eu7 Eu7 E.. E..
+A.. Ag. A.. A.. A.. A.. A.. A.. Aa2 A..
+A.. A.. Ag. A.. An1 An1 A.. A.. Aa2 A..
+Fe. F.. F.. B.. B.. B.. D.. D.. D.. Do.
+Fe. F.. F.. B.. B.. Bx. D.. D.. D.. D..
+F.. F.. F.. B.. B.. B.. D.. D.. D.. D..
+Fk. F.. Fk. B.. B.. B.. D.. Do. D36 Da5
+F.. F.. F.. B.. B.. B.. D.. D.. D36 Da5
+F.. F.. F.. Bp3 Bp3 Bx. D.. D.. D.. D..
+open Farm 2 4 S door closed
+open Farm 2 6 S door closed
+open Farm 1 2 N window
 open Farm 1 4 N window
-open Farm 2 7 E window
-open Farm 3 7 E window
+open Farm 2 1 W window
+open Farm 1 8 N window
+open Farm 2 5 S window
+open Farm 2 10 S window
 person A Adam m
-person B Bea f hat
-person C Cora f scarf
+person B Ben m
+person C Cora f hat,scarf
 person D Dan m
-person E Eva f glasses
-person F Faye f scarf
-person G Gus m glasses
-person H Hana f
-person I Ida f hat,scarf
-silent V Vicky f
-clue A is beside x
-clue B is beside o
-clue B others scarf 1
-clue C is row 9
-clue D is areacorner
-clue E is sees a
-clue E is on f
-clue E alonewith D
-clue F is not sees o
-clue G dir D 0 1
-clue G is front door
-clue H dir A 1 1
-clue H only beside a
-clue I is in A|E
-extra A is border
-extra B is row 8
-extra C is line col u
-extra D is line col x
-extra F is in B|C
-extra F is line row o
-extra G is not sees f
-extra H is line col o
-extra I is sees o
-solution A=1:1:2 B=1:8:3 C=1:9:8 D=1:5:1 E=1:6:5 F=1:4:10 G=1:7:9 H=1:3:6 I=1:10:4 V=1:2:7
+person E Eva f glasses,scarf
+person F Finn m
+person G Gus m hat
+person H Hugo m hat,glasses
+person I Ivan m
+silent V Vanda f
+clue A is not on x
+clue B dist A 7
+clue B is col 9
+clue C is in B|F
+clue D is sees p
+clue D is line row a
+clue E is corner
+clue F is on x
+clue G alonewith B E
+clue G is not sees o
+clue H is in E|F
+clue I only on w
+clue I is not sees 0
+extra A is not sees e
+extra A is in A|F
+extra B is in A|D
+extra C is in D|F
+extra D only beside p
+extra E is not sees w
+extra G is not sees u
+extra H is not sees k
+extra H is border
+solution A=1:3:4 B=1:5:9 C=1:8:3 D=1:9:5 E=1:10:10 F=1:6:6 G=1:7:7 H=1:1:8 I=1:2:2 V=1:4:1
 ''',
   '''
 case cat-huge-039
@@ -54785,92 +54738,86 @@ solution A=1:1:2 B=1:6:5 C=1:3:9 D=1:7:8 E=1:9:7 F=1:5:6 G=1:4:10 H=1:2:4 I=1:8:
   '''
 case cat-huge-046
 setting flats
-area A Courtyard
-area B Roof Terrace
+area A Roof Terrace
+area B Courtyard
 area C Stairwell
 area D Laundry
-area E Living Room
-area F Cellar
-area G Bedroom
+area E Bedroom
+area F Wine Cellar
+area G Living Room
 kind 4 block planter
-kind i block bin
-kind u sit sunbed
-kind f sit long rug
-kind w block washer
-kind o sit corner sofa
-kind r sit round rug
+kind c sit stool
+kind 7 block flower bed
 kind Z block floor lamp
-kind m sit cat tree
-kind z block wardrobe
-kind h block shelf
-kind d block crate
+kind w block washer
 kind e sit bed
-kind p block plant
-kind Y block reading lamp
-climb w z h d
+kind W block wine rack
+kind q sit long sofa
+kind r sit round rug
+kind m sit cat tree
+kind t block small table
+climb w t
 grid Apartment_Building 10 10
-D.. D.. F.. F.. F.. F.. F.. F.. Fh. Fh.
-Dw. D.. F.. F.. F.. Fz5 Fz5 Fd. F.. F..
-C.. C.. Cf2 Cf2 Cf2 C.. C.. C.. C.. C..
-G.. G.. G.. Ge6 E.. E.. Eo3 Eo3 Er. E..
-G.. G.. Gp. Ge6 E.. Em4 E.. Eo3 E.. EZ.
-G.. G.. G.. GY. E.. Em4 E.. E.. E.. E..
-G.. G.. G.. G.. E.. E.. E.. E.. EZ. E..
-G.. GY. Gp. G.. E.. E.. E.. E.. E.. E..
-A.. A.. Ai. A.. A.. A.. A.. A.. A41 A41
-B.. B.. Bu. B.. B.. B.. B.. B.. B.. Bu.
-open Apartment_Building 2 2 S door
-open Apartment_Building 2 9 S door
-open Apartment_Building 4 1 N door
-open Apartment_Building 4 10 N door
-open Apartment_Building 8 5 S door
-open Apartment_Building 3 1 W window
-open Apartment_Building 2 1 W window
-open Apartment_Building 7 10 E window
-open Apartment_Building 8 6 S window
-open Apartment_Building 8 7 S window
-open Apartment_Building 1 3 N window
-open Apartment_Building 1 8 N window
-open Apartment_Building 1 10 E window
-open Apartment_Building 4 1 W window
-open Apartment_Building 8 1 S window
-open Apartment_Building 8 1 W window
+G.. G.. G.. G.. G.. C.. E.. E.. A.. A..
+G.. G.. G.. G.. G.. C.. Ee3 E.. A.. A..
+Gq4 Gr. G.. G.. G.. C.. Ee3 Ec. A41 A41
+Gq4 G.. G.. G.. G.. CZ. E.. Ec. A.. A..
+Gq4 G.. G.. Gm5 Gm5 C.. E.. E.. A.. Ac.
+G.. GZ. G.. G.. Gt. C.. E.. E.. B.. B72
+F.. F.. F.. F.. F.. C.. E.. E.. B72 B72
+F.. F.. F.. F.. F.. C.. E.. E.. B.. B..
+F.. F.. F.. F.. F.. CZ. D.. Dw. B.. B..
+F.. F.. F.. FW. FW. C.. D.. D.. B.. B..
+open Apartment_Building 1 5 E door closed
+open Apartment_Building 6 7 W door
+open Apartment_Building 7 5 E door closed
+open Apartment_Building 10 7 W door
+open Apartment_Building 1 8 E door closed
+open Apartment_Building 1 6 N window
+open Apartment_Building 9 8 E window
+open Apartment_Building 1 7 N window
+open Apartment_Building 3 8 E window
+open Apartment_Building 4 8 E window
+open Apartment_Building 9 1 W window
+open Apartment_Building 10 1 S window
+open Apartment_Building 10 1 W window
+open Apartment_Building 1 1 N window
+open Apartment_Building 1 1 W window
+open Apartment_Building 6 1 W window
 person A Anna f glasses
-person B Bea f glasses
-person C Cora f
-person D Dan m hat,scarf
-person E Eli m hat
-person F Faye f glasses
-person G Gina f
+person B Ben m hat
+person C Carl m
+person D Dan m hat
+person E Eli m
+person F Finn m
+person G Gus m
 person H Hugo m hat,scarf
-person I Ida f
-silent V Val m
-clue A offset H -2 *
-clue A is line col m
-clue B alonewith C I
-clue C is row 5
-clue C offset I * 1
-clue D is not beside z
-clue E is sees Z
-clue E is line row Y
-clue E is not sees r
-clue F is not sees z
-clue F is line col f
-clue G offset E 3 *
-clue G is not front window
-clue G is line col o
-clue H only beside u
-clue I only beside e
-clue * count 0 on z
-extra A is front window
-extra B is in D|G
-extra B is not sees Y
-extra C is sees p
-extra D is col 7
-extra D is in C|E
-extra F is in D|F
-extra H is line col Y
-solution A=1:8:6 B=1:7:1 C=1:5:4 D=1:3:7 E=1:6:10 F=1:1:5 G=1:9:8 H=1:10:2 I=1:4:3 V=1:2:9
+person I Ivan m glasses
+silent V Vicky f
+clue A is on q
+clue B offset G 2 -1
+clue C with G
+clue C is sees q
+clue D is not sees Z
+clue E offset H -2 -3
+clue E only beside t
+clue F is row 2
+clue G is line row m
+clue H is in A|E
+clue I offset F * -3
+clue * more C B
+extra A is not sees m
+extra B is in B|F
+extra B is not border
+extra C is line col t
+extra D is in D
+extra D is not sees w
+extra F is beside 4
+extra G is in F|G
+extra G is not sees r
+extra H is sees e
+extra I only beside Z
+solution A=1:3:1 B=1:7:2 C=1:4:5 D=1:9:8 E=1:6:4 F=1:2:9 G=1:5:3 H=1:8:7 I=1:10:6 V=1:1:10
 ''',
   '''
 case cat-huge-047
@@ -54963,78 +54910,78 @@ solution A=1:7:3 B=1:5:10 C=1:1:6 D=1:10:8 E=1:8:4 F=1:9:2 G=1:3:1 H=1:2:9 I=1:6
   '''
 case cat-huge-048
 setting rooftops
-area A Bakery
-area B Alley
-area C Back Yard
-area D Attic
-area E Roofs
-area F Balcony
-kind w block till counter
-kind p block bin
-kind r sit fence
-kind h sit long bench
-kind l block wardrobe
+area A Roofs
+area B Back Yard
+area C Balcony
+area D Alley
+area E Bakery
+area F Attic
 kind a block chimney
+kind c block skylight
+kind 7 block satellite dish
+kind 6 block aerial
 kind d block washing line
-kind b block plant
 kind g block planter
-kind f block bicycle
-climb w l
+kind p block bin
+kind k block cardboard box
+kind w block till counter
+kind i block trunk
+kind 0 block candle
+kind o sit window seat
+climb k w i
 grid Rooftops 10 10
-E.. E.. E.. E.. C.. C.. C.. C.. C.. C..
-E.. E.. E.. Ea. C.. C.. C.. C.. C.. C..
-F.. F.. E.. E.. Cr2 Cr2 Cr2 C.. C.. C..
-F.. F.. Ed5 Ed5 Ed5 E.. Ch3 Ch3 Ch3 C..
-Ff. F.. F.. E.. Eb. E.. C.. C.. D.. D..
-Fh8 Fh8 Fh8 E.. E.. E.. E.. D.. D.. B..
-F.. F.. F.. Fg6 Fg6 F.. E.. D.. Dl4 B..
-F.. A.. F.. F.. F.. F.. F.. F.. Dl4 B..
-F.. Aw1 Aw1 Fh7 Fh7 Fh7 F.. F.. Bp. B..
-F.. A.. A.. F.. F.. F.. F.. F.. B.. B..
-open Rooftops 8 2 E window
-open Rooftops 9 2 W window
-open Rooftops 10 3 E window
-open Rooftops 5 10 S window
-open Rooftops 6 8 N window
+A7. A.. A.. Ac2 A.. Aa. A.. Aa. A.. A..
+A.. Ac1 A.. Ac2 A.. A.. A.. A.. A.. A..
+A6. Ac1 A.. A.. A.. A.. A.. A.. A.. A..
+B.. A.. A.. A.. A.. A.. A.. A.. A.. A7.
+B.. B.. Bd3 B.. A.. A.. A6. Fo6 A.. F..
+B.. B.. Bd3 B.. B.. A.. A.. Fo6 Fi. F..
+B.. B.. Bd3 Dk. Cg4 Cg4 F.. Fi. F.. F..
+B.. B.. D.. D.. C.. C.. F.. F0. F.. F..
+E.. Ew5 Ew5 D.. D.. Dp. F.. F0. F.. F..
+E.. E.. D.. D.. D.. Dp. Dk. D.. D.. F..
+open Rooftops 5 8 W window
 open Rooftops 6 8 W window
-open Rooftops 4 10 S door closed
-open Rooftops 7 8 S door
-person A Adam m hat
-person B Ben m hat,glasses
+open Rooftops 9 2 N window
+open Rooftops 9 3 N window
+open Rooftops 10 1 W window
+open Rooftops 5 10 W window
+open Rooftops 9 10 E window
+open Rooftops 8 1 S door
+person A Anna f scarf
+person B Bea f glasses
 person C Carl m scarf
-person D Dana f
-person E Eva f
-person F Faye f glasses
-person G Gus m hat,glasses,scarf
+person D Dan m
+person E Eli m
+person F Finn m hat
+person G Gus m glasses,scarf
 person H Hana f
-person I Ivan m hat,glasses
+person I Ida f
 silent V Victor m
-clue A dir B 1 0
-clue A is not sees l
-clue B others scarf 1
-clue B is col 8
-clue C dir I 1 1
-clue C alonewith H I
-clue D is line row h
-clue E is in B
-clue F is line col g
-clue F is areacorner
-clue G is row 1
-clue G is not areacorner
-clue H is col 3
-clue H is sees g
-clue I is not beside f
-clue * more F C
-extra A is front door
-extra B is in A|C
-extra C is line row l
-extra D is not border
+clue A dist F 8
+clue A is in C
+clue B is on i
+clue B is line col a
+clue C is sees a
+clue D diag F
+clue E is col 5
+clue F diag G
+clue F is col 2
+clue G is line row p
+clue H notwith C
+clue H is not areacorner
+clue I others any 3
+clue * group f not border
+extra C is line row a
+extra C is not sees 6
+extra D is line row c
 extra E only beside p
-extra F is in A|E
-extra G is in C|D
-extra I is not sees a
-extra I is not sees b
-solution A=1:5:10 B=1:2:8 C=1:8:5 D=1:9:2 E=1:10:9 F=1:6:4 G=1:1:7 H=1:7:3 I=1:3:1 V=1:4:6
+extra F is in A|C
+extra G is col 7
+extra H is in B|F
+extra I is col 9
+extra I is not sees i
+solution A=1:8:6 B=1:7:8 C=1:1:10 D=1:3:3 E=1:10:5 F=1:4:2 G=1:9:7 H=1:6:4 I=1:2:9 V=1:5:1
 ''',
   '''
 case cat-huge-049
@@ -55775,84 +55722,81 @@ setting flats
 area A Courtyard
 area B Roof Terrace
 area C Stairwell
-area D Laundry
-area E Living Room
+area D Living Room
+area E Laundry
 area F Bedroom
-area G Cellar
-kind g sit long bench
-kind j sit steps
-kind w block washer
-kind o sit corner sofa
+area G Wine Cellar
+kind 7 block flower bed
+kind 4 block planter
+kind f sit long rug
+kind s sit two-seat sofa
 kind r sit round rug
-kind Z block floor lamp
-kind t block small table
+kind w block washer
 kind e sit bed
-kind y sit cat bed
-kind 9 sit log pile
-kind d block crate
-kind z block wardrobe
-climb w t d z
+kind p block plant
+kind W block wine rack
+kind g sit long bench
+kind h block shelf
+climb w h
 grid Apartment_Building 10 10
-Ag1 A.. F.. Fy. F.. F.. C.. Dw. D.. D..
-Ag1 A.. F.. F.. F.. F.. C.. E.. E.. E..
-Ag1 A.. F.. F.. F.. Fe5 C.. E.. E.. E..
-A.. A.. Fy. F.. F.. Fe5 Cj3 E.. EZ. E..
-A.. A.. G.. G.. G.. G.. Cj3 E.. Eo4 Eo4
-B.. B.. G.. G.. G.. G.. Cj3 Er. Eo4 E..
-B.. Bg2 G.. G.. Gd. G.. C.. E.. E.. E..
-B.. Bg2 Gz7 G96 G96 G96 C.. E.. E.. E..
-B.. Bg2 Gz7 G.. G.. G.. C.. Et. E.. E..
-B.. B.. G.. G.. G.. Gd. C.. E.. E.. E..
-open Apartment_Building 1 6 E door
-open Apartment_Building 7 8 W door closed
-open Apartment_Building 7 6 E door
-open Apartment_Building 1 9 S door closed
-open Apartment_Building 1 3 W door
-open Apartment_Building 10 7 S window
-open Apartment_Building 1 8 N window
-open Apartment_Building 4 10 E window
-open Apartment_Building 6 10 E window
-open Apartment_Building 10 8 S window
-open Apartment_Building 1 4 N window
-open Apartment_Building 1 6 N window
-open Apartment_Building 7 3 W window
-open Apartment_Building 9 3 W window
+F.. F.. Fp. F.. C.. E.. E.. Ew. A.. A..
+F.. F.. F.. Fe5 Cf3 D.. D.. Dr. A.. A71
+F.. F.. F.. Fe5 Cf3 D.. D.. Ds4 A71 A71
+Fp. F.. F.. F.. Cf3 D.. D.. Ds4 A.. A..
+G.. G.. G.. G.. C.. D.. D.. D.. A.. A..
+G.. G.. GW. G.. C.. D.. D.. D.. B.. B..
+G.. Gg6 G.. G.. C.. D.. D.. D.. B.. B..
+Gh. Gg6 GW. Gh. C.. D.. D.. D.. B.. B..
+G.. Gg6 G.. G.. C.. D.. Dr. D.. B.. B42
+G.. G.. G.. G.. C.. D.. D.. D.. B.. B42
+open Apartment_Building 1 4 E door closed
+open Apartment_Building 1 6 W door
+open Apartment_Building 8 6 W door closed
+open Apartment_Building 6 4 E door
+open Apartment_Building 9 8 E door closed
+open Apartment_Building 1 5 N window
+open Apartment_Building 3 8 E window
+open Apartment_Building 7 8 E window
 open Apartment_Building 10 6 S window
-person A Adam m
-person B Ben m hat,scarf
+open Apartment_Building 1 6 N window
+open Apartment_Building 1 1 N window
+open Apartment_Building 1 1 W window
+open Apartment_Building 6 1 W window
+open Apartment_Building 8 1 W window
+open Apartment_Building 10 1 S window
+person A Anna f scarf
+person B Ben m glasses,scarf
 person C Carl m
-person D Dan m hat
-person E Eli m glasses
-person F Faye f hat,scarf
-person G Gus m hat
+person D Dan m hat,scarf
+person E Eli m hat
+person F Finn m glasses
+person G Gina f
 person H Hana f
-person I Ida f glasses
-silent V Vlad m
-clue A is in B|D
-clue B is row 5
-clue B dist A 5
-clue C is line row 9
-clue C is line col t
-clue D is not beside w
-clue E alonewith A
-clue E is sees z
-clue F is in C
-clue F is not sees j
-clue G notwith I
-clue G is in F|G
-clue H is line col 9
-clue H is not beside y
-clue I dir H 1 1
-clue I is beside 9
-extra A is line row o
-extra B is line row j
-extra D is not sees e
-extra D is not sees d
-extra E is line row t
-extra G is not sees 9
-extra H is not sees g
-extra I is sees d
-solution A=1:6:1 B=1:5:5 C=1:8:8 D=1:1:10 E=1:9:2 F=1:4:7 G=1:2:3 H=1:3:4 I=1:7:6 V=1:10:9
+person I Ida f
+silent V Vanda f
+clue A offset F 3 *
+clue A is sees g
+clue B dir H -1 -1
+clue B is line row p
+clue B is not beside s
+clue C is row 6
+clue D is beside e
+clue E is beside 4
+clue F is in B|F
+clue G is sees 4
+clue G is row 8
+clue H is areacorner
+clue I is row 3
+clue I is in B|C
+clue * group glasses not border
+extra A is not sees W
+extra C is not sees g
+extra C is in D|G
+extra D is line col h
+extra E is line row 4
+extra F is line row f
+extra H is line col w
+solution A=1:5:2 B=1:4:6 C=1:6:7 D=1:1:4 E=1:9:9 F=1:2:3 G=1:8:10 H=1:10:8 I=1:3:5 V=1:7:1
 ''',
   '''
 case cat-huge-059
@@ -55946,165 +55890,168 @@ solution A=1:6:6 B=1:7:7 C=1:2:2 D=1:10:9 E=1:3:5 F=1:5:8 G=1:9:10 H=1:8:1 I=1:4
   '''
 case cat-huge-060
 setting rooftops
-area A Bakery
+area A Attic
 area B Alley
-area C Balcony
-area D Attic
-area E Roofs
-area F Back Yard
-kind w block till counter
-kind x block pastry case
-kind g block planter
-kind h sit long bench
-kind b block plant
-kind l block wardrobe
-kind k block cardboard box
-kind i block trunk
+area C Roofs
+area D Back Yard
+area E Balcony
+area F Bakery
+kind o sit window seat
+kind j block crate
 kind a block chimney
+kind c block skylight
+kind 6 block aerial
+kind 7 block satellite dish
+kind z block hedge
 kind f block bicycle
-kind p block bin
-climb w x l k i
+kind y block kitchen corner counter
+kind x block pastry case
+kind v sit basket
+kind s block small table
+kind t sit stool
+climb j y x s
 grid Rooftops 10 10
-Bg4 B.. B.. B.. B.. B.. D.. D.. F.. F..
-Bg4 D.. D.. Dl8 B.. Dk. Di. F.. F.. F..
-B.. D.. D.. Dl8 D.. D.. Dk. D.. F.. F..
-A.. D.. D.. D.. D.. D.. D.. F.. F.. Fp.
-A.. D.. D.. Di. Dl7 Dl7 C.. Fp. Ff. Ff.
-A.. A.. D.. C.. Ch6 Ch6 Ch6 F.. F.. C..
-A.. A.. D.. D.. C.. C.. C.. Ch5 C.. Cb.
-Aw1 Aw1 A.. Ax2 Cb. C.. C.. Ch5 C.. C..
-A.. A.. A.. Ax2 A.. C.. C.. Ch5 C.. E..
-A.. A.. A.. A.. Ax3 Ax3 C.. C.. Ea. E..
-open Rooftops 6 1 W window
+D.. D.. D.. D.. C7. C.. E.. E.. E.. Ef.
+D.. D.. D.. D.. C.. Ca. C.. C.. C.. C..
+D.. D.. Dz3 Dz3 C.. C.. C.. Ca. C.. C..
+D.. Dz4 C.. C.. Cc2 C.. C.. C.. C.. C..
+Dz4 Dz4 C.. C6. Cc2 C.. C.. C.. C.. C..
+A.. A.. A.. C.. C.. C6. F.. F.. F.. F..
+Ao1 A.. A.. Bj. F.. F.. Fx6 Fx6 F.. F..
+Ao1 A.. B.. B.. F.. F.. F.. F.. F.. Fy5
+A.. Fv. F.. F.. F.. F.. F.. Fv. Fy5 Fy5
+Aj. Ft. Fs. F.. F.. F.. F.. F.. F.. F..
 open Rooftops 7 1 W window
-open Rooftops 10 4 S window
-open Rooftops 1 7 N window
-open Rooftops 2 6 W window
-open Rooftops 4 7 S window
-open Rooftops 1 3 S door
-open Rooftops 4 1 N door
-open Rooftops 4 1 E door
-person A Anna f glasses
-person B Bea f hat,scarf
-person C Carl m glasses,scarf
+open Rooftops 8 1 W window
+open Rooftops 6 2 N window
+open Rooftops 6 3 N window
+open Rooftops 7 5 W window
+open Rooftops 9 3 N window
+open Rooftops 10 6 S window
+open Rooftops 8 4 S door
+open Rooftops 10 1 E door closed
+person A Adam m
+person B Bea f glasses,scarf
+person C Carl m
 person D Dan m
 person E Eli m glasses
-person F Faye f
-person G Gina f
-person H Hugo m hat,scarf
-person I Ida f glasses
-silent V Victor m
-clue A is beside h
-clue B is line col p
-clue C dir F -1 1
-clue C is sees k
-clue D is line row w
-clue E only on i
-clue F is beside l
-clue G is sees p
-clue G others f 0
-clue H is on h
-clue H is line row b
-clue I is sees g
-extra A is not sees b
-extra A is line col h
-extra B is not sees p
-extra B is areacorner
-extra C is line row i
-extra D is beside b
-extra F is not sees k
-extra F is not sees i
-extra G is beside p
-extra I is front window
-solution A=1:9:7 B=1:10:10 C=1:2:5 D=1:8:6 E=1:5:4 F=1:3:3 G=1:4:9 H=1:7:8 I=1:6:1 V=1:1:2
+person F Faye f scarf
+person G Gus m hat,scarf
+person H Hana f scarf
+person I Ivan m
+silent V Vera f
+clue A is sees j
+clue B is corner
+clue C others f 2
+clue C is line col a
+clue D is col 10
+clue E is line col 7
+clue E notwith I
+clue F is line row o
+clue G is areacorner
+clue G is not sees 6
+clue H dist F 5
+clue H is sees t
+clue I is line row a
+extra A is not sees s
+extra A is in A|F
+extra B is line col z
+extra C is not sees f
+extra D is in C|E
+extra D is not sees a
+extra E is not sees v
+extra F is not sees o
+extra F is row 8
+extra G is in C|D
+extra I is not sees c
+extra I is in C
+solution A=1:7:7 B=1:1:1 C=1:6:8 D=1:5:10 E=1:10:5 F=1:8:6 G=1:4:3 H=1:9:2 I=1:3:9 V=1:2:4
 ''',
   '''
 case cat-huge-061
 setting home_cat
 area A Garden
 area B Hall
-area C Garage
-area D Bedroom
-area E Living Room
-area F Bathroom
-area G Kitchen
-kind e sit tree
+area C Bathroom
+area D Garage
+area E Kitchen
+area F Living Room
+area G Bedroom
+kind h block hedge
 kind m sit picnic blanket
-kind i sit long bench
+kind w block wardrobe
+kind z block bathtub
+kind p block plant
 kind a sit car
-kind b sit bed
-kind 3 sit cat bed
-kind Y block reading lamp
+kind n block kitchen corner counter
+kind s block shelf
 kind d sit two-seat sofa
 kind r sit round rug
+kind Z block floor lamp
+kind b sit bed
 kind c sit stool
-kind o block bookcase
-kind z block bathtub
-kind k block kitchen worktop
-kind x block food bowl
-climb o k
+climb w n s
 grid Home 10 10
-Am1 Am1 C.. C.. B.. E.. Ed6 Ed6 Er. E..
-A.. A.. C.. C.. B.. E.. E.. E.. E.. E..
-A.. A.. Ca4 Ca4 B.. E.. E.. E.. E.. E..
-A.. A.. F.. F.. Bi3 E.. Eo7 Eo7 E.. E..
-A.. A.. F.. F.. Bi3 Ec. E.. Ec. E.. E..
-A.. Ae. F.. F.. Bi3 DY. D.. D.. D3. D..
-A.. A.. F.. Fz8 B.. D.. D.. D3. D.. Db5
-Am2 A.. F.. Fz8 B.. D.. D.. D.. D.. Db5
-Am2 A.. G.. Gk9 Gk9 G.. G.. G.. G.. G..
-A.. Ae. G.. G.. G.. G.. Gx. G.. Gx. G..
-open Home 1 4 E door closed
-open Home 1 6 W door
-open Home 8 6 W door
-open Home 9 8 N door closed
-open Home 8 3 S door
-open Home 8 3 W door closed
-open Home 1 5 N window
-open Home 1 3 N window
-open Home 1 4 N window
-open Home 8 10 E window
-open Home 1 7 N window
+G.. G.. G.. Gba Gba G.. G.. D.. D.. Da6
+G.. Gc. G.. Gc. G.. G.. G.. D.. D.. Da6
+B.. B.. B.. B.. B.. Bw4 Bw4 B.. B.. B..
+C.. C.. E.. E.. E.. Fd8 Fr. F.. F.. F..
+C.. C.. E.. E.. Es. Fd8 F.. F.. Fr. Fd9
+C.. Cz5 E.. E.. En7 F.. F.. F.. F.. Fd9
+C.. Cz5 E.. En7 En7 F.. F.. F.. F.. F..
+C.. Cp. Es. E.. E.. F.. F.. F.. F.. FZ.
+Am3 A.. A.. A.. A.. A.. A.. A.. A.. A..
+Am3 A.. Ah2 Ah2 A.. A.. A.. A.. Ah1 Ah1
+open Home 2 3 S door
+open Home 2 9 S door
+open Home 4 1 N door closed
+open Home 4 3 N door
+open Home 4 9 N door
+open Home 8 7 S door closed
+open Home 3 10 E window
+open Home 7 1 W window
+open Home 8 1 S window
+open Home 1 8 N window
 open Home 1 10 N window
-open Home 2 10 E window
-open Home 4 3 W window
-open Home 7 3 W window
-open Home 9 10 E window
-open Home 10 5 S window
-open Home 10 10 S window
-person A Adam m
-person B Bea f scarf
-person C Cora f
-person D Dan m hat,glasses
-person E Eli m scarf
-person F Faye f hat,glasses,scarf
-person G Gina f
-person H Hana f scarf
-person I Ivan m hat,glasses
-silent V Val m
-clue A is front window
-clue B is line col c
-clue B is row 2
-clue C offset F -1 *
-clue C is line col a
-clue D is line col d
-clue D is not sees d
-clue E only beside e
-clue F is beside k
-clue G is col 8
-clue H is line col x
-clue H is row 8
-clue I is sees e
-clue I is areacorner
-extra A is in F|G
-extra A is in E|F
-extra C is not border
-extra D is in C|E
-extra E is line row i
-extra F is row 10
-extra G is beside o
-extra I is col 2
-solution A=1:4:3 B=1:2:6 C=1:9:4 D=1:5:7 E=1:6:1 F=1:10:5 G=1:3:8 H=1:8:9 I=1:1:2 V=1:7:10
+open Home 8 4 S window
+open Home 6 10 E window
+open Home 7 10 E window
+open Home 8 9 S window
+open Home 1 1 W window
+open Home 1 3 N window
+open Home 1 6 N window
+person A Anna f hat
+person B Bea f
+person C Carl m hat
+person D Dan m hat,scarf
+person E Eva f hat,glasses
+person F Finn m hat,scarf
+person G Gus m glasses
+person H Hugo m hat
+person I Ida f glasses,scarf
+silent V Vlad m
+clue A alonewith F
+clue A only on m
+clue B is col 7
+clue C is line row z
+clue C is col 4
+clue D offset B -3 *
+clue D is front door
+clue E is on c
+clue F dir A -1 0
+clue G is sees w
+clue G is line col a
+clue H is beside r
+clue I dir G -1 -1
+clue I is not front window
+extra B is line row n
+extra D is not sees w
+extra F is in A|E
+extra F is in A|F
+extra H is sees d
+extra H is line row r
+extra I is not sees m
+solution A=1:10:1 B=1:7:7 C=1:6:4 D=1:4:9 E=1:2:2 F=1:9:6 G=1:3:10 H=1:5:8 I=1:1:5 V=1:8:3
 ''',
   '''
 case cat-huge-062
@@ -56759,87 +56706,93 @@ setting flats
 area A Roof Terrace
 area B Courtyard
 area C Stairwell
-area D Cellar
-area E Bedroom
-area F Living Room
-area G Laundry
-kind u sit sunbed
-kind b block bicycle
-kind g sit long bench
-kind 8 block ladder
-kind l sit barrel
-kind h block shelf
-kind X block candle
+area D Bedroom
+area E Wine Cellar
+area F Laundry
+area G Living Room
+kind 4 block planter
+kind c sit stool
+kind n sit garden bench
+kind j sit steps
 kind e sit bed
+kind z block wardrobe
 kind y sit cat bed
-kind Y block reading lamp
+kind W block wine rack
+kind g sit long bench
+kind l sit barrel
+kind w block washer
 kind o sit corner sofa
 kind r sit round rug
 kind k block scratching post
-kind w block washer
-climb h w
+kind t block small table
+kind f sit long rug
+climb z w t
 grid Apartment_Building 11 11
-A.. A.. A.. A.. A.. Au. A.. A.. A.. Au. A..
-B.. B.. B.. B.. B.. Bb. B.. B.. Bb. B.. B..
-F.. F.. F.. Fk. F.. F.. E.. E.. E.. E.. E..
-F.. F.. F.. F.. F.. F.. Ee3 E.. E.. E.. E..
-F.. F.. Fr. Fk. Fo4 F.. Ee3 E.. E.. E.. EY.
-F.. F.. F.. Fo4 Fo4 F.. E.. Ey. E.. E.. E..
-F.. F.. F.. Fr. F.. F.. E.. E.. Ey. E.. E..
-C.. C.. Cb. C.. C.. C.. C.. Cg1 Cg1 Cg1 C..
-D.. D.. D.. Dh. D.. DX. D.. Dl. Dl. D.. G..
-D.. D.. D.. D.. D.. D.. D.. D.. D.. D.. Gw.
-D82 D82 D82 D.. D.. DX. D.. D.. D.. D.. G..
-open Apartment_Building 7 1 S door
-open Apartment_Building 7 7 S door closed
-open Apartment_Building 9 7 N door
-open Apartment_Building 9 11 N door closed
-open Apartment_Building 3 1 N door
-open Apartment_Building 8 11 E window
-open Apartment_Building 11 1 W window
-open Apartment_Building 11 4 S window
-open Apartment_Building 11 6 S window
-open Apartment_Building 3 8 N window
-open Apartment_Building 3 9 N window
-open Apartment_Building 5 11 E window
-open Apartment_Building 3 3 N window
-open Apartment_Building 3 5 N window
-open Apartment_Building 7 1 W window
-open Apartment_Building 10 11 E window
-person A Adam m hat
-person B Ben m
-person C Carl m glasses
-person D Dan m
-person E Eva f
-person F Faye f hat
+G.. G.. G.. G.. G.. Gt. G.. F.. D.. D.. D..
+G.. G.. G.. Gf7 G.. G.. G.. F.. D.. Dy. D..
+G.. G.. G.. Gf7 G.. G.. G.. F.. D.. Dz4 De3
+Go6 Go6 G.. Gf7 G.. Gk. G.. Fw. D.. Dz4 De3
+Go6 Gr. G.. G.. G.. G.. G.. F.. D.. D.. D..
+C.. C.. C.. C.. Cj2 Cj2 Cj2 C.. D.. D.. D..
+E.. E.. EW. E.. E.. E.. E.. Eg5 D.. D.. D..
+E.. E.. E.. E.. E.. El. E.. Eg5 D.. Dy. D..
+E.. E.. EW. E.. E.. E.. E.. Eg5 D.. D.. D..
+Ac. A.. A41 A41 A.. Ac. A.. A.. A.. A.. A..
+B.. B.. B.. B.. B.. B.. Bn. Bn. B.. B.. B..
+open Apartment_Building 5 4 S door
+open Apartment_Building 5 8 S door closed
+open Apartment_Building 6 9 W door closed
+open Apartment_Building 7 4 N door closed
+open Apartment_Building 9 10 S door
+open Apartment_Building 6 1 W window
+open Apartment_Building 1 11 N window
+open Apartment_Building 3 11 E window
+open Apartment_Building 6 11 E window
+open Apartment_Building 9 1 W window
+open Apartment_Building 9 3 S window
+open Apartment_Building 9 5 S window
+open Apartment_Building 1 8 N window
+open Apartment_Building 1 1 N window
+open Apartment_Building 1 6 N window
+open Apartment_Building 3 1 W window
+person A Adam m hat,scarf
+person B Bea f hat,glasses,scarf
+person C Carl m hat
+person D Dan m glasses
+person E Eva f hat
+person F Finn m scarf
 person G Gus m scarf
-person H Hugo m hat,scarf
-person I Ida f
-person J Jade f hat
-silent V Vera f
-clue A only on r
-clue B is col 2
-clue C is not sees y
-clue D is sees X
-clue E is in B|D
-clue F is beside u
-clue G offset A * 3
-clue G is line row Y
-clue H is beside h
-clue I offset E 2 3
-clue J is col 5
-extra B is line row b
-extra C is not sees r
-extra C is not sees e
-extra D is line col u
-extra E is in A|B
-extra G is in D|E
-extra H is row 9
-extra I is sees e
-extra I is not sees b
-extra J is in D|F
-extra J is in C|D
-solution A=1:7:4 B=1:8:2 C=1:3:10 D=1:10:6 E=1:2:8 F=1:1:9 G=1:5:7 H=1:9:3 I=1:4:11 J=1:11:5 V=1:6:1
+person H Hana f
+person I Ida f hat,glasses
+person J Jade f hat,scarf
+silent V Val m
+clue A is front door
+clue B is sees l
+clue C offset E 3 1
+clue D is sees z
+clue D is row 4
+clue E with B
+clue F dir H 0 -1
+clue G is sees f
+clue H is areacorner
+clue I dist C 9
+clue J is line col W
+clue J alonewith F I
+clue * count 1 on c
+clue * group hat not border
+extra A is in F|G
+extra B is line col o
+extra C is not sees y
+extra C is line row 4
+extra E is in D|E
+extra E is not sees l
+extra F is sees t
+extra G is line col f
+extra G is not sees t
+extra H is in B
+extra I is line row f
+extra J is in A|G
+solution A=1:5:8 B=1:8:2 C=1:10:6 D=1:4:9 E=1:7:5 F=1:1:1 G=1:6:4 H=1:11:11 I=1:2:7 J=1:3:3 V=1:9:10
 ''',
   '''
 case cat-huge-071
@@ -56939,175 +56892,179 @@ solution A=1:11:9 B=1:6:7 C=1:1:10 D=1:2:4 E=1:8:11 F=1:5:3 G=1:7:5 H=1:4:1 I=1:
   '''
 case cat-huge-072
 setting rooftops
-area A Balcony
-area B Attic
+area A Alley
+area B Balcony
 area C Back Yard
-area D Alley
-area E Bakery
-area F Roofs
-kind e sit steps
-kind g block planter
-kind b block plant
+area D Bakery
+area E Roofs
+area F Attic
+kind k block cardboard box
 kind h sit long bench
-kind j block crate
-kind z block hedge
-kind f block bicycle
-kind w block till counter
-kind u block bread rack
+kind e sit steps
+kind b block plant
+kind p block bin
+kind y block kitchen corner counter
+kind s block small table
+kind t sit stool
 kind a block chimney
-kind d block washing line
-climb j w
+kind 6 block aerial
+kind m block bookcase
+kind j block crate
+kind 0 block candle
+kind l block wardrobe
+climb k y s m j l
 grid Rooftops 11 11
-E.. E.. E.. E.. Bj. Bj. B.. D.. D.. D.. Dj.
-E.. E.. E.. E.. E.. B.. B.. De5 De5 De5 D..
-C.. E.. Ew6 Ew6 E.. B.. B.. D.. D.. D.. D..
-C.. C.. E.. Eu. A.. A.. A.. A.. A.. Ag2 D..
-Cf. C.. C.. C.. C.. A.. A.. A.. A.. Ag2 A..
-Cf. C.. Cz4 C.. C.. F.. F.. A.. Ab. Ab. A..
-Cj. C.. Cz4 C.. F.. F.. F.. F.. Ah3 A.. A..
-C.. F.. F.. F.. F.. Fd7 F.. A.. Ah3 Ae1 A..
-C.. F.. Fe8 Fe8 Fe8 Fd7 F.. A.. Ah3 Ae1 A..
-F.. F.. F.. F.. F.. Fd7 F.. F.. A.. Ae1 A..
-F.. Fb. F.. F.. Fa. Fb. F.. F.. Fa. A.. A..
-open Rooftops 1 6 N window
-open Rooftops 1 7 E window
-open Rooftops 1 1 W window
-open Rooftops 1 2 N window
-open Rooftops 1 4 N window
-person A Adam m scarf
-person B Ben m scarf
-person C Cora f hat,glasses
-person D Dana f hat,scarf
-person E Eva f
-person F Finn m glasses
-person G Gus m hat,scarf
-person H Hugo m glasses,scarf
-person I Ivan m glasses
-person J Jack m hat,glasses,scarf
-silent V Vlad m
-clue A is col 3
-clue A is not beside w
-clue B dist C 11
-clue B is on e
-clue C only on j
-clue D dist G 5
-clue D is in E
-clue E offset A * -1
-clue E with H
-clue F is in D|E
-clue G notwith H
-clue H dir J 1 1
-clue I is beside h
-clue J is row 1
-clue * more E D
-extra A is not sees z
-extra B is not sees d
-extra C is in B|C
-extra D only beside w
-extra E is not sees w
-extra F is sees j
-extra G is col 6
-extra G is in A|F
-extra H is sees a
-extra H is line row b
-extra I only beside e
-extra J is beside j
-extra J is line row j
-solution A=1:3:3 B=1:9:10 C=1:7:1 D=1:2:4 E=1:8:2 F=1:4:11 G=1:5:6 H=1:11:8 I=1:10:9 J=1:1:7 V=1:6:5
+C.. C.. C.. C.. A.. Ak. F.. F.. F.. F.. Fl7
+C.. C.. C.. C.. Fm5 Fm5 F.. F.. F.. F.. Fl7
+C.. Ch3 F.. F.. F.. Fj. E.. Ea. E.. E.. E..
+C.. Ch3 F.. F.. F0. E.. E6. E.. E.. E.. E..
+Cp. Ch3 Fm6 Fm6 F.. E.. E.. E.. Ea. D.. E6.
+C.. C.. F.. F.. F.. F0. E.. E.. D.. D.. D..
+B.. B.. F.. F.. F.. Fj. F.. F.. D.. D.. D..
+B.. B.. B.. B.. B.. F.. F.. D.. D.. D.. D..
+Bb. B.. B.. Bb. B.. D.. Dy4 D.. D.. Ds. D..
+Be2 Be2 Be2 B.. B.. Dy4 Dy4 Dt. Ds. Dt. D..
+Bh1 Bh1 Bh1 B.. B.. B.. B.. D.. D.. D.. D..
+open Rooftops 5 10 W window
+open Rooftops 9 11 E window
+open Rooftops 10 11 E window
+open Rooftops 2 5 N window
+open Rooftops 2 6 N window
+open Rooftops 5 5 E window
+open Rooftops 2 4 E door
+open Rooftops 6 11 N door closed
+open Rooftops 8 3 N door closed
+person A Anna f glasses
+person B Bea f scarf
+person C Cora f glasses
+person D Dan m hat
+person E Eva f glasses
+person F Faye f scarf
+person G Gus m hat
+person H Hugo m scarf
+person I Ida f hat,glasses
+person J Jade f
+silent V Val m
+clue A is not front window
+clue A with B
+clue B is col 7
+clue B is not areacorner
+clue C dist A 8
+clue C with J
+clue D is line col h
+clue D is sees e
+clue E is not sees m
+clue E alone
+clue F dir C 1 -1
+clue F is beside y
+clue G dir J 0 1
+clue H only on j
+clue I is col 3
+clue J dir B -1 1
+clue J is sees a
+extra A is in F
+extra B is line col y
+extra C is not sees 6
+extra D is col 2
+extra E is not sees b
+extra F is line col a
+extra G is in E|F
+extra G is sees m
+extra I is line row 0
+extra J is line row h
+solution A=1:6:4 B=1:7:7 C=1:9:9 D=1:8:2 E=1:1:1 F=1:10:8 G=1:2:11 H=1:3:6 I=1:4:3 J=1:5:10 V=1:11:5
 ''',
   '''
 case cat-huge-073
 setting home_cat
 area A Garden
 area B Hall
-area C Bedroom
-area D Kitchen
-area E Garage
-area F Living Room
-area G Bathroom
-kind 2 block flower bed
-kind i sit long bench
-kind b sit bed
-kind 3 sit cat bed
-kind Y block reading lamp
-kind n block kitchen corner counter
-kind s block shelf
-kind a sit car
-kind g sit long sofa
-kind r sit round rug
-kind Z block floor lamp
-kind t block small table
+area C Living Room
+area D Bedroom
+area E Kitchen
+area F Bathroom
+area G Garage
+kind h block hedge
 kind c sit stool
-kind z block bathtub
+kind r sit round rug
 kind p block plant
-climb n s t
+kind g sit long sofa
+kind 4 block scratching post
+kind u sit long rug
+kind b sit bed
+kind o block bookcase
+kind 3 sit cat bed
+kind n block kitchen corner counter
+kind l block long table
+kind s block shelf
+kind z block bathtub
+kind a sit car
+climb o n l s
 grid Home 11 11
-A.. A.. F.. F.. F.. F.. F.. F.. B.. D.. D..
-A.. A.. F.. F.. F.. F.. F.. Fg7 B.. D.. Ds.
-A22 A22 F.. F.. F.. F.. FZ. Fg7 Bi3 D.. D..
-A22 A.. F.. F.. F.. F.. Fr. Fg7 Bi3 D.. Dn5
-A.. A21 F.. F.. F.. F.. Fc. Ft. Bi3 Dn5 Dn5
-A21 A21 E.. E.. E.. Ea6 Ea6 E.. B.. D.. D..
-A.. A.. C.. C.. C.. C.. C.. C.. B.. G.. Gp.
-A.. A.. C3. C.. C.. C.. C.. CY. B.. G.. Gz8
-A.. A.. C.. C.. C.. CY. C.. Cb4 B.. G.. Gz8
-A.. A.. C.. C.. C.. C.. C.. Cb4 B.. G.. G..
-A.. A.. C3. C.. C.. C.. C.. C.. B.. G.. G..
-open Home 1 8 E door
-open Home 1 10 W door closed
-open Home 6 8 E door
-open Home 7 8 E door closed
-open Home 8 10 W door closed
-open Home 4 3 W door
-open Home 11 9 S window
-open Home 9 3 W window
-open Home 10 3 W window
-open Home 11 7 S window
-open Home 1 10 N window
+F.. Fz9 D.. D.. D.. D.. Es. E.. E.. E.. Es.
+F.. Fz9 Db5 Do6 Do6 D.. E.. Ec. El8 El8 E..
+F.. F.. Db5 D.. D.. D.. E.. En7 E.. E.. E..
+F.. F.. D.. D.. D.. D.. En7 En7 E.. E.. E..
+F.. F.. D.. D.. D.. D3. E.. E.. E.. E.. E..
+B.. B.. B.. B.. Br. B.. B.. B.. Bp. B.. Br.
+Gaa G.. C.. C.. C.. C.. C.. C.. Cg3 Cg3 Cg3
+Gaa G.. C.. C.. C4. C.. C.. C.. C.. C.. Cr.
+G.. G.. C.. Cu4 Cu4 Cu4 C.. C.. C.. C.. C..
+A.. A.. A.. A.. A.. A.. A.. Ac. A.. A.. Ah2
+A.. A.. A.. A.. A.. Ah1 Ah1 A.. A.. Ah2 Ah2
+open Home 5 2 S door
+open Home 5 3 S door closed
+open Home 5 8 S door closed
+open Home 7 2 N door
+open Home 7 8 N door
+open Home 9 9 S door closed
 open Home 6 11 E window
-open Home 6 3 W window
-open Home 1 4 N window
+open Home 7 11 E window
+open Home 9 6 S window
+open Home 9 11 E window
 open Home 1 5 N window
-open Home 1 7 N window
-open Home 10 11 E window
-open Home 11 11 E window
-person A Anna f glasses
-person B Bea f glasses
-person C Cora f
+open Home 1 8 N window
+open Home 1 11 N window
+open Home 2 11 E window
+open Home 1 2 N window
+open Home 4 1 W window
+open Home 8 1 W window
+open Home 9 2 S window
+person A Anna f hat
+person B Bea f hat,scarf
+person C Carl m
 person D Dana f
-person E Eva f scarf
-person F Faye f
+person E Eva f
+person F Finn m
 person G Gina f hat
-person H Hugo m hat
-person I Ida f hat
-person J Jade f hat
-silent V Viola f
-clue A is in B|E
-clue B is line col Z
-clue C is line col 3
-clue C is sees Y
-clue D dir A 1 0
-clue D is border
-clue E is col 11
-clue E is line row 3
-clue F is beside 3
-clue G others any 1
-clue G is row 2
-clue G is line col a
-clue H is line row g
-clue H is not sees 2
-clue I only on n
-clue J is front door
-clue * count 1 on a
-clue * group glasses not border
-extra A is line row n
-extra B is sees 2
-extra D is in A|F
-extra F is line row z
-extra H is in C|F
-extra I is line row c
-extra J is line col Y
-solution A=1:4:9 B=1:6:7 C=1:9:3 D=1:10:1 E=1:11:11 F=1:8:4 G=1:2:6 H=1:3:5 I=1:5:10 J=1:7:8 V=1:1:2
+person H Hugo m hat,glasses,scarf
+person I Ivan m hat
+person J Jack m
+silent V Victor m
+clue A is beside c
+clue B is beside g
+clue C is sees l
+clue D only beside u
+clue E is col 4
+clue F is line col 3
+clue G is on r
+clue H is front window
+clue I offset F 3 2
+clue I offset E 1 *
+clue J is line col n
+extra A is in E|G
+extra A is not sees s
+extra B is not sees r
+extra C is col 10
+extra C is not sees n
+extra D is row 9
+extra E is in D|E
+extra F is in B|D
+extra G is not sees g
+extra H is in A
+extra I is in E
+extra J is line row g
+solution A=1:2:9 B=1:8:11 C=1:5:10 D=1:9:3 E=1:3:4 F=1:1:6 G=1:6:5 H=1:10:2 I=1:4:8 J=1:7:7 V=1:11:1
 ''',
   '''
 case cat-huge-074
@@ -57807,266 +57764,264 @@ setting flats
 area A Courtyard
 area B Roof Terrace
 area C Stairwell
-area D Cellar
-area E Laundry
-area F Bedroom
-area G Living Room
-kind 6 block hedge
+area D Laundry
+area E Wine Cellar
+area F Living Room
+area G Bedroom
 kind g sit long bench
-kind b block bicycle
-kind z block wardrobe
-kind l sit barrel
-kind d block crate
-kind h block shelf
+kind 4 block planter
+kind f sit long rug
 kind w block washer
-kind e sit bed
-kind Y block reading lamp
-kind p block plant
-kind s sit two-seat sofa
+kind W block wine rack
+kind o sit corner sofa
 kind r sit round rug
-kind Z block floor lamp
 kind k block scratching post
-climb z d h w
+kind e sit bed
+kind c sit stool
+kind z block wardrobe
+kind v block bookcase
+climb w z v
 grid Apartment_Building 11 11
-A.. A61 G.. Gr. Gs5 Gs5 G.. G.. G.. G.. G..
-A61 A61 G.. G.. Gr. G.. G.. Gk. G.. G.. G..
-A.. A.. GZ. G.. G.. G.. G.. GZ. G.. G.. G..
-A.. A.. G.. G.. G.. G.. G.. G.. G.. G.. Gk.
-A.. A.. F.. F.. F.. C.. Dd. Dd. Dh. D.. D..
-A.. B.. F.. F.. Fe4 C.. Dh. D.. D.. D.. D..
-B.. B.. F.. Fp. Fe4 C.. D.. D.. D.. D.. D..
-B.. B.. F.. F.. F.. C.. D.. D.. D.. Dl. D..
-Bg2 B.. F.. F.. F.. Cb. D.. Dz3 Dz3 D.. D..
-Bg2 B.. F.. Fp. F.. C.. D.. D.. D.. D.. D..
-Bg2 B.. FY. FY. F.. Cb. E.. E.. E.. Ew. E..
-open Apartment_Building 4 6 S door
-open Apartment_Building 10 5 E door closed
-open Apartment_Building 10 7 W door closed
-open Apartment_Building 11 11 N door
-open Apartment_Building 8 3 W door
-open Apartment_Building 11 6 S window
-open Apartment_Building 5 11 E window
-open Apartment_Building 9 11 E window
-open Apartment_Building 11 8 S window
-open Apartment_Building 11 11 S window
-open Apartment_Building 5 3 W window
-open Apartment_Building 10 3 W window
-open Apartment_Building 11 3 W window
-open Apartment_Building 1 4 N window
-open Apartment_Building 1 10 N window
-open Apartment_Building 3 3 W window
-person A Anna f
-person B Ben m
-person C Carl m hat
-person D Dana f scarf
-person E Eva f hat,glasses
-person F Faye f hat,scarf
-person G Gus m hat
-person H Hana f glasses
-person I Ivan m
-person J Jack m glasses
-silent V Victor m
-clue A dist F 9
-clue A with C
-clue B is sees Z
-clue B is front window
-clue C only beside p
-clue D offset H * -1
-clue D dist E 13
-clue E is not front door
-clue F is on s
-clue G is sees b
-clue G is in B|G
-clue H is not beside z
-clue I is not sees d
-clue J is beside z
-clue J is line row b
-extra A is not sees w
-extra C is col 4
-extra D is not sees e
-extra E is line row r
-extra E is in D|G
-extra G is not sees Z
-extra H is in D|E
-extra I is not sees 6
-extra I is not sees k
-solution A=1:8:3 B=1:3:2 C=1:6:4 D=1:11:7 E=1:2:11 F=1:1:5 G=1:4:6 H=1:7:8 I=1:10:9 J=1:9:10 V=1:5:1
+A.. Ag1 Ag1 Ag1 A.. A.. A.. A.. A.. A.. A..
+B.. B.. B.. B.. B42 B42 B.. B.. B.. B.. B..
+G.. G.. G.. G.. Ge6 F.. F.. F.. F.. F.. F..
+G.. G.. G.. G.. Ge6 F.. F.. F.. F.. F.. Fk.
+G.. G.. Gz7 G.. G.. F.. F.. F.. F.. F.. F..
+G.. G.. Gz7 Gc. G.. F.. F.. F.. Fo5 Fo5 F..
+G.. G.. G.. Gc. G.. F.. F.. F.. F.. Fo5 Fr.
+G.. G.. G.. Gv8 Gv8 F.. Fk. Fr. F.. F.. F..
+C.. C.. C.. C.. C.. C.. C.. C.. Cf3 Cf3 Cf3
+D.. D.. E.. E.. E.. E.. E.. E.. EW. E.. EW.
+Dw. D.. E.. E.. E.. E.. Eg4 Eg4 Eg4 E.. E..
+open Apartment_Building 8 2 S door closed
+open Apartment_Building 8 6 S door
+open Apartment_Building 10 1 N door closed
+open Apartment_Building 10 4 N door closed
+open Apartment_Building 3 9 N door
+open Apartment_Building 9 1 W window
+open Apartment_Building 11 2 S window
+open Apartment_Building 11 4 S window
+open Apartment_Building 11 7 S window
+open Apartment_Building 11 11 E window
+open Apartment_Building 3 6 N window
+open Apartment_Building 3 7 N window
+open Apartment_Building 3 10 N window
+open Apartment_Building 3 1 W window
+open Apartment_Building 4 1 W window
+open Apartment_Building 7 1 W window
+person A Adam m glasses
+person B Bea f
+person C Cora f
+person D Dan m glasses,scarf
+person E Eli m glasses
+person F Faye f hat
+person G Gina f glasses
+person H Hugo m hat
+person I Ida f glasses
+person J Jade f hat
+silent V Viola f
+clue A is beside z
+clue B dist I 5
+clue B is beside 4
+clue C is front window
+clue D is col 9
+clue E offset J * -3
+clue E only beside c
+clue F is row 7
+clue G is beside o
+clue H with G
+clue I is line col r
+clue J notwith D
+clue * group glasses not border
+extra A is not sees c
+extra A is not sees e
+extra C is in E|F
+extra C is in E|G
+extra D is in C|E
+extra E is line row o
+extra F is not sees z
+extra F is not sees k
+extra G is sees r
+extra G is line col f
+extra H is line row e
+extra H is not border
+extra I is col 8
+extra I is not sees g
+extra J is in A
+solution A=1:5:2 B=1:2:4 C=1:11:11 D=1:9:9 E=1:6:3 F=1:7:1 G=1:8:10 H=1:4:7 I=1:3:8 J=1:1:6 V=1:10:5
 ''',
   '''
 case cat-huge-083
 setting catcafe
 area A Garden
 area B Hall
-area C Reading Nook
-area D Play Room
-area E Kitchen
-area F Nap Room
+area C Kitchen
+area D Nap Room
+area E Play Room
+area F Reading Nook
 area G Cafe Room
-kind 3 block flower bed
-kind 2 sit fence
+kind 1 block hedge
+kind y sit long bench
 kind z sit garden bench
-kind m sit long rug
-kind r block bookshelf
-kind 5 block floor lamp
-kind k sit cat tree
-kind i block cardboard box
+kind w block plant
+kind x block clothes rack
 kind v block kitchen worktop
-kind j sit cat bed
-kind q sit long sofa
-kind o sit armchair
-kind d block till counter
-kind f block long table
+kind b block small table
 kind a sit stool
-kind c block food bowl
-climb r i v d f
+kind j sit cat bed
+kind n sit round rug
+kind k sit cat tree
+kind h block scratching post
+kind r block bookshelf
+kind m sit long rug
+kind d block till counter
+climb v b r d
 grid Cat_Cafe 11 11
-D.. Dk4 D.. D.. D.. D.. E.. E.. E.. Ev5 Ev5
-D.. Dk4 Di. D.. D.. D.. E.. E.. E.. E.. E..
-B.. B.. B.. B.. B.. B.. B.. B.. Bm3 Bm3 Bm3
-G.. G.. Gd7 Gd7 Gf8 C.. C.. C.. F.. F.. F..
-Gc. G.. Gc. Ga. Gf8 C.. C.. C.. Fq6 F.. F..
-G.. G.. G.. G.. G.. Cr. Cr. C.. Fq6 F.. F..
-G.. G.. G.. G.. G.. C.. C5. C.. Fq6 Fo. F..
-G.. G.. G.. G.. G.. C.. C.. C.. F.. Fj. F..
-G.. G.. G.. G.. G.. C.. C.. C5. Fj. F.. F..
-A.. A.. A.. A.. Az. A.. A31 A.. A.. A.. A..
-A.. A.. A22 A22 A22 Az. A31 A31 A.. A.. A..
-open Cat_Cafe 2 4 S door
-open Cat_Cafe 2 7 S door
-open Cat_Cafe 4 2 N door
-open Cat_Cafe 4 8 N door closed
-open Cat_Cafe 4 9 W door closed
-open Cat_Cafe 9 1 S door
-open Cat_Cafe 3 1 W window
-open Cat_Cafe 9 7 S window
-open Cat_Cafe 1 1 W window
-open Cat_Cafe 1 2 N window
-open Cat_Cafe 1 9 N window
-open Cat_Cafe 1 10 N window
-open Cat_Cafe 5 11 E window
-open Cat_Cafe 8 11 E window
-open Cat_Cafe 9 11 E window
-open Cat_Cafe 4 1 W window
+G.. G.. G.. G.. G.. B.. E.. E.. E.. A.. A..
+G.. G.. G.. G.. G.. B.. E.. E.. E.. Ay2 Aw.
+G.. G.. G.. G.. G.. B.. Ek5 Eh. E.. Ay2 A..
+Ga. G.. Gd7 Gd7 G.. B.. Ek5 E.. E.. Ay2 A..
+Gb. G.. Gb. Ga. G.. B.. Eh. E.. E.. A.. A..
+C.. Ca. Cv4 Cv4 C.. B.. Ej. E.. E.. A.. A..
+C.. Cb. C.. C.. C.. Bx3 D.. D.. Dj. A.. A..
+C.. C.. C.. C.. C.. Bx3 D.. D.. D.. A.. A..
+F.. F.. F.. F.. F.. B.. Dn. Dn. D.. A.. A..
+F.. F.. F.. Fr. F.. B.. D.. D.. D.. Az. Aw.
+Fm6 Fm6 Fm6 F.. Fr. B.. D.. D.. Dj. A11 A11
+open Cat_Cafe 4 5 E door
+open Cat_Cafe 1 7 W door closed
+open Cat_Cafe 6 5 E door closed
+open Cat_Cafe 11 7 W door closed
+open Cat_Cafe 10 5 E door closed
+open Cat_Cafe 5 9 E door
+open Cat_Cafe 1 6 N window
 open Cat_Cafe 6 1 W window
-open Cat_Cafe 7 1 W window
-person A Adam m hat
-person B Ben m hat,glasses
-person C Cora f
+open Cat_Cafe 7 9 E window
+open Cat_Cafe 11 9 E window
+open Cat_Cafe 1 7 N window
+open Cat_Cafe 2 9 E window
+open Cat_Cafe 6 9 E window
+open Cat_Cafe 10 1 W window
+open Cat_Cafe 11 4 S window
+open Cat_Cafe 1 2 N window
+open Cat_Cafe 1 3 N window
+open Cat_Cafe 4 1 W window
+person A Anna f
+person B Ben m hat,scarf
+person C Cora f hat,glasses
 person D Dana f scarf
-person E Eva f hat,glasses
-person F Finn m glasses,scarf
-person G Gus m
-person H Hugo m hat
-person I Ivan m
+person E Eli m hat
+person F Faye f scarf
+person G Gina f hat
+person H Hana f scarf
+person I Ida f hat,glasses,scarf
 person J Jade f
-silent V Val m
-clue A is border
-clue B alonewith C
-clue C is beside 3
-clue D is beside q
-clue E offset A 3 *
-clue E is line row a
-clue F is line col f
-clue F is not areacorner
-clue G alone
-clue G is col 3
-clue H is front window
-clue H is row 6
-clue H dist B 7
-clue I is sees d
-clue J is line row v
-clue * more A E
-extra A is sees v
-extra B is not sees q
-extra B is not sees d
-extra C is not sees z
-extra C is line row z
-extra D is beside j
-extra E is not sees c
-extra F is in F|G
-extra G is not sees k
-extra I is line row f
-extra I is row 4
-extra J is sees k
-solution A=1:2:11 B=1:10:4 C=1:11:9 D=1:7:10 E=1:5:8 F=1:8:5 G=1:3:3 H=1:6:1 I=1:4:2 J=1:1:6 V=1:9:7
+silent V Victor m
+clue A is beside b x2
+clue B is not sees w
+clue B is sees z
+clue C is col 5
+clue C alonewith E
+clue D is in A|B
+clue D is line row k
+clue E is line row r
+clue F is beside k
+clue G is beside a
+clue G is front window
+clue H dir F 1 -1
+clue H is line row z
+clue I is in E|G
+clue J offset A 2 *
+clue J is line col a
+extra B is not sees j
+extra C is in E|F
+extra D is in B|E
+extra E is not sees m
+extra E is in F|G
+extra H is in D|G
+extra I is in C|E
+extra I is line row w
+extra J is not sees a
+solution A=1:5:2 B=1:8:10 C=1:9:5 D=1:3:6 E=1:11:3 F=1:4:8 G=1:6:1 H=1:10:7 I=1:2:9 J=1:7:4 V=1:1:11
 ''',
   '''
 case cat-huge-084
 setting rooftops
 area A Attic
-area B Balcony
-area C Back Yard
+area B Alley
+area C Bakery
 area D Roofs
-area E Bakery
-area F Alley
-kind m block bookcase
-kind h sit long bench
-kind f block bicycle
+area E Back Yard
+area F Balcony
 kind j block crate
+kind g block planter
+kind q sit barrel
+kind y block kitchen corner counter
+kind t sit stool
+kind u block bread rack
 kind a block chimney
 kind c block skylight
-kind w block till counter
-kind r sit fence
-kind k block cardboard box
-kind q sit barrel
-climb m j w k
+kind 7 block satellite dish
+kind e sit steps
+kind p block bin
+kind h sit long bench
+kind f block bicycle
+climb j y
 grid Rooftops 11 11
-B.. B.. B.. B.. B.. B.. C.. C.. C.. C.. Cf.
-Bf. B.. Bh2 B.. C.. C.. C.. Ch3 Ch3 Ch3 C..
-B.. B.. Bh2 B.. C.. Cj. C.. C.. C.. C.. C..
-B.. B.. Bh2 F.. Fq. C.. C.. C.. Ch4 Ch4 Ch4
-B.. Bf. B.. Fk. F.. C.. C.. C.. C.. C.. Cf.
-A.. B.. F.. F.. Fj. F.. F.. C.. C.. C.. C..
-A.. Am1 Am1 F.. F.. F.. F.. F.. Fj. C.. C..
-D.. Dc5 F.. F.. F.. F.. F.. F.. F.. C.. C..
-D.. Dc5 F.. E.. Fq. F.. Fr7 Fr7 Fr7 F.. F..
-D.. Da. Ew6 Ew6 F.. F.. Fk. F.. F.. F.. F..
-D.. D.. E.. E.. E.. E.. F.. Fr8 Fr8 Fr8 F..
-open Rooftops 6 1 N window
-open Rooftops 6 1 W window
-open Rooftops 7 1 W window
-open Rooftops 9 4 N window
-open Rooftops 9 4 W window
-open Rooftops 11 6 S window
-person A Adam m hat,scarf
-person B Bea f
-person C Carl m scarf
-person D Dana f glasses
-person E Eva f
-person F Faye f glasses
-person G Gina f hat
-person H Hana f hat,glasses
-person I Ivan m
-person J Jade f hat
+C.. C.. C.. C.. Cu. D.. D.. D.. De5 De5 De5
+C.. C.. C.. Ct. Fh7 F.. D.. D.. D.. D.. D..
+C.. C.. C.. Ff. Fh7 F.. D.. D.. Da. D.. Dc6
+Cy3 Cy3 C.. F.. Fh7 F.. D.. D.. D.. D.. Dc6
+Cy3 C.. C.. F.. F.. F.. F.. D.. D.. D.. D..
+C.. C.. C.. C.. D.. Da. D7. D.. E.. D.. Dc4
+C.. C.. C.. C.. D.. D.. D.. D7. Ep. D.. Dc4
+Ct. C.. Cu. C.. D.. D.. D.. A.. A.. A.. Aj.
+C.. C.. B.. B.. Bg1 Bg1 B.. A.. A.. Aj. A..
+B.. B.. Bj. B.. B.. B.. Bj. Bq. B.. A.. A..
+B.. B.. B.. Bg2 Bg2 B.. B.. B.. B.. Bq. B..
+open Rooftops 8 8 W window
+open Rooftops 8 11 E window
+open Rooftops 9 8 W window
+open Rooftops 1 4 N window
+open Rooftops 2 4 S window
+open Rooftops 8 1 W window
+person A Anna f
+person B Ben m
+person C Cora f
+person D Dan m hat
+person E Eva f glasses
+person F Finn m glasses,scarf
+person G Gus m
+person H Hana f
+person I Ida f scarf
+person J Jade f hat,glasses,scarf
 silent V Vince m
-clue A is col 3
-clue B dir D 1 0
-clue B is beside q
-clue C offset D 1 *
-clue C is in F
-clue D dir E -1 1
-clue E is front window
-clue F is line row m
-clue F with D
-clue F is not sees f
-clue G is beside h x2
-clue H is in B|D
-clue H is not beside f
-clue I is not beside w
-clue J is in A|C
-clue J offset I -2 -3
-clue J is line col k
-extra A is in A|F
-extra A is in E|F
-extra B is line col q
-extra C is line col f
-extra D is not sees k
-extra D is in B|F
-extra E is in C|E
-extra H is in A|B
-extra I is on h
-extra I is in C|F
-solution A=1:6:3 B=1:10:5 C=1:9:11 D=1:8:8 E=1:11:6 F=1:7:4 G=1:3:9 H=1:1:2 I=1:4:10 J=1:2:7 V=1:5:1
+clue A offset G -3 1
+clue B is beside f
+clue C is beside j
+clue D is beside a
+clue D is row 4
+clue E is line col e
+clue F is corner
+clue G is line row q
+clue G alonewith E
+clue H offset C -3 *
+clue H is line col t
+clue I is in C
+clue J diag B
+clue J is line row y
+extra A is line col 7
+extra A is in B|D
+extra C is line row g
+extra C is not sees q
+extra E is in B|E
+extra F is line col y
+extra G is line row j
+extra H is not border
+extra I is sees t
+extra I is col 2
+extra J is col 3
+solution A=1:7:7 B=1:3:5 C=1:9:11 D=1:4:9 E=1:11:10 F=1:1:1 G=1:10:6 H=1:6:4 I=1:2:2 J=1:5:3 V=1:8:8
 ''',
   '''
 case cat-huge-085
@@ -58854,264 +58809,276 @@ solution A=1:11:8 B=1:1:3 C=1:5:10 D=1:6:1 E=1:3:5 F=1:8:7 G=1:2:2 H=1:9:9 I=1:7
   '''
 case cat-huge-094
 setting flats
-area A Courtyard
-area B Roof Terrace
+area A Roof Terrace
+area B Courtyard
 area C Stairwell
-area D Cellar
+area D Bedroom
 area E Living Room
-area F Laundry
-area G Bedroom
-kind 4 block planter
-kind i block bin
+area F Wine Cellar
+area G Laundry
+kind p block plant
 kind u sit sunbed
 kind b block bicycle
-kind 9 sit log pile
-kind h block shelf
-kind 8 block ladder
-kind l sit barrel
-kind q sit long sofa
-kind r sit round rug
-kind f sit long rug
-kind k block scratching post
-kind w block washer
+kind g sit long bench
 kind e sit bed
-climb h w
+kind Y block reading lamp
+kind y sit cat bed
+kind z block wardrobe
+kind s sit two-seat sofa
+kind r sit round rug
+kind t block small table
+kind f sit long rug
+kind W block wine rack
+kind j sit steps
+kind l sit barrel
+kind w block washer
+climb z t w
 grid Apartment_Building 11 11
-F.. F.. F.. F.. Fw. C.. G.. G.. G.. A.. A..
-D.. D.. D.. D.. D.. C.. G.. G.. G.. A.. A..
-D.. D84 D84 D84 D.. C.. G.. G.. G.. A.. Ai.
-D.. Dh. D.. D.. D.. Cb. Ge7 G.. G.. A41 A41
-D93 D93 D93 D.. D.. C.. Ge7 G.. Ge8 A.. A..
-D.. D.. D.. Dh. D.. Cb. G.. G.. Ge8 A.. B42
-D.. Dl. D.. D.. D.. C.. G.. G.. G.. B.. B42
-E.. E.. E.. E.. Eq5 Eq5 Eq5 Ek. E.. B.. B..
-E.. Ek. Ef6 Ef6 Ef6 Er. E.. E.. E.. Bu. B..
-E.. E.. E.. E.. E.. E.. E.. E.. E.. B.. B..
-E.. E.. E.. E.. E.. E.. E.. E.. Er. B.. B..
-open Apartment_Building 7 7 W door
-open Apartment_Building 2 5 E door
-open Apartment_Building 8 9 N door closed
-open Apartment_Building 1 4 S door closed
-open Apartment_Building 1 9 E door
-open Apartment_Building 1 6 N window
-open Apartment_Building 2 1 W window
-open Apartment_Building 5 1 W window
-open Apartment_Building 9 1 W window
-open Apartment_Building 10 1 W window
+Ap. A.. D.. D.. D.. C.. Es5 Es5 Er. E.. E..
+A.. A.. D.. Dy. D.. C.. E.. E.. E.. E.. E..
+A.. A.. D.. D.. DY. C.. E.. E.. E.. E.. E..
+A.. A.. D.. D.. D.. C.. E.. Ef6 E.. E.. E..
+A.. Au. D.. D.. Dz4 C.. E.. Ef6 E.. E.. E..
+Ap. Bg1 D.. D.. Dz4 Cg2 E.. Ef6 E.. Et. E..
+B.. Bg1 D.. D.. D.. Cg2 F.. FW. Fl. F.. F..
+B.. Bg1 De3 D.. D.. Cg2 F.. F.. F.. F.. F..
+B.. B.. De3 D.. Dy. C.. F.. F.. F.. F.. F..
+Bb. B.. D.. D.. DY. C.. F.. F.. F.. F.. F..
+B.. B.. G.. G.. Gw. C.. FW. Fj7 Fj7 Fj7 F..
+open Apartment_Building 1 5 E door
+open Apartment_Building 5 7 W door
+open Apartment_Building 9 7 W door closed
+open Apartment_Building 11 3 N door closed
+open Apartment_Building 3 3 W door
+open Apartment_Building 11 6 S window
+open Apartment_Building 1 3 N window
+open Apartment_Building 4 3 W window
+open Apartment_Building 6 3 W window
+open Apartment_Building 1 8 N window
+open Apartment_Building 1 11 E window
+open Apartment_Building 6 11 E window
+open Apartment_Building 7 11 E window
+open Apartment_Building 11 8 S window
+open Apartment_Building 11 9 S window
 open Apartment_Building 11 5 S window
-open Apartment_Building 1 1 N window
-open Apartment_Building 1 5 N window
-open Apartment_Building 1 7 N window
-open Apartment_Building 3 9 E window
-open Apartment_Building 4 9 E window
-person A Anna f hat
-person B Ben m glasses
-person C Cora f
-person D Dan m hat
-person E Eva f hat
-person F Faye f
-person G Gina f hat,glasses,scarf
-person H Hugo m glasses,scarf
-person I Ida f hat,glasses
-person J Jade f hat
-silent V Victor m
-clue A dir B 0 -1
-clue B only beside b
-clue C offset A -3 3
-clue D is on h
-clue E is row 7
-clue F dir H 1 0
-clue F is in A|B
-clue G others m 2
-clue G dir I -1 -1
-clue G is col 1
-clue H is sees 8
-clue I is line col u
-clue J is line col 9
-clue * count 1 on e
-extra A is sees r
-extra A is sees f
-extra C is beside k
-extra C is not sees q
-extra E is not sees 4
-extra E is not sees l
-extra F is line row f
-extra H is not sees h
-extra H is line col f
-extra I is not border
-extra I is in B|G
-extra J is in C|F
-solution A=1:11:4 B=1:5:6 C=1:8:7 D=1:4:2 E=1:7:8 F=1:9:11 G=1:2:1 H=1:3:5 I=1:10:10 J=1:1:3 V=1:6:9
+person A Adam m
+person B Ben m hat
+person C Carl m scarf
+person D Dan m
+person E Eli m
+person F Faye f hat
+person G Gus m
+person H Hana f glasses
+person I Ivan m hat,glasses
+person J Jack m
+silent V Val m
+clue A is line row y
+clue B is in D
+clue C offset H * 3
+clue D is not beside Y
+clue E is sees j
+clue E alonewith A
+clue E offset D * 2
+clue F alone
+clue F is row 7
+clue G is corner
+clue H is line col b
+clue H is row 2
+clue I dist B 10
+clue I with J
+clue J offset I * -2
+clue J is line row p
+extra A is not sees p
+extra A is not sees g
+extra B only on e
+extra C is not sees l
+extra C is not sees e
+extra D is not sees b
+extra D is not sees y
+extra F only on g
+extra G is in B|E
+extra I is not sees s
+extra J is not sees z
+solution A=1:9:10 B=1:8:3 C=1:11:4 D=1:3:6 E=1:10:8 F=1:7:2 G=1:1:11 H=1:2:1 I=1:4:9 J=1:6:7 V=1:5:5
 ''',
   '''
 case cat-huge-095
 setting catcafe
 area A Garden
 area B Hall
-area C Play Room
-area D Cafe Room
-area E Reading Nook
+area C Reading Nook
+area D Kitchen
+area E Play Room
 area F Nap Room
-area G Kitchen
-kind 0 sit tree
-kind 2 sit fence
+area G Cafe Room
 kind w block plant
+kind 2 sit fence
 kind y sit long bench
-kind k sit cat tree
-kind d block till counter
-kind a sit stool
-kind e sit corner bench
-kind s block bookcase
-kind 5 block floor lamp
-kind j sit cat bed
-kind g sit window seat
+kind r block bookshelf
+kind o sit armchair
 kind v block kitchen worktop
-kind t block shelf
-climb d s v t
+kind b block small table
+kind a sit stool
+kind k sit cat tree
+kind i block cardboard box
+kind j sit cat bed
+kind m sit long rug
+kind 5 block floor lamp
+kind d block till counter
+kind 4 block corner cafe counter
+kind c block food bowl
+climb r v b i d 4
 grid Cat_Cafe 11 11
-C.. C.. C.. C.. Ck3 Fg9 Fg9 Fj. F.. G.. G..
-C.. C.. C.. C.. Ck3 F.. F.. F.. F.. G.. G..
-B.. B.. B.. B.. B.. B.. By2 By2 By2 G.. G..
-De6 De6 D.. D.. D.. D.. E.. E.. E.. G.. G..
-De6 Dd4 Dd4 D.. D.. D.. Es8 Es8 E.. G.. Gt.
-D.. D.. D.. D.. Dd5 Dd5 E5. E.. E.. G.. Gt.
-D.. Da. D.. D.. D.. D.. E.. E.. E.. G.. G..
-D.. D.. D.. D.. De7 De7 E.. E5. E.. G.. Gva
-Da. D.. D.. D.. D.. De7 E.. E.. E.. G.. Gva
-A.. Aw. A.. A.. A.. A.. A0. A.. Aw. A.. A..
-A0. A.. A.. A.. A21 A21 A21 A.. A.. A.. A..
-open Cat_Cafe 2 4 S door
-open Cat_Cafe 2 6 S door
-open Cat_Cafe 4 4 N door closed
-open Cat_Cafe 2 10 W door closed
-open Cat_Cafe 4 7 W door
-open Cat_Cafe 9 5 S door
-open Cat_Cafe 1 6 N window
+G.. G.. Gd6 Gd6 G.. C.. C.. C.. F.. F.. F..
+G.. G.. G.. G.. G.. C.. C.. Cr. F.. Fm5 F..
+G.. G.. G.. G.. G.. C.. C.. C.. F5. Fm5 F..
+G.. G.. G.. G.. G47 Co. C.. C.. F.. Fm5 F..
+G.. Gd8 Gd8 G47 G47 C.. C.. C.. F.. Fj. Fj.
+G.. G.. G.. Gc. G.. Co. C.. Cr. F.. F.. F..
+B.. B.. B.. B.. B.. B.. B.. By2 By2 By2 B..
+E.. E.. E.. Ei. E.. E.. Dv3 Dv3 Da. D.. D..
+Ek4 Ek4 E.. E.. E.. E.. D.. D.. Db. D.. D..
+A.. A.. A21 A21 A21 A.. A.. A.. A.. A.. A..
+A.. A.. A.. A.. A.. A.. Aw. A.. Aw. A.. A..
+open Cat_Cafe 6 3 S door
+open Cat_Cafe 6 7 S door
+open Cat_Cafe 6 11 S door
+open Cat_Cafe 8 2 N door
+open Cat_Cafe 8 11 N door
+open Cat_Cafe 9 8 S door closed
+open Cat_Cafe 7 11 E window
 open Cat_Cafe 1 7 N window
-open Cat_Cafe 3 1 W window
-open Cat_Cafe 1 1 W window
-open Cat_Cafe 1 4 N window
-open Cat_Cafe 6 1 W window
-open Cat_Cafe 8 1 W window
-open Cat_Cafe 9 3 S window
 open Cat_Cafe 9 9 S window
-open Cat_Cafe 1 11 E window
-open Cat_Cafe 2 11 E window
+open Cat_Cafe 9 10 S window
+open Cat_Cafe 8 1 W window
+open Cat_Cafe 9 2 S window
+open Cat_Cafe 1 11 N window
+open Cat_Cafe 3 11 E window
 open Cat_Cafe 5 11 E window
-person A Anna f
-person B Ben m hat,scarf
-person C Cora f scarf
-person D Dan m
-person E Eva f glasses,scarf
-person F Faye f glasses
-person G Gus m glasses
-person H Hana f glasses
-person I Ida f hat,scarf
-person J Jade f hat,glasses
+open Cat_Cafe 1 3 N window
+open Cat_Cafe 1 5 N window
+open Cat_Cafe 5 1 W window
+person A Adam m hat
+person B Bea f hat,glasses,scarf
+person C Cora f
+person D Dana f scarf
+person E Eli m scarf
+person F Finn m scarf
+person G Gina f
+person H Hugo m hat,glasses,scarf
+person I Ivan m scarf
+person J Jade f
 silent V Vanda f
-clue A offset C 1 -2
-clue B is on 2
-clue B is line col g
-clue C dir E -1 0
-clue D only beside k
-clue D is line row j
-clue E is line col 5
-clue F only beside j
-clue G dir E -1 -1
-clue G is col 1
-clue H is beside t
-clue H is line row s
-clue I offset E 2 *
-clue I is front window
-clue J is in B
-clue J is line col w
-extra A is sees w
-extra A is in B|E
-extra C is in C|G
-extra E is line row e
-extra E is not sees s
-extra F is line col s
-extra G is in B|D
-extra I is in A|D
-solution A=1:7:9 B=1:11:6 C=1:6:11 D=1:1:4 E=1:8:7 F=1:2:8 G=1:4:1 H=1:5:10 I=1:10:3 J=1:3:2 V=1:9:5
+clue A is beside k
+clue A is line col d
+clue B notwith A
+clue C is line col v
+clue D is line col w
+clue D with C
+clue E alonewith A
+clue E is line col 2
+clue F dist G 5
+clue F offset J -3 *
+clue G offset I -3 *
+clue G is sees d
+clue H is on 4
+clue I is beside r
+clue I alone
+clue J is on m
+extra B is sees y
+extra C is sees w
+extra D is beside w
+extra E is in B|E
+extra F is not sees v
+extra G is in A|G
+extra H is not sees c
+extra I is col 7
+extra J is not sees 5
+solution A=1:8:2 B=1:7:6 C=1:11:8 D=1:10:9 E=1:9:3 F=1:1:1 G=1:3:4 H=1:5:5 I=1:6:7 J=1:4:10 V=1:2:11
 ''',
   '''
 case cat-huge-096
 setting rooftops
-area A Attic
-area B Alley
-area C Roofs
-area D Balcony
-area E Bakery
-area F Back Yard
-kind n sit long rug
+area A Back Yard
+area B Attic
+area C Balcony
+area D Bakery
+area E Roofs
+area F Alley
+kind z block hedge
+kind 0 block candle
 kind k block cardboard box
-kind j block crate
-kind m block bookcase
-kind p block bin
-kind a block chimney
-kind g block planter
-kind h sit long bench
-kind b block plant
+kind i block trunk
+kind o sit window seat
+kind f block bicycle
 kind y block kitchen corner counter
-kind d block washing line
-climb k j m y
+kind v sit basket
+kind x block pastry case
+kind a block chimney
+kind e sit steps
+kind q sit barrel
+kind j block crate
+climb k i y x j
 grid Rooftops 11 11
-A.. A.. A.. A.. F.. Fd8 E.. C.. Ca. C.. Ca.
-A.. A.. A.. Aj. F.. Fd8 E.. C.. C.. Bk. B..
-A.. A.. An1 A.. Fp. Fd8 E.. E.. C.. B.. B..
-A.. Ak. An1 A.. F.. Ey7 Ey7 E.. E.. Bk. B..
-A.. A.. An1 A.. F.. F.. Ey7 E.. E.. B.. B..
-A.. A.. A.. A.. F.. F.. B.. B.. B.. Bp. B..
-A.. A.. Ak. F.. F.. D.. D.. B.. B.. Bj. B..
-Am2 Am2 A.. D.. D.. D.. D.. Dg4 Dg4 B.. B..
-A.. Aj. D.. D.. Db. D.. Dh6 D.. D.. B.. B..
-A.. A.. D.. D.. Db. D.. Dh6 D.. D.. D.. D..
-Dh5 Dh5 Dh5 D.. D.. D.. Dh6 Dg3 Dg3 D.. D..
-open Rooftops 1 2 N window
-open Rooftops 2 4 E window
-open Rooftops 5 4 E window
-open Rooftops 1 7 N window
-open Rooftops 2 7 W window
-open Rooftops 3 8 N window
-open Rooftops 6 4 E door closed
-open Rooftops 1 7 W door
+Bi. B.. B.. D.. D.. D.. D.. D.. D.. D.. D..
+B.. B.. B.. B.. Bk. Dx4 Dx4 D.. D.. D.. D..
+Bo2 B.. B.. B.. D.. D.. D.. D.. Dy3 D.. D..
+Bo2 B.. B0. B.. Dy5 D.. D.. D.. Dy3 Dy3 Dv.
+Cf. B.. B.. Dy5 Dy5 Fq. D.. D.. D.. Ee6 Ea.
+C.. B.. B0. B.. F.. Fk. F.. Dv. E.. Ee6 E..
+C.. B.. Bi. B.. F.. F.. Fj. E.. E.. Ee6 E..
+C.. B.. B.. F.. F.. Fk. F.. F.. E.. E.. E..
+Bk. B.. A.. F.. F.. F.. F.. Fj. F.. F.. E..
+B.. A.. A.. Az1 Az1 F.. F.. F.. F.. Fq. F..
+A.. A.. A.. A.. Az1 A.. A.. A.. F.. F.. F..
+open Rooftops 3 1 W window
+open Rooftops 4 1 W window
+open Rooftops 6 4 E window
+open Rooftops 9 2 S window
+open Rooftops 1 9 N window
+open Rooftops 1 11 E window
+open Rooftops 6 8 S window
+open Rooftops 8 2 W door
+open Rooftops 5 7 W door
+open Rooftops 4 10 S door
 person A Adam m
-person B Ben m hat
-person C Carl m hat,scarf
-person D Dana f
-person E Eli m scarf
-person F Faye f hat,glasses
-person G Gina f scarf
-person H Hana f
-person I Ivan m hat,scarf
+person B Ben m hat,glasses
+person C Cora f
+person D Dana f hat,glasses
+person E Eva f
+person F Finn m
+person G Gina f hat,scarf
+person H Hugo m scarf
+person I Ivan m hat
 person J Jack m hat
-silent V Vince m
-clue A is on j
-clue B is line row p
-clue C is in A
-clue C is line row j
-clue D dir A -1 0
-clue D with A
-clue E dist D 12
-clue E alonewith F
-clue F is line col g
-clue G is row 10
-clue H is beside y
-clue H with J
-clue I is sees j
-clue J dist G 14
-extra A is not sees m
-extra B is in F
-extra C is line row k
-extra D is in A|D
-extra E is not sees j
-extra F only beside h
-extra G is in A|B
-extra I is in B|E
-extra J is in E|F
-extra J is not sees d
-solution A=1:2:4 B=1:6:6 C=1:7:2 D=1:1:3 E=1:11:5 F=1:9:8 G=1:10:1 H=1:3:7 I=1:8:10 J=1:4:9 V=1:5:11
+silent V Vlad m
+clue A is line col k
+clue A is row 3
+clue B is not sees x
+clue C is in E
+clue C is border
+clue D only beside 0
+clue D is not beside o
+clue E is on y
+clue E dist G 7
+clue F diag I
+clue F is line row e
+clue G is sees z
+clue H only on j
+clue I others f 0
+clue J is in A|E
+clue J is line col f
+extra A is not sees i
+extra B is not sees q
+extra B is line col q
+extra C is beside e
+extra D is not sees k
+extra E is line row a
+extra F is line col y
+extra G is line col 0
+extra I is beside j
+extra I is line col x
+solution A=1:3:6 B=1:1:10 C=1:7:11 D=1:4:4 E=1:5:5 F=1:6:9 G=1:10:3 H=1:9:8 I=1:8:7 J=1:11:1 V=1:2:2
 ''',
   '''
 case cat-huge-097
@@ -59119,90 +59086,94 @@ setting home_cat
 area A Garden
 area B Hall
 area C Living Room
-area D Garage
-area E Bedroom
-area F Kitchen
-area G Bathroom
-kind 2 block flower bed
+area D Kitchen
+area E Garage
+area F Bathroom
+area G Bedroom
+kind h block hedge
 kind p block plant
+kind u sit long rug
+kind f sit corner sofa
 kind r sit round rug
-kind d sit two-seat sofa
-kind Z block floor lamp
-kind a sit car
-kind b sit bed
-kind Y block reading lamp
-kind n block kitchen corner counter
 kind t block small table
 kind c sit stool
+kind k block kitchen worktop
+kind l block long table
+kind a sit car
 kind z block bathtub
-climb n t
+kind b sit bed
+climb t k l
 grid Home 11 11
-A.. A21 G.. G.. G.. Gz8 Gz8 G.. B.. F.. F..
-A21 A21 G.. G.. G.. G.. G.. Gp. Bp. F.. F..
-A.. A.. E.. Eb6 Eb6 E.. E.. Eb5 B.. Ft. Fc.
-A.. Ap. E.. E.. E.. E.. E.. Eb5 B.. F.. F..
-A.. A.. E.. E.. E.. E.. E.. E.. B.. F.. F..
-A.. A.. E.. E.. E.. EY. EY. E.. B.. F.. F..
-A.. A.. Cd2 C.. C.. Cd3 Cd3 Cr. Br. Fn7 F..
-A.. A.. Cd2 C.. C.. C.. C.. C.. B.. Fn7 Fn7
-A.. A.. Cr. C.. C.. CZ. C.. C.. B.. D.. Da4
-A.. A.. C.. C.. C.. C.. CZ. C.. B.. D.. Da4
-A.. Ap. C.. C.. C.. C.. C.. C.. B.. D.. D..
-open Home 1 8 E door closed
-open Home 4 10 W door
-open Home 5 8 E door closed
-open Home 8 8 E door
-open Home 11 10 W door closed
-open Home 3 3 W door
-open Home 11 9 S window
-open Home 7 3 W window
-open Home 8 3 W window
-open Home 11 6 S window
-open Home 9 11 E window
-open Home 10 11 E window
-open Home 5 3 W window
-open Home 1 10 N window
-open Home 1 11 N window
+E.. C.. C.. C.. C.. C.. C.. C.. C.. G.. Gba
+E.. C.. Cf4 C.. C.. Cc. C.. Cc. C.. G.. Gba
+Ea7 C.. Cf4 Cf4 C.. Ct. C.. Ct. C.. G.. G..
+Ea7 C.. Cr. C.. C.. C.. C.. C.. C.. G.. G..
+B.. B.. B.. B.. B.. Bu3 Bu3 Bu3 B.. G.. G..
+F.. F.. F.. D.. D.. D.. D.. D.. D.. Gb9 G..
+F.. F.. F.. D.. D.. Dl6 Dl6 D.. D.. Gb9 G..
+F.. F.. Fz8 D.. D.. Dc. Dc. Dt. Dk5 Gr. G..
+Fr. F.. Fz8 D.. D.. D.. D.. D.. Dk5 G.. G..
+A.. A.. A.. Ah1 Ap. A.. A.. A.. A.. A.. A..
+A.. A.. Ah1 Ah1 A.. A.. A.. A.. Ah2 Ah2 A..
+open Home 4 5 S door
+open Home 5 10 W door
+open Home 6 2 N door
+open Home 6 5 N door closed
+open Home 2 1 E door closed
+open Home 9 7 S door
+open Home 5 1 W window
+open Home 1 5 N window
+open Home 1 9 N window
+open Home 9 5 S window
+open Home 9 6 S window
+open Home 1 1 W window
+open Home 3 1 W window
+open Home 7 1 W window
+open Home 9 1 W window
 open Home 2 11 E window
-open Home 1 3 N window
-open Home 1 3 W window
-person A Adam m
-person B Bea f hat,glasses
+open Home 5 11 E window
+open Home 8 11 E window
+person A Adam m hat,glasses
+person B Bea f hat
 person C Carl m
-person D Dana f glasses,scarf
-person E Eva f hat
+person D Dana f glasses
+person E Eli m scarf
 person F Finn m scarf
-person G Gina f hat
-person H Hana f hat,scarf
-person I Ida f hat,glasses
-person J Jade f
-silent V Vanda f
-clue A is beside p
-clue B offset J * 3
-clue B is in E
-clue B is col 4
-clue C offset E * 1
-clue C is beside z
-clue D is line col d
-clue D is beside Z
-clue E only beside d
-clue E is line col z
-clue F only beside c
-clue G dist E 7
-clue G is not areacorner
-clue H is beside b
-clue I others m 1
-clue J dir B 1 -1
-extra A is line row c
-extra C is line col b
-extra D is line row a
-extra F is col 11
-extra G is not sees Y
-extra H is line row p
-extra I is not sees n
-extra I is not sees z
-extra J is line col 2
-solution A=1:3:9 B=1:6:4 C=1:1:8 D=1:10:6 E=1:8:7 F=1:2:11 G=1:5:3 H=1:4:5 I=1:7:10 J=1:11:1 V=1:9:2
+person G Gus m hat,scarf
+person H Hana f hat
+person I Ida f glasses
+person J Jack m
+silent V Val m
+clue A is beside c
+clue A is col 7
+clue B is front door
+clue C is sees u
+clue C is in G
+clue D is beside b
+clue E dist F 7
+clue F only beside t
+clue G is row 7
+clue H is col 3
+clue I is line row t
+clue J offset B 2 *
+clue J is col 5
+clue * count 1 on f
+clue * more C D
+extra A is line row r
+extra B is in B|F
+extra B is col 2
+extra D is line row f
+extra E is in A|D
+extra E is not sees k
+extra F is row 4
+extra G is not sees z
+extra G is in A|F
+extra H is not sees h
+extra H is line col f
+extra I is line col h
+extra I is not sees r
+extra J is in C|D
+solution A=1:9:7 B=1:6:2 C=1:5:11 D=1:2:10 E=1:10:9 F=1:4:8 G=1:7:1 H=1:1:3 I=1:3:4 J=1:8:5 V=1:11:6
 ''',
   '''
 case cat-huge-098
@@ -59906,191 +59877,189 @@ setting flats
 area A Courtyard
 area B Roof Terrace
 area C Stairwell
-area D Laundry
-area E Living Room
-area F Bedroom
-area G Cellar
-kind a sit tree
-kind b block bicycle
-kind u sit sunbed
+area D Basement
+area E Bedroom
+area F Laundry
+area G Living Room
+kind 6 block hedge
+kind i block bin
+kind 5 sit corner bench
+kind g sit long bench
+kind j sit steps
+kind d block crate
+kind h block shelf
+kind e sit bed
+kind c sit stool
+kind y sit cat bed
 kind f sit long rug
 kind w block washer
 kind o sit corner sofa
 kind r sit round rug
-kind k block scratching post
 kind Z block floor lamp
-kind e sit bed
-kind y sit cat bed
-kind z block wardrobe
-kind X block candle
-kind h block shelf
-kind d block crate
-climb w z h d
+climb d h w
 grid Apartment_Building 11 11
-A.. Aa. A.. A.. Ab. A.. A.. A.. A.. A.. Aa.
-B.. B.. B.. Bu. B.. B.. B.. B.. Bu. B.. B..
-Eo2 E.. E.. E.. E.. E.. G.. G.. G.. G.. G..
-Eo2 Eo2 Er. EZ. Ek. E.. G.. G.. G.. GX. G..
-E.. Ek. E.. E.. E.. E.. G.. Gz5 Gz5 G.. G..
-E.. E.. E.. E.. E.. E.. Gd. G.. G.. Gz4 GX.
-E.. E.. E.. E.. Er. E.. Gd. G.. G.. Gz4 G..
-E.. E.. E.. E.. E.. E.. Gh. G.. G.. Gh. G..
-C.. C.. Cb. C.. C.. Cf1 Cf1 Cf1 C.. C.. C..
-F.. F.. F.. F.. Fy. Fe3 Fe3 F.. F.. D.. Dw.
-F.. F.. F.. Fy. F.. F.. F.. F.. F.. D.. D..
-open Apartment_Building 8 2 S door
-open Apartment_Building 8 9 S door
-open Apartment_Building 10 9 N door
-open Apartment_Building 10 10 N door
-open Apartment_Building 3 2 N door
+E.. E.. E.. E.. E.. E.. C.. F.. F.. A.. A..
+E.. E.. E.. E.. E.. Ef6 C.. F.. Fw. A61 A..
+E.. E.. E.. E.. Ec. Ef6 Cg3 Dd. D.. A61 A61
+Ee5 E.. E.. E.. Ey. Ef6 Cg3 D.. Dh. A.. A..
+Ee5 Ec. E.. E.. E.. Ey. Cg3 Dj4 D.. Ai. A..
+Go7 G.. G.. G.. G.. G.. C.. Dj4 D.. A.. B..
+Go7 Go7 G.. G.. Go8 Go8 C.. Dj4 D.. B.. B..
+G.. Gr. G.. GZ. Gr. Go8 C.. D.. D.. B.. B..
+G.. G.. G.. G.. G.. G.. C.. D.. Dd. B.. B..
+G.. G.. G.. G.. G.. G.. C.. D.. D.. B.. B52
+G.. G.. GZ. G.. G.. G.. C.. D.. D.. B52 B52
+open Apartment_Building 1 6 E door
+open Apartment_Building 1 8 W door
+open Apartment_Building 11 8 W door closed
+open Apartment_Building 9 6 E door
+open Apartment_Building 8 9 E door closed
+open Apartment_Building 11 7 S window
+open Apartment_Building 3 9 E window
+open Apartment_Building 6 9 E window
+open Apartment_Building 9 9 E window
+open Apartment_Building 1 2 N window
+open Apartment_Building 1 6 N window
+open Apartment_Building 4 1 W window
+open Apartment_Building 1 8 N window
 open Apartment_Building 9 1 W window
-open Apartment_Building 11 11 E window
-open Apartment_Building 3 3 N window
-open Apartment_Building 3 4 N window
-open Apartment_Building 6 1 W window
-open Apartment_Building 11 2 S window
-open Apartment_Building 11 5 S window
-open Apartment_Building 11 6 S window
-open Apartment_Building 3 7 N window
-open Apartment_Building 3 11 E window
-open Apartment_Building 6 11 E window
-person A Anna f glasses
-person B Bea f
-person C Carl m hat
-person D Dan m scarf
-person E Eva f hat
-person F Faye f hat
-person G Gina f glasses
-person H Hana f
-person I Ivan m glasses
-person J Jade f hat,scarf
-silent V Val m
-clue A others f 2
-clue B dir J -1 -1
-clue B is line row o
-clue C is not in E
-clue D is beside r
-clue E is row 4
-clue E is line col a
-clue F is line col k
-clue F is in A|F
-clue G is sees a
-clue G is not beside a
-clue H is col 9
-clue H only beside z
-clue I is in D|F
-clue J is col 4
-clue * count 1 on h
-clue * count 1 on w
-extra A is line col o
-extra A is beside o
-extra B is in B|E
-extra C only beside u
-extra C is line col z
-extra D is line row r
-extra D is not sees k
-extra F is not sees b
-extra G is line col f
-extra H is line row z
-extra I is not sees w
-extra I is in B|D
-extra J is not sees y
-extra J is not sees u
-solution A=1:5:1 B=1:3:3 C=1:2:10 D=1:7:6 E=1:4:2 F=1:11:5 G=1:1:8 H=1:6:9 I=1:10:11 J=1:9:4 V=1:8:7
+open Apartment_Building 11 1 S window
+open Apartment_Building 11 4 S window
+person A Anna f hat,scarf
+person B Bea f glasses
+person C Carl m scarf
+person D Dan m hat,scarf
+person E Eli m
+person F Finn m
+person G Gus m hat
+person H Hana f glasses
+person I Ida f hat,glasses
+person J Jade f hat
+silent V Vera f
+clue A is sees 6
+clue B is not sees e
+clue C is line row y
+clue D only on j
+clue E offset B * -3
+clue F is not sees r
+clue G offset I * 1
+clue H is areacorner
+clue H is col 11
+clue I is front window
+clue J alonewith F
+clue J only beside f
+clue * count 2 on o
+clue * count 1 on y
+extra A only beside 6
+extra B is not sees 6
+extra B is in D|G
+extra C is line row c
+extra C is not sees j
+extra D is line row o
+extra E is sees Z
+extra F is in B|E
+extra F is not sees c
+extra G is beside r
+extra H is in B|F
+extra I is not sees Z
+extra I is col 1
+extra J only on y
+solution A=1:1:10 B=1:8:6 C=1:5:7 D=1:6:8 E=1:10:3 F=1:2:4 G=1:7:2 H=1:11:11 I=1:9:1 J=1:4:5 V=1:3:9
 ''',
   '''
 case cat-huge-107
 setting catcafe
 area A Garden
 area B Hall
-area C Play Room
+area C Reading Nook
 area D Nap Room
 area E Kitchen
-area F Cafe Room
-area G Reading Nook
-kind 1 block hedge
-kind z sit garden bench
-kind y sit long bench
-kind k sit cat tree
-kind h block scratching post
+area F Play Room
+area G Cafe Room
+kind 3 block flower bed
+kind w block plant
+kind m sit long rug
+kind r block bookshelf
+kind q sit long sofa
+kind o sit armchair
 kind j sit cat bed
 kind v block kitchen worktop
 kind b block small table
 kind a sit stool
-kind c block food bowl
+kind t block shelf
+kind k sit cat tree
+kind h block scratching post
+kind d block till counter
 kind e sit corner bench
-kind r block bookshelf
-kind 5 block floor lamp
-climb v b r
+climb r v b t d
 grid Cat_Cafe 11 11
-A.. A.. A.. A.. Ay2 Ay2 Ay2 A.. Az. A.. A..
-A.. A.. A.. A.. A.. A.. A.. A11 A11 A.. A..
-Eb. Ev6 Ev6 F.. F.. F.. F.. F.. F.. C.. C..
-Ea. E.. E.. Fe8 F.. F.. F.. F.. F.. C.. C..
-E.. E.. E.. Fe8 Fe8 Fb. Fa. F.. F.. Ck4 C..
-E.. E.. E.. F.. F.. F.. Fc. F.. F.. Ck4 C..
-E.. E.. E.. Fa. F.. Fe7 F.. F.. F.. C.. C..
-E.. E.. E.. Fb. F.. Fe7 Fe7 Fc. F.. C.. C..
-B.. B.. B.. B.. B.. By3 By3 By3 B.. Ch. C..
-G5. G.. G.. G.. Gr. D.. Dj. D.. D.. C.. C..
-G.. G.. G.. Gr. G.. D.. Dj. D.. D.. Ck5 Ck5
-open Cat_Cafe 8 2 S door
-open Cat_Cafe 8 9 S door
-open Cat_Cafe 10 3 N door
-open Cat_Cafe 10 9 N door closed
-open Cat_Cafe 7 10 W door
-open Cat_Cafe 3 5 N door
-open Cat_Cafe 9 1 W window
-open Cat_Cafe 3 10 N window
-open Cat_Cafe 3 11 E window
-open Cat_Cafe 4 11 E window
-open Cat_Cafe 11 9 S window
-open Cat_Cafe 3 2 N window
-open Cat_Cafe 3 3 N window
+A.. Aw. A.. A.. A.. A.. A.. A.. A.. A.. A31
+A.. A.. A.. Aw. A.. A.. A.. A.. A.. A31 A31
+F.. F.. F.. F.. F.. F.. D.. D.. D.. D.. D..
+Fh. Fk5 Fk5 F.. F.. Fh. Dj. D.. Dj. D.. D..
+B.. B.. B.. B.. B.. B.. Bm2 Bm2 Bm2 B.. B..
+G.. G.. G.. G.. G.. Cq3 C.. C.. E.. E.. E..
+Ga. G.. G.. G.. G.. Cq3 C.. C.. E.. Et. E..
+G.. Gd8 Gd8 G.. G.. Cq3 C.. C.. E.. E.. Et.
+G.. G.. Ga. Gd6 Gd6 Co. C.. Cr. Ev4 Eb. Ea.
+G.. G.. G.. Ge7 G.. C.. C.. C.. Ev4 E.. E..
+G.. G.. Ge7 Ge7 G.. Cr. C.. C.. E.. E.. E..
+open Cat_Cafe 4 5 S door closed
+open Cat_Cafe 4 11 S door closed
+open Cat_Cafe 6 5 N door
+open Cat_Cafe 6 11 N door
+open Cat_Cafe 10 6 W door closed
+open Cat_Cafe 3 1 N door
 open Cat_Cafe 5 1 W window
-open Cat_Cafe 3 6 N window
+open Cat_Cafe 11 8 S window
 open Cat_Cafe 3 9 N window
+open Cat_Cafe 3 11 E window
+open Cat_Cafe 6 11 E window
+open Cat_Cafe 8 11 E window
+open Cat_Cafe 10 11 E window
+open Cat_Cafe 3 4 N window
+open Cat_Cafe 3 6 N window
+open Cat_Cafe 9 1 W window
 open Cat_Cafe 11 1 W window
-open Cat_Cafe 11 5 S window
-person A Anna f hat
-person B Ben m glasses,scarf
-person C Carl m hat,glasses,scarf
-person D Dan m
-person E Eva f hat
-person F Faye f
-person G Gus m hat,glasses
-person H Hana f
-person I Ivan m
-person J Jade f glasses
-silent V Vicky f
-clue A others m 2
-clue A is row 8
-clue B offset H * -3
-clue B only beside b
-clue C is sees 1
-clue C is sees a
-clue D dir J 0 1
-clue E is sees y
-clue F is line col a
-clue F is line row 5
-clue G is line col 5
-clue G is row 7
-clue H dist I 6
-clue H is on y
-clue I notwith F
-clue J is beside c
-extra A is sees v
-extra B is in C|E
-extra D is line row e
-extra D is not sees b
-extra E is line col b
-extra E is in B|E
-extra H is in A|E
-extra I is not sees z
-extra I is not sees a
-extra J is line col c
-extra J is line row k
-solution A=1:8:3 B=1:3:2 C=1:5:9 D=1:4:11 E=1:9:4 F=1:10:7 G=1:7:1 H=1:1:5 I=1:2:10 J=1:6:8 V=1:11:6
+open Cat_Cafe 11 4 S window
+person A Anna f
+person B Bea f hat,glasses
+person C Cora f hat
+person D Dana f scarf
+person E Eva f glasses
+person F Faye f hat
+person G Gus m glasses
+person H Hugo m glasses
+person I Ida f
+person J Jack m glasses
+silent V Vanda f
+clue A is in B|C
+clue A is not in C
+clue B dist F 8
+clue C is col 9
+clue D dir E 1 0
+clue D is not areacorner
+clue E only on e
+clue F is sees h
+clue G is front door
+clue H is col 11
+clue I is line row a
+clue I is line col b
+clue J is beside h
+clue J is on k
+clue * more A E
+clue * count 0 on m
+extra A is not sees d
+extra B is not sees h
+extra B is line col a
+extra C is line row w
+extra D only beside r
+extra E is col 4
+extra F is in A|E
+extra G is line row q
+extra H is not sees j
+extra H is not sees m
+solution A=1:5:6 B=1:8:3 C=1:1:9 D=1:11:7 E=1:10:4 F=1:2:1 G=1:6:5 H=1:3:11 I=1:7:10 J=1:4:2 V=1:9:8
 ''',
   '''
 case cat-huge-108
@@ -60109,71 +60078,71 @@ kind u block bread rack
 kind t sit stool
 kind p block bin
 kind a block chimney
-kind m block bookcase
-kind l block wardrobe
+kind c block skylight
+kind i block trunk
 kind k block cardboard box
-kind n sit long rug
-climb w m l k
+kind m block bookcase
+kind 0 block candle
+climb w i k m
 grid Rooftops 11 11
-F.. F.. F.. F.. F.. F.. F.. E.. E.. E.. E..
-F.. F.. F.. Fm8 Fm8 F.. F.. E.. C.. Ea. E..
-F.. Fk. F.. F.. Fn6 Fn6 Fn6 C.. C.. C.. Ea.
-F.. Fl5 Fl5 Fn9 F.. F.. F.. C.. C.. Cp. E..
-F.. F.. F.. Fn9 F.. F.. F.. Cp. C.. B.. B..
-F.. F.. F.. Fn9 F.. Fl7 Bv. Bu. B.. B.. B..
-A.. A.. A.. F.. F.. Fl7 Bw2 Bw2 Bt. D.. D..
-Ae1 Ae1 Ae1 A.. Fm4 Fm4 B.. B.. B.. D.. D..
+F.. F.. F.. F.. F0. F.. F.. E.. E.. E.. E..
+F.. F.. F.. F.. F.. F.. Fi. E.. C.. Ea. E..
+F.. F.. F.. F.. F.. F.. F.. C.. C.. C.. Ec4
+F.. F.. F.. F.. Fk. F.. F.. C.. C.. Cp. Ec4
+F.. F.. F.. F0. F.. F.. F.. Cp. C.. B.. B..
+F.. F.. F.. Fm5 Fm5 F.. Bv. Bu. B.. B.. B..
+A.. A.. A.. Fi. Fk. F.. Bw2 Bw2 Bt. D.. D..
+Ae1 Ae1 Ae1 A.. Fm6 Fm6 B.. B.. B.. D.. D..
 Ab. A.. A.. F.. F.. F.. B.. B.. Bu. D.. D..
 A.. A.. A.. F.. F.. B.. B.. B.. De3 De3 De3
-Ab. A.. A.. F.. Fk. Bv. B.. B.. D.. Dp. D..
-open Rooftops 5 11 N window
-open Rooftops 6 8 N window
+Ab. A.. A.. F.. F.. Bv. B.. B.. D.. Dp. D..
+open Rooftops 6 9 N window
+open Rooftops 9 9 E window
 open Rooftops 10 8 E window
-open Rooftops 1 5 N window
-open Rooftops 1 6 N window
-open Rooftops 4 1 W window
-open Rooftops 2 8 W door closed
-open Rooftops 5 10 N door
-open Rooftops 6 11 S door closed
-person A Anna f hat,glasses
-person B Bea f
-person C Carl m scarf
-person D Dan m hat
-person E Eli m
-person F Finn m hat,scarf
-person G Gina f hat,glasses,scarf
-person H Hugo m hat
-person I Ida f hat,scarf
-person J Jack m hat
-silent V Vicky f
-clue A offset F -1 *
-clue A is not sees n
-clue B is in A|F
-clue C is beside m
-clue C is front window
-clue D only on m
-clue D others hat 3
-clue E is in C|F
-clue E is border
-clue F is col 3
-clue G is line col p
-clue G is not sees v
-clue H offset A 2 *
-clue H is in D|E
-clue I is beside p
-clue I is not beside e
-clue J is row 9
-extra A is beside k
-extra B is line row n
-extra D is line row e
-extra E is sees n
+open Rooftops 2 1 W window
+open Rooftops 3 1 W window
+open Rooftops 6 3 S window
+open Rooftops 1 8 W door
+open Rooftops 5 8 W door closed
+open Rooftops 6 8 N door closed
+person A Anna f glasses,scarf
+person B Ben m hat
+person C Cora f hat,scarf
+person D Dan m scarf
+person E Eva f
+person F Faye f hat
+person G Gina f hat,glasses
+person H Hana f
+person I Ida f hat,glasses
+person J Jade f
+silent V Vanda f
+clue A is col 8
+clue A is line row b
+clue B alonewith G
+clue C is in D|E
+clue D is sees m
+clue E is line row e
+clue E is col 2
+clue F dist A 7
+clue F is not beside 0
+clue G offset B * -2
+clue H is line col m
+clue I is front window
+clue I is sees i
+clue J is in B|E
+clue * count 0 on e
+extra B is not sees p
+extra B is in B|D
+extra C only beside a
+extra D is not sees e
+extra D is beside m
 extra F is line row k
 extra G is not sees a
-extra H is areacorner
-extra I is line col a
-extra J is not sees k
-extra J is in E|F
-solution A=1:2:2 B=1:5:7 C=1:1:5 D=1:8:6 E=1:6:1 F=1:3:3 G=1:7:8 H=1:4:11 I=1:10:10 J=1:9:4 V=1:11:9
+extra G is not sees w
+extra H is line col 0
+extra J is beside w
+extra J is sees u
+solution A=1:9:8 B=1:8:11 C=1:1:10 D=1:5:5 E=1:10:2 F=1:4:6 G=1:11:9 H=1:3:4 I=1:2:1 J=1:6:7 V=1:7:3
 ''',
   '''
 case cat-huge-109
@@ -60955,95 +60924,87 @@ setting flats
 area A Courtyard
 area B Roof Terrace
 area C Stairwell
-area D Living Room
-area E Cellar
-area F Bedroom
-area G Laundry
-kind 4 block planter
-kind b block bicycle
-kind p block plant
-kind c sit stool
+area D Basement
+area E Laundry
+area F Living Room
+area G Bedroom
+kind n sit garden bench
+kind a sit tree
 kind g sit long bench
-kind q sit long sofa
-kind r sit round rug
-kind t block small table
-kind f sit long rug
 kind z block wardrobe
-kind h block shelf
-kind d block crate
-kind 9 sit log pile
+kind w block washer
+kind o sit corner sofa
+kind r sit round rug
+kind Z block floor lamp
+kind f sit long rug
 kind e sit bed
 kind Y block reading lamp
-kind y sit cat bed
-kind w block washer
-climb t z h d w
+kind 0 block corner desk
+kind c sit stool
+climb z w 0
 grid Apartment_Building 11 11
-E.. Ez7 Ez7 E96 E96 E96 Ed. E.. E.. E.. Gw.
-E.. E.. E.. E.. E.. E.. E.. E.. E.. E.. G..
-E.. E.. E.. E.. Ez5 Ez5 E.. E.. Eh. E.. G..
-C.. C.. C.. Cg2 Cg2 Cg2 Cb. C.. C.. C.. C..
-D.. D.. D.. Dq3 Dq3 Dq3 F.. F.. Fe8 Fe8 F..
-D.. Dt. D.. D.. D.. Dr. F.. Fp. F.. FY. F..
-D.. D.. Df4 D.. Dt. D.. F.. Fp. F.. F.. F..
-D.. D.. Df4 D.. D.. D.. F.. F.. Fy. F.. F..
-D.. D.. Df4 D.. D.. D.. FY. F.. F.. F.. Fy.
-Ab. A41 A41 A.. A.. A.. A.. A.. A.. A.. A..
-B.. Bc. B.. B.. B.. B.. B.. Bp. B.. Bp. B..
-open Apartment_Building 3 1 S door closed
-open Apartment_Building 3 11 S door closed
-open Apartment_Building 5 3 N door
-open Apartment_Building 5 8 N door closed
-open Apartment_Building 9 5 S door
-open Apartment_Building 4 11 E window
+A.. A.. An. An. A.. A.. A.. Aa. A.. Aa. A..
+B.. B.. Bg1 Bg1 Bg1 B.. B.. B.. B.. B.. B..
+F.. F.. F.. F.. F.. F.. G.. G.. G.. G.. G..
+F.. Fo5 F.. F.. F.. F.. G.. G.. G.. G.. G..
+Fo5 Fo5 Fr. F.. F.. F.. G.. G.. G.. G.. G..
+F.. F.. F.. Ff6 Ff6 Ff6 G.. G.. G.. G.. G..
+FZ. F.. F.. F.. F.. F.. G08 G08 Gc. G.. Ge7
+F.. F.. F.. F.. F.. FZ. G08 GY. G.. GY. Ge7
+C.. C.. C.. C.. C.. C.. C.. Cg2 Cg2 Cg2 C..
+D.. D.. D.. D.. D.. D.. D.. D.. D.. Ew. E..
+D.. D.. Dz4 Dz4 D.. Dz3 Dz3 D.. D.. E.. E..
+open Apartment_Building 8 4 S door
+open Apartment_Building 10 6 N door closed
+open Apartment_Building 10 11 N door
+open Apartment_Building 3 7 W door
+open Apartment_Building 3 7 N door
+open Apartment_Building 9 11 E window
+open Apartment_Building 11 1 W window
+open Apartment_Building 11 3 S window
+open Apartment_Building 11 6 S window
+open Apartment_Building 11 10 S window
+open Apartment_Building 3 1 W window
+open Apartment_Building 3 5 N window
 open Apartment_Building 5 1 W window
-open Apartment_Building 7 1 W window
-open Apartment_Building 9 4 S window
-open Apartment_Building 1 2 N window
-open Apartment_Building 1 4 N window
-open Apartment_Building 1 8 N window
-open Apartment_Building 6 11 E window
+open Apartment_Building 3 10 N window
+open Apartment_Building 3 11 E window
 open Apartment_Building 7 11 E window
-open Apartment_Building 9 10 S window
-open Apartment_Building 1 11 E window
-person A Adam m scarf
-person B Ben m hat
-person C Cora f hat
-person D Dana f glasses,scarf
-person E Eli m hat,glasses,scarf
-person F Faye f
-person G Gus m
-person H Hugo m
-person I Ivan m hat
-person J Jack m
-silent V Vlad m
-clue A is line row Y
-clue B only on g
-clue C is in A|B
-clue D only beside p
-clue E dir D -1 1
-clue E is front window
-clue F dir B 0 -1
-clue F others hat 1
-clue F is not sees z
-clue G is sees 9
-clue H is not on c
-clue H is line col 4
-clue I dir J 0 1
-clue I is not sees h
-clue J is on r
-clue * group f not border
-extra A is in E|F
-extra A is not sees p
-extra B is line col z
-extra C is line col d
-extra D is line row f
-extra D is not sees e
-extra E is not sees q
-extra G is on z
-extra G is line row w
-extra H is line col f
-extra I is in A|E
-solution A=1:9:10 B=1:4:5 C=1:10:7 D=1:8:8 E=1:7:11 F=1:2:4 G=1:1:2 H=1:11:3 I=1:3:9 J=1:6:6 V=1:5:1
+person A Anna f scarf
+person B Ben m
+person C Cora f hat,scarf
+person D Dan m hat
+person E Eva f hat
+person F Finn m hat,glasses,scarf
+person G Gina f hat,scarf
+person H Hana f scarf
+person I Ivan m hat,scarf
+person J Jade f
+silent V Vicky f
+clue A is line row f
+clue B only beside w
+clue C notwith I
+clue D is line col Y
+clue D is row 3
+clue E dist F 9
+clue E is col 3
+clue F is in A|E
+clue G is sees e
+clue H is not sees g
+clue H is col 1
+clue I dist F 13
+clue J is beside f
+clue J is col 5
+extra A is sees 0
+extra C is not sees c
+extra C is not sees Y
+extra E is line col g
+extra F is line col o
+extra G is line col e
+extra H is in A|D
+extra I is in A|G
+extra I is line row Z
+solution A=1:6:7 B=1:11:10 C=1:2:6 D=1:3:8 E=1:9:3 F=1:1:2 G=1:4:11 H=1:10:1 I=1:7:9 J=1:5:5 V=1:8:4
 ''',
   '''
 case cat-huge-119
@@ -61145,83 +61106,85 @@ solution A=1:2:8 B=1:5:4 C=1:6:3 D=1:9:9 E=1:8:2 F=1:10:6 G=1:4:1 H=1:11:10 I=1:
   '''
 case cat-huge-120
 setting rooftops
-area A Balcony
-area B Bakery
-area C Roofs
-area D Back Yard
-area E Attic
-area F Alley
-kind f block bicycle
-kind y block kitchen corner counter
+area A Back Yard
+area B Roofs
+area C Balcony
+area D Attic
+area E Alley
+area F Bakery
+kind z block hedge
+kind p block bin
 kind a block chimney
 kind d block washing line
-kind c block skylight
-kind j block crate
-kind m block bookcase
-kind 0 block candle
-kind i block trunk
-kind o sit window seat
-kind q sit barrel
+kind 6 block aerial
+kind 7 block satellite dish
+kind b block plant
 kind g block planter
-kind k block cardboard box
-climb y j m i k
+kind j block crate
+kind i block trunk
+kind e sit steps
+kind w block till counter
+kind v sit basket
+climb j i w
 grid Rooftops 11 11
-A.. A.. A.. A.. Fk. F.. F.. F.. D.. D.. D..
-A.. Af. A.. Af. F.. F.. F.. Fq. Dj. D.. D..
-A.. E.. Eo6 F.. F.. F.. F.. F.. D.. Dj. D..
-B.. E.. Eo6 F.. F.. Fg8 F.. F.. F.. D.. D..
-B.. E.. E.. E.. E.. Fg8 F.. F.. F.. F.. F..
-B.. E.. E.. E.. E.. E.. Eo7 Eo7 Ei. C.. Fq.
-B.. E.. E.. Em4 Em4 E.. E.. E.. E.. Ca. C..
-B.. B.. E0. E.. E.. E.. C.. C.. C.. C.. C..
-B.. By1 E.. E.. E.. E.. E.. C.. C.. Cc3 Cc3
-By1 By1 E.. E.. E.. E.. E.. C.. Cd2 Cd2 Cd2
-Ei. Em5 Em5 E.. E0. E.. E.. C.. Ca. C.. C..
-open Rooftops 3 3 E window
-open Rooftops 4 3 E window
-open Rooftops 6 7 N window
-open Rooftops 6 8 N window
-open Rooftops 4 1 N window
-open Rooftops 7 1 W window
-open Rooftops 11 7 S window
-open Rooftops 8 9 N door closed
-person A Anna f hat,scarf
-person B Bea f hat
-person C Cora f hat,scarf
-person D Dana f scarf
-person E Eli m
-person F Finn m hat
-person G Gina f hat,glasses,scarf
-person H Hugo m scarf
-person I Ida f hat,glasses
-person J Jade f scarf
-silent V Victor m
-clue A is not beside 0
-clue A is line col f
-clue B is sees d
-clue C offset D * -3
-clue D only beside k
-clue E dist F 10
-clue F is line col d
-clue F is not border
-clue G is col 10
-clue H is line row a
-clue I is beside m
-clue I others f 2
-clue I is line row y
-clue J is not beside i
-clue J is on o
-clue * group glasses not border
-clue * more B A
-extra A is in C|E
-extra B is line col c
-extra C is in B
-extra E is in B|D
-extra F is not sees a
-extra G is beside j
-extra H is in A|E
-extra H is row 7
-solution A=1:9:4 B=1:11:11 C=1:8:2 D=1:2:5 E=1:5:1 F=1:3:9 G=1:4:10 H=1:7:6 I=1:10:3 J=1:6:7 V=1:1:8
+D.. Di. D.. D.. A.. A.. A.. A.. Ap. F.. F..
+D.. D.. Dj. D.. A.. Az1 A.. A.. A.. F.. F..
+D.. D.. D.. A.. A.. Az1 A.. A.. F.. F.. F..
+D.. D.. Dj. C.. C.. C.. C.. Ap. F.. Fw6 Fw6
+Di. Ee5 E.. E.. C.. C.. C.. C.. F.. F.. F..
+D.. Ee5 E.. E.. C.. C.. C.. Cb. F.. F.. F..
+D.. Ee5 E.. B.. B6. Cg4 Cg4 Cb. C.. F.. F..
+B.. B.. B.. Bd2 B.. B.. B7. B.. B.. F.. Fv.
+B7. B.. B.. Bd2 B6. B.. B.. B.. B.. Bd3 Fv.
+B.. B.. B.. Bd2 B.. B.. B.. B.. B.. Bd3 B..
+B.. Ba. B.. B.. B.. Ba. B.. B.. B.. Bd3 B..
+open Rooftops 1 3 N window
+open Rooftops 1 4 N window
+open Rooftops 2 4 E window
+open Rooftops 3 9 W window
+open Rooftops 5 11 E window
+open Rooftops 6 9 S window
+open Rooftops 1 9 E door closed
+open Rooftops 4 4 W door
+open Rooftops 9 10 N door
+person A Adam m glasses
+person B Bea f
+person C Carl m hat,glasses
+person D Dan m hat
+person E Eli m hat
+person F Faye f scarf
+person G Gina f
+person H Hana f hat
+person I Ivan m
+person J Jade f hat,glasses
+silent V Vera f
+clue A is sees d
+clue A others f 1
+clue B only beside d
+clue C is col 4
+clue D is line col p
+clue E dir H 1 -1
+clue F only beside z
+clue F is line col 6
+clue G dir C -1 0
+clue H is in E
+clue H is line row b
+clue I dist B 19
+clue I is row 2
+clue J is beside 6
+clue J alonewith B D
+extra A is in D|F
+extra B is col 11
+extra C is sees e
+extra D is in B
+extra E is not sees p
+extra E is not sees j
+extra G is sees w
+extra G is not sees d
+extra H is beside e
+extra I is not sees z
+extra J is not sees 7
+solution A=1:8:10 B=1:11:11 C=1:5:4 D=1:10:8 E=1:7:2 F=1:3:5 G=1:4:9 H=1:6:3 I=1:2:1 J=1:9:6 V=1:1:7
 ''',
   '''
 case cat-huge-121
@@ -62009,93 +61972,91 @@ setting flats
 area A Courtyard
 area B Roof Terrace
 area C Stairwell
-area D Living Room
-area E Cellar
-area F Bedroom
+area D Wine Cellar
+area E Bedroom
+area F Living Room
 area G Laundry
-kind 7 block flower bed
-kind u sit sunbed
-kind g sit long bench
-kind q sit long sofa
-kind r sit round rug
-kind Z block floor lamp
-kind m sit cat tree
-kind 8 block ladder
-kind d block crate
-kind l sit barrel
+kind 6 block hedge
+kind a sit tree
+kind 5 sit corner bench
+kind f sit long rug
+kind W block wine rack
+kind h block shelf
 kind e sit bed
 kind v block bookcase
-kind p block plant
+kind c sit stool
+kind o sit corner sofa
+kind r sit round rug
+kind t block small table
+kind Z block floor lamp
 kind w block washer
-climb d v w
+climb h v t w
 grid Apartment_Building 11 11
-A.. A.. F.. F.. F.. C.. G.. G.. G.. G.. Gw.
-A.. A.. F.. F.. Fe6 C.. D.. D.. Dq3 Dq3 Dq3
-A.. A.. F.. Fp. Fe6 C.. D.. D.. Dr. D.. D..
-A.. A.. F.. F.. F.. Cg2 D.. D.. D.. D.. D..
-A71 A71 F.. F.. F.. Cg2 D.. D.. D.. Dm4 D..
-A71 B.. F.. F.. F.. Cg2 D.. D.. D.. Dm4 D..
-B.. B.. F.. F.. F.. C.. D.. D.. D.. D.. D..
-B.. Bu. F.. Fv7 Fv7 C.. D.. DZ. D.. D.. DZ.
-B.. B.. El. E.. E.. E.. E.. E.. E85 E.. E..
-Bu. B.. E.. E.. E.. Ed. E.. E.. E85 E.. E..
-B.. B.. E.. E.. E.. E.. E.. E.. E85 E.. Ed.
-open Apartment_Building 7 5 E door
-open Apartment_Building 1 7 W door
-open Apartment_Building 3 7 W door
-open Apartment_Building 9 6 N door closed
-open Apartment_Building 3 3 W door
-open Apartment_Building 1 6 N window
-open Apartment_Building 2 11 E window
-open Apartment_Building 3 11 E window
-open Apartment_Building 10 3 W window
-open Apartment_Building 11 6 S window
+Aa. A.. E.. E.. E.. E.. E.. C.. Gw. G.. G..
+A.. A.. E.. E.. E.. E.. E.. C.. D.. D.. D..
+A.. A.. E.. E.. E.. E.. E.. C.. D.. D.. D..
+A61 A.. E.. E.. E.. E.. Ee5 C.. D54 D.. DW.
+A61 A61 E.. Ev6 Ev6 Ec. Ee5 C.. D54 D54 D..
+A.. B.. Fo7 Fo7 F.. Fo8 F.. C.. D.. D.. D..
+B.. B.. F.. Fo7 F.. Fo8 Fo8 Cf3 D.. D.. Dh.
+B52 B52 F.. Fr. FZ. Fr. F.. Cf3 D.. D.. D..
+B.. B52 F.. F.. F.. F.. F.. Cf3 D.. D.. D..
+B.. B.. F.. F.. F.. F.. F.. C.. D.. D.. D..
+B.. B.. F.. Ft. F.. F.. F.. C.. D.. D.. DW.
+open Apartment_Building 3 7 E door closed
+open Apartment_Building 6 9 W door closed
+open Apartment_Building 11 7 E door
+open Apartment_Building 1 11 S door closed
+open Apartment_Building 1 3 W door closed
 open Apartment_Building 11 8 S window
-open Apartment_Building 1 4 N window
-open Apartment_Building 5 3 W window
-open Apartment_Building 8 3 W window
+open Apartment_Building 2 11 E window
+open Apartment_Building 5 11 E window
+open Apartment_Building 11 10 S window
+open Apartment_Building 1 3 N window
+open Apartment_Building 1 5 N window
 open Apartment_Building 1 7 N window
+open Apartment_Building 8 3 W window
+open Apartment_Building 10 3 W window
+open Apartment_Building 11 4 S window
 open Apartment_Building 1 10 N window
-person A Anna f hat,scarf
-person B Ben m glasses
-person C Carl m hat,glasses
-person D Dan m
-person E Eli m hat
-person F Faye f
-person G Gina f glasses,scarf
-person H Hana f
-person I Ivan m glasses,scarf
-person J Jade f
-silent V Vera f
-clue A is row 2
-clue B only beside d
-clue C offset B -1 -3
-clue D is beside v
-clue E dir G -1 0
-clue E is in B
-clue F is areacorner
-clue G is line col l
-clue H notwith J
-clue I is sees r
-clue J with C
-clue J is col 5
-clue * count 1 on q
-clue * count 0 on m
-extra A is in D
-extra A is not sees Z
-extra B is row 10
-extra C is in E
-extra D is not sees u
-extra E is line col u
-extra F is not sees e
-extra F is not sees v
+person A Anna f
+person B Ben m hat,scarf
+person C Carl m glasses,scarf
+person D Dana f
+person E Eli m glasses,scarf
+person F Faye f glasses
+person G Gus m
+person H Hugo m
+person I Ivan m hat
+person J Jack m glasses
+silent V Vlad m
+clue A with F
+clue A is not sees 5
+clue B is in D
+clue C only beside e
+clue D dist C 3
+clue D is line row W
+clue E dist I 9
+clue E is beside w
+clue F is border
+clue G offset I * -3
+clue G is line row h
+clue H is line col v
+clue I is in A|D
+clue J is sees t
+clue J is sees f
+extra A is not sees v
+extra B is beside 5
+extra B is beside W
+extra C is not sees c
+extra D is in E|G
+extra F is line col 6
+extra F is in B|C
 extra G is in F|G
-extra G is not sees p
-extra H is in A|E
-extra H is in A|D
-extra I is line col d
-extra J is in C|E
-solution A=1:2:10 B=1:10:11 C=1:9:8 D=1:7:4 E=1:6:2 F=1:1:7 G=1:8:3 H=1:4:1 I=1:3:6 J=1:11:5 V=1:5:9
+extra H is line col t
+extra H is not border
+extra I is line row f
+solution A=1:8:2 B=1:5:11 C=1:3:7 D=1:4:5 E=1:1:10 F=1:10:1 G=1:7:6 H=1:2:4 I=1:9:9 J=1:11:8 V=1:6:3
 ''',
   '''
 case cat-huge-131
@@ -62191,171 +62152,176 @@ solution A=1:10:8 B=1:4:9 C=1:11:1 D=1:7:10 E=1:8:5 F=1:9:3 G=1:3:4 H=1:5:7 I=1:
   '''
 case cat-huge-132
 setting rooftops
-area A Roofs
-area B Balcony
-area C Back Yard
-area D Attic
+area A Back Yard
+area B Bakery
+area C Attic
+area D Balcony
 area E Alley
-area F Bakery
-kind a block chimney
-kind e sit steps
-kind h sit long bench
-kind b block plant
-kind f block bicycle
-kind p block bin
-kind d block washing line
-kind z block hedge
+area F Roofs
 kind j block crate
+kind w block till counter
+kind v sit basket
+kind i block trunk
+kind f block bicycle
 kind g block planter
-kind y block kitchen corner counter
-kind u block bread rack
-climb j y
+kind p block bin
+kind r sit fence
+kind q sit barrel
+kind a block chimney
+kind c block skylight
+kind d block washing line
+climb j w i
 grid Rooftops 11 11
-C.. C.. C.. Cd4 C.. C.. C.. C.. E.. E.. Eg8
-C.. C.. C.. Cd4 C.. C.. C.. Cp. C.. A.. Eg8
-C.. C.. C.. Cd4 C.. Cz6 C.. Aa. A.. A.. E..
-C.. C.. C.. C.. Cz6 Cz6 Aa. A.. A.. E.. E..
-C.. C.. C.. Cp. A.. A.. A.. A.. A.. A.. F..
-C.. Cz7 Cz7 A.. A.. Ae2 A.. A.. A.. F.. F..
-Cd5 Cd5 Cd5 B.. A.. Ae2 A.. A.. A.. Fy9 Fy9
-C.. B.. Bb. B.. A.. Ae2 A.. A.. Dj. Fy9 F..
-B.. B.. B.. B.. B.. B.. B.. Ae1 D.. F.. Fu.
-B.. B.. B.. Bh3 Bh3 Bh3 B.. Ae1 A.. F.. F..
-B.. B.. Bf. B.. B.. B.. B.. Ae1 A.. F.. F..
-open Rooftops 8 9 N window
-open Rooftops 5 11 W window
-open Rooftops 6 10 W window
-open Rooftops 11 11 E window
-person A Adam m hat
-person B Bea f glasses
+E.. E.. E.. E.. E.. E.. Ep. E.. E.. Eg4 Fa.
+Eg2 Eg2 E.. E.. E.. E.. E.. E.. E.. Eg4 F..
+E.. E.. E.. E.. Eq. E.. Ep. E.. E.. Fa. F..
+E.. E.. E.. E.. E.. E.. E.. Eq. E.. F.. F..
+B.. E.. E.. E.. E.. Er3 Er3 Er3 E.. F.. F..
+Bw1 Bw1 B.. E.. E.. E.. C.. C.. C.. F.. Fd6
+B.. Bv. B.. B.. E.. D.. C.. Ci. C.. F.. Fd6
+B.. B.. B.. B.. B.. D.. Df. Ci. F.. F.. Fd6
+Bv. B.. B.. B.. B.. D.. D.. F.. F.. F.. F..
+A.. A.. A.. A.. A.. A.. D.. D.. Df. F.. F..
+A.. A.. A.. Aj. Aj. A.. D.. D.. F.. Fc5 Fc5
+open Rooftops 6 2 N window
+open Rooftops 8 5 N window
+open Rooftops 9 1 W window
+open Rooftops 6 9 N window
+open Rooftops 7 9 E window
+open Rooftops 8 8 E window
+open Rooftops 8 8 W door
+open Rooftops 8 5 E door
+open Rooftops 10 2 N door closed
+person A Adam m hat,scarf
+person B Ben m scarf
 person C Carl m hat
-person D Dan m hat
-person E Eli m glasses,scarf
-person F Faye f scarf
-person G Gus m hat
-person H Hugo m
-person I Ida f hat,glasses,scarf
-person J Jack m glasses,scarf
-silent V Vera f
-clue A is row 5
-clue A is not sees a
-clue B is line col d
-clue C is beside b
-clue D offset F * -3
-clue D is line row f
-clue E is in C|E
-clue F only beside a
-clue G is sees b
-clue G is line row j
-clue G is not areacorner
-clue H is beside g
-clue H is line row g
-clue I alonewith E
-clue I is beside d
-clue J only beside e
-extra A is not sees y
-extra B is not sees b
-extra B is not sees f
-extra C is line col z
-extra D is line col h
-extra E is sees d
-extra F is line row z
-extra I is beside z
-extra J is line col a
-solution A=1:5:9 B=1:10:2 C=1:9:3 D=1:11:5 E=1:2:6 F=1:4:8 G=1:8:4 H=1:1:10 I=1:6:1 J=1:7:7 V=1:3:11
+person D Dana f scarf
+person E Eli m hat
+person F Faye f hat,glasses
+person G Gus m
+person H Hugo m glasses
+person I Ivan m
+person J Jack m hat,scarf
+silent V Viola f
+clue A is line col q
+clue B is line col v
+clue C dist J 3
+clue C others hat 3
+clue C only beside q
+clue D is sees f
+clue D is col 1
+clue E is beside p
+clue E is not sees g
+clue F dist G 9
+clue F dist H 4
+clue G is line row a
+clue H is col 10
+clue I dir E 0 1
+clue J with B
+extra A is not sees r
+extra A is not sees i
+extra B is line col w
+extra B is not border
+extra E is line row p
+extra F is sees c
+extra G is not sees q
+extra G is line row q
+extra H is line row i
+extra I is in D
+extra J is not sees v
+extra J is line row d
+solution A=1:2:8 B=1:5:2 C=1:4:5 D=1:8:1 E=1:1:6 F=1:10:11 G=1:3:9 H=1:7:10 I=1:11:7 J=1:6:4 V=1:9:3
 ''',
   '''
 case cat-huge-133
 setting home_cat
 area A Garden
 area B Hall
-area C Kitchen
-area D Garage
+area C Living Room
+area D Kitchen
 area E Bedroom
-area F Living Room
+area F Garage
 area G Bathroom
-kind e sit tree
+kind 2 block flower bed
 kind c sit stool
-kind u sit long rug
-kind k block kitchen worktop
-kind t block small table
-kind a sit car
-kind b sit bed
+kind i sit long bench
+kind d sit two-seat sofa
 kind r sit round rug
-kind Y block reading lamp
-kind g sit long sofa
 kind p block plant
+kind n block kitchen corner counter
+kind 1 sit corner bench
+kind x block food bowl
+kind b sit bed
+kind 0 block corner desk
+kind a sit car
 kind z block bathtub
-climb k t
+climb n 0
 grid Home 11 11
-A.. A.. G.. G.. Gz7 Gz7 G.. B.. EY. E.. E..
-A.. A.. G.. G.. G.. G.. G.. B.. E.. E.. Er.
-A.. A.. D.. D.. Da3 Da3 D.. B.. Eb4 Er. E..
-A.. A.. F.. Fp. F.. F.. F.. B.. Eb4 E.. E..
-A.. A.. Fg5 Fr. F.. F.. F.. B.. E.. E.. E..
-A.. A.. Fg5 F.. F.. F.. F.. B.. E.. E.. E..
-Ac. A.. Fg5 F.. F.. F.. F.. B.. C.. C.. C..
-A.. A.. Fr. F.. F.. F.. F.. Bu1 C.. C.. Ck2
-Ae. Ac. Fg6 Fc. F.. Ft. F.. Bu1 Cc. Ct. Ck2
-A.. A.. Fg6 F.. F.. Fc. F.. Bu1 C.. C.. C..
-Ae. A.. Fg6 F.. F.. F.. F.. B.. C.. C.. C..
-open Home 1 7 E door
-open Home 6 9 W door closed
-open Home 3 7 E door
-open Home 4 7 E door
-open Home 7 9 W door
-open Home 1 3 W door closed
-open Home 11 8 S window
-open Home 7 11 E window
-open Home 11 11 E window
-open Home 3 3 W window
-open Home 1 10 N window
-open Home 1 11 N window
-open Home 2 11 E window
-open Home 7 3 W window
-open Home 9 3 W window
-open Home 11 5 S window
-open Home 1 4 N window
-open Home 1 5 N window
-person A Adam m glasses
-person B Bea f
-person C Carl m hat,scarf
-person D Dan m hat
-person E Eva f
+Fa9 F.. F.. B.. G.. G.. G.. Gza Gza A.. A..
+Fa9 F.. F.. B.. G.. G.. G.. G.. G.. A.. A..
+C.. C.. C.. Bi3 E.. E.. E.. E.. E.. A.. Ac.
+C.. C.. C.. Bi3 Eb7 E.. E.. E08 E08 A21 A21
+C.. Cp. C.. Bi3 Eb7 E.. E.. E.. E08 A.. A21
+C.. C.. C.. B.. E.. E.. E.. E.. Ec. A.. A..
+C.. C.. C.. B.. D.. D16 D16 D.. D.. A.. A..
+C.. C.. C.. B.. D.. D16 D.. D.. D.. A.. A..
+C.. Cp. Cr. B.. D.. D.. D.. D.. D.. A.. A..
+C.. Cr. Cd4 B.. D.. D.. D.. Dn5 Dn5 A22 A22
+C.. C.. Cd4 B.. D.. Dx. D.. D.. Dn5 A22 A..
+open Home 2 3 E door
+open Home 1 5 W door
+open Home 8 3 E door
+open Home 6 5 W door
+open Home 9 5 W door
+open Home 8 9 E door
+open Home 11 4 S window
+open Home 3 1 W window
+open Home 4 1 W window
+open Home 11 1 S window
+open Home 9 9 E window
+open Home 10 9 E window
+open Home 11 6 S window
+open Home 5 9 E window
+open Home 1 1 N window
+open Home 1 3 N window
+open Home 1 8 N window
+open Home 1 9 E window
+person A Adam m hat,glasses,scarf
+person B Bea f hat,scarf
+person C Cora f
+person D Dan m scarf
+person E Eva f hat,scarf
 person F Finn m scarf
-person G Gus m
-person H Hana f hat
-person I Ivan m glasses
-person J Jade f hat
-silent V Vera f
-clue A only beside r
-clue B dist C 14
-clue B is row 10
-clue C diag G
-clue D others hat 2
-clue E is col 2
-clue E with I
-clue F is row 3
-clue F only beside b
-clue G is beside u
-clue H is line col c
-clue H is sees g
-clue I is line row g
-clue J is border
-clue J is areacorner
-clue * more A E
-extra A is beside c
-extra B is in C|G
-extra C is line col r
-extra C is not sees p
-extra D is in F
-extra D is sees p
-extra E is not sees a
-extra H is not sees c
-extra I is not sees k
-extra I is in A|C
-extra J is in F|G
-solution A=1:8:4 B=1:10:9 C=1:2:3 D=1:4:5 E=1:1:2 F=1:3:10 G=1:7:8 H=1:6:6 I=1:5:1 J=1:11:7 V=1:9:11
+person G Gina f
+person H Hana f
+person I Ivan m
+person J Jade f glasses
+silent V Vicky f
+clue A dist H 14
+clue A alonewith B
+clue B only beside b
+clue C alonewith G
+clue C is row 11
+clue D offset A -2 *
+clue E is front window
+clue F only beside n
+clue G is sees 1
+clue H is line row r
+clue I is not sees c
+clue J is line col b
+extra A is in E
+extra B is sees 0
+extra C is not sees 1
+extra D is in G
+extra D is col 7
+extra E is line row a
+extra F is line row p
+extra G is in A|C
+extra H is line col a
+extra I is not sees 0
+extra I is not sees d
+extra J only beside 1
+solution A=1:4:9 B=1:5:6 C=1:11:11 D=1:2:7 E=1:1:3 F=1:9:8 G=1:8:10 H=1:10:1 I=1:3:4 J=1:7:5 V=1:6:2
 ''',
   '''
 case cat-huge-134
@@ -63087,381 +63053,393 @@ setting flats
 area A Roof Terrace
 area B Courtyard
 area C Stairwell
-area D Bedroom
-area E Laundry
-area F Cellar
-area G Living Room
+area D Wine Cellar
+area E Bedroom
+area F Living Room
+area G Laundry
 kind 4 block planter
 kind u sit sunbed
 kind i block bin
-kind b block bicycle
 kind r sit round rug
+kind W block wine rack
+kind 5 sit corner bench
+kind j sit steps
+kind l sit barrel
 kind e sit bed
+kind Y block reading lamp
+kind c sit stool
+kind o sit corner sofa
+kind k block scratching post
+kind Z block floor lamp
 kind f sit long rug
 kind w block washer
-kind 9 sit log pile
-kind l sit barrel
-kind 8 block ladder
-kind s sit two-seat sofa
-kind k block scratching post
-kind x sit window seat
 climb w
 grid Apartment_Building 12 12
-A.. A.. A.. Au. A.. A.. A.. A.. A.. A41 A41 A..
-Bi. B.. B.. Bi. B.. B.. B.. B.. B.. B.. B.. B..
-G.. Gs6 Gs6 Gr. G.. G.. G.. F.. F.. F.. F94 F..
-Gx8 G.. G.. G.. G.. G.. G.. F.. F.. Fl. F94 F..
-Gx8 G.. G.. G.. G.. G.. G.. F.. F.. F85 F94 F..
-G.. G.. G.. G.. G.. G.. G.. F.. F.. F85 F.. F..
-Gx7 Gk. G.. G.. G.. G.. G.. F.. F.. F85 F.. F..
-Gx7 G.. G.. G.. G.. Gk. G.. F.. F.. F.. Fl. F..
-G.. Gr. G.. G.. G.. G.. G.. F.. F.. F.. F.. F..
-Cr. C.. C.. C.. Cr. C.. Cb. C.. C.. C.. C.. Cb.
-D.. D.. D.. D.. D.. D.. D.. D.. D.. De2 E.. E..
-D.. D.. D.. D.. Df3 Df3 Df3 D.. D.. De2 E.. Ew.
-open Apartment_Building 9 3 S door closed
-open Apartment_Building 9 11 S door
-open Apartment_Building 11 6 N door closed
-open Apartment_Building 11 11 N door closed
-open Apartment_Building 3 8 N door
-open Apartment_Building 4 1 W window
-open Apartment_Building 5 1 W window
-open Apartment_Building 7 1 W window
-open Apartment_Building 8 1 W window
-open Apartment_Building 10 1 W window
-open Apartment_Building 11 1 W window
-open Apartment_Building 12 4 S window
-open Apartment_Building 12 6 S window
-open Apartment_Building 12 12 E window
-open Apartment_Building 3 9 N window
-open Apartment_Building 3 12 E window
-open Apartment_Building 9 12 E window
-open Apartment_Building 3 1 N window
-person A Adam m glasses
-person B Bea f glasses,scarf
-person C Carl m scarf
-person D Dana f
-person E Eli m hat,glasses,scarf
-person F Faye f
-person G Gus m glasses,scarf
+D.. Dl. DW. D.. D.. D.. Gw. Fo8 Fo8 F.. F.. F..
+D.. D.. D.. Dl. Dj4 D.. G.. Fo8 F.. F.. F.. F..
+D.. D.. D.. D.. Dj4 D.. G.. Fr. F.. F.. Fo7 F..
+D.. D53 D.. D.. Dj4 D.. G.. F.. F.. Fr. Fo7 Fo7
+D53 D53 DW. D.. D.. D.. G.. F.. F.. F.. F.. F..
+Cr. C.. C.. C.. C.. Cr. C.. F.. Fk. F.. F.. FZ.
+Ee6 Ee6 E.. E.. E.. E.. E.. F.. F.. Ff9 Ff9 Ff9
+E.. EY. E.. E.. E.. E.. E.. F.. F.. Fk. F.. F..
+Ee5 Ec. Ec. E.. E.. E.. E.. F.. F.. F.. F.. F..
+Ee5 E.. EY. E.. E.. E.. E.. F.. F.. F.. FZ. F..
+A.. A41 A41 A.. A.. A.. A.. A.. A.. Au. A.. A..
+B.. Bi. Bi. B42 B42 B.. B.. B.. B.. B.. B.. B..
+open Apartment_Building 5 5 S door
+open Apartment_Building 5 7 S door
+open Apartment_Building 6 8 W door closed
+open Apartment_Building 7 4 N door closed
+open Apartment_Building 10 6 S door
+open Apartment_Building 6 1 W window
+open Apartment_Building 1 3 N window
+open Apartment_Building 1 6 N window
+open Apartment_Building 2 1 W window
+open Apartment_Building 10 1 S window
+open Apartment_Building 10 2 S window
+open Apartment_Building 10 5 S window
+open Apartment_Building 1 10 N window
+open Apartment_Building 2 12 E window
+open Apartment_Building 10 12 S window
+open Apartment_Building 1 7 N window
+person A Anna f hat
+person B Ben m
+person C Cora f scarf
+person D Dan m hat
+person E Eli m hat,scarf
+person F Faye f hat,glasses
+person G Gina f hat
 person H Hana f
-person I Ivan m scarf
-person J Jade f hat,glasses,scarf
-person K Karl m scarf
-silent V Val m
-clue A offset D -2 -3
-clue A only beside x
-clue B dir K -1 0
-clue C only beside 4
-clue D is sees r
-clue E is line col 4
-clue E is not on 9
-clue F is beside f
-clue G alonewith E K
-clue G is front window
-clue H dir J 0 -1
-clue H is not sees s
-clue I is col 2
-clue J is line col k
-clue J is in A|B
-clue K only on l
-clue * count 0 on s
-extra A is not sees k
-extra B is in B|G
-extra B is areacorner
-extra D is in F|G
-extra D is line col r
-extra E is not border
-extra F is row 12
-extra G is in E|F
-extra H is not sees 4
-extra I is in A|C
-extra J is in B|D
-solution A=1:6:1 B=1:3:7 C=1:1:9 D=1:8:4 E=1:7:11 F=1:12:8 G=1:9:12 H=1:5:5 I=1:10:2 J=1:2:6 K=1:4:10 V=1:11:3
+person I Ivan m hat,scarf
+person J Jack m scarf
+person K Karl m hat,glasses
+silent V Victor m
+clue A is not beside W
+clue A others scarf 1
+clue B others m 3
+clue B is not border
+clue C notwith G
+clue C dir G 1 0
+clue C is line col W
+clue D dir C 1 0
+clue D is line col f
+clue E is in A
+clue F is line row 5
+clue F is sees k
+clue G is line row r
+clue H is not beside k
+clue I is front door
+clue J is beside k
+clue J is not sees r
+clue K is areacorner
+clue K is in C|E
+clue * count 1 on c
+extra A is not sees f
+extra B is sees o
+extra D is sees Z
+extra E is sees u
+extra E is sees 4
+extra G is in G
+extra H is not sees j
+extra H is not sees 5
+extra I is line row k
+extra I is not sees w
+extra J is beside f
+extra K is in E
+solution A=1:1:5 B=1:2:10 C=1:4:3 D=1:10:12 E=1:11:4 F=1:5:9 G=1:3:7 H=1:12:6 I=1:6:8 J=1:8:11 K=1:7:1 V=1:9:2
 ''',
   '''
 case cat-huge-143
 setting catcafe
 area A Garden
 area B Hall
-area C Reading Nook
-area D Cafe Room
-area E Kitchen
-area F Nap Room
-area G Play Room
+area C Cafe Room
+area D Play Room
+area E Nap Room
+area F Kitchen
+area G Reading Nook
 kind 0 sit tree
-kind 3 block flower bed
-kind w block plant
-kind r block bookshelf
+kind y sit long bench
+kind z sit garden bench
 kind n sit round rug
-kind q sit long sofa
-kind o sit armchair
 kind d block till counter
+kind b block small table
 kind a sit stool
-kind e sit corner bench
-kind v block kitchen worktop
-kind t block shelf
+kind k sit cat tree
+kind h block scratching post
 kind j sit cat bed
 kind 5 block floor lamp
-kind k sit cat tree
-kind i block cardboard box
-climb r d v t i
+kind v block kitchen worktop
+kind t block shelf
+kind s block bookcase
+climb d b v t s
 grid Cat_Cafe 12 12
-A.. A.. D.. D.. D.. D.. D.. Br. G.. G.. G.. G..
-A.. A.. D.. D.. D.. Da. D.. B.. Gi. G.. Gi. G..
-A0. A.. D.. D.. D.. D.. D.. B.. G.. G.. Gk7 G..
-A.. A.. D.. D.. D.. Dd4 Dd4 B.. G.. G.. Gk7 G..
-A.. A.. Dd3 Dd3 De5 D.. D.. Bn. G.. G.. G.. Gk8
-A.. A.. D.. De5 De5 D.. Da. B.. G.. G.. G.. Gk8
-A.. Aw. E.. E.. E.. E.. Ev6 B.. F.. F5. Fj. F..
-A.. A.. E.. E.. E.. E.. Ev6 B.. F5. F.. F.. F..
-A.. A.. E.. E.. E.. Et. E.. Br. F.. Fj. F.. F..
-Aw. A31 E.. E.. Et. E.. E.. B.. F.. F.. F.. F..
-A31 A31 C.. C.. C.. Cq2 Cq2 Cq2 C.. C.. C.. C..
-A.. A.. C.. C.. C.. C.. Co. C.. C.. C.. C.. Cr.
-open Cat_Cafe 2 7 E door closed
-open Cat_Cafe 6 9 W door
-open Cat_Cafe 10 7 E door
-open Cat_Cafe 10 9 W door
-open Cat_Cafe 11 4 N door
-open Cat_Cafe 1 3 W door
-open Cat_Cafe 1 8 N window
+G.. G5. G.. G.. G.. B.. Fv6 Fv6 F.. F.. A.. A..
+G.. Gs7 Gs7 G.. G.. B.. F.. F.. Fa. F.. A.. A..
+G.. G5. G.. G.. G.. B.. F.. F.. F.. F.. Ay1 A..
+E.. E.. E.. E.. E5. B.. F.. F.. F.. F.. Ay1 A..
+E.. E.. E5. E.. E.. B.. F.. Fa. Ft. Ft. Ay1 A..
+Ej. E.. E.. Ej. E.. B.. D.. D.. D.. D.. A.. A0.
+C.. C.. Ca. Cb. C.. B.. D.. D.. Dk5 D.. A.. A..
+C.. C.. C.. Cd3 Cd3 Bn. D.. D.. Dk5 D.. Az. A..
+C.. C.. C.. C.. C.. By2 D.. Dh. D.. D.. A.. A0.
+C.. C.. C.. C.. Ca. By2 D.. Dk4 Dk4 D.. A.. A..
+C.. C.. C.. C.. Cb. By2 Dh. D.. Dj. Dj. A.. A..
+C.. C.. C.. C.. C.. B.. D.. D.. D.. D.. A.. A..
+open Cat_Cafe 1 5 E door closed
+open Cat_Cafe 4 7 W door
+open Cat_Cafe 6 5 E door closed
+open Cat_Cafe 12 7 W door closed
+open Cat_Cafe 7 5 E door closed
+open Cat_Cafe 9 10 E door
+open Cat_Cafe 12 6 S window
+open Cat_Cafe 7 1 W window
+open Cat_Cafe 9 1 W window
 open Cat_Cafe 12 3 S window
+open Cat_Cafe 7 10 E window
 open Cat_Cafe 12 7 S window
 open Cat_Cafe 12 9 S window
-open Cat_Cafe 1 4 N window
-open Cat_Cafe 2 3 W window
-open Cat_Cafe 6 3 W window
-open Cat_Cafe 7 3 W window
-open Cat_Cafe 8 12 E window
-open Cat_Cafe 1 11 N window
-open Cat_Cafe 1 12 E window
-open Cat_Cafe 3 12 E window
-person A Anna f scarf
-person B Bea f glasses,scarf
-person C Cora f
-person D Dan m scarf
-person E Eva f hat
-person F Finn m scarf
-person G Gina f
-person H Hugo m
+open Cat_Cafe 5 1 W window
+open Cat_Cafe 1 8 N window
+open Cat_Cafe 1 10 E window
+open Cat_Cafe 2 10 E window
+open Cat_Cafe 1 2 N window
+open Cat_Cafe 1 5 N window
+person A Adam m
+person B Bea f
+person C Carl m
+person D Dana f scarf
+person E Eva f hat,glasses
+person F Faye f
+person G Gina f hat
+person H Hugo m hat
 person I Ivan m
-person J Jade f hat,glasses,scarf
-person K Kira f hat
-silent V Vince m
-clue A is sees t
-clue A is line col 5
-clue B dir C 1 -1
-clue B is line row d
-clue C is col 5
-clue C is not beside d
-clue D is line col v
-clue E only beside i
-clue F only beside j
-clue G is in A
-clue H is not border
-clue H is in D|G
-clue I is on a
-clue J offset G * 3
-clue J is line row w
-clue K dist G 8
-clue * count 0 on k
-extra B is not sees e
-extra C is not sees q
-extra D is line col o
-extra D is line col d
-extra E is col 11
-extra F is beside 5
-extra G is not sees 0
-extra G is border
-extra H is line row e
-extra J is sees w
-extra K is in C|D
-extra K is line col r
-solution A=1:10:9 B=1:5:2 C=1:3:5 D=1:9:7 E=1:1:11 F=1:8:10 G=1:12:1 H=1:6:3 I=1:2:6 J=1:7:4 K=1:11:8 V=1:4:12
+person J Jack m hat
+person K Karl m
+silent V Victor m
+clue A is beside n
+clue B is in F|G
+clue B is not beside a
+clue C dir J 1 0
+clue C is sees z
+clue D is in A|C
+clue E is front door
+clue F dist H 12
+clue F dist D 12
+clue G dist F 3
+clue H only beside d
+clue I is beside h
+clue J is row 4
+clue J others any 1
+clue K is line row b
+clue * count 0 on v
+clue * count 1 on 0
+extra B is in E|F
+extra C is not sees h
+extra D is not sees b
+extra D is in C|D
+extra E is in D
+extra F is not sees z
+extra G is not sees n
+extra G is row 2
+extra H is line row h
+extra I is beside k
+extra I is not sees 0
+extra J is in C|F
+extra K is line col 5
+solution A=1:7:6 B=1:3:10 C=1:5:11 D=1:10:4 E=1:12:7 F=1:1:1 G=1:2:3 H=1:9:5 I=1:8:8 J=1:4:9 K=1:11:2 V=1:6:12
 ''',
   '''
 case cat-huge-144
 setting rooftops
-area A Attic
-area B Bakery
-area C Balcony
-area D Roofs
-area E Back Yard
-area F Alley
-kind l block wardrobe
-kind j block crate
-kind w block till counter
-kind u block bread rack
-kind g block planter
-kind h sit long bench
-kind b block plant
-kind f block bicycle
+area A Roofs
+area B Back Yard
+area C Alley
+area D Balcony
+area E Bakery
+area F Attic
 kind a block chimney
+kind c block skylight
+kind 6 block aerial
+kind h sit long bench
+kind j block crate
+kind g block planter
 kind e sit steps
-kind z block hedge
 kind k block cardboard box
 kind p block bin
-climb l j w k
+kind b block plant
+kind y block kitchen corner counter
+kind w block till counter
+kind v sit basket
+kind x block pastry case
+kind i block trunk
+climb j k y w x i
 grid Rooftops 12 12
-D.. D.. D.. D.. D.. B.. Bw2 Bw2 B.. B.. Bu. F..
-D.. Db. D.. D.. D.. B.. B.. B.. B.. F.. F.. F..
-D.. De7 De7 De7 C.. C.. C.. C.. C.. F.. Fp. Fgb
-D.. D.. Cf. C.. C.. C.. C.. Cb. C.. F.. Fk. Fgb
-D.. Da. C.. C.. Ch6 Ch6 Ch6 C.. C.. F.. F.. F..
-C.. Cb. C.. C.. C.. C.. C.. C.. Cg5 Cg5 F.. F..
-C.. Cg3 C.. C.. C.. C.. C.. A.. A.. A.. F.. F..
-E.. Cg3 Ch4 Ch4 Ch4 C.. C.. A.. Fp. Fea Fea Fea
-E.. C.. E.. Cf. A.. C.. Aj. A.. F.. F.. Fg9 F..
-E.. E.. E.. E.. Al1 Al1 A.. A.. A.. F.. Fg9 F..
-E.. E.. E.. Ez8 A.. A.. Aj. A.. A.. F.. F.. F..
-E.. E.. Ef. Ez8 E.. Ef. E.. A.. A.. F.. F.. Fk.
-open Rooftops 7 9 S window
-open Rooftops 9 5 N window
-open Rooftops 12 8 W window
-open Rooftops 1 6 N window
-open Rooftops 1 9 N window
-open Rooftops 2 9 E window
-open Rooftops 1 6 W door closed
-open Rooftops 1 11 E door closed
-person A Anna f
-person B Bea f glasses
-person C Carl m hat
-person D Dana f glasses
-person E Eva f
-person F Faye f hat,glasses
-person G Gina f hat
-person H Hana f hat,glasses
-person I Ida f glasses,scarf
-person J Jade f scarf
-person K Karl m glasses
-silent V Vicky f
-clue A is beside h
-clue B only beside g
-clue C dir B 0 -1
-clue D is on k
-clue E dir A -1 -1
-clue E is sees h
-clue F is line row a
-clue F is col 6
-clue G dist H 9
-clue H is in D
-clue H is line col a
-clue I is line col g
-clue I is line row k
-clue J only beside p
-clue K only beside f
-extra A is line col j
-extra B is not sees k
-extra B is in E|F
-extra C is not sees g
-extra C is not sees e
-extra E is line row e
-extra G is line row j
-extra H is beside b
-extra I is in C|F
-extra J is line row b
-extra K is line row g
-solution A=1:6:7 B=1:10:10 C=1:7:8 D=1:12:12 E=1:3:5 F=1:5:6 G=1:9:3 H=1:1:2 I=1:4:9 J=1:2:11 K=1:8:4 V=1:11:1
+C.. C.. C.. C.. Ce6 Cg5 C.. C.. C.. C.. C.. Cp.
+C.. C.. C.. C.. Ce6 Cg5 C.. C.. C.. C.. F.. F..
+C.. E.. E.. C.. Ce6 C.. C.. C.. C.. C.. F.. Fj.
+C.. E.. E.. Ev. Ey9 C.. Ck. C.. C.. F.. F.. F..
+E.. E.. E.. E.. Ey9 Ey9 C.. C.. Fi. F.. Fj. F..
+E.. Ey7 E.. E.. E.. E.. C.. Cg4 Cg4 Fi. F.. F..
+Ey7 Ey7 E.. E.. E.. E.. E.. E.. D.. D.. D.. Db.
+A.. A.. Ev. E.. E.. E.. E.. E.. D.. D.. D.. B..
+A.. A.. A.. Ac2 E.. Ew8 Ew8 E.. D.. D.. D.. B..
+A.. A.. Aa. Ac2 E.. E.. E.. E.. Db. D.. Bj. B..
+A.. A6. A.. A.. A.. A.. E.. Exa B.. B.. B.. B..
+Aa. Ac1 Ac1 A.. A.. A.. E.. Exa Bh3 Bh3 Bh3 B..
+open Rooftops 3 2 W window
+open Rooftops 7 1 W window
+open Rooftops 12 8 S window
+open Rooftops 2 12 E window
+open Rooftops 3 12 E window
+open Rooftops 6 12 E window
+open Rooftops 1 12 S door closed
+open Rooftops 8 9 W door
+person A Adam m glasses
+person B Ben m glasses,scarf
+person C Carl m hat,glasses
+person D Dan m
+person E Eli m
+person F Faye f glasses
+person G Gina f scarf
+person H Hugo m
+person I Ivan m
+person J Jack m hat,scarf
+person K Kira f hat
+silent V Vlad m
+clue A is line row p
+clue A is col 8
+clue B is line row i
+clue C is line col c
+clue D is sees v
+clue D offset C -2 *
+clue D is col 10
+clue E dist A 2
+clue F others any 2
+clue F is line row k
+clue G notwith D
+clue H is line row x
+clue H is in B|F
+clue I is beside j
+clue J others m 3
+clue J is line col v
+clue K is col 5
+clue K is on y
+extra B is not sees w
+extra B is areacorner
+extra C is not sees c
+extra C is line col 6
+extra E is in C|E
+extra E is not sees p
+extra F is in A|E
+extra G is not sees i
+extra G is not sees 6
+extra H is line col j
+extra I is in B
+extra J is in C|D
+solution A=1:1:8 B=1:6:7 C=1:10:2 D=1:8:10 E=1:2:9 F=1:4:3 G=1:7:6 H=1:12:12 I=1:11:11 J=1:3:4 K=1:5:5 V=1:9:1
 ''',
   '''
 case cat-huge-145
 setting home_cat
 area A Garden
 area B Hall
-area C Living Room
-area D Bathroom
+area C Bathroom
+area D Garage
 area E Bedroom
-area F Garage
-area G Kitchen
+area F Kitchen
+area G Living Room
 kind p block plant
-kind j sit fence
+kind h block hedge
+kind t block small table
 kind c sit stool
-kind u sit long rug
-kind f sit corner sofa
-kind r sit round rug
-kind g sit long sofa
+kind 8 block cardboard box
+kind Z block floor lamp
 kind z block bathtub
-kind b sit bed
+kind r sit round rug
 kind a sit car
+kind b sit bed
+kind 3 sit cat bed
 kind k block kitchen worktop
-kind l block long table
-kind s block shelf
-climb k l s
+kind d sit two-seat sofa
+kind 4 block scratching post
+climb t 8 k
 grid Home 12 12
-A.. A.. A.. Ac. A.. A.. A.. A.. A.. A.. A.. A..
-A.. Aj1 Aj1 Aj1 A.. A.. Ac. A.. A.. A.. Ap. Ap.
-E.. E.. Fa8 F.. F.. D.. D.. Dr. D.. D.. D.. Dz5
-E.. E.. Fa8 F.. F.. D.. Dr. D.. D.. D.. D.. Dz5
-E.. Eb7 B.. B.. B.. B.. B.. B.. Bu2 Bu2 Bu2 B..
-E.. Eb7 C.. C.. C.. C.. C.. C.. G.. G.. Gk9 Gk9
-Ec. E.. C.. Cf3 Cf3 C.. C.. C.. G.. G.. G.. G..
-E.. E.. Cp. Cf3 C.. C.. C.. C.. G.. G.. G.. G..
-Ec. E.. Cg4 Cr. C.. C.. C.. C.. G.. G.. Gc. Gla
-E.. E.. Cg4 C.. C.. C.. C.. C.. G.. G.. G.. Gla
-E.. Eb6 Cg4 C.. C.. C.. C.. C.. G.. G.. G.. G..
-E.. Eb6 Cr. C.. C.. C.. Cp. C.. G.. G.. G.. Gs.
-open Home 4 4 S door
-open Home 4 6 S door
-open Home 6 5 N door
-open Home 7 2 E door
-open Home 7 9 W door closed
-open Home 3 6 N door
-open Home 5 12 E window
-open Home 12 4 S window
-open Home 12 5 S window
-open Home 3 7 N window
-open Home 3 8 N window
-open Home 3 11 N window
-open Home 3 2 N window
-open Home 8 1 W window
-open Home 12 1 W window
-open Home 3 3 N window
-open Home 8 12 E window
+A.. A.. G.. G.. G.. Gd7 Gd7 B.. C.. C.. C.. C..
+A.. A.. G.. G.. G.. Gr. G.. B.. C.. C.. C.. C..
+A.. A.. G.. G.. G.. G.. G.. B.. C.. Cr. C.. C..
+A.. A.. G.. G4. G.. G.. G.. B.. Cz2 C.. C.. C..
+A.. A.. Gt. G.. G.. G.. G4. BZ. Cz2 C.. C.. C..
+Ah1 Ah1 Gc. G.. Gt. Gc. G.. B.. C.. C.. C.. Cr.
+Ac. At. D.. D.. Da3 Da3 D.. B.. Eb4 Eb4 E.. E..
+Ap. A.. F.. Ft. Fk6 Fk6 F.. B8. E.. Er. E.. E..
+A.. A.. F.. Fc. F.. F.. F.. B8. E.. E.. E.. E..
+A.. A.. F.. F.. F.. Ft. F.. B.. E.. E.. E.. E..
+A.. Ap. F.. F.. F.. Fc. Fk5 B.. E.. E.. E.. E..
+A.. A.. F.. F.. F.. F.. Fk5 BZ. E3. Ec. E.. E3.
+open Home 4 7 E door
+open Home 3 9 W door
+open Home 7 7 E door closed
+open Home 10 9 W door
+open Home 10 7 E door
+open Home 4 3 W door
+open Home 1 8 N window
+open Home 1 9 N window
+open Home 2 12 E window
+open Home 3 12 E window
+open Home 7 3 W window
+open Home 9 12 E window
 open Home 11 12 E window
-open Home 12 12 S window
-person A Anna f scarf
-person B Bea f hat
-person C Cora f
-person D Dana f glasses,scarf
-person E Eva f hat
-person F Finn m hat
-person G Gina f hat
-person H Hana f
-person I Ivan m
-person J Jack m scarf
-person K Karl m
-silent V Vera f
-clue A offset K -1 *
-clue A is line col z
-clue B is in B|D
-clue C is line col c
-clue D is sees b
-clue E is beside z
-clue F only beside r
-clue G dir J 1 -1
-clue G is border
-clue H only on a
-clue H is front window
-clue I others hat 2
-clue J with C
-clue J is front door
-clue K offset I 2 3
-extra A is in A|G
-extra B is not border
-extra B is not sees c
-extra C is in C
-extra D is line row c
-extra D is not sees f
-extra F is col 4
-extra F is not sees g
-extra G is sees r
-extra I is not sees l
-extra I is not sees u
-extra J is not sees b
-extra K is not sees a
-extra K is in F|G
-solution A=1:10:12 B=1:5:10 C=1:6:7 D=1:2:2 E=1:4:11 F=1:8:4 G=1:12:5 H=1:3:3 I=1:9:6 J=1:7:8 K=1:11:9 V=1:1:1
+open Home 12 12 E window
+open Home 10 3 W window
+open Home 12 3 W window
+open Home 12 5 S window
+open Home 1 4 N window
+open Home 1 6 N window
+open Home 5 3 W window
+person A Adam m
+person B Ben m hat
+person C Cora f glasses
+person D Dan m hat
+person E Eva f hat,glasses,scarf
+person F Faye f glasses,scarf
+person G Gus m
+person H Hugo m glasses
+person I Ida f
+person J Jack m glasses
+person K Karl m hat,glasses
+silent V Victor m
+clue A is line row r
+clue B dist H 3
+clue B is not on k
+clue C dist G 7
+clue D others hat 1
+clue D is sees c
+clue E only on b
+clue F is sees 4
+clue F is border
+clue G is row 2
+clue H alonewith A E
+clue H is not sees t
+clue I offset C -3 -2
+clue J is on d
+clue K is not sees h
+clue * group hat not border
+extra A is in A|E
+extra A is not sees b
+extra B is beside k
+extra C only beside c
+extra C is line row h
+extra D is line col 4
+extra F is not sees d
+extra G is in A|B
+extra H is line col b
+extra I is not sees z
+extra I is not sees a
+extra K is in A|C
+extra K is line row Z
+solution A=1:8:12 B=1:10:7 C=1:6:5 D=1:11:4 E=1:7:10 F=1:4:1 G=1:2:8 H=1:9:9 I=1:3:3 J=1:1:6 K=1:5:11 V=1:12:2
 ''',
   '''
 case cat-huge-146
@@ -63735,97 +63713,96 @@ setting school
 area A Yard
 area B Hall
 area C Classroom
-area D Canteen
-area E Library
+area D Library
+area E Canteen
 area F Gym
-kind b sit long bench
-kind q block bookshelf
-kind j block corner desk
-kind c sit stool
+kind h block hedge
+kind e sit tree
 kind o block bookcase
-kind l block long table
-kind x block canteen counter
+kind k block blackboard
+kind q block bookshelf
+kind c sit stool
 kind t block small table
-kind v block volleyball net
+kind x block canteen counter
 kind m sit mat
+kind v block volleyball net
+kind b sit long bench
 kind p sit corner bench
-climb q j o l x t
+climb o q t x
 grid School 12 12
-Fpd F.. F.. Fbb F.. Fbc Fbc Fbc Fm. F.. Ab1 A..
-Fpd Fpd F.. Fbb F.. F.. F.. F.. F.. F.. Ab1 A..
-F.. F.. F.. Fbb F.. F.. Fm. Fva Fva Fva Ab1 A..
-F.. F.. F.. F.. F.. F.. F.. F.. F.. F.. A.. A..
-D.. D.. D.. Bq. E.. E.. E.. E.. Eo8 Eo8 A.. A..
-D.. D.. D.. Bq. E.. E.. E.. E.. E.. E.. A.. A..
-D.. D.. D.. B.. E.. E.. Eo9 Eo9 E.. Et. Ab2 A..
-D.. D.. D.. B.. Et. Ec. E.. E.. E.. Ec. Ab2 A..
-D.. Dx7 D.. B.. C.. C.. C.. C.. C.. Cc. Ab2 A..
-Dc. Dx7 Dc. B.. C.. C.. Cc. Co4 Co4 Cj3 A.. A..
-Dl5 D.. Dx6 B.. C.. C.. C.. C.. Cj3 Cj3 A.. A..
-Dl5 D.. Dx6 B.. C.. C.. C.. C.. C.. C.. A.. A..
-open School 7 3 E door
-open School 7 5 W door
-open School 11 5 W door closed
-open School 4 3 S door
-open School 4 10 E door closed
-open School 12 4 S window
-open School 9 10 E window
-open School 12 6 S window
-open School 12 9 S window
-open School 8 1 W window
-open School 10 1 W window
-open School 12 1 W window
-open School 7 10 E window
-open School 1 2 N window
+C.. Cq. Ck5 Ck5 C.. C.. E.. Et. E.. Ex8 Ex8 E..
+C.. C.. C.. C.. C.. C.. E.. Ec. E.. E.. E.. E..
+B.. B.. B.. B.. Bo3 Bo3 B.. B.. B.. Bo4 Bo4 B..
+F.. Fm. F.. F.. F.. F.. F.. D.. D.. D.. D.. D..
+F.. F.. F.. F.. F.. F.. F.. D.. D.. D.. D.. D..
+Fpb Fpb Fv9 Fv9 Fv9 F.. F.. D.. D.. D.. Dc. Dc.
+Fpb Fba F.. F.. F.. F.. F.. D.. D.. D.. Do7 Do7
+F.. Fba F.. F.. F.. F.. F.. D.. D.. D.. D.. D..
+F.. Fba F.. F.. F.. F.. F.. D.. Do6 Do6 D.. D..
+F.. Fm. F.. F.. F.. F.. F.. D.. D.. D.. D.. D..
+A.. A.. A.. A.. A.. A.. A.. A.. Ah1 A.. A.. A..
+A.. Ah2 Ah2 A.. A.. A.. A.. Ae. Ah1 Ah1 A.. A..
+open School 2 2 S door
+open School 2 12 S door closed
+open School 4 1 N door closed
+open School 4 12 N door closed
+open School 10 5 S door
+open School 3 1 W window
+open School 1 3 N window
+open School 1 6 N window
+open School 6 12 E window
+open School 7 12 E window
+open School 10 9 S window
 open School 1 8 N window
-open School 2 10 E window
-person A Adam m hat,glasses
-person B Bea f hat,glasses
-person C Carl m scarf
-person D Dana f hat,scarf
-person E Eva f
+open School 1 11 N window
+open School 8 1 W window
+open School 10 1 S window
+open School 10 3 S window
+person A Adam m
+person B Bea f
+person C Carl m hat
+person D Dana f hat
+person E Eva f glasses,scarf
 person F Faye f scarf
-person G Gus m
-person H Hana f hat,glasses
-person I Ida f glasses,scarf
-person J Jack m hat,scarf
-person K Kira f hat
-silent V Vanda f
-clue A is on b
-clue B is line col c
-clue B is border
-clue C is beside o
-clue C is beside c
-clue D is in A|C
-clue E dir H -1 -1
-clue E is row 4
-clue F dir B 0 -1
-clue F is row 10
-clue G is line col j
-clue H is sees o
-clue I is in A|E
-clue J is areacorner
-clue K is sees j
-clue K alonewith F
-clue * group scarf not border
-clue * count 1 on c
-extra A is in B|F
-extra A is line row m
-extra B is in F
-extra C is line col o
-extra D is in A|B
-extra D is sees b
-extra E is in E|F
-extra F is in B|C
-extra G is beside v
-extra G is col 9
-extra H is line col p
-extra I is in E
-extra I is line col b
-extra J is not sees q
-extra J is not sees v
-extra K is col 10
-solution A=1:3:4 B=1:1:6 C=1:8:7 D=1:11:11 E=1:4:1 F=1:10:5 G=1:2:9 H=1:7:2 I=1:6:8 J=1:5:3 K=1:9:10 V=1:12:12
+person G Gina f glasses
+person H Hugo m
+person I Ivan m hat,glasses
+person J Jade f hat
+person K Kira f hat,glasses
+silent V Viola f
+clue A offset I * -2
+clue A is in E|F
+clue B is not sees o
+clue C is sees e
+clue D is on b
+clue D is row 8
+clue E dist A 14
+clue E only beside h
+clue F offset E * -2
+clue F is row 6
+clue G dist A 9
+clue G is not sees b
+clue H is not sees c
+clue I is not sees e
+clue J only beside v
+clue J is row 5
+clue K is line row k
+clue K is in C|F
+clue * count 0 on o
+extra A is in D|F
+extra B is not sees h
+extra B is not border
+extra C is beside e
+extra E is not sees p
+extra F is in D|E
+extra G is not sees t
+extra H is col 12
+extra H is in A|B
+extra I is in B|F
+extra I is not sees q
+extra J is line col k
+extra K is line row q
+solution A=1:4:3 B=1:2:11 C=1:12:7 D=1:8:2 E=1:11:10 F=1:6:8 G=1:10:6 H=1:3:12 I=1:9:5 J=1:5:4 K=1:1:1 V=1:7:9
 ''',
   '''
 case cat-huge-150
@@ -64188,289 +64165,284 @@ solution A=1:9:12 B=1:11:1 C=1:6:8 D=1:1:11 E=1:3:9 F=1:7:6 G=1:8:10 H=1:10:5 I=
   '''
 case cat-huge-154
 setting flats
-area A Roof Terrace
-area B Courtyard
+area A Courtyard
+area B Roof Terrace
 area C Stairwell
-area D Bedroom
-area E Laundry
-area F Living Room
-area G Cellar
-kind g sit long bench
+area D Laundry
+area E Living Room
+area F Bedroom
+area G Wine Cellar
 kind 6 block hedge
-kind a sit tree
-kind j sit steps
-kind e sit bed
-kind Y block reading lamp
-kind y sit cat bed
+kind i block bin
+kind 5 sit corner bench
+kind g sit long bench
+kind Z block floor lamp
 kind w block washer
-kind o sit corner sofa
+kind q sit long sofa
 kind r sit round rug
 kind t block small table
-kind 8 block ladder
-kind l sit barrel
+kind e sit bed
+kind f sit long rug
+kind y sit cat bed
+kind W block wine rack
+kind j sit steps
 climb w t
 grid Apartment_Building 12 12
-A.. A.. F.. F.. F.. F.. Fo6 Fo6 C.. D.. D.. De5
-A.. A.. F.. F.. F.. F.. Fr. Fo6 C.. D.. D.. De5
-A.. A.. F.. F.. F.. Ft. F.. F.. Cj3 D.. D.. D..
-A.. Ag1 F.. F.. F.. F.. F.. F.. Cj3 D.. Dy. D..
-A.. Ag1 F.. F.. F.. F.. F.. F.. Cj3 D.. D.. D..
-A.. Ag1 F.. Fo7 Fr. F.. F.. F.. C.. D.. D.. D..
-B.. B.. F.. Fo7 Fo7 Ft. F.. F.. C.. D.. D.. D..
-B.. B.. G.. G.. G.. G.. G.. G.. C.. D.. DY. De4
-B.. B.. G.. G.. G.. G88 G88 G88 C.. D.. Dy. De4
-B.. B62 G.. G.. G.. Gl. G.. G.. C.. D.. D.. DY.
-B62 B62 G89 G89 G89 G.. G.. G.. C.. D.. D.. D..
-Ba. B.. G.. G.. G.. G.. G.. G.. C.. E.. Ew. E..
-open Apartment_Building 7 8 E door
-open Apartment_Building 8 10 W door
-open Apartment_Building 12 8 E door closed
-open Apartment_Building 12 10 W door
-open Apartment_Building 1 3 W door closed
-open Apartment_Building 1 9 N window
-open Apartment_Building 1 12 E window
-open Apartment_Building 6 12 E window
-open Apartment_Building 7 12 E window
+A.. A.. E.. E.. E.. E.. E.. E.. E.. C.. F.. F..
+A.. Ai. E.. E.. E.. E.. E.. E.. E.. CZ. F.. F..
+A.. A.. E.. E.. E.. EZ. E.. E.. E.. C.. F.. F..
+A.. A.. Eq4 E.. Et. E.. E.. E.. Er. C.. Ff7 F..
+A.. A61 Eq4 Er. E.. Et. E.. E.. Eq5 Cg3 Ff7 F..
+A61 A61 Eq4 E.. E.. E.. E.. E.. Eq5 Cg3 Ff7 Fe6
+B.. B.. EZ. E.. E.. E.. E.. E.. Eq5 Cg3 F.. Fe6
+B.. B.. G.. Gg8 G.. G.. G.. G.. G.. C.. F.. F..
+B.. B.. G.. Gg8 G.. G.. G.. G.. GW. C.. F.. Fy.
+B.. B.. Gja Gg8 G.. G.. G.. G.. G.. C.. F.. F..
+B52 B52 Gja G.. G.. G.. G59 GW. G.. C.. D.. D..
+B.. B52 Gja G.. G.. G.. G59 G59 G.. C.. Dw. D..
+open Apartment_Building 3 9 E door closed
+open Apartment_Building 3 11 W door
+open Apartment_Building 11 9 E door
+open Apartment_Building 11 11 W door
+open Apartment_Building 3 3 W door
 open Apartment_Building 12 10 S window
+open Apartment_Building 11 12 E window
+open Apartment_Building 1 3 W window
 open Apartment_Building 1 4 N window
-open Apartment_Building 1 7 N window
 open Apartment_Building 5 3 W window
+open Apartment_Building 2 12 E window
+open Apartment_Building 3 12 E window
+open Apartment_Building 6 12 E window
 open Apartment_Building 11 3 W window
 open Apartment_Building 12 5 S window
-open Apartment_Building 12 8 S window
-person A Anna f
-person B Bea f scarf
+open Apartment_Building 12 7 S window
+person A Adam m hat,scarf
+person B Ben m
 person C Carl m
-person D Dan m
-person E Eva f hat,glasses,scarf
-person F Faye f glasses,scarf
-person G Gina f hat,scarf
-person H Hugo m hat
-person I Ida f
-person J Jack m
-person K Kira f hat
+person D Dana f glasses
+person E Eva f
+person F Faye f
+person G Gina f
+person H Hana f glasses
+person I Ivan m hat,scarf
+person J Jade f scarf
+person K Kira f
 silent V Vanda f
-clue A alonewith C H
-clue A is corner
+clue A is beside g
+clue B offset K * -3
 clue B is line row r
-clue C is not sees o
-clue D offset I -1 1
-clue D others any 2
-clue E is sees w
-clue F is col 7
-clue F is line row e
-clue G is beside 8
-clue G is col 4
-clue H is on y
-clue I is line row j
-clue J notwith E
-clue K is beside 6
-extra A is not sees 6
-extra B is in E|F
-extra B is line row o
-extra C is in D|E
-extra C is in C|D
-extra D is not sees a
-extra E is front door
-extra F is line col r
-extra I is sees t
-extra I is not sees g
-extra J is line col 8
-extra J is not sees t
-extra K is line col g
-solution A=1:1:12 B=1:6:3 C=1:5:10 D=1:2:6 E=1:12:9 F=1:8:7 G=1:10:4 H=1:4:11 I=1:3:5 J=1:11:8 K=1:9:2 V=1:7:1
+clue C is col 4
+clue C is border
+clue D is sees t
+clue D is sees r
+clue E is areacorner
+clue F is in B|G
+clue G is line row i
+clue G is line col y
+clue H dir B 1 1
+clue H is not beside t
+clue I is beside q
+clue I is sees Z
+clue J only beside 5
+clue K alonewith E J
+extra A is line col g
+extra B is in A|D
+extra D is not sees Z
+extra E is not sees 6
+extra E is not sees w
+extra F is in B|F
+extra F is line row W
+extra H is in A|E
+extra J is sees j
+extra K is in G
+extra K is not sees j
+solution A=1:8:10 B=1:4:2 C=1:1:4 D=1:5:9 E=1:12:3 F=1:9:1 G=1:2:12 H=1:6:7 I=1:7:8 J=1:11:6 K=1:10:5 V=1:3:11
 ''',
   '''
 case cat-huge-155
 setting catcafe
 area A Garden
 area B Hall
-area C Reading Nook
-area D Play Room
+area C Play Room
+area D Kitchen
 area E Cafe Room
-area F Nap Room
-area G Kitchen
-kind 3 block flower bed
+area F Reading Nook
+area G Nap Room
+kind 1 block hedge
+kind 0 sit tree
+kind z sit garden bench
 kind y sit long bench
-kind m sit long rug
-kind r block bookshelf
-kind q sit long sofa
-kind n sit round rug
 kind k sit cat tree
-kind h block scratching post
-kind i block cardboard box
-kind d block till counter
-kind c block food bowl
-kind a sit stool
-kind g sit window seat
 kind j sit cat bed
-kind p sit two-seat sofa
-kind o sit armchair
 kind u block kitchen corner counter
-kind t block shelf
-climb r i d u t
+kind b block small table
+kind a sit stool
+kind d block till counter
+kind e sit corner bench
+kind r block bookshelf
+kind 5 block floor lamp
+kind p sit two-seat sofa
+kind n sit round rug
+climb u b d r
 grid Cat_Cafe 12 12
-F.. Fj. F.. F.. F.. D.. Di. D.. D.. D.. D.. Dh.
-Fp9 F.. F.. Fj. F.. D.. Dk5 Dk5 D.. D.. D.. D..
-Fp9 Fo. F.. F.. F.. Dh. D.. D.. D.. D.. D.. D..
-B.. Bm3 Bm3 Bm3 B.. B.. B.. B.. B.. B.. B.. B..
-G.. G.. G.. C.. C.. C.. Ec. E.. E.. E.. E.. E..
-G.. Gt. G.. C.. C.. C.. E.. Ea. E.. Ea. E.. E..
-G.. G.. G.. C.. C.. C.. E.. E.. E.. E.. Ed6 Ed6
-G.. G.. G.. C.. C.. Cq4 Ec. E.. E.. E.. E.. Eg8
-G.. G.. Gua C.. Cn. Cq4 E.. Ed7 Ed7 E.. E.. Eg8
-Gt. Gua Gua Cr. C.. Cq4 E.. E.. E.. E.. E.. E..
-A.. A.. A.. A.. A.. A.. A.. A.. A.. A31 A31 A..
-A.. A.. A.. A.. Ay2 Ay2 Ay2 A.. A.. A31 A.. A..
-open Cat_Cafe 3 5 S door
-open Cat_Cafe 3 12 S door
-open Cat_Cafe 5 1 N door
-open Cat_Cafe 5 5 N door
-open Cat_Cafe 5 9 N door closed
-open Cat_Cafe 10 9 S door
-open Cat_Cafe 8 12 E window
-open Cat_Cafe 9 12 E window
-open Cat_Cafe 4 12 E window
-open Cat_Cafe 10 5 S window
+A.. A.. D.. D.. D.. D.. D.. D.. D.. D.. Du5 Du5
+A.. A.. D.. D.. Db. Da. D.. D.. D.. D.. D.. Du5
+A0. A.. E.. E.. Ee8 Ee8 Ea. B.. C.. C.. C.. C..
+A.. A.. E.. E.. Ee8 E.. E.. B.. Ck3 C.. C.. C..
+A.. A.. E.. E.. E.. E.. E.. B.. Ck3 C.. C.. Cj.
+A.. A.. E.. Ea. Ed7 Ed7 E.. B.. C.. C.. C.. C..
+A.. A.. Ed6 Ed6 E.. E.. E.. B.. C.. C.. C.. Ck4
+A.. A.. E.. E.. E.. E.. E.. By2 Cj. C.. C.. Ck4
+A11 Az. F.. F.. F.. F.. F.. By2 G.. G.. Gj. G..
+A11 A11 F.. F.. F.. F.. F.. By2 G.. G.. G.. Gp9
+A.. A0. F.. F.. F5. F.. F5. B.. G.. Gj. G.. Gp9
+A.. A.. Fr. F.. F.. F.. Fr. B.. G.. G.. G.. Gn.
+open Cat_Cafe 2 8 S door
+open Cat_Cafe 6 7 E door closed
+open Cat_Cafe 6 9 W door closed
+open Cat_Cafe 12 9 W door
+open Cat_Cafe 9 4 N door
+open Cat_Cafe 4 3 W door
+open Cat_Cafe 12 8 S window
+open Cat_Cafe 3 12 E window
+open Cat_Cafe 7 12 E window
 open Cat_Cafe 1 6 N window
-open Cat_Cafe 1 7 N window
-open Cat_Cafe 1 12 E window
-open Cat_Cafe 6 12 E window
-open Cat_Cafe 10 10 S window
-open Cat_Cafe 1 3 N window
-open Cat_Cafe 3 1 W window
-open Cat_Cafe 6 1 W window
-open Cat_Cafe 10 1 S window
-open Cat_Cafe 10 2 S window
-person A Anna f glasses,scarf
+open Cat_Cafe 1 9 N window
+open Cat_Cafe 1 10 N window
+open Cat_Cafe 5 3 W window
+open Cat_Cafe 8 3 W window
+open Cat_Cafe 10 3 W window
+open Cat_Cafe 12 3 S window
+open Cat_Cafe 12 5 S window
+open Cat_Cafe 10 12 E window
+open Cat_Cafe 12 12 S window
+person A Anna f
 person B Bea f
-person C Carl m
+person C Cora f
 person D Dana f
-person E Eli m glasses
-person F Finn m
-person G Gus m hat
-person H Hugo m scarf
-person I Ivan m
-person J Jack m hat,glasses
-person K Kira f
-silent V Val m
-clue A only beside t
-clue B offset K -2 *
-clue B is beside g
-clue C is line col o
-clue D with F
-clue E is beside p
-clue F is row 5
-clue F is line col k
-clue G is beside i
-clue H offset K * -1
-clue I is in B|F
-clue I is col 9
-clue J with B
-clue J is row 8
-clue J is not beside d
-clue K is not sees y
-clue * count 0 on d
-extra A is not border
-extra A is sees u
-extra B is line row q
-extra C is not sees t
-extra C is in A|G
-extra D is in B|E
-extra D is not sees a
-extra E is line row h
-extra G is not sees k
-extra H is in C|D
-extra K is line col q
-solution A=1:6:3 B=1:10:12 C=1:11:2 D=1:9:11 E=1:1:1 F=1:5:8 G=1:2:7 H=1:7:5 I=1:4:9 J=1:8:10 K=1:12:6 V=1:3:4
+person E Eva f
+person F Faye f hat
+person G Gina f scarf
+person H Hugo m hat,scarf
+person I Ida f
+person J Jade f hat,glasses,scarf
+person K Kira f hat
+silent V Vicky f
+clue A alonewith G
+clue A is areacorner
+clue B dist K 15
+clue B is beside a
+clue C is beside b
+clue D only beside e
+clue E is in A|F
+clue E is line row a
+clue F is not sees y
+clue G is line col a
+clue H dist K 9
+clue H is col 11
+clue I is in C|E
+clue I is not border
+clue J dir E -1 -1
+clue J only on 0
+clue K is in G
+extra A is in F|G
+extra B is in B|D
+extra C is line row b
+extra D is sees d
+extra E is sees z
+extra F is on y
+extra G is not sees d
+extra G is not sees a
+extra H is line col u
+extra I is line row k
+extra K is line row r
+extra K is sees n
+solution A=1:9:3 B=1:1:6 C=1:2:4 D=1:5:5 E=1:6:2 F=1:8:8 G=1:10:7 H=1:4:11 I=1:7:9 J=1:3:1 K=1:12:10 V=1:11:12
 ''',
   '''
 case cat-huge-156
 setting rooftops
-area A Alley
-area B Balcony
-area C Attic
-area D Back Yard
-area E Roofs
-area F Bakery
-kind e sit steps
-kind g block planter
-kind f block bicycle
-kind b block plant
-kind l block wardrobe
-kind k block cardboard box
+area A Attic
+area B Alley
+area C Bakery
+area D Roofs
+area E Balcony
+area F Back Yard
+kind m block bookcase
+kind 0 block candle
 kind i block trunk
-kind j block crate
-kind a block chimney
-kind d block washing line
+kind k block cardboard box
+kind g block planter
 kind w block till counter
+kind u block bread rack
 kind x block pastry case
-climb l k i j w x
+kind v sit basket
+kind a block chimney
+kind h sit long bench
+kind f block bicycle
+kind r sit fence
+kind p block bin
+climb m i k w x
 grid Rooftops 12 12
-F.. F.. F.. F.. F.. C.. Ck. B.. Be5 D.. Dj. D..
-Fwa Fwa F.. Fxb Fxb C.. C.. Bb. Be5 B.. Dj. D..
-F.. F.. F.. Ci. C.. C.. C.. B.. Be5 Bf. D.. D..
-F.. F.. C.. Cl7 Ck. C.. C.. B.. B.. B.. B.. D..
-F.. F.. C.. Cl7 C.. Ci. C.. B.. B.. B.. Bf. B..
-F.. C.. C.. C.. C.. C.. Cl6 E.. B.. B.. B.. Bb.
-C.. C.. C.. C.. C.. C.. Cl6 E.. E.. E.. E.. E..
-A.. A.. C.. C.. C.. Ag3 C.. E.. E.. E.. E.. E..
-A.. A.. Ae4 Ae4 Ae4 Ag3 E.. E.. E.. E.. E.. E..
-A.. A.. A.. A.. A.. A.. A.. E.. Ed8 E.. Ed9 Ea.
-A.. A.. A.. A.. Ae1 Ae1 Ae1 E.. Ed8 E.. Ed9 Ea.
-A.. Ag2 Ag2 A.. A.. A.. A.. E.. Ed8 E.. Ed9 Eb.
-open Rooftops 4 7 E window
-open Rooftops 6 7 E window
-open Rooftops 8 5 S window
-open Rooftops 1 1 N window
-open Rooftops 1 4 N window
-open Rooftops 2 1 W window
-open Rooftops 3 4 N door
-open Rooftops 7 7 E door closed
-open Rooftops 9 4 N door closed
-person A Adam m
-person B Ben m scarf
-person C Cora f glasses
-person D Dana f glasses
-person E Eli m glasses,scarf
-person F Faye f hat,glasses
-person G Gus m scarf
-person H Hugo m scarf
+A.. A.. A0. Ak. A.. A.. A.. A.. F.. F.. F.. F..
+A.. A.. A.. Ak. A.. A.. A.. A.. F.. F.. F.. F..
+A.. A.. A.. A.. A.. A.. A.. A.. F.. Fr8 Fr8 Fr8
+Ef. A.. A.. A.. A.. A.. A0. A.. Fp. F.. F.. F..
+E.. A.. A.. Am2 Am2 A.. A.. Cv. C.. F.. F.. F..
+E.. E.. A.. A.. A.. A.. C.. C.. C.. Cu. F.. C..
+E.. E.. Eh7 Am1 Am1 A.. Ai. C.. C.. C.. C.. C..
+E.. E.. Eh7 A.. A.. A.. C.. C.. C.. Cx6 Cx6 Cu.
+E.. E.. Eh7 Ai. B.. B.. D.. Da. D.. Cw5 Cw5 C..
+E.. E.. E.. B.. B.. B.. B.. D.. D.. D.. C.. C..
+E.. E.. B.. B.. B.. B.. Bg4 Bg4 B.. Bk. C.. C..
+E.. E.. B.. B.. B.. B.. B.. B.. Bg3 Bg3 B.. C..
+open Rooftops 1 1 W window
+open Rooftops 2 8 E window
+open Rooftops 8 6 S window
+open Rooftops 5 9 N window
+open Rooftops 6 10 E window
+open Rooftops 8 12 E window
+open Rooftops 8 9 S door closed
+open Rooftops 11 10 E door
+person A Anna f hat
+person B Ben m hat
+person C Carl m
+person D Dana f scarf
+person E Eli m hat
+person F Faye f
+person G Gina f scarf
+person H Hugo m hat
 person I Ida f glasses
-person J Jade f hat
-person K Kira f glasses,scarf
-silent V Vera f
-clue A dist I 17
-clue B is line col k
-clue C is row 10
-clue D offset H * -2
-clue E is beside e
-clue E is line row f
-clue F offset G -2 *
-clue F alonewith K
-clue F is line col w
-clue G is sees d
-clue H is row 8
-clue I is beside g
-clue J is row 5
-clue J is line col g
-clue K is areacorner
-extra A is in A|D
-extra A is in D|E
-extra B is not sees w
-extra B is not sees g
-extra C is line col e
-extra C is sees g
-extra D is in B|D
-extra D is in B|F
-extra G is line row g
-extra G is line col d
-extra H is line col b
-extra I is line col x
-extra J is line row i
-extra K is not sees k
-extra K is row 4
-solution A=1:2:11 B=1:11:7 C=1:10:6 D=1:6:10 E=1:3:8 F=1:7:1 G=1:9:9 H=1:8:12 I=1:12:4 J=1:5:2 K=1:4:3 V=1:1:5
+person J Jack m
+person K Karl m glasses,scarf
+silent V Viola f
+clue A is on x
+clue B dir A -1 1
+clue C only beside a
+clue D with K
+clue D is not sees 0
+clue E is beside i
+clue F offset C 1 1
+clue F only beside k
+clue G is col 5
+clue H others m 0
+clue H is in E
+clue H is line row i
+clue I is in A|D
+clue I is row 3
+clue I is not beside 0
+clue J is in C|E
+clue K is line row v
+clue K is sees 0
+clue * group f not border
+extra B is in F
+extra B is not sees u
+extra D is not sees w
+extra F is not border
+extra G is line row 0
+extra J is line row u
+extra J is in B|C
+solution A=1:8:10 B=1:1:11 C=1:10:8 D=1:2:2 E=1:7:6 F=1:11:9 G=1:4:5 H=1:9:1 I=1:3:3 J=1:6:12 K=1:5:7 V=1:12:4
 ''',
   '''
 case cat-huge-157
@@ -65316,99 +65288,95 @@ setting flats
 area A Courtyard
 area B Roof Terrace
 area C Stairwell
-area D Laundry
+area D Basement
 area E Living Room
 area F Bedroom
-area G Cellar
-kind n sit garden bench
-kind b block bicycle
-kind g sit long bench
+area G Laundry
+kind 7 block flower bed
+kind 4 block planter
 kind u sit sunbed
-kind r sit round rug
-kind Z block floor lamp
-kind w block washer
-kind o sit corner sofa
-kind f sit long rug
-kind e sit bed
-kind z block wardrobe
 kind p block plant
-kind 9 sit log pile
-kind l sit barrel
-kind d block crate
-climb w z d
+kind j sit steps
+kind 2 block cardboard box
+kind q sit long sofa
+kind r sit round rug
+kind f sit long rug
+kind k block scratching post
+kind e sit bed
+kind Y block reading lamp
+kind z block wardrobe
+kind w block washer
+climb 2 z w
 grid Apartment_Building 12 12
-A.. A.. E.. E.. E.. E.. C.. F.. F.. F.. F.. Fe7
-A.. An. Ef4 Ef4 Ef4 E.. C.. Fe5 F.. F.. Fz6 Fe7
-A.. A.. Er. E.. E.. E.. Cr. Fe5 F.. F.. Fz6 F..
-A.. Ab. E.. E.. Er. Eo2 C.. F.. F.. Fp. F.. F..
-A.. A.. Ef3 E.. Eo2 Eo2 C.. F.. F.. F.. F.. F..
-An. A.. Ef3 E.. E.. E.. C.. F.. F.. F.. F.. F..
-Bu. Bg1 Ef3 E.. E.. E.. C.. F.. F.. F.. F.. F..
-B.. Bg1 E.. E.. E.. E.. C.. Gl. G.. G98 G.. G..
-B.. Bg1 E.. E.. E.. E.. C.. G.. G.. G98 G.. G..
-B.. B.. E.. E.. E.. E.. CZ. G.. G.. G98 G.. G..
-B.. B.. E.. E.. E.. E.. C.. G.. G.. G.. G.. G..
-B.. B.. D.. D.. D.. Dw. Cr. Gl. G.. Gz9 Gz9 Gd.
-open Apartment_Building 9 6 E door closed
-open Apartment_Building 1 8 W door closed
-open Apartment_Building 11 8 W door closed
-open Apartment_Building 12 3 N door closed
-open Apartment_Building 11 3 W door closed
-open Apartment_Building 12 7 S window
-open Apartment_Building 12 3 W window
-open Apartment_Building 12 6 S window
+G.. Gw. C.. F.. Ff8 F.. FY. F.. F.. F.. A.. A..
+G.. G.. C.. Fe7 Ff8 F.. F.. F.. F.. FY. A.. A..
+D.. D.. C.. Fe7 Ff8 F.. Fz9 Fz9 F.. F.. A.. A..
+D.. D.. C.. F.. F.. F.. F.. F.. F.. F.. A.. A..
+D.. D.. Cp. F.. Fza Fza F.. F.. F.. F.. A.. A71
+D.. D.. C.. E.. E.. E.. E.. E.. E.. E.. A71 A71
+D.. D2. C.. E.. E.. E.. E.. E.. E.. Eq4 B.. B..
+Dj3 D2. C.. E.. Ef5 E.. E.. E.. Er. Eq4 B.. B..
+Dj3 D.. C.. E.. Ef5 Er. E.. E.. E.. Eq4 B42 B..
+Dj3 D.. C.. E.. Ef5 E.. Ek. E.. E.. E.. B42 B..
+D.. D.. Cp. E.. E.. E.. E.. E.. E.. Ek. B.. Bu.
+D.. D.. C.. E.. Ef6 Ef6 Ef6 E.. E.. E.. B.. B..
+open Apartment_Building 2 2 E door closed
+open Apartment_Building 4 4 W door closed
+open Apartment_Building 12 2 E door closed
+open Apartment_Building 7 4 W door
+open Apartment_Building 3 10 E door closed
 open Apartment_Building 1 3 N window
-open Apartment_Building 1 6 N window
-open Apartment_Building 9 3 W window
-open Apartment_Building 1 8 N window
-open Apartment_Building 1 10 N window
-open Apartment_Building 4 12 E window
-open Apartment_Building 8 12 E window
-open Apartment_Building 11 12 E window
+open Apartment_Building 4 1 W window
+open Apartment_Building 6 1 W window
+open Apartment_Building 7 1 W window
+open Apartment_Building 6 10 E window
+open Apartment_Building 12 4 S window
 open Apartment_Building 12 8 S window
-person A Adam m hat
-person B Ben m
-person C Cora f scarf
-person D Dan m glasses
-person E Eli m glasses,scarf
-person F Finn m hat
-person G Gus m scarf
-person H Hugo m glasses
-person I Ida f glasses,scarf
-person J Jade f hat
-person K Kira f scarf
-silent V Viola f
-clue A is not beside 9
-clue B is beside e
-clue C offset H 3 -2
-clue C is on l
-clue D is in C
-clue D is not beside Z
-clue E others glasses 1
-clue E is line row o
-clue F is line row z
-clue F is col 12
-clue G is col 6
-clue G is not in E
-clue H dir B 0 -1
-clue I dist A 5
-clue I is not sees f
-clue J dist D 5
-clue K is on n
-clue K is line col g
-clue * more D B
-extra A is not sees w
-extra A is not sees z
-extra B is col 11
-extra D is line row g
-extra E is in E|G
-extra F is in D|F
-extra H is in C|F
-extra H is in B|F
-extra I is not sees l
-extra J is not sees n
-extra J is not sees Z
-solution A=1:11:9 B=1:1:11 C=1:8:8 D=1:7:7 E=1:4:3 F=1:3:12 G=1:12:6 H=1:5:10 I=1:10:5 J=1:9:4 K=1:2:2 V=1:6:1
+open Apartment_Building 1 5 N window
+open Apartment_Building 1 7 N window
+open Apartment_Building 1 10 E window
+open Apartment_Building 1 1 W window
+person A Anna f hat
+person B Ben m glasses
+person C Carl m hat
+person D Dana f hat,glasses,scarf
+person E Eli m glasses
+person F Faye f glasses,scarf
+person G Gina f
+person H Hana f
+person I Ivan m hat
+person J Jack m
+person K Karl m hat,scarf
+silent V Vera f
+clue A is line col j
+clue B is beside 7 x2
+clue C is not beside f
+clue D offset C 1 -2
+clue D is areacorner
+clue E is line col Y
+clue F is line row e
+clue G is sees f
+clue H is front door
+clue I alonewith G
+clue I is row 4
+clue J only beside r
+clue K dir J -1 -1
+clue K is not sees 7
+extra A is in C|D
+extra A is line row f
+extra C is not sees f
+extra C is not sees q
+extra D is not sees z
+extra E is in E
+extra F is in C|G
+extra F is not sees w
+extra G is in D|F
+extra G is line col z
+extra H is in E|F
+extra I is in B|F
+extra J only beside q
+extra K is line row 2
+solution A=1:3:1 B=1:5:11 C=1:11:12 D=1:12:10 E=1:6:7 F=1:2:3 G=1:1:6 H=1:7:4 I=1:4:8 J=1:9:9 K=1:8:5 V=1:10:2
 ''',
   '''
 case cat-huge-167
@@ -65418,285 +65386,286 @@ area B Hall
 area C Nap Room
 area D Kitchen
 area E Reading Nook
-area F Play Room
-area G Cafe Room
-kind 1 block hedge
+area F Cafe Room
+area G Play Room
 kind w block plant
-kind m sit long rug
-kind j sit cat bed
-kind 5 block floor lamp
-kind v block kitchen worktop
-kind a sit stool
-kind b block small table
-kind t block shelf
-kind r block bookshelf
+kind 3 block flower bed
 kind n sit round rug
+kind j sit cat bed
+kind g sit window seat
+kind u block kitchen corner counter
+kind t block shelf
+kind b block small table
+kind a sit stool
+kind s block bookcase
+kind d block till counter
+kind f block long table
 kind k sit cat tree
 kind i block cardboard box
 kind h block scratching post
-kind e sit corner bench
-kind g sit window seat
-climb v b t r i
+climb u t b s d f i
 grid Cat_Cafe 12 12
-G.. Gg9 Gg9 Ge7 Ge7 Gb. B.. F.. F.. F.. A.. A..
-G.. G.. G.. G.. Ge7 Ga. B.. F.. F.. F.. A11 A11
-G.. G.. G.. G.. G.. Ge8 B.. Fh. F.. Fk5 A.. A..
-G.. G.. Ga. G.. Ge8 Ge8 B.. F.. F.. Fk5 A12 A..
-G.. G.. Gb. G.. G.. G.. B.. F.. F.. Fi. A12 A..
-G.. G.. G.. G.. G.. G.. B.. F.. Fk6 Fk6 A.. A..
-C.. C.. C.. Cj. C.. C.. B.. E.. E.. E.. A.. A..
-C.. C.. C.. C.. C.. C.. Bm3 En. E.. Er. A.. A..
-C.. C.. C.. C.. C.. C.. Bm3 E.. E.. Er. A.. A..
-Cj. C.. C5. C5. C.. C.. Bm3 E.. E.. E.. Aw. A..
-D.. Dv4 Dv4 D.. D.. D.. D.. D.. D.. Dt. A.. A..
-D.. D.. D.. D.. D.. D.. D.. Da. Db. Da. A.. A..
-open Cat_Cafe 5 6 E door
-open Cat_Cafe 6 8 W door closed
-open Cat_Cafe 7 6 E door
-open Cat_Cafe 7 8 W door
-open Cat_Cafe 11 5 N door
-open Cat_Cafe 1 10 E door
-open Cat_Cafe 1 2 N window
-open Cat_Cafe 1 3 N window
-open Cat_Cafe 1 7 N window
-open Cat_Cafe 7 1 W window
-open Cat_Cafe 12 2 S window
+A.. A.. G.. Gk8 G.. G.. G.. G.. G.. G.. G.. G..
+A.. A.. G.. Gk8 G.. Gi. G.. G.. G.. Gk9 Gh. G..
+A.. A.. G.. Gh. G.. G.. G.. G.. G.. Gk9 G.. Gi.
+Aw. A.. F.. F.. F.. F.. F.. F.. F.. Bn. C.. C..
+A.. A.. F.. F.. F.. F.. F.. Fd5 Fd5 B.. C.. C..
+A.. A.. F.. F.. F.. F.. F.. F.. F.. B.. Cj. Cg2
+A31 A.. F.. F.. F.. F.. F.. F.. Ff6 B.. C.. Cg2
+A31 A31 F.. F.. Fa. F.. F.. F.. Ff6 B.. C.. C..
+A.. A.. F.. F.. Ff7 Ff7 F.. F.. Fa. B.. E.. E..
+Aw. A.. D.. D.. Da. D.. D.. D.. Dt. B.. E.. E..
+A.. A.. D.. Du3 Db. D.. D.. D.. D.. B.. Es4 Es4
+A.. A.. D.. Du3 Du3 D.. D.. Dt. D.. Bn. E.. E..
+open Cat_Cafe 6 9 E door
+open Cat_Cafe 8 11 W door closed
+open Cat_Cafe 9 11 W door
+open Cat_Cafe 11 9 E door closed
+open Cat_Cafe 3 8 S door closed
+open Cat_Cafe 6 3 W door closed
+open Cat_Cafe 6 12 E window
+open Cat_Cafe 7 12 E window
+open Cat_Cafe 12 10 S window
+open Cat_Cafe 8 12 E window
+open Cat_Cafe 10 3 W window
 open Cat_Cafe 12 3 S window
-open Cat_Cafe 12 10 E window
-open Cat_Cafe 9 10 E window
-open Cat_Cafe 1 8 N window
-open Cat_Cafe 1 9 N window
-open Cat_Cafe 6 10 E window
+open Cat_Cafe 12 9 S window
+open Cat_Cafe 10 12 E window
+open Cat_Cafe 12 11 S window
+open Cat_Cafe 4 3 W window
+open Cat_Cafe 8 3 W window
 open Cat_Cafe 1 5 N window
-open Cat_Cafe 2 1 W window
-person A Anna f scarf
-person B Bea f scarf
-person C Carl m hat,glasses
-person D Dana f glasses
-person E Eva f hat
-person F Faye f hat
+open Cat_Cafe 1 7 N window
+open Cat_Cafe 1 9 N window
+person A Adam m hat,glasses
+person B Ben m
+person C Cora f glasses
+person D Dana f
+person E Eva f hat,glasses,scarf
+person F Finn m glasses,scarf
 person G Gina f
-person H Hana f glasses
-person I Ida f hat,glasses
-person J Jack m
-person K Kira f hat,glasses
+person H Hugo m hat
+person I Ida f glasses
+person J Jack m hat
+person K Karl m hat
 silent V Vicky f
-clue A is row 3
-clue A is line col e
-clue B offset D -3 *
-clue C is sees k
-clue D alone
-clue E is not sees w
-clue E is row 9
-clue F is col 12
-clue G is beside h
-clue H is line col r
-clue H is not front door
-clue I is in E|G
-clue J dist I 8
-clue J is on v
-clue K only on e
-clue K only beside a
-clue * count 1 on j
-extra B is not sees b
-extra B is not sees g
-extra C is line row b
-extra D is not sees a
-extra D is not sees j
-extra E is not sees 5
-extra F is line row m
-extra G is line col a
-extra H is not sees t
-extra I is line col b
-extra I is in D|G
-solution A=1:3:4 B=1:7:11 C=1:1:9 D=1:10:1 E=1:9:7 F=1:8:12 G=1:4:8 H=1:5:10 I=1:6:6 J=1:11:3 K=1:2:5 V=1:12:2
+clue A only beside a
+clue B others glasses 3
+clue C is front door
+clue D is beside h
+clue D with G
+clue D is col 12
+clue E is beside w
+clue F is line col i
+clue G is not sees j
+clue H offset F -3 *
+clue H is beside 3
+clue I is col 4
+clue I is line row j
+clue J is not beside i
+clue K dist G 6
+clue K is in F
+clue * count 1 on f
+extra A is line col d
+extra B is not sees a
+extra B is col 3
+extra C is beside d
+extra E is not sees 3
+extra F is sees t
+extra G is beside k
+extra G is sees i
+extra H is line row a
+extra J is in E|G
+extra J is in A|G
+extra K is line row d
+solution A=1:8:9 B=1:7:3 C=1:4:8 D=1:2:12 E=1:11:1 F=1:12:6 G=1:3:11 H=1:9:2 I=1:6:4 J=1:1:10 K=1:5:7 V=1:10:5
 ''',
   '''
 case cat-huge-168
 setting rooftops
-area A Bakery
-area B Back Yard
-area C Balcony
+area A Back Yard
+area B Balcony
+area C Attic
 area D Roofs
 area E Alley
-area F Attic
-kind y block kitchen corner counter
-kind x block pastry case
+area F Bakery
 kind r sit fence
-kind h sit long bench
-kind j block crate
 kind f block bicycle
-kind g block planter
-kind a block chimney
-kind p block bin
+kind j block crate
+kind b block plant
 kind k block cardboard box
-kind l block wardrobe
-climb y x j k l
+kind a block chimney
+kind e sit steps
+kind w block till counter
+kind x block pastry case
+kind v sit basket
+kind s block small table
+kind t sit stool
+climb j k w x s
 grid Rooftops 12 12
-A.. Ay1 A.. A.. B.. B.. B.. Bf. B.. B.. Bh5 B..
-A.. Ay1 Ay1 A.. A.. B.. Br4 Br4 Br4 B.. Bh5 B..
-A.. A.. A.. Ay3 A.. Ax2 B.. B.. B.. B.. Bh5 B..
-A.. A.. A.. Ay3 Ay3 Ax2 A.. B.. B.. B.. B.. B..
-Fla A.. F.. F.. A.. A.. B.. B.. B.. B.. B.. Cf.
-Fla F.. F.. Fk. A.. A.. B.. B.. Bj. C.. C.. C..
-F.. F.. F.. D.. D.. D.. D.. Da. B.. C.. C.. Cf.
-F.. Fk. F.. D.. D.. Da. D.. D.. B.. C.. C.. Cg6
-F.. F.. F.. Er9 Er9 Er9 E.. E.. C.. C.. C.. Cg6
-E.. Ep. E.. Eg8 E.. E.. E.. E.. E.. Ep. C.. C..
-E.. Ej. E.. Eg8 E.. E.. E.. E.. E.. E.. Ej. E..
-E.. E.. E.. E.. E.. E.. E.. E.. E.. E.. Eg7 Eg7
-open Rooftops 1 2 N window
-open Rooftops 1 4 E window
-open Rooftops 2 1 W window
-open Rooftops 7 1 W window
-open Rooftops 8 1 W window
-open Rooftops 9 1 S window
-person A Adam m glasses
-person B Ben m scarf
-person C Carl m
-person D Dan m
-person E Eva f hat,scarf
-person F Finn m hat
-person G Gina f scarf
-person H Hugo m scarf
-person I Ida f hat
-person J Jade f hat,glasses
-person K Kira f hat,glasses
-silent V Vanda f
-clue A is col 5
-clue A with C
-clue B alonewith G H
-clue C dist B 7
-clue C only beside y
-clue D is line col a
-clue E is on k
-clue F only on j
-clue G notwith K
-clue H is beside r
-clue H is areacorner
-clue I is line col g
-clue I is not border
-clue J diag H
-clue K dir J 0 -1
-clue * count 0 on r
-clue * more A F
-extra A is in A|E
-extra B is in B|D
-extra B is line col r
-extra C is not sees x
-extra D is not sees g
-extra D is in E
-extra F is in C|E
-extra G is not sees k
-extra G is line row f
-extra I is in D|E
-extra J is in C|F
-extra K is line col l
-extra K is not sees j
-solution A=1:2:5 B=1:5:9 C=1:4:3 D=1:9:8 E=1:8:2 F=1:11:11 G=1:1:6 H=1:3:7 I=1:7:4 J=1:6:10 K=1:12:1 V=1:10:12
+E.. E.. E.. E.. E.. E.. Fx7 Fx7 F.. F.. F.. F..
+E.. E.. E.. E.. E.. E.. F.. F.. Fv. F.. F.. Fx6
+E.. E.. E.. E.. E.. E.. A.. F.. F.. Fw8 Fw8 Fx6
+Er3 Er3 Er3 E.. E.. A.. A.. F.. F.. F.. F.. F..
+E.. Ee4 E.. E.. A.. A.. Aj. A.. A.. F.. F.. F..
+E.. Ee4 Ej. A.. A.. Ar1 Ar1 Ar1 A.. A.. F.. F..
+B.. Ee4 E.. A.. A.. A.. A.. A.. A.. Fw5 Fw5 F..
+B.. B.. D.. D.. D.. D.. A.. A.. Af. Fs. Ft. F..
+B.. B.. B.. D.. De2 De2 De2 A.. A.. Fv. F.. F..
+B.. B.. C.. C.. D.. D.. Da. A.. Af. F.. Ft. Fs.
+B.. Bb. C.. Cj. Ck. D.. D.. Da. D.. F.. F.. F..
+B.. Bb. C.. C.. C.. C.. C.. C.. C.. Ck. F.. F..
+open Rooftops 10 3 N window
+open Rooftops 11 5 E window
+open Rooftops 12 9 S window
+open Rooftops 1 9 N window
+open Rooftops 4 9 S window
+open Rooftops 7 10 W window
+open Rooftops 1 6 E door closed
+open Rooftops 10 9 E door
+open Rooftops 10 4 E door
+open Rooftops 11 9 E door
+person A Adam m
+person B Bea f hat,glasses
+person C Cora f hat
+person D Dana f glasses
+person E Eva f
+person F Faye f scarf
+person G Gina f glasses
+person H Hugo m
+person I Ivan m hat,scarf
+person J Jack m glasses
+person K Karl m hat
+silent V Vicky f
+clue A offset E * -1
+clue A with J
+clue B is beside r
+clue C only on r
+clue C is col 6
+clue D is line col e
+clue E is beside v
+clue F others f 1
+clue F is line col k
+clue G is border
+clue G is row 5
+clue H only on t
+clue I is line col x
+clue I is row 3
+clue J is sees a
+clue K notwith E
+clue K with I
+extra A is in C
+extra B is in D|E
+extra B is not sees j
+extra D is in A|B
+extra D is in B|E
+extra E is line row x
+extra E is beside w
+extra F is in E|F
+extra J is line col r
+extra J is line row s
+extra K is sees r
+solution A=1:12:9 B=1:4:4 C=1:6:6 D=1:9:2 E=1:2:10 F=1:1:5 G=1:5:12 H=1:8:11 I=1:3:7 J=1:10:3 K=1:7:8 V=1:11:1
 ''',
   '''
 case cat-huge-169
 setting home_cat
 area A Garden
 area B Hall
-area C Kitchen
+area C Bathroom
 area D Living Room
-area E Garage
-area F Bathroom
-area G Bedroom
-kind h block hedge
+area E Kitchen
+area F Bedroom
+area G Garage
 kind e sit tree
+kind p block plant
 kind t block small table
 kind c sit stool
-kind w block wardrobe
-kind q block bookshelf
-kind n block kitchen corner counter
-kind f sit corner sofa
 kind r sit round rug
-kind y sit piano
-kind 6 sit cat tree
-kind a sit car
 kind z block bathtub
-kind p block plant
+kind f sit corner sofa
+kind k block kitchen worktop
+kind x block food bowl
+kind l block long table
 kind b sit bed
-kind 3 sit cat bed
-kind o block bookcase
-climb t w q n o
+kind Y block reading lamp
+kind w block wardrobe
+kind 0 block corner desk
+kind a sit car
+climb t k l w 0
 grid Home 12 12
-F.. Fz9 Fz9 F.. Cc. Cc. C.. C.. C.. C.. G.. G..
-Fp. Fr. F.. F.. C.. C.. Cn3 Cn3 C.. C.. G.. G..
-F.. F.. F.. F.. C.. C.. C.. Cn3 C.. C.. Gob Gob
-B.. B.. B.. Bw2 Bw2 B.. B.. B.. B.. Bq. G.. G..
-E.. Dy5 Dy5 D.. D.. D.. D.. Dr. Df6 Df6 G.. G..
-E.. D.. D.. D.. D.. D.. D.. D.. Df6 D.. G.. G..
-E.. D.. D.. D.. D.. D.. D.. D.. D.. D.. G3. G..
-Ea8 D67 D67 Df4 D.. D.. D.. D.. D.. D.. Gba G..
-Ea8 D.. Df4 Df4 D.. D.. D.. D.. D.. D.. Gba G..
-E.. D.. Dr. D.. D.. D.. D.. D.. D.. D.. G.. G..
-Ah1 Ah1 A.. A.. A.. A.. Ac. At. Ae. A.. A.. A..
-Ah1 A.. A.. A.. A.. A.. A.. A.. A.. A.. A.. A..
-open Home 3 3 S door closed
-open Home 3 7 S door
-open Home 5 1 N door
-open Home 5 6 N door closed
-open Home 2 11 W door
-open Home 10 4 S door
-open Home 4 1 W window
+A.. A.. G.. G.. B.. E.. E.. Ek3 Ek3 E.. E.. E..
+A.. A.. G.. Ga8 Br. E.. E.. Ec. E.. E.. E.. E..
+A.. A.. G.. Ga8 B.. Ex. E.. El4 El4 Ex. E.. E..
+A.. Ap. C.. Cp. B.. F.. F.. F.. F.. F.. F.. Fb5
+A.. A.. C.. Cp. B.. F.. F.. F.. F.. F.. F.. Fb5
+Ap. At. C.. C.. Br. Fc. F07 FY. Fw6 F.. F.. F..
+A.. Ac. Cz1 C.. B.. FY. F07 F07 Fw6 F.. F.. F..
+A.. A.. Cz1 C.. B.. D.. D.. D.. D.. D.. D.. D..
+A.. Ae. C.. C.. B.. D.. Dr. Df2 Df2 D.. D.. Dc.
+A.. A.. C.. C.. B.. D.. Dc. D.. Df2 D.. D.. D..
+A.. A.. C.. C.. B.. D.. D.. D.. Dr. D.. D.. D..
+Ae. A.. C.. C.. B.. D.. D.. D.. D.. D.. D.. D..
+open Home 1 4 E door
+open Home 1 6 W door
+open Home 8 4 E door closed
+open Home 4 6 W door closed
+open Home 9 6 W door
+open Home 5 3 W door
+open Home 1 5 N window
+open Home 6 3 W window
+open Home 10 3 W window
+open Home 12 3 S window
+open Home 10 12 E window
+open Home 12 6 S window
+open Home 12 12 E window
 open Home 1 6 N window
-open Home 1 8 N window
-open Home 10 3 S window
-open Home 10 6 S window
-open Home 10 8 S window
-open Home 6 1 W window
-open Home 10 1 S window
-open Home 1 3 N window
-open Home 1 4 N window
 open Home 1 11 N window
-open Home 5 12 E window
-open Home 10 12 S window
-person A Adam m hat,glasses
-person B Bea f scarf
-person C Carl m hat
-person D Dana f hat,scarf
-person E Eli m glasses
-person F Finn m
-person G Gina f scarf
-person H Hugo m hat,glasses
-person I Ida f hat
-person J Jack m hat
-person K Kira f scarf
-silent V Vlad m
-clue A is line col q
-clue B is beside y
-clue C dir I 0 1
-clue C is row 4
-clue C is line col r
-clue D is sees n
-clue D is col 12
-clue E is on f
-clue F dist B 7
-clue G is in D|E
-clue G is col 6
-clue H is in A|E
-clue H dist B 6
-clue I is in D
-clue I is not sees y
-clue J only beside t
-clue K is sees f
-clue K is border
-clue * count 0 on o
-clue * count 0 on b
-extra A is in A|C
-extra B is sees 6
-extra E is beside r
-extra F is in C
-extra F is col 5
-extra G is not sees r
-extra H is in B|E
-extra I is line row f
-extra J is line col n
-solution A=1:3:10 B=1:6:3 C=1:4:8 D=1:2:12 E=1:5:9 F=1:1:5 G=1:8:6 H=1:10:1 I=1:9:2 J=1:11:7 K=1:12:4 V=1:7:11
+open Home 3 12 E window
+open Home 4 12 E window
+open Home 1 3 W window
+open Home 3 3 W window
+person A Anna f
+person B Ben m
+person C Cora f hat,glasses
+person D Dana f glasses,scarf
+person E Eli m
+person F Faye f scarf
+person G Gina f
+person H Hugo m
+person I Ida f scarf
+person J Jack m hat,glasses
+person K Karl m glasses
+silent V Vanda f
+clue A is row 8
+clue B dir I 1 0
+clue B dist F 8
+clue C is line col c
+clue D is beside e
+clue D is row 11
+clue E only on k
+clue F is line col a
+clue F is row 10
+clue G is in B|E
+clue G is line row b
+clue H alonewith I K
+clue I offset H 1 -1
+clue I dist J 9
+clue J is col 12
+clue K is not beside w
+clue * count 1 on 0
+extra A is in D
+extra A is not sees c
+extra B is not sees x
+extra C is sees p
+extra H is not sees 0
+extra H is not sees p
+extra I is not sees l
+extra J is line row c
+extra J is line row r
+extra K is not sees e
+extra K is in A|F
+solution A=1:8:6 B=1:12:10 C=1:3:2 D=1:11:1 E=1:1:9 F=1:10:4 G=1:4:5 H=1:5:8 I=1:6:7 J=1:2:12 K=1:7:11 V=1:9:3
 ''',
   '''
 case cat-huge-170
@@ -66436,293 +66405,280 @@ solution A=1:5:10 B=1:10:1 C=1:1:12 D=1:4:9 E=1:9:2 F=1:7:6 G=1:12:11 H=1:2:5 I=
   '''
 case cat-huge-178
 setting flats
-area A Roof Terrace
-area B Courtyard
+area A Courtyard
+area B Roof Terrace
 area C Stairwell
-area D Bedroom
-area E Living Room
-area F Cellar
-area G Laundry
-kind 5 sit corner bench
-kind b block bicycle
+area D Laundry
+area E Bedroom
+area F Wine Cellar
+area G Living Room
+kind 4 block planter
 kind a sit tree
-kind f sit long rug
-kind e sit bed
-kind y sit cat bed
-kind 0 block corner desk
-kind c sit stool
-kind s sit two-seat sofa
-kind r sit round rug
-kind Z block floor lamp
-kind m sit cat tree
-kind 8 block ladder
-kind d block crate
-kind l sit barrel
-kind X block candle
+kind g sit long bench
 kind w block washer
-climb 0 d w
+kind e sit bed
+kind Y block reading lamp
+kind y sit cat bed
+kind W block wine rack
+kind h block shelf
+kind o sit corner sofa
+kind r sit round rug
+kind k block scratching post
+kind Z block floor lamp
+climb w h
 grid Apartment_Building 12 12
-A.. A.. D.. D.. D.. C.. G.. Gw. G.. G.. G.. G..
-A.. A.. D04 D04 De3 C.. E.. E.. Es5 Es5 Er. E..
-A.. A.. D.. D04 De3 Cf2 Em9 Em9 E.. E.. E.. E..
-A51 A.. D.. Dc. D.. Cf2 E.. E.. E.. E.. E.. E..
-A51 A51 D.. D.. D.. Cf2 E.. E.. E.. E.. Ef6 E..
-A.. A.. D.. D.. D.. C.. E.. E.. E.. E.. Ef6 E..
-B.. Ba. D.. D.. D.. C.. Ef8 E.. Em7 E.. Ef6 E..
-B.. B.. D.. D.. D.. C.. Ef8 E.. Em7 E.. E.. E..
-B.. Bb. Dy. D.. Dy. C.. Ef8 E.. EZ. E.. E.. E..
-Ba. B.. F8a F8a F8a F.. F.. FX. F.. F.. F.. F..
-B.. B.. FX. F.. F.. F.. F.. F.. F.. F.. Fl. F..
-B.. Bb. F.. F.. Fd. F.. Fl. F.. F.. F.. Fd. F..
-open Apartment_Building 8 5 E door closed
-open Apartment_Building 1 7 W door closed
-open Apartment_Building 2 7 W door
-open Apartment_Building 10 6 N door closed
-open Apartment_Building 3 3 W door
+A.. A.. D.. D.. D.. D.. D.. D.. Dw. C.. E.. E..
+A41 A41 G.. G.. G.. GZ. G.. G.. G.. C.. E.. E..
+A.. Aa. G.. G.. G.. G.. G.. G.. G.. Cg3 EY. E..
+A.. A.. G.. Go6 G.. G.. G.. G.. Gk. Cg3 E.. Ee4
+A.. A.. G.. Go6 Go6 Gr. G.. GZ. G.. Cg3 E.. Ee4
+A.. A.. G.. G.. G.. G.. Gk. G.. G.. C.. E.. EY.
+B.. Bg2 G.. Go7 G.. G.. G.. G.. G.. C.. Ey. E..
+B.. Bg2 Go7 Go7 Gr. G.. G.. G.. G.. C.. E.. Ey.
+B.. Bg2 G.. G.. G.. G.. G.. G.. G.. C.. E.. E..
+B.. B.. F.. F.. F.. F.. F.. F.. F.. Fh. F.. F..
+B.. B.. F.. F.. FW. F.. F.. F.. F.. F.. F.. F..
+B.. B.. F.. F.. F.. F.. F.. FW. Fg5 Fg5 Fg5 F..
+open Apartment_Building 1 11 W door
+open Apartment_Building 9 9 E door closed
+open Apartment_Building 10 11 N door closed
+open Apartment_Building 1 3 S door
+open Apartment_Building 6 3 W door
+open Apartment_Building 1 10 N window
+open Apartment_Building 1 5 N window
 open Apartment_Building 1 6 N window
-open Apartment_Building 1 4 N window
-open Apartment_Building 5 3 W window
-open Apartment_Building 7 3 W window
+open Apartment_Building 1 12 E window
 open Apartment_Building 2 12 E window
-open Apartment_Building 8 12 E window
-open Apartment_Building 11 3 W window
-open Apartment_Building 12 5 S window
-open Apartment_Building 12 10 S window
-open Apartment_Building 1 7 N window
-open Apartment_Building 1 9 N window
-person A Anna f scarf
-person B Bea f hat,scarf
-person C Carl m
-person D Dana f
-person E Eli m hat,glasses
-person F Faye f
-person G Gina f
-person H Hugo m
-person I Ida f hat,scarf
-person J Jade f hat,glasses
-person K Karl m
-silent V Vicky f
-clue A offset D -1 *
-clue A is not sees 5
-clue A is not sees 0
-clue B is on 0
-clue C is line row Z
-clue C dir A 0 1
-clue D is col 10
-clue E is beside c
-clue E is line col e
-clue F is sees l
-clue F is not border
-clue G alonewith D K
-clue H others m 0
-clue I dist G 11
-clue I is in B
-clue J is areacorner
-clue K is on m
-clue * count 1 on w
-extra B is line row s
-extra C is in B|C
-extra D is beside m
-extra F is beside l
-extra G is sees s
-extra H is in B|G
-extra H is in A|G
-extra I is col 1
-extra J is in A|F
-extra K is sees f
-solution A=1:6:4 B=1:2:3 C=1:9:6 D=1:7:10 E=1:4:5 F=1:10:11 G=1:5:9 H=1:1:8 I=1:8:1 J=1:12:12 K=1:3:7 V=1:11:2
+open Apartment_Building 7 12 E window
+open Apartment_Building 10 3 W window
+open Apartment_Building 12 3 S window
+open Apartment_Building 12 12 S window
+open Apartment_Building 2 3 W window
+open Apartment_Building 3 3 W window
+person A Adam m glasses,scarf
+person B Bea f hat
+person C Carl m hat
+person D Dana f hat,scarf
+person E Eva f glasses,scarf
+person F Finn m scarf
+person G Gus m scarf
+person H Hana f glasses,scarf
+person I Ivan m
+person J Jade f
+person K Karl m glasses
+silent V Vera f
+clue A dist K 9
+clue A is not beside k
+clue B is not sees k
+clue C is line row k
+clue D others f 0
+clue D is col 5
+clue E is not beside Z
+clue F is beside y x2
+clue G only beside h
+clue H is beside k
+clue I is front window
+clue I is in F
+clue J alonewith E
+clue J is col 1
+clue J is line row h
+clue K offset E 1 *
+clue K is line col r
+clue * count 1 on o
+extra A is line col Z
+extra B is line row r
+extra B is in G
+extra C is sees o
+extra C is line row e
+extra D is not sees a
+extra E is not sees e
+extra E is not sees w
+extra H is not sees o
+extra H is line row g
+extra I is line col o
+extra K is in B|G
+solution A=1:2:8 B=1:5:4 C=1:4:7 D=1:1:5 E=1:8:2 F=1:7:12 G=1:11:10 H=1:3:9 I=1:12:3 J=1:10:1 K=1:9:6 V=1:6:11
 ''',
   '''
 case cat-huge-179
 setting catcafe
 area A Garden
 area B Hall
-area C Play Room
-area D Kitchen
-area E Reading Nook
-area F Cafe Room
+area C Cafe Room
+area D Play Room
+area E Kitchen
+area F Reading Nook
 area G Nap Room
-kind 0 sit tree
-kind z sit garden bench
-kind 3 block flower bed
+kind 1 block hedge
+kind w block plant
 kind x block clothes rack
-kind n sit round rug
-kind k sit cat tree
-kind j sit cat bed
-kind h block scratching post
-kind i block cardboard box
-kind u block kitchen corner counter
-kind a sit stool
-kind s block bookcase
-kind o sit armchair
 kind d block till counter
-kind e sit corner bench
+kind 4 block corner cafe counter
 kind c block food bowl
-climb i u s d
+kind k sit cat tree
+kind i block cardboard box
+kind m sit long rug
+kind u block kitchen corner counter
+kind r block bookshelf
+kind 5 block floor lamp
+kind n sit round rug
+kind j sit cat bed
+climb d 4 i u r
 grid Cat_Cafe 12 12
-Az. A.. D.. D.. D.. D.. D.. B.. G.. G.. Go. G..
-A.. A.. D.. D.. D.. Du4 D.. B.. G.. Gj. G.. G..
-A.. A31 D.. D.. D.. Du4 Du4 B.. Gj. G.. G.. Go.
-A31 A31 Da. D.. D.. D.. D.. B.. G.. G.. G.. G..
-A.. A.. F.. F.. F.. F.. F.. Bx2 Ci. C.. C.. C..
-A0. A.. F.. F.. F.. F.. Fe8 Bx2 C.. Ch. C.. C..
-A.. A.. F.. F.. F.. Fe8 Fe8 B.. C.. C.. C.. Ck3
-A.. A0. Fc. F.. F.. F.. F.. Bn. Cj. C.. C.. Ck3
-A.. A.. F.. Fd7 Fd7 F.. Fc. B.. C.. C.. C.. C..
-A.. A.. F.. F.. F.. F.. F.. B.. C.. C.. C.. C..
-Az. A.. E.. E.. E.. Es5 Es5 E.. E.. E.. Eo. E..
-A.. A.. E.. E.. E.. E.. E.. E.. Es6 Es6 E.. E..
-open Cat_Cafe 2 7 E door closed
-open Cat_Cafe 2 9 W door closed
-open Cat_Cafe 10 7 E door closed
-open Cat_Cafe 10 9 W door
-open Cat_Cafe 11 8 N door
-open Cat_Cafe 5 3 W door
-open Cat_Cafe 1 8 N window
-open Cat_Cafe 5 12 E window
-open Cat_Cafe 10 12 E window
-open Cat_Cafe 1 3 W window
-open Cat_Cafe 1 5 N window
-open Cat_Cafe 2 3 W window
-open Cat_Cafe 11 12 E window
-open Cat_Cafe 12 3 W window
-open Cat_Cafe 12 8 S window
-open Cat_Cafe 6 3 W window
-open Cat_Cafe 9 3 W window
+C.. C.. C.. C45 F.. F.. F.. F.. D.. D.. D.. D..
+C.. C.. C45 C45 F.. F.. F5. F.. Dk7 Dk7 D.. D..
+Cd6 Cd6 C.. C.. F.. F.. F.. F.. D.. D.. Di. D..
+C.. Cc. C.. C.. F.. F.. F.. F.. D.. D.. D.. D..
+C.. C.. C.. C.. F.. F.. F.. F5. Dm8 D.. D.. D..
+C.. C.. C.. C.. Fr. Fr. F.. F.. Dm8 D.. Dk9 D..
+Cd4 Cd4 Cc. C.. Fn. F.. Fn. F.. Dm8 D.. Dk9 D..
+C.. C.. C.. C.. B.. B.. Bx3 Bx3 B.. B.. B.. B..
+C.. C.. C.. C.. G.. G.. Gj. Gj. E.. E.. E.. Eua
+C.. C.. C.. C.. G.. G.. G.. G.. E.. E.. Eua Eua
+A.. A.. A.. A.. A.. A.. A.. A.. A.. A.. A12 A12
+Aw. A11 A11 A.. A.. A.. A.. A.. A.. A.. Aw. A..
+open Cat_Cafe 8 4 E door closed
+open Cat_Cafe 7 6 S door closed
+open Cat_Cafe 7 12 S door
+open Cat_Cafe 9 5 N door
+open Cat_Cafe 9 11 N door
+open Cat_Cafe 10 1 S door closed
+open Cat_Cafe 8 12 E window
+open Cat_Cafe 1 1 W window
+open Cat_Cafe 2 1 W window
+open Cat_Cafe 7 1 W window
+open Cat_Cafe 1 10 N window
 open Cat_Cafe 1 11 N window
-open Cat_Cafe 1 12 E window
-person A Anna f
-person B Bea f hat
-person C Cora f hat,scarf
-person D Dana f glasses,scarf
-person E Eli m
-person F Finn m
-person G Gina f hat
-person H Hana f hat,glasses,scarf
-person I Ida f hat,glasses
+open Cat_Cafe 3 12 E window
+open Cat_Cafe 10 9 S window
+open Cat_Cafe 10 10 S window
+open Cat_Cafe 1 6 N window
+open Cat_Cafe 10 5 S window
+person A Anna f hat
+person B Ben m
+person C Cora f hat
+person D Dana f hat
+person E Eva f scarf
+person F Faye f
+person G Gina f
+person H Hugo m hat,glasses
+person I Ida f hat
 person J Jade f hat
-person K Kira f scarf
-silent V Vicky f
-clue A is line row e
-clue B offset K 1 -3
-clue C is beside o
-clue D is sees x
-clue E is sees z
-clue F alonewith B
-clue G only on o
-clue H diag F
-clue H is on j
-clue I is line col c
-clue I is row 12
-clue J is front window
-clue K is in C|G
-clue * more G E
-extra A is not sees c
-extra A is in A|F
-extra B is not sees s
-extra B is not border
-extra C is sees j
-extra D is beside x
-extra E is line row z
-extra E only beside z
-extra F is in F|G
-extra F is in B|F
-extra G is in G
-extra H is line col i
-extra J is in C|D
-extra J is in D|E
-extra K is sees h
-extra K is not sees j
-solution A=1:6:1 B=1:10:7 C=1:2:11 D=1:7:8 E=1:11:2 F=1:5:6 G=1:3:12 H=1:8:9 I=1:12:3 J=1:1:5 K=1:9:10 V=1:4:4
+person K Kira f hat,scarf
+silent V Vince m
+clue A dist I 6
+clue A is in A|E
+clue A is not sees 1
+clue B is line row 4
+clue C is not sees d
+clue C is corner
+clue D is sees c
+clue D is on d
+clue E is line col n
+clue F is col 7
+clue G is in B
+clue G is line col k
+clue H dist J 5
+clue H offset J * 3
+clue I is areacorner
+clue J is sees n
+clue K only beside 1
+clue * count 1 on r
+extra B is not sees m
+extra B is not sees r
+extra D is col 2
+extra E is row 6
+extra F is in F
+extra F is not border
+extra G is not sees u
+extra H is not sees w
+extra I is sees 4
+extra J is line row d
+extra J is line row c
+extra K is line col c
+solution A=1:9:9 B=1:2:1 C=1:1:12 D=1:3:2 E=1:6:5 F=1:4:7 G=1:8:10 H=1:5:11 I=1:10:4 J=1:7:8 K=1:11:3 V=1:12:6
 ''',
   '''
 case cat-huge-180
 setting rooftops
-area A Balcony
+area A Roofs
 area B Alley
-area C Back Yard
-area D Attic
+area C Attic
+area D Back Yard
 area E Bakery
-area F Roofs
-kind e sit steps
-kind g block planter
-kind j block crate
-kind r sit fence
-kind p block bin
-kind h sit long bench
-kind l block wardrobe
-kind o sit window seat
-kind k block cardboard box
-kind w block till counter
-kind t sit stool
+area F Balcony
 kind a block chimney
-kind c block skylight
-climb j l k w
+kind e sit steps
+kind 7 block satellite dish
+kind p block bin
+kind m block bookcase
+kind 0 block candle
+kind r sit fence
+kind j block crate
+kind h sit long bench
+kind y block kitchen corner counter
+kind t sit stool
+kind u block bread rack
+climb m j y
 grid Rooftops 12 12
-E.. E.. E.. E.. E.. C.. C.. C.. C.. Cr4 Cr4 Cr4
-E.. E.. E.. E.. E.. C.. C.. C.. C.. C.. C.. C..
-Ew8 Ew8 E.. E.. E.. C.. C.. Ch5 C.. C.. C.. C..
-E.. Et. Et. A.. A.. Cj. C.. Ch5 C.. C.. C.. C..
-A.. Ag2 Ag2 Ae1 A.. C.. C.. Ch5 C.. C.. C.. Do7
-A.. A.. A.. Ae1 A.. C.. C.. D.. D.. D.. D.. Do7
-B.. A.. A.. Ae1 A.. C.. Cp. C.. D.. D.. D.. D..
-B.. Bj. A.. A.. A.. F.. F.. F.. D.. D.. Dk. D..
-B.. B.. B.. Bg3 A.. F.. F.. F.. Dj. Dk. D.. D..
-B.. B.. B.. Bg3 F.. F.. F.. F.. Fa. D.. D.. Dj.
-B.. B.. Bj. F.. Fa. F.. F.. F.. F.. D.. D.. D..
-B.. B.. B.. Fca Fca F.. Fc9 Fc9 F.. Dl6 Dl6 D..
-open Rooftops 5 12 E window
-open Rooftops 6 12 E window
-open Rooftops 7 9 W window
-open Rooftops 12 10 S window
-open Rooftops 1 5 N window
-open Rooftops 2 5 E window
-open Rooftops 3 5 S window
-open Rooftops 5 2 N door
-open Rooftops 8 9 W door
-person A Adam m hat
-person B Bea f scarf
-person C Cora f
-person D Dan m
-person E Eli m scarf
-person F Finn m glasses
-person G Gina f hat
-person H Hana f hat
+F.. F.. F.. F.. D.. Dj. D.. E.. A.. Ae2 Ae2 Ae2
+F.. F.. Fh9 Fh9 Fh9 D.. E.. E.. Ae1 A.. A.. A..
+F.. F.. D.. D.. Dj. D.. E.. E.. Ae1 A.. A.. A..
+F.. F.. D.. D.. D.. D.. E.. E.. Ae1 Aa. A.. A..
+D.. D.. D.. Dh6 D.. E.. E.. Et. A.. A.. A.. A..
+D.. D.. D.. Dh6 D.. D.. Ey8 Ey8 E.. A.. A.. A..
+D.. D.. D.. Dh6 Dp. E.. E.. Ey8 Eu. A.. A.. A..
+Dr5 Dr5 Dr5 D.. Cm4 Cm4 E.. E.. E.. A.. A.. A..
+D.. D.. D.. D.. Dp. C.. C0. E.. A7. A7. A.. A..
+D.. D.. D.. D.. C.. C.. C.. E.. Aa. A.. A.. A..
+Dr7 Dr7 Dr7 C.. C.. C.. C.. Eu. A.. A.. B.. B..
+D.. C.. Cm3 Cm3 C.. C.. C.. C.. A.. B.. B.. Bp.
+open Rooftops 10 5 N window
+open Rooftops 10 5 W window
+open Rooftops 12 3 N window
+open Rooftops 2 8 E window
+open Rooftops 3 8 E window
+open Rooftops 5 8 E window
+open Rooftops 6 6 N door closed
+person A Adam m hat,glasses
+person B Ben m
+person C Carl m scarf
+person D Dana f
+person E Eli m
+person F Faye f glasses
+person G Gus m hat,scarf
+person H Hana f scarf
 person I Ida f
-person J Jade f hat,glasses
+person J Jack m hat,scarf
 person K Kira f
-silent V Vicky f
-clue A dir G -1 1
-clue A alone
-clue A is sees e
-clue B is sees k
-clue B is line col c
-clue C dir J -1 1
-clue C is col 10
-clue D is in B
-clue D is line row j
-clue E dist H 13
-clue E is beside h
-clue F is line row r
-clue F is col 8
-clue G is border
-clue H is not on j
-clue I is line row h
-clue J others f 2
-clue J is line row w
-clue K is beside j
-clue K is row 9
-extra C is not sees p
-extra D is line row a
-extra E is col 9
-extra G is not sees c
-extra G is not sees r
-extra H is not sees k
-extra H is not sees a
-extra I is col 11
-extra J is not sees t
-extra K is not sees g
-solution A=1:6:5 B=1:8:7 C=1:2:10 D=1:10:2 E=1:5:9 F=1:1:8 G=1:7:1 H=1:12:3 I=1:4:11 J=1:3:6 K=1:9:12 V=1:11:4
+silent V Vera f
+clue A alonewith I
+clue B dist H 5
+clue B only on e
+clue C is line row u
+clue D is in D|E
+clue E is sees r
+clue F is on m
+clue G is col 5
+clue H dist D 9
+clue H is line row e
+clue I only beside r
+clue I is border
+clue J alonewith B H
+clue K is in B
+extra A is on h
+extra B is line col a
+extra C is in E
+extra D is line row 7
+extra E is front window
+extra F is line col j
+extra G is not sees p
+extra G is in D|F
+extra H is in A|B
+extra I is not sees h
+extra J is row 5
+extra K is col 11
+solution A=1:6:4 B=1:1:10 C=1:7:7 D=1:9:8 E=1:12:3 F=1:8:6 G=1:2:5 H=1:4:12 I=1:10:1 J=1:5:9 K=1:11:11 V=1:3:2
 ''',
   '''
 case cat-huge-181
@@ -67547,100 +67503,106 @@ solution A=1:10:7 B=1:2:9 C=1:6:2 D=1:9:6 E=1:12:8 F=1:1:1 G=1:8:5 H=1:5:12 I=1:
   '''
 case cat-huge-190
 setting flats
-area A Courtyard
-area B Roof Terrace
+area A Roof Terrace
+area B Courtyard
 area C Stairwell
-area D Living Room
-area E Cellar
+area D Wine Cellar
+area E Laundry
 area F Bedroom
-area G Laundry
-kind n sit garden bench
-kind g sit long bench
+area G Living Room
+kind 4 block planter
 kind c sit stool
-kind q sit long sofa
-kind r sit round rug
-kind Z block floor lamp
-kind m sit cat tree
-kind t block small table
-kind z block wardrobe
-kind l sit barrel
-kind e sit bed
 kind p block plant
-kind y sit cat bed
+kind g sit long bench
+kind b block bicycle
+kind Z block floor lamp
+kind W block wine rack
+kind l sit barrel
+kind h block shelf
 kind w block washer
-climb t z w
+kind e sit bed
+kind s sit two-seat sofa
+kind r sit round rug
+kind t block small table
+kind o sit corner sofa
+kind m sit cat tree
+climb h w t
 grid Apartment_Building 12 12
-F.. F.. F.. F.. Fp. F.. F.. F.. F.. F.. Ag1 A..
-Fe9 F.. F.. F.. F.. Fp. F.. F.. F.. Fe8 Ag1 A..
-Fe9 F.. F.. Fy. F.. F.. F.. F.. F.. Fe8 Ag1 A..
-G.. G.. G.. Gw. G.. G.. G.. C.. E.. E.. A.. A..
-Dq3 Dq3 Dq3 D.. D.. D.. D.. C.. E.. E.. A.. An.
-D.. D.. Dr. D.. D.. D.. D.. C.. E.. E.. A.. A..
-D.. D.. D.. D.. D.. Dt. Dq4 C.. E.. Ez7 B.. B..
-Dt. D.. D.. D.. Dm5 D.. Dq4 C.. El. Ez7 B.. B..
-D.. D.. D.. D.. Dm5 D.. Dq4 Cg2 E.. E.. Bc. B..
-D.. D.. D.. D.. D.. D.. Dr. Cg2 E.. E.. B.. B..
-D.. D.. D.. D.. D.. DZ. D.. Cg2 E.. E.. B.. Bc.
-Dm6 Dm6 D.. DZ. D.. D.. D.. C.. El. E.. B.. B..
-open Apartment_Building 3 8 S door
-open Apartment_Building 4 7 E door closed
-open Apartment_Building 6 9 W door
-open Apartment_Building 6 7 E door
-open Apartment_Building 6 10 E door
-open Apartment_Building 12 8 S window
-open Apartment_Building 5 1 W window
-open Apartment_Building 8 1 W window
-open Apartment_Building 12 3 S window
-open Apartment_Building 7 10 E window
-open Apartment_Building 10 10 E window
-open Apartment_Building 12 9 S window
-open Apartment_Building 1 2 N window
-open Apartment_Building 1 8 N window
-open Apartment_Building 2 10 E window
-open Apartment_Building 4 1 W window
-person A Anna f
-person B Ben m hat,glasses
-person C Carl m hat
-person D Dan m glasses
-person E Eva f glasses,scarf
-person F Faye f scarf
+A.. A.. E.. Ew. E.. E.. E.. E.. C.. Fe6 Fc. F..
+A.. Ap. D.. D.. D.. D.. D.. D.. C.. Fe6 F.. F..
+A.. A.. D.. DW. Dl. Dg3 D.. D.. C.. F.. Fp. F..
+A.. Ac. D.. D.. D.. Dg3 D.. D.. C.. F.. F.. F..
+A41 A.. D.. Dh. D.. Dg3 D.. Dh. CZ. F.. F.. F..
+A41 A.. D.. Dl. D.. D.. D.. DW. CZ. F.. Fp. Fe5
+B.. Bb. D.. Dg4 Dg4 Dg4 D.. D.. C.. F.. F.. Fe5
+B.. Bg2 G.. G.. G.. G.. G.. Gs7 Gs7 G.. G.. G..
+B.. Bg2 G.. G.. G.. G.. G.. G.. Gr. Gm9 Gm9 G..
+B.. Bg2 G.. Gt. G.. G.. G.. G.. Gt. G.. Go8 G..
+B.. B.. G.. G.. G.. G.. G.. G.. G.. G.. Go8 Go8
+B.. B.. G.. G.. G.. G.. Gma Gma G.. G.. Gr. G..
+open Apartment_Building 1 8 E door closed
+open Apartment_Building 3 10 W door closed
+open Apartment_Building 3 8 E door closed
+open Apartment_Building 8 10 N door closed
+open Apartment_Building 6 3 W door
+open Apartment_Building 1 9 N window
+open Apartment_Building 4 3 W window
+open Apartment_Building 7 3 W window
+open Apartment_Building 1 3 N window
+open Apartment_Building 1 3 W window
+open Apartment_Building 1 11 N window
+open Apartment_Building 3 12 E window
+open Apartment_Building 5 12 E window
+open Apartment_Building 10 12 E window
+open Apartment_Building 11 12 E window
+open Apartment_Building 12 4 S window
+person A Anna f glasses
+person B Bea f hat,glasses
+person C Cora f hat
+person D Dan m
+person E Eva f
+person F Finn m
 person G Gina f scarf
-person H Hana f glasses
-person I Ivan m glasses
-person J Jade f hat,scarf
-person K Kira f hat,scarf
-silent V Vlad m
-clue A is line col y
-clue A is sees r
-clue B is col 3
-clue C others m 0
-clue D is in A|B
-clue E only beside e
-clue F is line row y
-clue F is border
-clue G is line row m
-clue G notwith A
-clue G is not sees g
-clue H is on z
-clue I alonewith E
-clue J only on m
-clue K dir B 0 -1
-clue K is beside r
-clue * count 0 on l
-clue * count 1 on q
-extra B is not sees Z
-extra B is not sees w
-extra C is not sees l
-extra C is not sees m
-extra D is in B|G
-extra D is not sees z
-extra E is sees p
-extra E is line col q
-extra I is in A|F
-extra I is not sees r
-extra J is sees t
-extra K is not sees t
-solution A=1:10:4 B=1:5:3 C=1:4:6 D=1:12:11 E=1:1:1 F=1:3:12 G=1:9:8 H=1:7:10 I=1:2:7 J=1:8:5 K=1:6:2 V=1:11:9
+person H Hana f hat,glasses
+person I Ida f glasses,scarf
+person J Jack m scarf
+person K Karl m hat
+silent V Vicky f
+clue A dist B 17
+clue A is on e
+clue A is sees p
+clue B is not sees b
+clue C is line col e
+clue C is beside r
+clue D dist I 4
+clue E only beside t
+clue F dir G 1 -1
+clue F is line row 4
+clue G is line col g
+clue G is in A|D
+clue H dir J 0 1
+clue H is col 5
+clue I is not sees g
+clue I is line row p
+clue J is in D
+clue K is in E|G
+clue * count 1 on s
+clue * count 1 on g
+extra B is in B
+extra B is line row r
+extra C is not sees o
+extra D is line row w
+extra D is not sees 4
+extra E is line row o
+extra F is beside 4
+extra G is not sees W
+extra H is not sees h
+extra I is in C|F
+extra J is line col w
+extra J is line col h
+extra K is sees m
+extra K is line col m
+solution A=1:6:12 B=1:12:1 C=1:9:10 D=1:1:7 E=1:10:3 F=1:5:2 G=1:2:6 H=1:11:5 I=1:3:9 J=1:7:4 K=1:8:8 V=1:4:11
 ''',
   '''
 case cat-huge-191
@@ -67746,191 +67708,199 @@ solution A=1:9:11 B=1:1:7 C=1:12:4 D=1:4:3 E=1:10:12 F=1:2:6 G=1:8:8 H=1:5:2 I=1
   '''
 case cat-huge-192
 setting rooftops
-area A Roofs
-area B Back Yard
-area C Balcony
-area D Alley
-area E Attic
-area F Bakery
+area A Bakery
+area B Alley
+area C Roofs
+area D Balcony
+area E Back Yard
+area F Attic
+kind w block till counter
+kind v sit basket
+kind y block kitchen corner counter
+kind q sit barrel
+kind g block planter
+kind p block bin
 kind a block chimney
 kind d block washing line
-kind b block plant
-kind r sit fence
-kind f block bicycle
-kind p block bin
-kind j block crate
 kind e sit steps
+kind h sit long bench
+kind z block hedge
+kind j block crate
 kind l block wardrobe
-kind k block cardboard box
-kind w block till counter
-kind x block pastry case
-kind s block small table
-kind t sit stool
-climb j l k w x s
+climb w y j l
 grid Rooftops 12 12
-F.. E.. El4 E.. E.. E.. E.. A.. A.. A.. A.. A..
-F.. F.. El4 E.. Ek. E.. E.. A.. A.. A.. Aa. A..
-F.. F.. F.. E.. F.. F.. F.. F.. F.. A.. A.. A..
-F.. F.. F.. F.. Fw7 Fw7 F.. F.. F.. A.. A.. Ad1
-F.. Fx6 Fx6 F.. F.. Ce3 C.. C.. F.. A.. Ab. Ad1
-F.. F.. F.. F.. F.. Ce3 C.. C.. B.. A.. Aa. Ad1
-F.. F.. F.. F.. F.. Ce3 C.. B.. Bj. A.. B.. A..
-Fs. F.. Fx8 F.. F.. C.. B.. B.. B.. B.. B.. A..
-Ft. Ft. Fx8 F.. F.. B.. B.. B.. B.. B.. B.. Dj.
-F.. Fs. F.. B.. B.. B.. B.. B.. B.. B.. D.. D..
-F.. Fw5 Fw5 Bp. B.. Br2 Br2 Br2 Bp. Bf. Dj. D..
-F.. F.. B.. B.. B.. B.. B.. Bf. B.. B.. D.. D..
-open Rooftops 1 2 N window
-open Rooftops 1 5 N window
-open Rooftops 3 9 E window
-open Rooftops 6 5 E window
-open Rooftops 7 5 E window
-open Rooftops 3 4 S door
-open Rooftops 1 8 W door
-open Rooftops 10 5 N door
-person A Anna f hat,glasses
-person B Bea f
+Bg4 Bg4 B.. B.. B.. B.. Bq. Eha E.. E.. Ezb Ej.
+B.. B.. B.. B.. B.. Bq. B.. Eha E.. Ej. Ezb E..
+B.. B.. B.. B.. B.. B.. E.. Eha E.. E.. E.. Eh9
+B.. B.. Bp. B.. Bp. B.. E.. E.. E.. E.. E.. Eh9
+Bg5 Bg5 A.. A.. B.. B.. E.. E.. E.. E.. E.. Eh9
+B.. B.. A.. Aw1 Aw1 D.. D.. De8 De8 De8 E.. E..
+B.. A.. A.. A.. A.. C.. D.. D.. D.. D.. E.. E..
+A.. A.. A.. A.. A.. C.. C.. C.. C.. C.. C.. C..
+A.. A.. Aw2 Aw2 A.. C.. C.. C.. C.. Cd6 Cd6 Cd6
+F.. F.. A.. A.. Av. C.. Ca. C.. C.. Ce7 Ce7 Ce7
+F.. F.. A.. Ay3 C.. C.. C.. Ca. C.. C.. C.. C..
+Flc Flc Ay3 Ay3 Av. A.. C.. C.. C.. C.. C.. C..
+open Rooftops 5 4 E window
+open Rooftops 9 1 W window
+open Rooftops 12 5 N window
+open Rooftops 10 1 W window
+open Rooftops 12 1 W window
+open Rooftops 7 2 W door closed
+open Rooftops 6 5 E door closed
+open Rooftops 9 5 E door closed
+open Rooftops 9 2 S door closed
+person A Adam m glasses,scarf
+person B Ben m glasses
 person C Carl m hat
-person D Dan m glasses
-person E Eli m
-person F Faye f glasses
-person G Gus m hat,scarf
-person H Hana f glasses
-person I Ida f hat,scarf
-person J Jade f hat
-person K Karl m hat
-silent V Viola f
-clue A only beside w
-clue A only beside t
-clue B is front window
-clue C is row 8
-clue D is on e
-clue E dist G 14
-clue E is areacorner
-clue F offset A * 3
-clue F is in D|F
-clue G is sees k
-clue H is line row a
-clue I is not on t
-clue J is beside x
-clue K is on x
-clue * more E A
-extra B is row 3
-extra C is in B|F
-extra C is not border
-extra E is not sees e
-extra F is not sees j
-extra G is line col r
-extra H is in C
-extra H is sees e
-extra I is in F
-extra J is row 9
-extra K is line row d
-solution A=1:10:2 B=1:3:9 C=1:8:10 D=1:7:6 E=1:12:11 F=1:4:5 G=1:2:7 H=1:6:8 I=1:1:1 J=1:9:4 K=1:5:3 V=1:11:12
+person D Dan m hat
+person E Eva f
+person F Finn m scarf
+person G Gus m glasses
+person H Hugo m
+person I Ivan m glasses
+person J Jack m hat,scarf
+person K Karl m
+silent V Vera f
+clue A is not beside l
+clue B offset A * -2
+clue B is line row j
+clue C is in E|F
+clue D only beside e
+clue E dir F 1 1
+clue E is col 11
+clue F is sees j
+clue F only on h
+clue G is not front door
+clue G is areacorner
+clue H is line col a
+clue H others m 1
+clue I is beside l
+clue J is beside y
+clue K offset A 1 *
+clue K is line row g
+clue * count 1 on w
+extra A is row 4
+extra A is not sees g
+extra B is in B|D
+extra C is line col j
+extra C is not sees j
+extra D is line row a
+extra D is not border
+extra E is sees z
+extra F is not sees h
+extra G is not sees d
+extra H is line col q
+extra J is not sees v
+extra K is not sees p
+solution A=1:4:6 B=1:1:4 C=1:7:12 D=1:10:9 E=1:3:11 F=1:2:8 G=1:6:2 H=1:8:7 I=1:11:1 J=1:12:5 K=1:5:10 V=1:9:3
 ''',
   '''
 case cat-huge-193
 setting home_cat
 area A Garden
 area B Hall
-area C Bathroom
+area C Living Room
 area D Bedroom
-area E Garage
-area F Kitchen
-area G Living Room
+area E Bathroom
+area F Garage
+area G Kitchen
 kind 2 block flower bed
 kind c sit stool
-kind w block wardrobe
 kind 8 block cardboard box
-kind z block bathtub
+kind w block wardrobe
+kind g sit long sofa
 kind r sit round rug
+kind Z block floor lamp
+kind y sit piano
 kind b sit bed
-kind o block bookcase
+kind 0 block corner desk
+kind z block bathtub
+kind v block vanity unit
+kind p block plant
 kind a sit car
-kind n block kitchen corner counter
-kind t block small table
+kind k block kitchen worktop
 kind x block food bowl
-kind d sit two-seat sofa
-kind l block long table
-climb w 8 o n t l
+climb 8 w 0 v k
 grid Home 12 12
-Fx. F.. Fn7 Fn7 B.. C.. C.. C.. C.. Cz3 A.. A..
-F.. F.. Fn7 F.. B.. C.. Cr. C.. C.. Cz3 Ac. A..
-F.. F.. F.. F.. B.. Cr. C.. C.. C.. C.. A.. A..
-F.. F.. F.. F.. B.. Ea6 Ea6 E.. E.. E.. A.. A..
-F.. F.. F.. F.. B.. Gr. G.. G.. G.. G.. A.. A..
-F.. Fc. Ft. F.. B.. Gd8 G.. G.. G.. G.. A.. A..
-D.. D.. D.. D.. B.. Gd8 Gc. Gt. G.. G.. A.. A..
-D.. D.. D.. D.. B8. G.. Gr. G.. Gl9 G.. A.. A..
-Db4 D.. Dc. D.. B.. G.. G.. G.. Gl9 G.. A.. Ac.
-Db4 D.. D.. D.. Bw2 G.. G.. G.. Gc. G.. A.. A..
-D.. D.. Do5 Do5 Bw2 G.. G.. G.. G.. G.. A21 A..
-D.. D.. Dc. D.. B.. G.. G.. G.. G.. G.. A21 A21
-open Home 4 4 E door closed
-open Home 1 6 W door closed
-open Home 12 6 W door closed
-open Home 7 4 E door closed
-open Home 4 8 N door
-open Home 6 10 E door closed
-open Home 12 5 S window
-open Home 1 9 N window
-open Home 1 10 E window
+C.. Cg3 Cg3 Cg3 Cy4 B.. E.. E.. E.. E.. A.. A..
+CZ. Cr. C.. C.. Cy4 Bw2 E.. E.. E.. E.. A.. A..
+C.. C.. C.. C.. C.. Bw2 E.. E.. E.. E.. A.. A..
+C.. C.. C.. C.. C.. B.. E.. E.. E.. E.. A.. A..
+C.. C.. C.. C.. C.. B.. Ep. E.. E.. Ez7 Ac. A..
+CZ. C.. C.. C.. C.. B.. Ev8 Ev8 E.. Ez7 A21 A..
+F.. Fa9 Fa9 F.. F.. B.. G.. G.. G.. G.. A21 A21
+D.. D.. D.. D.. D.. B.. Gka G.. G.. G.. A.. A..
+D.. D.. D.. D.. D.. B.. Gka G.. G.. G.. A.. A..
+D.. D.. D.. D.. Db5 B.. G.. Gc. Gx. G.. Ac. A..
+D.. D06 D.. D.. Db5 B.. Gkb G.. G.. G.. A.. A..
+D06 D06 Dc. D.. D.. B8. Gkb G.. G.. G.. A.. A..
+open Home 6 5 E door closed
+open Home 4 7 W door
+open Home 7 5 E door closed
+open Home 7 7 W door
+open Home 8 5 E door
+open Home 4 10 E door closed
+open Home 12 6 S window
+open Home 1 2 N window
+open Home 1 4 N window
+open Home 6 1 W window
 open Home 9 1 W window
-open Home 10 1 W window
-open Home 12 3 S window
-open Home 4 10 E window
-open Home 1 1 W window
-open Home 2 1 W window
-open Home 4 1 W window
+open Home 11 1 W window
+open Home 12 1 W window
+open Home 1 7 N window
+open Home 1 10 E window
+open Home 2 10 E window
+open Home 7 1 W window
 open Home 7 10 E window
-open Home 9 10 E window
-open Home 11 10 E window
-person A Adam m hat,glasses,scarf
-person B Ben m
+open Home 8 10 E window
+open Home 12 7 S window
+person A Adam m
+person B Bea f glasses
 person C Cora f
-person D Dana f hat
-person E Eli m scarf
-person F Faye f glasses
+person D Dan m scarf
+person E Eva f
+person F Faye f scarf
 person G Gina f scarf
-person H Hana f
-person I Ivan m glasses,scarf
-person J Jade f glasses
-person K Kira f
-silent V Viola f
-clue A dist J 8
-clue B is sees b
-clue C is col 3
-clue D is front door
-clue E is beside c
-clue E is col 11
-clue E is line row r
-clue F is in B|E
-clue F offset I * 1
-clue G others glasses 1
-clue H is sees o
-clue H is line row t
-clue I dist A 8
-clue I is in F|G
-clue J is areacorner
-clue K is line col z
-clue K others scarf 1
-clue * more D C
+person H Hugo m glasses
+person I Ivan m hat
+person J Jade f scarf
+person K Kira f hat
+silent V Vanda f
+clue A dir K 0 -1
+clue A only beside x
+clue B offset G 1 *
+clue C dist H 4
+clue C is on k
+clue D is row 2
+clue E dir I -1 0
+clue E is front window
+clue F is col 4
+clue G is in C|F
+clue G is border
+clue H is not sees Z
+clue I is line col 2
+clue I is beside c
+clue J only on a
+clue K others m 0
 clue * count 0 on c
-extra A is not sees t
-extra A is not sees n
-extra B only beside b
-extra B is line col x
-extra C is in C|D
+clue * count 1 on 0
+extra A is line row b
+extra B is line col v
+extra B is line row c
 extra C is not border
-extra D is line col w
-extra D is line row c
-extra F is in E|F
-extra G is in C|E
-extra I is on r
-extra J is in C|G
-extra J is not sees d
-extra K is not sees a
-solution A=1:5:2 B=1:11:1 C=1:10:3 D=1:12:5 E=1:3:11 F=1:4:8 G=1:2:9 H=1:7:4 I=1:8:7 J=1:1:6 K=1:9:10 V=1:6:12
+extra D is in C
+extra D is line row r
+extra E is not sees p
+extra F is in B|D
+extra F is not sees 0
+extra G is not sees r
+extra H is not sees z
+extra H is not sees b
+extra I is sees 2
+extra K is line row w
+extra K is row 3
+solution A=1:11:9 B=1:5:8 C=1:9:7 D=1:2:5 E=1:1:11 F=1:8:4 G=1:4:1 H=1:6:6 I=1:10:12 J=1:7:3 K=1:3:10 V=1:12:2
 ''',
   '''
 case cat-huge-194

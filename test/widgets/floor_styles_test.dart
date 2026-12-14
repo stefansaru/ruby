@@ -59,4 +59,37 @@ void main() {
     }
     expect(pairs, greaterThan(1000));
   });
+
+  test('two touching areas in planks run their planks two ways, but where '
+      'three touch one another (owner, 2026-12-14, R26-11)', () {
+    var pairs = 0;
+    final same = <String>[];
+    for (final pack in <List<String>>[
+      ...casePacks.values,
+      christmasPackCases,
+      catPackCases,
+    ]) {
+      for (final text in pack) {
+        final c = parseCase(text);
+        final turns = plankTurns(c);
+        bool planks(int a) =>
+            plankFloors.contains(floorOf(c.areas[a].name, c.setting));
+        for (final x in c.cells) {
+          for (final side in <Side>[Side.east, Side.south]) {
+            final n = c.neighbor(x.index, side);
+            if (n < 0) continue;
+            final a = x.area;
+            final b = c.cells[n].area;
+            if (a == b || !planks(a) || !planks(b)) continue;
+            pairs++;
+            if (turns[a] == turns[b]) same.add('${c.id} $a $b');
+          }
+        }
+      }
+    }
+    // ignore: avoid_print
+    print('plank pairs: $pairs, same way: ${same.toSet().length}');
+    expect(pairs, greaterThan(100));
+    expect(same.toSet().length, lessThan(pairs ~/ 20));
+  });
 }

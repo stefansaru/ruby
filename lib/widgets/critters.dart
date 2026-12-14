@@ -317,7 +317,8 @@ enum Critter {
   /// times its width in life ([lifeSize]) over its drawing's visible
   /// width; for the four first ones, drawn on canvases of half a square,
   /// a 64th.
-  double get pixel => seen == 0 ? 1 / (2 * gridArt) : lifeSize * width / 64 / seen;
+  double get pixel =>
+      seen == 0 ? 1 / (2 * gridArt) : lifeSize * width / 64 / seen;
 
   /// All its frames, every motion's in order.
   int get frames => motions.fold<int>(0, (int n, (String, int) m) => n + m.$2);
@@ -496,7 +497,7 @@ critterPlaces = <String, List<CritterLine>>{
   'flats': <CritterLine>[
     (Critter.pigeon, <String>['Roof Terrace'], common),
     (Critter.ladybird, <String>['Courtyard'], nowAndThen),
-    (Critter.spider, <String>['Cellar'], rare),
+    (Critter.spider, <String>['Basement', 'Wine Cellar'], rare),
   ],
   'catcafe': <CritterLine>[
     (Critter.ladybird, <String>['Garden'], common),

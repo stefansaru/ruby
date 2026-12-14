@@ -139,6 +139,9 @@ const Map<String, RoNoun> roPlurals = <String, RoNoun>{
   'cargo net': RoNoun('p', 'plase de marfă', 'plasele de marfă'),
   'cart': RoNoun('p', 'cărucioare', 'cărucioarele'),
   'chimney': RoNoun('p', 'hornuri', 'hornurile'),
+  'wine rack': RoNoun('p', 'suporturi de sticle', 'suporturile de sticle'),
+  'aerial': RoNoun('p', 'antene TV', 'antenele TV'),
+  'satellite dish': RoNoun('p', 'antene parabolice', 'antenele parabolice'),
   'clothes rack': RoNoun('p', 'cuiere', 'cuierele'),
   'corner bench': RoNoun('p', 'bănci de colț', 'băncile de colț'),
   'corner cafe counter': RoNoun('p', 'baruri de colț', 'barurile de colț'),
@@ -366,6 +369,8 @@ const Map<String, RoNoun> roObjects = <String, RoNoun>{
   'cardboard box': RoNoun('f', 'cutie de carton', 'cutia de carton'),
   'cat tunnel': RoNoun('n', 'tunel pentru pisici', 'tunelul pentru pisici'),
   'chimney': RoNoun('n', 'horn', 'hornul'),
+  'aerial': RoNoun('f', 'antenă TV', 'antena TV'),
+  'satellite dish': RoNoun('f', 'antenă parabolică', 'antena parabolică'),
   'skylight': RoNoun('f', 'lucarnă', 'lucarna'),
   // Drawn in every way they lie on 2026-12-03 (docs/Art.md 12.27), in
   // the packs since: agent drafts (TODO 142).
@@ -394,6 +399,7 @@ const Map<String, RoNoun> roObjects = <String, RoNoun>{
   'suitcase': RoNoun('f', 'valiză', 'valiza'),
   'stove': RoNoun('f', 'sobă', 'soba'),
   'barrel': RoNoun('n', 'butoi', 'butoiul'),
+  'wine rack': RoNoun('n', 'suport de sticle', 'suportul de sticle'),
   'lifeboat': RoNoun('f', 'barcă de salvare', 'barca de salvare'),
   // The Ship's deck things (owner, 2026-12-04: "frânghie" / "ancoră"); the
   // deck hatch, "trapă", in place of the rope since 2026-12-11 (agent
@@ -773,7 +779,8 @@ const Map<String, RoArea> roAreas = <String, RoArea>{
   'Laundry': RoArea('Spălătorie', 'în', 'spălătorie'),
   'Roof Terrace': RoArea('Terasă', 'pe', 'terasă'),
   'Courtyard': RoArea('Curte', 'în', 'curte'),
-  'Cellar': RoArea('Pivniță', 'în', 'pivniță'),
+  'Basement': RoArea('Subsol', 'în', 'subsol'),
+  'Wine Cellar': RoArea('Cramă', 'în', 'cramă'),
   // paris
   'Boulevard': RoArea('Bulevard', 'pe', 'bulevard'),
   'Bistro': RoArea('Bistro', 'în', 'bistro'),

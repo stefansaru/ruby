@@ -247,6 +247,9 @@ const Map<String, DeNoun> dePlurals = <String, DeNoun>{
   'cargo net': DeNoun('Frachtnetze', _p),
   'cart': DeNoun('Handkarren', _p),
   'chimney': DeNoun('Schornsteine', _p),
+  'wine rack': DeNoun('Weinregale', _p),
+  'aerial': DeNoun('Fernsehantennen', _p),
+  'satellite dish': DeNoun('Satellitenschüsseln', _p),
   'clothes rack': DeNoun('Kleiderständer', _p),
   'corner bench': DeNoun('Eckbänke', _p),
   'corner cafe counter': DeNoun('Eckbars', _p),
@@ -461,6 +464,8 @@ const Map<String, DeNoun> deObjects = <String, DeNoun>{
   'cardboard box': DeNoun('Karton', _m),
   'cat tunnel': DeNoun('Katzentunnel', _m),
   'chimney': DeNoun('Schornstein', _m),
+  'aerial': DeNoun('Fernsehantenne', _f),
+  'satellite dish': DeNoun('Satellitenschüssel', _f),
   'skylight': DeNoun('Dachfenster', _n),
   'ice sculpture': DeNoun('Eisskulptur', _f),
   'coal heap': DeNoun('Kohlenhaufen', _m),
@@ -489,6 +494,7 @@ const Map<String, DeNoun> deObjects = <String, DeNoun>{
   'suitcase': DeNoun('Koffer', _m),
   'stove': DeNoun('Ofen', _m),
   'barrel': DeNoun('Fass', _n),
+  'wine rack': DeNoun('Weinregal', _n),
   'lifeboat': DeNoun('Rettungsboot', _n),
   // The Ship's deck things, "hatch" (the deck hatch, in place of the coil
   // of rope since 2026-12-11) and "anchor" in English (problem 79).
@@ -761,7 +767,8 @@ const Map<String, DeArea> deAreas = <String, DeArea>{
   'Laundry': DeArea('Waschküche', _f),
   'Roof Terrace': DeArea('Dachterrasse', _f, 'auf'),
   'Courtyard': DeArea('Innenhof', _m),
-  'Cellar': DeArea('Keller', _m),
+  'Basement': DeArea('Keller', _m),
+  'Wine Cellar': DeArea('Weinkeller', _m),
   // The Balcony, "on" it in every language (owner, problem 108).
   'Balcony': DeArea('Balkon', _m, 'auf'),
   'Alley': DeArea('Gasse', _f),

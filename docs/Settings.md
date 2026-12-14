@@ -1821,3 +1821,212 @@ space station, vineyard at harvest.
 
 **Arrangement (GEN-090 as amended, night of 2026-12-11):** a village along its lane: the Snowy Lane the spine, outdoors, two squares wide from seven deep; the Bakery, the Post Office and the Inn rectangles on its sides, each with its own door onto the lane (GEN-091); the Market and the Square (weight 3) and the Ice Rink blocks at the ends of the rows, on the grid's edge. Winter City takes the same plan along its Avenue (the Skating Rink, the Department Store and the Station Hall weight 3). *From:* the Christmas audit, sections 4 and 6.
 
+## Proposed: the areas each object fits (R26-10, 2026-12-14, awaiting the owner)
+
+Owner, 2026-12-14 (input/37.jpeg, a lounge corner bench in the Gym): "Every kind gets a list of the
+area types it fits", and for the coming History mode the eras it fits. Asked how strict the first
+draft should be, the owner chose "Strict"; every kind is marked `modern` only until History mode
+starts ("Mark all as modern").
+
+Each row: the object, the areas that list it today, and ~~struck~~ the ones this draft takes away.
+Once approved, the generator places a kind only in the areas left, a test holds every pack to it,
+and every pack is made again. Eras: modern, for every kind.
+
+| Object | Areas (struck: taken away) |
+|---|---|
+| aerial | Roofs |
+| air mattress | Pool, Sea |
+| anchor winch | Bow, Deck |
+| apple tree | Garden, Orchard |
+| armchair | Bookshop, Break Room, Chalet, Department Store, Inn, Living Room, Nap Room, Parlour, Reading Nook, Warming Hut |
+| ball basket | Gym |
+| bamboo | Clearing, Lawn, Rose Garden |
+| bank teller counter | Bank |
+| bar counter | Bar, Inn |
+| barrel | Alley, Boat House, Bow, Cellar, Deck, Galley, Hold, Pantry, Pier |
+| barrier | Car Park, Piste, Platform 1, Platform 2, Platform 3, Station Hall |
+| basket | Bakery, Barn, Flower Rows, Laundry, Potting Shed, Tulip Beds |
+| bathtub | Bathroom |
+| beach ball | Pool, Sand, Sea |
+| beach grass | Dunes |
+| bed | Attic, Bedroom, Cabin, House, Suite |
+| bicycle | Back Yard, Balcony, Canal Side, Courtyard, Stairwell |
+| big rock | Cave, Pine Point, Rocks, Sea, Summit |
+| bin | Alley, Back Yard, Courtyard, Forecourt, Kiosk Corner, Park, Platform 1, Platform 2, Platform 3, Snowy Yard, Square, Street, Yard |
+| blackboard | Classroom |
+| boat | Boat House, Canal, Lake, Pond, Sea |
+| bookcase | Attic, Bedroom, Bookshop, Classroom, Gift Shop, Hall, Landing, Library, Living Room, Reading Nook, Shop, Store Room, Town Hall, Toy Shop |
+| bookshelf | Bookshop, Classroom, Hall, Landing, Library, Reading Nook |
+| bread oven | Bakery |
+| bread rack | Bakery |
+| bus | Boulevard, Bus Stop, Square, Street |
+| bush | Clearing, Garden, Lawn, Path |
+| cake stand | Coffee House |
+| camp chair | Field, Fire Ring, Tents |
+| campfire | Cave, Fire Ring |
+| candle | Attic, Bar, Barn, Bedroom, Buffet, Cabin, Cave, Cellar, Hall, Mail Room, Paint Room, Pantry, Store Room, Tack Room, Toy Bench, Wrapping Room |
+| canoe | Boat House, Canal, Lake, Sea |
+| canteen counter | Canteen |
+| car | Boulevard, Garage, Street |
+| cardboard box | Alley, Attic, Garage, ~~Hall~~, Landing, Laundry, Parcels, Play Room |
+| cargo net | Hold |
+| cargo pallet | Hold |
+| cart | Flower Rows, Tulip Beds |
+| cat bed | Bedroom, House, Nap Room, Play Room |
+| cat tree | ~~Garage~~, Living Room, Play Room |
+| cat tunnel | Play Room |
+| chimney | Roofs |
+| chocolate fountain | Chocolate Shop |
+| clock | Clock Square, Platform 1, Platform 2, Platform 3, Ticket Hall, Waiting Room |
+| clothes rack | Department Store, Hall, Landing, Laundry, Rental Hut, Shop |
+| coffee bar | Coffee House, Station Cafe |
+| coffee sacks | Coffee House |
+| corner bench | ~~Bakery~~, Bistro, ~~Bow~~, ~~Bridge~~, Cabin, Cafe, Cafe Room, Canteen, Chocolate Shop, Coffee House, Deck, ~~Dino Room~~, Fishing Hut, ~~Gallery~~, Galley, ~~Gym~~, ~~Hall~~, House, Jetty, Kitchen, ~~Mail Room~~, ~~Paint Room~~, Pier, ~~Plaza~~, Porch, ~~Post Office~~, Roof Terrace, Rooftop Garden, ~~Rose Garden~~, ~~Square~~, Sun Terrace, ~~Tack Room~~, Tea Garden, Terrace, ~~Toy Bench~~, ~~Wrapping Room~~ |
+| corner cafe counter | Cafe, Cafe Room |
+| corner desk | Bank, Bedroom, Bridge, Cabin, Classroom, Library, Suite |
+| corner sofa | Break Room, Chalet, Inn, Living Room, Lobby, Parlour, Warming Hut |
+| cow | Barn, Field |
+| crate | Alley, Attic, Back Yard, Boat House, Cellar, Christmas Market, Deck, Fishing Hut, Flower Rows, Garage, Hay Loft, Hold, Jetty, Loading Bay, Market, Orchard, Pantry, Parcels, Potting Shed, Rental Hut, Sleigh Shed, Stalls, Station Hall, Store Room, Tack Room |
+| deck hatch | Bow, Deck, Pier |
+| deckchair | Bow, Deck, Pier, Sand |
+| display case | Dino Room, Gallery, Gift Shop, Hall |
+| diving board | Pool |
+| drying rack | Paint Room |
+| duck | Canal, Lake, Pond |
+| dune | Dunes |
+| fallen pillar | Gallery, Hall |
+| fallen tree | Clearing, Fire Ring, Path, Pine Forest, Pine Point, Pine Wood, Pines, Shore, Sledge Hill, Tents, Woods |
+| feed bin | Hay Loft, Stalls |
+| fence | Alley, Back Yard, Bus Stop, Canal Side, Clearing, Dunes, Field, Garden, Jetty, Lawn, Orchard, Paddock, Park, Path, Pier, Pine Forest, Pine Wood, Pines, Playground, Shore, Sledge Hill, Snowy Garden, Snowy Lane, Snowy Lawn, Snowy Park, Snowy Path, Snowy Yard, Stalls, Street, Summit, Tulip Beds, Woods, Yard |
+| fir tree | Break Room, Buffet, Carol Hall, Classroom, Clock Square, Department Store, Hall, Living Room, Parlour, Rooftop Garden, Square, Town Hall, Waiting Room |
+| fireplace | Break Room, Chalet, Inn, Living Room, Parlour, Warming Hut |
+| floor lamp | Attic, Bakery, Bank, Classroom, Gift Shop, Hall, Landing, Library, Living Room, Lobby, Nap Room, Post Office, Reading Nook, Shop, Stairwell, Station Hall, Toy Shop |
+| flower bed | Courtyard, Flower Rows, Garden, Greenhouse, Kiosk Corner, Lawn, Park, Path, Plaza, Rose Garden, Square, Tea Garden, Tulip Beds, Yard |
+| flower bush | Garden, Rose Garden |
+| flower stall | Flower Rows, Tulip Beds |
+| food bowl | Cafe Room, House, Kitchen |
+| footbridge | Canal, Frozen Pond, Lake, Open Ice, Pond |
+| fountain | Plaza, Rose Garden |
+| garden bench | Bus Stop, Canal Side, Car Park, Christmas Market, Clock Square, Courtyard, Garden, Jetty, Kiosk Corner, Lawn, Market, Park, Path, Playground, Plaza, Rooftop Garden, Rose Garden, Snowy Lawn, Snowy Park, Snowy Path, Snowy Yard, Square, Summit, Yard |
+| hay bale | Barn, Field, Hay Loft, Orchard, Paddock, Stalls, Yard |
+| haystack | Hay Loft |
+| hedge | Avenue, Back Yard, Boulevard, Clock Square, Courtyard, Field, Garden, Kiosk Corner, Lawn, Orchard, Paddock, Park, Path, Playground, Rooftop Garden, Rose Garden, Sledge Hill, Snowy Garden, Snowy Lane, Snowy Lawn, Snowy Park, Snowy Path, Snowy Yard, Square, Street, Tea Garden, Tulip Beds, Yard |
+| ice hole | Frozen Pond, Open Ice |
+| ice sculpture | Ice Rink, Skating Rink |
+| kiosk | Kiosk Corner, Platform 1, Platform 2, Platform 3 |
+| kitchen corner counter | Bakery, Galley, Kitchen |
+| kitchen worktop | Galley, Kitchen |
+| ladder | Barn, Boat House, Cellar, Garage, Hay Loft, Hold, Loading Bay, Orchard, Pantry, Potting Shed, Sleigh Shed, Stalls, Store Room |
+| lane rope | Pool |
+| lantern | Avenue, Bus Stop, Car Park, Christmas Market, Clock Square, Forecourt, Jetty, Market, Paddock, Platform 1, Platform 2, Platform 3, Porch, Snowy Lane, Snowy Path, Snowy Yard, Square, Summit, Sun Terrace |
+| larder shelves | Pantry |
+| lifeboat | Deck |
+| locker | Cloakroom |
+| log | Cave, Clearing, Fire Ring, Garden, Path, Pine Forest, Pine Point, Pine Wood, Pines, Shore, Woods |
+| log pile | Cave, ~~Cellar~~, Clearing, Fire Ring, Fishing Hut, ~~Loading Bay~~, Paddock, Path, Pine Forest, Pine Point, Pine Wood, Pines, Porch, Shore, Sledge Hill, Sleigh Shed, Snowy Lane, Snowy Yard, Tents, Woods, Yard |
+| long bench | Avenue, Back Yard, Balcony, Bank, Boulevard, Bow, Break Room, Bridge, Bus Stop, Canal Side, Canteen, Car Park, Carol Hall, Christmas Market, Classroom, Clock Square, Courtyard, Deck, Dino Room, Fire Ring, Fishing Hut, Gallery, Garden, Gift Shop, Greenhouse, Gym, Hall, Jetty, Kiosk Corner, Landing, Laundry, Lawn, Mail Room, Market, Paint Room, Park, Path, Pier, Playground, Plaza, Porch, Post Office, Potting Shed, Roof Terrace, Rooftop Garden, Rose Garden, Snowy Garden, Snowy Lawn, Snowy Park, Snowy Path, Snowy Yard, Square, Stairwell, Station Hall, Street, Summit, Sun Terrace, Tack Room, Terrace, Town Hall, Toy Bench, Wrapping Room, Yard |
+| long desk | Bank, Lobby |
+| long rug | Attic, Bathroom, Bedroom, Bookshop, Cabin, Carol Hall, Chalet, Chocolate Shop, Gallery, Hall, Landing, Living Room, Lobby, Nap Room, Parlour, Play Room, Reading Nook, Stairwell, Suite, Town Hall, Toy Shop, Warming Hut, Wrapping Room |
+| long sofa | Bar, Coffee House, Department Store, Inn, Library, Living Room, Lobby, Nap Room, Parlour, Reading Nook |
+| long table | Bistro, Break Room, Cabin, Cafe, Cafe Room, Canteen, Chalet, Christmas Market, ~~Field~~, Galley, House, Inn, Kitchen, Living Room, Market, Tea Garden, Warming Hut |
+| mail sacks | Mail Room, Post Office |
+| mannequin | Department Store |
+| mat | Gym |
+| paint pot | Paint Room |
+| palm | Dunes, Sand |
+| park bench | Garden, Lawn, Path, Platform 1, Platform 2, Platform 3, Snowy Lawn, Snowy Path |
+| pastry case | Bakery, Station Cafe |
+| phone box | Forecourt |
+| piano | Bar, Carol Hall, Hall, Inn, Living Room, Lobby, Parlour |
+| picnic blanket | Clearing, Dunes, Field, Fire Ring, Garden, Lawn, Orchard, Park, Rocks, Sand, Tents |
+| pig | Barn, Yard |
+| pine tree | Avenue, Garden, Paddock, Pine Forest, Pine Point, Pine Wood, Pines, Rooftop Garden, Shore, Sledge Hill, Snowy Garden, Snowy Lane, Snowy Lawn, Snowy Park, Snowy Path, Snowy Yard, Woods |
+| plank bridge | Frozen Stream, Stream |
+| plant | Balcony, Bathroom, Bedroom, Bistro, Cafe, Dino Room, Garden, Gift Shop, Greenhouse, Hall, Kitchen, Landing, Living Room, Lobby, Potting Shed, Roof Terrace, Stairwell, Suite, Ticket Hall, Waiting Room |
+| planter | Alley, Balcony, Canal Side, Courtyard, Flower Rows, Greenhouse, Potting Shed, Roof Terrace, Terrace, Tulip Beds |
+| pool table | Bar, Break Room |
+| postbox | Mail Room, Post Office |
+| praline counter | Chocolate Shop |
+| pylon | Car Park, Piste, Summit |
+| raft | Canal, Lake, Pond, Sea |
+| reading lamp | Bedroom, Bistro, Bookshop, Cabin, Cafe, Chocolate Shop, House, Rental Hut, Sleeper, Suite |
+| reception desk | Lobby, Town Hall |
+| reeds | Canal, Frozen Pond, Lake, Open Ice, Pond |
+| rock pool | Rocks |
+| round rug | Bathroom, Bedroom, Bookshop, Break Room, Cabin, Carol Hall, Chalet, Hall, Inn, Landing, Living Room, Nap Room, Parlour, Reading Nook, Stairwell, Town Hall, Warming Hut, Wrapping Room |
+| sack | Baggage Van, Department Store, Loading Bay, Parcels, Sleigh Shed, Store Room, Toy Bench, Toy Shop, Wrapping Room |
+| saddle rack | Tack Room |
+| safe | Bank |
+| satellite dish | Roofs |
+| school desk | Classroom, Library, Mail Room, Post Office |
+| scratching post | Living Room, Play Room |
+| seesaw | Playground |
+| service desk | Bookshop, Department Store, Gift Shop, Mail Room, Post Office, Rental Hut, Shop, Station Hall |
+| shelf | Cellar, Chocolate Shop, Kitchen, Pantry, Shop, Store Room |
+| ship wheel | Bridge |
+| shop counter | Bookshop, Gift Shop |
+| skeleton | Dino Room |
+| ski chair | Piste |
+| ski rack | Car Park, Rental Hut, Sun Terrace |
+| skylight | Roofs |
+| sledge | Forecourt, Frozen Pond, Garage, Ice Rink, Open Ice, Piste, Skating Rink, Sledge Hill, Snowy Garden, Snowy Lane, Snowy Park, Snowy Yard, Square |
+| sleigh | Avenue, Clock Square, Loading Bay, Pine Wood, Shore, Sleigh Shed, Snowy Lane, Snowy Yard, Square |
+| slide | Playground |
+| small rock | Canal, Cave, Clearing, Dunes, Fire Ring, Lake, Path, Pine Point, Pines, Pond, Rocks, Sea, Summit, Woods |
+| small table | 1st Class, Attic, Bakery, Bank, Bar, Bistro, Bridge, Buffet, Cabin, Cafe, Cafe Room, Canteen, Chalet, Chocolate Shop, Coffee House, ~~Field~~, Fishing Hut, Galley, Garden, Greenhouse, Hall, House, Inn, Kitchen, Library, Living Room, Shop, Station Cafe, Sun Terrace, Tea Garden, Terrace, Toy Shop, Warming Hut, Wrapping Room |
+| snow bank | Frozen Pond, Garden, Ice Rink, Open Ice, Skating Rink |
+| snow pile | Bus Stop, Car Park, Clock Square, Forecourt, Frozen Pond, Garden, Ice Rink, Loading Bay, Open Ice, Paddock, Pine Forest, Pine Point, Pine Wood, Piste, Porch, Rooftop Garden, Shore, Skating Rink, Sledge Hill, Snowy Garden, Snowy Lane, Snowy Lawn, Snowy Park, Snowy Yard, Summit |
+| stalagmites | Cave |
+| stall | Christmas Market, Market |
+| statue | Gallery, Garden, Hall, Plaza |
+| steps | Alley, Balcony, Roofs, Stairwell |
+| stool | Attic, Bakery, Bank, Bar, Bedroom, Bistro, Break Room, Bridge, Cabin, Cafe, Cafe Room, Canteen, Carol Hall, Chocolate Shop, Classroom, Coffee House, Fishing Hut, Galley, Garden, Greenhouse, Hall, House, Kitchen, Library, Living Room, Lobby, Mail Room, Paint Room, Porch, Potting Shed, Rental Hut, Roof Terrace, Sleigh Shed, ~~Snowy Garden~~, Station Cafe, Suite, Sun Terrace, Tack Room, Tea Garden, Terrace, Town Hall, Toy Bench, Toy Shop, Waiting Room, Wrapping Room |
+| stove | Coffee House, Fishing Hut, Kitchen |
+| street lamp | Boulevard, Canal Side, Forecourt, Park, Platform 1, Platform 2, Platform 3, Square, Street |
+| suitcase | 1st Class, 2nd Class, Baggage Van, Cloakroom, Platform 1, Platform 2, Platform 3, Sleeper, Station Hall |
+| sunbed | Roof Terrace, Sand |
+| surfboard | Sand, Sea |
+| sweet jar shelf | Chocolate Shop |
+| swim ring | Lake, Pool, Sea |
+| swing | Playground |
+| tent | Tents |
+| till counter | Bakery, Bistro, Cafe, Cafe Room, Ticket Hall |
+| toboggan | Ice Rink, Open Ice, Skating Rink, Sledge Hill |
+| tool bench | Garage |
+| towel | Dunes, Rocks, Sand |
+| toy counter | Toy Shop |
+| toy shelf | Toy Shop |
+| tractor | Barn, Field, Yard |
+| train seat | 1st Class, 2nd Class, Waiting Room |
+| tree | Boulevard, Courtyard, Garden, Lawn, Park, Square, Woods, Yard |
+| trough | Barn, Field, Paddock, Stalls, Yard |
+| trunk | Attic |
+| trunk stack | Station Hall |
+| two-seat sofa | Attic, Bar, Break Room, House, Living Room, Lobby, Nap Room, Parlour |
+| umbrella | Sand, Tea Garden, Terrace |
+| vanity unit | Bathroom |
+| vase | Gallery, Gift Shop |
+| volleyball net | Field, Gym, Sand, ~~Yard~~ |
+| wagon | Barn, Christmas Market, Field, Flower Rows, Loading Bay, Market, Orchard, Paddock, Sleigh Shed, Snowy Lane, Tulip Beds, Yard |
+| wardrobe | Attic, Bedroom, Cabin, ~~Cellar~~, Hall, House, Landing, Laundry, ~~Pantry~~, Store Room, Suite, Tack Room |
+| washer | Laundry |
+| washing line | Back Yard, Roofs |
+| washstand | Bathroom |
+| waterfall | Lake, Pond |
+| window seat | Attic, Cafe Room, House, Living Room, Nap Room, Reading Nook |
+| work table | Paint Room, Toy Bench |
+| workbench | Paint Room, Toy Bench |
+| wrapping table | Wrapping Room |
+
+### Reviewed by ChatGPT (2026-12-14, output/translation/ai/r26_10_review.md)
+
+The owner asked for the draft to be reviewed by ChatGPT before approving it. The reviewed list,
+still awaiting the owner, differs from the struck areas above:
+
+- **Kept after all:** the corner bench in the Bakery (a sit-in nook) and in the Gallery (visitor
+  seating). The log pile and the wardrobe in the Cellar are moot: the Cellar is gone (R26-6).
+- **Also taken away:** the bicycle from the Stairwell; the deck hatch from the Pier; the school
+  desk from the Mail Room and the Post Office; the deckchair from the Bow; the candle from the
+  Mail Room, the Toy Bench and the Wrapping Room.
+- **Not taken up:** the train seat in the Waiting Room (the owner chose those seats, GEN-100),
+  the footbridge over the Open Ice, snow in the Christmas Garden (always winter there).

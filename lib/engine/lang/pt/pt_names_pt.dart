@@ -218,7 +218,8 @@ const Map<String, N> ptAreas = <String, N>{
   'Laundry': ('Lavandaria', 'f'),
   // The Roof Terrace is Brazil's "Terraço" since 2026-12-06.
   // The Courtyard is Brazil's "Pátio" (ChatGPT review + agent, 2026-12-06; 14 letters).
-  'Cellar': ('Cave', 'f'),
+  'Basement': ('Cave', 'f'),
+  'Wine Cellar': ('Garrafeira', 'f'),
   'Terrace': ('Esplanada', 'f'),
   'Tulip Beds': ('Jardim de Túlipas', 'm'), // GEN-076, 2026-12-05
   'Potting Shed': ('Barracão', 'm'),

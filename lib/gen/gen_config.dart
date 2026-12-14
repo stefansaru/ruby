@@ -33,7 +33,9 @@ class GenConfig {
     this.traits = false,
     this.lost,
     this.find,
-    this.attempts = 1500,
+    // 4000 since 2026-12-14: the sofa rule (R26-3) left one Christmas slot
+    // without a case at 1500.
+    this.attempts = 4000,
     this.searchBudget = drawSearchBudget,
     this.layout,
   }) {

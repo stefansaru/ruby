@@ -136,7 +136,7 @@ void main() {
       };
       const stores = <String>{
         'Kitchen', 'Bakery', 'Pantry', 'Shop', 'Gift Shop', 'Store Room', //
-        'Chocolate Shop', 'Cellar', //
+        'Chocolate Shop', 'Basement', 'Wine Cellar', //
       };
       // The places of the packs of the three modes; the waiting ones are
       // another list.
@@ -248,7 +248,7 @@ void main() {
         'Garage', 'Barn', 'Orchard', 'Hold', //
         'Pantry', 'Store Room', 'Loading Bay', 'Stalls', 'Hay Loft', //
         'Sleigh Shed', //
-        'Boat House', 'Cellar', 'Potting Shed', // (2026-12-02, GEN-061)
+        'Boat House', 'Basement', 'Potting Shed', // (2026-12-02, GEN-061)
       });
       // Outdoors only, and the bin also in the Garage.
       for (final s in <SettingDef>[
@@ -437,7 +437,8 @@ void main() {
       // The waiting places: no park bench or street bin indoors, no jar
       // shelf outside food rooms and stores, no leafy tree in the snow.
       const food = <String>{
-        'Kitchen', 'Bakery', 'Potting Shed', 'Cellar', 'Sweet Shop', //
+        'Kitchen', 'Bakery', 'Potting Shed', 'Basement', 'Wine Cellar', //
+        'Sweet Shop',
         'Chocolate Shop',
       };
       for (final s in moreSettings) {

@@ -11231,68 +11231,61 @@ solution A=1:4:5 B=1:7:3 C=1:3:2 D=1:5:7 E=1:8:6 F=1:6:8 G=1:2:1 V=1:1:4
 case hard-185
 setting farm
 area A Yard
-area B Barn
+area B Pond
 area C Orchard
 area D House
-area E Pond
-area F Field
-kind a sit tractor
-kind h sit hay bale
-kind z block hedge
-kind o block cow
-kind n sit wagon
-kind x block apple tree
-kind l block long table
-kind c sit stool
-kind e block duck
+area E Field
+area F Barn
 kind u block trough
-seat a
+kind f block fence
+kind k block small rock
+kind x block apple tree
+kind w block wardrobe
+kind c sit stool
+kind z block hedge
+kind h sit hay bale
 grid Farm 8 8
---- C.. C.. B.. B.. Bo. Ee. ---
-C.. C.. C.. B.. Bn3 B.. E.. Ee.
-Cx. Cx. C.. B.. Bn3 B.. E.. E..
-A.. A.. Ah. A.. A.. A.. A.. Ah.
-A.. A.. A.. Aa1 Aa1 Az2 Az2 A..
-F.. F.. F.. F.. F.. D.. D.. D..
-F.. F.. Fo. F.. Fh. D.. Dl4 Dl4
-F.. F.. Fu5 Fu5 Fo. D.. Dc. D..
-open Farm 3 6 S door closed
-open Farm 6 8 N door closed
-open Farm 1 4 N window
-open Farm 2 4 W window
+E.. Ez4 Ez4 D.. Dc. Dw3 B.. ---
+E.. Ez4 E.. D.. D.. Dw3 B.. B..
+E.. E.. E.. D.. D.. D.. Bk. B..
+A.. A.. A.. A.. A.. A.. A.. A..
+A.. Au1 Au1 A.. A.. Af2 Af2 Af2
+C.. C.. Cx. F.. Fh. F.. F.. F..
+C.. Cx. C.. F.. F.. F.. Fu5 Fu5
+--- C.. C.. F.. F.. F.. F.. Fh.
+open Farm 3 5 S door closed
+open Farm 6 4 N door closed
+open Farm 1 6 N window
+open Farm 3 4 S window
 open Farm 3 6 E window
-open Farm 6 6 N window
-open Farm 6 7 N window
+open Farm 6 8 N window
+open Farm 8 4 W window
 open Farm 8 8 E window
 person A Anna f
-person B Bea f
-person C Cora f
-person D Dana f
-person E Eva f
-person F Faye f
+person B Ben m
+person C Carl m
+person D Dan m
+person E Eli m
+person F Finn m
 person G Gus m
-silent V Vlad m
-clue A is line row x
-clue B offset F * -1
-clue B is in B|E
-clue B alonewith G
-clue C is line row o
-clue C with E
-clue D others f 0
-clue D only beside o
-clue E dir C 0 -1
-clue F is not in B
-clue G others any 1
-extra A is in B|C
-extra A is line col h
-extra C only beside c
-extra D is in C|F
-extra E is beside l
-extra E is front window
-extra F is front door
-extra G is border
-extra G is in B
-solution A=1:3:3 B=1:2:5 C=1:8:8 D=1:7:2 E=1:6:7 F=1:4:6 G=1:1:4 V=1:5:1
+silent V Vicky f
+clue A dir E 0 -1
+clue B is line col x
+clue C alonewith A
+clue C is beside z x2
+clue D is in A
+clue E is beside c
+clue F is border
+clue G is col 8
+extra A is in B|E
+extra A is in C|E
+extra B only beside x
+extra D is row 5
+extra D is not border
+extra F is beside u
+extra F is line row h
+extra G is in A|B
+solution A=1:3:1 B=1:6:2 C=1:2:3 D=1:5:5 E=1:1:4 F=1:8:7 G=1:4:8 V=1:7:6
 ''',
   '''
 case hard-186

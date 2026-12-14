@@ -461,7 +461,9 @@ solution A=1:1:1 V=1:2:4
     // bases'. Eighteen more on 2026-12-12: each station has sixteen areas
     // where its train had ten (GEN-100). The Vintage places' rooms left on
     // 2026-12-12 with them (parked for the History mode, GEN-095).
-    expect(areas, 231);
+    // The Cellar of the flats became a Basement and a Wine Cellar
+    // (R26-6, 2026-12-14).
+    expect(areas, 232);
     // The Ship's Bridge (its wheel) and the Stable's Tack Room (its saddle
     // rack) ask since their drawings came (input/new26, 2026-12-05).
     // Eight more since the night of 2026-12-10: the four outdoor areas of
@@ -473,7 +475,8 @@ solution A=1:1:1 V=1:2:4
     // One fewer on 2026-12-13: the Ski Slope's Car Park (the Base Station)
     // asked for the one-square ski lift, retired; its pylon is laid by the
     // lift's line (GEN-103).
-    expect(asking, 155);
+    // The Wine Cellar asks for its wine rack (R26-6, 2026-12-14).
+    expect(asking, 156);
     // The report: a "Pines" that held only a berry bush.
     expect(must('forest', 'Pines'), <String>{'pine tree'});
     expect(kinds('forest', 'Pines'), isNot(contains('bush')));
@@ -827,7 +830,9 @@ solution A=1:4:1 C=1:2:4 V=1:3:2
     // same day with the three Vintage places (GEN-095); eighteen more with
     // the stations (GEN-100, 2026-12-12); the Vintage places' rooms out
     // again on 2026-12-12 (parked for the History mode).
-    expect(areas, 231);
+    // The Cellar of the flats became a Basement and a Wine Cellar
+    // (R26-6, 2026-12-14).
+    expect(areas, 232);
     // What the plan marks as a landmark stands once in an area (GEN-045).
     for (final name in <String>[
       'piano', 'pool table', 'bathtub', 'blackboard', 'wagon', 'footbridge',

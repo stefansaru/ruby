@@ -5074,14 +5074,12 @@
    "variants": 2,
    "make": "generate",
    "existing": [
-    "wide/flower_bed_ne1",
-    "wide/flower_bed_ne2"
+    "wide/flower_bed_ne1"
    ],
    "target_files": [
-    "wide/flower_bed_ne1",
-    "wide/flower_bed_ne2"
+    "wide/flower_bed_ne1"
    ],
-   "description": "L-shaped raised flower bed: a low wooden edge filled with dark soil and rows of red, yellow and purple flowers, an L of three squares: the left arm two squares tall and the bottom arm two squares wide, the top-right quarter empty",
+   "description": "L-shaped raised flower bed: a low wooden edge filled with dark soil and rows of true tulips (cup-shaped pointed blooms on straight stems, blade leaves) in red, yellow and purple, an L of three squares: the left arm two squares tall and the bottom arm two squares wide, the top-right quarter empty",
    "negative": "hedge, rug, planter box with legs",
    "notes": [
     "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers"
@@ -5150,14 +5148,12 @@
    "variants": 2,
    "make": "generate",
    "existing": [
-    "wide/flower_bed_se1",
-    "wide/flower_bed_se2"
+    "wide/flower_bed_se1"
    ],
    "target_files": [
-    "wide/flower_bed_se1",
-    "wide/flower_bed_se2"
+    "wide/flower_bed_se1"
    ],
-   "description": "L-shaped raised flower bed: a low wooden edge filled with dark soil and rows of red, yellow and purple flowers, an L of three squares: the top arm two squares wide and the left arm two squares tall, the bottom-right quarter empty",
+   "description": "L-shaped raised flower bed: a low wooden edge filled with dark soil and rows of true tulips (cup-shaped pointed blooms on straight stems, blade leaves) in red, yellow and purple, an L of three squares: the top arm two squares wide and the left arm two squares tall, the bottom-right quarter empty",
    "negative": "hedge, rug, planter box with legs",
    "notes": [
     "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers"
@@ -5227,8 +5223,7 @@
    "make": "mirror",
    "mirror_of": "flower_bed_ne",
    "existing": [
-    "wide/flower_bed_nw1",
-    "wide/flower_bed_nw2"
+    "wide/flower_bed_nw1"
    ],
    "description": "mirror (left to right) of flower_bed_ne",
    "negative": "hedge, rug, planter box with legs",
@@ -5301,8 +5296,7 @@
    "make": "mirror",
    "mirror_of": "flower_bed_se",
    "existing": [
-    "wide/flower_bed_sw1",
-    "wide/flower_bed_sw2"
+    "wide/flower_bed_sw1"
    ],
    "description": "mirror (left to right) of flower_bed_se",
    "negative": "hedge, rug, planter box with legs",

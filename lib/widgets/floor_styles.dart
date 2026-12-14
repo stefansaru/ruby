@@ -67,3 +67,35 @@ List<int> floorStyles(CaseDef c) {
   }
   return out;
 }
+
+/// The floors drawn in planks, whose planks run one way.
+const Set<String> plankFloors = <String>{'wood', 'deck'};
+
+/// Whether each area of [c] (by index) has its planks turned a quarter:
+/// two areas in planks that touch never run the same way (owner,
+/// 2026-12-14, R26-11, input/40 and 41.jpeg: the Cabin, the Bridge and the
+/// Deck of the boat all ran one way). Each area turns when an area in planks
+/// it touches, earlier in the case's order, did not.
+List<bool> plankTurns(CaseDef c) {
+  final floors = <String?>[for (final a in c.areas) floorOf(a.name, c.setting)];
+  final out = List<bool>.filled(c.areas.length, false);
+  final touching = <int, Set<int>>{};
+  for (final x in c.cells) {
+    if (!plankFloors.contains(floors[x.area])) continue;
+    for (final side in Side.values) {
+      final n = c.neighbor(x.index, side);
+      if (n < 0) continue;
+      final other = c.cells[n].area;
+      if (other == x.area || !plankFloors.contains(floors[other])) continue;
+      (touching[x.area] ??= <int>{}).add(other);
+    }
+  }
+  for (var a = 0; a < c.areas.length; a++) {
+    final before = <bool>{
+      for (final b in touching[a] ?? const <int>{})
+        if (b < a) out[b],
+    };
+    out[a] = before.contains(false) && !before.contains(true);
+  }
+  return out;
+}

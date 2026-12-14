@@ -127,17 +127,28 @@ def save(name, im, sizes, note):
     entry["note"] = note
 
 
+RAW = Path("sprites/pixellab/raw_r26")
+
+
+def fit(name):
+    """A PixelLab drawing (owner, 2026-12-14: the same view, from above and
+    in front, as the other sofas), scaled whole onto its two by two
+    squares, three art pixels free at each side."""
+    im = Image.open(RAW / f"{name}.png").convert("RGBA")
+    im = im.crop(im.getbbox()).resize((122, 122), Image.NEAREST)
+    out = Image.new("RGBA", (128, 128), (0, 0, 0, 0))
+    out.paste(im, (3, 3))
+    return out
+
+
 def main():
     doc = json.load(open(ART / "sizes.json"))
     sizes = doc["files"]
     for n in (1, 2):
-        for flat, inked in (("nw", "ne"), ("sw", "se")):
-            name = f"corner_sofa_{inked}{n}"
-            im = ImageOps.mirror(load(name))
-            save(f"corner_sofa_{flat}{n}", im, sizes,
-                 f"{name} mirrored by tool/pixellab/compose_ells.py (R26-9)")
-            sizes[f"wide/corner_sofa_{flat}{n}.png"]["rise"] = sizes[
-                f"wide/{name}.png"].get("rise", 0)
+        drawn = fit(f"corner_sofa_ne{n}")
+        note = "PixelLab, raw_r26, fitted by tool/pixellab/compose_ells.py"
+        save(f"corner_sofa_ne{n}", drawn, sizes, note)
+        save(f"corner_sofa_nw{n}", ImageOps.mirror(drawn), sizes, note + ", mirrored")
         for blank in ("", "_blank"):
             im = counter_se(n, bool(blank))
             note = ("built by tool/pixellab/compose_ells.py from the _ne "
@@ -145,12 +156,12 @@ def main():
             save(f"kitchen_corner_counter_se{n}{blank}", im, sizes, note)
             save(f"kitchen_corner_counter_sw{n}{blank}", ImageOps.mirror(im),
                  sizes, note)
-    note = "drawn by tool/pixellab/compose_ells.py (R26-9)"
-    for way, bottom in (("se", True), ("ne", False)):
-        im = bench(bottom, GREENS)
+    note = "PixelLab, raw_r26, fitted by tool/pixellab/compose_ells.py"
+    for way in ("se", "ne"):
+        im = fit(f"corner_bench_{way}1")
         save(f"corner_bench_{way}1", im, sizes, note)
         save(f"corner_bench_{way.replace('e', 'w')}1", ImageOps.mirror(im),
-             sizes, note)
+             sizes, note + ", mirrored")
     with open(ART / "sizes.json", "w", newline="\n", encoding="utf-8") as out:
         json.dump(doc, out, indent=1)
 

@@ -101,52 +101,57 @@ solution A=1:3:3 B=1:6:6 C=1:5:4 D=1:1:5 E=1:2:2 V=1:4:1
 case book-detective-01-09
 setting home
 area A Hall
-area B Kitchen
+area B Bathroom
 area C Garage
-area D Bathroom
+area D Bedroom
 area E Living Room
-kind p block plant
-kind n block kitchen corner counter
-kind a sit car
+kind Z block floor lamp
 kind z sit bathtub
+kind a sit car
+kind b sit bed
 kind f sit corner sofa
 kind r sit round rug
 grid Home 6 6
-B.. Bn1 B.. B.. Dz3 Dz3
-B.. Bn1 Bn1 B.. D.. D..
-A.. A.. A.. A.. A.. Ap.
-E.. E.. Er. E.. C.. C..
-E.. E.. Ef4 E.. C.. C..
-E.. E.. Ef4 Ef4 Ca2 Ca2
-open Home 2 1 S door
-open Home 2 5 S door
-open Home 4 4 N door closed
-open Home 4 5 N door closed
-open Home 3 1 W window
-open Home 1 1 N window
-open Home 1 1 W window
+Er. E.. E.. Db3 Db3 D..
+Ef4 E.. E.. D.. D.. D..
+Ef4 Ef4 E.. D.. D.. D..
+A.. A.. A.. A.. A.. AZ.
+C.. Ca2 C.. B.. Bz1 Bz1
+C.. Ca2 C.. B.. B.. B..
+open Home 3 3 S door
+open Home 3 4 S door
+open Home 5 3 N door
+open Home 5 4 N door closed
 open Home 4 6 E window
+open Home 6 5 S window
 open Home 6 6 E window
-open Home 1 6 E window
-open Home 4 1 W window
-open Home 6 3 S window
+open Home 6 1 S window
+open Home 6 2 S window
+open Home 1 4 N window
+open Home 1 6 N window
+open Home 1 1 N window
+open Home 2 1 W window
 person A Anna f
-person B Bea f
+person B Ben m
 person C Carl m
 person D Dana f
 person E Eli m
-silent V Val m
-clue A offset C -1 *
-clue B is front window
-clue C is col 4
-clue D only beside a
-clue D is border
-clue E is in A
-clue E is line col r
-extra A is row 1
-extra B is line row r
-extra C is in B
-solution A=1:1:5 B=1:4:1 C=1:2:4 D=1:5:6 E=1:3:3 V=1:6:2
+silent V Vanda f
+clue A alone
+clue A is row 1
+clue B is line col f
+clue C is line col b
+clue D offset E 1 *
+clue D is corner
+clue E offset A * -3
+extra A only on b
+extra B is not border
+extra B is line col a
+extra C is in A
+extra D is line col z
+extra E is in C
+extra E is line col r
+solution A=1:1:4 B=1:2:2 C=1:4:5 D=1:6:6 E=1:5:1 V=1:3:3
 ''',
   '''
 case normal-004
@@ -1743,52 +1748,51 @@ case normal-037
 setting home
 area A Garden
 area B Hall
-area C Living Room
-area D Kitchen
-area E Bedroom
-kind 3 block flower bush
-kind Z block floor lamp
-kind f sit corner sofa
+area C Garage
+area D Bathroom
+area E Living Room
+kind p block plant
+kind w block wardrobe
+kind a sit car
+kind z sit bathtub
+kind g sit long sofa
 kind r sit round rug
-kind n block kitchen corner counter
-kind b sit bed
 grid Home 6 6
-A3. A.. A.. A.. A.. A3.
-B.. BZ. BZ. B.. B.. B..
-C.. C.. D.. D.. E.. E..
-C.. C.. D.. D.. E.. E..
-Cr. Cf1 Dn2 D.. Eb3 E..
-Cf1 Cf1 Dn2 Dn2 Eb3 E..
-open Home 3 1 N door
-open Home 3 4 N door
-open Home 3 6 N door closed
-open Home 2 5 N door
-open Home 2 2 N window
-open Home 2 6 N window
-open Home 5 1 W window
-open Home 6 1 W window
-open Home 6 3 S window
-open Home 3 6 E window
-open Home 6 6 S window
+C.. C.. C.. C.. D.. Dz3
+C.. C.. Ca2 Ca2 D.. Dz3
+B.. B.. Bw1 Bw1 B.. B..
+E.. E.. Er. Eg4 Eg4 Eg4
+E.. E.. E.. E.. E.. E..
+Ap. Ap. A.. A.. A.. A..
+open Home 2 2 S door
+open Home 2 5 S door
+open Home 4 1 N door
+open Home 5 5 S door
+open Home 3 1 W window
+open Home 1 1 W window
+open Home 1 4 N window
+open Home 1 5 N window
+open Home 4 1 W window
+open Home 5 2 S window
+open Home 5 6 S window
 person A Anna f
 person B Ben m
 person C Cora f
-person D Dana f
+person D Dan m
 person E Eva f
-silent V Victor m
-clue A alone
-clue B is not beside r
-clue C only beside b
-clue C is row 6
-clue D dir B 1 1
-clue D is front door
-clue E is row 1
-clue E is line col b
-extra A is line row n
-extra A is col 2
-extra B only beside Z
-extra D is areacorner
-solution A=1:5:2 B=1:2:1 C=1:6:6 D=1:3:4 E=1:1:5 V=1:4:3
+silent V Vlad m
+clue A is row 5
+clue A offset C * 2
+clue B only beside w
+clue C with E
+clue D is line col z
+clue E is on a
+clue E is line col r
+extra A is line col w
+extra C is line row z
+extra C is line col p
+extra D is front window
+solution A=1:5:4 B=1:3:5 C=1:1:2 D=1:6:6 E=1:2:3 V=1:4:1
 ''',
   '''
 case normal-038
@@ -3674,51 +3678,54 @@ case book-detective-06-56
 setting school
 area A Yard
 area B Hall
-area C Canteen
-area D Gym
+area C Gym
+area D Canteen
 area E Library
-kind i block bin
+kind e block tree
 kind o block bookcase
-kind x block canteen counter
-kind c sit stool
 kind m sit mat
+kind l block long table
+kind c sit stool
 grid School 6 6
-D.. D.. Dm. E.. E.. E..
-D.. Dm. D.. E.. Eo3 Eo3
-B.. Bo1 Bo1 B.. B.. B..
-C.. C.. Cx2 C.. C.. C..
-C.. C.. Cx2 Cc. C.. C..
-Ai. Ai. A.. A.. A.. A..
-open School 2 1 S door closed
-open School 2 4 S door
-open School 4 6 N door closed
-open School 5 5 S door closed
-open School 3 1 W window
+A.. A.. A.. Ae. A.. Ae.
+Cm. C.. C.. E.. E.. E..
+C.. C.. Cm. Eo3 Eo3 E..
+Bo1 Bo1 B.. B.. B.. B..
+Dl2 Dl2 D.. D.. D.. D..
+Dc. D.. D.. D.. D.. Dc.
+open School 3 6 S door closed
+open School 5 5 N door
+open School 2 3 E door
+open School 2 2 N door
 open School 4 6 E window
-open School 5 2 S window
-open School 5 4 S window
-open School 1 2 N window
-open School 1 3 N window
-open School 1 4 N window
-open School 1 6 N window
+open School 2 1 W window
+open School 3 1 W window
+open School 5 1 W window
+open School 6 1 W window
+open School 6 6 S window
+open School 2 4 N window
+open School 2 6 N window
 person A Adam m
 person B Bea f
 person C Cora f
-person D Dan m
+person D Dana f
 person E Eva f
-silent V Vera f
-clue A is line row m
-clue B is col 4
-clue C is beside i
-clue D is front window
-clue E dir D 0 -1
-clue E is in E
-extra A is areacorner
-extra A is in D
-extra B is beside o
-extra D is col 6
-extra E is border
-solution A=1:2:1 B=1:3:4 C=1:6:3 D=1:4:6 E=1:1:5 V=1:5:2
+silent V Victor m
+clue A is col 4
+clue B offset D * -1
+clue C is in C
+clue D offset A 2 *
+clue D is col 3
+clue E is line row m
+clue E is not beside o
+extra A is not border
+extra B is line row e
+extra B is line col l
+extra C only beside m
+extra C is line col o
+extra D is line col m
+extra E is line col c
+solution A=1:4:4 B=1:1:2 C=1:3:1 D=1:6:3 E=1:2:6 V=1:5:5
 ''',
   '''
 case normal-077
@@ -3884,64 +3891,62 @@ case book-detective-06-57
 setting school
 area A Yard
 area B Hall
-area C Canteen
+area C Library
 area D Classroom
-area E Gym
-area F Library
-kind e block tree
-kind c sit stool
-kind x block canteen counter
+area E Canteen
+area F Gym
+kind h block hedge
+kind a block clothes rack
+kind q block bookshelf
 kind k block blackboard
-kind d block school desk
+kind x block canteen counter
 kind m sit mat
-kind s block ball basket
-kind o block bookcase
+kind p sit corner bench
 grid School 7 7
-C.. C.. B.. E.. E.. E.. Ae.
-C.. C.. Bc. E.. Em. E.. A..
-Cx1 C.. Bc. E.. Es. E.. A..
-Cx1 C.. B.. E.. Em. E.. A..
-F.. F.. B.. D.. D.. D.. A..
-F.. F.. B.. Dk2 Dk2 D.. Ae.
-Fo3 Fo3 B.. D.. Dc. Dd. A..
-open School 1 2 E door closed
-open School 4 4 W door
-open School 6 2 E door
-open School 7 4 W door
-open School 2 6 E door
-open School 1 3 N window
-open School 1 1 W window
-open School 2 1 W window
-open School 7 4 S window
-open School 7 6 E window
-open School 1 6 N window
-open School 4 6 E window
-open School 6 1 W window
-open School 7 1 S window
+A.. F.. F.. F.. B.. C.. C..
+A.. Fp5 Fp5 F.. B.. C.. C..
+A.. Fp5 Fm. F.. B.. C.. Cq.
+Ah1 F.. F.. F.. B.. C.. Cq.
+Ah1 D.. D.. D.. B.. E.. Ex4
+A.. D.. D.. Dk3 Ba2 E.. Ex4
+A.. D.. D.. Dk3 Ba2 E.. E..
+open School 1 4 E door closed
+open School 3 6 W door closed
+open School 5 4 E door
+open School 5 6 W door closed
+open School 7 2 W door closed
+open School 1 5 N window
+open School 1 7 E window
+open School 4 7 E window
+open School 5 2 W window
+open School 6 2 W window
+open School 6 7 E window
+open School 7 7 E window
+open School 1 2 W window
+open School 1 4 N window
 person A Anna f
-person B Ben m
-person C Cora f
-person D Dana f
-person E Eva f
+person B Bea f
+person C Carl m
+person D Dan m
+person E Eli m
 person F Finn m
-silent V Vicky f
-clue A is not beside x
-clue B is row 4
-clue C is areacorner
-clue D only beside c
-clue E dir C 0 -1
-clue E is beside m
-clue F is col 3
-extra A is line row s
-extra A is line row c
-extra B is line row m
+silent V Vlad m
+clue A is in B
+clue A is row 4
+clue B is row 3
+clue C only beside m
+clue D offset C * 1
+clue D with E
+clue E dir B 1 0
+clue F is front door
 extra B is not border
-extra C is in D
-extra C is row 5
-extra D is border
-extra E is line col k
-extra F is line row e
-solution A=1:3:7 B=1:4:2 C=1:5:6 D=1:7:4 E=1:1:5 F=1:6:3 V=1:2:1
+extra B is line row m
+extra C is on p
+extra D only beside k
+extra E is front window
+extra E is line col p
+extra F is line row k
+solution A=1:4:5 B=1:3:6 C=1:2:3 D=1:5:4 E=1:6:2 F=1:7:1 V=1:1:7
 ''',
   '''
 case normal-081
@@ -5407,61 +5412,63 @@ setting home
 area A Garden
 area B Hall
 area C Kitchen
-area D Bathroom
-area E Bedroom
+area D Bedroom
+area E Garage
 area F Living Room
-kind e block tree
-kind Z block floor lamp
+kind h block hedge
+kind w block wardrobe
 kind k block kitchen worktop
-kind z sit bathtub
+kind s block shelf
 kind b sit bed
-kind d sit two-seat sofa
 kind r sit round rug
+kind a sit car
+kind d sit two-seat sofa
 grid Home 7 7
-E.. Eb3 Eb3 Fd4 Fr. F.. F..
-E.. E.. E.. Fd4 F.. F.. F..
-E.. E.. E.. F.. F.. F.. F..
-BZ. B.. B.. B.. B.. B.. B..
-D.. Dz2 Dz2 C.. Ck1 Ck1 C..
-D.. D.. D.. C.. C.. C.. C..
-Ae. A.. A.. Ae. A.. A.. A..
-open Home 3 3 S door closed
-open Home 3 7 S door
+A.. A.. A.. Ah1 Ah1 A.. A..
+F.. F.. Db4 D.. D.. D.. Dr.
+F.. F.. Db4 D.. D.. D.. D..
+F.. F.. B.. B.. Bw2 Bw2 B..
+F.. Fd6 Ea5 E.. C.. C.. C..
+F.. Fd6 Ea5 E.. Ck3 C.. C..
+F.. Fr. E.. E.. Ck3 Cs. C..
+open Home 4 2 E door
+open Home 3 4 S door
+open Home 5 4 N door closed
 open Home 5 7 N door closed
-open Home 6 3 E door
-open Home 6 7 S door closed
+open Home 2 2 N door
+open Home 4 7 E window
+open Home 7 5 S window
+open Home 7 7 E window
+open Home 2 4 N window
+open Home 3 7 E window
+open Home 7 3 S window
+open Home 2 1 W window
 open Home 4 1 W window
-open Home 6 4 S window
-open Home 6 6 S window
-open Home 5 1 W window
 open Home 6 1 W window
-open Home 1 1 N window
-open Home 1 3 N window
-open Home 1 4 N window
-open Home 1 6 N window
 person A Adam m
 person B Ben m
-person C Cora f
+person C Carl m
 person D Dana f
-person E Eva f
+person E Eli m
 person F Faye f
-silent V Vicky f
-clue A alone
-clue B is beside e
-clue C is col 6
-clue C is in F
-clue D with E
-clue D is beside r
-clue E is areacorner
-clue F offset B * -3
-clue F is on z
-extra A is line col z
-extra A is line row Z
-extra C is line row d
-extra D is line row r
-extra E is row 3
-extra E is front door
-solution A=1:4:3 B=1:7:5 C=1:2:6 D=1:1:4 E=1:3:7 F=1:5:2 V=1:6:1
+silent V Val m
+clue A offset B * 2
+clue A only beside r
+clue B is in C
+clue C with A
+clue D is not beside h
+clue D is line row h
+clue E is front door
+clue E is col 3
+clue F is not in C
+extra A is areacorner
+extra B is row 5
+extra B is not border
+extra C is beside b
+extra D is corner
+extra F is line col d
+extra F only beside d
+solution A=1:3:7 B=1:5:5 C=1:2:4 D=1:1:1 E=1:4:3 F=1:7:2 V=1:6:6
 ''',
   '''
 case normal-110
@@ -7418,65 +7425,63 @@ solution A=1:6:4 B=1:4:2 C=1:7:5 D=1:1:1 E=1:5:7 F=1:3:3 V=1:2:6
   '''
 case normal-145
 setting home
-area A Garden
-area B Hall
-area C Bathroom
-area D Garage
-area E Bedroom
-area F Kitchen
-kind 4 block apple tree
-kind w block wardrobe
-kind z sit bathtub
+area A Hall
+area B Living Room
+area C Bedroom
+area D Kitchen
+area E Garage
+area F Bathroom
+kind o block bookcase
+kind f sit corner sofa
 kind r sit round rug
-kind a sit car
 kind b sit bed
 kind Y block reading lamp
 kind n block kitchen corner counter
+kind a sit car
+kind z sit bathtub
 grid Home 7 7
-A.. A4. A.. A4. A.. A.. A..
-F.. F.. D.. D.. C.. C.. C..
-F.. F.. D.. Da3 C.. Cr. Cz2
-F.. F.. D.. Da3 C.. C.. Cz2
-F.. F.. B.. B.. B.. Bw1 Bw1
-F.. Fn5 E.. E.. E.. Eb4 Eb4
-Fn5 Fn5 E.. E.. EY. E.. E..
-open Home 5 2 E door closed
-open Home 4 3 S door closed
-open Home 4 5 S door
-open Home 6 5 N door
-open Home 2 6 N door closed
-open Home 5 7 E window
-open Home 2 5 N window
-open Home 3 7 E window
-open Home 2 4 N window
-open Home 6 7 E window
-open Home 7 6 S window
-open Home 2 2 N window
+Cb3 Cb3 C.. C.. F.. F.. Fz6
+C.. CY. C.. C.. F.. F.. Fz6
+A.. A.. A.. Ao1 Ao1 A.. A..
+Bf2 Bf2 B.. E.. D.. D.. D..
+Bf2 B.. B.. Ea5 D.. D.. D..
+Br. B.. B.. Ea5 D.. Dn4 Dn4
+B.. B.. B.. E.. D.. Dn4 D..
+open Home 2 3 S door closed
+open Home 2 6 S door
+open Home 4 3 N door
+open Home 4 7 N door closed
+open Home 7 4 W door
 open Home 3 1 W window
-open Home 7 1 S window
-person A Anna f
+open Home 6 1 W window
+open Home 7 2 S window
+open Home 1 1 N window
+open Home 1 3 N window
+open Home 7 5 S window
+open Home 7 7 E window
+open Home 7 4 S window
+open Home 1 5 N window
+open Home 1 7 N window
+person A Adam m
 person B Ben m
 person C Cora f
 person D Dana f
 person E Eli m
 person F Faye f
-silent V Vera f
-clue A is col 3
-clue A alone
-clue B offset F * 1
-clue B is row 1
-clue C offset B * -3
-clue C only beside a
-clue D is line row a
-clue E is front window
-clue F is beside Y
-extra A is front door
-extra B is line col b
-extra C is areacorner
-extra D is line col 4
-extra E is line col n
-extra F is beside b
-solution A=1:5:3 B=1:1:7 C=1:2:4 D=1:4:2 E=1:3:1 F=1:7:6 V=1:6:5
+silent V Vanda f
+clue A is row 5
+clue A is line col f
+clue B is in B
+clue C is areacorner
+clue D is beside r
+clue E offset C * -1
+clue E is line row b
+clue F is on a
+extra B is front door
+extra C is row 3
+extra D is border
+extra E is in F
+solution A=1:5:2 B=1:4:3 C=1:3:7 D=1:7:1 E=1:1:6 F=1:6:4 V=1:2:5
 ''',
   '''
 case normal-146
@@ -8101,64 +8106,62 @@ solution A=1:3:3 B=1:1:4 C=1:2:5 D=1:5:1 E=1:4:6 F=1:7:7 V=1:6:2
   '''
 case book-detective-10-96
 setting hotel
-area A Garden
+area A Pool
 area B Lobby
-area C Kitchen
-area D Suite
-area E Attic
-area F Bar
-kind h block hedge
-kind 3 block reception desk
-kind 0 block kitchen worktop
-kind b sit bed
+area C Suite
+area D Attic
+area E Bar
+area F Kitchen
+kind v sit diving board
 kind p block plant
+kind b sit bed
+kind k block reading lamp
 kind 4 block bar counter
-kind t block small table
-kind c sit stool
+kind 5 block candle
+kind 0 block kitchen worktop
 grid Hotel 7 7
-A.. A.. A.. A.. A.. Ah1 Ah1
-E.. E.. E.. Eb5 C.. C.. C03
-E.. E.. E.. Eb5 C.. C.. C03
-B.. B.. B.. B.. B.. B32 B32
-D.. D.. D.. D.. F.. F46 F46
-D.. D.. Dp. Db4 F.. F.. F..
-D.. D.. D.. Db4 Fc. Ft. F..
-open Hotel 3 3 S door closed
-open Hotel 3 5 S door closed
-open Hotel 5 4 N door closed
-open Hotel 5 5 N door
-open Hotel 2 1 N door closed
-open Hotel 4 1 W window
-open Hotel 2 6 N window
-open Hotel 2 7 E window
-open Hotel 6 1 W window
-open Hotel 7 3 S window
-open Hotel 2 3 N window
-open Hotel 3 1 W window
-open Hotel 5 7 E window
+A.. E44 E44 E.. B.. F05 F..
+A.. E.. E5. E.. B.. F05 F..
+A.. E.. E.. E.. B.. F.. F..
+A.. C.. C.. C.. B.. D.. D..
+A.. C.. C.. C.. Bp. D.. Db3
+Av1 Cb2 Ck. C.. B.. D.. Db3
+Av1 Cb2 C.. C.. Bp. D.. D..
+open Hotel 2 4 E door
+open Hotel 3 6 W door
+open Hotel 6 4 E door
+open Hotel 4 6 W door
 open Hotel 7 5 S window
-person A Adam m
-person B Ben m
-person C Cora f
+open Hotel 5 2 W window
+open Hotel 6 2 W window
+open Hotel 4 7 E window
+open Hotel 7 7 E window
+open Hotel 1 2 N window
+open Hotel 1 2 W window
+open Hotel 1 6 N window
+open Hotel 1 7 E window
+person A Anna f
+person B Bea f
+person C Carl m
 person D Dan m
-person E Eli m
+person E Eva f
 person F Faye f
 silent V Vicky f
-clue A dir E -1 0
-clue A is row 5
-clue B is front door
-clue B is col 4
-clue C offset B 3 *
-clue C is not beside b
-clue D is line col c
-clue D is row 3
-clue E alone
-clue F is corner
-extra A is not border
-extra C is in D
-extra E is line col 0
-extra F is col 1
-solution A=1:5:3 B=1:4:4 C=1:7:2 D=1:3:5 E=1:6:7 F=1:1:1 V=1:2:6
+clue A dir C 0 -1
+clue A with C
+clue B is line row 5
+clue C is beside b
+clue D is line row 0
+clue E is line row b
+clue E is col 5
+clue F offset E * -1
+clue F is border
+extra A is in D
+extra B is beside 5
+extra C is col 7
+extra D is front window
+extra F is in C
+solution A=1:5:6 B=1:2:2 C=1:4:7 D=1:1:1 E=1:6:5 F=1:7:4 V=1:3:3
 ''',
   '''
 case normal-158
@@ -8776,61 +8779,61 @@ setting home
 area A Garden
 area B Hall
 area C Garage
-area D Bedroom
-area E Kitchen
+area D Kitchen
+area E Living Room
 area F Bathroom
-kind 4 block apple tree
-kind w block wardrobe
+kind 3 block flower bush
+kind q block bookshelf
 kind a sit car
-kind b sit bed
-kind c sit stool
 kind k block kitchen worktop
-kind t block small table
+kind p block plant
+kind g sit long sofa
+kind r sit round rug
 kind z sit bathtub
-kind 6 block washstand
 grid Home 7 7
-C.. Ca2 F.. Fz5 Fz5 E.. E..
-C.. Ca2 F.. F6. F.. E.. E..
-C.. C.. F.. F.. F.. E.. E..
-B.. B.. Bw1 Bw1 B.. Ek4 E..
-D.. D.. D.. D.. Db3 Ek4 E..
-D.. D.. Dc. D.. Db3 Et. Ec.
-A.. A4. A.. A.. A.. A.. A4.
-open Home 3 1 S door closed
-open Home 3 5 S door closed
-open Home 5 2 N door closed
-open Home 2 6 W door closed
-open Home 6 1 S door
-open Home 4 1 W window
+Eg3 Eg3 Eg3 B.. C.. Ca1 A3.
+E.. E.. Er. Bq. C.. Ca1 A..
+E.. E.. E.. B.. C.. C.. A..
+E.. E.. E.. B.. F.. F.. A3.
+Dk2 D.. D.. B.. F.. F.. A..
+Dk2 D.. Dp. B.. Fz4 F.. A..
+D.. D.. D.. Bq. Fz4 F.. A..
+open Home 3 3 E door closed
+open Home 1 5 W door
+open Home 5 5 W door closed
+open Home 5 3 E door
+open Home 6 6 E door
+open Home 7 4 S window
+open Home 1 5 N window
+open Home 1 6 E window
+open Home 6 1 W window
+open Home 7 1 S window
 open Home 1 1 W window
-open Home 3 1 W window
-open Home 6 2 S window
-open Home 6 4 S window
-open Home 1 7 E window
-open Home 3 7 E window
-open Home 6 6 S window
-open Home 1 3 N window
-person A Anna f
-person B Ben m
-person C Carl m
+open Home 4 1 W window
+open Home 7 5 S window
+open Home 7 6 E window
+person A Adam m
+person B Bea f
+person C Cora f
 person D Dan m
-person E Eli m
+person E Eva f
 person F Finn m
-silent V Vince m
-clue A offset F * 2
-clue A only beside 6
-clue B is front door
-clue C is row 1
-clue D is beside 4
-clue E is in F
-clue F is line row c
-extra A is row 2
-extra B is line col a
-extra C is line col 4
-extra E is line col b
-extra E is line col z
-extra F is areacorner
-solution A=1:2:3 B=1:4:2 C=1:1:7 D=1:7:6 E=1:3:5 F=1:6:1 V=1:5:4
+silent V Vicky f
+clue A is line row r
+clue B dir E -1 -1
+clue B is on a
+clue C dir F -1 -1
+clue C is front window
+clue D is in B
+clue E is row 6
+clue F is beside k
+extra A is in C
+extra C is in E
+extra D is front door
+extra D only beside q
+extra E is line row z
+extra F is not border
+solution A=1:2:5 B=1:1:6 C=1:4:1 D=1:3:4 E=1:6:7 F=1:5:2 V=1:7:3
 ''',
   '''
 case normal-170
@@ -9443,61 +9446,63 @@ solution A=1:5:6 B=1:6:3 C=1:2:2 D=1:4:7 E=1:3:4 F=1:1:5 V=1:7:1
   '''
 case normal-181
 setting home
-area A Garden
-area B Hall
-area C Bedroom
-area D Bathroom
-area E Living Room
-area F Kitchen
-kind 4 block apple tree
-kind p block plant
-kind b sit bed
-kind z sit bathtub
-kind d sit two-seat sofa
+area A Hall
+area B Garage
+area C Kitchen
+area D Living Room
+area E Bedroom
+area F Bathroom
 kind r sit round rug
-kind n block kitchen corner counter
+kind a sit car
+kind k block kitchen worktop
+kind d sit two-seat sofa
+kind Z block floor lamp
+kind b sit bed
+kind c sit stool
+kind z sit bathtub
 grid Home 7 7
-A.. A4. A.. A4. A.. A.. A..
-C.. C.. C.. Cb1 D.. Dz2 Dz2
-C.. C.. C.. Cb1 D.. D.. D..
-B.. Bp. B.. B.. B.. B.. Bp.
-E.. E.. Ed3 Ed3 Fn4 Fn4 F..
-E.. E.. Er. E.. Fn4 F.. F..
-E.. E.. E.. E.. F.. F.. F..
-open Home 3 3 S door closed
-open Home 3 6 S door closed
-open Home 5 1 N door
-open Home 7 5 W door
-open Home 2 1 N door
-open Home 4 7 E window
-open Home 2 1 W window
+C.. Ck2 Ck2 Fz5 Fz5 E.. E..
+C.. C.. C.. F.. F.. E.. E..
+Ar. A.. Ar. A.. A.. E.. Ec.
+Ba1 D.. Dr. Dd3 Dd3 E.. E..
+Ba1 D.. D.. D.. D.. Eb4 E..
+B.. D.. DZ. D.. D.. Eb4 Ec.
+B.. D.. D.. D.. DZ. E.. E..
+open Home 2 2 S door
+open Home 2 5 S door closed
+open Home 3 6 W door
+open Home 4 2 N door closed
+open Home 6 1 E door closed
 open Home 3 1 W window
-open Home 2 6 N window
-open Home 2 7 E window
 open Home 6 1 W window
-open Home 7 2 S window
+open Home 7 1 W window
+open Home 1 1 W window
+open Home 1 3 N window
+open Home 7 5 S window
+open Home 2 7 E window
 open Home 5 7 E window
 open Home 7 7 E window
+open Home 1 4 N window
 person A Anna f
-person B Ben m
+person B Bea f
 person C Cora f
-person D Dan m
-person E Eva f
-person F Faye f
-silent V Vanda f
-clue A is beside z
-clue B is row 6
-clue C is col 7
+person D Dana f
+person E Eli m
+person F Finn m
+silent V Vera f
+clue A is front window
+clue B dir D 1 0
+clue B is col 2
+clue C is line col a
 clue D is on b
-clue E is beside n
-clue F offset B * 2
-extra A is row 3
-extra B is in E
-extra B is line row r
-extra C is corner
-extra E is border
-extra F is beside p
-solution A=1:3:6 B=1:6:1 C=1:1:7 D=1:2:4 E=1:7:5 F=1:4:3 V=1:5:2
+clue E is beside c
+clue E only beside b
+clue F is in F
+extra A is line row k
+extra B is line row Z
+extra C is areacorner
+extra F is not border
+solution A=1:1:4 B=1:7:2 C=1:3:1 D=1:6:6 E=1:5:7 F=1:2:5 V=1:4:3
 ''',
   '''
 case normal-182

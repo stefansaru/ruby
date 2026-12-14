@@ -239,6 +239,9 @@ const Map<String, FrNoun> frPlurals = <String, FrNoun>{
   'cargo net': FrNoun('filets de chargement', _mp),
   'cart': FrNoun('charrettes', _fp),
   'chimney': FrNoun('conduits de cheminée', _mp),
+  'wine rack': FrNoun('casiers à bouteilles', _mp),
+  'aerial': FrNoun('antennes de télévision', _fp),
+  'satellite dish': FrNoun('antennes paraboliques', _fp),
   'clothes rack': FrNoun('portants à vêtements', _mp),
   'corner bench': FrNoun("bancs d'angle", _mp),
   'corner cafe counter': FrNoun("bars d'angle", _mp),
@@ -459,6 +462,8 @@ const Map<String, FrNoun> frObjects = <String, FrNoun>{
   'cardboard box': FrNoun('carton', _m),
   'cat tunnel': FrNoun('tunnel pour chat', _m),
   'chimney': FrNoun('conduit de cheminée', _m),
+  'aerial': FrNoun('antenne de télévision', _f),
+  'satellite dish': FrNoun('antenne parabolique', _f),
   'skylight': FrNoun('lucarne', _f),
   // Drawn in every way they lie on 2026-12-03 (docs/Art.md 12.27), in
   // the packs since: agent drafts (TODO 142).
@@ -487,6 +492,7 @@ const Map<String, FrNoun> frObjects = <String, FrNoun>{
   'suitcase': FrNoun('valise', _f),
   'stove': FrNoun('poêle', _m),
   'barrel': FrNoun('tonneau', _m),
+  'wine rack': FrNoun('casier à bouteilles', _m),
   'lifeboat': FrNoun('canot', _m),
   // The Ship's deck things (2026-12-04): agent draft (TODO 142).
   'deck hatch': FrNoun('écoutille', _f),
@@ -803,7 +809,8 @@ const Map<String, FrArea> frAreas = <String, FrArea>{
   // review; "Toit" until then).
   'Roof Terrace': FrArea('Toit-terrasse', _m, 'sur'),
   'Courtyard': FrArea('Cour', _f),
-  'Cellar': FrArea('Cave', _f),
+  'Basement': FrArea('Sous-sol', _m),
+  'Wine Cellar': FrArea('Cave à vin', _f),
   'Boulevard': FrArea('Boulevard', _m, 'sur'),
   'Bistro': FrArea('Bistrot', _m, 'à'),
   'Terrace': FrArea('Terrasse', _f, 'sur'),

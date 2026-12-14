@@ -52,6 +52,9 @@ class BoardGround {
   /// drawn with two drawings of it (`floorStyles`, owner 2026-12-14).
   late final List<int> styles = floorStyles(c);
 
+  /// The areas whose planks are turned a quarter ([plankTurns], R26-11).
+  late final List<bool> plankTurned = plankTurns(c);
+
   /// The floors painted by code, one picture per case.
   late final PaintedFloors? painted = art == null
       ? null
@@ -342,7 +345,10 @@ class BoardGround {
     // turns it a quarter.
     final box = areas[x.area];
     final turned =
-        floors[x.area] == pisteFloor && box != null && box.width > box.height;
+        (floors[x.area] == pisteFloor &&
+            box != null &&
+            box.width > box.height) ||
+        plankTurned[x.area];
     // A floor of large tiles is drawn smaller, several times over, so
     // its tiles are not taken for squares of the game.
     final n = art.floorRepeat(c.areas[x.area].name, c.setting);

@@ -57,6 +57,7 @@ STRETCH_MORE = {
 # thing's own (a board, a rope with floats), and stretched it would read as
 # another thing (the surfboard drew as a fat oval at 1.6, 2026-12-14).
 THIN = {
+    "park_bench": "a slim seat, centred (R26-8)",
     "surfboard": "a board lying flat: thin by nature, reaches its ends",
     "lane_rope": "a rope with floats on the water: thin, spans its squares",
 }

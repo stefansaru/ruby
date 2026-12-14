@@ -1103,13 +1103,6 @@ class BorderPainter {
       to: capArt + faceArt,
       paint: _wallPaint(material, inner ? innerFaceAlpha : faceAlpha),
     );
-    if (o != null && o.isDoor && o.closed) {
-      _door(
-        canvas,
-        material,
-        Rect.fromLTRB(room.left, faceTop, room.right, bottom),
-      );
-    }
     _part(
       canvas,
       face,
@@ -1118,6 +1111,14 @@ class BorderPainter {
       paint: _wallPaint(material),
     );
     _capEdges(canvas, room.left, room.right, capTop, faceTop);
+    if (o != null && o.isDoor && o.closed) {
+      _door(
+        canvas,
+        material,
+        Rect.fromLTRB(room.left, faceTop, room.right, bottom),
+        capTop,
+      );
+    }
     // One wall per boundary, in one material (owner, 2026-12-13: "in
     // side_walls.png the walls are somehow doubled"): between two buildings
     // the lower room's; until then the cap's upper two pixels were drawn in
@@ -1151,18 +1152,30 @@ class BorderPainter {
   /// The closed door of a wall of [material] in the opening of the square
   /// whose wall band is [band]: the place's door, standing on the band's
   /// foot, as wide as the opening, cut where it is taller than the band.
-  void _door(Canvas canvas, String material, Rect band) {
+  /// What is left of the wall above it, up to [top] (the wall's cap), is in
+  /// the door's colour, not the wall's (owner, 2026-12-14, R26-12).
+  void _door(Canvas canvas, String material, Rect band, double top) {
     final kind = doorKindOf(material);
     final leaf = kind == null ? null : _piece('door_$kind');
     final (a, b) = _span(band.left, doorFrom, doorTo);
     if (leaf == null) {
       canvas.drawRect(
-        Rect.fromLTRB(a, band.top, b, band.bottom),
+        Rect.fromLTRB(a, top, b, band.bottom),
         Paint()..color = const Color(0xFF7A4A22),
       );
       return;
     }
     final rows = math.min(leaf.height, (band.height / p).round());
+    final head = band.bottom - rows * p;
+    if (head > top) {
+      final (main, dark) = doorColoursOf(kind!);
+      final edge = Paint()..color = dark;
+      canvas
+        ..drawRect(Rect.fromLTRB(a, top, b, head), Paint()..color = main)
+        ..drawRect(Rect.fromLTRB(a, top, b, top + p), edge)
+        ..drawRect(Rect.fromLTRB(a, top, a + p, head), edge)
+        ..drawRect(Rect.fromLTRB(b - p, top, b, head), edge);
+    }
     _part(
       canvas,
       leaf,
@@ -1299,7 +1312,7 @@ class BorderPainter {
     }
     if (betweenRooms(e)) _roomWallMarks(canvas, into);
     canvas.restore();
-    if (closed) _door(canvas, material, into);
+    if (closed) _door(canvas, material, into, into.top);
     if (window) _windowFrame(canvas, material, wa, wb, into.top, sillTop);
   }
 

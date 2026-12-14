@@ -364,6 +364,12 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
       (AreaSpec s) => cfg.grids.length > 1 || !s.onlyWithGrids,
     ),
   )..shuffle(rnd);
+  // One of two either-or areas (R26-6): the later in the pool leaves it.
+  for (final MapEntry(:key, :value) in eitherAreas.entries) {
+    final a = areaPool.indexWhere((AreaSpec s) => s.name == key);
+    final b = areaPool.indexWhere((AreaSpec s) => s.name == value);
+    if (a >= 0 && b >= 0) areaPool.removeAt(a > b ? a : b);
+  }
   // The arrangement the scene is drawn by (GEN-089): the place's own, or
   // the one a picture test forces on the slot.
   final layout = cfg.layout ?? setting.layout;
@@ -1454,6 +1460,8 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
   // and a search for a placement where a line has none would run on and
   // on. No random call: such a scene is no scene.
   if (layout is StationLayout && _deadLine(scene)) return null;
+  // Nothing that stands up in front of a sofa's seat (R26-3).
+  if (sofaFrontFault(scene) != null) return null;
   final solution = _drawPlacement(scene, rnd, prune: layout is StationLayout);
   if (solution == null) return null;
   return CaseDef(
@@ -1833,6 +1841,78 @@ List<int>? _drawPlacement(CaseDef c, Random rnd, {bool prune = false}) {
       if (touch) continue;
     }
     return pos;
+  }
+  return null;
+}
+
+/// The sofas whose seat faces a square (R26-3).
+const Set<String> sofaKinds = <String>{
+  'two-seat sofa', 'long sofa', 'corner sofa', //
+};
+
+/// What may lie in front of a sofa: flat things (owner, 2026-12-14, R26-3:
+/// "a rug in front of a sofa is good").
+const Set<String> flatKinds = <String>{'round rug', 'long rug', 'mat'};
+
+/// The first square in front of a sofa's seat in [c] that holds something
+/// standing, as text, or null (owner, 2026-12-14, R26-3, input/27.jpeg: an
+/// armchair right in front of the long sofa). In front: the row below a
+/// sofa lying across (its drawing faces the viewer); beside one standing,
+/// the side away from its room's wall, both sides when neither is a wall;
+/// the empty quarter inside a corner sofa.
+String? sofaFrontFault(CaseDef c) {
+  int? at(Cell x, int dr, int dk) {
+    final g = c.grids[x.grid];
+    final r = x.row + dr;
+    final k = x.col + dk;
+    if (r < 0 || k < 0 || r >= g.rows || k >= g.cols) return null;
+    final i = g.cellAt[r][k];
+    return i < 0 || c.cells[i].area != x.area ? null : i;
+  }
+
+  for (final group in objectGroups(c.cells, c.grids)) {
+    final first = c.cells[group.first];
+    if (first.kind < 0 || !sofaKinds.contains(c.kinds[first.kind].name)) {
+      continue;
+    }
+    final squares = <Cell>[for (final i in group) c.cells[i]];
+    final rows = squares.map((Cell x) => x.row).toSet();
+    final cols = squares.map((Cell x) => x.col).toSet();
+    final front = <int?>[];
+    if (rows.length == 1 && cols.length > 1) {
+      for (final x in squares) {
+        front.add(at(x, 1, 0));
+      }
+    } else if (cols.length == 1 && rows.length > 1) {
+      final wallLeft = squares.every((Cell x) => at(x, 0, -1) == null);
+      final wallRight = squares.every((Cell x) => at(x, 0, 1) == null);
+      for (final x in squares) {
+        if (!wallLeft || wallRight) front.add(at(x, 0, -1));
+        if (!wallRight || wallLeft) front.add(at(x, 0, 1));
+      }
+    } else if (rows.length == 2 && cols.length == 2) {
+      final r0 = rows.reduce((a, b) => a < b ? a : b);
+      final k0 = cols.reduce((a, b) => a < b ? a : b);
+      for (final dr in const <int>[0, 1]) {
+        for (final dk in const <int>[0, 1]) {
+          if (squares.any((Cell x) => x.row == r0 + dr && x.col == k0 + dk)) {
+            continue;
+          }
+          front.add(at(first, r0 + dr - first.row, k0 + dk - first.col));
+        }
+      }
+    } else {
+      for (final x in squares) {
+        front.add(at(x, 1, 0));
+      }
+    }
+    for (final i in front) {
+      if (i == null || group.contains(i)) continue;
+      final y = c.cells[i];
+      if (y.kind < 0 || flatKinds.contains(c.kinds[y.kind].name)) continue;
+      return '${c.kinds[y.kind].name} in front of the '
+          '${c.kinds[first.kind].name} (row ${y.row + 1}, column ${y.col + 1})';
+    }
   }
   return null;
 }
