@@ -1197,7 +1197,7 @@ mixin DeCommon on WordingBase {
       final found = deLost[key];
       if (found != null) return found.noun.alone;
     }
-    return deCast[person.name] ?? person.name;
+    return deCast[person.name] ?? catSaid(person.name);
   }
 }
 

@@ -1110,7 +1110,7 @@ mixin EsNames on WordingBase {
   String personName(Person person) {
     if (person.name == 'Santa') return 'Papá Noel';
     if (person.name == 'Mrs Claus') return 'Mamá Noel';
-    if (!person.isLost) return person.name;
+    if (!person.isLost) return catSaid(person.name);
     final key = person.name.toLowerCase().replaceAll(' ', '_');
     final lost = esLost[key];
     return lost == null ? person.name : capital(lost.noun.word);

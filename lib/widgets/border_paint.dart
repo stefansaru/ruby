@@ -286,7 +286,15 @@ class BorderPainter {
     this.art,
     this.ground, {
     Set<(int, Side)> hidden = const <(int, Side)>{},
+    this.page = daylight,
   }) : plan = BorderPlan.of(c, gridIndex, hidden: hidden);
+
+  /// What a window on the board's edge opens on: the page round the board,
+  /// its own plain colour (the mode's `ModeLook.ground`; owner, 2026-12-14,
+  /// input/20.jpeg: "outside the window on R1C3 the page's white
+  /// background, not pink": the half-clear [daylight] let the room's red
+  /// carpet through).
+  final Color page;
 
   final CaseDef c;
   final int gridIndex;
@@ -323,6 +331,49 @@ class BorderPainter {
   }
 
   ui.Image? _piece(String name) => art?.drawing('borders/$name');
+
+  /// Where the walls stand, over the squares round their lines: the band
+  /// of every wall across, from the top of its cap over the line (a face
+  /// hangs that far over the square above) to a lip's foot below it, and
+  /// of every wall down the board, its cap and a little on each side. The
+  /// falling snow and rain are not drawn there, so they fall behind the
+  /// walls (owner, 2026-12-14, input/20.jpeg: "falling snow drawn behind
+  /// walls and only over outdoor/ice areas (not between Santa and the wall
+  /// behind him)"). A little more than the pieces take: a band of open
+  /// floor along a wall without a flake reads as its shelter.
+  late final Path wallBands = () {
+    final out = Path();
+    for (final e in plan.edges) {
+      if (e.kind != BorderKind.wall || e.onOutline) continue;
+      final r = _rect(e.cell);
+      if (e.across) {
+        final line = e.side == Side.north ? r.top : r.bottom;
+        out.addRect(
+          Rect.fromLTRB(
+            r.left - 5 * p,
+            line - (capArt + 14) * p,
+            r.right + 5 * p,
+            line + (lipArt - lipAboveArt + 1) * p,
+          ),
+        );
+      } else {
+        final line = e.side == Side.west ? r.left : r.right;
+        out.addRect(
+          Rect.fromLTRB(
+            line - 6 * p,
+            r.top - (capArt + 14) * p,
+            line + 6 * p,
+            r.bottom,
+          ),
+        );
+      }
+    }
+    return out;
+  }();
+
+  /// [open] less the walls' bands ([wallBands]): where the weather falls.
+  Path behindWalls(Path open) =>
+      Path.combine(PathOperation.difference, open, wallBands);
 
   /// [image]'s rows [from] to [to] (all its columns) into [into].
   void _part(
@@ -933,8 +984,39 @@ class BorderPainter {
   /// stays as it is (owner, 2026-12-13, on walls round 3: "keep the car
   /// shells as they are"). Every other wall across sits centred on its line
   /// ([outerAboveArt], [lipAboveArt]).
+  ///
+  /// A room's wall on one line keeps one level: where part of it stands
+  /// inside (against a car), the rest of that wall on the same line does
+  /// too, its doors and windows with it (owner, 2026-12-14, input/18.jpeg:
+  /// the Station Cafe's door at R1C1, against the platform, sat lower than
+  /// its wall at R1C2 against the Baggage Van; "door and wall at the same
+  /// level").
   bool _standsInside(EdgeBorder e) =>
-      e.onOutline || plan.classes[c.cells[e.giver].area] == AreaClass.car;
+      e.onOutline || _againstCar(e) || _insideLines.contains(_lineOf(e));
+
+  bool _againstCar(EdgeBorder e) =>
+      plan.classes[c.cells[e.giver].area] == AreaClass.car;
+
+  /// The room, the row of its squares and the side of a wall across: one
+  /// line of one room's wall.
+  (int, int, Side) _lineOf(EdgeBorder e) {
+    final owner = c.cells[e.owner];
+    final side = e.owner == e.cell
+        ? e.side
+        : Side.values[(e.side.index + 2) % 4];
+    return (owner.area, owner.row, side);
+  }
+
+  /// The lines of wall that stand inside their room where they meet a car.
+  late final Set<(int, int, Side)> _insideLines = <(int, int, Side)>{
+    for (final e in plan.edges)
+      if (e.kind == BorderKind.wall &&
+          e.across &&
+          e.owner >= 0 &&
+          !e.onOutline &&
+          _againstCar(e))
+        _lineOf(e),
+  };
 
   /// A span across a square from [left] (or down it from its top), in board
   /// pixels: (from, to).
@@ -1000,7 +1082,7 @@ class BorderPainter {
     if (window && e.onOutline) {
       canvas.drawRect(
         Rect.fromLTRB(wa, capTop, wb, sillTop),
-        Paint()..color = daylight,
+        Paint()..color = page,
       );
     }
     if (window && !e.onOutline) {
@@ -1136,9 +1218,9 @@ class BorderPainter {
 
   /// A solid wall across in [into] (a lip, or a station's top wall), on the
   /// line at [line]: an open door a plain gap, a closed door the place's
-  /// door filling it, a window cut down to its sill with the ground beyond
-  /// (the giver's floor, carried over the line) or the daylight seen
-  /// through it.
+  /// door filling it, a window cut down to its sill with the room behind
+  /// seen through it (a lip: the room's own floor), the ground beyond (a
+  /// top wall: the giver's floor, carried over the line) or the daylight.
   void _solid(Canvas canvas, EdgeBorder e, Rect into, {required double line}) {
     final material = e.material;
     if (material == null) return;
@@ -1168,10 +1250,7 @@ class BorderPainter {
       // showed through it; from that morning the opening was left empty).
       final opening = Rect.fromLTRB(wa, into.top, wb, sillTop);
       if (e.onOutline) {
-        canvas.drawRect(
-          opening,
-          Paint()..color = giverBelow ? edgePane : daylight,
-        );
+        canvas.drawRect(opening, Paint()..color = giverBelow ? edgePane : page);
         if (giverBelow) {
           // A glint across the glass, from its top left.
           canvas.drawRect(
@@ -1179,11 +1258,23 @@ class BorderPainter {
             Paint()..color = const Color(0x99FFFFFF),
           );
         }
+      } else if (giverBelow) {
+        // A room's front wall: through its window the room behind it, its
+        // own floor (owner, 2026-12-14, input/18.jpeg: the window between
+        // Platform 2 and the Waiting Room showed the platform's snow; "must
+        // be the Waiting Room's floor"), as the bottom edge's windows
+        // show the room (section 12).
+        canvas
+          ..save()
+          ..clipRect(opening);
+        ground.floorOfSquare(canvas, e.owner);
+        canvas.restore();
+        _glass(canvas, opening);
       } else {
         canvas
           ..save()
           ..clipRect(opening)
-          ..translate(0, giverBelow ? into.top - line : into.bottom - line);
+          ..translate(0, into.bottom - line);
         ground.floorOfSquare(canvas, e.giver);
         canvas.restore();
         _glass(canvas, opening);

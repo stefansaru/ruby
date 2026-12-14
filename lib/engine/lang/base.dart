@@ -503,8 +503,18 @@ abstract class WordingBase extends Wording {
   /// the tutorial audit B8). The data keeps "Bell": it is the key by which
   /// the art (lost_bell.png) and the other languages' tables find the thing.
   @override
-  String personName(Person person) =>
-      person.isLost && person.name == 'Bell' ? 'Sleigh bell' : person.name;
+  String personName(Person person) => person.isLost && person.name == 'Bell'
+      ? 'Sleigh bell'
+      : catSaid(person.name);
+
+  /// The cats' names in this language, by their English name
+  /// (`catNames`, cat_names.dart; owner, 2026-12-14): a language with no
+  /// entry for a name says it as English does.
+  Map<String, String> get catNames => const <String, String>{};
+
+  /// [name] as this language says it: a cat's name from [catNames], any
+  /// other name as it is.
+  String catSaid(String name) => catNames[name] ?? name;
 
   // ---- names that depend on the place --------------------------------
 

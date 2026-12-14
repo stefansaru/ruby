@@ -903,3 +903,29 @@ are as before. Test: `border_paint_test` (the pale line and the foot on the plan
   and two slanting streaks; a window in the bottom wall on the board's edge stays an opaque pane, as
   ruled in section 13.
 
+
+
+## 16. Findings 18 to 20: one wall level, the room behind a front window, snow behind walls, the page outside (owner, 2026-12-14 ~02:40, as built)
+
+- **One room's wall on one line keeps one level** (input/18.jpeg: "R1C1's door sits lower than the
+  wall on R1C2"): the Station Cafe's bottom wall stood inside the room against the Baggage Van (a
+  car's shell is left whole, section 10) and on its line against Platform 1, nine art pixels lower,
+  with its door. Now where part of a room's wall across stands inside (against a car), the rest of
+  that room's wall on the same line does too (`_standsInside`, `_insideLines`).
+- **Through a window in a room's front wall, the room** ("snow behind the window between Platform 2
+  and the Waiting Room must be the Waiting Room's floor"): a window in a lip shows the room's own
+  floor under the glass, as the bottom edge's windows do (section 12); a window in a top wall still
+  shows the ground beyond.
+- **Rain and snow fall behind the walls** (input/20.jpeg: "falling snow drawn behind walls and only
+  over outdoor/ice areas (not between Santa and the wall behind him)"): the weather is still drawn
+  over the open squares after the heads, but no longer over the walls' bands (a wall across from
+  its cap's top, 19 art pixels over its line, to a lip's foot below it; a wall down the board six
+  each side), `BorderPainter.wallBands`, `_fallPath` in case_grid.dart. Before, a room's face or lip
+  reaching over an outdoor square had snow drawn over it.
+- **A window on the board's edge opens on the page** ("outside the window on R1C3 the page's white
+  background, not pink"): the half-clear `daylight` let the room's red carpet through; the opening
+  is now the mode's own plain page colour, opaque (`BorderPainter.page`, `ModeLook.ground`).
+- **The Piste's orange edge poles are gone** (input/19.jpeg: "the Piste needs no orange poles around
+  it now that the Summit has its rope line"); the Summit's rope (section 15) stays.
+
+Pictures: `output/scratch/more93/` (before/after of the eight cases of the findings).

@@ -13,7 +13,7 @@ sets not OK in the second), 557 images flagged by the description pass, 45 stand
 wide, ten floors too dark, a pedal boat filed as the raft.
 
 Who owns what: the **look** is docs/ArtSpecPixelLab.md (view, sizes, palette, keystones); the
-**rules of each drawing** are the lessons below (section "Lessons", L1 to L35); this document owns
+**rules of each drawing** are the lessons below (section "Lessons", L1 to L36); this document owns
 the **order of work and its gates**. The board's code side (how a drawing is laid) is
 docs/Art.md 13 to 17 and docs/features/BoardLife.md.
 
@@ -406,6 +406,18 @@ check_art.py (stage 5).
 - **L17 Objects are drawn over the wall behind them** (owner, 2026-12-12: "keep as is, draw object
   over the wall. The wall is behind the object"; input/7.jpeg "draw couch on top of wall"): only a
   room's bottom lip covers objects. The art leaves the object whole; the view orders it.
+
+- **L36 Floors calm; neighbours differ** (owner, 2026-12-14 ~02:40, input/18, 19, 22, 23, 25.jpeg:
+  the platform floor "too detailed (objects hard to tell apart): regenerated dimmer with little
+  detail; floor tiles in general low-detail"; adjacent rooms on one floor "unclear where [they]
+  end"): a floor is a calm ground, low contrast and little detail, so objects and heads read on it;
+  measured by the mean step between neighbouring pixels (the snowy path was 30 with a spread of 41,
+  straw 52; calmed to under 25), still over the brightness bar (L15) and seamless. Prompts say
+  "calm, low contrast, very little detail"; PixelLab's calm tiles came out nearly flat, so a busy
+  floor can also be calmed by code (`tool/pixellab/calm_floors.py`: half its contrast round its
+  mean). Every floor that two touching areas share gets two or three drawings (wood, carpet, tile,
+  stone, metal, deck, the Christmas carpet, straw: `floorStyleCounts`), the board giving
+  neighbours different ones (`floorStyles`, lib/widgets/floor_styles.dart).
 
 **Heads and looks**
 

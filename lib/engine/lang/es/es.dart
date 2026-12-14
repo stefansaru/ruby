@@ -76,6 +76,7 @@ library;
 import '../base.dart';
 import '../language.dart';
 import 'es_book.dart';
+import 'es_cat_names.dart';
 import 'es_glossary.dart';
 import 'es_names.dart';
 import 'es_statements.dart';
@@ -96,6 +97,9 @@ class WordingEs extends WordingBase
 
   @override
   Language get language => Language.es;
+
+  @override
+  Map<String, String> get catNames => esCatNames;
 
   @override
   bool get ready => true;

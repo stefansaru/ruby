@@ -451,6 +451,33 @@ class CaseDef {
   bool canStand(int person, int cell) =>
       canOccupy(cell) && !barredFrom(person, cell);
 
+  /// This case with [people] in place of its own (the same number, in the
+  /// same order: the solution and the statements point at them by index).
+  /// The cats' names are laid on a case this way (`catCast`).
+  CaseDef withPeople(List<Person> people) {
+    assert(people.length == this.people.length);
+    return CaseDef(
+      id: id,
+      setting: setting,
+      grids: grids,
+      areas: areas,
+      kinds: kinds,
+      cells: cells,
+      openings: openings,
+      people: people,
+      clues: clues,
+      title: title,
+      extras: extras,
+      liar: liar,
+      noTouch: noTouch,
+      lost: lost,
+      solution: solution,
+      barred: barred,
+      climb: climb,
+      seat: seat,
+    );
+  }
+
   late final List<List<int>> _neighbor;
 
   /// The number of the object each square is part of, or -1 for bare

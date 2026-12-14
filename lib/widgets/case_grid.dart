@@ -10,6 +10,7 @@ import '../engine/model.dart';
 import '../engine/session.dart';
 import '../engine/wording.dart' show Mode, NameKind, Wording, findOf, words;
 import '../theme/faces.dart';
+import '../theme/mode_look.dart' show ModeLook;
 import '../theme/palette.dart';
 import 'area_tabs.dart';
 import 'art.dart';
@@ -689,7 +690,7 @@ class _GridPainter extends CustomPainter {
     for (final s in _open) {
       path.addRect(_rectAt(s));
     }
-    return path;
+    return _borders?.behindWalls(path) ?? path; // behind walls, 2026-12-14
   }();
   late final LifePlan _lifePlan = LifePlan.of(
     session.c,
@@ -1026,6 +1027,7 @@ class _GridPainter extends CustomPainter {
           art,
           _ground,
           hidden: _seatWindows,
+          page: ModeLook.named(mode.name).ground,
         )
       : null;
 

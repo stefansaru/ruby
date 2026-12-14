@@ -80,6 +80,7 @@ library;
 import '../base.dart';
 import '../language.dart';
 import 'it_book.dart';
+import 'it_cat_names.dart';
 import 'it_glossary.dart';
 import 'it_names.dart';
 import 'it_statements.dart';
@@ -100,6 +101,9 @@ class WordingIt extends WordingBase
 
   @override
   Language get language => Language.it;
+
+  @override
+  Map<String, String> get catNames => itCatNames;
 
   /// On the menu as an unreviewed draft, like the others (owner's ruling
   /// of 2026-12-01, "Keep them on the menu"; TODO 142).

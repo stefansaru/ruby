@@ -76,6 +76,7 @@ library;
 import '../base.dart';
 import '../language.dart';
 import 'de_book.dart';
+import 'de_cat_names.dart';
 import 'de_glossary.dart';
 import 'de_names.dart';
 import 'de_statements.dart';
@@ -96,6 +97,9 @@ class WordingDe extends WordingBase
 
   @override
   Language get language => Language.de;
+
+  @override
+  Map<String, String> get catNames => deCatNames;
 
   /// On the menu as a draft (owner's ruling of 2026-12-01 for every
   /// unreviewed language; TODO 142).

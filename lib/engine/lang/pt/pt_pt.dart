@@ -26,6 +26,7 @@ import 'pt_glossary.dart';
 import 'pt_lessons_pt.dart';
 import 'pt_names.dart';
 import 'pt_names_pt.dart';
+import 'pt_pt_cat_names.dart';
 import 'pt_statements.dart';
 
 class WordingPtPt extends WordingPtBr {
@@ -33,6 +34,9 @@ class WordingPtPt extends WordingPtBr {
 
   @override
   Language get language => Language.ptPt;
+
+  @override
+  Map<String, String> get catNames => ptPtCatNames;
 
   @override
   bool get ready => true;
@@ -63,7 +67,7 @@ class WordingPtPt extends WordingPtBr {
   String personName(Person person) => switch (person.name) {
     'Santa' => 'Pai Natal',
     'Mrs Claus' => 'Mãe Natal',
-    _ => person.name,
+    _ => catSaid(person.name),
   };
 
   @override
