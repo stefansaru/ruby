@@ -216,10 +216,13 @@ void main() {
     WidgetTester tester,
   ) async {
     // Owner, 2026-12-13 (input/tall_choices.txt A49, A51): the stone steps
-    // stay outdoors; the Apartment Building's Stairwell shows indoor stairs.
+    // stay outdoors; the Apartment Building's Stairwell shows indoor stairs,
+    // a plain building staircase since 2026-12-14 (input/24.jpeg: the
+    // red-carpet grand stair kept in the sprites, not used there).
     await tester.runAsync(Art.load);
     final art = Art.loaded.value!;
-    expect(areaStyleOf('steps', 'Stairwell'), 'stairs');
+    expect(areaStyleOf('steps', 'Stairwell'), 'apartment');
+    expect(art.drawing('wide/steps_stairs_h1'), isNotNull);
     expect(areaStyleOf('steps', 'Balcony'), isNull);
     expect(areaStyleOf('bed', 'Stairwell'), isNull);
     for (final MapEntry(key: kind, value: styles) in areaDrawings.entries) {

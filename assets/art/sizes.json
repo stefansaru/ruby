@@ -34876,6 +34876,70 @@
     1
    ],
    "status": "draft"
+  },
+  "wide/steps_apartment_h1.png": {
+   "how": "pixellab64",
+   "note": "the apartment staircase (owner, 2026-12-14, finding 24: \"apartment buildings get interior staircases\"), the plain grey terrazzo flight with iron rails, copied from steps_stairs_h2",
+   "per_square": 64,
+   "rise": 12,
+   "size": [
+    192,
+    76
+   ],
+   "source": "raw/steps_stairs_lying_v2.png",
+   "squares": [
+    3,
+    1
+   ],
+   "status": "draft"
+  },
+  "wide/steps_apartment_h2.png": {
+   "how": "pixellab64",
+   "note": "the apartment staircase (owner, 2026-12-14, finding 24: \"apartment buildings get interior staircases\"), steps_stairs_h2 with its steps recoloured warm beige by code",
+   "per_square": 64,
+   "rise": 12,
+   "size": [
+    192,
+    76
+   ],
+   "source": "raw/steps_stairs_lying_v2.png",
+   "squares": [
+    3,
+    1
+   ],
+   "status": "draft"
+  },
+  "wide/steps_apartment_v1.png": {
+   "how": "pixellab64",
+   "note": "the apartment staircase (owner, 2026-12-14, finding 24: \"apartment buildings get interior staircases\"), PixelLab create_object_pro_flash 64 x 192, 2026-12-14, stretched over its squares by fill_footprints.py",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    64,
+    192
+   ],
+   "source": "raw/steps_flat_standing_v1.png",
+   "squares": [
+    1,
+    3
+   ],
+   "status": "draft"
+  },
+  "wide/steps_apartment_v2.png": {
+   "how": "pixellab64",
+   "note": "the apartment staircase (owner, 2026-12-14, finding 24: \"apartment buildings get interior staircases\"), the plain cream flight with a wooden rail, copied from steps_stairs_v2",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    64,
+    192
+   ],
+   "source": "raw/steps_stairs_standing_v2.png",
+   "squares": [
+    1,
+    3
+   ],
+   "status": "draft"
   }
  },
  "keep_up_to": 84,

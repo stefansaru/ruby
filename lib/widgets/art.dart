@@ -1218,10 +1218,15 @@ const Map<String, int> oneSquareDrawings = <String, int>{'control desk': 3};
 /// regenerate with apartment stairs": the Apartment Building's Stairwell
 /// shows indoor stairs, the Balcony, Alley and Roofs the stone steps. The
 /// same rule as the station chair (TODO, 2026-12-13 13:39: "the drawing
-/// chosen by the area it stands in").
+/// chosen by the area it stands in"). Those indoor stairs were a grand
+/// stair with a red carpet; the owner, 2026-12-14 (input/24.jpeg):
+/// "apartment buildings get interior staircases (the red-carpet grand stair
+/// kept in the sprites, not used there)": the Stairwell shows a plain
+/// building staircase, grey or beige steps with their rails
+/// (`wide/steps_apartment_*`); `wide/steps_stairs_*` stay drawn, unused.
 const Map<String, Map<String, String>> areaDrawings =
     <String, Map<String, String>>{
-      'steps': <String, String>{'Stairwell': 'stairs'},
+      'steps': <String, String>{'Stairwell': 'apartment'},
       'train seat': <String, String>{
         'Waiting Room': 'station',
         'Stands': 'stadium',
