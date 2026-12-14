@@ -2842,3 +2842,19 @@ in docs/History.md). Every item named here says what is left.
   - [x] **Done 2026-12-14 (worktree agent, bravo final):** laid like the Ls, its visible part stretched down the board to fill its squares from four art pixels below their top to their foot (`BoardObjects.heapKinds`; no generation spent); `corner_turn_test` checks it lying and standing.
 - Owner 2026-12-14: the 'beside' card text approved ("...directly above, below, left or right of the object, in the same area; across an area's border it does not count..."); the straight two- and three-square drawings that start below their squares' top are fixed before bravo (each covers its squares).
   - Done 2026-12-14 (worktree agent, bravo final round): the lying snow banks stretched up to 2.2 times to fill their squares, with every other straight drawing (see the footprints entry above); output/scratch/more91/footprints_11.png.
+- **Owner 2026-12-14 ~02:40 (input/18-25.jpeg), "specify, clarify, implement and test":**
+  - 18: the platform floor too detailed (objects hard to tell apart): regenerated dimmer with little
+    detail; floor tiles in general low-detail; snow behind the window between Platform 2 and the
+    Waiting Room must be the Waiting Room's floor; every lamp flickers (R2C1 and R4C4 did not);
+    R1C1's door sits lower than the wall on R1C2 (door and wall at the same level).
+  - 19: the woods floor likewise dimmer and less detailed; the Piste needs no orange poles
+    around it now that the Summit has its rope line.
+  - 20: falling snow drawn behind walls and only over outdoor/ice areas (not between Santa and
+    the wall behind him); outside the window on R1C3 the page's white background, not pink; the
+    winter lake's "Island" area name checked and a better one proposed.
+  - 21: cats get common cat names in each language (looked up online), else their breed's name
+    (amethyst's cats level has breeds translated), matched to the heads.
+  - 22, 23, 25: unclear where adjacent rooms on the same floor end ("Sala de sport"/"Sala
+    festivă", "Prova"/"Punte"): more floor styles, adjacent areas never share one.
+  - 24: apartment buildings get interior staircases (the red-carpet grand stair kept in the
+    sprites, not used there); its size (squares) must read clearly.
