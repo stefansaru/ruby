@@ -5620,7 +5620,7 @@ design (stage 7).
   the cobbles from the same sheet; straw, meadow, metal, rock and forest, the busiest of the rest,
   at half their contrast round their mean (`tool/pixellab/calm_floors.py`; the old drawings kept as
   `sprites/pixellab/tiles/r11/was_*.png`). Every floor over 115 (APP-AST-004) and seamless.
-- **Floor styles** (input/22, 23 and 25.jpeg): `floors/wood_2` (walnut planks), `wood_3` (oak
+- **Floor styles** (input/22, 23 and 25.jpeg): `floors/wood_2` (pale ash planks), `wood_3` (oak
   herringbone), `carpet_2` (blue), `carpet_3` (sage), `tile_2` (small terracotta hexagons),
   `stone_2` (sandstone), `deck_2` (pale teak), `straw_2` (hay), `metal_2` (the calmed tread plate in
   green-grey, by code), `festive_carpet_2` (green with red and gold dots, lifted to 128). Two

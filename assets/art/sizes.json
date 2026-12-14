@@ -1467,7 +1467,7 @@
   },
   "floors/snowy_forest.png": {
    "how": "pixellab64",
-   "note": "calm floors and floor styles, tool/pixellab/calm_floors.py, 2026-12-14 (owner, findings 18 to 25): tiles/r11/snowy_forest_c1.png, dimmed to 218",
+   "note": "calm floors and floor styles, tool/pixellab/calm_floors.py, 2026-12-14 (owner, findings 18 to 25): tiles/r11/snowy_forest_c1.png, dimmed and tinted pine green",
    "per_square": 64,
    "rise": 0,
    "size": [
@@ -34719,14 +34719,14 @@
   },
   "floors/wood_2.png": {
    "how": "pixellab64",
-   "note": "calm floors and floor styles, tool/pixellab/calm_floors.py, 2026-12-14 (owner, findings 18 to 25): tiles/r11/wood_walnut.png",
+   "note": "calm floors and floor styles, tool/pixellab/calm_floors.py, 2026-12-14 (owner, findings 18 to 25): tiles/r11/wood_ash.png",
    "per_square": 64,
    "rise": 0,
    "size": [
     64,
     64
    ],
-   "source": "tiles/r11/wood_walnut.png",
+   "source": "tiles/r11/wood_ash.png",
    "squares": [
     1,
     1

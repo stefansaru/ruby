@@ -6,9 +6,9 @@
 ///
 /// A floor of [floorStyleCounts] is drawn in that many styles: style 0 its
 /// own drawing (`floors/wood`), style n the drawing `floors/wood_<n + 1>`
-/// (`floors/wood_2`, a lighter ash; `floors/wood_3`, a walnut). Each area
-/// takes the first style that no area it touches on the same floor has
-/// taken before it, in the order of the case's areas, so the first area
+/// (`floors/wood_2`, a pale ash; `floors/wood_3`, an oak herringbone).
+/// Each area takes the first style that no area it touches on the same
+/// floor has taken before it, in the order of the case's areas, so the first area
 /// of a floor keeps the drawing it always had. The floors not listed (the
 /// grounds of the open air, the water) keep one drawing: two areas of one
 /// ground outdoors are parted by a shade and, on grass, a bush line

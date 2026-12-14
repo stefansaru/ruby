@@ -17,7 +17,7 @@ What it writes into assets/art/floors/ (and records in sizes.json):
   calmed by halving each pixel's distance from the tile's mean colour:
   the same drawing, half the contrast, still seamless, its mean unchanged;
 - the second and third drawings of the floors of floor_styles.dart, from
-  the redraw (walnut planks and an oak herringbone, blue and sage carpets,
+  the redraw (pale ash planks and an oak herringbone, blue and sage carpets,
   small terracotta hexagons, sandstone, pale teak, hay) or recoloured from
   the floor's own drawing by code where no drawing came out right (the
   painted metal's big plates, L14; the green Christmas carpet too dark).
@@ -86,6 +86,15 @@ def lift_to(im, target):
     return out
 
 
+def tint(im, colour, share):
+    """Each pixel blended [share] of the way to [colour]."""
+    im = im.convert('RGB')
+    out = Image.new('RGB', im.size)
+    out.putdata([tuple(round(c + (k - c) * share) for c, k in zip(p, colour))
+                 for p in im.getdata()])
+    return out
+
+
 def hue_shift(im, degrees, sat=1.0):
     im = im.convert('RGB')
     out = []
@@ -137,8 +146,11 @@ def plan():
     return [
         ('snowy_path', dim_to(redraw('snowy_path_c2'), 222),
          'tiles/r11/snowy_path_c2.png, dimmed to 222'),
-        ('snowy_forest', dim_to(redraw('snowy_forest_c1'), 218),
-         'tiles/r11/snowy_forest_c1.png, dimmed to 218'),
+        # A pale pine-green cast, so the woods are not taken for the snowy
+        # asphalt beside them (more93, the ski resort's Woods and Car Park).
+        ('snowy_forest',
+         tint(dim_to(redraw('snowy_forest_c1'), 222), (0x9C, 0xBE, 0xA4), 0.22),
+         'tiles/r11/snowy_forest_c1.png, dimmed and tinted pine green'),
         ('cobble', redraw('cobble_c2'), 'tiles/r11/cobble_c2.png'),
         ('straw', calm(own('straw'), 0.45), 'its own drawing, calmed (0.45)'),
         ('meadow', calm(own('meadow'), 0.5), 'its own drawing, calmed (0.5)'),
@@ -146,7 +158,7 @@ def plan():
         ('rock', calm(own('rock'), 0.55), 'its own drawing, calmed (0.55)'),
         ('forest', calm(own('forest'), 0.6), 'its own drawing, calmed (0.6)'),
         # The styles (floor_styles.dart).
-        ('wood_2', redraw('wood_walnut'), 'tiles/r11/wood_walnut.png'),
+        ('wood_2', redraw('wood_ash'), 'tiles/r11/wood_ash.png'),
         ('wood_3', redraw('wood_herringbone'), 'tiles/r11/wood_herringbone.png'),
         ('carpet_2', redraw('carpet_blue'), 'tiles/r11/carpet_blue.png'),
         ('carpet_3', redraw('carpet_sage'), 'tiles/r11/carpet_sage.png'),

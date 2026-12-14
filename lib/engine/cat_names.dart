@@ -14,8 +14,7 @@
 /// These are the English (UK) names and the keys of every language's
 /// table (`WordingBase.catNames`), which says each in its own words. The
 /// lists: popular cat names of each country looked up on 2026-12-14
-/// (output/progress, the report of that round); agent drafts for the
-/// owner's look. A test keeps them apart from every person's name of the
+/// (docs/features/Modes.md); agent drafts for the owner's look. A test keeps them apart from every person's name of the
 /// three modes.
 library;
 
