@@ -1181,7 +1181,8 @@ mixin RoNames on WordingBase {
   /// local in every language). `Person.name` stays English, since the
   /// heads are found by it, and the discs keep S and M.
   @override
-  String personName(Person person) => roCast[person.name] ?? person.name;
+  String personName(Person person) =>
+      roCast[person.name] ?? catSaid(person.name);
 
   @override
   bool knows(NameKind kind, String key) => switch (kind) {

@@ -1127,7 +1127,7 @@ mixin ItNames on WordingBase {
   String personName(Person person) {
     if (person.name == 'Santa') return 'Babbo Natale';
     if (person.name == 'Mrs Claus') return 'Mamma Natale';
-    if (!person.isLost) return person.name;
+    if (!person.isLost) return catSaid(person.name);
     final key = person.name.toLowerCase().replaceAll(' ', '_');
     final lost = itLost[key];
     return lost == null ? person.name : capital(lost.noun.word);

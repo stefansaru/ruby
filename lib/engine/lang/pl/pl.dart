@@ -96,6 +96,7 @@ library;
 import '../base.dart';
 import '../language.dart';
 import 'pl_book.dart';
+import 'pl_cat_names.dart';
 import 'pl_glossary.dart';
 import 'pl_names.dart';
 import 'pl_statements.dart';
@@ -108,6 +109,9 @@ class WordingPl extends WordingBase
 
   @override
   Language get language => Language.pl;
+
+  @override
+  Map<String, String> get catNames => plCatNames;
 
   @override
   bool get ready => true;

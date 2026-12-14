@@ -18,6 +18,7 @@ import '../../story.dart';
 import '../language.dart';
 import '../words.dart';
 import 'en_gb.dart';
+import 'en_us_cat_names.dart';
 
 /// Objects (`NameKind.object`).
 const Map<String, String> usObjects = <String, String>{
@@ -138,6 +139,9 @@ class WordingEnUs extends WordingEnGb {
   @override
   Language get language => Language.enUs;
 
+  @override
+  Map<String, String> get catNames => enUsCatNames;
+
   Map<String, String>? _table(NameKind kind) => switch (kind) {
     NameKind.object => usObjects,
     NameKind.area => usAreas,
@@ -155,7 +159,7 @@ class WordingEnUs extends WordingEnGb {
   /// is still M.
   @override
   String personName(Person person) =>
-      person.name == 'Mrs Claus' ? 'Mrs. Claus' : person.name;
+      person.name == 'Mrs Claus' ? 'Mrs. Claus' : catSaid(person.name);
 
   @override
   String get restartButton => 'Start over';

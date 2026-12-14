@@ -1,0 +1,69 @@
+/// The floor styles: two areas that touch and have the same floor are
+/// never drawn with the same drawing of it (owner, 2026-12-14, input/22,
+/// 23 and 25.jpeg: "unclear where adjacent rooms on the same floor end",
+/// the school's Gym and Hall on one wood, the ship's Deck and Bow on one
+/// deck: "more floor styles, adjacent areas never share one").
+///
+/// A floor of [floorStyleCounts] is drawn in that many styles: style 0 its
+/// own drawing (`floors/wood`), style n the drawing `floors/wood_<n + 1>`
+/// (`floors/wood_2`, a pale ash; `floors/wood_3`, an oak herringbone).
+/// Each area takes the first style that no area it touches on the same
+/// floor has taken before it, in the order of the case's areas, so the first area
+/// of a floor keeps the drawing it always had. The floors not listed (the
+/// grounds of the open air, the water) keep one drawing: two areas of one
+/// ground outdoors are parted by a shade and, on grass, a bush line
+/// (docs/Borders.md 1 and 15).
+library;
+
+import '../data/christmas.dart' show floorOf;
+import '../engine/model.dart';
+
+/// How many drawings each floor has (docs/Art.md 16; the counts measured
+/// on the packs on 2026-12-14: three areas of wood or carpet touch one
+/// another at most, two of the others).
+const Map<String, int> floorStyleCounts = <String, int>{
+  'wood': 3,
+  'carpet': 3,
+  'tile': 2,
+  'stone': 2,
+  'metal': 2,
+  'deck': 2,
+  'festive_carpet': 2,
+  'straw': 2,
+};
+
+/// The name of style [style] of floor [floor]'s drawing (without the
+/// folder): `wood`, `wood_2`, `wood_3`.
+String floorStyleName(String floor, int style) =>
+    style <= 0 ? floor : '${floor}_${style + 1}';
+
+/// The style of every area of [c], by the area's index (0 for an area
+/// whose floor has one drawing).
+List<int> floorStyles(CaseDef c) {
+  final floors = <String?>[for (final a in c.areas) floorOf(a.name, c.setting)];
+  final touching = <int, Set<int>>{};
+  for (final x in c.cells) {
+    for (final side in Side.values) {
+      final n = c.neighbor(x.index, side);
+      if (n < 0) continue;
+      final other = c.cells[n].area;
+      if (other == x.area || floors[other] != floors[x.area]) continue;
+      (touching[x.area] ??= <int>{}).add(other);
+    }
+  }
+  final out = List<int>.filled(c.areas.length, 0);
+  for (var a = 0; a < c.areas.length; a++) {
+    final count = floorStyleCounts[floors[a]] ?? 1;
+    if (count <= 1) continue;
+    final taken = <int>{
+      for (final b in touching[a] ?? const <int>{})
+        if (b < a) out[b],
+    };
+    var style = 0;
+    while (taken.contains(style)) {
+      style++;
+    }
+    out[a] = style % count;
+  }
+  return out;
+}

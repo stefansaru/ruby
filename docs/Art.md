@@ -5611,3 +5611,31 @@ by `tool/pixellab/wide_noses.py` from PixelLab drafts (`sprites/pixellab/raw/tra
 30 generations). The checker (stage 5) flags all of them on `canvas` (it expects square objects)
 and the noses on `background` (the body is cut at the nose's line on purpose): triaged as by
 design (stage 7).
+
+## 22. Calm floors, floor styles, every lamp alive, the apartment stairs (2026-12-14; DRAFTS, the owner's findings 18 to 25)
+
+- **Calm floors** (input/18 and 19.jpeg; ArtPipeline L36): the snowy path (the platforms of the Snow
+  Train) and the snowy forest (the Woods, the Island) redrawn by PixelLab (`create_tiles_pro`,
+  "calm ... very low contrast, very little detail") and dimmed a little under the snow (222, 218);
+  the cobbles from the same sheet; straw, meadow, metal, rock and forest, the busiest of the rest,
+  at half their contrast round their mean (`tool/pixellab/calm_floors.py`; the old drawings kept as
+  `sprites/pixellab/tiles/r11/was_*.png`). Every floor over 115 (APP-AST-004) and seamless.
+- **Floor styles** (input/22, 23 and 25.jpeg): `floors/wood_2` (pale ash planks), `wood_3` (oak
+  herringbone), `carpet_2` (blue), `carpet_3` (sage), `tile_2` (small terracotta hexagons),
+  `stone_2` (sandstone), `deck_2` (pale teak), `straw_2` (hay), `metal_2` (the calmed tread plate in
+  green-grey, by code), `festive_carpet_2` (green with red and gold dots, lifted to 128). Two
+  touching areas of one floor take different drawings (`floorStyles`); the first keeps its own.
+  The grounds of the open air keep one drawing (a shade and, on grass, a bush line part them).
+- **Every lamp flickers** (input/18.jpeg: the lanterns at R2C1 and R4C4 did not): every light kind
+  is a fire kind (its glow on the floor flickers); a drawing with too little flame (the black
+  lantern had four flame pixels; the street, floor and reading lamps none) has its light pixels
+  tinted warmer in three frames (`glowFrames`, `lightFrames`).
+- **The apartment stairs** (input/24.jpeg): the Stairwell's steps are a plain building staircase,
+  `wide/steps_apartment_h1` (the grey terrazzo flight with iron rails), `_h2` (the same in warm
+  beige, by code), `_v1` (PixelLab, pro flash 64 x 192, stretched over its three squares), `_v2`
+  (the cream flight with a wooden rail); the red-carpet grand stair `wide/steps_stairs_*` stays in
+  the folder, unused. Two lying side views drawn by PixelLab came out a third of their width and
+  were not used (`sprites/pixellab/raw/steps_flat_lying_v*.png`).
+
+PixelLab this round: two tile sheets (30 generations) and three pro flash objects (18).
+Pictures: `output/scratch/more93/`.

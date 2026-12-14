@@ -14,6 +14,7 @@ import '../theme/mode_look.dart';
 import '../theme/recolour.dart';
 import 'board_decor.dart' show decorFloorDrawing;
 import 'board_life.dart' show floatKinds;
+import 'floor_styles.dart' show floorStyleName;
 import 'life_frames.dart';
 import 'perches.dart';
 import 'top_spots.dart';
@@ -139,7 +140,7 @@ class Art {
   }
 
   /// The file names of the fire kinds' drawings (`board_life.dart`,
-  /// `fireKinds`).
+  /// `fireKinds`), every light kind among them since 2026-12-14.
   static const Set<String> fireArt = <String>{
     'fireplace',
     'campfire',
@@ -147,6 +148,10 @@ class Art {
     'lantern',
     'stove',
     'bread_oven',
+    'street_lamp',
+    'floor_lamp',
+    'reading_lamp',
+    'fir_tree',
   };
 
   /// The visible part of the find's drawing [image] as shares of its width
@@ -449,7 +454,7 @@ class Art {
       if (data == null) continue;
       final rgba = data.buffer.asUint8List();
       final made = kind == 'flame'
-          ? flameFrames(rgba)
+          ? lightFrames(rgba, image.width)
           : fallFrames(rgba, image.width);
       if (made == null) continue;
       out[image] = <ui.Image>[
@@ -625,11 +630,20 @@ class Art {
   /// of the place's period where there is one ([periodOf]).
   /// The dunes' areas take their rippled drawing where it is there
   /// ([decorFloorDrawing], owner 2026-12-13), their floor still sand.
-  ui.Image? floor(String area, [String? setting]) {
+  ///
+  /// [style] (from `floorStyles`, floor_styles.dart) asks for another
+  /// drawing of the same floor, `floors/wood_2`, so that two areas side by
+  /// side on one floor do not look as one (owner, 2026-12-14); where that
+  /// drawing is not there, the floor's own.
+  ui.Image? floor(String area, [String? setting, int style = 0]) {
     final period = setting == null ? null : periodOf(setting);
     final own = decorFloorDrawing[area];
+    final floor = floorOf(area, setting);
     return (own == null ? null : inPeriod('floors/$own', period)) ??
-        inPeriod('floors/${floorOf(area, setting)}', period);
+        (style > 0 && floor != null
+            ? inPeriod('floors/${floorStyleName(floor, style)}', period)
+            : null) ??
+        inPeriod('floors/$floor', period);
   }
 
   /// How many times the floor of [area] is repeated along a square's side.
@@ -1204,10 +1218,15 @@ const Map<String, int> oneSquareDrawings = <String, int>{'control desk': 3};
 /// regenerate with apartment stairs": the Apartment Building's Stairwell
 /// shows indoor stairs, the Balcony, Alley and Roofs the stone steps. The
 /// same rule as the station chair (TODO, 2026-12-13 13:39: "the drawing
-/// chosen by the area it stands in").
+/// chosen by the area it stands in"). Those indoor stairs were a grand
+/// stair with a red carpet; the owner, 2026-12-14 (input/24.jpeg):
+/// "apartment buildings get interior staircases (the red-carpet grand stair
+/// kept in the sprites, not used there)": the Stairwell shows a plain
+/// building staircase, grey or beige steps with their rails
+/// (`wide/steps_apartment_*`); `wide/steps_stairs_*` stay drawn, unused.
 const Map<String, Map<String, String>> areaDrawings =
     <String, Map<String, String>>{
-      'steps': <String, String>{'Stairwell': 'stairs'},
+      'steps': <String, String>{'Stairwell': 'apartment'},
       'train seat': <String, String>{
         'Waiting Room': 'station',
         'Stands': 'stadium',

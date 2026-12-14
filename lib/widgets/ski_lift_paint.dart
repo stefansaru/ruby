@@ -8,13 +8,12 @@
 /// The generator lays the pylons and the chairs (`layoutResort`); the view
 /// reads them back from the case and adds what is only decor, never a clue:
 /// the two cables between consecutive pylons, each chair hung from one of
-/// them, and the Piste's orange edge poles. docs/features/BoardLife.md 16.
+/// them (the Piste's orange edge poles until 2026-12-14). docs/features/BoardLife.md 16.
 library;
 
 import 'package:flutter/painting.dart';
 
 import '../engine/model.dart';
-import 'grid_geometry.dart';
 
 /// The kind a pylon has, and the kinds that hang from the lift's cable and
 /// bob there (`floatBob`, with whoever sits on them).
@@ -144,76 +143,8 @@ void paintLiftCables(
   }
 }
 
-/// The orange of the Piste's edge poles, and their dark outline.
-const Color poleInk = Color(0xFFF07A1E);
-const Color poleRim = Color(0xFF3A2418);
-
-/// The edge poles of the Piste on grid [gridIndex] of [c] (area [piste]):
-/// two short orange poles on each side of a Piste square that faces
-/// another area or the grid's outline along the run (its long way: left
-/// and right of a Piste down the grid, above and below one across it),
-/// never across its ends. Each pole's foot, in squares from the grid's top
-/// left.
-List<Offset> pistePoles(CaseDef c, int gridIndex, int piste) {
-  final mine = <Cell>[
-    for (final x in c.cells)
-      if (x.grid == gridIndex && x.area == piste) x,
-  ];
-  if (mine.isEmpty) return const <Offset>[];
-  final rows = mine.map((Cell x) => x.row).toSet().length;
-  final cols = mine.map((Cell x) => x.col).toSet().length;
-  final down = rows >= cols;
-  final grid = c.grids[gridIndex];
-  bool pisteAt(int r, int k) {
-    if (r < 0 || k < 0 || r >= grid.rows || k >= grid.cols) return false;
-    final i = grid.cellAt[r][k];
-    return i >= 0 && c.cells[i].area == piste;
-  }
-
-  // In squares from the grid's top left: each pole's foot.
-  const inset = 0.08;
-  final out = <Offset>[];
-  for (final x in mine) {
-    final sides = down
-        ? <(int, int)>[(0, -1), (0, 1)]
-        : <(int, int)>[(-1, 0), (1, 0)];
-    for (final (dr, dk) in sides) {
-      if (pisteAt(x.row + dr, x.col + dk)) continue;
-      for (final t in const <double>[0.25, 0.75]) {
-        if (down) {
-          final at = dk < 0 ? x.col + inset : x.col + 1 - inset;
-          out.add(Offset(at, x.row + t + 0.12));
-        } else {
-          final at = dr < 0 ? x.row + inset + 0.12 : x.row + 1 - inset;
-          out.add(Offset(x.col + t, at));
-        }
-      }
-    }
-  }
-  return out;
-}
-
-/// Paints the Piste's edge poles ([pistePoles]) on [g], each two art pixels
-/// wide (of 32 a square) and six tall, outlined, standing on its foot.
-void paintPistePoles(Canvas canvas, CaseDef c, int gridIndex, GridGeometry g) {
-  final piste = c.areas.indexWhere((AreaDef a) => a.name == 'Piste');
-  if (piste < 0) return;
-  final p = g.cell / 32;
-  final origin = g.rectOf(0, 0).topLeft;
-  final rim = Paint()..color = poleRim;
-  final ink = Paint()..color = poleInk;
-  final light = Paint()..color = const Color(0xFFFFF4D6);
-  for (final foot in pistePoles(c, gridIndex, piste)) {
-    final x = origin.dx + foot.dx * g.cell;
-    final y = origin.dy + foot.dy * g.cell;
-    final pole = Rect.fromLTRB(x - p, y - 6 * p, x + p, y);
-    canvas
-      ..drawRect(pole.inflate(p / 2), rim)
-      ..drawRect(pole, ink)
-      // A white band near the top, as piste markers have.
-      ..drawRect(
-        Rect.fromLTRB(pole.left, pole.top + p, pole.right, pole.top + 2 * p),
-        light,
-      );
-  }
-}
+/// The Piste had orange edge poles along its sides until 2026-12-14
+/// (GEN-103); the owner then took them away (input/19.jpeg: "the Piste
+/// needs no orange poles around it now that the Summit has its rope
+/// line"). The Summit's rope on posts (`marker_poles`, border_plan.dart)
+/// is the one marked edge of the slope.

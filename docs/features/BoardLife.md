@@ -694,11 +694,12 @@ trains ... a new area "Piste" (groomed stripes, orange edge poles)". In
   (`_floatLift`). Still (reduced motion, a still board): no bob. A board with a chair is drawn
   again at the slow step (`lifeStep`). The cable stays still.
 - **The Piste** has its drawn floor (`floors/piste.png`, stripes top to bottom), turned a
-  quarter where the Piste lies across the grid (`board_ground.dart`), and short orange edge
-  poles with a white band (`paintPistePoles`), two a square along its long sides where it meets
-  another area or the outline, never across its ends; on its floor, under every object.
+  quarter where the Piste lies across the grid (`board_ground.dart`). Its short orange edge
+  poles (`paintPistePoles`) were taken away on 2026-12-14 (owner, input/19.jpeg: "the Piste needs
+  no orange poles around it now that the Summit has its rope line"); the Summit's rope on posts
+  (docs/Borders.md 15) is the slope's one marked edge.
 
 Tests: `test/widgets/ski_lift_view_test.dart` (the line, the spans only between pylons, the
-chairs' sides, the poles along the sides only), `test/widgets/board_life_test.dart` ("GEN-103 a
+chairs' sides, no poles on the Piste), `test/widgets/board_life_test.dart` ("GEN-103 a
 head on a ski chair bobs with it ..."). Pictures: `output/scratch/more77/` (ten Ski Slope cases
 from 4 x 4 to 12 x 12, still and at two moments, `contact_sheet.png`).

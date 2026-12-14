@@ -52,11 +52,10 @@ import 'term_lit.dart';
 /// The level and the story of a case made on request.
 typedef RandomRequest = ({Tier tier, Mode mode});
 
-/// The size of a person's head (or lettered disc) on their card under the
-/// grid, in logical pixels: 68, about 40% larger than the 48 it was
-/// (owner, 2026-12-04: "please also increase the head sizes of the
-/// portraits in the bottom half of the screen, they are currently too
-/// small"; APP-UX-014).
+/// The size of a person's head (or lettered disc) on their card under the grid,
+/// in logical pixels: 68, about 40% larger than the 48 it was (owner,
+/// 2026-12-04: "please also increase the head sizes of the portraits in the
+/// bottom half of the screen, they are currently too small"; APP-UX-014).
 const double cardPieceSize = 68;
 
 /// Plays one pack: shows case [index] and moves on to the next when asked.
@@ -139,10 +138,11 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
       !(session.complete && session.solved) &&
       (!session.empty || (step ?? 1) > 0);
 
-  late final CaseSession session = CaseSession(
+  late final CaseSession session = CaseSession.told(
     lesson == null
         ? parseCase(widget.pack[widget.index])
         : lessonCase(lesson!, Progress.mode.value),
+    widget.book?.mode ?? Progress.mode.value,
   );
 
   /// Keeps the board of a case left half done, which comes back with no

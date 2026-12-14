@@ -245,9 +245,15 @@ cat or Christmas sentence of any language says man, woman or person is
 ## Not built, and open for the owner
 
 - **The copy above** is a draft (CLAUDE.md: player-facing copy is proposed, not decided).
-- **Cat names.** In cat mode the suspects are still Anna, Ben... Cat names (Mochi,
-  Biscuit...) need a second name list in the generator or a name map in the wording. The
-  cats themselves are drawn since 2026-11-26.
+- (Done 2026-12-14, owner, input/21.jpeg: "cats get common cat names in each language".) A
+  case told in Cats mode lays a cat's name on each suspect by letter and sex, as the heads are
+  chosen (`catCast`, lib/engine/cat_names.dart; the packs keep Anna, Ben... in their text, so
+  none changed), each name starting with its letter and, where one fits, telling the head's
+  look (Amber the ginger tabby, Inky the tuxedo, Luna the grey long-hair, Biscuit the calico,
+  Casper the cream, Kipper the red and white). Every language says them in its own names
+  (`<lang>_cat_names.dart`, popular cat names of each country looked up online; agent drafts
+  for the owner, player copy). No breed name was needed. The printed books still show the
+  people's names (to follow with the books after bravo).
 - (Done 2026-12-01: statements no longer say "person" words with the cats or at
   Christmas; section "Who is counted, in each story".)
 - **A third mode, "missing item"**: taken up on 2026-11-26 as finds inside each mode, not as

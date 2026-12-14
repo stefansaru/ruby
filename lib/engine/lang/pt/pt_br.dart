@@ -84,6 +84,7 @@ import '../../model.dart';
 import '../base.dart';
 import '../language.dart';
 import 'pt_book.dart';
+import 'pt_br_cat_names.dart';
 import 'pt_glossary.dart';
 import 'pt_names.dart';
 import 'pt_statements.dart';
@@ -106,6 +107,9 @@ class WordingPtBr extends WordingBase
   Language get language => Language.ptBr;
 
   @override
+  Map<String, String> get catNames => ptBrCatNames;
+
+  @override
   bool get ready => true;
 
   /// Santa and Mrs Claus by Brazil's own names (owner, 2026-12-03: "Local
@@ -117,6 +121,6 @@ class WordingPtBr extends WordingBase
   String personName(Person person) => switch (person.name) {
     'Santa' => 'Papai Noel',
     'Mrs Claus' => 'Mamãe Noel',
-    _ => person.name,
+    _ => catSaid(person.name),
   };
 }

@@ -117,7 +117,13 @@ const Set<String> flatKinds = <String>{
   'snow pile',
 };
 
-/// What has a flame that flickers (a palette swap of its own pixels).
+/// What has a flame or a light that flickers (a palette swap of its own
+/// pixels, or its light's glow: `lightFrames`), and whose light on the
+/// floor flickers with it. Every light kind ([lightKinds]) since 2026-12-14
+/// (owner, input/18.jpeg: "every lamp flickers"; the black lantern at R2C1
+/// and R4C4 did not: it had four flame pixels, and the street lamps, the
+/// floor and reading lamps and the fir tree were not in the list). A test
+/// holds every light kind here.
 const Set<String> fireKinds = <String>{
   'fireplace',
   'campfire',
@@ -125,6 +131,10 @@ const Set<String> fireKinds = <String>{
   'lantern',
   'stove',
   'bread oven',
+  'street lamp',
+  'floor lamp',
+  'reading lamp',
+  'fir tree',
 };
 
 /// What plays its moving water in frames (docs/ArtStyle.md 11): drawn

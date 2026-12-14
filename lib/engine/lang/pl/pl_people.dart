@@ -21,6 +21,7 @@
 library;
 
 import '../../model.dart';
+import 'pl_cat_names.dart';
 import 'pl_grammar.dart';
 
 /// genitive, dative, accusative, instrumental, locative.
@@ -106,6 +107,55 @@ const Map<String, List<String>> plNames = <String, List<String>>{
   // too short and too foreign to take an ending): not declined.
 
   // ---- the Christmas cast ----
+  // ---- the cats' names (plCatNames; owner, 2026-12-14) ----
+  'Amelka|f': <String>['Amelki', 'Amelce', 'Amelkę', 'Amelką', 'Amelce'],
+  'Bianka|f': <String>['Bianki', 'Biance', 'Biankę', 'Bianką', 'Biance'],
+  'Czarnulka|f': <String>[
+    'Czarnulki',
+    'Czarnulce',
+    'Czarnulkę',
+    'Czarnulką',
+    'Czarnulce',
+  ],
+  'Dora|f': <String>['Dory', 'Dorze', 'Dorę', 'Dorą', 'Dorze'],
+  'Elza|f': <String>['Elzy', 'Elzie', 'Elzę', 'Elzą', 'Elzie'],
+  'Fiona|f': <String>['Fiony', 'Fionie', 'Fionę', 'Fioną', 'Fionie'],
+  'Gaja|f': <String>['Gai', 'Gai', 'Gaję', 'Gają', 'Gai'],
+  'Hania|f': <String>['Hani', 'Hani', 'Hanię', 'Hanią', 'Hani'],
+  'Inka|f': <String>['Inki', 'Ince', 'Inkę', 'Inką', 'Ince'],
+  'Julka|f': <String>['Julki', 'Julce', 'Julkę', 'Julką', 'Julce'],
+  'Kicia|f': <String>['Kici', 'Kici', 'Kicię', 'Kicią', 'Kici'],
+  'Luna|f': <String>['Luny', 'Lunie', 'Lunę', 'Luną', 'Lunie'],
+  'Antek|m': <String>['Antka', 'Antkowi', 'Antka', 'Antkiem', 'Antku'],
+  'Bonifacy|m': <String>[
+    'Bonifacego',
+    'Bonifacemu',
+    'Bonifacego',
+    'Bonifacym',
+    'Bonifacym',
+  ],
+  'Cezar|m': <String>['Cezara', 'Cezarowi', 'Cezara', 'Cezarem', 'Cezarze'],
+  'Dyzio|m': <String>['Dyzia', 'Dyziowi', 'Dyzia', 'Dyziem', 'Dyziu'],
+  'Eryk|m': <String>['Eryka', 'Erykowi', 'Eryka', 'Erykiem', 'Eryku'],
+  'Filemon|m': <String>[
+    'Filemona',
+    'Filemonowi',
+    'Filemona',
+    'Filemonem',
+    'Filemonie',
+  ],
+  'Gacek|m': <String>['Gacka', 'Gackowi', 'Gacka', 'Gackiem', 'Gacku'],
+  'Hektor|m': <String>[
+    'Hektora',
+    'Hektorowi',
+    'Hektora',
+    'Hektorem',
+    'Hektorze',
+  ],
+  'Igor|m': <String>['Igora', 'Igorowi', 'Igora', 'Igorem', 'Igorze'],
+  'Jasiek|m': <String>['Jaśka', 'Jaśkowi', 'Jaśka', 'Jaśkiem', 'Jaśku'],
+  'Kajtek|m': <String>['Kajtka', 'Kajtkowi', 'Kajtka', 'Kajtkiem', 'Kajtku'],
+  'Leon|m': <String>['Leona', 'Leonowi', 'Leona', 'Leonem', 'Leonie'],
   // Santa and Mrs Claus: see [plLocalNames].
   'Tinsel': <String>['Tinsela', 'Tinselowi', 'Tinsela', 'Tinselem', 'Tinselu'],
   'Frosty': <String>[
@@ -169,7 +219,9 @@ String declineName(String name, bool male, Case kase) {
 String personIn(Person person, Case kase) {
   final local = plLocalNames[person.name];
   if (local != null) return local[kase.index];
-  return declineName(person.name, person.gender == Gender.male, kase);
+  // A cat's name is said in Polish (plCatNames), then declined.
+  final name = plCatNames[person.name] ?? person.name;
+  return declineName(name, person.gender == Gender.male, kase);
 }
 
 /// The agreement a person's verbs take: "był" or "była".

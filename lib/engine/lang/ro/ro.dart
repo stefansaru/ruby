@@ -63,6 +63,7 @@ library;
 import '../base.dart';
 import '../language.dart';
 import 'ro_book.dart';
+import 'ro_cat_names.dart';
 import 'ro_glossary.dart';
 import 'ro_names.dart';
 import 'ro_statements.dart';
@@ -83,6 +84,9 @@ class WordingRo extends WordingBase
 
   @override
   Language get language => Language.ro;
+
+  @override
+  Map<String, String> get catNames => roCatNames;
 
   @override
   bool get ready => true;

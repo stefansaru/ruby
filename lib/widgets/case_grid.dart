@@ -10,6 +10,7 @@ import '../engine/model.dart';
 import '../engine/session.dart';
 import '../engine/wording.dart' show Mode, NameKind, Wording, findOf, words;
 import '../theme/faces.dart';
+import '../theme/mode_look.dart' show ModeLook;
 import '../theme/palette.dart';
 import 'area_tabs.dart';
 import 'art.dart';
@@ -689,7 +690,7 @@ class _GridPainter extends CustomPainter {
     for (final s in _open) {
       path.addRect(_rectAt(s));
     }
-    return path;
+    return _borders?.behindWalls(path) ?? path; // behind walls, 2026-12-14
   }();
   late final LifePlan _lifePlan = LifePlan.of(
     session.c,
@@ -1026,6 +1027,7 @@ class _GridPainter extends CustomPainter {
           art,
           _ground,
           hidden: _seatWindows,
+          page: ModeLook.named(mode.name).ground,
         )
       : null;
 
@@ -1156,8 +1158,6 @@ class _GridPainter extends CustomPainter {
     // The decor hills on the floor of a hills area, before the objects and
     // the people (docs/ArtStyle.md 22).
     if (art != null) paintDecorHills(canvas, _hills, g, art!);
-    // The Piste's edge poles, under every object (GEN-103).
-    paintPistePoles(canvas, c, gridIndex, g);
     // The weather on the floors in the open, the ice's glint, and the
     // reflections on ice and water (docs/ArtStyle.md 11), under the lines.
     // A station's rails, its platforms' edges, its buffer stops and its cars'

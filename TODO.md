@@ -2859,3 +2859,22 @@ in docs/History.md). Every item named here says what is left.
     festivă", "Prova"/"Punte"): more floor styles, adjacent areas never share one.
   - 24: apartment buildings get interior staircases (the red-carpet grand stair kept in the
     sprites, not used there); its size (squares) must read clearly.
+  - [x] **Done 2026-12-14 (worktree agent, bravo final 4):** 18 the snowy path (platforms) and 19
+    the snowy forest (woods, island) redrawn calm by PixelLab, the busiest other floors (straw,
+    meadow, metal, rock, forest) at half their contrast, cobbles redrawn (`calm_floors.py`; every
+    floor over 115, seamless; ArtPipeline L36); a window in a room's front wall shows the room's
+    floor; every light kind flickers (the black lantern had four flame pixels and the street,
+    floor and reading lamps none: their light is tinted in three frames, `lightFrames`); a
+    room's wall on one line keeps one level (the Station Cafe's door with its wall). 19 the
+    Piste's poles removed. 20 rain and snow fall behind the walls (`wallBands`); an edge window
+    opens on the mode's page colour; "Island": a proposal for the owner below. 21 cats named by
+    letter and sex in every language (`catCast`, `<lang>_cat_names.dart`; no pack change; the
+    books still show people's names). 22, 23, 25 floor styles: wood, carpet, tile, stone, metal,
+    deck, Christmas carpet and straw have two or three drawings, touching areas never share one
+    (`floorStyles`, `floor_styles_test`). 24 the Stairwell's plain staircase
+    (`wide/steps_apartment_*`), the red-carpet stair kept unused. Pictures output/scratch/more93/;
+    APK output/apk/bravo_final_4.apk. PixelLab 48 generations. docs/Borders.md 16, docs/Art.md 22.
+  - **For the owner (20):** the frozen lake's "Island" is placed anywhere by the layout, so it
+    touches the board's edge and the huts and is seldom ringed by ice: "Pine Point" (a point is
+    land running into a lake, joined to the shore; its pines, rocks and logs fit) is proposed;
+    not renamed (not a data mistake: a name to choose).

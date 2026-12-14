@@ -18,6 +18,7 @@ import 'art.dart';
 import 'board_life.dart';
 import 'case_grid.dart' show GridGeometry;
 import 'floor_paint.dart';
+import 'floor_styles.dart';
 import 'ski_lift_paint.dart' show pisteFloor;
 
 /// Whether the water is drawn from its frames (`floors/water_f1`...) where
@@ -46,6 +47,10 @@ class BoardGround {
   late final List<String?> floors = <String?>[
     for (final a in c.areas) floorOf(a.name, c.setting),
   ];
+
+  /// Each area's floor style: two areas side by side on one floor are
+  /// drawn with two drawings of it (`floorStyles`, owner 2026-12-14).
+  late final List<int> styles = floorStyles(c);
 
   /// The floors painted by code, one picture per case.
   late final PaintedFloors? painted = art == null
@@ -326,7 +331,7 @@ class BoardGround {
     final rect = g.rectOf(x.row, x.col);
     final art = this.art;
     if (art != null && codePaints(floors[x.area], c.setting)) return;
-    final floor = art?.floor(c.areas[x.area].name, c.setting);
+    final floor = art?.floor(c.areas[x.area].name, c.setting, styles[x.area]);
     if (art == null || floor == null) {
       canvas.drawRect(rect, Paint()..color = areaColor(x.area));
       return;

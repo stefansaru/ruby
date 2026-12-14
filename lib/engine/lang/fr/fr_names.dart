@@ -1199,7 +1199,7 @@ mixin FrCommon on WordingBase {
       final found = frLost[key];
       if (found != null) return frTypo(capital(found.noun.word));
     }
-    return frCast[person.name] ?? person.name;
+    return frCast[person.name] ?? catSaid(person.name);
   }
 }
 

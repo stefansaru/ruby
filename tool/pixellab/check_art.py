@@ -151,7 +151,7 @@ def entry_id(stem):
 
 
 # folders whose drawings are not board objects (sprites/pixellab/<folder>/)
-FOLDER_GROUPS = {'tiles': 'floor', 'banners': 'banner', 'screens': 'screen',
+FOLDER_GROUPS = {'tiles': 'floor', 'floors': 'floor', 'banners': 'banner', 'screens': 'screen',
                  'surroundings': 'screen', 'borders': 'wall', 'critters': 'critter'}
 
 

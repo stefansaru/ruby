@@ -5,6 +5,7 @@
 library;
 
 import 'atoms.dart';
+import 'cat_names.dart' show toldAs;
 import 'clue.dart';
 import 'logic_solver.dart';
 import 'model.dart';
@@ -109,6 +110,11 @@ class CaseSession {
     }
     c.checkPlacement(answer);
   }
+
+  /// A session of [c] as it is told in [mode]: in Cats mode with the cats'
+  /// names (`toldAs`, cat_names.dart; owner, 2026-12-14).
+  factory CaseSession.told(CaseDef c, Mode mode) =>
+      CaseSession(toldAs(c, mode));
 
   final CaseDef c;
 

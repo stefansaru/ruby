@@ -3904,3 +3904,23 @@ drawn in its wall as main ruled, B-12 B; packs made again).
   flower bed (frames with their stills); fence and reeds left. Top spots and perches remade.
   `ell_footprint_art_test` measures the same edges within six art pixels. Sheets of every L kind
   in the four corners before and after: output/scratch/more92/.
+
+## The owner's findings 18 to 25 (2026-12-14, worktree agent, bravo final 4, more93)
+
+- Floors calm (18, 19): the snowy path and the snowy forest redrawn by PixelLab (`create_tiles_pro`,
+  "calm, very low contrast"), dimmed under the snow, the forest a pale pine green; cobbles redrawn;
+  straw, meadow, metal, rock, forest at half their contrast (`tool/pixellab/calm_floors.py`, the old
+  ones kept as `sprites/pixellab/tiles/r11/was_*.png`); check_art.py reads `assets/art/floors` as
+  floors. ArtPipeline L36.
+- Floor styles (22, 23, 25): `floors/wood_2` (ash), `wood_3` (herringbone), `carpet_2`/`_3`, `tile_2`,
+  `stone_2`, `metal_2`, `deck_2`, `festive_carpet_2`, `straw_2`; `floorStyles` gives touching areas of
+  one floor different drawings; `floor_styles_test` over every pack case.
+- Every lamp flickers (18): every light kind is a fire kind; `glowFrames`/`lightFrames` for a
+  drawing with little or no flame; `lamp_flicker_test`.
+- Walls (18, 20): one level along a room's wall line (`_insideLines`); a front window shows the
+  room's floor; weather clipped off the walls' bands (`wallBands`, `behindWalls`); edge windows the
+  mode's page colour (`BorderPainter.page`); `findings_18_20_test`. The Piste's poles removed (19).
+- Cats' names (21): `catCast`, `CaseSession.told`, one table per language; `cat_names_test`.
+- Apartment stairs (24): `wide/steps_apartment_h1/_h2/_v1/_v2`, the Stairwell's area style.
+- PixelLab: 48 generations (two tile sheets, three pro flash objects). APK
+  output/apk/bravo_final_4.apk.

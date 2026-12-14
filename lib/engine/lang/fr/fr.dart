@@ -83,6 +83,7 @@ library;
 import '../base.dart';
 import '../language.dart';
 import 'fr_book.dart';
+import 'fr_cat_names.dart';
 import 'fr_glossary.dart';
 import 'fr_names.dart';
 import 'fr_statements.dart';
@@ -103,6 +104,9 @@ class WordingFr extends WordingBase
 
   @override
   Language get language => Language.fr;
+
+  @override
+  Map<String, String> get catNames => frCatNames;
 
   @override
   bool get ready => true;
