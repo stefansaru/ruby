@@ -3895,3 +3895,12 @@ drawn in its wall as main ruled, B-12 B; packs made again).
   so its squares are not **beside** it.", `besideOtherAreas`); the 'beside' card says "in the
   same area; across an area's border it does not count". Every language (agent drafts outside
   English). No case changes; the books' text follows from the engine.
+- L corners cover their squares (owner, 2026-12-14 00:22, input/kitchen_L_offset.png: the
+  kitchen corner counter on rows 3-4 drawn half a square low, its top row free-looking): 60 L
+  drawings remapped by `tool/pixellab/fill_ell_footprints.py`, piecewise on each axis (nearest
+  neighbour): outer edges to three art pixels of the squares' sides, the inner edges of leg and
+  arm onto the line between the squares, what shows above the top (a tap) kept as a small rise.
+  Kitchen corner counter, corner sofa, corner bench, corner desk, corner cafe counter, hedge and
+  flower bed (frames with their stills); fence and reeds left. Top spots and perches remade.
+  `ell_footprint_art_test` measures the same edges within six art pixels. Sheets of every L kind
+  in the four corners before and after: output/scratch/more92/.

@@ -387,22 +387,22 @@
   ],
   "wide/corner_cafe_counter_ne1_blank": [
    [
-    40,
-    97
+    34,
+    90
    ],
    [
-    28,
-    97
+    20,
+    90
    ],
    [
-    52,
-    97
+    49,
+    90
    ]
   ],
   "wide/corner_cafe_counter_ne2_blank": [
    [
-    46,
-    88
+    30,
+    78
    ]
   ],
   "wide/corner_cafe_counter_nw1_blank": [
@@ -420,21 +420,17 @@
   "wide/corner_cafe_counter_se1_blank": [
    [
     64,
-    66
+    52
    ]
   ],
   "wide/corner_cafe_counter_se2_blank": [
    [
-    40,
-    57
+    29,
+    43
    ],
    [
-    28,
-    57
-   ],
-   [
-    52,
-    57
+    29,
+    22
    ]
   ],
   "wide/corner_cafe_counter_sw1_blank": [
@@ -451,26 +447,14 @@
   ],
   "wide/corner_desk_ne1_blank": [
    [
-    50,
-    87
-   ],
-   [
-    50,
-    74
+    44,
+    88
    ]
   ],
   "wide/corner_desk_ne2_blank": [
    [
-    40,
-    93
-   ],
-   [
-    27,
-    93
-   ],
-   [
-    52,
-    93
+    34,
+    81
    ]
   ],
   "wide/corner_desk_nw1_blank": [
@@ -487,26 +471,30 @@
   ],
   "wide/corner_desk_se1_blank": [
    [
-    40,
-    56
+    34,
+    52
    ],
    [
-    27,
-    56
+    19,
+    52
    ],
    [
-    52,
-    56
+    49,
+    52
    ]
   ],
   "wide/corner_desk_se2_blank": [
    [
-    44,
-    50
+    34,
+    16
    ],
    [
-    44,
-    35
+    19,
+    16
+   ],
+   [
+    49,
+    16
    ]
   ],
   "wide/corner_desk_sw1_blank": [
@@ -523,66 +511,62 @@
   ],
   "wide/kitchen_corner_counter_ne1_blank": [
    [
-    36,
-    70
+    29,
+    85
    ]
   ],
   "wide/kitchen_corner_counter_ne2_blank": [
    [
-    36,
-    70
+    48,
+    71
    ]
   ],
   "wide/kitchen_corner_counter_nw1_blank": [
    [
-    92,
-    70
+    88,
+    85
    ]
   ],
   "wide/kitchen_corner_counter_nw2_blank": [
    [
-    92,
-    70
+    80,
+    71
    ]
   ],
   "wide/kitchen_corner_counter_se1_blank": [
    [
-    36,
-    59
+    35,
+    41
    ],
    [
-    23,
-    59
-   ],
-   [
-    50,
-    55
+    35,
+    21
    ]
   ],
   "wide/kitchen_corner_counter_se2_blank": [
    [
-    36,
-    59
+    33,
+    41
    ],
    [
-    23,
-    59
-   ],
-   [
-    50,
-    57
+    33,
+    21
    ]
   ],
   "wide/kitchen_corner_counter_sw1_blank": [
    [
-    92,
-    41
+    104,
+    15
    ]
   ],
   "wide/kitchen_corner_counter_sw2_blank": [
    [
-    105,
-    58
+    94,
+    43
+   ],
+   [
+    94,
+    22
    ]
   ],
   "wide/kitchen_worktop_h1_blank": [
