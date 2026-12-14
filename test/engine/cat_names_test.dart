@@ -58,6 +58,25 @@ void main() {
     }
   });
 
+  test('the Romanian cats drop the names the owner rejected (2026-12-14)', () {
+    const rejected = <String>{
+      'Bianca', 'Ema', 'Ionuț', 'Iris', 'Jasmina', 'Jimmy', //
+    };
+    final ro = wordings[Language.ro]!;
+    final said = <String>{
+      for (final english in catNames)
+        ro.personName(
+          Person(
+            id: english[0],
+            name: english,
+            gender: catWomen.contains(english) ? Gender.female : Gender.male,
+          ),
+        ),
+    };
+    expect(said.intersection(rejected), isEmpty);
+    expect(said, containsAll(<String>['Alună', 'Bomboană', 'Isteț', 'Leuț']));
+  });
+
   test('every language names every cat, from its letter, all different', () {
     for (final MapEntry(key: language, value: w) in wordings.entries) {
       final said = <String>{};

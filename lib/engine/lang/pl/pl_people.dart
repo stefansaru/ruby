@@ -107,9 +107,16 @@ const Map<String, List<String>> plNames = <String, List<String>>{
   // too short and too foreign to take an ending): not declined.
 
   // ---- the Christmas cast ----
-  // ---- the cats' names (plCatNames; owner, 2026-12-14) ----
-  'Amelka|f': <String>['Amelki', 'Amelce', 'Amelkę', 'Amelką', 'Amelce'],
-  'Bianka|f': <String>['Bianki', 'Biance', 'Biankę', 'Bianką', 'Biance'],
+  // ---- the cats' names (plCatNames; owner, 2026-12-14; the ChatGPT review
+  // of 2026-12-14 gave the forms of the new ones) ----
+  'Aksamitka|f': <String>[
+    'Aksamitki',
+    'Aksamitce',
+    'Aksamitkę',
+    'Aksamitką',
+    'Aksamitce',
+  ],
+  'Bułka|f': <String>['Bułki', 'Bułce', 'Bułkę', 'Bułką', 'Bułce'],
   'Czarnulka|f': <String>[
     'Czarnulki',
     'Czarnulce',
@@ -117,26 +124,38 @@ const Map<String, List<String>> plNames = <String, List<String>>{
     'Czarnulką',
     'Czarnulce',
   ],
-  'Dora|f': <String>['Dory', 'Dorze', 'Dorę', 'Dorą', 'Dorze'],
-  'Elza|f': <String>['Elzy', 'Elzie', 'Elzę', 'Elzą', 'Elzie'],
-  'Fiona|f': <String>['Fiony', 'Fionie', 'Fionę', 'Fioną', 'Fionie'],
-  'Gaja|f': <String>['Gai', 'Gai', 'Gaję', 'Gają', 'Gai'],
-  'Hania|f': <String>['Hani', 'Hani', 'Hanię', 'Hanią', 'Hani'],
+  'Drobinka|f': <String>[
+    'Drobinki',
+    'Drobince',
+    'Drobinkę',
+    'Drobinką',
+    'Drobince',
+  ],
+  'Eklerka|f': <String>['Eklerki', 'Eklerce', 'Eklerkę', 'Eklerką', 'Eklerce'],
+  'Figa|f': <String>['Figi', 'Fidze', 'Figę', 'Figą', 'Fidze'],
+  'Gwiazdka|f': <String>[
+    'Gwiazdki',
+    'Gwiazdce',
+    'Gwiazdkę',
+    'Gwiazdką',
+    'Gwiazdce',
+  ],
+  'Herbatka|f': <String>[
+    'Herbatki',
+    'Herbatce',
+    'Herbatkę',
+    'Herbatką',
+    'Herbatce',
+  ],
   'Inka|f': <String>['Inki', 'Ince', 'Inkę', 'Inką', 'Ince'],
-  'Julka|f': <String>['Julki', 'Julce', 'Julkę', 'Julką', 'Julce'],
+  'Jagódka|f': <String>['Jagódki', 'Jagódce', 'Jagódkę', 'Jagódką', 'Jagódce'],
   'Kicia|f': <String>['Kici', 'Kici', 'Kicię', 'Kicią', 'Kici'],
   'Luna|f': <String>['Luny', 'Lunie', 'Lunę', 'Luną', 'Lunie'],
-  'Antek|m': <String>['Antka', 'Antkowi', 'Antka', 'Antkiem', 'Antku'],
-  'Bonifacy|m': <String>[
-    'Bonifacego',
-    'Bonifacemu',
-    'Bonifacego',
-    'Bonifacym',
-    'Bonifacym',
-  ],
+  'Apsik|m': <String>['Apsika', 'Apsikowi', 'Apsika', 'Apsikiem', 'Apsiku'],
+  'Bąbel|m': <String>['Bąbla', 'Bąblowi', 'Bąbla', 'Bąblem', 'Bąblu'],
   'Cezar|m': <String>['Cezara', 'Cezarowi', 'Cezara', 'Cezarem', 'Cezarze'],
-  'Dyzio|m': <String>['Dyzia', 'Dyziowi', 'Dyzia', 'Dyziem', 'Dyziu'],
-  'Eryk|m': <String>['Eryka', 'Erykowi', 'Eryka', 'Erykiem', 'Eryku'],
+  'Drops|m': <String>['Dropsa', 'Dropsowi', 'Dropsa', 'Dropsem', 'Dropsie'],
+  'Elf|m': <String>['Elfa', 'Elfowi', 'Elfa', 'Elfem', 'Elfie'],
   'Filemon|m': <String>[
     'Filemona',
     'Filemonowi',
@@ -152,10 +171,16 @@ const Map<String, List<String>> plNames = <String, List<String>>{
     'Hektorem',
     'Hektorze',
   ],
-  'Igor|m': <String>['Igora', 'Igorowi', 'Igora', 'Igorem', 'Igorze'],
-  'Jasiek|m': <String>['Jaśka', 'Jaśkowi', 'Jaśka', 'Jaśkiem', 'Jaśku'],
-  'Kajtek|m': <String>['Kajtka', 'Kajtkowi', 'Kajtka', 'Kajtkiem', 'Kajtku'],
-  'Leon|m': <String>['Leona', 'Leonowi', 'Leona', 'Leonem', 'Leonie'],
+  'Imbir|m': <String>['Imbira', 'Imbirowi', 'Imbira', 'Imbirem', 'Imbirze'],
+  'Jeżyk|m': <String>['Jeżyka', 'Jeżykowi', 'Jeżyka', 'Jeżykiem', 'Jeżyku'],
+  'Karmel|m': <String>[
+    'Karmela',
+    'Karmelowi',
+    'Karmela',
+    'Karmelem',
+    'Karmelu',
+  ],
+  'Lukier|m': <String>['Lukra', 'Lukrowi', 'Lukra', 'Lukrem', 'Lukrze'],
   // Santa and Mrs Claus: see [plLocalNames].
   'Tinsel': <String>['Tinsela', 'Tinselowi', 'Tinsela', 'Tinselem', 'Tinselu'],
   'Frosty': <String>[

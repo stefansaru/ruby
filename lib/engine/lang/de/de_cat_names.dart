@@ -1,32 +1,33 @@
 /// The cats' names in German, by their English (UK) name (owner, 2026-12-14,
-/// input/21.jpeg: common cat names of each language, looked up online;
-/// lib/engine/cat_names.dart). Each starts with its cat's letter. An agent
-/// draft that no native speaker has read.
+/// input/21.jpeg; lib/engine/cat_names.dart). Each starts with its cat's
+/// letter. Reviewed with ChatGPT on 2026-12-14 at the owner's request
+/// (typical, gentle pet-cat names of the language, not people's names;
+/// docs/features/Translation.md, "Cat names"). No native speaker has read it.
 library;
 
 const Map<String, String> deCatNames = <String, String>{
-  'Amber': 'Ayla',
+  'Amber': 'Amber',
   'Bella': 'Bella',
   'Coco': 'Coco',
   'Daisy': 'Daisy',
-  'Ellie': 'Emma',
-  'Freya': 'Frieda',
-  'Gracie': 'Greta',
-  'Honey': 'Hanni',
-  'Inky': 'Ida',
-  'Josie': 'Juno',
+  'Ebony': 'Engelchen',
+  'Fluffy': 'Fee',
+  'Goldie': 'Goldie',
+  'Honey': 'Honey',
+  'Inky': 'Ivy',
+  'Jewel': 'Juno',
   'Kitty': 'Kitty',
   'Luna': 'Luna',
-  'Alfie': 'Apollo',
+  'Acorn': 'Apollo',
   'Biscuit': 'Balu',
   'Casper': 'Charly',
-  'Dexter': 'Diego',
-  'Ernie': 'Emil',
-  'Freddie': 'Fritz',
-  'George': 'Gizmo',
-  'Harvey': 'Hugo',
-  'Iggy': 'Igor',
-  'Jasper': 'Jimmy',
-  'Kipper': 'Kasimir',
+  'Dusty': 'Dino',
+  'Echo': 'Erdnuss',
+  'Fudge': 'Fips',
+  'Gizmo': 'Gizmo',
+  'Humbug': 'Happy',
+  'Iggy': 'Indy',
+  'Jasper': 'Jolly',
+  'Kipper': 'Keks',
   'Loki': 'Leo',
 };

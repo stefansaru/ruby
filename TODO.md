@@ -2884,3 +2884,8 @@ in docs/History.md). Every item named here says what is left.
     ", in its area" after "the" in every language (GEN-106); the Romanian cat names in
     output/scratch/ro_cat_names.txt for the native check; APK output/apk/bravo_rc.apk.
 - Owner 2026-12-14: Romanian cat names Bianca, Ema, Ionuț, Iris, Jasmina, Jimmy to change (too human / unfit); every language's cat names reviewed with ChatGPT (typical, gentle pet-cat names in that language, the right letter and sex, not people's names).
+  - [x] **Done 2026-12-14 (worktree agent, bravo rc2):** every language's cat names reviewed
+    with ChatGPT in two rounds (docs/features/Translation.md, "Cat names"); the Romanian six
+    replaced (and ten more), the English (UK) keys too (Ellie, Freya, Gracie, Josie, Alfie,
+    Dexter, Ernie, Freddie, George, Harvey went); no pack or book change; the ten lists in
+    output/scratch/cat_names_all.txt; APK output/apk/bravo_rc2.apk. Left: the owner's look.

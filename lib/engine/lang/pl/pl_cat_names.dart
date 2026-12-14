@@ -1,32 +1,33 @@
 /// The cats' names in Polish, by their English (UK) name (owner, 2026-12-14,
-/// input/21.jpeg: common cat names of each language, looked up online;
-/// lib/engine/cat_names.dart). Each starts with its cat's letter. An agent
-/// draft that no native speaker has read.
+/// input/21.jpeg; lib/engine/cat_names.dart). Each starts with its cat's
+/// letter. Reviewed with ChatGPT on 2026-12-14 at the owner's request
+/// (typical, gentle pet-cat names of the language, not people's names;
+/// docs/features/Translation.md, "Cat names"). No native speaker has read it.
 library;
 
 const Map<String, String> plCatNames = <String, String>{
-  'Amber': 'Amelka',
-  'Bella': 'Bianka',
+  'Amber': 'Aksamitka',
+  'Bella': 'Bułka',
   'Coco': 'Czarnulka',
-  'Daisy': 'Dora',
-  'Ellie': 'Elza',
-  'Freya': 'Fiona',
-  'Gracie': 'Gaja',
-  'Honey': 'Hania',
+  'Daisy': 'Drobinka',
+  'Ebony': 'Eklerka',
+  'Fluffy': 'Figa',
+  'Goldie': 'Gwiazdka',
+  'Honey': 'Herbatka',
   'Inky': 'Inka',
-  'Josie': 'Julka',
+  'Jewel': 'Jagódka',
   'Kitty': 'Kicia',
   'Luna': 'Luna',
-  'Alfie': 'Antek',
-  'Biscuit': 'Bonifacy',
+  'Acorn': 'Apsik',
+  'Biscuit': 'Bąbel',
   'Casper': 'Cezar',
-  'Dexter': 'Dyzio',
-  'Ernie': 'Eryk',
-  'Freddie': 'Filemon',
-  'George': 'Gacek',
-  'Harvey': 'Hektor',
-  'Iggy': 'Igor',
-  'Jasper': 'Jasiek',
-  'Kipper': 'Kajtek',
-  'Loki': 'Leon',
+  'Dusty': 'Drops',
+  'Echo': 'Elf',
+  'Fudge': 'Filemon',
+  'Gizmo': 'Gacek',
+  'Humbug': 'Hektor',
+  'Iggy': 'Imbir',
+  'Jasper': 'Jeżyk',
+  'Kipper': 'Karmel',
+  'Loki': 'Lukier',
 };

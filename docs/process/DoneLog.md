@@ -3938,3 +3938,15 @@ drawn in its wall as main ruled, B-12 B; packs made again).
   needed (agent drafts). `beside_area_test`, `definite_article_test`.
 - The Romanian cats' names listed for a native check: output/scratch/ro_cat_names.txt.
 - Release APK output/apk/bravo_rc.apk.
+
+## Cat names reviewed with ChatGPT; bravo rc2 (2026-12-14, worktree agent)
+
+- The owner rejected the Romanian Bianca, Ema, Ionuț, Iris, Jasmina and Jimmy and asked for all
+  the languages' cat names to be reviewed with ChatGPT (typical, gentle pet-cat names, the right
+  letter and sex, not people's names). Two rounds per language; the agent decided where they
+  differed (trademarks out: Felix, Hobbes, Elmo, Binx, Figaro in English, Hobbit). Every
+  `<lang>_cat_names.dart` rewritten, the English (UK) keys in `lib/engine/cat_names.dart`
+  changed (the looks' names Amber, Inky, Luna, Biscuit, Casper, Kipper kept), the Polish forms
+  in `pl_people.dart`. Record: docs/features/Translation.md, "Cat names"; lists:
+  output/scratch/cat_names_all.txt. No pack or book changed.
+- Release APK output/apk/bravo_rc2.apk.

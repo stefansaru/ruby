@@ -14,8 +14,11 @@
 /// These are the English (UK) names and the keys of every language's
 /// table (`WordingBase.catNames`), which says each in its own words. The
 /// lists: popular cat names of each country looked up on 2026-12-14
-/// (docs/features/Modes.md); agent drafts for the owner's look. A test keeps them apart from every person's name of the
-/// three modes.
+/// (docs/features/Modes.md); reviewed with ChatGPT on 2026-12-14 at the
+/// owner's request (typical, gentle pet-cat names, not people's names:
+/// Ellie, Freya, Gracie, Josie, Alfie, Dexter, Ernie, Freddie, George and
+/// Harvey went; docs/features/Translation.md, "Cat names"). A test keeps
+/// them apart from every person's name of the three modes.
 library;
 
 import 'model.dart';
@@ -23,14 +26,14 @@ import 'story.dart' show Mode;
 
 /// The English cats' names of the women's letters A to L.
 const List<String> catWomen = <String>[
-  'Amber', 'Bella', 'Coco', 'Daisy', 'Ellie', 'Freya', //
-  'Gracie', 'Honey', 'Inky', 'Josie', 'Kitty', 'Luna',
+  'Amber', 'Bella', 'Coco', 'Daisy', 'Ebony', 'Fluffy', //
+  'Goldie', 'Honey', 'Inky', 'Jewel', 'Kitty', 'Luna',
 ];
 
 /// The English cats' names of the men's letters A to L.
 const List<String> catMen = <String>[
-  'Alfie', 'Biscuit', 'Casper', 'Dexter', 'Ernie', 'Freddie', //
-  'George', 'Harvey', 'Iggy', 'Jasper', 'Kipper', 'Loki',
+  'Acorn', 'Biscuit', 'Casper', 'Dusty', 'Echo', 'Fudge', //
+  'Gizmo', 'Humbug', 'Iggy', 'Jasper', 'Kipper', 'Loki',
 ];
 
 /// Every cat's name, the women's then the men's.

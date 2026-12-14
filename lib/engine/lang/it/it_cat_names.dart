@@ -1,32 +1,33 @@
 /// The cats' names in Italian, by their English (UK) name (owner, 2026-12-14,
-/// input/21.jpeg: common cat names of each language, looked up online;
-/// lib/engine/cat_names.dart). Each starts with its cat's letter. An agent
-/// draft that no native speaker has read.
+/// input/21.jpeg; lib/engine/cat_names.dart). Each starts with its cat's
+/// letter. Reviewed with ChatGPT on 2026-12-14 at the owner's request
+/// (typical, gentle pet-cat names of the language, not people's names;
+/// docs/features/Translation.md, "Cat names"). No native speaker has read it.
 library;
 
 const Map<String, String> itCatNames = <String, String>{
   'Amber': 'Ambra',
-  'Bella': 'Bianca',
+  'Bella': 'Baffetta',
   'Coco': 'Cleo',
   'Daisy': 'Duchessa',
-  'Ellie': 'Elsa',
-  'Freya': 'Frida',
-  'Gracie': 'Gaia',
-  'Honey': 'Heidi',
-  'Inky': 'Iris',
-  'Josie': 'Jasmine',
-  'Kitty': 'Kira',
+  'Ebony': 'Edera',
+  'Fluffy': 'Fufi',
+  'Goldie': 'Goccia',
+  'Honey': 'Honey',
+  'Inky': 'Iside',
+  'Jewel': 'Jolly',
+  'Kitty': 'Kitty',
   'Luna': 'Luna',
-  'Alfie': 'Artù',
+  'Acorn': 'Artù',
   'Biscuit': 'Birillo',
   'Casper': 'Chicco',
-  'Dexter': 'Dante',
-  'Ernie': 'Ettore',
-  'Freddie': 'Figaro',
-  'George': 'Gigi',
-  'Harvey': 'Harry',
-  'Iggy': 'Ivo',
-  'Jasper': 'Jack',
+  'Dusty': 'Dado',
+  'Echo': 'Elfo',
+  'Fudge': 'Figaro',
+  'Gizmo': 'Grillo',
+  'Humbug': 'Happy',
+  'Iggy': 'Inchiostro',
+  'Jasper': 'Jazz',
   'Kipper': 'Kiko',
   'Loki': 'Leo',
 };

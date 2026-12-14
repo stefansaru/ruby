@@ -1811,3 +1811,35 @@ dropped from this sentence (it stays in the other sentences that name only the f
 "niciun alt personaj", "nicio altă persoană"); the area is "zona ei" for a female speaker, "zona
 sa" otherwise (the agent's reading of the owner's two examples). The "Își împărțea zona cu ..."
 of the table above is gone (`ro_statements.dart`, `Others`).
+
+## Cat names (2026-12-14, the ChatGPT review)
+
+**Why:** the owner, a Romanian speaker, rejected the Romanian Bianca, Ema, Ionuț, Iris, Jasmina
+and Jimmy (they read as people's names or do not suit a cat) and asked: "Please review all the
+names with chatgpt, in all the languages" (TODO.md, "Owner 2026-12-14"). The goal in the
+owner's words: typical, gentle pet-cat names of the language, the right letter and sex, not
+people's names. ChatGPT (`gpt-6.2-sol`) was given each list with those constraints (one female
+and one male per letter A to L, short, not rude, no near-duplicates, no cartoon trademarks, the
+looks of Amber, Inky, Luna, Biscuit and Kipper), then once more with the agent's doubts; the
+agent decided where the two rounds differed. Answers:
+`output/translation/ai/cat_names_<lang>.md` and `cat_names_<lang>_2.md`. The final lists of all
+ten: `output/scratch/cat_names_all.txt`; the tables: `lib/engine/cat_names.dart` (the English
+(UK) keys) and `lib/engine/lang/<lang>/<lang>_cat_names.dart`. No case, pack or book changed:
+the cases keep the people's names and a cat's name is laid on in Cats mode only. Two rounds of
+one model are not a native speaker.
+
+| Language | ChatGPT, round 1 | Round 2 (after the doubts) | The agent's decision |
+|---|---|---|---|
+| English (UK) | 16 changes: Ace, Buster, Cleo, Cosmo, Duke, Earl, Flint, Gus, Hercules, "Inky Rose", Ivor, King... | kept the looks' names (Amber, Inky, Luna, Biscuit, Casper, Kipper); Ellie, Freya, Gracie, Josie, Alfie, Dexter, Ernie, Freddie, George, Harvey went for Ebony, Fluffy, Goldie, Jewel, Acorn, Dusty, Echo, Felix, Gizmo, Hobbes | round 2, but Felix (the cartoon and the cat food) became Fudge and Hobbes (the comic) Humbug. Cleo and Gus were out: people's names of the game |
+| English (US) | 17 changes (Empress, Grizzly, Hoss, Jeeves, Lancelot...) | Apricot, Blossom, Cookie, Eclair, Fifi, Goldie, Honey, Inky; Dusty, Elmo, Figaro, Hobbes, Jet | round 2, but the trademarks went: Binx to Biscuit, Elmo to Echo, Figaro to Fudge, Hobbes to Hopper. Koda and Gizmo kept (ChatGPT: everyday pet names) |
+| German | 19 changes (Erbse, Eisbär, Gräfin, Hexe, Jackpot, Kürbis, Lord...) | Amber, Engelchen, Fee, Goldie, Honey, Ivy; Dino, Elmo, Fips, Hobbes, Indy, Jolly, Keks | round 2, but Elmo became Erdnuss and Hobbes Happy (trademarks) |
+| Spanish | 15 changes (Avellana, Bola, Gofre, Káiser, Limón, Kitty to Kira...) | Bolita, Fresa, Galleta, Isla, Joyita; Duende, Ébano, Gordito, Humo, Iglú, Kiwi, Lince; Kitty kept | round 2 as it is |
+| French | 15 changes (Idylle, Ketchup, Héros, Kika, Lune...) | Amande, Étoile, Ivoire, Jolie, Lune; Domino, Éclair, Galopin, Hibou, Indigo, Jazz, Kiwi; Kitty and Balou kept | round 2 as it is |
+| Italian | 18 changes (Arancia, Baffetta, Hera, Horus, Iside, Ketchup, Luppolo...) | kept Bianca and Iris; Edera, Fufi, Goccia, Honey, Jolly, Kitty; Dado, Elfo, Grillo, Happy, Inchiostro, Jazz | round 2, but Bianca became Baffetta and Iris Iside (round 1): the very kind of name the owner rejected in Romanian |
+| Polish | 17 changes with their forms (Astra, Atos, Etna, Hera...) | Aksamitka, Bułka, Drobinka, Eklerka, Figa, Gwiazdka, Herbatka, Jagódka; Apsik, Drops, Elf, Hrabia, Imbir, Jeżyk, Karmel, Lukier; Bonifacy and Filemon kept as classic | round 2, but Bonifacy became Bąbel (round 1: with Filemon the pair is the cartoon) and Hektor stayed (Hrabia declines unsurely, "o hrabi"); the forms in `pl_people.dart` |
+| Portuguese (Brazil) | 14 changes, and I moved to P (Pantufa, Pudim); Eros, Ketchup | the letter kept: Imbuia, Ioiô; Eclipse for Eros, Kiwi for Ketchup; Canela, Flor, Goiaba, Havana; Biscoito, Cuscuz, Dengo, Fubá, Grude, Jiló | round 2 as it is |
+| Portuguese (Portugal) | 12 changes (Abóbora, Atum, Índia, Iglu, Ketchup, Hórus...) | Amora, Bolinha, Gatuxa, Hortelã, Ilhota; Amendoim, Biscoito, Elfo, Grilo, Hobbit, Inhame, Lince; Kika and Kiko kept | round 2, but Hobbit (Tolkien) became Hórus (round 1) and Kiko Kiwi (Kika and Kiko too alike) |
+| Romanian | 16 changes: the six rejected and Aurica, Aurel, Cleo, Cezar, Dora, Dino, Emil, Figaro, Gina, Gogu | asked on Elfă, Elvis, Iepurilă, Hera, Hector, Gălușcă, Arici: Eclipsă, Espresso, Isteț, Hamsie, Hoinar, Gogoșică, Amigo, and new F, I, J, K, L (Fundița, Iasomie, Jucăușa, Jeleu, Kebab, Lăbuța, Leuț) | Alună, Bomboană, Cireșica, Dunguța, Eclipsă, Fifi, Gogoșică, Hera, Iasomie, Jolie, Kitty, Luna / Amigo, Bulgăraș, Cărbunel, Dovlecel, Espresso, Fistic, Ghemotoc, Hoinar, Isteț, Jeleu, Kiko, Leuț. Hera kept (the owner did not reject it; Hamsie is odd), Fifi and Kiko kept (round 1), Kebab not taken |
+
+Open: the owner's look at every list, and a native read of each (TODO 142). Iasomie is the
+flower word for jasmine, not the name Jasmina; the owner may still find it too near.

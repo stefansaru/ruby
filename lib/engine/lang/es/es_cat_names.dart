@@ -1,32 +1,33 @@
-/// The cats' names in Spanish (Spain), by their English (UK) name (owner, 2026-12-14,
-/// input/21.jpeg: common cat names of each language, looked up online;
-/// lib/engine/cat_names.dart). Each starts with its cat's letter. An agent
-/// draft that no native speaker has read.
+/// The cats' names in Spanish, by their English (UK) name (owner, 2026-12-14,
+/// input/21.jpeg; lib/engine/cat_names.dart). Each starts with its cat's
+/// letter. Reviewed with ChatGPT on 2026-12-14 at the owner's request
+/// (typical, gentle pet-cat names of the language, not people's names;
+/// docs/features/Translation.md, "Cat names"). No native speaker has read it.
 library;
 
 const Map<String, String> esCatNames = <String, String>{
   'Amber': 'Ámbar',
-  'Bella': 'Blanca',
+  'Bella': 'Bolita',
   'Coco': 'Cleo',
   'Daisy': 'Duna',
-  'Ellie': 'Estrella',
-  'Freya': 'Fiona',
-  'Gracie': 'Greta',
+  'Ebony': 'Estrella',
+  'Fluffy': 'Fresa',
+  'Goldie': 'Galleta',
   'Honey': 'Hada',
-  'Inky': 'Iris',
-  'Josie': 'Jazmín',
+  'Inky': 'Isla',
+  'Jewel': 'Joyita',
   'Kitty': 'Kitty',
   'Luna': 'Luna',
-  'Alfie': 'Apolo',
+  'Acorn': 'Apolo',
   'Biscuit': 'Bigotes',
   'Casper': 'Copito',
-  'Dexter': 'Dante',
-  'Ernie': 'Enzo',
-  'Freddie': 'Fígaro',
-  'George': 'Gaspar',
-  'Harvey': 'Hugo',
-  'Iggy': 'Ícaro',
+  'Dusty': 'Duende',
+  'Echo': 'Ébano',
+  'Fudge': 'Fígaro',
+  'Gizmo': 'Gordito',
+  'Humbug': 'Humo',
+  'Iggy': 'Iglú',
   'Jasper': 'Júpiter',
-  'Kipper': 'Kiko',
-  'Loki': 'Leo',
+  'Kipper': 'Kiwi',
+  'Loki': 'Lince',
 };

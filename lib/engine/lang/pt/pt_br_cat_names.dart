@@ -1,32 +1,33 @@
 /// The cats' names in Brazilian Portuguese, by their English (UK) name (owner, 2026-12-14,
-/// input/21.jpeg: common cat names of each language, looked up online;
-/// lib/engine/cat_names.dart). Each starts with its cat's letter. An agent
-/// draft that no native speaker has read.
+/// input/21.jpeg; lib/engine/cat_names.dart). Each starts with its cat's
+/// letter. Reviewed with ChatGPT on 2026-12-14 at the owner's request
+/// (typical, gentle pet-cat names of the language, not people's names;
+/// docs/features/Translation.md, "Cat names"). No native speaker has read it.
 library;
 
 const Map<String, String> ptBrCatNames = <String, String>{
   'Amber': 'Amora',
   'Bella': 'Belinha',
-  'Coco': 'Cleo',
+  'Coco': 'Canela',
   'Daisy': 'Duquesa',
-  'Ellie': 'Estrela',
-  'Freya': 'Fiona',
-  'Gracie': 'Gigi',
-  'Honey': 'Hana',
-  'Inky': 'Iris',
-  'Josie': 'Jujuba',
+  'Ebony': 'Estrela',
+  'Fluffy': 'Flor',
+  'Goldie': 'Goiaba',
+  'Honey': 'Havana',
+  'Inky': 'Imbuia',
+  'Jewel': 'Jujuba',
   'Kitty': 'Kika',
   'Luna': 'Luna',
-  'Alfie': 'Apolo',
-  'Biscuit': 'Bento',
-  'Casper': 'Chico',
-  'Dexter': 'Dudu',
-  'Ernie': 'Enzo',
-  'Freddie': 'Fred',
-  'George': 'Guto',
-  'Harvey': 'Hércules',
-  'Iggy': 'Ícaro',
-  'Jasper': 'Juca',
-  'Kipper': 'Kiko',
+  'Acorn': 'Apolo',
+  'Biscuit': 'Biscoito',
+  'Casper': 'Cuscuz',
+  'Dusty': 'Dengo',
+  'Echo': 'Eclipse',
+  'Fudge': 'Fubá',
+  'Gizmo': 'Grude',
+  'Humbug': 'Hércules',
+  'Iggy': 'Ioiô',
+  'Jasper': 'Jiló',
+  'Kipper': 'Kiwi',
   'Loki': 'Loki',
 };
