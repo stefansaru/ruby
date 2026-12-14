@@ -263,8 +263,8 @@ Map<int, Shade> shadeLevels(CaseDef c) {
 /// Draws the light of grid [gridIndex] of [c] on [canvas]: every square
 /// under a dark layer as deep as its area's [Shade], lifted round each
 /// light and from each window that lets the day in, in a disc that fades
-/// out at the light's reach and stops at the room's walls (through a door
-/// it goes on, [GridLight.through]); the lift brings the square to the open
+/// out at the light's reach; a lamp's stops at its area's edge (R26-13), the
+/// day goes on through a door ([GridLight.through]); the lift brings the square to the open
 /// air's level, never past it, and a street lamp's small circle in the open
 /// clear; a warm glow over a lamp's circle. No wall casts a shadow (owner,
 /// 2026-12-13). [board] bounds the grid, [cell] is a square's side and
@@ -381,8 +381,12 @@ void paintShade(
   for (final (r, level) in squares) {
     canvas.drawRect(r, Paint()..color = Color.fromRGBO(0, 0, 0, level.dim));
   }
-  for (final (centre, reach, target, _, area) in lamps) {
-    for (final room in light.through[area] ?? <int>{area}) {
+  // A lamp's light stays in its own area (owner, 2026-12-14, R26-13); only
+  // the day (no glow) goes on through a door.
+  Set<int> litFrom(int area, double glow) =>
+      glow == 0 ? light.through[area] ?? <int>{area} : <int>{area};
+  for (final (centre, reach, target, glow, area) in lamps) {
+    for (final room in litFrom(area, glow)) {
       final dim = levelOf(room).dim;
       if (dim <= target) continue;
       // Taking this share of the layer leaves the target's depth.
@@ -404,17 +408,12 @@ void paintShade(
     }
   }
   canvas.restore();
-  // The warm glow of the lamps, each in its room and the rooms a door
-  // opens onto.
+  // The warm glow of the lamps, each in its own area.
   for (final (centre, reach, _, glow, area) in lamps) {
     if (glow == 0) continue;
-    final path = Path();
-    for (final room in light.through[area] ?? <int>{area}) {
-      path.addPath(roomOf(room), Offset.zero);
-    }
     canvas
       ..save()
-      ..clipPath(path)
+      ..clipPath(roomOf(area))
       ..drawCircle(
         centre,
         reach,

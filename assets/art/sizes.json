@@ -23436,14 +23436,13 @@
   },
   "wide/corner_bench_ne1.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "drawn by tool/pixellab/compose_ells.py (R26-9)",
    "per_square": 64,
    "rise": 0,
    "size": [
     128,
     128
    ],
-   "source": "raw/corner_bench_ne_v1.png",
    "squares": [
     2,
     2
@@ -23452,14 +23451,13 @@
   },
   "wide/corner_bench_nw1.png": {
    "how": "pixellab64",
-   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay",
+   "note": "drawn by tool/pixellab/compose_ells.py (R26-9)",
    "per_square": 64,
    "rise": 0,
    "size": [
     128,
     128
    ],
-   "source": "raw/corner_bench_se_v1.png turned half round",
    "squares": [
     2,
     2
@@ -23468,14 +23466,13 @@
   },
   "wide/corner_bench_se1.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "drawn by tool/pixellab/compose_ells.py (R26-9)",
    "per_square": 64,
    "rise": 0,
    "size": [
     128,
     128
    ],
-   "source": "raw/corner_bench_se_v1.png",
    "squares": [
     2,
     2
@@ -23484,14 +23481,13 @@
   },
   "wide/corner_bench_sw1.png": {
    "how": "pixellab64",
-   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay",
+   "note": "drawn by tool/pixellab/compose_ells.py (R26-9)",
    "per_square": 64,
    "rise": 0,
    "size": [
     128,
     128
    ],
-   "source": "raw/corner_bench_se_v1.png mirrored",
    "squares": [
     2,
     2
@@ -24234,23 +24230,24 @@
    "bytes_after": 708,
    "bytes_before": 8239,
    "group": "board",
-   "how": "grid32",
+   "how": "pixellab64",
    "measured": null,
-   "note": "the Detective redraw of 2026-12-11 (docs/ArtStyle.md 18, docs/Art.md 12.67): an AI draft on the guide's grid of 32 art pixels a square, touched up by hand; a draft until the owner's verdict",
-   "per_square": 32,
+   "note": "corner_sofa_ne1 mirrored by tool/pixellab/compose_ells.py (R26-9)",
+   "per_square": 64,
    "phone_changed": null,
    "phone_diff": null,
    "rebuild_error": null,
    "rise": 0,
    "size": [
-    64,
-    64
+    128,
+    128
    ],
    "squares": [
     2,
     2
    ],
-   "sure": null
+   "sure": null,
+   "status": "draft"
   },
   "wide/corner_sofa_nw2.png": {
    "before": [
@@ -24260,23 +24257,24 @@
    "bytes_after": 682,
    "bytes_before": 7279,
    "group": "board",
-   "how": "grid32",
+   "how": "pixellab64",
    "measured": null,
-   "note": "the Detective redraw of 2026-12-11 (docs/ArtStyle.md 18, docs/Art.md 12.67): an AI draft on the guide's grid of 32 art pixels a square, touched up by hand; a draft until the owner's verdict",
-   "per_square": 32,
+   "note": "corner_sofa_ne2 mirrored by tool/pixellab/compose_ells.py (R26-9)",
+   "per_square": 64,
    "phone_changed": null,
    "phone_diff": null,
    "rebuild_error": null,
    "rise": 0,
    "size": [
-    64,
-    64
+    128,
+    128
    ],
    "squares": [
     2,
     2
    ],
-   "sure": null
+   "sure": null,
+   "status": "draft"
   },
   "wide/corner_sofa_se1.png": {
    "how": "pixellab64",
@@ -24318,23 +24316,24 @@
    "bytes_after": 718,
    "bytes_before": 8072,
    "group": "board",
-   "how": "grid32",
+   "how": "pixellab64",
    "measured": null,
-   "note": "the Detective redraw of 2026-12-11 (docs/ArtStyle.md 18, docs/Art.md 12.67): an AI draft on the guide's grid of 32 art pixels a square, touched up by hand; a draft until the owner's verdict",
-   "per_square": 32,
+   "note": "corner_sofa_se1 mirrored by tool/pixellab/compose_ells.py (R26-9)",
+   "per_square": 64,
    "phone_changed": null,
    "phone_diff": null,
    "rebuild_error": null,
    "rise": 0,
    "size": [
-    64,
-    64
+    128,
+    128
    ],
    "squares": [
     2,
     2
    ],
-   "sure": null
+   "sure": null,
+   "status": "draft"
   },
   "wide/corner_sofa_sw2.png": {
    "before": [
@@ -24344,23 +24343,24 @@
    "bytes_after": 734,
    "bytes_before": 8040,
    "group": "board",
-   "how": "grid32",
+   "how": "pixellab64",
    "measured": null,
-   "note": "the Detective redraw of 2026-12-11 (docs/ArtStyle.md 18, docs/Art.md 12.67): an AI draft on the guide's grid of 32 art pixels a square, touched up by hand; a draft until the owner's verdict",
-   "per_square": 32,
+   "note": "corner_sofa_se2 mirrored by tool/pixellab/compose_ells.py (R26-9)",
+   "per_square": 64,
    "phone_changed": null,
    "phone_diff": null,
    "rebuild_error": null,
    "rise": 0,
    "size": [
-    64,
-    64
+    128,
+    128
    ],
    "squares": [
     2,
     2
    ],
-   "sure": null
+   "sure": null,
+   "status": "draft"
   },
   "wide/display_case_h1.png": {
    "how": "pixellab64",
@@ -27353,14 +27353,13 @@
   },
   "wide/kitchen_corner_counter_se1.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13); recoloured on 2026-12-13 to the ne turn's brown cabinets and grey top (second gameplay audit; the navy one in replaced/*_r8)",
+   "note": "built by tool/pixellab/compose_ells.py from the _ne drawing (R26-9)",
    "per_square": 64,
-   "rise": 9,
+   "rise": 0,
    "size": [
     128,
-    137
+    128
    ],
-   "source": "raw/corner_counter_se_v1.png",
    "squares": [
     2,
     2
@@ -27369,14 +27368,13 @@
   },
   "wide/kitchen_corner_counter_se1_blank.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13); recoloured on 2026-12-13 to the ne turn's brown cabinets and grey top (second gameplay audit; the navy one in replaced/*_r8)",
+   "note": "built by tool/pixellab/compose_ells.py from the _ne drawing (R26-9)",
    "per_square": 64,
    "rise": 0,
    "size": [
     128,
     128
    ],
-   "source": "raw/corner_counter_se_blank_v1.png",
    "squares": [
     2,
     2
@@ -27385,14 +27383,13 @@
   },
   "wide/kitchen_corner_counter_se2.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "built by tool/pixellab/compose_ells.py from the _ne drawing (R26-9)",
    "per_square": 64,
-   "rise": 2,
+   "rise": 0,
    "size": [
     128,
-    130
+    128
    ],
-   "source": "raw/corner_counter_se_v2.png",
    "squares": [
     2,
     2
@@ -27401,14 +27398,13 @@
   },
   "wide/kitchen_corner_counter_se2_blank.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "built by tool/pixellab/compose_ells.py from the _ne drawing (R26-9)",
    "per_square": 64,
    "rise": 0,
    "size": [
     128,
     128
    ],
-   "source": "raw/corner_counter_se_blank_v2.png",
    "squares": [
     2,
     2
@@ -27417,14 +27413,13 @@
   },
   "wide/kitchen_corner_counter_sw1.png": {
    "how": "pixellab64",
-   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay; recoloured on 2026-12-13 to the ne turn's brown cabinets and grey top (second gameplay audit; the navy one in replaced/*_r8)",
+   "note": "built by tool/pixellab/compose_ells.py from the _ne drawing (R26-9)",
    "per_square": 64,
-   "rise": 9,
+   "rise": 0,
    "size": [
     128,
-    137
+    128
    ],
-   "source": "PixelLab edit of corner_counter_se_blank_v1.png mirrored",
    "squares": [
     2,
     2
@@ -27433,14 +27428,13 @@
   },
   "wide/kitchen_corner_counter_sw1_blank.png": {
    "how": "pixellab64",
-   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay; recoloured on 2026-12-13 to the ne turn's brown cabinets and grey top (second gameplay audit; the navy one in replaced/*_r8)",
+   "note": "built by tool/pixellab/compose_ells.py from the _ne drawing (R26-9)",
    "per_square": 64,
-   "rise": 9,
+   "rise": 0,
    "size": [
     128,
-    137
+    128
    ],
-   "source": "PixelLab edit of corner_counter_se_blank_v1.png mirrored",
    "squares": [
     2,
     2
@@ -27449,14 +27443,13 @@
   },
   "wide/kitchen_corner_counter_sw2.png": {
    "how": "pixellab64",
-   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay",
+   "note": "built by tool/pixellab/compose_ells.py from the _ne drawing (R26-9)",
    "per_square": 64,
-   "rise": 2,
+   "rise": 0,
    "size": [
     128,
-    130
+    128
    ],
-   "source": "PixelLab edit of corner_counter_se_blank_v2.png mirrored",
    "squares": [
     2,
     2
@@ -27465,14 +27458,13 @@
   },
   "wide/kitchen_corner_counter_sw2_blank.png": {
    "how": "pixellab64",
-   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay",
+   "note": "built by tool/pixellab/compose_ells.py from the _ne drawing (R26-9)",
    "per_square": 64,
-   "rise": 2,
+   "rise": 0,
    "size": [
     128,
-    130
+    128
    ],
-   "source": "PixelLab edit of corner_counter_se_blank_v2.png mirrored",
    "squares": [
     2,
     2

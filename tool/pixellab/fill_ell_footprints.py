@@ -60,6 +60,10 @@ KEEP = {
     "fence": "a rail on posts, thin by nature",
     # Loose stems in water: the clump's gaps are the drawing.
     "reeds": "loose stems in the water",
+    # Made whole by compose_ells.py (R26-9): never stretched in pieces.
+    "corner_bench": "compose_ells.py",
+    "corner_sofa": "compose_ells.py",
+    "kitchen_corner_counter": "compose_ells.py",
 }
 # Drawings the view turns a quarter for another way (art.dart
 # turnedFromSouth): no rise, which a turn would lay sideways.

@@ -206,19 +206,10 @@ void main() {
       hasLength(c.cells.length - light.indoor.length),
     );
     // Every light and every window takes part of the shade away in a disc
-    // cut out of the layer, once per room it reaches (its own and the ones
-    // behind its doors) whose shade is deeper than what it lifts to: the
-    // lamp in the Kitchen reaches the Hall through the door; the lantern
-    // in the Garden lifts the open air's 8% clear; a window lifts to 8%.
-    var expected = 0;
-    for (final group in light.lights) {
-      final area = c.cells[group.first].area;
-      expected += light.levels[area] == Shade.open
-          ? 1
-          : light.through[area]!
-                .where((a) => light.levels[a] != Shade.open)
-                .length;
-    }
+    // cut out of the layer: a lamp only in its own area (owner, 2026-12-14,
+    // R26-13); a window in its room and the ones behind its doors whose
+    // shade is deeper than what it lifts to.
+    var expected = light.lights.length;
     for (final (group, _) in light.daylight) {
       final area = c.cells[group.first].area;
       expected += light.through[area]!
@@ -231,7 +222,7 @@ void main() {
           (call.$2[2] as Paint).blendMode == BlendMode.dstOut,
     );
     expect(lifts, hasLength(expected));
-    expect(expected, greaterThan(light.lights.length + light.daylight.length));
+    expect(expected, greaterThan(light.lights.length));
     final square = tester.getSize(find.byType(CaseGrid)).width / 5;
     for (final lift in lifts) {
       // A fifth of the width is near a square (the numbers' margin, the

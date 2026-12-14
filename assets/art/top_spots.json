@@ -511,88 +511,140 @@
   ],
   "wide/kitchen_corner_counter_ne1_blank": [
    [
-    29,
-    85
+    32,
+    30
+   ],
+   [
+    32,
+    48
+   ],
+   [
+    84,
+    92
+   ],
+   [
+    106,
+    92
    ]
   ],
   "wide/kitchen_corner_counter_ne2_blank": [
    [
-    48,
-    71
+    32,
+    30
+   ],
+   [
+    32,
+    48
+   ],
+   [
+    84,
+    92
+   ],
+   [
+    106,
+    92
    ]
   ],
   "wide/kitchen_corner_counter_nw1_blank": [
    [
-    88,
-    85
+    96,
+    30
+   ],
+   [
+    96,
+    48
+   ],
+   [
+    44,
+    92
+   ],
+   [
+    22,
+    92
    ]
   ],
   "wide/kitchen_corner_counter_nw2_blank": [
    [
-    80,
-    71
+    96,
+    30
+   ],
+   [
+    96,
+    48
+   ],
+   [
+    44,
+    92
+   ],
+   [
+    22,
+    92
    ]
   ],
   "wide/kitchen_corner_counter_se1_blank": [
    [
-    35,
-    41
+    34,
+    52
    ],
    [
-    35,
-    21
+    19,
+    52
+   ],
+   [
+    49,
+    52
    ]
   ],
   "wide/kitchen_corner_counter_se2_blank": [
    [
-    33,
-    41
+    34,
+    52
    ],
    [
-    33,
-    21
+    19,
+    52
+   ],
+   [
+    49,
+    52
    ]
   ],
   "wide/kitchen_corner_counter_sw1_blank": [
    [
-    104,
-    15
+    94,
+    52
+   ],
+   [
+    79,
+    52
+   ],
+   [
+    109,
+    52
    ]
   ],
   "wide/kitchen_corner_counter_sw2_blank": [
    [
     94,
-    43
+    52
    ],
    [
-    94,
-    22
+    79,
+    52
+   ],
+   [
+    109,
+    52
    ]
   ],
   "wide/kitchen_worktop_h1_blank": [
    [
-    55,
-    8
+    58,
+    27
    ],
    [
-    41,
-    8
-   ],
-   [
-    69,
-    8
-   ],
-   [
-    101,
-    8
-   ],
-   [
-    87,
-    8
-   ],
-   [
-    115,
-    8
+    71,
+    27
    ]
   ],
   "wide/kitchen_worktop_h2_blank": [

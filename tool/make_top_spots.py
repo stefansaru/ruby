@@ -48,6 +48,13 @@ GRID = 64
 # low that evening (r9): its glass screen's brass rail was taken for the
 # top; the points stand on the wooden counter in front of the screen.
 FIXES = {
+    # The flat worktop only, never the sink, the hob or the wooden back
+    # (owner, 2026-12-14, R26-7: the teapot stood in the sink).
+    "wide/kitchen_corner_counter_ne1_blank": [[32, 30], [32, 48], [84, 92], [106, 92]],
+    "wide/kitchen_corner_counter_ne2_blank": [[32, 30], [32, 48], [84, 92], [106, 92]],
+    "wide/kitchen_corner_counter_nw1_blank": [[96, 30], [96, 48], [44, 92], [22, 92]],
+    "wide/kitchen_corner_counter_nw2_blank": [[96, 30], [96, 48], [44, 92], [22, 92]],
+    "wide/kitchen_worktop_h1_blank": [[58, 27], [71, 27]],
     "wide/bank_teller_counter_h1_blank": [
         [22, 28], [38, 28], [54, 28], [75, 28], [91, 28], [107, 28]],
 }

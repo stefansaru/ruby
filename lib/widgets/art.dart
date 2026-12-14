@@ -880,26 +880,6 @@ class Art {
     final base = styled != null && _drawnIn('${styled}_${way.name}1', period)
         ? styled
         : 'wide/${artName(kind)}';
-    // A kind whose L opening upwards is its L opening downwards turned a
-    // quarter ([turnedFromSouth]): the drawing of the way below, turned.
-    final turnedHere = turnedFromSouth[kind]?.contains(way) ?? false;
-    final south = switch (way) {
-      Lie.nw when turnedHere => Lie.sw,
-      Lie.ne when turnedHere => Lie.se,
-      _ => null,
-    };
-    if (south != null && _drawnIn('${base}_${south.name}1', period)) {
-      final drawn = <String>[
-        for (var n = 1; _drawnIn('${base}_${south.name}$n', period); n++)
-          '${base}_${south.name}$n',
-      ];
-      final name = drawn[pick.abs() % drawn.length];
-      return LongArt(
-        inPeriod(name, period)!,
-        (way.turns - south.turns) % 4,
-        name: name,
-      );
-    }
     final own = <String>[];
     for (var n = 1; ; n++) {
       final name = '${base}_${way.name}$n';
@@ -1146,27 +1126,6 @@ enum Lie {
 
   bool get corner => index >= ne.index;
 }
-
-/// The L kinds drawn, where the L opens upwards (its empty quarter top left
-/// or top right), as their L opening downwards turned a quarter, so that
-/// the backs stay on the outside of the L (owner, 2026-12-13, on easy-111,
-/// input/corner_bench_flipped.png: "The L shaped bench looks flipped
-/// vertically"; the bench's own `_nw1` and `_ne1` were its `_sw1` and `_se1`
-/// mirrored top to bottom, the apron of the seat at the bottom read as its
-/// front and the back on the inside). The counters and desks keep their
-/// own (their doors face the viewer, which a turn would lay sideways); the
-/// sofas' own drawings have their backs outside already.
-///
-/// The corner sofa where its L opens to the top left too (owner,
-/// 2026-12-14, input/corner_sofa_flipped.png: "the corner sofa is still drawn
-/// upside down for its corner"): its `_nw` drawings put the backrest along
-/// the inside of the L; its `_sw` turned a quarter puts it on the outside,
-/// against the walls. Its `_ne` drawings (front-on, backs outside) stay.
-/// Checked on output/scratch/more88/L_sheet.png, every L kind every way.
-const Map<String, Set<Lie>> turnedFromSouth = <String, Set<Lie>>{
-  'corner bench': <Lie>{Lie.nw, Lie.ne},
-  'corner sofa': <Lie>{Lie.nw},
-};
 
 /// How an object on the squares [at] (row, column; two or three of them,
 /// touching) lies.

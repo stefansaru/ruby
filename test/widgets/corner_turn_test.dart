@@ -2,9 +2,8 @@
 // make (owner, 2026-12-13, on easy-111, input/corner_bench_flipped.png:
 // "The L shaped bench looks flipped vertically"): the drawing the board
 // lays, after its turns and mirrors, leaves empty the quarter of its two by
-// two block that its squares leave empty; and the corner bench where its L
-// opens upwards is its L opening downwards turned a quarter, its backs on
-// the outside of the L (`turnedFromSouth`).
+// two block that its squares leave empty. The corner bench and sofa have a
+// drawing of their own every way, none turned (R26-9).
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
@@ -55,10 +54,7 @@ int emptiest(ByteData px, int w, int h) {
 
 void main() {
   testWidgets('APP-UX-013 every L kind of the packs is drawn round the '
-      'corner of its squares, every way and drawing; the corner bench '
-      'opening upwards its downward drawing turned (owner, 2026-12-13)', (
-    tester,
-  ) async {
+      'corner of its squares, every way and drawing', (tester) async {
     await tester.runAsync(Art.load);
     addTearDown(() => Art.loaded.value = null);
     final art = Art.loaded.value!;
@@ -104,21 +100,17 @@ void main() {
             reason: '$kind ${way.name} pick $pick: ${long.name}',
           );
           checked++;
-          if (turnedFromSouth[kind]?.contains(way) ?? false) {
-            expect(long.name, contains(way == Lie.nw ? '_sw' : '_se'));
-            expect(long.turns, way == Lie.nw ? 1 : 3);
-          }
         }
       }
     }
     expect(checked, greaterThan(kinds.length * 4));
     expect(kinds, contains('corner bench'));
-    // The mapping (owner, 2026-12-14, input/corner_sofa_flipped.png): the
-    // corner sofa opening to the top left is its downward drawing turned,
-    // backs outside; opening to the top right its own drawing.
-    expect(turnedFromSouth['corner sofa'], <Lie>{Lie.nw});
-    expect(art.long('corner sofa', Lie.nw, 0)!.name, contains('_sw'));
-    expect(art.long('corner sofa', Lie.ne, 0)!.name, contains('_ne'));
+    // Every way has its own drawing, none turned (R26-9).
+    for (final way in <Lie>[Lie.ne, Lie.nw, Lie.se, Lie.sw]) {
+      final long = art.long('corner sofa', way, 0)!;
+      expect(long.name, contains('_${way.name}'));
+      expect(long.turns, 0);
+    }
   });
 
   testWidgets('APP-UX-013 every L drawing laid unturned covers its squares: '

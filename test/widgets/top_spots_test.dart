@@ -203,4 +203,38 @@ void main() {
       }
     }
   });
+
+  test('APP-UX-038 no top stands on a sink or a hob of a kitchen counter '
+      '(owner, 2026-12-14, R26-7)', () {
+    final data = jsonDecode(
+      File('assets/art/top_spots.json').readAsStringSync(),
+    ) as Map<String, Object?>;
+    final drawings = data['drawings']! as Map<String, Object?>;
+    // Sinks and hobs, in the drawing's art pixels, seen on the drawing.
+    const taken = <String, List<Rect>>{
+      'kitchen_corner_counter_ne1': <Rect>[Rect.fromLTRB(8, 56, 60, 94)],
+      'kitchen_corner_counter_ne2': <Rect>[Rect.fromLTRB(8, 56, 60, 94)],
+      'kitchen_corner_counter_nw1': <Rect>[Rect.fromLTRB(68, 56, 120, 94)],
+      'kitchen_corner_counter_nw2': <Rect>[Rect.fromLTRB(68, 56, 120, 94)],
+      'kitchen_worktop_h1': <Rect>[
+        Rect.fromLTRB(8, 4, 50, 30),
+        Rect.fromLTRB(78, 4, 118, 30),
+      ],
+      'kitchen_worktop_h2': <Rect>[Rect.fromLTRB(4, 0, 44, 22)],
+    };
+    for (final MapEntry(:key, :value) in taken.entries) {
+      final spots = drawings['wide/${key}_blank']! as List<Object?>;
+      expect(spots, isNotEmpty, reason: key);
+      for (final spot in spots) {
+        final at = spot! as List<Object?>;
+        final p = Offset(
+          (at[0]! as num).toDouble(),
+          (at[1]! as num).toDouble(),
+        );
+        for (final r in value) {
+          expect(r.contains(p), isFalse, reason: '$key $p');
+        }
+      }
+    }
+  });
 }
