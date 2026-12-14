@@ -326,8 +326,16 @@ mixin DeHints on WordingBase, DeCommon, DeStatements, DeStory {
   /// What a statement about being beside an object adds where its area
   /// matters (GEN-106; an agent draft).
   @override
-  String besideSameArea(CaseDef c, int kind, {bool several = false}) =>
-      ' ${term('samearea', 'im selben Bereich')}';
+  String besideSameArea(CaseDef c, int kind, {bool several = false}) {
+    // "in seinem Bereich" where the statement says "dem runden Teppich"
+    // (owner, 2026-12-14: "in its area"; an agent draft).
+    if (!several && onlyOne(c, kind)) {
+      final g = objectNoun(c, kind).g;
+      final its = g == 'f' || g == 'p' ? 'ihrem' : 'seinem';
+      return ' in $its ${term('samearea', 'Bereich')}';
+    }
+    return ' ${term('samearea', 'im selben Bereich')}';
+  }
 
   @override
   String hintOnNotBeside(CaseDef c, int cell, int kind, Mode mode) {

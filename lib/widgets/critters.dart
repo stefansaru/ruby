@@ -542,9 +542,9 @@ critterPlaces = <String, List<CritterLine>>{
   ],
   'frozenlake': <CritterLine>[
     (Critter.seal, <String>['Open Ice'], rare),
-    (Critter.fox, <String>['Shore', 'Island'], rare),
+    (Critter.fox, <String>['Shore', 'Pine Point'], rare),
     (Critter.robin, <String>['Jetty', 'Shore'], common),
-    (Critter.snowHare, <String>['Island'], nowAndThen),
+    (Critter.snowHare, <String>['Pine Point'], nowAndThen),
   ],
   'grandma': <CritterLine>[
     (Critter.robin, <String>['Snowy Garden'], common),

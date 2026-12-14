@@ -134,7 +134,7 @@ void main() {
   });
 
   testWidgets('APP-UX-008 rule 6 over every solved pack case: a tab over a '
-      'head only where no corner is free, 265 of 3600 (2104 before)', (
+      'head only where no corner is free, 268 of 3600 (2104 before)', (
     tester,
   ) async {
     await loadGameFonts(tester);
@@ -155,6 +155,8 @@ void main() {
     // 2026-12-13: 265 tabs, each with no corner free (a station's
     // one-square rooms with someone in them, a column whose every square
     // is taken) or none away from another area's name; 2104 before rule 6.
-    expect(over.length, lessThanOrEqualTo(265), reason: '$over');
+    // 2026-12-14: 268, the frozen lake's "Pine Point" (owner) a longer tab
+    // than the "Island" it was.
+    expect(over.length, lessThanOrEqualTo(268), reason: '$over');
   });
 }

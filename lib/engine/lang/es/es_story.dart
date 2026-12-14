@@ -322,7 +322,11 @@ mixin EsHints on WordingBase, EsNames, EsCommon, EsStatements, EsStory {
   /// matters (GEN-106; an agent draft).
   @override
   String besideSameArea(CaseDef c, int kind, {bool several = false}) =>
-      ', ${term('samearea', 'en la misma zona')}';
+      !several && onlyOne(c, kind)
+      // "en su zona" where the statement says "la alfombra" (owner,
+      // 2026-12-14: "in its area"; an agent draft).
+      ? ', en su ${term('samearea', 'zona')}'
+      : ', ${term('samearea', 'en la misma zona')}';
 
   @override
   String hintOnNotBeside(CaseDef c, int cell, int kind, Mode mode) {

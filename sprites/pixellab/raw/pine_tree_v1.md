@@ -14,7 +14,7 @@ front_on: yes
 modes: [detective, christmas]
 periods: [today]
 places: [forest, camp, cabin, stable, village, wintertown, wintercity, ski, frozenlake, grandma, snowtrain, winterpark, school_xmas]
-areas: ["forest:Pines", "camp:Woods", "cabin:Snowy Yard", "stable:Paddock", "stable:Pine Wood", "village:Snowy Lane", "wintertown:Snowy Park", "wintercity:Avenue", "wintercity:Rooftop Garden", "ski:Slope", "ski:Pine Forest", "frozenlake:Shore", "frozenlake:Island", "grandma:Snowy Garden", "snowtrain:Garden", "winterpark:Snowy Lawn", "winterpark:Snowy Path", "winterpark:Sledge Hill", "school_xmas:Snowy Yard"]
+areas: ["forest:Pines", "camp:Woods", "cabin:Snowy Yard", "stable:Paddock", "stable:Pine Wood", "village:Snowy Lane", "wintertown:Snowy Park", "wintercity:Avenue", "wintercity:Rooftop Garden", "ski:Slope", "ski:Pine Forest", "frozenlake:Shore", "frozenlake:Pine Point", "grandma:Snowy Garden", "snowtrain:Garden", "winterpark:Snowy Lawn", "winterpark:Snowy Path", "winterpark:Sledge Hill", "school_xmas:Snowy Yard"]
 floors: [forest, snow, snowy_forest, cobble, snowy_path]
 occupancy: block
 tall: yes

@@ -16,7 +16,7 @@ front_on: n/a
 modes: [christmas]
 periods: []
 places: [stable, ski, frozenlake]
-areas: ["stable:Pine Wood", "stable:Paddock", "ski:Pine Forest", "frozenlake:Shore", "frozenlake:Island"]
+areas: ["stable:Pine Wood", "stable:Paddock", "ski:Pine Forest", "frozenlake:Shore", "frozenlake:Pine Point"]
 floors: [snow, forest, "ice edge"]
 occupancy: n/a
 tall: no

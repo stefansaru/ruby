@@ -14,7 +14,7 @@ front_on: yes
 modes: ["detective", "cats", "christmas"]
 periods: ["today"]
 places: ["forest", "farm", "camp", "farm_cat", "flats", "cabin", "workshop", "stable", "village", "ski", "frozenlake", "winterpark"]
-areas: ["forest:Clearing", "forest:Pines", "forest:Path", "forest:Cave", "farm:Yard", "camp:Fire Ring", "camp:Tents", "camp:Woods", "farm_cat:Yard", "flats:Cellar", "cabin:Porch", "cabin:Snowy Yard", "workshop:Loading Bay", "stable:Sleigh Shed", "stable:Paddock", "stable:Pine Wood", "village:Snowy Lane", "ski:Pine Forest", "frozenlake:Fishing Hut", "frozenlake:Shore", "frozenlake:Island", "winterpark:Sledge Hill"]
+areas: ["forest:Clearing", "forest:Pines", "forest:Path", "forest:Cave", "farm:Yard", "camp:Fire Ring", "camp:Tents", "camp:Woods", "farm_cat:Yard", "flats:Cellar", "cabin:Porch", "cabin:Snowy Yard", "workshop:Loading Bay", "stable:Sleigh Shed", "stable:Paddock", "stable:Pine Wood", "village:Snowy Lane", "ski:Pine Forest", "frozenlake:Fishing Hut", "frozenlake:Shore", "frozenlake:Pine Point", "winterpark:Sledge Hill"]
 floors: ["grass", "forest", "path", "rock", "concrete", "deck", "snow", "snowy_forest", "wood"]
 occupancy: block
 tall: no

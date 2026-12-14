@@ -686,7 +686,7 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       AreaSpec('Jetty', 'blcqvw', indoor: false),
       AreaSpec('Shore', 'gndexrw', indoor: false),
       AreaSpec('Boat House', 'cyz01', must: 'z0', animals: true),
-      AreaSpec('Island', 'gnd2x3r', indoor: false),
+      AreaSpec('Pine Point', 'gnd2x3r', indoor: false),
       AreaSpec('Warming Hut', 'mfua456', must: 'f'),
     ],
     <KindSpec>[
@@ -1069,7 +1069,7 @@ const Map<String, String> christmasFloorOfArea = <String, String>{
   'Jetty': 'deck',
   'Shore': 'snow',
   'Boat House': 'concrete',
-  'Island': 'snowy_forest',
+  'Pine Point': 'snowy_forest',
   'Warming Hut': 'festive_carpet',
   'Carol Hall': 'stone',
   'Bus Stop': 'snowy_path',

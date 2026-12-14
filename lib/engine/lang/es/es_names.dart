@@ -634,7 +634,7 @@ const Map<String, EsNoun> esAreas = <String, EsNoun>{
   'Ice Rink': EsNoun.f('Pista'),
   'Inn': EsNoun.f('Posada'),
   'Interview Room': EsNoun.bare('Interrogatorios', plural: true),
-  'Island': EsNoun.f('Isla'),
+  'Pine Point': EsNoun.f('Punta de los pinos'),
   'Jetty': EsNoun.m('Embarcadero'),
   'Kiosk Corner': EsNoun.f('Acera'),
   'Kitchen': EsNoun.f('Cocina'),

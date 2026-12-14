@@ -363,7 +363,11 @@ mixin FrHints on WordingBase, FrCommon, FrStatements, FrStory {
   /// matters (GEN-106; an agent draft).
   @override
   String besideSameArea(CaseDef c, int kind, {bool several = false}) =>
-      ', ${term('samearea', 'dans la même zone')}';
+      !several && onlyOne(c, kind)
+      // « dans sa zone » where the statement says « le tapis » (owner,
+      // 2026-12-14: "in its area"; an agent draft).
+      ? ', dans sa ${term('samearea', 'zone')}'
+      : ', ${term('samearea', 'dans la même zone')}';
 
   @override
   String hintOnNotBeside(CaseDef c, int cell, int kind, Mode mode) {

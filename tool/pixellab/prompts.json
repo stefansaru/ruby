@@ -6507,7 +6507,7 @@
     "farm_cat:Pond",
     "flowers:Canal",
     "ski:Summit",
-    "frozenlake:Island"
+    "frozenlake:Pine Point"
    ],
    "floors": [
     "water",
@@ -7239,7 +7239,7 @@
     "beach:Rocks",
     "forest:Cave",
     "ski:Summit",
-    "frozenlake:Island"
+    "frozenlake:Pine Point"
    ],
    "floors": [
     "water",
@@ -7292,7 +7292,7 @@
     "beach:Rocks",
     "forest:Cave",
     "ski:Summit",
-    "frozenlake:Island"
+    "frozenlake:Pine Point"
    ],
    "floors": [
     "water",
@@ -8200,7 +8200,7 @@
     "stable:Pine Wood",
     "ski:Pine Forest",
     "frozenlake:Shore",
-    "frozenlake:Island",
+    "frozenlake:Pine Point",
     "snowtrain:Garden"
    ],
    "floors": [
@@ -8279,7 +8279,7 @@
     "ski:Pine Forest",
     "frozenlake:Fishing Hut",
     "frozenlake:Shore",
-    "frozenlake:Island",
+    "frozenlake:Pine Point",
     "winterpark:Sledge Hill"
    ],
    "floors": [
@@ -8362,7 +8362,7 @@
     "ski:Pine Forest",
     "frozenlake:Fishing Hut",
     "frozenlake:Shore",
-    "frozenlake:Island",
+    "frozenlake:Pine Point",
     "winterpark:Sledge Hill"
    ],
    "floors": [
@@ -8548,7 +8548,7 @@
     "ski:Slope",
     "ski:Pine Forest",
     "frozenlake:Shore",
-    "frozenlake:Island",
+    "frozenlake:Pine Point",
     "winterpark:Sledge Hill"
    ],
    "floors": [
@@ -8610,7 +8610,7 @@
     "ski:Slope",
     "ski:Pine Forest",
     "frozenlake:Shore",
-    "frozenlake:Island",
+    "frozenlake:Pine Point",
     "winterpark:Sledge Hill"
    ],
    "floors": [
@@ -8916,7 +8916,7 @@
     "ski:Slope",
     "ski:Pine Forest",
     "frozenlake:Shore",
-    "frozenlake:Island",
+    "frozenlake:Pine Point",
     "grandma:Snowy Garden",
     "snowtrain:Garden",
     "winterpark:Snowy Lawn",
@@ -15761,7 +15761,7 @@
     "ski:Summit",
     "frozenlake:Open Ice",
     "frozenlake:Shore",
-    "frozenlake:Island",
+    "frozenlake:Pine Point",
     "grandma:Snowy Garden",
     "snowtrain:Garden",
     "snowtrain:Forecourt",

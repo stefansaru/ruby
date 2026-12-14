@@ -14,7 +14,7 @@ front_on: yes
 modes: [detective, cats, christmas]
 periods: [today]
 places: [beach, forest, farm, camp, park, farm_cat, flowers, ski, frozenlake]
-areas: ["beach:Sea", "beach:Dunes", "beach:Rocks", "forest:Clearing", "forest:Pines", "forest:Lake", "forest:Path", "forest:Cave", "farm:Pond", "camp:Fire Ring", "camp:Lake", "camp:Woods", "park:Pond", "farm_cat:Pond", "flowers:Canal", "ski:Summit", "frozenlake:Island"]
+areas: ["beach:Sea", "beach:Dunes", "beach:Rocks", "forest:Clearing", "forest:Pines", "forest:Lake", "forest:Path", "forest:Cave", "farm:Pond", "camp:Fire Ring", "camp:Lake", "camp:Woods", "park:Pond", "farm_cat:Pond", "flowers:Canal", "ski:Summit", "frozenlake:Pine Point"]
 floors: [water, sand, rock, grass, forest, path, snow, snowy_forest]
 occupancy: block
 backed: no

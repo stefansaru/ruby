@@ -327,8 +327,19 @@ mixin PlHints on WordingBase, PlNames, PlStatements, PlStory {
   /// What a statement about being beside an object adds where its area
   /// matters (GEN-106; an agent draft).
   @override
-  String besideSameArea(CaseDef c, int kind, {bool several = false}) =>
-      ', ${term('samearea', 'w tym samym obszarze')}';
+  String besideSameArea(CaseDef c, int kind, {bool several = false}) {
+    // "w jego obszarze" where the board has one (owner, 2026-12-14: "in
+    // its area"; an agent draft): the pronoun agrees with the object.
+    if (!several && onlyOne(c, kind)) {
+      final its = switch (objectOf(c, kind).g) {
+        G.f => 'jej',
+        G.pv || G.pn => 'ich',
+        _ => 'jego',
+      };
+      return ', w $its ${term('samearea', 'obszarze')}';
+    }
+    return ', ${term('samearea', 'w tym samym obszarze')}';
+  }
 
   @override
   String hintOnNotBeside(CaseDef c, int cell, int kind, Mode mode) {

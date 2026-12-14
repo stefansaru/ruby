@@ -3924,3 +3924,17 @@ drawn in its wall as main ruled, B-12 B; packs made again).
 - Apartment stairs (24): `wide/steps_apartment_h1/_h2/_v1/_v2`, the Stairwell's area style.
 - PixelLab: 48 generations (two tile sheets, three pro flash objects). APK
   output/apk/bravo_final_4.apk.
+
+## Pine Point; "in its area"; the bravo release candidate (2026-12-14, worktree agent)
+
+- The frozen lake's "Island" is "Pine Point" (owner, 2026-12-14): the area key in
+  `lib/data/christmas.dart`, "on" in English, and each language's name (agent drafts):
+  Kiefernlandzunge, Punta de los pinos, Pointe aux pins, Punta dei pini, Sosnowy cypel, Promontório dos
+  pinheiros, Promontoriul cu pini. Critters, sprite notes and docs follow. The Christmas pack
+  regenerated (its case text names the area) and the book cases rebuilt.
+- "Beside" where the statement already says "the" object: ", in its area" ("She was beside the
+  round rug, in its area."); with "a" it stays ", in the same area as the plank bridge" (owner,
+  2026-12-14; GEN-106). Every language: in its area, the pronoun agreeing with the object where
+  needed (agent drafts). `beside_area_test`, `definite_article_test`.
+- The Romanian cats' names listed for a native check: output/scratch/ro_cat_names.txt.
+- Release APK output/apk/bravo_rc.apk.

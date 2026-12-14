@@ -14,7 +14,7 @@ front_on: yes
 modes: [detective, cats, christmas]
 periods: [today]
 places: [beach, forest, ski, frozenlake]
-areas: ["beach:Sea", "beach:Rocks", "forest:Cave", "ski:Summit", "frozenlake:Island"]
+areas: ["beach:Sea", "beach:Rocks", "forest:Cave", "ski:Summit", "frozenlake:Pine Point"]
 floors: [water, rock, snow, snowy_forest]
 occupancy: block
 tall: no

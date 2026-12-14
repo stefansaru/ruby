@@ -14,7 +14,7 @@ front_on: yes
 modes: [christmas]
 periods: [today]
 places: [cabin, workshop, stable, village, wintertown, wintercity, ski, frozenlake, grandma, snowtrain, winterpark, school_xmas]
-areas: ["cabin:Porch", "cabin:Snowy Yard", "workshop:Loading Bay", "stable:Paddock", "stable:Frozen Pond", "stable:Pine Wood", "village:Ice Rink", "village:Snowy Lane", "wintertown:Clock Square", "wintertown:Snowy Park", "wintercity:Skating Rink", "wintercity:Bus Stop", "wintercity:Rooftop Garden", "ski:Slope", "ski:Ski Lift", "ski:Pine Forest", "ski:Summit", "frozenlake:Open Ice", "frozenlake:Shore", "frozenlake:Island", "grandma:Snowy Garden", "snowtrain:Garden", "snowtrain:Forecourt", "winterpark:Snowy Lawn", "winterpark:Frozen Pond", "winterpark:Sledge Hill", "school_xmas:Snowy Yard"]
+areas: ["cabin:Porch", "cabin:Snowy Yard", "workshop:Loading Bay", "stable:Paddock", "stable:Frozen Pond", "stable:Pine Wood", "village:Ice Rink", "village:Snowy Lane", "wintertown:Clock Square", "wintertown:Snowy Park", "wintercity:Skating Rink", "wintercity:Bus Stop", "wintercity:Rooftop Garden", "ski:Slope", "ski:Ski Lift", "ski:Pine Forest", "ski:Summit", "frozenlake:Open Ice", "frozenlake:Shore", "frozenlake:Pine Point", "grandma:Snowy Garden", "snowtrain:Garden", "snowtrain:Forecourt", "winterpark:Snowy Lawn", "winterpark:Frozen Pond", "winterpark:Sledge Hill", "school_xmas:Snowy Yard"]
 floors: [deck, snow, ice, snowy_forest, stone, snowy_path]
 occupancy: block
 tall: no

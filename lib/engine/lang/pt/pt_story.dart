@@ -374,8 +374,17 @@ mixin PtHints on WordingBase, PtNames, PtCommon, PtStatements, PtStory {
   /// What a statement about being beside an object adds where its area
   /// matters (GEN-106; an agent draft).
   @override
-  String besideSameArea(CaseDef c, int kind, {bool several = false}) =>
-      ', ${term('samearea', 'na mesma área')}';
+  String besideSameArea(CaseDef c, int kind, {bool several = false}) {
+    // "na área dele" where the statement says "o tapete" (owner,
+    // 2026-12-14: "in its area"; an agent draft): "dele" agrees with the
+    // object, where "sua" could be hers.
+    if (!several && onlyOne(c, kind)) {
+      final n = objectNoun(c, kind);
+      final its = 'del${isFem(n) ? 'a' : 'e'}${isPlural(n) ? 's' : ''}';
+      return ', na ${term('samearea', 'área')} $its';
+    }
+    return ', ${term('samearea', 'na mesma área')}';
+  }
 
   @override
   String hintOnNotBeside(CaseDef c, int cell, int kind, Mode mode) {

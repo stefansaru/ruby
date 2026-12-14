@@ -79,4 +79,31 @@ void main() {
       expect(w.besideSameArea(c, tractor), matches('^[ ,]'));
     }
   });
+
+  test('GEN-106 where the statement says "the" object, ", in its area"; '
+      'with "a", ", in the same area as the" object (owner, 2026-12-14)', () {
+    final bed = kind('bed');
+    final said = plain(en.clue(c, Is(adam, BesideKind(bed)), Mode.detective));
+    expect(said, endsWith('beside the bed, in its area.'));
+    expect(
+      plain(en.besideSameArea(c, tractor)),
+      ', in the same area as the '
+      'tractor',
+    );
+    expect(
+      plain(en.besideSameArea(c, bed, several: true)),
+      ', in the same '
+      'area as the beds',
+    );
+    expect(
+      plain(wordings[Language.ro]!.besideSameArea(c, bed)),
+      ', în zona lui',
+    );
+    for (final w in wordings.values) {
+      final one = plain(w.besideSameArea(c, bed));
+      final two = plain(w.besideSameArea(c, tractor));
+      expect(one, matches('^[ ,]'), reason: w.language.name);
+      expect(one, isNot(two), reason: w.language.name);
+    }
+  });
 }

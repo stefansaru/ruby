@@ -14,7 +14,7 @@ front_on: yes
 modes: [detective, christmas]
 periods: [today]
 places: [forest, camp, stable, ski, frozenlake, winterpark]
-areas: ["forest:Clearing", "forest:Pines", "forest:Path", "camp:Fire Ring", "camp:Tents", "camp:Woods", "stable:Pine Wood", "ski:Slope", "ski:Pine Forest", "frozenlake:Shore", "frozenlake:Island", "winterpark:Sledge Hill"]
+areas: ["forest:Clearing", "forest:Pines", "forest:Path", "camp:Fire Ring", "camp:Tents", "camp:Woods", "stable:Pine Wood", "ski:Slope", "ski:Pine Forest", "frozenlake:Shore", "frozenlake:Pine Point", "winterpark:Sledge Hill"]
 floors: [grass, forest, path, snowy_forest, snow]
 occupancy: sit
 tall: no

@@ -662,7 +662,7 @@ const Map<String, ItNoun> itAreas = <String, ItNoun>{
   'Ice Rink': ItNoun.f('Pista', prep: 'su'),
   'Inn': ItNoun.f('Locanda'),
   'Interview Room': ItNoun.f('Sala interrogatori'),
-  'Island': ItNoun.f('Isola', prep: 'su'),
+  'Pine Point': ItNoun.f('Punta dei pini', prep: 'su'),
   'Jetty': ItNoun.m('Pontile', prep: 'su'),
   // English "Pavement" (problem 80); not "edicola", the kiosk.
   'Kiosk Corner': ItNoun.m('Marciapiede', prep: 'su'),

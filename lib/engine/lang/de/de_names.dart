@@ -841,7 +841,7 @@ const Map<String, DeArea> deAreas = <String, DeArea>{
   'Shore': DeArea('Ufer', _n, 'an'),
   // "Shed" in English (owner, problem 101).
   'Boat House': DeArea('Schuppen', _m),
-  'Island': DeArea('Insel', _f, 'auf'),
+  'Pine Point': DeArea('Kiefernlandzunge', _f, 'auf'),
   'Warming Hut': DeArea('Wärmehütte', _f),
   // "Garden", "Lawn", "Path", "Slope" in English.
   'Snowy Garden': DeArea('Garten', _m),

@@ -892,7 +892,7 @@ const Map<String, FrArea> frAreas = <String, FrArea>{
   'Shore': FrArea('Rivage', _m, 'sur'),
   // "Remise", a shed (owner, 2026-12-05, problem 101, approved).
   'Boat House': FrArea('Remise', _f),
-  'Island': FrArea('Île', _f, 'sur'),
+  'Pine Point': FrArea('Pointe aux pins', _f, 'sur'),
   'Warming Hut': FrArea('Refuge', _m),
   'Study': FrArea('Bureau', _m),
   'Road': FrArea('Route', _f, 'sur'),

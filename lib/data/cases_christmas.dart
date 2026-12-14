@@ -1321,7 +1321,7 @@ setting frozenlake
 lost wreath
 area A Warming Hut
 area B Shore
-area C Island
+area C Pine Point
 kind f block fireplace
 kind d block pine tree
 kind 3 block big rock
@@ -2409,7 +2409,7 @@ setting frozenlake
 lost stocking
 area A Fishing Hut
 area B Warming Hut
-area C Island
+area C Pine Point
 kind t sit stool
 kind f block fireplace
 kind g sit log
@@ -2778,7 +2778,7 @@ solution P=1:4:1 T=1:2:2 B=1:1:3 ?=1:3:4
 case christmas-tutorial-092
 setting frozenlake
 lost present
-area A Island
+area A Pine Point
 area B Shore
 area C Fishing Hut
 kind g sit log
@@ -3529,7 +3529,7 @@ setting frozenlake
 lost stocking
 area A Open Ice
 area B Jetty
-area C Island
+area C Pine Point
 kind i block ice hole
 kind l block lantern
 kind g sit log
@@ -5019,7 +5019,7 @@ case christmas-tutorial-164
 setting frozenlake
 lost toy_drum
 area A Warming Hut
-area B Island
+area B Pine Point
 area C Shore
 kind f block fireplace
 kind 2 block small rock
@@ -5390,7 +5390,7 @@ solution C=1:4:1 P=1:3:2 G=1:1:3 ?=1:2:4
 case christmas-tutorial-176
 setting frozenlake
 lost bell
-area A Island
+area A Pine Point
 area B Shore
 area C Warming Hut
 kind 3 block big rock
@@ -7592,7 +7592,7 @@ case christmas-easy-036
 setting frozenlake
 lost toy_train
 area A Shore
-area B Island
+area B Pine Point
 area C Fishing Hut
 area D Open Ice
 kind d block pine tree
@@ -8568,7 +8568,7 @@ solution M=1:2:3 D=1:3:5 C=1:5:4 B=1:1:1 ?=1:4:2
 case christmas-easy-060
 setting frozenlake
 lost candy_cane
-area A Island
+area A Pine Point
 area B Boat House
 area C Fishing Hut
 area D Open Ice
@@ -9063,7 +9063,7 @@ solution C=1:2:2 G=1:1:6 M=1:6:5 V=1:4:3 P=1:3:1 ?=1:5:4
 case christmas-easy-072
 setting frozenlake
 lost toy_train
-area A Island
+area A Pine Point
 area B Open Ice
 area C Jetty
 area D Fishing Hut
@@ -9560,7 +9560,7 @@ solution F=1:4:3 G=1:2:6 B=1:3:5 D=1:5:2 V=1:6:1 ?=1:1:4
 case christmas-easy-084
 setting frozenlake
 lost star
-area A Island
+area A Pine Point
 area B Warming Hut
 area C Fishing Hut
 area D Open Ice
@@ -10566,7 +10566,7 @@ lost wreath
 area A Jetty
 area B Shore
 area C Warming Hut
-area D Island
+area D Pine Point
 area E Open Ice
 kind l block lantern
 kind b sit garden bench
@@ -11125,7 +11125,7 @@ case christmas-easy-120
 setting frozenlake
 lost present
 area A Shore
-area B Island
+area B Pine Point
 area C Open Ice
 area D Warming Hut
 area E Jetty
@@ -11683,7 +11683,7 @@ case christmas-easy-132
 setting frozenlake
 lost candy_cane
 area A Open Ice
-area B Island
+area B Pine Point
 area C Fishing Hut
 area D Shore
 area E Jetty
@@ -12230,7 +12230,7 @@ case christmas-easy-144
 setting frozenlake
 lost wreath
 area A Fishing Hut
-area B Island
+area B Pine Point
 area C Open Ice
 area D Shore
 area E Warming Hut
@@ -12806,7 +12806,7 @@ setting frozenlake
 lost bell
 area A Open Ice
 area B Jetty
-area C Island
+area C Pine Point
 area D Fishing Hut
 area E Warming Hut
 kind i block ice hole
@@ -13372,7 +13372,7 @@ setting frozenlake
 lost mitten
 area A Shore
 area B Open Ice
-area C Island
+area C Pine Point
 area D Warming Hut
 area E Jetty
 kind n block snow pile
@@ -13938,7 +13938,7 @@ setting frozenlake
 lost stocking
 area A Boat House
 area B Fishing Hut
-area C Island
+area C Pine Point
 area D Open Ice
 area E Shore
 kind z sit boat
@@ -14504,7 +14504,7 @@ solution D=1:2:6 M=1:4:2 T=1:5:5 G=1:6:1 B=1:3:3 ?=1:1:4
 case christmas-easy-192
 setting frozenlake
 lost present
-area A Island
+area A Pine Point
 area B Open Ice
 area C Boat House
 area D Fishing Hut
@@ -16318,7 +16318,7 @@ solution S=1:6:1 C=1:1:4 B=1:3:2 P=1:4:5 V=1:2:6 ?=1:5:3
 case christmas-normal-028
 setting frozenlake
 lost toy_drum
-area A Island
+area A Pine Point
 area B Open Ice
 area C Fishing Hut
 area D Warming Hut
@@ -16934,7 +16934,7 @@ solution D=1:5:3 B=1:4:2 T=1:6:1 S=1:2:5 V=1:3:6 ?=1:1:4
 case christmas-normal-040
 setting frozenlake
 lost bell
-area A Island
+area A Pine Point
 area B Open Ice
 area C Jetty
 area D Shore
@@ -17540,7 +17540,7 @@ lost stocking
 area A Warming Hut
 area B Shore
 area C Open Ice
-area D Island
+area D Pine Point
 area E Jetty
 kind f block fireplace
 kind 6 block long table
@@ -19372,7 +19372,7 @@ area A Open Ice
 area B Shore
 area C Boat House
 area D Fishing Hut
-area E Island
+area E Pine Point
 kind i block ice hole
 kind p block snow bank
 kind d block pine tree
@@ -20673,7 +20673,7 @@ area B Open Ice
 area C Shore
 area D Boat House
 area E Fishing Hut
-area F Island
+area F Pine Point
 kind f block fireplace
 kind 6 block long table
 kind i block ice hole
@@ -20917,7 +20917,7 @@ area A Boat House
 area B Shore
 area C Fishing Hut
 area D Open Ice
-area E Island
+area E Pine Point
 area F Warming Hut
 kind z sit boat
 kind c block crate
@@ -21219,7 +21219,7 @@ area B Open Ice
 area C Shore
 area D Fishing Hut
 area E Jetty
-area F Island
+area F Pine Point
 kind f block fireplace
 kind i block ice hole
 kind p block snow bank
@@ -21387,7 +21387,7 @@ setting frozenlake
 lost snow_globe
 area A Boat House
 area B Shore
-area C Island
+area C Pine Point
 area D Warming Hut
 area E Open Ice
 area F Fishing Hut
@@ -23536,7 +23536,7 @@ lost candy_cane
 area A Warming Hut
 area B Fishing Hut
 area C Jetty
-area D Island
+area D Pine Point
 area E Open Ice
 area F Boat House
 kind f block fireplace
@@ -24238,7 +24238,7 @@ setting frozenlake
 lost toy_train
 area A Jetty
 area B Boat House
-area C Island
+area C Pine Point
 area D Shore
 area E Warming Hut
 area F Open Ice
@@ -24945,7 +24945,7 @@ setting frozenlake
 lost star
 area A Shore
 area B Open Ice
-area C Island
+area C Pine Point
 area D Jetty
 area E Fishing Hut
 area F Warming Hut
@@ -25652,7 +25652,7 @@ lost candy_cane
 area A Open Ice
 area B Shore
 area C Fishing Hut
-area D Island
+area D Pine Point
 area E Warming Hut
 area F Boat House
 kind i block ice hole
@@ -26367,7 +26367,7 @@ area B Warming Hut
 area C Jetty
 area D Open Ice
 area E Fishing Hut
-area F Island
+area F Pine Point
 kind d block pine tree
 kind f block fireplace
 kind m sit armchair
@@ -27798,7 +27798,7 @@ lost candy_cane
 area A Jetty
 area B Open Ice
 area C Fishing Hut
-area D Island
+area D Pine Point
 area E Shore
 area F Warming Hut
 kind q sit long bench
@@ -29284,7 +29284,7 @@ lost present
 area A Boat House
 area B Jetty
 area C Warming Hut
-area D Island
+area D Pine Point
 area E Open Ice
 area F Fishing Hut
 area G Shore
@@ -29356,7 +29356,7 @@ area A Open Ice
 area B Boat House
 area C Warming Hut
 area D Jetty
-area E Island
+area E Pine Point
 area F Fishing Hut
 kind i block ice hole
 kind 0 sit canoe
@@ -29967,7 +29967,7 @@ area A Fishing Hut
 area B Shore
 area C Warming Hut
 area D Jetty
-area E Island
+area E Pine Point
 area F Open Ice
 kind c block crate
 kind d block pine tree
@@ -30083,7 +30083,7 @@ area A Jetty
 area B Fishing Hut
 area C Boat House
 area D Shore
-area E Island
+area E Pine Point
 area F Warming Hut
 area G Open Ice
 kind c block crate
@@ -30503,7 +30503,7 @@ lost toy_drum
 area A Shore
 area B Boat House
 area C Fishing Hut
-area D Island
+area D Pine Point
 area E Jetty
 area F Warming Hut
 area G Open Ice
@@ -30919,7 +30919,7 @@ area C Warming Hut
 area D Open Ice
 area E Fishing Hut
 area F Boat House
-area G Island
+area G Pine Point
 kind w block fence
 kind g sit log
 kind f block fireplace
@@ -32605,7 +32605,7 @@ case christmas-hard-104
 setting frozenlake
 lost mitten
 area A Shore
-area B Island
+area B Pine Point
 area C Fishing Hut
 area D Open Ice
 area E Jetty
@@ -33349,7 +33349,7 @@ solution F=1:2:3 G=2:2:3 N=2:3:1 C=1:1:1 P=2:1:2 S=2:4:4 M=1:3:2 ?=1:4:4
 case christmas-hard-116
 setting frozenlake
 lost stocking
-area A Island
+area A Pine Point
 area B Warming Hut
 area C Shore
 area D Fishing Hut
@@ -34136,7 +34136,7 @@ solution C=1:3:4 F=1:1:7 S=1:8:3 B=1:2:1 N=1:5:5 D=1:7:8 V=1:6:2 ?=1:4:6
 case christmas-hard-128
 setting frozenlake
 lost toy_drum
-area A Island
+area A Pine Point
 area B Shore
 area C Fishing Hut
 area D Open Ice
@@ -35545,7 +35545,7 @@ case christmas-hard-152
 setting frozenlake
 lost stocking
 area A Shore
-area B Island
+area B Pine Point
 area C Open Ice
 area D Jetty
 area E Boat House
@@ -36239,7 +36239,7 @@ area B Warming Hut
 area C Shore
 area D Boat House
 area E Open Ice
-area F Island
+area F Pine Point
 kind t sit stool
 kind f block fireplace
 kind 6 block long table
@@ -36981,7 +36981,7 @@ area A Jetty
 area B Boat House
 area C Shore
 area D Open Ice
-area E Island
+area E Pine Point
 area F Fishing Hut
 area G Warming Hut
 kind q sit long bench
@@ -37828,7 +37828,7 @@ solution S=1:6:1 M=1:2:7 T=1:5:4 G=1:8:2 N=1:3:3 C=1:1:6 J=1:4:8 ?=1:7:5
 case christmas-hard-188
 setting frozenlake
 lost snow_globe
-area A Island
+area A Pine Point
 area B Warming Hut
 area C Shore
 area D Jetty
@@ -38654,7 +38654,7 @@ lost toy_train
 area A Shore
 area B Open Ice
 area C Jetty
-area D Island
+area D Pine Point
 area E Boat House
 area F Fishing Hut
 area G Warming Hut
@@ -39499,7 +39499,7 @@ lost bell
 area A Shore
 area B Jetty
 area C Boat House
-area D Island
+area D Pine Point
 area E Warming Hut
 area F Open Ice
 area G Fishing Hut
@@ -40345,7 +40345,7 @@ area C Open Ice
 area D Warming Hut
 area E Shore
 area F Jetty
-area G Island
+area G Pine Point
 kind 0 sit canoe
 kind v sit corner bench
 kind i block ice hole
@@ -41185,7 +41185,7 @@ area B Open Ice
 area C Boat House
 area D Shore
 area E Warming Hut
-area F Island
+area F Pine Point
 area G Fishing Hut
 kind l block lantern
 kind i block ice hole
@@ -42039,7 +42039,7 @@ area C Fishing Hut
 area D Warming Hut
 area E Boat House
 area F Open Ice
-area G Island
+area G Pine Point
 kind l block lantern
 kind d block pine tree
 kind r block log pile
@@ -42892,7 +42892,7 @@ area A Fishing Hut
 area B Boat House
 area C Shore
 area D Open Ice
-area E Island
+area E Pine Point
 area F Jetty
 area G Warming Hut
 kind a block small table
@@ -43751,7 +43751,7 @@ lost toy_train
 area A Open Ice
 area B Shore
 area C Jetty
-area D Island
+area D Pine Point
 area E Boat House
 area F Warming Hut
 area G Fishing Hut
@@ -44675,7 +44675,7 @@ solution J=1:3:4 V=1:7:3 P=1:4:5 S=1:2:9 N=1:5:1 B=1:6:8 C=1:1:2 D=1:9:6 ?=1:8:7
 case christmas-expert-084
 setting frozenlake
 lost star
-area A Island
+area A Pine Point
 area B Jetty
 area C Fishing Hut
 area D Shore
@@ -45599,7 +45599,7 @@ lost candy_cane
 area A Warming Hut
 area B Open Ice
 area C Boat House
-area D Island
+area D Pine Point
 area E Shore
 area F Fishing Hut
 area G Jetty
@@ -46528,7 +46528,7 @@ lost wreath
 area A Boat House
 area B Warming Hut
 area C Open Ice
-area D Island
+area D Pine Point
 area E Fishing Hut
 area F Shore
 area G Jetty
@@ -47328,7 +47328,7 @@ lost present
 rule liar
 area A Warming Hut
 area B Open Ice
-area C Island
+area C Pine Point
 area D Shore
 area E Jetty
 area F Fishing Hut
@@ -48010,7 +48010,7 @@ lost candy_cane
 rule liar
 area A Fishing Hut
 area B Warming Hut
-area C Island
+area C Pine Point
 area D Boat House
 area E Shore
 area F Open Ice
@@ -49366,7 +49366,7 @@ setting frozenlake
 lost present
 rule liar
 area A Shore
-area B Island
+area B Pine Point
 area C Open Ice
 area D Warming Hut
 area E Jetty
@@ -50210,7 +50210,7 @@ lost mitten
 rule notouch
 area A Boat House
 area B Jetty
-area C Island
+area C Pine Point
 area D Shore
 area E Fishing Hut
 area F Warming Hut
@@ -51083,7 +51083,7 @@ lost stocking
 rule notouch
 area A Shore
 area B Boat House
-area C Island
+area C Pine Point
 area D Jetty
 area E Open Ice
 area F Warming Hut
@@ -51945,7 +51945,7 @@ case christmas-expert-192
 setting frozenlake
 lost present
 rule notouch
-area A Island
+area A Pine Point
 area B Open Ice
 area C Warming Hut
 area D Boat House
@@ -52838,7 +52838,7 @@ area A Shore
 area B Boat House
 area C Open Ice
 area D Jetty
-area E Island
+area E Pine Point
 area F Fishing Hut
 area G Warming Hut
 kind e sit sleigh
@@ -53843,7 +53843,7 @@ lost stocking
 area A Boat House
 area B Open Ice
 area C Jetty
-area D Island
+area D Pine Point
 area E Shore
 area F Warming Hut
 area G Fishing Hut
@@ -54838,7 +54838,7 @@ case christmas-huge-028
 setting frozenlake
 lost toy_drum
 area A Open Ice
-area B Island
+area B Pine Point
 area C Warming Hut
 area D Jetty
 area E Fishing Hut
@@ -55846,7 +55846,7 @@ setting frozenlake
 lost bell
 area A Open Ice
 area B Boat House
-area C Island
+area C Pine Point
 area D Warming Hut
 area E Jetty
 area F Shore
@@ -56861,7 +56861,7 @@ solution J=1:5:1 M=1:8:5 C=1:1:6 S=1:4:8 V=1:9:7 P=1:3:2 N=1:6:9 T=1:10:10 G=1:7
 case christmas-huge-052
 setting frozenlake
 lost stocking
-area A Island
+area A Pine Point
 area B Boat House
 area C Fishing Hut
 area D Open Ice
@@ -57887,7 +57887,7 @@ lost toy_drum
 area A Warming Hut
 area B Jetty
 area C Shore
-area D Island
+area D Pine Point
 area E Fishing Hut
 area F Open Ice
 area G Boat House
@@ -58923,7 +58923,7 @@ case christmas-huge-076
 setting frozenlake
 lost bell
 area A Open Ice
-area B Island
+area B Pine Point
 area C Shore
 area D Jetty
 area E Boat House
@@ -59998,7 +59998,7 @@ case christmas-huge-088
 setting frozenlake
 lost snow_globe
 area A Shore
-area B Island
+area B Pine Point
 area C Boat House
 area D Fishing Hut
 area E Jetty
@@ -61089,7 +61089,7 @@ setting frozenlake
 lost toy_train
 area A Jetty
 area B Boat House
-area C Island
+area C Pine Point
 area D Fishing Hut
 area E Warming Hut
 area F Shore
@@ -62187,7 +62187,7 @@ area B Boat House
 area C Shore
 area D Jetty
 area E Warming Hut
-area F Island
+area F Pine Point
 area G Fishing Hut
 kind i block ice hole
 kind s sit sledge
@@ -63272,7 +63272,7 @@ lost snow_globe
 area A Warming Hut
 area B Shore
 area C Fishing Hut
-area D Island
+area D Pine Point
 area E Open Ice
 area F Jetty
 area G Boat House
@@ -64375,7 +64375,7 @@ setting frozenlake
 lost toy_train
 area A Fishing Hut
 area B Boat House
-area C Island
+area C Pine Point
 area D Shore
 area E Open Ice
 area F Jetty
@@ -65541,7 +65541,7 @@ case christmas-huge-148
 setting frozenlake
 lost star
 area A Shore
-area B Island
+area B Pine Point
 area C Boat House
 area D Jetty
 area E Open Ice
@@ -66708,7 +66708,7 @@ area C Boat House
 area D Open Ice
 area E Fishing Hut
 area F Warming Hut
-area G Island
+area G Pine Point
 kind r block log pile
 kind n block snow pile
 kind c block crate
@@ -67878,7 +67878,7 @@ case christmas-huge-172
 setting frozenlake
 lost toy_train
 area A Warming Hut
-area B Island
+area B Pine Point
 area C Boat House
 area D Open Ice
 area E Fishing Hut
@@ -69031,7 +69031,7 @@ solution G=1:7:10 B=1:5:7 N=1:6:4 V=1:12:11 T=1:9:2 C=1:8:8 J=1:2:9 D=1:4:3 F=1:
 case christmas-huge-184
 setting frozenlake
 lost star
-area A Island
+area A Pine Point
 area B Shore
 area C Open Ice
 area D Warming Hut
@@ -70211,7 +70211,7 @@ area B Jetty
 area C Boat House
 area D Open Ice
 area E Shore
-area F Island
+area F Pine Point
 area G Fishing Hut
 kind f block fireplace
 kind 5 sit long rug

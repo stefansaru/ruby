@@ -4389,7 +4389,7 @@ floor maps of `lib/data/` read as text. The table, saved to
 | roof_tiles.png | Roofs | 4.0 / 4 | 8.0 / 8 | fine |
 | sand.png | Caravan Camp, Dunes, High Dunes, Playground, Sand | - / 1 | - / 3 | textureless |
 | snow.png | Loading Bay, Paddock, Playground (winterpark), Rooftop Garden, Shore, Sledge Hill, Slope, Snowy Garden, Snowy Lane, Snowy Lawn, Snowy Park, Snowy Yard, Summit | - / 1 | - / 4 | textureless |
-| snowy_forest.png | Island, Pine Forest, Pine Wood | 2.0 / 4 | 2.0 / 5 | textureless |
+| snowy_forest.png | Pine Point, Pine Forest, Pine Wood | 2.0 / 4 | 2.0 / 5 | textureless |
 | snowy_path.png | Bus Stop, Ski Lift, Snowy Path | - / 2 | 2.0 / 5 | textureless |
 | soil.png | Field, Tulip Beds | - / 4 | 5.3 / 5 | textureless |
 | stone.png | Carol Hall, Clock Square, Courtyard, Dino Room, Entrance, Front Desk, Ghat, Hall (catcafe), Lobby, Plaza, Reception, Ruins, Square, Stairwell, Station Hall, Temple, Temple Steps, Terrace | - / 3 | 2.0 / 2 | coarse |
@@ -5615,7 +5615,7 @@ design (stage 7).
 ## 22. Calm floors, floor styles, every lamp alive, the apartment stairs (2026-12-14; DRAFTS, the owner's findings 18 to 25)
 
 - **Calm floors** (input/18 and 19.jpeg; ArtPipeline L36): the snowy path (the platforms of the Snow
-  Train) and the snowy forest (the Woods, the Island) redrawn by PixelLab (`create_tiles_pro`,
+  Train) and the snowy forest (the Woods, Pine Point) redrawn by PixelLab (`create_tiles_pro`,
   "calm ... very low contrast, very little detail") and dimmed a little under the snow (222, 218);
   the cobbles from the same sheet; straw, meadow, metal, rock and forest, the busiest of the rest,
   at half their contrast round their mean (`tool/pixellab/calm_floors.py`; the old drawings kept as

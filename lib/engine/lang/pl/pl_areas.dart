@@ -312,7 +312,7 @@ const Map<String, Place> plAreas = <String, Place>{
   'Shore': Place('Brzeg', 'na', 'brzegu'),
   // "Szopa", a shed (owner, 2026-12-05, problem 101, approved).
   'Boat House': Place('Szopa', 'w', 'szopie'),
-  'Island': Place('Wyspa', 'na', 'wyspie'),
+  'Pine Point': Place('Sosnowy cypel', 'na', 'sosnowym cyplu'),
   // "Ogrzewalnia" is also a winter shelter for the homeless (ChatGPT + Gemini
   // review, 2026-12-06; the words: Gemini).
   'Warming Hut': Place('Ciepły domek', 'w', 'ciepłym domku'),

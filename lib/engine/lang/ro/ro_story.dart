@@ -273,8 +273,16 @@ mixin RoHints on WordingBase, RoNames, RoCommon, RoStatements, RoStory {
   /// What a statement about being beside an object adds where its area
   /// matters (GEN-106; an agent draft).
   @override
-  String besideSameArea(CaseDef c, int kind, {bool several = false}) =>
-      ', ${term('samearea', 'în aceeași zonă')}';
+  String besideSameArea(CaseDef c, int kind, {bool several = false}) {
+    // "în zona lui" where the statement says "covorul rotund" (owner,
+    // 2026-12-14: "in its area"; an agent draft): the pronoun agrees.
+    if (!several && onlyOne(c, kind)) {
+      final n = objectNoun(c, kind);
+      final its = n.plural ? 'lor' : (n.fem ? 'ei' : 'lui');
+      return ', în ${term('samearea', 'zona')} $its';
+    }
+    return ', ${term('samearea', 'în aceeași zonă')}';
+  }
 
   @override
   String hintOnNotBeside(CaseDef c, int cell, int kind, Mode mode) {

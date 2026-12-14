@@ -323,7 +323,11 @@ mixin ItHints on WordingBase, ItNames, ItCommon, ItStatements, ItStory {
   /// matters (GEN-106; an agent draft).
   @override
   String besideSameArea(CaseDef c, int kind, {bool several = false}) =>
-      ', ${term('samearea', 'nella stessa zona')}';
+      !several && onlyOne(c, kind)
+      // "nella sua zona" where the statement says "il tappeto" (owner,
+      // 2026-12-14: "in its area"; an agent draft).
+      ? ', nella sua ${term('samearea', 'zona')}'
+      : ', ${term('samearea', 'nella stessa zona')}';
 
   @override
   String hintOnNotBeside(CaseDef c, int cell, int kind, Mode mode) {

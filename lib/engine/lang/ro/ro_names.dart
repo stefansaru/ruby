@@ -877,7 +877,7 @@ const Map<String, RoArea> roAreas = <String, RoArea>{
   // "Magazie": owner, 2026-12-06 (review walkthrough); "Hambar" (problem
   // 101, 2026-12-05) until then, a grain barn.
   'Boat House': RoArea('Magazie', 'în', 'magazie'),
-  'Island': RoArea('Insulă', 'pe', 'insulă'),
+  'Pine Point': RoArea('Promontoriul cu pini', 'pe', 'promontoriul', '', 'cu pini'),
   'Warming Hut': RoArea('Refugiu', 'în', 'refugiu'),
   // the lessons and the glossary's pictures
   'Study': RoArea('Birou', 'în', 'birou'),

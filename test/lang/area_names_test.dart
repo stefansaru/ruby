@@ -288,9 +288,15 @@ const Map<String, String> _kitchenCorners = <String, String>{
   'hotel|Kitchen / kitchen corner counter': _kitchenCorner,
 };
 
+/// The frozen lake's land running into the ice, with its pines (owner,
+/// 2026-12-14: "Island" renamed "Pine Point" in every language).
+const String _pinePoint =
+    'owner, 2026-12-14: the point is named for its pines, a pine tree on it';
+
 const Map<String, Map<String, String>>
 approvedOverlaps = <String, Map<String, String>>{
   'en-GB': <String, String>{
+    'frozenlake|Pine Point / pine tree': _pinePoint,
     ..._gardenBenches,
     ..._kitchenCorners,
     'school|Canteen / canteen counter': _canteenCounter,
@@ -313,6 +319,7 @@ approvedOverlaps = <String, Map<String, String>>{
     'workshop|Toy Bench / drying rack': _toyRack,
   },
   'en-US': <String, String>{
+    'frozenlake|Pine Point / pine tree': _pinePoint,
     ..._gardenBenches,
     ..._kitchenCorners,
     // en-US "Cafeteria / cafeteria counter" (owner, 2026-12-12, the
@@ -334,6 +341,7 @@ approvedOverlaps = <String, Map<String, String>>{
   },
   // Italian (2026-12-07, agent draft, TODO 142).
   'it': <String, String>{
+    'frozenlake|Pine Point / pine tree': _pinePoint,
     ..._gardenBenches,
     'frozenlake|Open Ice / ice hole':
         'the hole is cut in that ice: "sul Ghiaccio" and "accanto al buco nel '
@@ -352,6 +360,7 @@ approvedOverlaps = <String, Map<String, String>>{
         '2026-12-07)',
   },
   'pl': <String, String>{
+    'frozenlake|Pine Point / pine tree': _pinePoint,
     'catcafe|Garden / garden bench': _gardenBench,
     'flowers|Tulip Beds / garden bench': _gardenBench,
     'museum|Garden / garden bench': _gardenBench,
@@ -372,6 +381,7 @@ approvedOverlaps = <String, Map<String, String>>{
         'tell them apart, as the Post Office / postbox (owner, 2026-12-08)',
   },
   'pt-BR': <String, String>{
+    'frozenlake|Pine Point / pine tree': _pinePoint,
     ..._gardenBenches,
     'hotel|Bar / bar counter':
         'a bar has a bar counter (room audit, owner 2026-12-05)',
@@ -399,6 +409,7 @@ approvedOverlaps = <String, Map<String, String>>{
         '2026-12-07)',
   },
   'pt-PT': <String, String>{
+    'frozenlake|Pine Point / pine tree': _pinePoint,
     ..._gardenBenches,
     'hotel|Bar / bar counter':
         'a bar has a bar counter (room audit, owner 2026-12-05)',
@@ -424,6 +435,7 @@ approvedOverlaps = <String, Map<String, String>>{
     'workshop|Mail Room / postbox': _mailRoom,
   },
   'ro': <String, String>{
+    'frozenlake|Pine Point / pine tree': _pinePoint,
     'catcafe|Garden / garden bench': _gardenBench,
     // "tejghea de bucătărie", as the English gained "kitchen" (owner,
     // 2026-12-12, the gameplay audit C-34).
@@ -469,6 +481,7 @@ approvedOverlaps = <String, Map<String, String>>{
         '2026-12-08)',
   },
   'es': <String, String>{
+    'frozenlake|Pine Point / pine tree': _pinePoint,
     'catcafe|Garden / garden bench': _gardenBench,
     'flowers|Tea Garden / garden bench': _gardenBench,
     'flowers|Tulip Beds / garden bench': _gardenBench,
@@ -497,6 +510,7 @@ approvedOverlaps = <String, Map<String, String>>{
         'bathroom and bathtub: baño and bañera, a room and a thing',
   },
   'fr': <String, String>{
+    'frozenlake|Pine Point / pine tree': _pinePoint,
     'catcafe|Garden / garden bench': _gardenBench,
     'flowers|Tea Garden / garden bench': _gardenBench,
     'flowers|Tulip Beds / garden bench': _gardenBench,

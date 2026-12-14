@@ -271,10 +271,19 @@ mixin EnHints on WordingBase, EnCommon, EnStatements, EnStory {
   /// ", in the same area as the plank bridge" (GEN-106; the owner's
   /// sentence, 2026-12-14: "She was beside a plank bridge, in the same area
   /// as the plank bridge.").
+  /// Where the statement already says "the round rug" (the board has one),
+  /// ", in its area" (owner, 2026-12-14: "She was beside the round rug, in
+  /// its area."); "their" for a noun said in the plural ("the reeds").
   @override
-  String besideSameArea(CaseDef c, int kind, {bool several = false}) =>
-      ', in the ${term('samearea', 'same area')} as the '
-      '${several ? enPlural(objectName(c, kind)) : objectName(c, kind)}';
+  String besideSameArea(CaseDef c, int kind, {bool several = false}) {
+    final noun = objectName(c, kind);
+    if (!several && onlyOne(c, kind)) {
+      final its = enPlurals.contains(noun) ? 'their' : 'its';
+      return ', in $its ${term('samearea', 'area')}';
+    }
+    return ', in the ${term('samearea', 'same area')} as the '
+        '${several ? enPlural(noun) : noun}';
+  }
 
   @override
   String hintTakeOff(CaseDef c, int person, Mode mode) {

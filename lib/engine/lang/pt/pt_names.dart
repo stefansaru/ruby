@@ -797,7 +797,7 @@ const Map<String, N> brAreas = <String, N>{
   'Jetty': ('Cais', 'm'),
   'Shore': ('Margem', 'f'),
   'Boat House': ('Galpão', 'm'),
-  'Island': ('Ilha', 'f'),
+  'Pine Point': ('Promontório dos pinheiros', 'm'),
   // ChatGPT + Gemini review, 2026-12-06 (15 letters).
   'Warming Hut': ('Abrigo', 'm'),
   // The lessons and the glossary's pictures

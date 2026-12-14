@@ -3327,7 +3327,7 @@ WAITING_LONG = {
         "Jetty": ["footbridge", "boat", "long bench"],
         "Shore": ["sleigh", "fallen tree", "boat"],
         "Boat House": ["boat", "canoe", "ladder"],
-        "Island": ["fallen tree", "big rock", "log pile"],
+        "Pine Point": ["fallen tree", "big rock", "log pile"],
         "Warming Hut": ["corner sofa", "long rug", "long table"],
     },
 }

@@ -72,7 +72,7 @@ String enPlural(String name) {
 /// English (UK) name of the area, the key every case stores.
 const Set<String> enOnAreas = <String>{
   'Terrace', 'Sun Terrace', 'Roof Terrace', 'Deck', 'Bridge', 'Bow', //
-  'Jetty', 'Pier', 'Island', 'Lawn', 'Snowy Lawn', 'Path', 'Snowy Path',
+  'Jetty', 'Pier', 'Pine Point', 'Lawn', 'Snowy Lawn', 'Path', 'Snowy Path',
   'Piste', 'Summit', 'Shore', 'Rocks', 'Porch', 'Open Ice', 'Frozen Pond',
   'Sledge Hill', 'Ice Rink', 'Skating Rink',
   // On the ice of the frozen stream (GEN-094, 2026-12-11).

@@ -17,7 +17,7 @@ front_on: n/a
 modes: [christmas]
 periods: []
 places: [cabin, stable, ski, frozenlake, winterpark]
-areas: ["cabin:Snowy Yard", "stable:Pine Wood", "ski:Pine Forest", "frozenlake:Island", "winterpark:Sledge Hill"]
+areas: ["cabin:Snowy Yard", "stable:Pine Wood", "ski:Pine Forest", "frozenlake:Pine Point", "winterpark:Sledge Hill"]
 floors: [snow, "ice edge"]
 occupancy: n/a
 tall: no

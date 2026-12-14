@@ -191,7 +191,7 @@ ROCK, WATER, SNOW, SNOWFOREST, ICE, PATH, SNOWPATH, STREET, PLATFORM, ROOF.
 - **SAND (3)**: beach:Sand, beach:Dunes, park:Playground
 - **SHIP (8)**: ship:Bridge, ship:Cabin, ship:Galley, ship:Hold, ship_vintage:Bridge, ship_vintage:Cabin, ship_vintage:Galley, ship_vintage:Hold
 - **SNOW (11)**: stable:Paddock, village:Snowy Lane, wintertown:Snowy Park, ski:Slope, ski:Summit, frozenlake:Shore, grandma:Snowy Garden, snowtrain:Garden, winterpark:Snowy Lawn, winterpark:Playground, winterpark:Sledge Hill
-- **SNOWFOREST (3)**: stable:Pine Wood, ski:Pine Forest, frozenlake:Island
+- **SNOWFOREST (3)**: stable:Pine Wood, ski:Pine Forest, frozenlake:Pine Point
 - **SNOWPATH (4)**: wintercity:Bus Stop, ski:Ski Lift, snowtrain:Forecourt, winterpark:Snowy Path
 - **SOIL (3)**: farm:Field, farm_cat:Field, flowers:Tulip Beds
 - **SQUARE (7)**: city:Square, paris:Terrace, paris:Plaza, village:Market, village:Square, wintertown:Christmas Market, wintertown:Clock Square
@@ -245,7 +245,7 @@ building per room; a train has one car per room.
 | 29 | SNOW / SQUARE | 744 | 222 | kerb / stone edging | square | 4 | low |  | village:Market / Snowy Lane |
 | 30 | PLANK / SAND | 724 | 207 | outer wall in weatherboard planks, doors and windows | room (all of it inside the room) | 7 side cap; top 6+26 face; bottom lip 14 | tall (top/sides), low lip (bottom) |  | beach:Cafe / Dunes |
 | 31 | DECK / DECK | 707 | 210 | rail with a gap and a step down (deck to bow) | the lower deck | 6 | low | RISK same floor: the rail and step always drawn | ship:Bow / Deck |
-| 32 | LOG / SNOWFOREST | 675 | 209 | outer wall in logs, doors and windows | room (all of it inside the room) | 7 side cap; top 6+26 face; bottom lip 14 | tall (top/sides), low lip (bottom) |  | frozenlake:Boat House / Island |
+| 32 | LOG / SNOWFOREST | 675 | 209 | outer wall in logs, doors and windows | room (all of it inside the room) | 7 side cap; top 6+26 face; bottom lip 14 | tall (top/sides), low lip (bottom) |  | frozenlake:Boat House / Pine Point |
 | 33 | WATER / YARD | 671 | 178 | yard wall or fence (farm: post and rail; school/town: low brick wall; snowy: fence with snow) above a rocky shore | yard | 8-12 | low |  | farm:Pond / Yard |
 | 34 | GRASS / STREET | 658 | 179 | fence on the grass side + kerb on the street side | both, meeting on the line | 6 fence  /  4 kerb | low |  | city:Park / Street |
 | 35 | MEADOW / WATER | 647 | 181 | shoreline: rocky, foam line | water | 8-12 + 2 foam | soft |  | farm:Orchard / Pond |
@@ -262,7 +262,7 @@ building per room; a train has one car per room.
 | 46 | BRICK / WATER | 493 | 150 | outer wall in brick, doors and windows; stone footing + foam on the water side | room (all of it inside the room) | 7 side cap; top 6+26 face; bottom lip 14 | tall (top/sides), low lip (bottom) |  | hotel:Attic / Pool |
 | 47 | LOG / LOG (other building) | 487 | 145 | party wall: two logs walls back to back | half each side | 4+4 cap + face | tall, see-through |  | frozenlake:Boat House / Fishing Hut |
 | 48 | DECK / YARD | 456 | 166 | deck edge plank (+ porch/terrace railing where raised) | deck | 4 (+ rail) | low |  | cabin:Porch / Snowy Yard |
-| 49 | SNOW / SNOWFOREST | 447 | 132 | snowy bush line along the forest's edge | forest | 10-16 | low | watch: snowy bushes on snow | frozenlake:Island / Shore |
+| 49 | SNOW / SNOWFOREST | 447 | 132 | snowy bush line along the forest's edge | forest | 10-16 | low | watch: snowy bushes on snow | frozenlake:Pine Point / Shore |
 | 50 | DECK / HOUSE | 443 | 142 | outer wall in plaster (skirting inside, rendered outside), doors and windows | room (all of it inside the room) | 7 side cap; top 6+26 face; bottom lip 14 | tall (top/sides), low lip (bottom) |  | flats:Bedroom / Roof Terrace |
 | 51 | GRASS / PLANK | 442 | 107 | outer wall in weatherboard planks, doors and windows | room (all of it inside the room) | 7 side cap; top 6+26 face; bottom lip 14 | tall (top/sides), low lip (bottom) |  | flowers:Potting Shed / Tea Garden |
 | 52 | CAR / STONE | 418 | 296 | car shell rim (+ buffer stop at a building) | car | 3 | solid |  | snowtrain:1st Class / Cloakroom |
@@ -293,7 +293,7 @@ building per room; a train has one car per room.
 | 77 | ICE / STREET | 273 | 80 | rink boards | ice | 8 | low |  | wintercity:Avenue / Skating Rink |
 | 78 | DECK / PLANK | 255 | 69 | outer wall in weatherboard planks, doors and windows | room (all of it inside the room) | 7 side cap; top 6+26 face; bottom lip 14 | tall (top/sides), low lip (bottom) |  | beach:Cafe / Pier |
 | 79 | LOG / SNOWPATH | 250 | 79 | outer wall in logs, doors and windows; kerb of packed snow | room (all of it inside the room) | 7 side cap; top 6+26 face; bottom lip 14 | tall (top/sides), low lip (bottom) |  | ski:Chalet / Ski Lift |
-| 80 | ICE / SNOWFOREST | 247 | 78 | snowy bank with bushes | land | 8 | soft/low |  | frozenlake:Island / Open Ice |
+| 80 | ICE / SNOWFOREST | 247 | 78 | snowy bank with bushes | land | 8 | soft/low |  | frozenlake:Pine Point / Open Ice |
 | 81 | FOREST / WATER | 246 | 73 | shoreline: rocky with reeds, foam line | water | 8-12 + 2 foam | soft |  | camp:Lake / Woods |
 | 82 | LOG / WATER | 223 | 62 | outer wall in logs, doors and windows; stone footing + foam on the water side | room (all of it inside the room) | 7 side cap; top 6+26 face; bottom lip 14 | tall (top/sides), low lip (bottom) |  | camp:Kitchen / Lake |
 | 83 | BRICK / ROOF | 213 | 58 | outer wall in brick, doors and windows | room (all of it inside the room) | 7 side cap; top 6+26 face; bottom lip 14 | tall (top/sides), low lip (bottom) |  | rooftops:Bakery / Roofs |
@@ -306,7 +306,7 @@ building per room; a train has one car per room.
 | 90 | GLASS / SOIL | 188 | 36 | outer wall in glass in white frames, doors and windows | room (all of it inside the room) | 7 side cap; top 6+26 face; bottom lip 14 | tall (top/sides), low lip (bottom) |  | flowers:Greenhouse / Tulip Beds |
 | 91 | HOUSE / ROOF | 180 | 46 | outer wall in plaster (skirting inside, rendered outside), doors and windows | room (all of it inside the room) | 7 side cap; top 6+26 face; bottom lip 14 | tall (top/sides), low lip (bottom) |  | rooftops:Attic / Roofs |
 | 92 | GLASS / PLANK | 178 | 60 | party wall: glass in white frames  /  weatherboard planks | half each side | 4+4 cap + face | tall, see-through |  | flowers:Greenhouse / Potting Shed |
-| 93 | DECK / SNOWFOREST | 177 | 61 | deck edge plank (+ porch/terrace railing where raised) | deck | 4 (+ rail) | low |  | frozenlake:Island / Jetty |
+| 93 | DECK / SNOWFOREST | 177 | 61 | deck edge plank (+ porch/terrace railing where raised) | deck | 4 (+ rail) | low |  | frozenlake:Pine Point / Jetty |
 | 94 | MEADOW / PATH | 174 | 57 | grass fringe over the path | path | 6 | soft |  | park:Path / Rose Garden |
 | 95 | PLANK / PLANK (same building) | 172 | 54 | inner wall in weatherboard planks | cap on line, face in lower room | 6 cap + 26 face | tall, see-through |  | stable:Hay Loft / Stalls |
 | 96 | HOUSE / PLANK | 171 | 59 | party wall: plaster (skirting inside, rendered outside)  /  weatherboard planks | half each side | 4+4 cap + face | tall, see-through |  | farm:Barn / House |
