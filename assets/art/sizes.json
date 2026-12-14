@@ -25611,10 +25611,10 @@
    "how": "pixellab64",
    "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
    "per_square": 64,
-   "rise": 0,
+   "rise": 1,
    "size": [
     128,
-    128
+    129
    ],
    "source": "raw/flower_bed_ne_v1.png",
    "squares": [
@@ -25627,10 +25627,10 @@
    "how": "pixellab64",
    "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
    "per_square": 64,
-   "rise": 0,
+   "rise": 1,
    "size": [
     128,
-    128
+    129
    ],
    "source": "anim/flower_bed_ne_v1_f0.png",
    "squares": [
@@ -25643,10 +25643,10 @@
    "how": "pixellab64",
    "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
    "per_square": 64,
-   "rise": 0,
+   "rise": 1,
    "size": [
     128,
-    128
+    129
    ],
    "source": "anim/flower_bed_ne_v1_f1.png",
    "squares": [
@@ -25659,10 +25659,10 @@
    "how": "pixellab64",
    "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
    "per_square": 64,
-   "rise": 0,
+   "rise": 1,
    "size": [
     128,
-    128
+    129
    ],
    "source": "anim/flower_bed_ne_v1_f2.png",
    "squares": [
@@ -25675,10 +25675,10 @@
    "how": "pixellab64",
    "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
    "per_square": 64,
-   "rise": 0,
+   "rise": 1,
    "size": [
     128,
-    128
+    129
    ],
    "source": "anim/flower_bed_ne_v1_f3.png",
    "squares": [
@@ -25691,10 +25691,10 @@
    "how": "pixellab64",
    "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
    "per_square": 64,
-   "rise": 0,
+   "rise": 1,
    "size": [
     128,
-    128
+    129
    ],
    "source": "anim/flower_bed_ne_v1_f4.png",
    "squares": [
@@ -25707,10 +25707,10 @@
    "how": "pixellab64",
    "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
    "per_square": 64,
-   "rise": 0,
+   "rise": 1,
    "size": [
     128,
-    128
+    129
    ],
    "source": "anim/flower_bed_ne_v1_f5.png",
    "squares": [
@@ -25723,10 +25723,10 @@
    "how": "pixellab64",
    "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
    "per_square": 64,
-   "rise": 0,
+   "rise": 1,
    "size": [
     128,
-    128
+    129
    ],
    "source": "anim/flower_bed_ne_v1_f6.png",
    "squares": [
@@ -25739,10 +25739,10 @@
    "how": "pixellab64",
    "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
    "per_square": 64,
-   "rise": 0,
+   "rise": 1,
    "size": [
     128,
-    128
+    129
    ],
    "source": "anim/flower_bed_ne_v1_f7.png",
    "squares": [
@@ -25755,10 +25755,10 @@
    "how": "pixellab64",
    "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
    "per_square": 64,
-   "rise": 0,
+   "rise": 1,
    "size": [
     128,
-    128
+    129
    ],
    "source": "raw/flower_bed_ne_v2.png",
    "squares": [
@@ -25771,10 +25771,10 @@
    "how": "pixellab64",
    "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
    "per_square": 64,
-   "rise": 0,
+   "rise": 1,
    "size": [
     128,
-    128
+    129
    ],
    "source": "anim/flower_bed_ne_v2_f0.png",
    "squares": [
@@ -25787,10 +25787,10 @@
    "how": "pixellab64",
    "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
    "per_square": 64,
-   "rise": 0,
+   "rise": 1,
    "size": [
     128,
-    128
+    129
    ],
    "source": "anim/flower_bed_ne_v2_f1.png",
    "squares": [
@@ -25803,10 +25803,10 @@
    "how": "pixellab64",
    "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
    "per_square": 64,
-   "rise": 0,
+   "rise": 1,
    "size": [
     128,
-    128
+    129
    ],
    "source": "anim/flower_bed_ne_v2_f2.png",
    "squares": [
@@ -25819,10 +25819,10 @@
    "how": "pixellab64",
    "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
    "per_square": 64,
-   "rise": 0,
+   "rise": 1,
    "size": [
     128,
-    128
+    129
    ],
    "source": "anim/flower_bed_ne_v2_f3.png",
    "squares": [
@@ -25835,10 +25835,10 @@
    "how": "pixellab64",
    "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
    "per_square": 64,
-   "rise": 0,
+   "rise": 1,
    "size": [
     128,
-    128
+    129
    ],
    "source": "anim/flower_bed_ne_v2_f4.png",
    "squares": [
@@ -25851,10 +25851,10 @@
    "how": "pixellab64",
    "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
    "per_square": 64,
-   "rise": 0,
+   "rise": 1,
    "size": [
     128,
-    128
+    129
    ],
    "source": "anim/flower_bed_ne_v2_f5.png",
    "squares": [
@@ -25867,10 +25867,10 @@
    "how": "pixellab64",
    "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
    "per_square": 64,
-   "rise": 0,
+   "rise": 1,
    "size": [
     128,
-    128
+    129
    ],
    "source": "anim/flower_bed_ne_v2_f6.png",
    "squares": [
@@ -25883,10 +25883,10 @@
    "how": "pixellab64",
    "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
    "per_square": 64,
-   "rise": 0,
+   "rise": 1,
    "size": [
     128,
-    128
+    129
    ],
    "source": "anim/flower_bed_ne_v2_f7.png",
    "squares": [
@@ -25899,10 +25899,10 @@
    "how": "pixellab64",
    "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
    "per_square": 64,
-   "rise": 0,
+   "rise": 1,
    "size": [
     128,
-    128
+    129
    ],
    "source": "raw/flower_bed_nw_v1.png",
    "squares": [
@@ -25915,10 +25915,10 @@
    "how": "pixellab64",
    "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
    "per_square": 64,
-   "rise": 0,
+   "rise": 1,
    "size": [
     128,
-    128
+    129
    ],
    "source": "anim/flower_bed_nw_v1_f0.png",
    "squares": [
@@ -25931,10 +25931,10 @@
    "how": "pixellab64",
    "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
    "per_square": 64,
-   "rise": 0,
+   "rise": 1,
    "size": [
     128,
-    128
+    129
    ],
    "source": "anim/flower_bed_nw_v1_f1.png",
    "squares": [
@@ -25947,10 +25947,10 @@
    "how": "pixellab64",
    "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
    "per_square": 64,
-   "rise": 0,
+   "rise": 1,
    "size": [
     128,
-    128
+    129
    ],
    "source": "anim/flower_bed_nw_v1_f2.png",
    "squares": [
@@ -25963,10 +25963,10 @@
    "how": "pixellab64",
    "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
    "per_square": 64,
-   "rise": 0,
+   "rise": 1,
    "size": [
     128,
-    128
+    129
    ],
    "source": "anim/flower_bed_nw_v1_f3.png",
    "squares": [
@@ -25979,10 +25979,10 @@
    "how": "pixellab64",
    "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
    "per_square": 64,
-   "rise": 0,
+   "rise": 1,
    "size": [
     128,
-    128
+    129
    ],
    "source": "anim/flower_bed_nw_v1_f4.png",
    "squares": [
@@ -25995,10 +25995,10 @@
    "how": "pixellab64",
    "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
    "per_square": 64,
-   "rise": 0,
+   "rise": 1,
    "size": [
     128,
-    128
+    129
    ],
    "source": "anim/flower_bed_nw_v1_f5.png",
    "squares": [
@@ -26011,10 +26011,10 @@
    "how": "pixellab64",
    "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
    "per_square": 64,
-   "rise": 0,
+   "rise": 1,
    "size": [
     128,
-    128
+    129
    ],
    "source": "anim/flower_bed_nw_v1_f6.png",
    "squares": [
@@ -26027,10 +26027,10 @@
    "how": "pixellab64",
    "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
    "per_square": 64,
-   "rise": 0,
+   "rise": 1,
    "size": [
     128,
-    128
+    129
    ],
    "source": "anim/flower_bed_nw_v1_f7.png",
    "squares": [
@@ -26043,10 +26043,10 @@
    "how": "pixellab64",
    "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
    "per_square": 64,
-   "rise": 0,
+   "rise": 1,
    "size": [
     128,
-    128
+    129
    ],
    "source": "raw/flower_bed_nw_v2.png",
    "squares": [
@@ -26059,10 +26059,10 @@
    "how": "pixellab64",
    "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
    "per_square": 64,
-   "rise": 0,
+   "rise": 1,
    "size": [
     128,
-    128
+    129
    ],
    "source": "anim/flower_bed_nw_v2_f0.png",
    "squares": [
@@ -26075,10 +26075,10 @@
    "how": "pixellab64",
    "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
    "per_square": 64,
-   "rise": 0,
+   "rise": 1,
    "size": [
     128,
-    128
+    129
    ],
    "source": "anim/flower_bed_nw_v2_f1.png",
    "squares": [
@@ -26091,10 +26091,10 @@
    "how": "pixellab64",
    "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
    "per_square": 64,
-   "rise": 0,
+   "rise": 1,
    "size": [
     128,
-    128
+    129
    ],
    "source": "anim/flower_bed_nw_v2_f2.png",
    "squares": [
@@ -26107,10 +26107,10 @@
    "how": "pixellab64",
    "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
    "per_square": 64,
-   "rise": 0,
+   "rise": 1,
    "size": [
     128,
-    128
+    129
    ],
    "source": "anim/flower_bed_nw_v2_f3.png",
    "squares": [
@@ -26123,10 +26123,10 @@
    "how": "pixellab64",
    "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
    "per_square": 64,
-   "rise": 0,
+   "rise": 1,
    "size": [
     128,
-    128
+    129
    ],
    "source": "anim/flower_bed_nw_v2_f4.png",
    "squares": [
@@ -26139,10 +26139,10 @@
    "how": "pixellab64",
    "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
    "per_square": 64,
-   "rise": 0,
+   "rise": 1,
    "size": [
     128,
-    128
+    129
    ],
    "source": "anim/flower_bed_nw_v2_f5.png",
    "squares": [
@@ -26155,10 +26155,10 @@
    "how": "pixellab64",
    "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
    "per_square": 64,
-   "rise": 0,
+   "rise": 1,
    "size": [
     128,
-    128
+    129
    ],
    "source": "anim/flower_bed_nw_v2_f6.png",
    "squares": [
@@ -26171,10 +26171,10 @@
    "how": "pixellab64",
    "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
    "per_square": 64,
-   "rise": 0,
+   "rise": 1,
    "size": [
     128,
-    128
+    129
    ],
    "source": "anim/flower_bed_nw_v2_f7.png",
    "squares": [
@@ -26331,10 +26331,10 @@
    "how": "pixellab64",
    "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
    "per_square": 64,
-   "rise": 0,
+   "rise": 1,
    "size": [
     128,
-    128
+    129
    ],
    "source": "raw/flower_bed_se_v2.png",
    "squares": [
@@ -26347,10 +26347,10 @@
    "how": "pixellab64",
    "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
    "per_square": 64,
-   "rise": 0,
+   "rise": 1,
    "size": [
     128,
-    128
+    129
    ],
    "source": "anim/flower_bed_se_v2_f0.png",
    "squares": [
@@ -26363,10 +26363,10 @@
    "how": "pixellab64",
    "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
    "per_square": 64,
-   "rise": 0,
+   "rise": 1,
    "size": [
     128,
-    128
+    129
    ],
    "source": "anim/flower_bed_se_v2_f1.png",
    "squares": [
@@ -26379,10 +26379,10 @@
    "how": "pixellab64",
    "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
    "per_square": 64,
-   "rise": 0,
+   "rise": 1,
    "size": [
     128,
-    128
+    129
    ],
    "source": "anim/flower_bed_se_v2_f2.png",
    "squares": [
@@ -26395,10 +26395,10 @@
    "how": "pixellab64",
    "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
    "per_square": 64,
-   "rise": 0,
+   "rise": 1,
    "size": [
     128,
-    128
+    129
    ],
    "source": "anim/flower_bed_se_v2_f3.png",
    "squares": [
@@ -26411,10 +26411,10 @@
    "how": "pixellab64",
    "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
    "per_square": 64,
-   "rise": 0,
+   "rise": 1,
    "size": [
     128,
-    128
+    129
    ],
    "source": "anim/flower_bed_se_v2_f4.png",
    "squares": [
@@ -26427,10 +26427,10 @@
    "how": "pixellab64",
    "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
    "per_square": 64,
-   "rise": 0,
+   "rise": 1,
    "size": [
     128,
-    128
+    129
    ],
    "source": "anim/flower_bed_se_v2_f5.png",
    "squares": [
@@ -26443,10 +26443,10 @@
    "how": "pixellab64",
    "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
    "per_square": 64,
-   "rise": 0,
+   "rise": 1,
    "size": [
     128,
-    128
+    129
    ],
    "source": "anim/flower_bed_se_v2_f6.png",
    "squares": [
@@ -26459,10 +26459,10 @@
    "how": "pixellab64",
    "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
    "per_square": 64,
-   "rise": 0,
+   "rise": 1,
    "size": [
     128,
-    128
+    129
    ],
    "source": "anim/flower_bed_se_v2_f7.png",
    "squares": [
@@ -26475,10 +26475,10 @@
    "how": "pixellab64",
    "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
    "per_square": 64,
-   "rise": 0,
+   "rise": 3,
    "size": [
     128,
-    128
+    131
    ],
    "source": "raw/flower_bed_sw_v1.png",
    "squares": [
@@ -26491,10 +26491,10 @@
    "how": "pixellab64",
    "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
    "per_square": 64,
-   "rise": 0,
+   "rise": 3,
    "size": [
     128,
-    128
+    131
    ],
    "source": "anim/flower_bed_sw_v1_f0.png",
    "squares": [
@@ -26507,10 +26507,10 @@
    "how": "pixellab64",
    "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
    "per_square": 64,
-   "rise": 0,
+   "rise": 3,
    "size": [
     128,
-    128
+    131
    ],
    "source": "anim/flower_bed_sw_v1_f1.png",
    "squares": [
@@ -26523,10 +26523,10 @@
    "how": "pixellab64",
    "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
    "per_square": 64,
-   "rise": 0,
+   "rise": 3,
    "size": [
     128,
-    128
+    131
    ],
    "source": "anim/flower_bed_sw_v1_f2.png",
    "squares": [
@@ -26539,10 +26539,10 @@
    "how": "pixellab64",
    "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
    "per_square": 64,
-   "rise": 0,
+   "rise": 3,
    "size": [
     128,
-    128
+    131
    ],
    "source": "anim/flower_bed_sw_v1_f3.png",
    "squares": [
@@ -26555,10 +26555,10 @@
    "how": "pixellab64",
    "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
    "per_square": 64,
-   "rise": 0,
+   "rise": 3,
    "size": [
     128,
-    128
+    131
    ],
    "source": "anim/flower_bed_sw_v1_f4.png",
    "squares": [
@@ -26571,10 +26571,10 @@
    "how": "pixellab64",
    "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
    "per_square": 64,
-   "rise": 0,
+   "rise": 3,
    "size": [
     128,
-    128
+    131
    ],
    "source": "anim/flower_bed_sw_v1_f5.png",
    "squares": [
@@ -26587,10 +26587,10 @@
    "how": "pixellab64",
    "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
    "per_square": 64,
-   "rise": 0,
+   "rise": 3,
    "size": [
     128,
-    128
+    131
    ],
    "source": "anim/flower_bed_sw_v1_f6.png",
    "squares": [
@@ -26603,10 +26603,10 @@
    "how": "pixellab64",
    "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
    "per_square": 64,
-   "rise": 0,
+   "rise": 3,
    "size": [
     128,
-    128
+    131
    ],
    "source": "anim/flower_bed_sw_v1_f7.png",
    "squares": [
@@ -26619,10 +26619,10 @@
    "how": "pixellab64",
    "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
    "per_square": 64,
-   "rise": 0,
+   "rise": 1,
    "size": [
     128,
-    128
+    129
    ],
    "source": "raw/flower_bed_sw_v2.png",
    "squares": [
@@ -26635,10 +26635,10 @@
    "how": "pixellab64",
    "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
    "per_square": 64,
-   "rise": 0,
+   "rise": 1,
    "size": [
     128,
-    128
+    129
    ],
    "source": "anim/flower_bed_sw_v2_f0.png",
    "squares": [
@@ -26651,10 +26651,10 @@
    "how": "pixellab64",
    "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
    "per_square": 64,
-   "rise": 0,
+   "rise": 1,
    "size": [
     128,
-    128
+    129
    ],
    "source": "anim/flower_bed_sw_v2_f1.png",
    "squares": [
@@ -26667,10 +26667,10 @@
    "how": "pixellab64",
    "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
    "per_square": 64,
-   "rise": 0,
+   "rise": 1,
    "size": [
     128,
-    128
+    129
    ],
    "source": "anim/flower_bed_sw_v2_f2.png",
    "squares": [
@@ -26683,10 +26683,10 @@
    "how": "pixellab64",
    "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
    "per_square": 64,
-   "rise": 0,
+   "rise": 1,
    "size": [
     128,
-    128
+    129
    ],
    "source": "anim/flower_bed_sw_v2_f3.png",
    "squares": [
@@ -26699,10 +26699,10 @@
    "how": "pixellab64",
    "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
    "per_square": 64,
-   "rise": 0,
+   "rise": 1,
    "size": [
     128,
-    128
+    129
    ],
    "source": "anim/flower_bed_sw_v2_f4.png",
    "squares": [
@@ -26715,10 +26715,10 @@
    "how": "pixellab64",
    "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
    "per_square": 64,
-   "rise": 0,
+   "rise": 1,
    "size": [
     128,
-    128
+    129
    ],
    "source": "anim/flower_bed_sw_v2_f5.png",
    "squares": [
@@ -26731,10 +26731,10 @@
    "how": "pixellab64",
    "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
    "per_square": 64,
-   "rise": 0,
+   "rise": 1,
    "size": [
     128,
-    128
+    129
    ],
    "source": "anim/flower_bed_sw_v2_f6.png",
    "squares": [
@@ -26747,10 +26747,10 @@
    "how": "pixellab64",
    "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
    "per_square": 64,
-   "rise": 0,
+   "rise": 1,
    "size": [
     128,
-    128
+    129
    ],
    "source": "anim/flower_bed_sw_v2_f7.png",
    "squares": [
@@ -27355,10 +27355,10 @@
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13); recoloured on 2026-12-13 to the ne turn's brown cabinets and grey top (second gameplay audit; the navy one in replaced/*_r8)",
    "per_square": 64,
-   "rise": 0,
+   "rise": 9,
    "size": [
     128,
-    128
+    137
    ],
    "source": "raw/corner_counter_se_v1.png",
    "squares": [
@@ -27387,10 +27387,10 @@
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
    "per_square": 64,
-   "rise": 0,
+   "rise": 2,
    "size": [
     128,
-    128
+    130
    ],
    "source": "raw/corner_counter_se_v2.png",
    "squares": [
@@ -27419,10 +27419,10 @@
    "how": "pixellab64",
    "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay; recoloured on 2026-12-13 to the ne turn's brown cabinets and grey top (second gameplay audit; the navy one in replaced/*_r8)",
    "per_square": 64,
-   "rise": 0,
+   "rise": 9,
    "size": [
     128,
-    128
+    137
    ],
    "source": "PixelLab edit of corner_counter_se_blank_v1.png mirrored",
    "squares": [
@@ -27435,10 +27435,10 @@
    "how": "pixellab64",
    "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay; recoloured on 2026-12-13 to the ne turn's brown cabinets and grey top (second gameplay audit; the navy one in replaced/*_r8)",
    "per_square": 64,
-   "rise": 0,
+   "rise": 9,
    "size": [
     128,
-    128
+    137
    ],
    "source": "PixelLab edit of corner_counter_se_blank_v1.png mirrored",
    "squares": [
@@ -27451,10 +27451,10 @@
    "how": "pixellab64",
    "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay",
    "per_square": 64,
-   "rise": 0,
+   "rise": 2,
    "size": [
     128,
-    128
+    130
    ],
    "source": "PixelLab edit of corner_counter_se_blank_v2.png mirrored",
    "squares": [
@@ -27467,10 +27467,10 @@
    "how": "pixellab64",
    "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay",
    "per_square": 64,
-   "rise": 0,
+   "rise": 2,
    "size": [
     128,
-    128
+    130
    ],
    "source": "PixelLab edit of corner_counter_se_blank_v2.png mirrored",
    "squares": [
