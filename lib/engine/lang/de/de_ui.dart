@@ -124,7 +124,7 @@ mixin DeUi on WordingBase, DeCommon, DeStatements {
       // under the owner's permission, 2026-12-08, a tester's question;
       // "darauf stehen" until then), as the English "be" of the others.
       ObjectUse.standOn => '$who können darauf sein.',
-      ObjectUse.nobody => 'Hier kann niemand sein.',
+      ObjectUse.nobody => 'Dort war niemand.',
       // A kind a cat is in says so (the English "Cats can be in it.",
       // owner, 2026-12-08; [deInKinds]).
       ObjectUse.catsOnTop =>
@@ -221,7 +221,7 @@ mixin DeUi on WordingBase, DeCommon, DeStatements {
   String get randomAnother => 'Noch einen erstellen';
 
   @override
-  String get noticeBlocked => 'Dort kann niemand stehen.';
+  String get noticeBlocked => 'Dort war niemand.';
   @override
   String get noticeNoCat => 'Dort kann keine Katze hin.';
   @override

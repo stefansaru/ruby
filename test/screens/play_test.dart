@@ -555,7 +555,7 @@ void main() {
       final blocked = c.cells.indexWhere((x) => !c.canOccupy(x.index));
       if (blocked >= 0) {
         await tapCell(tester, c, blocked);
-        expect(find.text('Nobody can stand there.'), findsOneWidget);
+        expect(find.text('Nobody was there.'), findsOneWidget);
       }
 
       // Put the first person on a wrong square, then ask for a hint.

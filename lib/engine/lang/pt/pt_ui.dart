@@ -185,7 +185,7 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
       ObjectUse.tractorSeat => '$who só podem estar no banco de trás.',
       ObjectUse.getIn => '$who podem estar dentro.',
       ObjectUse.standOn => '$who podem ficar em cima.',
-      ObjectUse.nobody => 'Ninguém pode estar aqui.',
+      ObjectUse.nobody => 'Ninguém estava lá.',
       // A kind a cat is in says so (the English "Cats can be in it.",
       // owner, 2026-12-08; [ptInKinds]).
       ObjectUse.catsOnTop || ObjectUse.catsOn =>
@@ -290,7 +290,7 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
   String get randomAnother => 'Gerar outro caso';
 
   @override
-  String get noticeBlocked => 'Ninguém pode ficar aí.';
+  String get noticeBlocked => 'Ninguém estava lá.';
   // A tap on a blocked square of a Cats case (owner, 2026-12-05,
   // problem 97: "instead of 'Nobody can stand there' perhaps we should
   // say something like 'No cats are there'"). Agent draft (TODO 142).

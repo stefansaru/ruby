@@ -56,7 +56,11 @@ if (-not (Test-Path 'android/key.properties')) {
 $version = (Select-String -Path 'pubspec.yaml' -Pattern '^version:\s*(\S+)').Matches[0].Groups[1].Value
 Write-Host "Ruby $version, release build"
 
-Invoke-Step 'flutter build apk --release' { flutter build apk --release }
+# The build number is the number of commits (owner, 2026-12-15, "Auto build
+# number"): it only grows, so the About screen tells builds apart and Play's
+# versionCode grows with every upload; the version name stays in pubspec.yaml.
+$build = (git rev-list --count HEAD).Trim()
+Invoke-Step "flutter build apk --release --build-number=$build" { flutter build apk --release --build-number=$build }
 
 $apk = 'build/app/outputs/flutter-apk/app-release.apk'
 if (Test-Path $apk) {

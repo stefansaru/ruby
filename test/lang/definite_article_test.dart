@@ -282,7 +282,7 @@ void main() {
         'People can be on it.',
       ]);
       expect(en.objectUseLines(c, table, Mode.detective), <String>[
-        'Nobody can be here.',
+        'Nobody was there.',
       ]);
       expect(en.objectUseLines(c, car, Mode.cat), <String>[
         'Cats can sit on top of it.',

@@ -165,7 +165,7 @@ mixin RoUi on WordingBase, RoNames, RoCommon {
       ObjectUse.tractorSeat => '$who pot sta doar pe scaunul din spate.',
       ObjectUse.getIn => '$who pot fi în $it.',
       ObjectUse.standOn => '$who pot sta pe $it.',
-      ObjectUse.nobody => 'Nimeni nu poate fi aici.',
+      ObjectUse.nobody => 'Nu era nimeni acolo.',
       // A kind a cat is in: "Pisicile pot fi în el." (the English "Cats can
       // be in it.", owner, 2026-12-08); "Pisicile pot sta deasupra." until
       // then.
@@ -276,7 +276,7 @@ mixin RoUi on WordingBase, RoNames, RoCommon {
   String get randomAnother => 'Creează alt caz';
 
   @override
-  String get noticeBlocked => 'Nimeni nu poate sta acolo.';
+  String get noticeBlocked => 'Nu era nimeni acolo.';
   // A tap on a blocked square of a Cats case (owner, 2026-12-05,
   // problem 97: "instead of 'Nobody can stand there' perhaps we should
   // say something like 'No cats are there'"). Approved (owner, 2026-12-05, problem 97).

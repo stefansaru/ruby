@@ -9,8 +9,12 @@ google play console. Everything we do after that we gonna be shoving into the "b
 next build, next version". A codename names one upload; the work done after it goes into
 the next one.
 
-The version and build are `version:` in `pubspec.yaml` (`<version>+<build>`; Play's
-versionCode is the build, which must grow with every upload). The commit an upload was
+The version is `version:` in `pubspec.yaml`; the build is the number of commits on the
+branch, `git rev-list --count HEAD`, passed as `--build-number` by `tool/build_release.ps1`
+and by the bundle command below (owner, 2026-12-15, after every build since bravo showed
+"1.1.0 build 2" in About: "Auto build number"). It only grows, so About tells builds apart
+and Play's versionCode, which is the build, grows with every upload; the `+2` in
+pubspec.yaml is only the fallback of a plain `flutter build`. The commit an upload was
 built from carries an annotated git tag with the codename, so the exact source of any
 build in Play can be checked out.
 
@@ -28,7 +32,7 @@ grow.
 **How a release bundle is made:** from a clean worktree of the tagged commit, never from a
 tree other work is changing: `git worktree add <dir> <commit>`, copy `android/key.properties`
 into it (never into git; docs/process/Building.md, "The release key"), `flutter build
-appbundle --release`, copy the `.aab` to `output/play/ruby-<version>+<build>.aab`, delete
+appbundle --release --build-number=$(git rev-list --count HEAD)`, copy the `.aab` to `output/play/ruby-<version>+<build>.aab`, delete
 the copied key.properties and remove the worktree. Done this way for alpha on 2026-12-07,
 while agents were changing the main tree.
 

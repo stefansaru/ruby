@@ -36,7 +36,8 @@ folder, print the APK's path and size and the version of `pubspec.yaml`, and tak
 gates (`doctor.ps1`) run first on anything that goes to the phone.
 
 - `powershell -NoProfile -File tool/build_release.ps1 [-NoInstall] [-Device <serial>]`:
-  `flutter build apk --release` with the signing config already in
+  `flutter build apk --release --build-number=<commit count>` (2026-12-15: the build
+  number is `git rev-list --count HEAD`, docs/process/Releases.md) with the signing config already in
   `android/app/build.gradle.kts` (the release key through `android/key.properties`,
   above; the script does not change it and refuses to build when the file is missing,
   since the APK would then carry the debug key and the phone refuses it as an update).

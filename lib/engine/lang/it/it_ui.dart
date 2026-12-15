@@ -122,7 +122,7 @@ mixin ItUi on WordingBase, ItNames, ItCommon {
       ObjectUse.tractorSeat => '$who possono stare solo sul sedile posteriore.',
       ObjectUse.getIn => '$who possono starci dentro.',
       ObjectUse.standOn => '$who possono starci sopra.',
-      ObjectUse.nobody => 'Nessuno può stare qui.',
+      ObjectUse.nobody => "Lì non c'era nessuno.",
       // A kind a cat is in says so (the English "Cats can be in it.",
       // owner, 2026-12-08; [itInKinds]).
       ObjectUse.catsOnTop =>
@@ -220,7 +220,7 @@ mixin ItUi on WordingBase, ItNames, ItCommon {
   String get randomAnother => 'Crea un altro caso';
 
   @override
-  String get noticeBlocked => 'Lì non può stare nessuno.';
+  String get noticeBlocked => "Lì non c'era nessuno.";
   // A tap on a blocked square of a Cats case (owner, 2026-12-05, problem
   // 97).
   @override

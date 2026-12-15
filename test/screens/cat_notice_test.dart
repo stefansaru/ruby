@@ -1,6 +1,6 @@
 // Problem 97 (owner, 2026-12-05): a tap on the water says the water rule, a tap
 // on another square no cat can take says "No cat can go there."; Detective
-// and Christmas keep "Nobody can stand there." (APP-UX-032). The water takes
+// and Christmas keep "Nobody was there." (APP-UX-032; "Nobody can stand there." until 2026-12-15). The water takes
 // the crosses like any other square since problem 120 (owner, 2026-12-07, "X
 // on water too", GEN-070); from problem 97 until then it took none.
 import 'package:flutter/material.dart';
@@ -92,7 +92,7 @@ void main() {
   for (final language in <Language>[Language.enGb, Language.ro]) {
     testWidgets('APP-UX-032 GEN-070 a tap on a square no cat can take says '
         '"No cat can go there.", on the water the water rule; Detective and '
-        'Christmas say "Nobody can stand there." (${language.code})', (
+        'Christmas say the blocked notice (${language.code})', (
       tester,
     ) async {
       final w = speak(language);

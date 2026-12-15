@@ -139,7 +139,7 @@ mixin EsUi on WordingBase, EsNames, EsCommon {
       ObjectUse.getIn => '$who pueden estar dentro.',
       // "can be on it", not "stand" (owner, 2026-12-12, the gameplay audit A-06).
       ObjectUse.standOn => '$who pueden estar encima.',
-      ObjectUse.nobody => 'Nadie puede estar aquí.',
+      ObjectUse.nobody => 'Allí no había nadie.',
       // A kind a cat is in says so here too: a cardboard box the case lets
       // cats climb is still "en la caja de cartón" in the statements (owner's
       // GEN-070 words, "A cat can be in it."; exploratory play, 2026-12-07).
@@ -247,7 +247,7 @@ mixin EsUi on WordingBase, EsNames, EsCommon {
   String get randomAnother => 'Crear otro caso';
 
   @override
-  String get noticeBlocked => 'Ahí no puede estar nadie.';
+  String get noticeBlocked => 'Allí no había nadie.';
   // A tap on a blocked square of a Cats case (owner, 2026-12-05,
   // problem 97: "instead of 'Nobody can stand there' perhaps we should
   // say something like 'No cats are there'"). Agent draft (TODO 142).

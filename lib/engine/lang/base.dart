@@ -74,7 +74,7 @@ enum ObjectUse {
   /// bathtub, [inObjectKinds]; owner, 2026-12-07, problem 118).
   getIn,
 
-  /// "Nobody can be here."
+  /// "Nobody was there." (since 2026-12-15)
   nobody,
 
   /// "Cats can sit on top of it." (a vehicle, a kind of [CaseDef.climb]).

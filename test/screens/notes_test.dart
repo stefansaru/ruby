@@ -326,7 +326,7 @@ void main() {
       await tester.pump();
       expect(find.byType(ObjectCard), findsNothing);
       if (!sits) {
-        expect(find.text('Nobody can stand there.'), findsOneWidget);
+        expect(find.text('Nobody was there.'), findsOneWidget);
       }
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);

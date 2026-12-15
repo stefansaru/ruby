@@ -188,7 +188,7 @@ mixin FrUi on WordingBase, FrCommon {
       ObjectUse.getIn => '$who peuvent être dedans.',
       // "can be on it", not "stand" (owner, 2026-12-12, the gameplay audit A-06).
       ObjectUse.standOn => '$who peuvent être dessus.',
-      ObjectUse.nobody => 'Personne ne peut être ici.',
+      ObjectUse.nobody => "Personne n'était là.",
       // A kind a cat is in says so here too: a cardboard box the case lets
       // cats climb is still « dans le carton » in the statements and the
       // case's rule line (owner's GEN-070 words, "A cat can be in it.";
@@ -312,7 +312,7 @@ mixin FrUi on WordingBase, FrCommon {
   String get randomAnother => 'Créer une autre enquête';
 
   @override
-  String get noticeBlocked => 'Personne ne peut se mettre ici.';
+  String get noticeBlocked => "Personne n'était là.";
   // A tap on a blocked square of a Cats case (owner, 2026-12-05,
   // problem 97: "instead of 'Nobody can stand there' perhaps we should
   // say something like 'No cats are there'"). Agent draft (TODO 142).

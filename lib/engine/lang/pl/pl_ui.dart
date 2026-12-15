@@ -266,7 +266,7 @@ mixin PlUi on WordingBase, PlNames {
       ObjectUse.getIn => '$who mogą być $inIt.',
       // "can be on it", not "stand" (owner, 2026-12-12, the gameplay audit A-06).
       ObjectUse.standOn => '$who mogą być $onIt.',
-      ObjectUse.nobody => 'Nikt nie może tu być.',
+      ObjectUse.nobody => 'Nikogo tam nie było.',
       // "na wierzchu": "na górze" also reads as upstairs (ChatGPT review +
       // agent, 2026-12-07).
       ObjectUse.catsOnTop =>
@@ -379,7 +379,7 @@ mixin PlUi on WordingBase, PlNames {
   String get randomAnother => 'Wylosuj kolejną sprawę';
 
   @override
-  String get noticeBlocked => 'Tu nikt nie może stanąć.';
+  String get noticeBlocked => 'Nikogo tam nie było.';
   // A tap on a blocked square of a Cats case (owner, 2026-12-05,
   // problem 97: "instead of 'Nobody can stand there' perhaps we should
   // say something like 'No cats are there'"). Agent draft (TODO 142).

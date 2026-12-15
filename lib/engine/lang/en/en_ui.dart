@@ -121,7 +121,7 @@ mixin EnUi on WordingBase, EnCommon {
       ObjectUse.getIn => '$who can be in $it.',
       // "can be on it", not "stand" (owner, 2026-12-12, the gameplay audit A-06).
       ObjectUse.standOn => '$who can be on $it.',
-      ObjectUse.nobody => 'Nobody can be here.',
+      ObjectUse.nobody => 'Nobody was there.',
       // A kind a cat is in says so (owner, 2026-12-08, the walkthrough of
       // the open decisions: "Cats can be in it." for the cardboard box, the
       // basket, the tree, the cat bed..., [enInKinds]; "Cats can sit on top
@@ -238,7 +238,10 @@ mixin EnUi on WordingBase, EnCommon {
 
   /// Short notices of the case screen.
   @override
-  String get noticeBlocked => 'Nobody can stand there.';
+  // "Nobody was there." on the tap and the card alike, in the statements'
+  // past tense (owner, 2026-12-15: "What about 'nobody was there'?");
+  // "Nobody can stand there." until then.
+  String get noticeBlocked => 'Nobody was there.';
   // A tap on a blocked square of a Cats case (owner, 2026-12-05,
   // problem 97: "instead of 'Nobody can stand there' perhaps we should
   // say something like 'No cats are there'"). Approved (owner, 2026-12-05, problem 97).
