@@ -128,6 +128,9 @@ const Map<String, EsNoun> esPlurals = <String, EsNoun>{
   'cargo net': EsNoun.fp('redes de carga'),
   'cart': EsNoun.mp('carros'),
   'chimney': EsNoun.fp('chimeneas exteriores'),
+  'rope coil': EsNoun.mp('rollos de cuerda'),
+  'life ring': EsNoun.mp('salvavidas'),
+  'ventilator': EsNoun.mp('ventiladores navales'),
   'wine rack': EsNoun.mp('botelleros'),
   'aerial': EsNoun.fp('antenas de televisión'),
   'satellite dish': EsNoun.fp('antenas parabólicas'),
@@ -304,6 +307,9 @@ const Map<String, EsNoun> esObjects = <String, EsNoun>{
   // ChatGPT + Gemini (second opinion), 2026-12-06: apart from the fireplace
   // "chimenea" without the Rooftops' "Tejados". "chimenea" until then.
   'chimney': EsNoun.f('chimenea exterior'),
+  'rope coil': EsNoun.m('rollo de cuerda'),
+  'life ring': EsNoun.m('salvavidas'),
+  'ventilator': EsNoun.m('ventilador naval'),
   'aerial': EsNoun.f('antena de televisión'),
   'satellite dish': EsNoun.f('antena parabólica'),
   'skylight': EsNoun.f('claraboya'),

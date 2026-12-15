@@ -53,7 +53,6 @@ void main() {
       'long table': <String>['Field'],
       'small table': <String>['Field'],
       'deck hatch': <String>['Pier'],
-      'school desk': <String>['Mail Room', 'Post Office'],
       'deckchair': <String>['Bow'],
       'candle': <String>['Mail Room', 'Toy Bench', 'Wrapping Room'],
       'lifeboat': <String>['Deck'],

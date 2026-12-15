@@ -509,7 +509,14 @@ class BoardObjects {
         );
         final room = math.max(0.0, shown.bottom - foot.dy);
         final v = visible(at);
-        var down = math.max(0.0, squares.top - v.top);
+        // Below the wall at the table's top too, where one stands: there
+        // [paintLayout] clips the tops, and a till was cut in half (owner,
+        // 2026-12-15, a beach Cafe's till counter: "These should not be
+        // cropped").
+        final clipTop = group.any((int i) => c.isWall(i, Side.north))
+            ? squares.top + g.cell * wallShare / 2
+            : squares.top;
+        var down = math.max(0.0, clipTop - v.top);
         for (final l in names) {
           if (l.overlaps(v.translate(0, down))) {
             down = math.max(down, l.bottom - v.top);

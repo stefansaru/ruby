@@ -33883,6 +33883,51 @@
     1
    ],
    "status": "draft"
+  },
+  "objects/rope_coil.png": {
+   "how": "pixellab64",
+   "note": "PixelLab (owner, 2026-12-15: the Ship's Deck), sprites/pixellab/raw_r26",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    64,
+    64
+   ],
+   "squares": [
+    1,
+    1
+   ],
+   "status": "draft"
+  },
+  "objects/life_ring.png": {
+   "how": "pixellab64",
+   "note": "PixelLab (owner, 2026-12-15: the Ship's Deck), sprites/pixellab/raw_r26",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    64,
+    64
+   ],
+   "squares": [
+    1,
+    1
+   ],
+   "status": "draft"
+  },
+  "objects/ventilator.png": {
+   "how": "pixellab64",
+   "note": "PixelLab (owner, 2026-12-15: the Ship's Deck), sprites/pixellab/raw_r26",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    64,
+    64
+   ],
+   "squares": [
+    1,
+    1
+   ],
+   "status": "draft"
   }
  },
  "keep_up_to": 84,

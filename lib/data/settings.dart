@@ -1452,7 +1452,9 @@ const List<SettingDef> todaySettings = <SettingDef>[
       // No indoor dining chair on the open deck (room audit, owner
       // 2026-12-05); a deckchair since its drawing came the same day
       // (input/new26), and the ship's wheel as the Bridge's must.
-      AreaSpec('Deck', 'lknhpay', indoor: false, grid: 0),
+      // A rope coil, a life ring and a ventilator in place of the lifeboat
+      // (owner, 2026-12-15).
+      AreaSpec('Deck', 'lknhpayquv', indoor: false, grid: 0),
       AreaSpec('Bridge', 'ctsnx', must: 'x', grid: 0),
       // A reading lamp in the Cabin (TODO 328, night of 2026-12-10): its light
       // when it has no window (GEN-088).
@@ -1492,6 +1494,10 @@ const List<SettingDef> todaySettings = <SettingDef>[
       // the Bridge's wheel (its must) and a deckchair on the open decks.
       KindSpec('x', 'ship wheel', sit: false),
       KindSpec('y', 'deckchair', sit: true),
+      // The Deck's own things (owner, 2026-12-15; PixelLab drafts).
+      KindSpec('q', 'rope coil', sit: true),
+      KindSpec('u', 'life ring', sit: false),
+      KindSpec('v', 'ventilator', sit: false),
       // The lamps indoors (docs/Art.md 12.58; TODO 328, night of
       // 2026-12-10): a light kind (`lightKinds`).
       KindSpec('o', 'reading lamp', sit: false),

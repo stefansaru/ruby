@@ -487,68 +487,73 @@ solution A=1:4:6 B=1:7:8 C=1:8:3 D=1:2:4 E=1:5:5 F=1:1:2 G=1:3:1 V=1:6:7
 case expert-008
 setting ship
 area A Deck
-area B Galley
-area C Bow
+area B Bow
+area C Hold
 area D Bridge
-area E Hold
+area E Galley
 area F Cabin
+kind h sit corner bench
+kind a block anchor winch
+kind u block life ring
 kind n sit long bench
 kind p sit deck hatch
-kind e block kitchen corner counter
-kind x block ship wheel
-kind s block corner desk
-kind c sit stool
 kind k block crate
-kind j block cargo pallet
+kind x block ship wheel
+kind i block kitchen worktop
+kind t block small table
+kind c sit stool
 kind b sit bed
 grid Ship 8 8
-Cn3 C.. C.. F.. F.. Ej5 E.. E..
-Cn3 C.. C.. F.. Fb6 Ej5 E.. E..
-Cn3 C.. C.. F.. Fb6 E.. Ek. E..
-A.. A.. A.. A.. A.. A.. A.. Ap.
-A.. A.. A.. An1 An1 An1 Ap. A..
-D.. D.. D.. Dc. B.. B.. B.. B..
-D.. D.. Dx. Ds4 Be2 B.. B.. B..
-D.. D.. Ds4 Ds4 Be2 Be2 B.. B..
+Ck. C.. C.. D.. D.. D.. Fb4 F..
+C.. C.. C.. D.. D.. D.. Fb4 F..
+Ck. C.. C.. D.. Dx. D.. F.. F..
+A.. A.. A.. A.. Ah1 Ah1 A.. Au.
+A.. A.. A.. A.. Ah1 A.. A.. Aa.
+B.. B.. B.. B.. Ei3 E.. Ec. E..
+Bn2 Bn2 Bn2 B.. Ei3 E.. Et. E..
+Bp. B.. B.. B.. E.. E.. E.. E..
+open Ship 3 3 S door
 open Ship 3 4 S door
-open Ship 3 6 S door closed
-open Ship 6 3 N door
-open Ship 6 8 N door
-open Ship 6 7 N window
-open Ship 8 5 S window
+open Ship 3 7 S door closed
+open Ship 6 6 N door closed
+open Ship 1 2 N window
+open Ship 1 3 N window
+open Ship 2 1 W window
+open Ship 1 5 N window
+open Ship 3 5 S window
+open Ship 6 5 W window
+open Ship 7 8 E window
 open Ship 8 8 S window
-open Ship 6 1 N window
-open Ship 7 1 W window
-open Ship 8 3 S window
-open Ship 1 6 N window
-open Ship 1 8 E window
+open Ship 1 8 N window
 open Ship 2 8 E window
-open Ship 1 4 W window
-open Ship 2 4 W window
-person A Anna f hat,glasses
-person B Ben m scarf
-person C Carl m scarf
-person D Dan m
-person E Eli m glasses,scarf
-person F Finn m
-person G Gus m glasses
+person A Adam m hat
+person B Bea f glasses
+person C Cora f scarf
+person D Dana f
+person E Eva f scarf
+person F Faye f scarf
+person G Gus m
 silent V Vanda f
-clue A is beside p
-clue B is in A|E
-clue B is line row k
-clue C is line row j
-clue D is beside b
-clue E offset C * 1
-clue F only beside s
-clue G offset F * -1
-clue G others f 1
-extra A is line col p
-extra C is col 5
-extra D is line col c
-extra E is not sees c
-extra E is not sees n
-extra G is areacorner
-solution A=1:4:7 B=1:3:8 C=1:1:5 D=1:2:4 E=1:7:6 F=1:8:2 G=1:5:1 V=1:6:3
+clue A is line row b
+clue A is not areacorner
+clue B dir F -1 0
+clue B is not sees t
+clue C is in D
+clue D offset C * -2
+clue D is not sees n
+clue E is line col k
+clue E is row 4
+clue F others f 1
+clue G is row 2
+clue * more B D
+extra A is border
+extra B is in E|F
+extra C is row 3
+extra D is not sees c
+extra F is line row t
+extra F is in B
+extra G is in B|F
+solution A=1:1:2 B=1:6:8 C=1:3:6 D=1:8:4 E=1:4:1 F=1:7:3 G=1:2:7 V=1:5:5
 ''',
   '''
 case expert-009
@@ -1284,63 +1289,71 @@ setting ship
 area A Deck
 area B Cabin
 area C Hold
-area D Bridge
-area E Bow
-area F Galley
-kind n sit long bench
-kind b sit bed
+area D Galley
+area E Bridge
+area F Bow
 kind l block barrel
+kind h sit corner bench
+kind b sit bed
+kind j block cargo pallet
+kind i block kitchen worktop
+kind t block small table
+kind c sit stool
 kind x block ship wheel
-kind e block kitchen corner counter
+kind n sit long bench
 grid Ship 8 8
+E.. E.. Ex. E.. B.. B.. B.. Bb2
+E.. E.. E.. E.. B.. B.. B.. Bb2
+Ah1 Ah1 A.. A.. A.. A.. A.. A..
+Ah1 A.. A.. A.. Al. Al. A.. A..
 F.. F.. F.. D.. D.. C.. C.. C..
-F.. Fe4 F.. D.. D.. C.. Cl. C..
-F.. Fe4 Fe4 D.. D.. C.. C.. C..
-F.. F.. F.. D.. Dx. C.. Cl. C..
-A.. A.. A.. A.. A.. A.. A.. A..
-A.. A.. An1 An1 An1 A.. A.. A..
-E.. E.. E.. E.. B.. Bb2 Bb2 B..
-En3 En3 En3 E.. B.. B.. B.. B..
-open Ship 4 3 S door
-open Ship 4 4 S door
-open Ship 4 6 S door
-open Ship 7 8 N door
-open Ship 7 5 N window
-open Ship 7 8 E window
-open Ship 8 5 S window
-open Ship 1 8 N window
+Fl. F.. F.. D.. D.. C.. Cj3 C..
+F.. F.. F.. Di4 Dc. C.. Cj3 Cl.
+Fn5 Fn5 Fn5 Di4 Dt. C.. C.. C..
+open Ship 2 3 S door
+open Ship 2 5 S door
+open Ship 5 4 N door
+open Ship 5 8 N door
+open Ship 1 5 N window
 open Ship 1 8 E window
 open Ship 2 8 E window
-open Ship 1 5 N window
+open Ship 5 7 N window
+open Ship 5 8 E window
+open Ship 8 6 S window
+open Ship 5 4 W window
+open Ship 8 5 S window
+open Ship 1 1 W window
 open Ship 1 2 N window
-open Ship 2 1 W window
-open Ship 4 2 S window
-person A Anna f scarf
-person B Bea f hat,scarf
-person C Cora f scarf
-person D Dana f
+open Ship 2 4 S window
+person A Adam m glasses
+person B Bea f glasses
+person C Cora f
+person D Dan m glasses
 person E Eva f hat
 person F Faye f hat
-person G Gus m
-silent V Vera f
-clue A is beside n
-clue B diag A
-clue B offset D 3 *
-clue B is col 5
-clue C is in A|F
-clue D is not front window
-clue E is sees n
-clue E is line row e
-clue F is in A|E
-clue F is line col e
-clue G dir C -1 -1
-clue G is in F
-clue G is not border
-extra A is row 6
-extra C is line col l
-extra D is line row l
-extra F is col 2
-solution A=1:6:6 B=1:7:5 C=1:5:7 D=1:4:8 E=1:3:4 F=1:8:2 G=1:2:3 V=1:1:1
+person G Gina f glasses
+silent V Vicky f
+clue A is not sees j
+clue A is not in C
+clue B is in F
+clue B is row 6
+clue C is sees i
+clue C is not front door
+clue D offset C * -2
+clue D diag C
+clue D dir G 1 0
+clue E is in D|F
+clue E is border
+clue F only beside j
+clue F is line row c
+clue G is line col l
+clue G alone
+clue * count 0 on h
+extra A is line col c
+extra C is in B|E
+extra E is line col h
+extra G is in A|B
+solution A=1:5:5 B=1:6:3 C=1:2:4 D=1:4:2 E=1:8:1 F=1:7:6 G=1:1:8 V=1:3:7
 ''',
   '''
 case expert-021
@@ -2058,72 +2071,72 @@ solution A=1:4:6 B=1:3:1 C=1:6:7 D=1:1:3 E=1:7:8 F=1:2:4 G=1:5:5 V=1:8:2
 case expert-032
 setting ship
 area A Deck
-area B Galley
-area C Hold
-area D Bow
-area E Bridge
-area F Cabin
-kind p sit deck hatch
+area B Hold
+area C Bridge
+area D Cabin
+area E Bow
+area F Galley
+kind n sit long bench
 kind y sit deckchair
-kind i block kitchen worktop
+kind q sit rope coil
 kind l block barrel
-kind k block crate
-kind a block anchor winch
+kind m block cargo net
 kind x block ship wheel
-kind c sit stool
 kind b sit bed
+kind r sit round rug
+kind c sit stool
+kind i block kitchen worktop
 grid Ship 8 8
-D.. D.. D.. C.. C.. C.. F.. F..
-D.. D.. Da. C.. C.. C.. F.. Fb2
-D.. Da. D.. Ck. Ck. C.. F.. Fb2
-Ay. A.. A.. A.. A.. A.. A.. A..
-Ay. A.. A.. Ap. A.. A.. Ap. A..
-B.. B.. B.. Bi1 Ec. Ex. E.. E..
-B.. B.. B.. Bi1 E.. E.. E.. E..
-B.. Bl. B.. B.. Ec. E.. E.. E..
-open Ship 3 6 S door closed
-open Ship 3 7 S door closed
-open Ship 6 3 N door
-open Ship 6 8 N door
-open Ship 6 1 W window
-open Ship 6 4 N window
-open Ship 7 1 W window
-open Ship 1 4 W window
-open Ship 1 5 N window
-open Ship 3 5 S window
-open Ship 6 7 N window
-open Ship 7 8 E window
-open Ship 8 8 S window
+E.. E.. E.. E.. C.. C.. C.. C..
+En4 En4 En4 E.. C.. Cx. C.. C..
+A.. A.. Ay. A.. Aq. A.. A.. A..
+A.. A.. An1 An1 An1 A.. A.. A..
+B.. B.. Bl. D.. D.. D.. F.. Fi5
+B.. Bm2 B.. D.. D.. D.. F.. Fi5
+B.. Bm2 B.. Db3 Dc. D.. F.. F..
+B.. Bm2 B.. Db3 Dr. D.. F.. F..
+open Ship 2 7 S door
+open Ship 5 1 N door closed
+open Ship 5 6 N door closed
+open Ship 5 7 N door
+open Ship 5 2 N window
+open Ship 8 1 S window
+open Ship 8 3 S window
+open Ship 1 6 N window
 open Ship 1 8 E window
-open Ship 2 8 E window
-person A Anna f glasses
-person B Bea f hat
-person C Carl m
-person D Dana f hat,scarf
-person E Eva f hat
-person F Finn m hat
-person G Gus m hat
+open Ship 2 5 S window
+open Ship 5 4 N window
+open Ship 8 5 S window
+open Ship 7 8 E window
+open Ship 8 7 S window
+person A Anna f
+person B Bea f
+person C Cora f
+person D Dan m hat
+person E Eli m
+person F Faye f glasses
+person G Gus m glasses
 silent V Viola f
-clue A only beside i
-clue B is beside k
-clue C with E
-clue C is border
-clue D dist A 9
-clue E dist B 5
-clue E is beside y
-clue F dir D 0 1
-clue F is line row i
-clue G is col 5
-clue * more B F
-clue * count 1 on c
-extra A is line row c
-extra C is line col b
-extra D is in B|D
+clue A is in C
+clue A is areacorner
+clue B is in A|B
+clue B is not on n
+clue C is in B|E
+clue C is row 8
+clue D is beside c
+clue E dir F 1 0
+clue E is line col m
+clue E is not beside y
+clue F is sees q
+clue F is border
+clue G dist F 8
+clue G is in B
+clue * count 0 on b
+extra A is line row x
+extra B is not sees l
 extra D is line row b
-extra E is col 2
-extra F is not border
-extra G only on c
-solution A=1:8:4 B=1:3:6 C=1:5:8 D=1:2:1 E=1:4:2 F=1:7:7 G=1:6:5 V=1:1:3
+extra G is line row i
+solution A=1:2:8 B=1:3:7 C=1:8:3 D=1:7:6 E=1:4:2 F=1:1:5 G=1:5:1 V=1:6:4
 ''',
   '''
 case expert-033
@@ -2857,69 +2870,72 @@ solution A=1:7:3 B=1:4:4 C=1:6:5 D=1:3:2 E=1:5:8 F=1:8:1 G=1:1:7 V=1:2:6
 case expert-044
 setting ship
 area A Deck
-area B Cabin
+area B Hold
 area C Bow
-area D Hold
+area D Cabin
 area E Galley
 area F Bridge
-kind p sit deck hatch
-kind a block anchor winch
-kind b sit bed
+kind u block life ring
+kind y sit deckchair
 kind l block barrel
-kind j block cargo pallet
+kind n sit long bench
+kind b sit bed
+kind c sit stool
 kind i block kitchen worktop
 kind x block ship wheel
 grid Ship 8 8
-Cp. C.. C.. Dj2 Dj2 D.. F.. F..
-C.. C.. Ca. Dl. D.. D.. F.. Fx.
-C.. C.. C.. D.. Dl. D.. F.. F..
-C.. C.. Ca. D.. D.. D.. F.. F..
-A.. A.. A.. A.. A.. A.. Ap. A..
-A.. Aa. A.. A.. A.. Ap. A.. A..
-B.. B.. B.. Bb1 E.. E.. E.. Ei3
-B.. B.. B.. Bb1 E.. E.. E.. Ei3
+B.. B.. B.. Db2 Db2 D.. F.. F..
+B.. B.. Bl. D.. D.. D.. F.. F..
+B.. B.. B.. D.. Dc. D.. F.. Fx.
+B.. Bl. B.. Dc. D.. D.. F.. F..
+A.. A.. Ay. A.. A.. A.. A.. A..
+Au. A.. Ay. A.. A.. A.. Au. A..
+C.. Cn1 Cn1 Cn1 E.. E.. Ei3 Ei3
+C.. C.. C.. C.. E.. E.. E.. E..
+open Ship 4 1 S door closed
 open Ship 4 6 S door closed
-open Ship 4 8 S door
-open Ship 7 1 N door
-open Ship 7 7 N door
-open Ship 7 3 N window
-open Ship 8 1 S window
-open Ship 8 3 S window
-open Ship 1 4 N window
+open Ship 4 7 S door
+open Ship 7 5 N door closed
+open Ship 1 1 W window
+open Ship 1 2 N window
+open Ship 2 1 W window
 open Ship 1 5 N window
-open Ship 4 5 S window
-open Ship 7 5 N window
-open Ship 8 5 S window
-open Ship 8 6 S window
+open Ship 1 6 N window
+open Ship 7 7 N window
+open Ship 7 8 N window
+open Ship 8 8 S window
 open Ship 1 8 E window
-open Ship 3 8 E window
-person A Anna f
-person B Ben m hat,glasses
-person C Cora f hat,scarf
-person D Dana f glasses
-person E Eva f scarf
-person F Finn m hat,scarf
-person G Gus m
+open Ship 2 8 E window
+person A Anna f hat,glasses
+person B Bea f
+person C Carl m glasses
+person D Dan m glasses
+person E Eva f
+person F Finn m hat
+person G Gus m hat
 silent V Vlad m
-clue A is row 4
-clue B is row 5
-clue B is line col a
-clue C dir A 0 1
-clue C is line row p
-clue C is in A
-clue D dir A 1 -1
-clue E dist G 6
-clue E is line col b
-clue F is col 8
+clue A offset B * 1
+clue A only beside c
+clue B is not sees x
+clue C is row 5
+clue C is beside y
+clue D is not areacorner
+clue D is line col c
+clue E is in B|F
+clue F is sees i
+clue G dir C -1 1
+clue G is line row l
 clue G is front window
-extra A is in A|C
-extra D is line col p
-extra D is not sees i
-extra E is in D
-extra F is beside x
-extra G is line col j
-extra G is line row b
-solution A=1:4:2 B=1:5:3 C=1:6:7 D=1:7:1 E=1:3:4 F=1:1:8 G=1:8:5 V=1:2:6
+clue * group f not border
+extra A is line row c
+extra B is line row n
+extra B is in E
+extra C is line col l
+extra D is not sees b
+extra E only beside l
+extra F is beside i
+extra F is border
+solution A=1:3:6 B=1:7:5 C=1:5:2 D=1:6:4 E=1:4:3 F=1:8:7 G=1:2:8 V=1:1:1
 ''',
   '''
 case expert-045
@@ -3654,69 +3670,72 @@ solution A=1:8:5 B=1:5:4 C=1:4:3 D=1:7:1 E=1:2:6 F=1:6:2 G=1:3:8 V=1:1:7
 case expert-056
 setting ship
 area A Deck
-area B Bridge
-area C Hold
-area D Cabin
-area E Galley
-area F Bow
+area B Galley
+area C Bow
+area D Bridge
+area E Hold
+area F Cabin
 kind n sit long bench
-kind y sit deckchair
-kind x block ship wheel
-kind c sit stool
 kind k block crate
-kind b sit bed
 kind i block kitchen worktop
-kind a block anchor winch
+kind x block ship wheel
+kind l block barrel
+kind b sit bed
+kind t block small table
+kind c sit stool
 grid Ship 8 8
-Fa. F.. F.. C.. C.. C.. D.. Db2
-F.. Fa. F.. C.. C.. C.. D.. Db2
-F.. F.. F.. C.. Ck. Ck. D.. D..
-A.. A.. A.. A.. A.. A.. A.. A..
-An1 An1 An1 A.. A.. Ay. Ay. A..
-Bc. B.. B.. B.. E.. Ec. Ei3 Ei3
-B.. B.. B.. B.. E.. E.. E.. E..
-B.. B.. B.. Bx. E.. E.. E.. E..
-open Ship 3 4 S door closed
-open Ship 3 7 S door
-open Ship 6 4 N door closed
-open Ship 6 5 N door closed
-open Ship 6 2 N window
-open Ship 8 1 W window
-open Ship 8 2 S window
-open Ship 1 4 N window
-open Ship 1 5 N window
-open Ship 1 6 N window
+D.. D.. D.. D.. B.. B.. B.. Bi2
+D.. D.. Dx. D.. B.. B.. B.. Bi2
+A.. An1 An1 An1 A.. Ak. A.. A..
+A.. A.. Ak. A.. A.. A.. A.. A..
+C.. C.. C.. F.. F.. E.. El. E..
+C.. C.. C.. F.. F.. El. E.. E..
+Cn3 Cn3 Cn3 Fb4 Ft. E.. E.. E..
+C.. C.. C.. Fb4 Fc. E.. E.. E..
+open Ship 2 1 S door
+open Ship 2 7 S door
+open Ship 5 5 N door
+open Ship 5 6 N door closed
+open Ship 1 7 N window
 open Ship 1 8 N window
 open Ship 1 8 E window
-open Ship 6 8 N window
+open Ship 1 1 N window
+open Ship 1 1 W window
+open Ship 2 2 S window
+open Ship 5 7 N window
 open Ship 7 8 E window
-open Ship 8 8 E window
-person A Adam m hat
-person B Ben m hat,glasses,scarf
-person C Cora f
-person D Dana f hat
+open Ship 8 7 S window
+open Ship 5 4 W window
+open Ship 7 4 W window
+person A Anna f scarf
+person B Bea f
+person C Cora f hat,scarf
+person D Dana f scarf
 person E Eli m glasses
-person F Finn m glasses
-person G Gus m
+person F Faye f
+person G Gus m glasses
 silent V Val m
-clue A is not in C
-clue A offset G -3 3
-clue B is row 7
-clue C is row 2
-clue D is beside x
-clue E others hat 2
-clue F dist B 4
-clue F is line col c
-clue G dir A 1 0
-extra A is not sees x
-extra B is in B
-extra B is not sees n
-extra C is in B|F
-extra E only beside c
-extra F is sees n
-extra G is in A|C
-extra G is in A|F
-solution A=1:1:8 B=1:7:4 C=1:2:1 D=1:8:3 E=1:6:2 F=1:5:6 G=1:4:5 V=1:3:7
+clue A is in D|F
+clue B is row 4
+clue B is front window
+clue C dir F -1 1
+clue D offset C 1 -1
+clue D offset F -2 2
+clue E is in C|F
+clue F is not sees c
+clue G is corner
+clue * group glasses border
+extra A is beside x
+extra A is not sees n
+extra C is in A|B
+extra C is not border
+extra D is not sees x
+extra E is beside n
+extra E is line row l
+extra F is in C|D
+extra F is in C|E
+extra G is in D|E
+solution A=1:1:3 B=1:4:7 C=1:2:5 D=1:3:4 E=1:6:1 F=1:5:2 G=1:8:8 V=1:7:6
 ''',
   '''
 case expert-057
@@ -4423,70 +4442,73 @@ solution A=1:3:8 B=1:6:3 C=1:5:7 D=1:8:1 E=1:1:6 F=1:4:5 G=1:2:2 V=1:7:4
 case expert-068
 setting ship
 area A Deck
-area B Bow
+area B Bridge
 area C Cabin
-area D Bridge
-area E Hold
-area F Galley
-kind k block crate
-kind n sit long bench
-kind l block barrel
-kind a block anchor winch
-kind b sit bed
+area D Galley
+area E Bow
+area F Hold
+kind h sit corner bench
 kind x block ship wheel
-kind t block small table
-kind c sit stool
+kind b sit bed
+kind o block reading lamp
 kind e block kitchen corner counter
+kind p sit deck hatch
+kind l block barrel
+kind k block crate
 grid Ship 8 8
-F.. F.. F.. C.. C.. E.. E.. E..
-F.. F.. Fe3 Cb2 C.. E.. E.. E..
-F.. Fe3 Fe3 Cb2 C.. Ek. E.. Ek.
-A.. A.. A.. A.. A.. A.. A.. A..
-An1 An1 An1 A.. A.. A.. A.. Ak.
-Ba. B.. B.. Bl. D.. D.. Dx. D..
-B.. B.. B.. Bl. D.. D.. D.. Dt.
-B.. B.. B.. B.. Dt. Dc. D.. Dc.
-open Ship 3 1 S door
-open Ship 3 5 S door
-open Ship 3 7 S door closed
-open Ship 6 5 N door
-open Ship 1 4 N window
-open Ship 6 8 E window
-open Ship 8 5 W window
-open Ship 8 7 S window
-open Ship 1 7 N window
-open Ship 1 8 N window
-open Ship 3 8 E window
-open Ship 1 2 N window
-open Ship 3 1 W window
-open Ship 3 3 S window
+B.. B.. B.. B.. D.. De3 D.. D..
+B.. Bx. B.. B.. De3 De3 D.. D..
+A.. A.. A.. Ah1 Ah1 A.. A.. A..
+A.. A.. A.. Ah1 A.. A.. A.. A..
+E.. E.. E.. F.. F.. Fl. C.. C..
+E.. E.. E.. Fl. F.. F.. C.. C..
+El. Ep. E.. F.. F.. F.. Cb2 C..
+E.. Ep. E.. F.. Fk. F.. Cb2 Co.
+open Ship 2 1 S door closed
+open Ship 2 7 S door closed
+open Ship 5 5 N door closed
+open Ship 5 8 N door closed
+open Ship 1 1 N window
+open Ship 1 3 N window
+open Ship 2 2 S window
+open Ship 5 8 E window
+open Ship 8 8 E window
+open Ship 1 5 N window
+open Ship 1 8 E window
+open Ship 2 5 S window
+open Ship 5 6 N window
+open Ship 7 4 W window
+open Ship 8 4 S window
 person A Adam m
-person B Bea f scarf
-person C Carl m glasses
-person D Dan m glasses,scarf
-person E Eva f glasses,scarf
-person F Faye f
-person G Gina f
+person B Ben m glasses
+person C Carl m hat
+person D Dan m hat,glasses
+person E Eva f
+person F Finn m
+person G Gus m glasses
 silent V Val m
-clue A is front door
-clue A is not sees x
-clue B only beside k
-clue C is not sees t
-clue D is in C|E
-clue E is beside e
-clue F is in B|E
-clue G is beside a
-clue * more D C
-clue * count 1 on n
-extra A is col 5
-extra B is line row e
-extra C is line row a
-extra D is front window
-extra D is in D|E
-extra E is line row b
-extra F is sees l
-extra F is not sees a
-solution A=1:4:5 B=1:3:7 C=1:6:6 D=1:1:8 E=1:2:2 F=1:8:4 G=1:7:1 V=1:5:3
+clue A is areacorner
+clue B is line col l
+clue B is not sees h
+clue C is not beside x
+clue D is not sees k
+clue D offset B 1 *
+clue E offset D * 3
+clue E is in C|E
+clue E alone
+clue F only beside k
+clue G offset F * -3
+clue G is sees x
+clue * count 1 on p
+extra A is sees l
+extra A is in A|E
+extra B is in A|B
+extra C only beside e
+extra C is line col b
+extra D only beside h
+extra F is line row o
+extra G is row 2
+solution A=1:5:1 B=1:3:4 C=1:1:7 D=1:4:5 E=1:6:8 F=1:8:6 G=1:2:3 V=1:7:2
 ''',
   '''
 case expert-069
@@ -5299,74 +5321,78 @@ case expert-080
 setting ship
 area A Deck
 area B Bridge
-area C Bow
-area D Galley
-area E Hold
+area C Galley
+area D Hold
+area E Bow
 area F Cabin
 kind h sit corner bench
+kind u block life ring
 kind x block ship wheel
-kind n sit long bench
-kind i block kitchen worktop
+kind c sit stool
+kind e block kitchen corner counter
 kind l block barrel
-kind f block ladder
+kind a block anchor winch
+kind p sit deck hatch
 kind b sit bed
 kind r sit round rug
 grid Ship 9 9
-C.. C.. C.. F.. Fb6 Fb6 El. E.. E..
-C.. Cn3 C.. F.. F.. F.. E.. E.. E..
-C.. Cn3 C.. F.. F.. F.. Ef5 E.. E..
-C.. Cn3 C.. F.. Fr. Fr. Ef5 El. E..
-C.. C.. C.. F.. F.. F.. Ef5 E.. E..
-A.. A.. A.. Ah2 A.. Ah1 A.. A.. A..
-A.. A.. Ah2 Ah2 A.. Ah1 Ah1 A.. A..
-Di4 D.. D.. D.. D.. Bx. B.. B.. B..
-Di4 D.. D.. D.. D.. B.. B.. B.. B..
-open Ship 5 5 S door
-open Ship 5 9 S door
-open Ship 8 2 N door
-open Ship 8 9 N door closed
-open Ship 8 8 N window
+D.. D.. D.. C.. C.. C.. F.. Fr. F..
+D.. D.. D.. C.. C.. Ce2 F.. F.. F..
+D.. Dl. D.. C.. Ce2 Ce2 F.. F.. Fb3
+D.. Dl. D.. C.. C.. C.. F.. F.. Fb3
+A.. A.. Ah1 Ah1 A.. A.. A.. A.. A..
+A.. A.. Ah1 A.. A.. Au. A.. A.. A..
+E.. E.. E.. Ep. Ea. B.. Bx. B.. B..
+E.. E.. E.. Ea. E.. B.. B.. B.. B..
+E.. Ep. E.. E.. E.. B.. B.. Bc. B..
+open Ship 4 1 S door
+open Ship 4 6 S door closed
+open Ship 4 7 S door
+open Ship 7 9 N door closed
+open Ship 7 9 E window
+open Ship 8 9 E window
 open Ship 9 6 S window
-open Ship 9 7 S window
-open Ship 8 1 W window
-open Ship 9 1 S window
-open Ship 9 1 W window
-open Ship 1 7 N window
+open Ship 1 4 N window
+open Ship 4 4 S window
+open Ship 1 2 N window
+open Ship 3 1 W window
+open Ship 4 1 W window
+open Ship 1 8 N window
 open Ship 1 9 N window
-open Ship 3 9 E window
-open Ship 1 4 W window
-open Ship 1 5 N window
-open Ship 4 4 W window
+open Ship 4 8 S window
 person A Adam m
-person B Ben m hat
-person C Cora f hat
-person D Dan m
-person E Eli m scarf
-person F Faye f hat
+person B Bea f
+person C Carl m scarf
+person D Dana f
+person E Eva f hat,glasses
+person F Finn m
 person G Gus m glasses
-person H Hugo m hat,glasses,scarf
+person H Hugo m hat,glasses
 silent V Victor m
-clue A is on n
-clue B is row 5
-clue C alonewith D
-clue C is beside h
-clue D dist A 6
-clue E alonewith H
-clue F is on b
-clue G is not sees l
-clue G with B
-clue H is line row x
-clue * more B C
-extra A is not sees r
-extra B is not sees n
-extra B is in C|E
-extra C is line col h
-extra D is in A|F
-extra D is in A|D
-extra E is beside x
-extra G is in D|E
-extra H is line col l
-solution A=1:2:2 B=1:5:8 C=1:6:3 D=1:7:1 E=1:9:6 F=1:1:5 G=1:3:9 H=1:8:7 V=1:4:4
+clue A is line row x
+clue B is in D
+clue C dir H 1 1
+clue C dist B 7
+clue C is areacorner
+clue D dir A -1 -1
+clue E only beside p
+clue E is not border
+clue F is beside e
+clue G is line row u
+clue G only beside u
+clue H is front window
+clue * more C D
+clue * count 0 on c
+extra A is in B|F
+extra B is line col h
+extra B is line row l
+extra D is sees h
+extra D is not sees e
+extra F is line col e
+extra F is line col a
+extra H is not sees b
+extra H is line row r
+solution A=1:7:8 B=1:3:3 C=1:4:9 D=1:5:1 E=1:8:2 F=1:2:5 G=1:6:7 H=1:1:4 V=1:9:6
 ''',
   '''
 case expert-081
@@ -6179,77 +6205,75 @@ solution A=1:4:1 B=1:1:7 C=1:5:4 D=1:9:9 E=1:8:5 F=1:6:3 G=1:7:6 H=1:3:2 V=1:2:8
 case expert-092
 setting ship
 area A Deck
-area B Bridge
+area B Bow
 area C Hold
 area D Cabin
-area E Galley
-area F Bow
-kind h sit corner bench
-kind p sit deck hatch
-kind x block ship wheel
-kind l block barrel
-kind m block cargo net
-kind b sit bed
-kind o block reading lamp
-kind e block kitchen corner counter
+area E Bridge
+area F Galley
 kind n sit long bench
+kind p sit deck hatch
+kind l block barrel
+kind k block crate
+kind j block cargo pallet
+kind b sit bed
+kind c sit stool
+kind x block ship wheel
+kind e block kitchen corner counter
 grid Ship 9 9
-F.. F.. F.. D.. D.. D.. C.. C.. Cm2
-F.. F.. F.. D.. D.. D.. C.. Cl. Cm2
-F.. F.. F.. D.. Do. D.. C.. C.. Cm2
-F.. F.. Fp. Db3 D.. D.. C.. C.. C..
-Fn5 Fn5 Fn5 Db3 Do. D.. C.. C.. C..
-A.. Ah1 A.. A.. A.. A.. A.. A.. A..
-Ah1 Ah1 A.. A.. A.. A.. A.. A.. Ap.
-Ee4 Ee4 E.. E.. E.. Bx. B.. B.. B..
-E.. Ee4 E.. E.. E.. B.. B.. B.. B..
+C.. C.. C.. D.. D.. D.. Fl. F.. F..
+C.. C.. C.. D.. D.. D.. F.. Fe4 Fe4
+C.. C.. Ck. D.. D.. Db3 Fl. Fe4 F..
+Ck. C.. Cj2 D.. Dc. Db3 F.. F.. F..
+C.. C.. Cj2 D.. Dc. D.. F.. F.. F..
+A.. A.. A.. A.. A.. A.. A.. A.. A..
+An1 An1 An1 A.. Ap. A.. A.. A.. A..
+B.. B.. Bp. B.. B.. E.. E.. E.. E..
+B.. Bl. B.. B.. Bp. E.. E.. Ex. E..
+open Ship 5 2 S door closed
 open Ship 5 6 S door
-open Ship 5 8 S door closed
-open Ship 8 3 N door
-open Ship 8 8 N door
-open Ship 8 9 N window
-open Ship 8 9 E window
-open Ship 9 6 S window
+open Ship 5 7 S door
+open Ship 8 9 N door
+open Ship 1 2 N window
+open Ship 3 1 W window
+open Ship 5 3 S window
+open Ship 1 6 N window
+open Ship 5 5 S window
+open Ship 8 6 W window
+open Ship 8 7 N window
+open Ship 9 6 W window
 open Ship 1 9 N window
-open Ship 1 9 E window
-open Ship 4 9 E window
-open Ship 1 5 N window
-open Ship 3 4 W window
-open Ship 5 4 W window
-open Ship 8 4 N window
-open Ship 9 1 S window
-open Ship 9 5 S window
-person A Anna f
-person B Bea f hat,scarf
-person C Cora f scarf
-person D Dan m
-person E Eli m glasses
-person F Faye f
-person G Gina f scarf
-person H Hana f
-silent V Viola f
-clue A dir D -1 1
+open Ship 2 9 E window
+open Ship 5 9 S window
+person A Anna f hat,glasses
+person B Ben m hat
+person C Cora f
+person D Dana f glasses
+person E Eli m
+person F Faye f hat,glasses,scarf
+person G Gus m
+person H Hugo m
+silent V Vince m
 clue A is sees b
-clue B is line col x
-clue C is not areacorner
-clue D is border
-clue D is line row l
-clue E is line row p
-clue F offset C -1 *
-clue F only beside e
-clue G is in C|F
-clue H alonewith E
-clue H is front door
-clue * count 1 on n
-extra A is in D|E
-extra B is not sees p
-extra B is not sees b
-extra C is in B|E
-extra E is sees h
-extra F is line col p
-extra G is beside m
-extra H is not sees o
-solution A=1:1:4 B=1:3:6 C=1:9:7 D=1:2:1 E=1:7:5 F=1:8:3 G=1:4:9 H=1:6:8 V=1:5:2
+clue B is sees k
+clue C is line row l
+clue C dist A 8
+clue D is on c
+clue D is front window
+clue E with C
+clue F is border
+clue G is sees e
+clue G is beside x
+clue H is beside c
+extra A is in A|C
+extra B is not sees j
+extra B is line row b
+extra C is sees l
+extra E is beside e
+extra E is beside l
+extra F is not sees l
+extra F is col 1
+extra H is line row c
+solution A=1:7:6 B=1:3:2 C=1:1:8 D=1:5:5 E=1:2:7 F=1:8:1 G=1:9:9 H=1:4:4 V=1:6:3
 ''',
   '''
 case expert-093
@@ -7065,78 +7089,73 @@ solution A=1:9:5 B=1:3:1 C=1:6:7 D=1:5:8 E=1:1:3 F=1:7:2 G=1:2:4 H=1:4:6 V=1:8:9
 case expert-104
 setting ship
 area A Deck
-area B Cabin
-area C Galley
+area B Galley
+area C Hold
 area D Bridge
-area E Hold
-area F Bow
-kind k block crate
-kind y sit deckchair
-kind b sit bed
-kind t block small table
-kind c sit stool
-kind i block kitchen worktop
-kind x block ship wheel
-kind a block anchor winch
+area E Bow
+area F Cabin
 kind n sit long bench
+kind a block anchor winch
+kind i block kitchen worktop
+kind l block barrel
+kind k block crate
+kind x block ship wheel
+kind s block corner desk
+kind c sit stool
+kind b sit bed
 grid Ship 9 9
-F.. F.. F.. E.. E.. E.. C.. Ci2 Ci2
-F.. Fn3 F.. Ek. E.. E.. C.. C.. C..
-F.. Fn3 F.. E.. E.. E.. C.. C.. C..
-F.. Fn3 F.. E.. E.. E.. Ct. Cc. C..
-Fa. F.. Fa. Ek. E.. E.. Cc. Ct. C..
-A.. A.. A.. A.. A.. A.. A.. A.. A..
-Ay. A.. A.. A.. Ak. Ay. A.. Ak. A..
-B.. B.. B.. Bb1 Bb1 D.. Dx. D.. D..
-B.. B.. B.. Bc. Bt. D.. D.. D.. D..
-open Ship 5 5 S door
-open Ship 5 9 S door
-open Ship 8 2 N door closed
-open Ship 8 9 N door
-open Ship 8 4 N window
-open Ship 9 2 S window
-open Ship 9 5 S window
+E.. E.. En4 En4 En4 Bi2 B.. B.. B..
+E.. E.. E.. E.. E.. Bi2 B.. B.. B..
+Aa. A.. A.. A.. A.. A.. A.. A.. A..
+A.. A.. A.. A.. A.. An1 An1 An1 A..
+C.. C.. C.. Ds3 D.. D.. F.. Fc. F..
+C.. C.. C.. Ds3 Ds3 Dx. Fb5 Fs6 F..
+C.. C.. C.. D.. Dc. D.. Fb5 Fs6 Fs6
+Cl. Cl. C.. D.. D.. D.. F.. F.. F..
+C.. C.. Ck. D.. D.. D.. F.. F.. F..
+open Ship 2 7 S door closed
+open Ship 5 1 N door
+open Ship 5 5 N door closed
+open Ship 5 9 N door
+open Ship 1 6 W window
 open Ship 1 9 E window
-open Ship 4 9 E window
-open Ship 5 8 S window
-open Ship 8 8 N window
+open Ship 2 9 S window
+open Ship 5 3 N window
+open Ship 7 1 W window
+open Ship 9 3 S window
+open Ship 5 6 N window
+open Ship 9 4 S window
+open Ship 5 9 E window
 open Ship 9 7 S window
 open Ship 9 9 E window
-open Ship 1 5 N window
-open Ship 2 4 W window
-open Ship 5 4 W window
-person A Adam m
-person B Ben m hat,scarf
-person C Cora f glasses
-person D Dana f
-person E Eli m glasses
+person A Adam m glasses
+person B Ben m hat,glasses
+person C Carl m
+person D Dana f hat,glasses,scarf
+person E Eva f hat,scarf
 person F Finn m
-person G Gus m glasses
-person H Hana f hat,glasses
-silent V Viola f
-clue A dir G 0 1
-clue A is in A|F
-clue A is not beside a
-clue B is in B
-clue C is sees i
+person G Gus m hat
+person H Hugo m hat,glasses
+silent V Vanda f
+clue A only beside n
+clue B dist G 8
+clue B others scarf 1
+clue C is sees a
 clue C is line row c
-clue D is not in B
-clue E dist H 4
-clue F offset E * -2
-clue F is not sees k
-clue G is row 1
-clue G is beside n
-clue H only beside c
-clue H alonewith D
-clue * group hat not border
-extra B is on b
-extra C is not sees t
-extra D is in C|D
-extra E is line col y
-extra E is not sees n
-extra F is in A|E
-extra H is in A|C
-solution A=1:7:3 B=1:8:5 C=1:9:9 D=1:2:7 E=1:5:6 F=1:6:4 G=1:1:2 H=1:3:8 V=1:4:1
+clue D is not front door
+clue E is beside i
+clue F is line row k
+clue G is row 7
+clue H offset A 2 1
+clue H is line col n
+extra A is in D|E
+extra A is not border
+extra B is in A|F
+extra D is in F
+extra F is in A|D
+extra G is beside l
+extra H is in A
+solution A=1:2:3 B=1:6:9 C=1:5:1 D=1:8:8 E=1:1:7 F=1:9:6 G=1:7:2 H=1:4:4 V=1:3:5
 ''',
   '''
 case expert-105
@@ -7878,58 +7897,59 @@ case expert-116
 setting ship
 rule liar
 area A Deck
-area B Galley
-area C Bow
-area D Bridge
-area E Hold
-area F Cabin
-kind k block crate
+area B Bow
+area C Galley
+area D Hold
+area E Cabin
+area F Bridge
 kind y sit deckchair
-kind e block kitchen corner counter
-kind a block anchor winch
-kind x block ship wheel
+kind v block ventilator
+kind p sit deck hatch
+kind i block kitchen worktop
+kind k block crate
 kind j block cargo pallet
 kind b sit bed
+kind x block ship wheel
 grid Ship 7 7
-C.. Ca. Ej2 E.. E.. Fb3 F..
-C.. C.. Ej2 Ek. E.. Fb3 F..
-Ca. C.. E.. E.. E.. F.. F..
-Ak. A.. A.. A.. A.. A.. A..
-Ay. A.. A.. A.. A.. Ak. A..
-B.. B.. Be1 Be1 Dx. D.. D..
-B.. B.. Be1 B.. D.. D.. D..
+D.. D.. D.. C.. Ci1 F.. F..
+D.. Dj2 Dk. C.. Ci1 F.. F..
+D.. Dj2 D.. C.. C.. F.. Fx.
+A.. A.. A.. A.. Av. A.. A..
+A.. A.. A.. A.. Ay. Ay. A..
+Bp. B.. B.. B.. Eb3 Eb3 E..
+B.. B.. Bp. B.. E.. E.. E..
+open Ship 3 1 S door
 open Ship 3 4 S door
 open Ship 3 6 S door closed
-open Ship 6 2 N door
 open Ship 6 7 N door closed
-open Ship 6 1 W window
-open Ship 6 3 N window
-open Ship 6 4 N window
+open Ship 3 5 S window
+open Ship 1 2 N window
+open Ship 2 1 W window
+open Ship 3 2 S window
 open Ship 6 5 N window
-open Ship 6 7 E window
-open Ship 1 3 W window
-open Ship 1 5 N window
-open Ship 3 3 W window
-open Ship 1 7 E window
+open Ship 6 6 N window
+open Ship 7 6 S window
+open Ship 1 7 N window
 open Ship 3 7 S window
-person A Anna f
+person A Adam m
 person B Bea f
-person C Cora f
+person C Carl m
 person D Dan m
-person E Eva f
-person F Faye f
-silent V Vlad m
-clue A is in E
-clue A is in D|F
-clue B is not sees k
-clue C diag E
-clue C is row 5
-clue D offset B 1 *
-clue D is front window
-clue E is beside b
-clue F with A
-clue F is line row x
-solution A=1:7:5 B=1:2:1 C=1:5:3 D=1:3:2 E=1:1:7 F=1:6:6 V=1:4:4
+person E Eli m
+person F Finn m
+silent V Vera f
+clue A is col 3
+clue B is in A|F
+clue C is on y
+clue C with B
+clue D offset B 3 *
+clue D with A
+clue E is border
+clue E is line row k
+clue F is in A|C
+clue F dir C 1 0
+clue F is sees j
+solution A=1:7:3 B=1:3:6 C=1:1:7 D=1:6:4 E=1:2:1 F=1:4:2 V=1:5:5
 ''',
   '''
 case expert-117
@@ -8528,53 +8548,57 @@ setting ship
 rule liar
 area A Deck
 area B Galley
-area C Hold
+area C Bow
 area D Cabin
-area E Bow
-area F Bridge
-kind l block barrel
-kind p sit deck hatch
+area E Bridge
+area F Hold
+kind n sit long bench
 kind i block kitchen worktop
+kind l block barrel
 kind b sit bed
 kind x block ship wheel
 grid Ship 7 7
-C.. C.. Cl. D.. D.. Fx. F..
-Cl. C.. C.. D.. Db2 F.. F..
-C.. C.. C.. D.. Db2 F.. F..
-Ap. A.. Ap. A.. Al. A.. A..
-A.. A.. Al. A.. A.. A.. A..
-E.. E.. E.. E.. B.. B.. Bi1
-E.. E.. El. El. B.. B.. Bi1
-open Ship 3 2 S door
-open Ship 3 4 S door closed
-open Ship 3 6 S door closed
-open Ship 6 5 N door
-open Ship 6 7 N window
-open Ship 7 5 S window
-open Ship 7 7 S window
-open Ship 1 1 N window
-open Ship 1 2 N window
-open Ship 3 1 S window
-open Ship 1 5 N window
+D.. Db3 Db3 D.. Bi2 B.. B..
+D.. D.. D.. D.. Bi2 B.. B..
+A.. An1 An1 An1 A.. A.. A..
+A.. A.. A.. A.. A.. A.. A..
+C.. C.. E.. E.. F.. Fl. F..
+Cl. C.. E.. E.. Fl. F.. F..
+C.. C.. E.. Ex. F.. F.. F..
+open Ship 2 1 S door closed
+open Ship 2 7 S door
+open Ship 5 4 N door
+open Ship 5 5 N door closed
 open Ship 1 7 N window
-open Ship 3 7 S window
-person A Anna f
+open Ship 2 5 S window
+open Ship 1 2 N window
+open Ship 1 3 N window
+open Ship 2 1 W window
+open Ship 5 3 W window
+open Ship 7 4 S window
+open Ship 5 6 N window
+open Ship 5 7 N window
+open Ship 7 6 S window
+person A Adam m
 person B Bea f
 person C Carl m
 person D Dan m
 person E Eva f
-person F Finn m
-silent V Vanda f
-clue A dir E 0 1
-clue B dist E 8
-clue C is not sees l
-clue C is in D|E
-clue D is in E
-clue D is row 2
-clue E with A
-clue F only beside i
-clue * more E D
-solution A=1:3:3 B=1:5:5 C=1:6:2 D=1:2:7 E=1:1:1 F=1:7:6 V=1:4:4
+person F Faye f
+silent V Vlad m
+clue A is in B|C
+clue B is in A|D
+clue C is beside i
+clue C is in A
+clue C is not border
+clue D offset F 1 2
+clue E offset D * -3
+clue E is beside b
+clue E alone
+clue F is sees n
+clue F is not front door
+clue * count 0 on n
+solution A=1:1:7 B=1:3:1 C=1:4:2 D=1:7:6 E=1:2:3 F=1:6:4 V=1:5:5
 ''',
   '''
 case expert-129
@@ -9178,53 +9202,48 @@ area D Bow
 area E Bridge
 area F Hold
 kind h sit corner bench
-kind y sit deckchair
 kind i block kitchen worktop
 kind b sit bed
 kind n sit long bench
 kind x block ship wheel
-kind l block barrel
-kind j block cargo pallet
+kind k block crate
 grid Ship 7 7
-Fl. F.. F.. C.. C.. E.. E..
-F.. Fj5 Fj5 Cb3 C.. Ex. E..
-F.. F.. F.. Cb3 C.. E.. E..
-A.. Ay. A.. Ah1 A.. A.. A..
-Ay. A.. Ah1 Ah1 A.. A.. A..
-D.. Dn4 Dn4 Dn4 B.. B.. Bi2
-D.. D.. D.. D.. B.. B.. Bi2
+F.. F.. F.. C.. Cb3 E.. E..
+F.. F.. F.. C.. Cb3 E.. E..
+F.. Fk. Fk. C.. C.. Ex. E..
+A.. A.. A.. Ah1 A.. A.. A..
+A.. A.. Ah1 Ah1 A.. A.. A..
+Dn4 Dn4 Dn4 D.. B.. Bi2 Bi2
+D.. D.. D.. D.. B.. B.. B..
 open Ship 3 1 S door
 open Ship 3 5 S door closed
 open Ship 3 7 S door
 open Ship 6 5 N door
 open Ship 6 7 N window
 open Ship 7 5 S window
-open Ship 7 7 S window
-open Ship 1 5 N window
-open Ship 1 7 N window
-open Ship 1 7 E window
-open Ship 1 1 N window
-open Ship 2 1 W window
-open Ship 3 2 S window
+open Ship 7 7 E window
+open Ship 1 4 N window
+open Ship 1 6 N window
+open Ship 3 7 E window
+open Ship 1 1 W window
+open Ship 1 2 N window
+open Ship 3 3 S window
 person A Anna f
-person B Bea f
+person B Ben m
 person C Carl m
 person D Dan m
-person E Eva f
-person F Finn m
+person E Eli m
+person F Faye f
 silent V Victor m
-clue A offset D 1 *
-clue A is not sees x
-clue B is front door
-clue B is row 4
-clue C others f 0
-clue D is in B|F
-clue D offset B * -2
-clue D alonewith C
-clue E is areacorner
+clue A is beside n
+clue B dist A 2
+clue C is in B
+clue C with F
+clue C is line col h
+clue D is beside x
+clue E only beside k
 clue F is beside h
-clue F is row 6
-solution A=1:2:4 B=1:4:5 C=1:3:2 D=1:1:3 E=1:7:1 F=1:6:6 V=1:5:7
+solution A=1:6:4 B=1:7:5 C=1:4:3 D=1:2:6 E=1:3:1 F=1:5:2 V=1:1:7
 ''',
   '''
 case expert-141
@@ -9828,56 +9847,58 @@ case expert-152
 setting ship
 rule liar
 area A Deck
-area B Galley
+area B Bridge
 area C Bow
-area D Bridge
-area E Hold
-area F Cabin
-kind h sit corner bench
-kind a block anchor winch
-kind i block kitchen worktop
-kind l block barrel
+area D Galley
+area E Cabin
+area F Hold
+kind u block life ring
+kind v block ventilator
 kind x block ship wheel
-kind k block crate
+kind p sit deck hatch
+kind i block kitchen worktop
 kind b sit bed
+kind k block crate
 grid Ship 7 7
-D.. D.. D.. D.. B.. Bi2 Bi2
-D.. D.. Dx. D.. B.. B.. B..
-Ah1 Ah1 Aa. A.. A.. A.. A..
-Ah1 A.. A.. A.. A.. Aa. A..
-C.. Cl. F.. F.. E.. Ek. E..
-C.. C.. Fb3 F.. E.. E.. Ek.
-C.. C.. Fb3 F.. E.. E.. E..
-open Ship 2 4 S door closed
-open Ship 2 6 S door
-open Ship 5 3 N door
-open Ship 5 7 N door closed
-open Ship 1 7 E window
-open Ship 2 5 S window
-open Ship 1 1 W window
-open Ship 1 3 N window
-open Ship 2 3 S window
-open Ship 5 6 N window
-open Ship 7 5 S window
+Cp. C.. F.. F.. F.. Eb2 E..
+C.. Cp. Fk. Fk. F.. Eb2 E..
+C.. C.. F.. F.. F.. E.. E..
+Av. Au. A.. A.. A.. A.. A..
+Au. A.. A.. A.. A.. A.. Av.
+B.. B.. B.. B.. D.. D.. Di1
+B.. B.. Bx. B.. D.. D.. Di1
+open Ship 3 3 S door
+open Ship 3 6 S door closed
+open Ship 6 2 N door
+open Ship 6 6 N door
+open Ship 6 3 N window
+open Ship 7 1 S window
+open Ship 7 3 S window
+open Ship 6 7 N window
 open Ship 7 7 E window
-open Ship 6 3 W window
-open Ship 7 4 S window
-person A Adam m
-person B Ben m
-person C Carl m
-person D Dan m
-person E Eva f
+open Ship 1 7 N window
+open Ship 2 7 E window
+open Ship 1 3 W window
+open Ship 1 4 N window
+open Ship 3 4 S window
+person A Anna f
+person B Bea f
+person C Cora f
+person D Dana f
+person E Eli m
 person F Faye f
 silent V Victor m
-clue A is on h
-clue A only beside i
-clue B dir A 1 -1
-clue B is in D|F
-clue C is sees b
-clue D is line row x
-clue E is front window
-clue F is corner
-solution A=1:1:5 B=1:5:4 C=1:4:3 D=1:2:1 E=1:6:2 F=1:7:7 V=1:3:6
+clue A is beside i
+clue A is sees x
+clue A only beside k
+clue B is not front door
+clue C is line row u
+clue C is col 7
+clue D is beside x
+clue E is in B
+clue F dist B 4
+clue F is border
+solution A=1:3:3 B=1:2:2 C=1:4:7 D=1:7:4 E=1:6:1 F=1:1:5 V=1:5:6
 ''',
   '''
 case expert-153
@@ -10578,68 +10599,70 @@ setting ship
 rule notouch
 area A Deck
 area B Bow
-area C Cabin
+area C Bridge
 area D Galley
 area E Hold
-area F Bridge
+area F Cabin
 kind n sit long bench
-kind k block crate
-kind b sit bed
-kind o block reading lamp
+kind v block ventilator
+kind a block anchor winch
+kind p sit deck hatch
+kind x block ship wheel
 kind i block kitchen worktop
 kind t block small table
 kind c sit stool
 kind l block barrel
-kind x block ship wheel
+kind b sit bed
 grid Ship 8 8
-E.. E.. El. Co. C.. Cb3 F.. F..
-El. E.. E.. C.. C.. Cb3 F.. F..
-E.. E.. E.. C.. C.. C.. Fx. F..
 E.. E.. E.. C.. C.. C.. F.. F..
-A.. A.. A.. A.. A.. Ak. A.. A..
-A.. A.. An1 An1 An1 A.. A.. A..
-B.. B.. B.. B.. D.. Di4 Di4 D..
-B.. Bn2 Bn2 Bn2 D.. Dt. Dc. D..
-open Ship 4 1 S door
-open Ship 4 4 S door
-open Ship 4 8 S door
-open Ship 7 8 N door
+El. El. E.. C.. Cx. C.. F.. Fb3
+E.. E.. E.. C.. C.. C.. F.. Fb3
+A.. A.. A.. A.. A.. Av. A.. A..
+A.. A.. A.. A.. An1 An1 An1 A..
+Ba. B.. B.. B.. Di2 D.. D.. D..
+B.. B.. B.. Ba. Di2 D.. Dt. Dc.
+B.. B.. B.. Bp. D.. D.. D.. D..
+open Ship 3 2 S door closed
+open Ship 3 4 S door
+open Ship 3 7 S door
+open Ship 6 8 N door
 open Ship 1 4 N window
-open Ship 1 6 N window
-open Ship 7 7 N window
-open Ship 7 8 E window
-open Ship 8 8 S window
-open Ship 1 2 N window
-open Ship 1 3 N window
-open Ship 4 2 S window
+open Ship 1 5 N window
+open Ship 6 6 N window
+open Ship 7 5 W window
+open Ship 8 8 E window
+open Ship 1 1 W window
+open Ship 2 1 W window
+open Ship 3 1 W window
 open Ship 1 8 N window
-open Ship 4 8 E window
-person A Anna f
+open Ship 1 8 E window
+person A Adam m
 person B Bea f
-person C Carl m
+person C Cora f
 person D Dana f
-person E Eli m
-person F Faye f
-person G Gina f
+person E Eva f
+person F Finn m
+person G Gus m
 silent V Victor m
-clue A dir D 0 -1
-clue B is col 5
-clue C is areacorner
-clue D dir A -1 0
-clue D is in C|D
-clue E is sees n
-clue E alonewith C
-clue E is not sees b
-clue F is sees k
-clue G is beside l
-clue G is line row x
-extra A is on n
-extra B is in A|C
-extra B is not sees k
-extra C is line col k
-extra D is not sees c
-extra F is beside k
-solution A=1:8:2 B=1:6:5 C=1:1:6 D=1:7:8 E=1:4:4 F=1:5:7 G=1:3:1 V=1:2:3
+clue A is line row t
+clue A is in D
+clue B only beside x
+clue C is line row b
+clue D dir A 1 0
+clue D is in D|E
+clue E is row 5
+clue E alonewith G
+clue F is not in E
+clue G is areacorner
+clue * more A C
+extra B is line row l
+extra C is in E
+extra D is not sees n
+extra E is not sees v
+extra F is not sees t
+extra F is not sees i
+extra G is line row v
+solution A=1:7:8 B=1:2:6 C=1:3:3 D=1:8:5 E=1:5:7 F=1:6:4 G=1:4:1 V=1:1:2
 ''',
   '''
 case expert-165
@@ -11388,69 +11411,69 @@ case expert-176
 setting ship
 rule notouch
 area A Deck
-area B Bow
+area B Cabin
 area C Hold
 area D Galley
-area E Bridge
-area F Cabin
+area E Bow
+area F Bridge
 kind n sit long bench
-kind p sit deck hatch
-kind a block anchor winch
 kind l block barrel
-kind k block crate
-kind i block kitchen worktop
-kind x block ship wheel
 kind b sit bed
+kind r sit round rug
+kind j block cargo pallet
+kind e block kitchen corner counter
+kind x block ship wheel
 grid Ship 8 8
-C.. C.. C.. D.. D.. D.. F.. F..
-C.. Ck. Ck. D.. D.. D.. F.. F..
-C.. Cl. C.. Di2 Dl. D.. F.. Fb3
-C.. Cl. C.. Di2 D.. D.. F.. Fb3
-A.. An1 An1 An1 A.. A.. A.. A..
-A.. Ap. A.. A.. A.. A.. A.. A..
-B.. B.. Ba. Ba. Ex. E.. E.. E..
-B.. B.. B.. B.. E.. E.. E.. E..
-open Ship 4 1 S door
-open Ship 4 6 S door
-open Ship 4 7 S door closed
-open Ship 7 8 N door
-open Ship 1 1 N window
-open Ship 1 2 N window
-open Ship 3 1 W window
-open Ship 1 4 N window
-open Ship 4 4 S window
-open Ship 7 5 W window
+C.. Cj3 Cj3 D.. D.. D.. F.. F..
+C.. Cl. C.. D.. De4 De4 F.. F..
+C.. C.. C.. D.. D.. De4 F.. Fx.
+A.. A.. Al. A.. A.. A.. A.. A..
+A.. A.. An1 An1 An1 A.. A.. A..
+E.. E.. E.. E.. B.. B.. Bb2 Bb2
+E.. En5 En5 En5 B.. B.. B.. B..
+E.. E.. E.. E.. B.. Br. B.. B..
+open Ship 3 1 S door
+open Ship 3 5 S door
+open Ship 3 7 S door closed
+open Ship 6 6 N door
+open Ship 6 8 E window
 open Ship 7 8 E window
-open Ship 8 6 S window
+open Ship 8 5 W window
+open Ship 1 1 W window
+open Ship 1 3 N window
+open Ship 3 3 S window
+open Ship 1 6 N window
+open Ship 3 4 S window
 open Ship 1 8 E window
-open Ship 3 8 E window
-person A Anna f
-person B Bea f
+open Ship 3 8 S window
+person A Adam m
+person B Ben m
 person C Carl m
 person D Dan m
-person E Eva f
-person F Faye f
+person E Eli m
+person F Finn m
 person G Gina f
-silent V Vlad m
-clue A is line row a
-clue B is col 4
-clue C offset E * 2
-clue C is sees i
-clue D is front window
-clue E is row 3
-clue F is beside n
-clue G is line col l
-extra A is in C|E
-extra A is not border
-extra B is in A|F
-extra C is beside i
-extra D is not sees i
-extra D is not sees k
-extra E is in B|C
-extra F is line row n
-extra G is in A|B
-extra G is not sees a
-solution A=1:7:7 B=1:6:4 C=1:4:5 D=1:1:8 E=1:3:3 F=1:5:1 G=1:8:2 V=1:2:6
+silent V Val m
+clue A is line col n
+clue A others m 1
+clue B is in A|E
+clue C dir F 0 -1
+clue C offset F -3 *
+clue D is sees e
+clue D is front door
+clue E notwith A
+clue E is row 1
+clue F is line row b
+clue F is col 3
+clue G is border
+extra A is in B|E
+extra B is sees n
+extra B is not sees l
+extra C is in A|C
+extra E is beside e
+extra G is in B|D
+extra G is not sees r
+solution A=1:8:2 B=1:5:7 C=1:3:1 D=1:4:5 E=1:1:6 F=1:6:3 G=1:7:8 V=1:2:4
 ''',
   '''
 case expert-177
@@ -12201,71 +12224,68 @@ case expert-188
 setting ship
 rule notouch
 area A Deck
-area B Galley
-area C Bow
-area D Cabin
-area E Bridge
-area F Hold
-kind h sit corner bench
-kind p sit deck hatch
-kind e block kitchen corner counter
-kind n sit long bench
-kind b sit bed
+area B Bow
+area C Hold
+area D Bridge
+area E Cabin
+area F Galley
+kind v block ventilator
+kind q sit rope coil
+kind l block barrel
 kind x block ship wheel
-kind k block crate
-kind m block cargo net
+kind b sit bed
+kind o block reading lamp
+kind i block kitchen worktop
 grid Ship 8 8
-B.. B.. B.. Be2 D.. D.. D.. Db4
-B.. B.. Be2 Be2 D.. D.. D.. Db4
-A.. A.. Ap. A.. Ah1 Ah1 A.. A..
-A.. Ap. A.. A.. A.. Ah1 A.. A..
-C.. C.. C.. F.. Fk. F.. E.. E..
-Cn3 C.. C.. F.. F.. F.. E.. E..
-Cn3 C.. C.. Fm5 Fm5 Fm5 E.. E..
-Cn3 C.. C.. F.. F.. F.. E.. Ex.
-open Ship 2 1 S door
-open Ship 2 7 S door
-open Ship 5 4 N door
-open Ship 5 8 N door
-open Ship 1 1 N window
-open Ship 1 2 N window
-open Ship 2 1 W window
-open Ship 1 7 N window
-open Ship 1 8 N window
-open Ship 2 5 S window
-open Ship 6 8 E window
+Fi2 Fi2 F.. Dx. D.. Cl. Cl. C..
+F.. F.. F.. D.. D.. C.. C.. C..
+F.. F.. F.. D.. D.. C.. C.. C..
+A.. A.. A.. A.. A.. A.. A.. A..
+A.. A.. Aq. Av. Av. A.. A.. Aq.
+B.. Bl. B.. B.. E.. E.. E.. E..
+B.. B.. B.. B.. Eb1 E.. E.. E..
+B.. B.. B.. Bl. Eb1 E.. Eo. E..
+open Ship 3 2 S door
+open Ship 3 5 S door
+open Ship 3 6 S door
+open Ship 6 7 N door
+open Ship 1 6 N window
+open Ship 1 8 E window
+open Ship 3 7 S window
+open Ship 3 4 S window
+open Ship 6 5 W window
+open Ship 6 8 N window
 open Ship 8 8 E window
-open Ship 5 4 W window
-open Ship 5 5 N window
-open Ship 8 4 W window
-person A Adam m
-person B Ben m
-person C Carl m
-person D Dan m
+open Ship 1 1 W window
+open Ship 1 2 N window
+open Ship 3 1 S window
+person A Anna f
+person B Bea f
+person C Cora f
+person D Dana f
 person E Eli m
 person F Faye f
-person G Gus m
-silent V Vicky f
-clue A dir B 0 -1
-clue B is sees m
-clue C dist A 10
-clue C is line col x
-clue D notwith B
-clue D is in B|F
-clue D is row 5
-clue E is front door
-clue F alone
-clue G dir F -1 -1
-clue G is beside e x2
-extra A is line row n
-extra A is line col p
-extra B is in A|B
-extra C is in D
-extra E is not sees k
-extra E is not sees x
-extra F is not sees n
-extra F is in E|F
-solution A=1:6:2 B=1:4:4 C=1:2:8 D=1:5:6 E=1:3:1 F=1:7:7 G=1:1:3 V=1:8:5
+person G Gina f
+silent V Victor m
+clue A others f 0
+clue B dist D 5
+clue B is in B|E
+clue B others f 1
+clue C dir E -1 -1
+clue D is in A|F
+clue E is sees l
+clue E only beside o
+clue F is sees v
+clue F is line row i
+clue G dist D 8
+clue G alone
+extra A is not sees v
+extra A is not sees b
+extra C is line col x
+extra D is in A
+extra D is line col i
+extra G is not sees x
+solution A=1:2:3 B=1:8:2 C=1:6:4 D=1:4:1 E=1:7:7 F=1:1:5 G=1:3:8 V=1:5:6
 ''',
   '''
 case expert-189
@@ -13018,72 +13038,71 @@ case expert-200
 setting ship
 rule notouch
 area A Deck
-area B Galley
-area C Bow
-area D Cabin
-area E Hold
-area F Bridge
-kind p sit deck hatch
-kind h sit corner bench
-kind e block kitchen corner counter
-kind a block anchor winch
+area B Cabin
+area C Bridge
+area D Galley
+area E Bow
+area F Hold
+kind q sit rope coil
 kind l block barrel
 kind b sit bed
-kind j block cargo pallet
 kind x block ship wheel
+kind i block kitchen worktop
+kind t block small table
+kind c sit stool
+kind a block anchor winch
+kind k block crate
 grid Ship 8 8
-C.. C.. C.. F.. Fx. E.. E.. E..
-C.. C.. C.. F.. F.. E.. Ej4 E..
-Cl. C.. C.. F.. F.. E.. Ej4 E..
-Ca. C.. Ca. F.. F.. El. El. E..
-A.. Ah1 Ah1 A.. A.. A.. Ap. A..
-Ap. A.. Ah1 A.. A.. A.. A.. A..
-Db3 Db3 D.. D.. B.. Be2 B.. B..
-D.. D.. D.. D.. B.. Be2 Be2 B..
-open Ship 4 4 S door closed
-open Ship 4 8 S door
-open Ship 7 4 N door
-open Ship 7 7 N door closed
-open Ship 7 8 N window
+D.. D.. Di2 Di2 Bb1 B.. B.. B..
+D.. Dc. Dt. D.. Bb1 B.. B.. B..
+A.. A.. A.. A.. A.. A.. A.. Aq.
+A.. A.. Aq. Al. A.. A.. A.. A..
+E.. Ea. E.. C.. C.. F.. F.. F..
+E.. E.. E.. C.. C.. F.. F.. Fk.
+Ea. El. El. C.. C.. F.. F.. F..
+E.. E.. E.. Cx. C.. F.. Fk. F..
+open Ship 2 1 S door
+open Ship 2 6 S door closed
+open Ship 5 5 N door
+open Ship 5 8 N door closed
+open Ship 1 6 N window
+open Ship 1 7 N window
+open Ship 2 7 S window
+open Ship 7 4 W window
 open Ship 8 5 S window
+open Ship 1 2 N window
+open Ship 1 3 N window
+open Ship 2 3 S window
+open Ship 5 7 N window
 open Ship 8 6 S window
-open Ship 7 1 W window
-open Ship 7 3 N window
-open Ship 8 1 W window
-open Ship 1 8 N window
-open Ship 1 8 E window
-open Ship 3 8 E window
-open Ship 1 5 N window
-open Ship 3 4 W window
+open Ship 8 8 S window
 person A Adam m
 person B Ben m
 person C Cora f
 person D Dana f
 person E Eva f
-person F Finn m
-person G Gina f
-silent V Viola f
-clue A with E
-clue A is sees j
-clue B is not sees p
-clue C is line col x
-clue D is sees h
-clue E offset B * -1
-clue E is not beside j
-clue F is in B|C
-clue F is not sees l
-clue G is not in D
-clue G is line col a
-clue * count 0 on p
-extra A is line row j
-extra B is row 7
-extra B is in A|B
-extra C is areacorner
-extra D is line row e
-extra E is not sees a
-extra F is in C|F
-extra G is line row p
-solution A=1:3:8 B=1:7:7 C=1:4:5 D=1:8:3 E=1:1:6 F=1:2:2 G=1:5:1 V=1:6:4
+person F Faye f
+person G Gus m
+silent V Vlad m
+clue A is on b
+clue B dir D -1 1
+clue C is line row x
+clue C others f 1
+clue D is not sees t
+clue E is line row k
+clue F is front window
+clue G is row 7
+clue G dist D 6
+clue * group m not border
+extra B is sees t
+extra B is in A|C
+extra C is in C|F
+extra D is not sees i
+extra D is not sees k
+extra E is beside a
+extra F is line row a
+extra G is in C
+solution A=1:2:5 B=1:3:3 C=1:8:6 D=1:4:1 E=1:6:2 F=1:5:7 G=1:7:4 V=1:1:8
 ''',
 ];
 

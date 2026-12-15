@@ -644,6 +644,8 @@ const Map<String, bool> catCanBeOn = <String, bool>{
   'beach grass': false, 'bicycle': false, 'bin': false, 'blackboard': false,
   'bush': false, 'cargo net': false, 'chimney': false,
   'aerial': false, 'satellite dish': false, 'wine rack': false,
+  // The Ship's Deck (2026-12-15): a cat curls on the rope coil.
+  'rope coil': true, 'life ring': false, 'ventilator': false,
   'clothes rack': false, 'cow': false,
   'flower bed': false, 'food bowl': false, 'fountain': false, 'hedge': false,
   'ladder': false, 'street lamp': false,

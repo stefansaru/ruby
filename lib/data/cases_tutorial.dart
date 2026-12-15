@@ -224,30 +224,29 @@ area A Bridge
 area B Deck
 area C Hold
 kind x block ship wheel
-kind k block crate
+kind u block life ring
+kind l block barrel
 grid Ship 4 4
-C.. C.. Ck. C..
-C.. C.. C.. Ck.
-B.. Bk. B.. A..
-B.. Bk. A.. Ax.
-open Ship 2 1 S door
-open Ship 4 3 N door closed
-open Ship 4 3 S window
-open Ship 4 4 E window
+Ax. A.. B.. B..
+A.. A.. Bu. B..
+A.. C.. Cl. C..
+A.. A.. C.. Cl.
+open Ship 1 2 E door closed
+open Ship 3 4 N door
 open Ship 1 2 N window
-open Ship 1 3 N window
-open Ship 1 4 E window
-person A Adam m
-person B Ben m
+open Ship 2 1 W window
+open Ship 4 1 W window
+open Ship 3 3 N window
+open Ship 4 4 E window
+person A Anna f
+person B Bea f
 person C Carl m
-silent V Val m
-clue A is in B
-clue B is in A
-clue B is row 3
-clue C is row 1
-extra A is col 1
-extra C is beside k
-solution A=1:4:1 B=1:3:4 C=1:1:2 V=1:2:3
+silent V Vera f
+clue A is beside u
+clue B is beside l
+clue B is col 3
+clue C is col 1
+solution A=1:2:4 B=1:4:3 C=1:3:1 V=1:1:2
 ''',
   '''
 case tutorial-009
@@ -571,33 +570,34 @@ solution A=1:2:2 B=1:3:4 C=1:4:1 V=1:1:3
   '''
 case tutorial-020
 setting ship
-area A Galley
-area B Bow
-area C Bridge
-kind i block kitchen worktop
+area A Cabin
+area B Hold
+area C Bow
+kind b sit bed
+kind k block crate
 kind l block barrel
-kind x block ship wheel
 grid Ship 4 4
-C.. Cx. C.. C..
-A.. A.. C.. C..
-A.. A.. Ai1 Ai1
-B.. Bl. B.. A..
-open Ship 2 1 N door
-open Ship 4 4 W door closed
-open Ship 3 1 S window
+C.. C.. Cl. A..
+Bk. B.. A.. Ab1
+B.. B.. A.. Ab1
+Bk. B.. A.. A..
+open Ship 4 2 E door
+open Ship 2 2 N door
+open Ship 1 4 W window
+open Ship 3 4 E window
+open Ship 4 4 E window
 open Ship 3 1 W window
-open Ship 4 4 S window
-open Ship 1 3 N window
-open Ship 2 4 E window
+open Ship 4 1 S window
 person A Adam m
-person B Ben m
-person C Carl m
-silent V Vera f
-clue A is in B
-clue A is col 3
-clue B is beside x
-clue C is row 3
-solution A=1:4:3 B=1:1:1 C=1:3:2 V=1:2:4
+person B Bea f
+person C Cora f
+silent V Vicky f
+clue A is beside b
+clue A is row 2
+clue B is beside l
+clue C is in B
+extra C is row 3
+solution A=1:2:3 B=1:1:2 C=1:3:1 V=1:4:4
 ''',
   '''
 case tutorial-021
@@ -923,34 +923,33 @@ solution A=1:4:4 B=1:3:1 C=1:2:2 V=1:1:3
   '''
 case tutorial-032
 setting ship
-area A Galley
+area A Cabin
 area B Hold
-area C Cabin
-kind i block kitchen worktop
-kind l block barrel
+area C Galley
 kind b sit bed
+kind l block barrel
+kind i block kitchen worktop
 grid Ship 4 4
-Ai1 C.. Cb2 Cb2
-Ai1 A.. C.. C..
-A.. A.. Bl. B..
+Ab1 Ab1 A.. A..
+B.. B.. A.. Bl.
 B.. Bl. B.. B..
-open Ship 1 2 S door closed
+C.. C.. Ci2 Ci2
+open Ship 3 3 N door
 open Ship 4 1 N door
-open Ship 2 1 W window
-open Ship 4 1 S window
-open Ship 4 3 S window
-open Ship 1 4 N window
-open Ship 2 4 E window
+open Ship 1 1 N window
+open Ship 1 4 E window
+open Ship 3 4 E window
+open Ship 4 2 S window
+open Ship 4 4 S window
 person A Anna f
-person B Ben m
-person C Carl m
-silent V Vlad m
-clue A is row 4
-clue B is beside i
-clue C is col 4
+person B Bea f
+person C Cora f
+silent V Viola f
+clue A is row 2
+clue A is beside l
+clue B is in C
 clue C is beside b
-extra A is beside l
-solution A=1:4:3 B=1:3:1 C=1:2:4 V=1:1:2
+solution A=1:2:2 B=1:4:1 C=1:1:3 V=1:3:4
 ''',
   '''
 case tutorial-033
@@ -1276,31 +1275,32 @@ solution A=1:1:1 B=1:2:3 C=1:4:2 V=1:3:4
   '''
 case tutorial-044
 setting ship
-area A Bridge
-area B Deck
+area A Hold
+area B Cabin
 area C Bow
-kind x block ship wheel
 kind l block barrel
+kind b sit bed
 kind a block anchor winch
 grid Ship 4 4
-C.. C.. Bl. B..
-C.. C.. B.. B..
-Ca. Ax. A.. B..
-C.. A.. A.. Bl.
-open Ship 3 3 N door
-open Ship 3 2 N window
-open Ship 4 2 S window
+C.. C.. A.. Al.
+Ca. A.. Al. A..
+C.. Ca. Bb1 B..
+C.. C.. Bb1 B..
+open Ship 3 4 N door
+open Ship 1 3 W door
+open Ship 1 4 N window
+open Ship 1 4 E window
+open Ship 4 3 S window
+open Ship 4 3 W window
 person A Anna f
 person B Bea f
-person C Cora f
-silent V Val m
-clue A is in C
-clue B is in A
-clue C is row 2
-clue C is beside l
-extra A is col 1
-extra B is beside x
-solution A=1:1:1 B=1:4:2 C=1:2:3 V=1:3:4
+person C Carl m
+silent V Victor m
+clue A is col 4
+clue B is on b
+clue C is beside a
+clue C is row 4
+solution A=1:2:4 B=1:3:3 C=1:4:2 V=1:1:1
 ''',
   '''
 case tutorial-045
@@ -1619,34 +1619,34 @@ solution A=1:4:2 B=1:3:3 C=1:1:1 V=1:2:4
   '''
 case tutorial-056
 setting ship
-area A Galley
-area B Bridge
-area C Cabin
-kind i block kitchen worktop
-kind x block ship wheel
+area A Deck
+area B Cabin
+area C Bridge
+kind q sit rope coil
 kind b sit bed
+kind x block ship wheel
 grid Ship 4 4
-A.. B.. C.. Cb2
-A.. B.. C.. Cb2
-Ai1 B.. Bx. C..
-Ai1 B.. B.. B..
-open Ship 1 2 W door
-open Ship 1 3 W door closed
-open Ship 2 1 W window
-open Ship 3 1 W window
-open Ship 4 2 S window
-open Ship 4 4 S window
+B.. B.. C.. Cx.
+B.. B.. A.. A..
+B.. Bb1 A.. Aq.
+B.. Bb1 Aq. A..
+open Ship 2 2 E door
+open Ship 1 3 S door
+open Ship 1 2 N window
+open Ship 4 1 S window
+open Ship 4 2 E window
+open Ship 1 4 N window
 open Ship 1 4 E window
-open Ship 2 4 E window
 person A Adam m
 person B Bea f
-person C Carl m
-silent V Viola f
-clue A is row 1
-clue A is beside b
-clue B is beside x
-clue C is in A
-solution A=1:1:3 B=1:3:2 C=1:2:1 V=1:4:4
+person C Cora f
+silent V Vince m
+clue A is in A
+clue B is on q
+clue C is row 4
+clue C is on b
+extra A is col 3
+solution A=1:2:3 B=1:3:4 C=1:4:2 V=1:1:1
 ''',
   '''
 case tutorial-057
@@ -1953,31 +1953,31 @@ solution A=1:2:1 B=1:1:4 C=1:3:2 V=1:4:3
   '''
 case tutorial-068
 setting ship
-area A Deck
-area B Galley
-area C Bow
+area A Bow
+area B Bridge
+area C Deck
 kind a block anchor winch
-kind i block kitchen worktop
-kind p sit deck hatch
+kind x block ship wheel
+kind v block ventilator
 grid Ship 4 4
-A.. A.. C.. C..
-Aa. A.. C.. Cp.
-A.. A.. A.. Cp.
-Bi1 Bi1 B.. B..
-open Ship 4 3 N door closed
-open Ship 4 1 S window
-open Ship 4 2 N window
-open Ship 4 3 S window
+Bx. B.. B.. B..
+C.. B.. B.. B..
+C.. Cv. A.. A..
+C.. C.. Aa. A..
+open Ship 2 2 W door
+open Ship 1 2 N window
+open Ship 2 2 S window
+open Ship 2 4 E window
 person A Adam m
-person B Bea f
+person B Ben m
 person C Cora f
-silent V Vicky f
-clue A is row 1
-clue A is beside a
-clue B is on p
-clue B is row 2
-clue C is row 4
-solution A=1:1:1 B=1:2:4 C=1:4:3 V=1:3:2
+silent V Vince m
+clue A is row 4
+clue A is beside v
+clue B is in A
+clue B is col 4
+clue C is row 1
+solution A=1:4:2 B=1:3:4 C=1:1:3 V=1:2:1
 ''',
   '''
 case tutorial-069
@@ -2300,30 +2300,34 @@ solution A=1:3:4 B=1:2:3 C=1:4:1 V=1:1:2
   '''
 case tutorial-080
 setting ship
-area A Hold
-area B Deck
-area C Bow
-kind l block barrel
-kind n sit long bench
+area A Bow
+area B Bridge
+area C Cabin
+kind a block anchor winch
+kind x block ship wheel
+kind b sit bed
 grid Ship 4 4
-Al. B.. Bn1 B..
-A.. A.. Bn1 B..
-C.. C.. Bn1 B..
-C.. C.. Cl. B..
-open Ship 2 2 N door
-open Ship 1 1 E window
-open Ship 2 1 S window
-person A Anna f
-person B Bea f
+B.. Bx. B.. B..
+B.. B.. B.. B..
+Aa. A.. C.. Cb1
+A.. A.. C.. Cb1
+open Ship 3 3 N door closed
+open Ship 3 3 W door
+open Ship 1 1 N window
+open Ship 1 3 N window
+open Ship 1 4 N window
+open Ship 3 4 E window
+open Ship 4 4 S window
+person A Adam m
+person B Ben m
 person C Carl m
-silent V Vince m
-clue A is row 1
-clue A is on n
+silent V Vanda f
+clue A is beside x
+clue A is col 3
 clue B is in C
-clue C is beside l
-clue C is row 4
-extra B is col 1
-solution A=1:1:3 B=1:3:1 C=1:4:2 V=1:2:4
+clue B is row 4
+clue C is beside a
+solution A=1:1:3 B=1:4:4 C=1:3:2 V=1:2:1
 ''',
   '''
 case tutorial-081
@@ -2644,31 +2648,32 @@ solution A=1:4:4 B=1:3:1 C=1:2:3 V=1:1:2
 case tutorial-092
 setting ship
 area A Bridge
-area B Galley
-area C Cabin
+area B Hold
+area C Bow
 kind x block ship wheel
-kind i block kitchen worktop
-kind b sit bed
+kind k block crate
+kind p sit deck hatch
 grid Ship 4 4
-Ax. A.. Bi1 Bi1
-A.. A.. B.. B..
-A.. A.. Cb2 C..
-A.. A.. Cb2 C..
-open Ship 2 3 W door
-open Ship 3 4 N door
-open Ship 2 1 W window
-open Ship 3 1 W window
-open Ship 1 4 E window
-open Ship 4 3 S window
-person A Adam m
-person B Bea f
-person C Carl m
-silent V Vicky f
-clue A is beside x
-clue B is in B
-clue C is on b
-clue C is row 3
-solution A=1:1:2 B=1:2:4 C=1:3:3 V=1:4:1
+A.. A.. A.. A..
+C.. A.. Ax. Bk.
+Cp. A.. B.. Bk.
+C.. A.. B.. B..
+open Ship 3 3 W door closed
+open Ship 2 2 W door
+open Ship 1 2 N window
+open Ship 1 4 N window
+open Ship 3 2 W window
+open Ship 3 4 E window
+open Ship 4 4 E window
+person A Anna f
+person B Ben m
+person C Cora f
+silent V Viola f
+clue A is in A
+clue A is row 4
+clue B is row 2
+clue C is beside k
+solution A=1:4:2 B=1:2:1 C=1:3:3 V=1:1:4
 ''',
   '''
 case tutorial-093
@@ -2986,28 +2991,28 @@ solution A=1:2:2 B=1:4:1 C=1:3:4 V=1:1:3
 case tutorial-104
 setting ship
 area A Deck
-area B Hold
-area C Bow
-kind k block crate
-kind n sit long bench
+area B Bow
+area C Galley
+kind q sit rope coil
+kind l block barrel
+kind i block kitchen worktop
 grid Ship 4 4
-C.. Cn1 C.. C..
-Bk. Cn1 C.. C..
-B.. Cn1 A.. A..
-A.. A.. Ak. Ak.
-open Ship 3 1 S door
-open Ship 2 1 W window
-open Ship 3 1 E window
-person A Anna f
-person B Bea f
-person C Carl m
-silent V Vlad m
-clue A is beside n
-clue B is row 4
-clue C is on n
-clue C is row 2
-extra A is col 3
-solution A=1:1:3 B=1:4:1 C=1:2:2 V=1:3:4
+Ci1 Ci1 C.. A..
+C.. A.. A.. Aq.
+B.. Bl. Bl. A..
+B.. B.. B.. B..
+open Ship 1 3 S door
+open Ship 1 2 N window
+open Ship 1 3 E window
+open Ship 2 1 E window
+person A Adam m
+person B Ben m
+person C Cora f
+silent V Viola f
+clue A is in C
+clue B is on q
+clue C is col 2
+solution A=1:1:3 B=1:2:4 C=1:4:2 V=1:3:1
 ''',
   '''
 case tutorial-105
@@ -3329,34 +3334,34 @@ solution A=1:2:4 B=1:3:2 C=1:1:1 V=1:4:3
   '''
 case tutorial-116
 setting ship
-area A Bridge
-area B Hold
-area C Galley
-kind x block ship wheel
+area A Cabin
+area B Bow
+area C Hold
+kind b sit bed
+kind l block barrel
 kind k block crate
-kind i block kitchen worktop
 grid Ship 4 4
-B.. B.. C.. C..
-B.. B.. C.. C..
-Bk. A.. A.. Ci1
-A.. A.. Ax. Ci1
-open Ship 2 3 W door
-open Ship 3 2 N door
-open Ship 4 1 W window
-open Ship 1 1 W window
-open Ship 3 1 W window
-open Ship 1 4 N window
-open Ship 3 4 E window
+Ck. B.. B.. Bl.
+C.. C.. B.. B..
+A.. Ab1 Ab1 A..
+A.. A.. A.. A..
+open Ship 3 1 N door closed
+open Ship 2 2 E door
+open Ship 3 3 N window
+open Ship 3 4 N window
+open Ship 4 2 S window
+open Ship 1 1 N window
+open Ship 2 2 N window
 person A Anna f
-person B Ben m
+person B Bea f
 person C Carl m
-silent V Vince m
-clue A is in B
-clue B is beside x
-clue B is row 4
-clue C is beside i
-extra A is row 1
-solution A=1:1:1 B=1:4:2 C=1:2:4 V=1:3:3
+silent V Viola f
+clue A is col 1
+clue A is beside b
+clue B is in C
+clue C is in B
+extra C is beside l
+solution A=1:3:1 B=1:2:2 C=1:1:3 V=1:4:4
 ''',
   '''
 case book-detective-01-04
@@ -3681,33 +3686,33 @@ solution A=1:4:2 B=1:2:3 C=1:1:1 V=1:3:4
   '''
 case tutorial-128
 setting ship
-area A Cabin
-area B Bridge
-area C Bow
-kind b sit bed
-kind x block ship wheel
+area A Bow
+area B Hold
+area C Galley
 kind p sit deck hatch
+kind k block crate
+kind i block kitchen worktop
 grid Ship 4 4
-A.. A.. Ab1 Ab1
-B.. A.. A.. A..
-B.. B.. Cp. C..
-B.. Bx. C.. C..
-open Ship 2 1 N door closed
-open Ship 2 4 S door closed
-open Ship 1 1 W window
-open Ship 1 2 N window
-open Ship 1 4 N window
-open Ship 3 1 W window
-open Ship 4 2 E window
+Bk. B.. B.. B..
+A.. Ap. C.. Ci1
+A.. A.. C.. Ci1
+A.. A.. C.. C..
+open Ship 2 3 N door
+open Ship 3 3 W door closed
+open Ship 1 1 N window
+open Ship 1 2 S window
+open Ship 4 3 S window
+open Ship 4 3 W window
 person A Adam m
-person B Bea f
-person C Carl m
-silent V Vicky f
-clue A is col 2
-clue B is on b
-clue C is col 3
-clue C is beside b
-solution A=1:3:2 B=1:1:4 C=1:2:3 V=1:4:1
+person B Ben m
+person C Cora f
+silent V Vera f
+clue A is in B
+clue A is col 3
+clue B is col 4
+clue C is beside p
+clue C is col 1
+solution A=1:1:3 B=1:4:4 C=1:2:1 V=1:3:2
 ''',
   '''
 case tutorial-129
@@ -4025,34 +4030,29 @@ solution A=1:4:4 B=1:3:1 C=1:2:2 V=1:1:3
   '''
 case tutorial-140
 setting ship
-area A Bridge
-area B Cabin
-area C Galley
-kind x block ship wheel
-kind b sit bed
-kind i block kitchen worktop
+area A Deck
+area B Hold
+area C Bow
+kind k block crate
+kind l block barrel
+kind p sit deck hatch
 grid Ship 4 4
-C.. C.. Bb1 Bb1
-C.. A.. B.. B..
-Ci2 A.. B.. B..
-Ci2 Ax. A.. B..
-open Ship 2 2 W door closed
-open Ship 2 3 W door closed
-open Ship 4 2 S window
-open Ship 1 3 N window
-open Ship 3 4 E window
+Bl. B.. C.. Cp.
+B.. A.. Cp. C..
+A.. Ak. C.. C..
+Ak. A.. A.. A..
+open Ship 1 2 S door
 open Ship 1 1 N window
-open Ship 4 1 S window
+open Ship 1 2 N window
 person A Adam m
-person B Bea f
-person C Carl m
+person B Ben m
+person C Cora f
 silent V Vera f
-clue A is beside x
-clue B is in C
-clue C is beside b
-clue C is col 3
-extra B is col 1
-solution A=1:3:2 B=1:1:1 C=1:2:3 V=1:4:4
+clue A is beside l
+clue B is row 4
+clue C is row 2
+clue C is on p
+solution A=1:1:2 B=1:4:4 C=1:2:3 V=1:3:1
 ''',
   '''
 case tutorial-141
@@ -4370,34 +4370,33 @@ solution A=1:4:2 B=1:1:3 C=1:3:1 V=1:2:4
   '''
 case tutorial-152
 setting ship
-area A Bow
+area A Galley
 area B Hold
-area C Galley
-kind a block anchor winch
-kind l block barrel
+area C Cabin
 kind i block kitchen worktop
+kind k block crate
+kind b sit bed
 grid Ship 4 4
-B.. A.. A.. Aa.
-Bl. Bl. Ci1 A..
-B.. B.. Ci1 C..
-B.. B.. B.. C..
-open Ship 4 4 W door closed
-open Ship 1 1 E door
-open Ship 1 1 W window
+B.. C.. Cb2 Cb2
+B.. C.. C.. C..
+B.. C.. C.. A..
+Bk. Ai1 Ai1 A..
+open Ship 3 2 W door closed
+open Ship 3 4 W door closed
+open Ship 4 2 S window
+open Ship 4 3 S window
+open Ship 1 1 N window
 open Ship 2 1 W window
-open Ship 3 1 W window
-open Ship 2 3 N window
-open Ship 4 4 E window
-person A Anna f
-person B Ben m
-person C Carl m
+open Ship 1 3 N window
+open Ship 1 4 N window
+person A Adam m
+person B Bea f
+person C Cora f
 silent V Val m
-clue A is beside l
+clue A is beside k
 clue B is in A
-clue B is col 2
-clue C is row 2
-extra A is col 1
-solution A=1:3:1 B=1:1:2 C=1:2:4 V=1:4:3
+clue C is on b
+solution A=1:3:1 B=1:4:4 C=1:1:3 V=1:2:2
 ''',
   '''
 case tutorial-153
@@ -4723,34 +4722,35 @@ solution A=1:1:1 B=1:2:3 C=1:4:2 V=1:3:4
   '''
 case tutorial-164
 setting ship
-area A Bridge
-area B Deck
-area C Cabin
-kind x block ship wheel
-kind k block crate
+area A Cabin
+area B Bow
+area C Bridge
 kind b sit bed
+kind l block barrel
+kind x block ship wheel
 grid Ship 4 4
-Cb1 Cb1 C.. C..
-B.. C.. C.. C..
-B.. B.. Bk. A..
-A.. Ax. A.. A..
-open Ship 2 2 S door
-open Ship 4 1 N door
-open Ship 4 1 W window
-open Ship 4 2 S window
-open Ship 4 4 S window
-open Ship 1 1 S window
+Bl. B.. A.. Ab1
+A.. A.. A.. Ab1
+Cx. C.. C.. A..
+C.. C.. C.. C..
+open Ship 3 3 N door
+open Ship 2 2 N door
+open Ship 1 3 W window
 open Ship 1 4 N window
-open Ship 2 4 E window
+open Ship 2 1 N window
+open Ship 4 2 S window
+open Ship 4 4 E window
 person A Adam m
-person B Bea f
+person B Ben m
 person C Cora f
-silent V Victor m
-clue A is col 2
-clue A is in B
-clue B is beside x
-clue C is on b
-solution A=1:3:2 B=1:4:3 C=1:1:1 V=1:2:4
+silent V Viola f
+clue A is beside x
+clue A is row 4
+clue B is in C
+clue C is beside b
+clue C is row 1
+extra B is col 2
+solution A=1:4:1 B=1:3:2 C=1:1:3 V=1:2:4
 ''',
   '''
 case tutorial-165
@@ -5074,34 +5074,33 @@ solution A=1:4:4 B=1:2:2 C=1:1:3 V=1:3:1
   '''
 case tutorial-176
 setting ship
-area A Hold
-area B Galley
-area C Bridge
+area A Cabin
+area B Hold
+area C Galley
+kind b sit bed
 kind l block barrel
 kind i block kitchen worktop
-kind x block ship wheel
 grid Ship 4 4
-B.. B.. Bi1 Bi1
-B.. B.. B.. A..
-C.. C.. C.. Al.
-C.. Cx. C.. C..
-open Ship 2 4 W door closed
+C.. C.. Ci2 Ci2
+A.. C.. C.. C..
+A.. Ab1 B.. B..
+A.. Ab1 Bl. B..
+open Ship 2 1 N door
 open Ship 3 3 N door
-open Ship 3 4 E window
-open Ship 1 1 N window
-open Ship 1 2 N window
-open Ship 4 1 S window
-open Ship 4 4 S window
+open Ship 2 1 W window
+open Ship 4 1 W window
+open Ship 4 4 E window
+open Ship 1 1 W window
+open Ship 1 4 N window
 person A Adam m
 person B Ben m
 person C Carl m
-silent V Victor m
-clue A is row 2
-clue A is beside i
-clue B is in B
-clue B is col 1
-clue C is col 4
-solution A=1:2:3 B=1:1:1 C=1:4:4 V=1:3:2
+silent V Vanda f
+clue A is row 3
+clue A is beside l
+clue B is on b
+clue C is row 1
+solution A=1:3:3 B=1:4:2 C=1:1:1 V=1:2:4
 ''',
   '''
 case tutorial-177
@@ -5430,30 +5429,35 @@ solution A=1:1:4 B=1:3:2 C=1:2:1 V=1:4:3
   '''
 case tutorial-188
 setting ship
-area A Deck
-area B Bow
+area A Hold
+area B Bridge
 area C Galley
-kind n sit long bench
 kind l block barrel
+kind x block ship wheel
 kind i block kitchen worktop
 grid Ship 4 4
-C.. Ci2 Ci2 C..
-C.. A.. A.. A..
-An1 An1 An1 Bl.
-A.. A.. B.. B..
-open Ship 2 1 E door closed
+B.. Ci1 Ci1 C..
+B.. C.. C.. C..
+Bx. B.. C.. C..
+B.. B.. A.. Al.
+open Ship 3 3 W door
+open Ship 4 3 W door
+open Ship 4 4 E window
+open Ship 1 1 N window
 open Ship 1 1 W window
-open Ship 1 3 S window
-open Ship 1 4 N window
+open Ship 1 3 N window
+open Ship 3 4 E window
 person A Anna f
-person B Bea f
-person C Cora f
-silent V Vera f
-clue A is on n
-clue A is col 3
-clue B is beside l
-clue C is beside i
-solution A=1:3:3 B=1:4:4 C=1:1:1 V=1:2:2
+person B Ben m
+person C Carl m
+silent V Vicky f
+clue A is beside x
+clue A is row 4
+clue B is in B
+clue C is col 3
+extra B is col 2
+extra C is in C
+solution A=1:4:1 B=1:3:2 C=1:2:3 V=1:1:4
 ''',
   '''
 case tutorial-189
@@ -5779,35 +5783,29 @@ solution A=1:2:4 B=1:1:1 C=1:3:2 V=1:4:3
 case tutorial-200
 setting ship
 area A Bow
-area B Cabin
-area C Hold
+area B Deck
+area C Bridge
 kind a block anchor winch
-kind b sit bed
-kind l block barrel
-kind j block cargo pallet
+kind q sit rope coil
+kind x block ship wheel
 grid Ship 4 4
-Bb1 B.. B.. Aa.
-Bb1 B.. B.. A..
-C.. C.. C.. Cl.
-C.. Cj2 Cj2 C..
-open Ship 3 2 N door
-open Ship 2 3 E door closed
-open Ship 1 1 W window
-open Ship 1 3 N window
-open Ship 3 1 W window
-open Ship 4 1 W window
-open Ship 4 4 S window
-person A Adam m
-person B Ben m
+C.. Cx. C.. C..
+B.. B.. C.. C..
+B.. Bq. C.. C..
+A.. Aa. A.. A..
+open Ship 1 1 S door
+open Ship 1 2 N window
+open Ship 2 3 W window
+open Ship 3 3 W window
+person A Anna f
+person B Bea f
 person C Carl m
-silent V Vince m
-clue A is beside j
-clue A is col 2
-clue B is on b
-clue B is row 1
-clue C is in C
-extra C is row 4
-solution A=1:3:2 B=1:1:1 C=1:4:4 V=1:2:3
+silent V Viola f
+clue A is beside a
+clue B is beside x
+clue B is col 3
+clue C is on q
+solution A=1:4:1 B=1:1:3 C=1:3:2 V=1:2:4
 ''',
 ];
 

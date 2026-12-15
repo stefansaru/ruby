@@ -141,12 +141,13 @@ final List<SettingDef> vintagePlaces = <SettingDef>[
     id: 'ship_vintage',
     name: 'Ocean Liner',
     rooms: const <String, RoomChange>{
-      'Cabin': RoomChange(add: 'uv'),
-      'Hold': RoomChange(add: 'u'),
+      // On digits since 2026-12-15: the Ship's Deck took 'u' and 'v'.
+      'Cabin': RoomChange(add: '89'),
+      'Hold': RoomChange(add: '8'),
     },
     addKinds: const <KindSpec>[
-      KindSpec('u', 'trunk', sit: false),
-      KindSpec('v', 'suitcase', sit: false),
+      KindSpec('8', 'trunk', sit: false),
+      KindSpec('9', 'suitcase', sit: false),
     ],
   ),
   // The Grand Hotel: the Hotel, with a tea trolley in the Lobby and the

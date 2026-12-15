@@ -41,34 +41,36 @@ solution C=1:4:2 P=1:2:3 V=1:3:4 ?=1:1:1
 case christmas-tutorial-002
 setting workshop
 lost star
-area A Paint Room
-area B Break Room
-area C Store Room
-kind j block paint pot
-kind 3 block work table
-kind l block long table
-kind u sit stool
-kind 7 block candle
+area A Mail Room
+area B Store Room
+area C Break Room
+kind 2 block postbox
+kind 5 sit mail sacks
+kind k block sack
+kind f block fireplace
 grid Workshop 4 4
-B.. Bu. Bl2 Bl2
-B.. A.. A.. A..
-C.. A.. Aj. A..
-C7. C.. A31 A31
-open Workshop 2 2 W door
-open Workshop 3 1 N door closed
-open Workshop 3 4 E window
-open Workshop 4 4 E window
-open Workshop 1 3 N window
-open Workshop 2 1 W window
-open Workshop 4 1 W window
-person G Ginger m
-person S Santa m
+A.. A2. C.. C..
+A.. A.. C.. B..
+A.. A.. Cf. B..
+A51 A51 B.. Bk.
+open Workshop 2 3 W door
+open Workshop 2 4 W door
+open Workshop 1 1 N window
+open Workshop 1 2 N window
+open Workshop 2 4 E window
+open Workshop 4 4 S window
+open Workshop 1 4 N window
 person M Mrs_Claus f
+person J Juniper f
+person P Pebble f
 silent ? Star m
-clue G is beside u
-clue S is col 3
 clue M is in C
-solution G=1:1:1 S=1:2:3 M=1:4:2 ?=1:3:4
+clue J is in B
+clue J is col 3
+clue P is beside 5
+clue P is col 1
+extra M is row 1
+solution M=1:1:4 J=1:4:3 P=1:3:1 ?=1:2:2
 ''',
   '''
 case christmas-tutorial-003
@@ -106,33 +108,35 @@ solution D=1:3:2 J=1:4:4 N=1:1:3 ?=1:2:1
 case christmas-tutorial-004
 setting village
 lost mitten
-area A Square
-area B Post Office
-area C Inn
-kind i block hedge
+area A Bakery
+area B Square
+area C Post Office
+kind o block bread oven
+kind m sit garden bench
 kind e block postbox
-kind 3 sit mail sacks
-kind r sit round rug
 grid Village 4 4
-B.. B.. B32 B..
-B.. Be. B32 B..
-C.. Ai1 Ai1 A..
-Cr. A.. A.. A..
-open Village 3 1 N door closed
-open Village 2 4 S door closed
-open Village 1 1 N window
-open Village 1 1 W window
-open Village 2 2 S window
-open Village 3 1 W window
-open Village 4 1 S window
-person P Pebble f
-person J Juniper f
-person T Tinsel m
+Bm. C.. Ce. C..
+B.. C.. C.. C..
+B.. B.. A.. A..
+Bm. B.. Ao. A..
+open Village 3 3 N door closed
+open Village 2 2 W door closed
+open Village 3 3 W window
+open Village 4 3 W window
+open Village 1 2 N window
+open Village 1 4 N window
+person N Noel m
+person F Frosty m
+person V Vixen f
 silent ? Mitten m
-clue P is on r
-clue J is beside i
-clue T is col 2
-solution P=1:4:1 J=1:3:4 T=1:1:2 ?=1:2:3
+barred animals V A C off m
+barred outdoors F A C
+clue N is col 3
+clue F is in B
+clue V is beside m
+clue V is row 3
+extra F is row 4
+solution N=1:2:3 F=1:4:2 V=1:3:1 ?=1:1:4
 ''',
   '''
 case christmas-tutorial-005
@@ -413,35 +417,33 @@ solution J=1:3:2 C=1:2:1 G=1:4:4 ?=1:1:3
 case christmas-tutorial-014
 setting workshop
 lost candy_cane
-area A Paint Room
-area B Toy Bench
-area C Store Room
-kind j block paint pot
-kind w block workbench
-kind k block sack
+area A Store Room
+area B Mail Room
+area C Break Room
+kind s block shelf
+kind 2 block postbox
+kind z block pool table
 grid Workshop 4 4
-Bw. B.. A.. A..
-B.. B.. A.. Aj.
-C.. C.. C.. A..
-C.. C.. Ck. A..
-open Workshop 2 3 W door
+As. C.. C.. C..
+A.. Cz1 Cz1 C..
+B.. B.. B.. C..
+B.. B.. B2. B..
 open Workshop 3 1 N door closed
-open Workshop 2 4 E window
-open Workshop 4 4 S window
-open Workshop 1 1 W window
-open Workshop 4 1 S window
-open Workshop 4 1 W window
+open Workshop 3 4 W door
+open Workshop 2 1 W window
+open Workshop 4 2 S window
+open Workshop 4 4 E window
+open Workshop 1 4 N window
+open Workshop 1 4 E window
+person G Ginger m
 person J Juniper f
-person M Mrs_Claus f
-person N Noel m
+person S Santa m
 silent ? Candy_cane m
-clue J is in B
-clue J is col 2
-clue M is row 1
-clue M is beside j
-clue N is row 4
-extra N is in C
-solution J=1:2:2 M=1:1:4 N=1:4:1 ?=1:3:3
+clue G is beside z
+clue J is row 4
+clue S is in C
+clue S is col 2
+solution G=1:2:4 J=1:4:1 S=1:1:2 ?=1:3:3
 ''',
   '''
 case christmas-tutorial-015
@@ -480,31 +482,27 @@ solution S=1:1:2 V=1:4:3 P=1:2:4 ?=1:3:1
 case christmas-tutorial-016
 setting village
 lost stocking
-area A Post Office
-area B Snowy Lane
-area C Ice Rink
-kind e block postbox
-kind l block lantern
-kind 2 sit toboggan
+area A Snowy Lane
+area B Ice Rink
+area C Market
+kind n block snow pile
+kind 9 block ice sculpture
+kind y block stall
 grid Village 4 4
-C21 C21 Bl. Bl.
-C.. C.. B.. B..
-C.. C.. B.. B..
-C.. Ae. A.. A..
-open Village 4 4 N door closed
-open Village 4 2 N window
-open Village 4 4 S window
-person V Vixen f
-person F Frosty m
-person P Pebble f
+B.. B91 B.. B..
+B.. B91 Cy. C..
+A.. An. A.. A..
+A.. A.. A.. An.
+person N Noel m
+person J Juniper f
+person M Mrs_Claus f
 silent ? Stocking m
-barred animals V A off 2
-barred outdoors F A off 2
-clue V is col 2
-clue F is beside l
-clue F is col 4
-clue P is in A
-solution V=1:3:2 F=1:2:4 P=1:4:3 ?=1:1:1
+clue N is beside 9
+clue J is in B
+clue J is col 4
+clue M is col 2
+extra N is col 1
+solution N=1:2:1 J=1:1:4 M=1:4:2 ?=1:3:3
 ''',
   '''
 case book-christmas-01-01
@@ -788,34 +786,34 @@ solution G=1:4:3 F=1:1:2 M=1:2:1 ?=1:3:4
 case christmas-tutorial-026
 setting workshop
 lost wreath
-area A Store Room
+area A Wrapping Room
 area B Paint Room
-area C Mail Room
-kind h block bookcase
+area C Break Room
+kind 6 block wrapping table
 kind j block paint pot
-kind 2 block postbox
+kind a sit armchair
 grid Workshop 4 4
-A.. A.. Bj. B..
-A.. A.. A.. B..
-Ah1 Ah1 C2. C..
-C.. C.. C.. C..
-open Workshop 2 4 W door
-open Workshop 3 4 N door
-open Workshop 1 2 N window
-open Workshop 3 1 W window
+Bj. C.. C.. C..
+B.. C.. C.. Ca.
+A.. C.. Ca. A..
+A.. A61 A61 A..
+open Workshop 2 2 W door
+open Workshop 3 1 N door
+open Workshop 4 1 S window
+open Workshop 4 4 E window
+open Workshop 1 1 N window
+open Workshop 1 3 N window
 open Workshop 1 4 N window
-open Workshop 4 1 W window
-open Workshop 4 3 S window
-person J Juniper f
-person N Noel m
+person P Pebble f
 person M Mrs_Claus f
+person J Juniper f
 silent ? Wreath m
-clue J is in A
-clue N is in C
-clue N is col 1
-clue M is col 3
-extra J is row 1
-solution J=1:1:2 N=1:4:1 M=1:2:3 ?=1:3:4
+clue P is in A
+clue M is beside a
+clue J is col 4
+clue J is beside 6
+extra P is row 3
+solution P=1:3:1 M=1:2:3 J=1:4:4 ?=1:1:2
 ''',
   '''
 case christmas-tutorial-027
@@ -852,35 +850,29 @@ solution G=1:4:1 M=1:1:4 V=1:3:3 ?=1:2:2
 case christmas-tutorial-028
 setting village
 lost toy_drum
-area A Ice Rink
-area B Inn
-area C Post Office
-kind j sit sledge
-kind 1 block piano
-kind a sit armchair
+area A Post Office
+area B Square
+area C Ice Rink
 kind e block postbox
+kind i block hedge
+kind 8 block snow bank
 grid Village 4 4
-B.. B.. B11 B11
-C.. B.. Ba. B..
-Ce. C.. A.. B..
-C.. C.. Aj. A..
-open Village 3 2 N door
-open Village 3 4 S door closed
-open Village 1 2 N window
-open Village 1 4 N window
-open Village 2 3 S window
-open Village 2 1 W window
-open Village 3 2 E window
-person M Mrs_Claus f
+B.. C.. C.. C82
+Bi1 C.. C.. C82
+Bi1 B.. B.. C..
+A.. A.. Ae. C..
+open Village 4 2 N door closed
+open Village 4 1 S window
+open Village 4 2 S window
+person P Pebble f
+person G Ginger m
 person J Juniper f
-person F Frosty m
 silent ? Toy_drum m
-barred outdoors F B C
-clue M is beside e
-clue J is on a
-clue F is in A
-extra F is row 4
-solution M=1:3:2 J=1:2:3 F=1:4:4 ?=1:1:1
+clue P is row 4
+clue G is in B
+clue J is row 3
+clue J is beside i
+solution P=1:4:4 G=1:1:1 J=1:3:2 ?=1:2:3
 ''',
   '''
 case christmas-tutorial-029
@@ -1157,36 +1149,34 @@ solution B=1:3:4 M=1:4:1 V=1:1:3 ?=1:2:2
 case christmas-tutorial-038
 setting workshop
 lost present
-area A Toy Bench
-area B Break Room
-area C Mail Room
-kind w block workbench
-kind e sit two-seat sofa
-kind a sit armchair
-kind 2 block postbox
+area A Break Room
+area B Wrapping Room
+area C Loading Bay
+kind l block long table
+kind u sit stool
+kind 6 block wrapping table
+kind q block crate
 grid Workshop 4 4
-A.. A.. Aw. B..
-A.. A.. B.. Ba.
-C.. C.. C.. Be1
-C.. C.. C2. Be1
-open Workshop 2 3 W door
-open Workshop 3 2 N door
-open Workshop 1 2 N window
-open Workshop 1 3 N window
-open Workshop 2 4 E window
-open Workshop 3 4 E window
-open Workshop 4 1 S window
+C.. Cq. A.. Al1
+B.. B62 Au. Al1
+B.. B62 B.. A..
+B.. B.. A.. A..
+open Workshop 3 3 E door
+open Workshop 2 1 N door closed
+open Workshop 1 3 W window
+open Workshop 1 4 E window
+open Workshop 4 3 S window
+open Workshop 2 2 N window
 open Workshop 4 2 S window
-person S Santa m
-person T Tinsel m
-person N Noel m
+person V Vixen f
+person M Mrs_Claus f
+person G Ginger m
 silent ? Present m
-clue S is beside 2
-clue T is in A
-clue N is beside a
-clue N is row 2
-extra T is col 1
-solution S=1:4:2 T=1:1:1 N=1:2:3 ?=1:3:4
+barred animals V A B off u
+clue V is beside q
+clue M is on u
+clue G is col 2
+solution V=1:1:1 M=1:2:3 G=1:4:2 ?=1:3:4
 ''',
   '''
 case christmas-tutorial-039
@@ -1224,28 +1214,30 @@ solution B=1:4:2 C=1:1:1 F=1:3:4 ?=1:2:3
 case christmas-tutorial-040
 setting village
 lost bell
-area A Ice Rink
-area B Market
-area C Square
-kind n block snow pile
-kind y block stall
+area A Inn
+area B Snowy Lane
+area C Market
 kind h block long table
-kind g sit sleigh
+kind f block fireplace
+kind l block lantern
+kind y block stall
 grid Village 4 4
-Cg2 C.. Bh1 Bh1
-Cg2 B.. B.. By.
-C.. B.. B.. B..
-C.. C.. An. A..
+A.. Ah1 Ah1 A..
+A.. Af. A.. A..
+Cy. Cy. B.. Bl.
+C.. C.. C.. C..
+open Village 2 3 S door closed
+open Village 1 1 W window
+open Village 1 2 N window
+open Village 2 4 E window
 person S Santa m
-person F Frosty m
+person M Mrs_Claus f
 person P Pebble f
 silent ? Bell m
-barred outdoors F off g
-clue S is on g
-clue F is in C
-clue P is beside h
-extra F is row 4
-solution S=1:1:1 F=1:4:2 P=1:2:3 ?=1:3:4
+clue S is col 2
+clue M is in B
+clue P is beside f
+solution S=1:4:2 M=1:3:3 P=1:2:1 ?=1:1:4
 ''',
   '''
 case christmas-tutorial-041
@@ -1518,34 +1510,34 @@ solution P=1:3:1 S=1:1:4 M=1:4:2 ?=1:2:3
 case christmas-tutorial-050
 setting workshop
 lost mitten
-area A Mail Room
-area B Store Room
-area C Break Room
-kind 2 block postbox
-kind y block ladder
-kind x block fir tree
+area A Store Room
+area B Toy Bench
+area C Paint Room
+kind q block crate
+kind w block workbench
+kind j block paint pot
+kind 3 block work table
 grid Workshop 4 4
-A.. By1 By1 By1
-A.. B.. B.. B..
-A.. A.. B.. B..
-A2. A.. C.. Cx.
-open Workshop 3 3 W door
+C31 C.. A.. Aq.
+C31 C.. A.. A..
+C.. C.. Bw. B..
+Cj. C.. B.. B..
+open Workshop 2 3 W door
 open Workshop 4 3 W door closed
-open Workshop 1 1 W window
-open Workshop 3 1 W window
 open Workshop 1 3 N window
-open Workshop 1 4 E window
-open Workshop 4 4 E window
+open Workshop 4 3 S window
+open Workshop 1 1 N window
+open Workshop 4 1 S window
+person T Tinsel m
+person P Pebble f
 person N Noel m
-person G Ginger m
-person M Mrs_Claus f
 silent ? Mitten m
-clue N is in B
-clue G is beside y
-clue G is col 3
-clue M is beside 2
-extra N is col 4
-solution N=1:3:4 G=1:2:3 M=1:4:2 ?=1:1:1
+clue T is in A
+clue P is beside q
+clue P is col 3
+clue N is beside 3
+extra T is row 2
+solution T=1:2:4 P=1:1:3 N=1:3:1 ?=1:4:2
 ''',
   '''
 case book-christmas-01-02
@@ -1583,35 +1575,31 @@ solution P=1:1:1 G=1:4:4 M=1:3:3 ?=1:2:2
 case christmas-tutorial-052
 setting village
 lost stocking
-area A Market
+area A Bakery
 area B Square
-area C Bakery
-kind y block stall
-kind i block hedge
+area C Snowy Lane
 kind u block till counter
-kind t block small table
-kind c sit stool
+kind i block hedge
+kind 4 sit wagon
 grid Village 4 4
-B.. B.. A.. Ay.
-B.. Bi1 Bi1 A..
-Cu2 Cu2 C.. C..
-C.. C.. Ct. Cc.
-open Village 3 4 N door
-open Village 3 3 N window
-open Village 3 4 E window
-open Village 4 1 S window
-person N Noel m
+Bi2 B.. Au1 Au1
+Bi2 Bi2 A.. A..
+B.. B.. C.. C..
+B.. B.. C43 C43
+open Village 2 3 S door
+open Village 1 3 N window
+open Village 2 3 W window
 person F Frosty m
-person B Blitzen m
+person G Ginger m
+person J Juniper f
 silent ? Stocking m
-barred animals B C off c
-barred outdoors F C
-clue N is beside t
+barred outdoors F A off 4
 clue F is beside i
-clue B is in A
-clue B is row 2
-extra N is beside u
-solution N=1:3:3 F=1:1:2 B=1:2:4 ?=1:4:1
+clue G is in A
+clue J is col 3
+clue J is beside 4
+extra F is col 2
+solution F=1:1:2 G=1:2:4 J=1:3:3 ?=1:4:1
 ''',
   '''
 case christmas-tutorial-053
@@ -1887,33 +1875,36 @@ solution N=1:3:4 T=1:4:2 G=1:1:1 ?=1:2:3
 case christmas-tutorial-062
 setting workshop
 lost wreath
-area A Store Room
-area B Paint Room
-area C Break Room
-kind m block wardrobe
-kind j block paint pot
-kind x block fir tree
+area A Loading Bay
+area B Toy Bench
+area C Wrapping Room
+kind g sit sleigh
+kind w block workbench
+kind 6 block wrapping table
 grid Workshop 4 4
-B.. B.. B.. A..
-B.. Bj. Bj. A..
-B.. Am1 Am1 A..
-Cx. C.. C.. A..
-open Workshop 1 4 W door closed
-open Workshop 4 3 E door
-open Workshop 2 4 E window
-open Workshop 3 4 E window
-open Workshop 1 1 W window
-open Workshop 1 2 N window
+A.. A.. Ag1 Bw.
+A.. A.. Ag1 B..
+C.. C62 C62 C..
+C.. C.. C.. C..
+open Workshop 3 4 N door closed
+open Workshop 3 1 N door closed
+open Workshop 1 4 N window
+open Workshop 1 4 W window
+open Workshop 3 3 N window
 open Workshop 4 2 S window
-person N Noel m
-person S Santa m
-person T Tinsel m
+open Workshop 4 4 S window
+person F Frosty m
+person D Dasher m
+person P Pebble f
 silent ? Wreath m
-clue N is in B
-clue N is row 3
-clue S is row 2
-clue T is beside x
-solution N=1:3:1 S=1:2:4 T=1:4:2 ?=1:1:3
+barred animals D B C off g
+barred outdoors F B C off g
+clue F is beside g
+clue F is row 1
+clue D is in A
+clue P is col 3
+extra D is col 1
+solution F=1:1:2 D=1:2:1 P=1:4:3 ?=1:3:4
 ''',
   '''
 case christmas-tutorial-063
@@ -1953,30 +1944,31 @@ case christmas-tutorial-064
 setting village
 lost toy_drum
 area A Market
-area B Ice Rink
+area B Square
 area C Inn
 kind y block stall
-kind 2 sit toboggan
-kind f block fireplace
+kind g sit sleigh
+kind h block long table
 grid Village 4 4
+A.. C.. Ch2 C..
+Ay. C.. Ch2 C..
 A.. A.. B.. B..
-A.. A.. B.. Cf.
-Ay. A.. B.. C..
-B.. B21 B21 B..
-open Village 3 4 W door
-open Village 2 4 N window
-open Village 3 4 E window
-person B Blitzen m
-person P Pebble f
-person D Dasher m
+A.. A.. Bg1 Bg1
+open Village 1 2 W door
+open Village 1 3 N window
+open Village 1 4 E window
+open Village 2 4 S window
+person C Comet m
+person N Noel m
+person G Ginger m
 silent ? Toy_drum m
-barred animals BD C off 2
-clue B is row 4
-clue P is in A
-clue P is row 1
-clue D is beside y
-clue D is row 2
-solution B=1:4:4 P=1:1:2 D=1:2:1 ?=1:3:3
+barred animals C C off g
+clue C is beside y
+clue N is in C
+clue G is beside g
+clue G is col 4
+extra N is col 2
+solution C=1:1:1 N=1:2:2 G=1:3:4 ?=1:4:3
 ''',
   '''
 case christmas-tutorial-065
@@ -2252,34 +2244,34 @@ solution P=1:3:4 G=1:2:2 M=1:4:1 ?=1:1:3
 case christmas-tutorial-074
 setting workshop
 lost present
-area A Toy Bench
-area B Break Room
+area A Store Room
+area B Toy Bench
 area C Paint Room
+kind k block sack
 kind w block workbench
-kind u sit stool
 kind j block paint pot
 grid Workshop 4 4
-A.. B.. B.. Bu.
-A.. A.. B.. Bu.
-A.. A.. A.. C..
-Aw. C.. Cj. C..
-open Workshop 1 2 W door
-open Workshop 3 4 W door closed
-open Workshop 1 1 N window
-open Workshop 4 1 S window
-open Workshop 1 3 N window
+B.. B.. B.. Ak.
+Bw. B.. B.. A..
+C.. Cj. C.. C..
+C.. C.. C.. Cj.
+open Workshop 2 4 W door
+open Workshop 3 3 N door
 open Workshop 1 4 E window
-open Workshop 3 4 E window
-open Workshop 4 3 S window
+open Workshop 1 1 N window
+open Workshop 1 1 W window
+open Workshop 4 1 W window
+open Workshop 4 2 S window
+person M Mrs_Claus f
+person N Noel m
 person J Juniper f
-person S Santa m
-person P Pebble f
 silent ? Present m
-clue J is beside w
-clue S is on u
-clue S is row 2
-clue P is row 4
-solution J=1:3:1 S=1:2:4 P=1:4:2 ?=1:1:3
+clue M is in B
+clue M is col 3
+clue N is row 1
+clue N is beside w
+clue J is row 3
+solution M=1:2:3 N=1:1:1 J=1:3:4 ?=1:4:2
 ''',
   '''
 case christmas-tutorial-075
@@ -2315,27 +2307,32 @@ solution T=1:4:3 G=1:1:2 C=1:3:4 ?=1:2:1
 case christmas-tutorial-076
 setting village
 lost bell
-area A Ice Rink
+area A Snowy Lane
 area B Market
-area C Square
-kind n block snow pile
-kind y block stall
+area C Bakery
 kind g sit sleigh
+kind y block stall
+kind o block bread oven
 grid Village 4 4
-C.. C.. B.. B..
-Cg1 A.. B.. By.
-Cg1 An. B.. B..
-C.. C.. B.. By.
-person S Santa m
+B.. B.. A.. A..
+B.. By. Ag1 Ag1
+C.. B.. A.. A..
+Co. C.. C.. C..
+open Village 4 3 N door closed
+open Village 4 1 S window
+open Village 4 1 W window
+open Village 4 2 S window
+person G Ginger m
+person F Frosty m
 person J Juniper f
-person M Mrs_Claus f
 silent ? Bell m
-clue S is in C
+barred outdoors F C off g
+clue G is in C
+clue F is col 3
+clue J is beside y
 clue J is row 1
-clue J is beside g
-clue M is col 4
-extra S is col 2
-solution S=1:4:2 J=1:1:1 M=1:3:4 ?=1:2:3
+extra G is row 4
+solution G=1:4:4 F=1:3:3 J=1:1:2 ?=1:2:1
 ''',
   '''
 case christmas-tutorial-077
@@ -2614,34 +2611,33 @@ solution M=1:3:4 T=1:1:2 N=1:2:1 ?=1:4:3
 case christmas-tutorial-086
 setting workshop
 lost mitten
-area A Paint Room
-area B Toy Bench
-area C Store Room
-kind j block paint pot
+area A Toy Bench
+area B Wrapping Room
+area C Mail Room
 kind w block workbench
-kind s block shelf
+kind 3 block work table
+kind 6 block wrapping table
+kind 2 block postbox
 grid Workshop 4 4
-C.. C.. C.. Aj.
-C.. Cs. Cs. A..
-B.. Bw. B.. B..
-B.. B.. B.. B..
+A.. A.. A31 A31
+A.. A.. Aw. A..
+C.. C2. B.. B62
+C.. C.. B.. B62
 open Workshop 3 1 N door
-open Workshop 2 4 S door closed
+open Workshop 4 3 W door
+open Workshop 1 3 N window
 open Workshop 1 4 N window
+open Workshop 4 4 E window
 open Workshop 4 1 W window
-open Workshop 4 2 S window
-open Workshop 1 1 N window
-open Workshop 1 2 N window
-person T Tinsel m
+person P Pebble f
+person M Mrs_Claus f
 person J Juniper f
-person S Santa m
 silent ? Mitten m
-clue T is in A
-clue J is beside s
-clue S is row 4
-clue S is beside w
-extra J is row 1
-solution T=1:2:4 J=1:1:3 S=1:4:2 ?=1:3:1
+clue P is in B
+clue M is row 4
+clue M is beside 2
+clue J is beside w
+solution P=1:3:3 M=1:4:2 J=1:2:4 ?=1:1:1
 ''',
   '''
 case christmas-tutorial-087
@@ -2681,33 +2677,34 @@ solution N=1:2:3 J=1:1:2 F=1:3:1 ?=1:4:4
 case christmas-tutorial-088
 setting village
 lost snow_globe
-area A Inn
-area B Bakery
-area C Ice Rink
+area A Snowy Lane
+area B Inn
+area C Post Office
+kind l block lantern
 kind h block long table
-kind a sit armchair
-kind z block pastry case
-kind 8 block snow bank
+kind e block postbox
 grid Village 4 4
-Bz2 Bz2 B.. B..
-Ah1 Ah1 A.. A..
-A.. Aa. A.. A..
-C.. C83 C83 C..
-open Village 2 3 N door
-open Village 3 4 S door
-open Village 2 4 E window
-open Village 3 4 E window
+Bh1 B.. C.. Ce.
+Bh1 B.. A.. A..
+B.. B.. A.. A..
+B.. B.. A.. Al.
+open Village 4 2 E door
+open Village 1 3 S door
+open Village 1 1 N window
 open Village 1 2 N window
+open Village 3 2 E window
 open Village 1 4 N window
+open Village 1 4 E window
 person P Pebble f
-person B Blitzen m
-person M Mrs_Claus f
+person T Tinsel m
+person F Frosty m
 silent ? Snow_globe m
-barred animals B A B off a
-clue P is on a
-clue B is col 1
-clue M is beside z
-solution P=1:3:2 B=1:4:1 M=1:1:3 ?=1:2:4
+barred outdoors F B C
+clue P is beside h
+clue P is col 2
+clue T is in C
+clue F is col 4
+solution P=1:2:2 T=1:1:3 F=1:3:4 ?=1:4:1
 ''',
   '''
 case christmas-tutorial-089
@@ -2991,34 +2988,33 @@ solution T=1:3:1 C=1:1:4 J=1:2:3 ?=1:4:2
 case christmas-tutorial-098
 setting workshop
 lost stocking
-area A Paint Room
+area A Wrapping Room
 area B Loading Bay
-area C Wrapping Room
-kind j block paint pot
-kind 0 sit wagon
+area C Toy Bench
 kind 6 block wrapping table
+kind 0 sit wagon
+kind w block workbench
 grid Workshop 4 4
-B.. B.. C.. C..
-B01 A.. A.. C62
-B01 Aj. A.. C62
-B.. A.. C.. C..
-open Workshop 3 3 S door closed
-open Workshop 4 2 W door closed
-open Workshop 2 2 N window
-open Workshop 3 2 W window
-open Workshop 1 4 N window
-open Workshop 1 4 E window
-open Workshop 4 3 S window
+C.. C.. A.. A61
+B.. Cw. A.. A61
+B.. B02 A.. A..
+B.. B02 B.. A..
+open Workshop 1 3 W door
+open Workshop 4 4 W door closed
+open Workshop 1 3 N window
+open Workshop 3 3 S window
+open Workshop 4 4 S window
+open Workshop 1 1 N window
+open Workshop 2 2 S window
+person C Comet m
+person G Ginger m
 person M Mrs_Claus f
-person P Pebble f
-person D Dasher m
 silent ? Stocking m
-barred animals D A C off 0
+barred animals C A C off 0
+clue C is row 2
+clue G is in C
 clue M is beside 6
-clue P is row 3
-clue D is beside 0
-clue D is row 1
-solution M=1:4:4 P=1:3:3 D=1:1:1 ?=1:2:2
+solution C=1:2:1 G=1:1:2 M=1:3:4 ?=1:4:3
 ''',
   '''
 case christmas-tutorial-099
@@ -3055,33 +3051,34 @@ solution D=1:3:2 S=1:1:4 V=1:4:1 ?=1:2:3
 case christmas-tutorial-100
 setting village
 lost toy_train
-area A Bakery
-area B Post Office
+area A Square
+area B Bakery
 area C Inn
-kind z block pastry case
-kind e block postbox
-kind a sit armchair
+kind g sit sleigh
+kind o block bread oven
+kind r sit round rug
 grid Village 4 4
-A.. A.. A.. A..
-Az1 A.. B.. Be.
-Az1 C.. C.. C..
-A.. C.. Ca. Ca.
+A.. B.. B.. B..
+A.. Cr. C.. B..
+A.. A.. B.. Bo.
+A.. Ag1 Ag1 A..
 open Village 2 3 N door
-open Village 3 2 N door
-open Village 1 1 N window
-open Village 1 4 E window
-open Village 3 1 W window
+open Village 3 3 W door closed
+open Village 1 3 N window
+open Village 1 4 N window
 open Village 2 4 E window
-open Village 4 2 S window
-open Village 4 3 S window
-person P Pebble f
-person T Tinsel m
-person N Noel m
+open Village 2 2 W window
+person J Juniper f
+person B Blitzen m
+person F Frosty m
 silent ? Toy_train m
-clue P is beside e
-clue T is on a
-clue N is col 1
-solution P=1:2:3 T=1:4:4 N=1:1:1 ?=1:3:2
+barred animals B B C off g
+barred outdoors F B C off g
+clue J is beside o
+clue B is in A
+clue F is row 2
+extra B is row 4
+solution J=1:3:3 B=1:4:4 F=1:2:1 ?=1:1:2
 ''',
   '''
 case christmas-tutorial-101
@@ -3367,33 +3364,33 @@ solution N=1:2:1 T=1:1:3 J=1:3:4 ?=1:4:2
 case christmas-tutorial-110
 setting workshop
 lost toy_drum
-area A Toy Bench
-area B Store Room
-area C Break Room
-kind w block workbench
-kind h block bookcase
-kind z block pool table
+area A Store Room
+area B Loading Bay
+area C Mail Room
+kind k block sack
+kind g sit sleigh
+kind 2 block postbox
 grid Workshop 4 4
-C.. C.. C.. C..
-Aw. Cz2 Cz2 C..
-A.. B.. B.. B..
-Bh1 Bh1 B.. B..
-open Workshop 3 4 N door
-open Workshop 3 1 E door closed
-open Workshop 3 1 W window
-open Workshop 4 1 W window
-open Workshop 4 4 E window
+C2. C.. C.. C..
+C.. C.. B.. B..
+Ak. A.. Bg1 B..
+B.. B.. Bg1 B..
+open Workshop 3 2 N door closed
+open Workshop 1 4 S door
+open Workshop 3 2 S window
 open Workshop 1 1 N window
-open Workshop 1 1 W window
-person S Santa m
+open Workshop 1 3 N window
+open Workshop 2 1 W window
 person T Tinsel m
-person P Pebble f
+person S Santa m
+person C Comet m
 silent ? Toy_drum m
-clue S is beside h
-clue T is col 2
-clue P is col 1
-clue P is in C
-solution S=1:4:3 T=1:3:2 P=1:1:1 ?=1:2:4
+barred animals C A C off g
+clue T is beside 2
+clue S is in A
+clue C is row 4
+extra C is beside g
+solution T=1:2:1 S=1:3:2 C=1:4:4 ?=1:1:3
 ''',
   '''
 case christmas-tutorial-111
@@ -3430,30 +3427,34 @@ solution M=1:4:2 G=1:1:1 N=1:2:4 ?=1:3:3
 case christmas-tutorial-112
 setting village
 lost bell
-area A Ice Rink
-area B Market
-area C Bakery
-kind j sit sledge
-kind y block stall
-kind z block pastry case
+area A Snowy Lane
+area B Post Office
+area C Inn
+kind l block lantern
+kind i block hedge
+kind e block postbox
+kind a sit armchair
 grid Village 4 4
-A.. C.. C.. C..
-Aj. Cz1 Cz1 C..
-B.. B.. C.. C..
-B.. By. B.. B..
-open Village 3 3 W door closed
-open Village 1 2 W window
-open Village 2 2 S window
-open Village 3 3 S window
-person C Comet m
-person P Pebble f
-person D Dasher m
+A.. A.. A.. B..
+C.. C.. A.. Be.
+Ca. C.. Ai1 Ai1
+C.. Ca. A.. Al.
+open Village 1 4 W door closed
+open Village 2 2 N door
+open Village 1 4 N window
+open Village 1 4 E window
+open Village 2 2 E window
+open Village 4 1 S window
+open Village 4 2 E window
+person G Ginger m
+person S Santa m
+person J Juniper f
 silent ? Bell m
-barred animals CD C off j
-clue C is in A
-clue P is beside z
-clue D is row 3
-solution C=1:1:1 P=1:2:4 D=1:3:2 ?=1:4:3
+clue G is col 1
+clue G is beside a
+clue S is beside l
+clue J is in B
+solution G=1:2:1 S=1:4:3 J=1:1:4 ?=1:3:2
 ''',
   '''
 case christmas-tutorial-113
@@ -3729,33 +3730,32 @@ setting workshop
 lost mitten
 area A Break Room
 area B Loading Bay
-area C Store Room
-kind r sit round rug
-kind q block crate
-kind s block shelf
+area C Paint Room
+kind f block fireplace
+kind 0 sit wagon
+kind j block paint pot
 grid Workshop 4 4
-A.. A.. A.. A..
-Bq. Ar. A.. Ar.
-B.. C.. C.. C..
-C.. Cs. Cs. C..
-open Workshop 3 3 N door closed
+Af. B.. B.. B..
+A.. B.. B01 B01
+A.. C.. C.. Cj.
+Cj. C.. C.. C..
 open Workshop 3 2 W door
-open Workshop 1 1 W window
-open Workshop 1 3 N window
-open Workshop 1 4 N window
-open Workshop 4 1 N window
-open Workshop 4 1 W window
-open Workshop 4 4 S window
-person B Blitzen m
-person T Tinsel m
-person S Santa m
+open Workshop 2 1 E door closed
+open Workshop 1 1 N window
+open Workshop 3 1 W window
+open Workshop 3 3 N window
+open Workshop 3 4 N window
+open Workshop 4 3 S window
+person J Juniper f
+person C Comet m
+person M Mrs_Claus f
 silent ? Mitten m
-barred animals B A C
-clue B is col 1
-clue T is in C
-clue S is on r
-extra T is col 4
-solution B=1:3:1 T=1:4:4 S=1:2:2 ?=1:1:3
+barred animals C A C off 0
+clue J is beside j
+clue C is row 2
+clue M is in A
+extra J is row 4
+solution J=1:4:4 C=1:2:2 M=1:3:1 ?=1:1:3
 ''',
   '''
 case christmas-tutorial-123
@@ -4100,34 +4100,34 @@ case christmas-tutorial-134
 setting workshop
 lost stocking
 area A Mail Room
-area B Store Room
+area B Paint Room
 area C Break Room
 kind 2 block postbox
-kind 7 block candle
+kind j block paint pot
 kind l block long table
 kind u sit stool
 grid Workshop 4 4
-C.. A2. A.. A..
-C.. Cl1 Cl1 C..
-B.. B.. Cu. C..
-B.. B7. B.. B..
-open Workshop 1 4 S door
-open Workshop 3 1 N door
-open Workshop 1 4 N window
-open Workshop 4 1 W window
-open Workshop 4 4 S window
+B.. B.. Bj. A2.
+Cl1 Bj. B.. A..
+Cl1 C.. B.. A..
+Cu. C.. B.. A..
+open Workshop 2 4 W door
+open Workshop 4 2 E door
+open Workshop 1 4 E window
+open Workshop 3 4 E window
 open Workshop 1 1 W window
-open Workshop 2 1 W window
-person J Juniper f
-person G Ginger m
+open Workshop 1 2 N window
+open Workshop 3 1 W window
+open Workshop 4 1 W window
 person T Tinsel m
+person S Santa m
+person M Mrs_Claus f
 silent ? Stocking m
-clue J is in A
-clue J is col 4
-clue G is col 2
-clue T is in C
-extra T is row 2
-solution J=1:1:4 G=1:3:2 T=1:2:1 ?=1:4:3
+clue T is in A
+clue S is beside j
+clue M is beside l
+clue M is col 2
+solution T=1:4:4 S=1:2:3 M=1:3:2 ?=1:1:1
 ''',
   '''
 case christmas-tutorial-135
@@ -4162,34 +4162,31 @@ solution V=1:4:2 D=1:1:1 J=1:3:3 ?=1:2:4
 case christmas-tutorial-136
 setting village
 lost toy_train
-area A Market
-area B Post Office
-area C Bakery
-kind y block stall
-kind e block postbox
-kind u block till counter
+area A Inn
+area B Ice Rink
+area C Square
+kind t block small table
+kind 2 sit toboggan
+kind n block snow pile
+kind i block hedge
 grid Village 4 4
-Ay. A.. A.. A..
-Cu1 Cu1 C.. B..
-C.. C.. C.. B..
-C.. C.. B.. Be.
-open Village 4 3 N door
-open Village 2 3 N door
+C.. C.. C.. C..
+B21 B.. Ci2 Ci2
+B21 B.. B.. At.
+Bn. B.. B.. A..
+open Village 4 4 W door
+open Village 3 4 N window
 open Village 3 4 E window
-open Village 4 4 S window
-open Village 3 1 W window
-open Village 4 1 W window
-person J Juniper f
 person F Frosty m
-person N Noel m
+person M Mrs_Claus f
+person D Dasher m
 silent ? Toy_train m
-barred outdoors F B C
-clue J is in B
-clue F is beside y
-clue N is beside u
-clue N is col 3
-extra J is col 4
-solution J=1:3:4 F=1:1:2 N=1:2:3 ?=1:4:1
+barred animals D A off 2
+barred outdoors F A off 2
+clue F is row 2
+clue M is in A
+clue D is beside i
+solution F=1:2:2 M=1:4:4 D=1:1:3 ?=1:3:1
 ''',
   '''
 case christmas-tutorial-137
@@ -4475,34 +4472,34 @@ solution S=1:1:1 G=1:4:4 M=1:2:2 ?=1:3:3
 case christmas-tutorial-146
 setting workshop
 lost toy_drum
-area A Loading Bay
-area B Toy Bench
-area C Paint Room
-kind g sit sleigh
+area A Store Room
+area B Wrapping Room
+area C Toy Bench
+kind q block crate
+kind 6 block wrapping table
 kind w block workbench
-kind j block paint pot
 grid Workshop 4 4
-A.. A.. Ag1 Ag1
-C.. C.. C.. Cj.
-B.. Bw. B.. C..
-B.. B.. B.. B..
-open Workshop 3 1 N door
-open Workshop 2 1 N door
-open Workshop 3 1 W window
-open Workshop 4 4 S window
-open Workshop 2 3 N window
-open Workshop 3 4 E window
-person T Tinsel m
+Cw. C.. C.. C..
+A.. A.. C.. C..
+Aq. B.. B.. B..
+B.. B61 B61 B..
+open Workshop 2 2 E door
+open Workshop 3 3 N door closed
+open Workshop 2 1 W window
+open Workshop 4 1 W window
+open Workshop 4 4 E window
+open Workshop 1 3 N window
+open Workshop 1 4 N window
 person M Mrs_Claus f
-person F Frosty m
+person G Ginger m
+person S Santa m
 silent ? Toy_drum m
-barred outdoors F B C off g
-clue T is in C
-clue M is col 1
 clue M is beside w
-clue F is beside g
-extra T is row 2
-solution T=1:2:3 M=1:3:1 F=1:1:2 ?=1:4:4
+clue G is beside 6
+clue S is in B
+clue S is col 1
+extra G is row 3
+solution M=1:1:2 G=1:3:3 S=1:4:1 ?=1:2:4
 ''',
   '''
 case christmas-tutorial-147
@@ -4534,32 +4531,30 @@ solution G=1:3:1 P=1:2:2 T=1:4:3 ?=1:1:4
 case christmas-tutorial-148
 setting village
 lost star
-area A Square
-area B Snowy Lane
-area C Inn
+area A Ice Rink
+area B Inn
+area C Square
 kind j sit sledge
-kind 4 sit wagon
-kind f block fireplace
+kind r sit round rug
+kind g sit sleigh
 grid Village 4 4
-B41 B.. B.. C..
-B41 B.. C.. Cf.
-A.. C.. C.. C..
-A.. Aj. A.. C..
-open Village 2 3 N door
-open Village 1 4 E window
-open Village 3 2 W window
-open Village 3 4 E window
-person B Blitzen m
-person P Pebble f
-person F Frosty m
+A.. Aj. B.. Cg1
+A.. B.. B.. Cg1
+A.. Br. C.. C..
+C.. C.. C.. C..
+open Village 2 2 W door closed
+open Village 1 3 W window
+open Village 2 3 E window
+open Village 3 2 E window
+person J Juniper f
+person D Dasher m
+person C Comet m
 silent ? Star m
-barred animals B C off j 4
-barred outdoors F C off 4
-clue B is row 1
-clue P is beside f
-clue F is on j
-extra P is col 4
-solution B=1:1:3 P=1:3:4 F=1:4:2 ?=1:2:1
+barred animals DC B off j g
+clue J is on r
+clue D is col 4
+clue C is beside j
+solution J=1:3:2 D=1:4:4 C=1:1:1 ?=1:2:3
 ''',
   '''
 case christmas-tutorial-149
@@ -4625,34 +4620,34 @@ solution T=1:1:2 J=1:2:3 S=1:4:4 ?=1:3:1
 case book-christmas-02-11
 setting workshop
 lost present
-area A Paint Room
-area B Wrapping Room
-area C Mail Room
-kind j block paint pot
-kind 6 block wrapping table
+area A Store Room
+area B Mail Room
+area C Break Room
+kind q block crate
 kind 2 block postbox
+kind 1 block service desk
+kind a sit armchair
 grid Workshop 4 4
-A.. A.. C.. C..
-A.. A.. C2. C..
-Aj. B.. C.. C..
-B61 B61 B.. C..
-open Workshop 1 3 W door
-open Workshop 3 2 N door
-open Workshop 1 2 N window
-open Workshop 3 1 W window
-open Workshop 4 1 S window
-open Workshop 1 3 N window
+C.. Ca. B11 B..
+B.. B2. B11 B..
+B.. A.. A.. A..
+B.. Aq. A.. Aq.
+open Workshop 2 1 N door closed
+open Workshop 3 4 N door
+open Workshop 4 3 S window
+open Workshop 4 4 S window
+open Workshop 1 4 N window
 open Workshop 1 4 E window
+open Workshop 1 1 N window
 person S Santa m
-person G Ginger m
-person T Tinsel m
+person P Pebble f
+person N Noel m
 silent ? Present m
-clue S is in A
-clue G is beside 6
-clue T is row 1
-clue T is beside 2
-extra S is row 2
-solution S=1:2:1 G=1:3:2 T=1:1:3 ?=1:4:4
+clue S is in B
+clue P is col 2
+clue N is beside a
+extra S is beside 1
+solution S=1:2:4 P=1:3:2 N=1:1:1 ?=1:4:3
 ''',
   '''
 case christmas-tutorial-152
@@ -4847,35 +4842,36 @@ solution M=1:1:2 N=1:3:4 V=1:4:3 ?=1:2:1
 case christmas-tutorial-158
 setting workshop
 lost bell
-area A Mail Room
+area A Toy Bench
 area B Paint Room
-area C Store Room
-kind 2 block postbox
+area C Loading Bay
+kind w block workbench
 kind j block paint pot
-kind m block wardrobe
-kind s block shelf
+kind 3 block work table
+kind 0 sit wagon
 grid Workshop 4 4
-B.. C.. C.. Cs.
-Bj. C.. Cm1 Cm1
-A.. A.. A.. C..
-A2. A.. A.. C..
-open Workshop 1 2 W door
-open Workshop 3 3 E door closed
+B.. B.. B.. B..
+B.. B31 B31 Bj.
+A.. A.. C.. C..
+Aw. A.. C02 C02
+open Workshop 3 1 N door closed
+open Workshop 3 2 E door
 open Workshop 3 1 W window
-open Workshop 4 2 S window
-open Workshop 1 1 N window
-open Workshop 1 2 N window
-open Workshop 3 4 E window
-person P Pebble f
+open Workshop 4 1 S window
+open Workshop 1 1 W window
+open Workshop 1 4 N window
+open Workshop 2 3 S window
+person D Dasher m
 person T Tinsel m
-person S Santa m
+person G Ginger m
 silent ? Bell m
-clue P is col 3
-clue T is col 4
-clue T is beside m
-clue S is beside j
-extra P is in A
-solution P=1:4:3 T=1:3:4 S=1:1:1 ?=1:2:2
+barred animals D A B off 0
+clue D is col 4
+clue T is beside 3
+clue T is col 2
+clue G is in B
+extra G is col 1
+solution D=1:3:4 T=1:1:2 G=1:2:1 ?=1:4:3
 ''',
   '''
 case christmas-tutorial-159
@@ -4913,34 +4909,31 @@ solution P=1:4:1 G=1:1:3 J=1:3:4 ?=1:2:2
 case christmas-tutorial-160
 setting village
 lost candy_cane
-area A Post Office
-area B Snowy Lane
+area A Snowy Lane
+area B Market
 area C Inn
-kind e block postbox
-kind g sit sleigh
-kind f block fireplace
+kind 7 block pine tree
+kind y block stall
+kind a sit armchair
 grid Village 4 4
-A.. B.. B.. B..
-Ae. C.. B.. Bg1
-A.. C.. C.. Bg1
-C.. C.. Cf. B..
-open Village 1 1 E door
-open Village 2 2 N door
+C.. Ca. C.. C..
+Ca. C.. C.. A..
+B.. B.. A7. A..
+By. A.. A.. A7.
+open Village 2 3 E door
+open Village 1 1 N window
 open Village 1 1 W window
-open Village 2 1 W window
-open Village 2 2 E window
-open Village 3 3 E window
-open Village 4 2 S window
+open Village 1 3 N window
+person M Mrs_Claus f
+person F Frosty m
 person P Pebble f
-person D Dasher m
-person J Juniper f
 silent ? Candy_cane m
-barred animals D A C off g
-clue P is beside f
-clue D is row 1
-clue D is beside g
-clue J is in A
-solution P=1:4:2 D=1:1:4 J=1:3:1 ?=1:2:3
+barred outdoors F C
+clue M is on a
+clue F is col 2
+clue P is col 3
+clue P is beside 7
+solution M=1:2:1 F=1:3:2 P=1:4:3 ?=1:1:4
 ''',
   '''
 case christmas-tutorial-161
@@ -5219,35 +5212,34 @@ solution C=1:1:4 J=1:2:2 T=1:4:1 ?=1:3:3
 case christmas-tutorial-170
 setting workshop
 lost snow_globe
-area A Loading Bay
-area B Store Room
-area C Break Room
-kind q block crate
-kind m block wardrobe
-kind x block fir tree
+area A Store Room
+area B Break Room
+area C Wrapping Room
+kind 7 block candle
+kind a sit armchair
+kind 6 block wrapping table
 grid Workshop 4 4
-B.. B.. B.. Aq.
-Bm1 Bm1 A.. A..
-C.. B.. Aq. A..
-Cx. B.. A.. A..
-open Workshop 3 1 E door
-open Workshop 4 2 E door
-open Workshop 1 1 W window
-open Workshop 1 3 S window
+C.. C61 A.. A..
+C.. C61 C.. A7.
+C.. C.. Ba. B..
+C.. B.. B.. B..
+open Workshop 1 3 S door closed
+open Workshop 4 2 W door closed
+open Workshop 2 4 E window
 open Workshop 4 2 S window
+open Workshop 4 4 S window
+open Workshop 1 1 N window
 open Workshop 4 1 W window
-person G Ginger m
-person C Comet m
-person N Noel m
+person M Mrs_Claus f
+person T Tinsel m
+person S Santa m
 silent ? Snow_globe m
-barred animals C B C
-clue G is in B
-clue C is beside q
-clue C is row 4
-clue N is in C
-extra G is col 2
-extra G is beside m
-solution G=1:1:2 C=1:4:3 N=1:3:1 ?=1:2:4
+clue M is in A
+clue M is col 3
+clue T is beside a
+clue S is beside 6
+extra S is col 1
+solution M=1:1:3 T=1:3:4 S=1:2:1 ?=1:4:2
 ''',
   '''
 case christmas-tutorial-171
@@ -5282,32 +5274,27 @@ solution M=1:4:2 B=1:3:1 T=1:2:3 ?=1:1:4
 case christmas-tutorial-172
 setting village
 lost toy_train
-area A Ice Rink
-area B Square
-area C Bakery
-kind 9 block ice sculpture
-kind x block fir tree
-kind z block pastry case
+area A Snowy Lane
+area B Market
+area C Ice Rink
+kind g sit sleigh
+kind y block stall
+kind 8 block snow bank
 grid Village 4 4
-A.. Cz2 Cz2 C..
-A.. C.. C.. C..
-A91 A91 A.. A..
-B.. B.. Bx. A..
-open Village 2 3 S door
-open Village 1 2 W window
-open Village 1 3 N window
-open Village 2 2 W window
-person M Mrs_Claus f
-person N Noel m
-person B Blitzen m
+A.. Ag1 C82 C82
+A.. Ag1 C.. C..
+A.. A.. C.. C..
+B.. B.. B.. By.
+person P Pebble f
+person V Vixen f
+person G Ginger m
 silent ? Toy_train m
-barred animals B C
-clue M is in C
-clue N is beside x
-clue B is beside 9
-clue B is col 1
-extra M is beside z
-solution M=1:1:4 N=1:4:2 B=1:2:1 ?=1:3:3
+barred animals V off g
+clue P is in C
+clue V is col 2
+clue G is beside y
+extra P is row 2
+solution P=1:2:4 V=1:3:2 G=1:4:3 ?=1:1:1
 ''',
   '''
 case christmas-tutorial-173
@@ -5590,34 +5577,35 @@ solution S=1:3:4 J=1:1:2 T=1:4:3 ?=1:2:1
 case christmas-tutorial-182
 setting workshop
 lost toy_drum
-area A Paint Room
-area B Toy Bench
-area C Break Room
-kind j block paint pot
+area A Toy Bench
+area B Paint Room
+area C Mail Room
 kind w block workbench
-kind a sit armchair
+kind j block paint pot
+kind 2 block postbox
 grid Workshop 4 4
-B.. Bw. A.. A..
-B.. B.. A.. Aj.
-B.. Ca. C.. A..
-B.. C.. C.. C..
-open Workshop 2 3 W door
-open Workshop 4 2 W door
-open Workshop 1 4 N window
-open Workshop 3 4 E window
-open Workshop 1 2 N window
+Bj. C.. C.. C2.
+B.. A.. C.. C..
+B.. A.. C.. C..
+B.. Aw. A.. A..
+open Workshop 3 2 W door closed
+open Workshop 3 3 S door
+open Workshop 4 2 S window
+open Workshop 1 1 W window
 open Workshop 4 1 W window
-open Workshop 4 4 S window
-person N Noel m
-person T Tinsel m
+open Workshop 1 2 N window
+open Workshop 1 3 N window
+person S Santa m
+person G Ginger m
 person J Juniper f
 silent ? Toy_drum m
-clue N is beside a
-clue T is in B
-clue J is beside w
-clue J is row 1
-extra T is row 2
-solution N=1:3:3 T=1:2:2 J=1:1:1 ?=1:4:4
+clue S is in B
+clue S is row 3
+clue G is row 4
+clue J is beside 2
+clue J is col 3
+extra G is in A
+solution S=1:3:1 G=1:4:4 J=1:1:3 ?=1:2:2
 ''',
   '''
 case christmas-tutorial-183
@@ -5960,36 +5948,33 @@ solution S=1:1:4 P=1:2:2 T=1:4:1 ?=1:3:3
 case christmas-tutorial-194
 setting workshop
 lost bell
-area A Store Room
-area B Break Room
-area C Paint Room
+area A Wrapping Room
+area B Store Room
+area C Mail Room
+kind 6 block wrapping table
 kind m block wardrobe
-kind i sit corner sofa
-kind a sit armchair
-kind j block paint pot
+kind 2 block postbox
 grid Workshop 4 4
-Bi2 Bi2 Ba. B..
-Bi2 A.. B.. B..
-Cj. A.. Am1 B..
-C.. A.. Am1 A..
-open Workshop 2 2 E door
-open Workshop 4 1 E door closed
-open Workshop 4 4 S window
-open Workshop 1 1 W window
+C2. A61 A.. A..
+C.. A61 A.. A..
+A.. A.. B.. Bm2
+B.. B.. B.. Bm2
+open Workshop 3 1 N door
+open Workshop 3 3 W door closed
+open Workshop 1 2 N window
 open Workshop 1 3 N window
-open Workshop 2 4 E window
-open Workshop 3 1 W window
+open Workshop 4 2 S window
+open Workshop 4 4 E window
+open Workshop 1 1 W window
 person S Santa m
-person J Juniper f
+person N Noel m
 person P Pebble f
 silent ? Bell m
-clue S is beside j
-clue J is in A
-clue P is beside a
-clue P is row 2
-extra J is col 2
-extra J is beside m
-solution S=1:4:1 J=1:3:2 P=1:2:3 ?=1:1:4
+clue S is row 1
+clue N is beside m
+clue N is row 4
+clue P is in C
+solution S=1:1:4 N=1:4:3 P=1:2:1 ?=1:3:2
 ''',
   '''
 case christmas-tutorial-195
@@ -6029,31 +6014,32 @@ solution N=1:1:3 D=1:4:2 J=1:3:4 ?=1:2:1
 case christmas-tutorial-196
 setting village
 lost candy_cane
-area A Ice Rink
+area A Market
 area B Snowy Lane
 area C Post Office
-kind 8 block snow bank
-kind l block lantern
+kind y block stall
+kind n block snow pile
 kind e block postbox
+kind 3 sit mail sacks
 grid Village 4 4
-B.. B.. B.. C..
-A.. A81 B.. C..
-A.. A81 Bl. C..
-A.. A.. A.. Ce.
-open Village 2 4 W door
-open Village 1 4 W window
-open Village 2 4 E window
-open Village 3 4 E window
-person G Ginger m
+C31 C.. C.. C..
+C31 C.. Ay. A..
+Ce. C.. A.. Ay.
+B.. B.. Bn. A..
+open Village 3 2 S door
+open Village 1 2 N window
+open Village 1 3 S window
+open Village 2 1 W window
+person M Mrs_Claus f
 person B Blitzen m
-person P Pebble f
+person V Vixen f
 silent ? Candy_cane m
-barred animals B C
-clue G is in C
-clue B is beside 8
-clue B is col 1
-clue P is beside l
-solution G=1:1:4 B=1:3:1 P=1:2:3 ?=1:4:2
+barred animals BV C off 3
+clue M is beside 3
+clue M is row 2
+clue B is in A
+clue V is col 4
+solution M=1:2:2 B=1:3:3 V=1:4:4 ?=1:1:1
 ''',
   '''
 case christmas-tutorial-197
@@ -6381,43 +6367,43 @@ solution T=1:1:1 P=1:2:4 S=1:3:3 G=1:5:5 ?=1:4:2
 case christmas-easy-006
 setting workshop
 lost snow_globe
-area A Paint Room
-area B Wrapping Room
-area C Mail Room
-area D Toy Bench
+area A Loading Bay
+area B Paint Room
+area C Store Room
+area D Wrapping Room
+kind q block crate
 kind j block paint pot
-kind 6 block wrapping table
-kind 2 block postbox
-kind w block workbench
 kind 3 block work table
+kind 7 block candle
+kind 6 block wrapping table
 grid Workshop 5 5
-D.. D.. D.. A.. A..
-D32 D32 D.. Aj. A..
-Dw. D.. D.. A.. Aj.
-B.. B.. B.. C.. C..
-B61 B61 B.. C2. C..
-open Workshop 3 4 W door
-open Workshop 4 3 N door closed
-open Workshop 4 4 N door closed
+Aq. D.. D.. Bj. B..
+A.. D.. D.. B.. B31
+A.. D62 D62 B.. B31
+A.. C.. C.. B.. B..
+A.. C.. C7. B.. B..
+open Workshop 2 4 W door
+open Workshop 4 3 E door
+open Workshop 4 2 W door
+open Workshop 1 4 N window
 open Workshop 1 5 N window
-open Workshop 3 5 E window
-open Workshop 4 1 W window
-open Workshop 5 1 S window
-open Workshop 5 5 S window
-open Workshop 1 1 N window
-open Workshop 1 3 N window
+open Workshop 2 5 E window
+open Workshop 5 2 W window
+open Workshop 1 2 N window
+open Workshop 3 2 W window
+person P Pebble f
+person T Tinsel m
 person G Ginger m
-person N Noel m
 person J Juniper f
-person S Santa m
 silent ? Snow_globe m
-clue G is beside j
-clue N is col 4
-clue N is in C
-clue J is corner
-clue S is beside 6
-extra J is row 1
-solution G=1:2:5 N=1:4:4 J=1:1:1 S=1:5:3 ?=1:3:2
+clue P is beside 3
+clue T is in D
+clue T is col 2
+clue G is in C
+clue J is beside q
+extra P is col 4
+extra G is beside 7
+solution P=1:3:4 T=1:1:2 G=1:4:3 J=1:2:1 ?=1:5:5
 ''',
   '''
 case book-christmas-01-05
@@ -6465,39 +6451,35 @@ case christmas-easy-008
 setting village
 lost wreath
 area A Snowy Lane
-area B Square
-area C Post Office
-area D Inn
-kind j sit sledge
+area B Market
+area C Bakery
+area D Square
+kind n block snow pile
+kind y block stall
+kind u block till counter
 kind m sit garden bench
-kind e block postbox
-kind 5 block service desk
-kind h block long table
+kind g sit sleigh
 grid Village 5 5
-B.. B.. B.. Dh2 Dh2
-Bm. B.. B.. D.. D..
-A.. Aj. A.. A.. A..
-C.. C.. C51 C.. C..
-C.. C.. C51 C.. Ce.
-open Village 2 4 S door
-open Village 4 4 N door
-open Village 4 3 N window
-open Village 5 1 S window
-open Village 5 5 E window
-open Village 1 5 N window
-open Village 2 5 S window
+B.. B.. By. Cu1 Cu1
+B.. B.. B.. C.. C..
+An. A.. A.. A.. A..
+D.. D.. Dg2 Dg2 D..
+D.. D.. D.. D.. Dm.
+open Village 2 5 S door
+open Village 1 4 N window
+open Village 2 5 E window
 person S Santa m
+person C Comet m
+person B Blitzen m
 person P Pebble f
-person J Juniper f
-person F Frosty m
 silent ? Wreath m
-barred outdoors F C D
-clue S is in C
-clue P is on j
-clue J is col 5
-clue F is on m
-extra S is col 4
-solution S=1:5:4 P=1:3:2 J=1:4:5 F=1:2:1 ?=1:1:3
+barred animals CB C off m g
+clue S is in B
+clue S is col 3
+clue C is col 4
+clue B is beside y
+clue P is on m
+solution S=1:2:3 C=1:3:4 B=1:1:2 P=1:5:5 ?=1:4:1
 ''',
   '''
 case christmas-easy-009
@@ -6882,44 +6864,44 @@ solution D=1:3:5 M=1:1:4 J=1:5:3 N=1:4:1 ?=1:2:2
 case christmas-easy-018
 setting workshop
 lost toy_train
-area A Toy Bench
-area B Mail Room
+area A Loading Bay
+area B Wrapping Room
 area C Store Room
-area D Wrapping Room
-kind w block workbench
-kind 3 block work table
-kind 2 block postbox
-kind m block wardrobe
+area D Toy Bench
+kind q block crate
 kind 6 block wrapping table
+kind t block small table
+kind u sit stool
+kind k block sack
+kind w block workbench
 grid Workshop 5 5
-A.. Aw. A.. B2. B..
-A.. A31 A31 B.. B..
-A.. A.. A.. B.. B..
-D63 D.. D.. C.. C..
-D63 D.. D.. Cm2 Cm2
+A.. A.. A.. Aq. A..
+D.. D.. Dw. C.. Ck.
+D.. D.. D.. C.. C..
+B.. B.. B.. Bu. Bt.
+B61 B61 B.. B.. B..
 open Workshop 3 4 W door closed
-open Workshop 4 2 N door
-open Workshop 4 4 N door
-open Workshop 1 1 W window
-open Workshop 1 2 N window
-open Workshop 1 5 E window
-open Workshop 3 5 E window
-open Workshop 4 5 E window
+open Workshop 4 1 N door
+open Workshop 2 1 N door closed
+open Workshop 5 1 S window
 open Workshop 5 1 W window
-open Workshop 5 3 S window
-person G Ginger m
+open Workshop 5 2 S window
+open Workshop 3 5 E window
+open Workshop 2 2 N window
+open Workshop 3 1 W window
+person J Juniper f
+person D Dasher m
 person S Santa m
-person N Noel m
 person M Mrs_Claus f
 silent ? Toy_train m
-clue G is in D
-clue S is row 5
-clue S is beside 6
-clue N is in A
-clue N is row 3
-clue M is corner
-extra G is col 3
-solution G=1:4:3 S=1:5:2 N=1:3:1 M=1:1:5 ?=1:2:4
+barred animals D B C D off u
+clue J is beside w
+clue D is beside q
+clue S is in C
+clue M is beside 6
+clue M is row 5
+extra S is col 4
+solution J=1:2:2 D=1:1:5 S=1:3:4 M=1:5:3 ?=1:4:1
 ''',
   '''
 case christmas-easy-019
@@ -6966,42 +6948,45 @@ solution P=1:2:5 G=1:1:4 B=1:3:3 F=1:5:1 ?=1:4:2
 case book-christmas-02-13
 setting workshop
 lost bell
-area A Loading Bay
-area B Wrapping Room
+area A Mail Room
+area B Break Room
 area C Store Room
-area D Mail Room
-kind 0 sit wagon
-kind 6 block wrapping table
-kind k block sack
+area D Wrapping Room
 kind 2 block postbox
+kind e sit two-seat sofa
+kind r sit round rug
+kind q block crate
+kind 6 block wrapping table
 grid Workshop 5 5
-B.. B62 B62 D.. D..
-B.. B.. B.. D.. D2.
-C.. C.. C.. Ck. Ck.
-C.. C.. C.. C.. C..
-A.. A01 A01 A.. A..
+D.. D.. D.. Br. Be1
+D.. D62 D.. B.. Be1
+D.. D62 Dr. B.. B..
+A2. A.. A.. Cq. C..
+A.. A.. A.. C.. C..
 open Workshop 2 4 W door closed
-open Workshop 3 1 N door closed
-open Workshop 4 5 S door
-open Workshop 1 1 W window
-open Workshop 2 1 W window
-open Workshop 3 1 W window
-open Workshop 4 1 S window
-open Workshop 4 5 E window
-open Workshop 2 5 E window
+open Workshop 4 5 N door
+open Workshop 5 3 E door closed
+open Workshop 4 1 W window
+open Workshop 5 2 S window
+open Workshop 1 5 E window
+open Workshop 3 5 E window
+open Workshop 5 5 S window
+open Workshop 1 1 N window
+open Workshop 1 3 N window
+person N Noel m
+person S Santa m
 person J Juniper f
-person F Frosty m
-person M Mrs_Claus f
 person P Pebble f
 silent ? Bell m
-barred outdoors F B C D off 0
+clue N is in A
+clue S is in C
+clue S is corner
 clue J is in B
-clue F is beside 0
-clue M is col 5
-clue P is col 2
-clue P is beside 6
-extra J is col 1
-solution J=1:1:1 F=1:5:4 M=1:4:5 P=1:2:2 ?=1:3:3
+clue J is row 3
+clue P is beside r
+extra N is beside 2
+extra P is row 2
+solution N=1:4:2 S=1:5:5 J=1:3:4 P=1:2:3 ?=1:1:1
 ''',
   '''
 case christmas-easy-021
@@ -7119,42 +7104,42 @@ solution F=1:5:5 V=1:3:3 G=1:4:1 M=1:1:2 ?=1:2:4
 case book-christmas-02-14
 setting workshop
 lost mitten
-area A Break Room
+area A Loading Bay
 area B Mail Room
-area C Toy Bench
-area D Store Room
-kind x block fir tree
+area C Paint Room
+area D Toy Bench
+kind q block crate
 kind 2 block postbox
+kind 5 sit mail sacks
+kind j block paint pot
 kind w block workbench
-kind h block bookcase
 grid Workshop 5 5
-C.. C.. C.. B.. B..
-C.. Cw. C.. B.. B..
-C.. C.. C.. B.. B2.
-Ax. A.. A.. Dh1 Dh1
-A.. A.. A.. D.. D..
+Aq. A.. A.. A.. A..
+D.. D.. D.. C.. Cj.
+Dw. D.. D.. C.. C..
+B.. B.. B51 B.. B2.
+B.. B.. B51 B.. B..
 open Workshop 2 4 W door
-open Workshop 4 3 N door closed
-open Workshop 5 4 W door
-open Workshop 5 1 S window
-open Workshop 5 2 S window
-open Workshop 1 5 N window
-open Workshop 2 5 E window
-open Workshop 1 1 N window
-open Workshop 2 1 W window
+open Workshop 4 2 N door closed
+open Workshop 2 3 N door closed
+open Workshop 4 1 W window
 open Workshop 4 5 E window
-person J Juniper f
-person P Pebble f
+open Workshop 5 3 S window
+open Workshop 2 5 E window
+open Workshop 2 1 N window
+open Workshop 2 2 N window
+person F Frosty m
+person N Noel m
 person S Santa m
 person M Mrs_Claus f
 silent ? Mitten m
-clue J is beside x
-clue P is row 3
-clue S is in C
-clue S is corner
-clue M is in A
-extra M is col 3
-solution J=1:4:2 P=1:3:4 S=1:1:1 M=1:5:3 ?=1:2:5
+barred outdoors F B C D
+clue F is col 4
+clue N is beside j
+clue S is beside 5
+clue S is row 5
+clue M is beside w
+solution F=1:1:4 N=1:3:5 S=1:5:2 M=1:2:1 ?=1:4:3
 ''',
   '''
 case christmas-easy-025
@@ -7275,43 +7260,42 @@ solution P=1:1:3 F=1:5:4 T=1:2:2 B=1:3:1 ?=1:4:5
 case book-christmas-02-15
 setting workshop
 lost candy_cane
-area A Loading Bay
+area A Toy Bench
 area B Break Room
-area C Store Room
-area D Wrapping Room
-kind 0 sit wagon
-kind i sit corner sofa
-kind a sit armchair
-kind m block wardrobe
+area C Wrapping Room
+area D Store Room
+kind w block workbench
+kind z block pool table
 kind 6 block wrapping table
+kind s block shelf
 grid Workshop 5 5
-A.. D.. D64 B.. B..
-A01 D.. D64 B.. B..
-A01 D.. D.. Ba. B..
-A.. Cm3 C.. Bi2 Bi2
-A.. Cm3 C.. B.. Bi2
-open Workshop 4 3 N door
-open Workshop 5 4 W door closed
-open Workshop 1 2 W door closed
-open Workshop 1 5 N window
-open Workshop 3 5 E window
-open Workshop 5 5 S window
-open Workshop 5 2 W window
+A.. A.. Aw. B.. B..
+A.. A.. A.. B.. Bz1
+A.. A.. A.. B.. Bz1
+C.. C.. C62 D.. D..
+C.. C.. C62 Ds. D..
+open Workshop 3 4 W door closed
+open Workshop 4 2 N door closed
+open Workshop 4 4 N door closed
+open Workshop 1 1 W window
 open Workshop 1 3 N window
-open Workshop 2 2 W window
-person M Mrs_Claus f
-person B Blitzen m
-person G Ginger m
+open Workshop 1 5 N window
+open Workshop 2 5 E window
+open Workshop 5 1 W window
+open Workshop 5 3 S window
+open Workshop 5 4 S window
 person J Juniper f
+person N Noel m
+person M Mrs_Claus f
+person G Ginger m
 silent ? Candy_cane m
-barred animals B B C D off 0 i a
-clue M is beside 6
-clue B is row 1
-clue G is on i
-clue G is row 5
-clue J is in C
-extra M is col 2
-solution M=1:2:2 B=1:1:1 G=1:5:5 J=1:4:3 ?=1:3:4
+clue J is beside w
+clue N is beside z
+clue M is corner
+clue M is in D
+clue G is beside 6
+extra N is col 4
+solution J=1:2:3 N=1:3:4 M=1:5:5 G=1:4:2 ?=1:1:1
 ''',
   '''
 case christmas-easy-029
@@ -7356,45 +7340,43 @@ solution B=1:3:5 N=1:1:1 J=1:2:4 M=1:5:2 ?=1:4:3
 case christmas-easy-030
 setting workshop
 lost star
-area A Paint Room
-area B Wrapping Room
+area A Loading Bay
+area B Paint Room
 area C Toy Bench
-area D Store Room
+area D Mail Room
+kind g sit sleigh
 kind j block paint pot
-kind 6 block wrapping table
+kind 4 block drying rack
 kind w block workbench
-kind 3 block work table
-kind s block shelf
+kind 2 block postbox
 grid Workshop 5 5
-C32 C.. C.. A.. A..
-C32 C.. C.. Aj. A..
-C.. Cw. C.. A.. A..
-B.. B.. B.. Ds. D..
-B.. B61 B61 D.. D..
-open Workshop 1 4 W door
-open Workshop 4 3 N door
-open Workshop 4 5 N door closed
-open Workshop 1 5 E window
-open Workshop 3 5 E window
-open Workshop 4 1 W window
-open Workshop 5 2 S window
+C.. C.. B42 B42 A..
+C.. C.. B.. B.. A..
+C.. Cw. B.. Bj. A..
+D.. D2. B.. B.. Ag1
+D.. D.. B.. B.. Ag1
+open Workshop 2 3 W door
+open Workshop 4 1 N door closed
+open Workshop 2 4 E door closed
+open Workshop 1 4 E window
+open Workshop 3 4 E window
+open Workshop 5 4 E window
 open Workshop 1 1 N window
-open Workshop 2 1 W window
-open Workshop 4 5 E window
-person N Noel m
-person J Juniper f
+open Workshop 3 1 W window
+open Workshop 5 2 S window
+person T Tinsel m
 person P Pebble f
-person M Mrs_Claus f
+person C Comet m
+person G Ginger m
 silent ? Star m
-clue N is in B
-clue J is row 4
-clue J is beside 6
-clue P is col 4
-clue M is col 3
-clue M is beside w
-extra N is col 1
-extra P is beside j
-solution N=1:5:1 J=1:4:2 P=1:1:4 M=1:3:3 ?=1:2:5
+barred animals C B C D off g
+clue T is in C
+clue P is beside 4
+clue P is beside j
+clue C is corner
+clue G is beside 2
+extra T is beside w
+solution T=1:3:1 P=1:2:4 C=1:1:5 G=1:5:2 ?=1:4:3
 ''',
   '''
 case christmas-easy-031
@@ -7440,53 +7422,52 @@ solution G=1:1:5 J=1:2:1 N=1:4:3 F=1:5:2 ?=1:3:4
 case book-christmas-02-16
 setting workshop
 lost snow_globe
-area A Loading Bay
-area B Paint Room
-area C Wrapping Room
+area A Store Room
+area B Toy Bench
+area C Paint Room
 area D Break Room
 area E Mail Room
-kind 0 sit wagon
+kind m block wardrobe
+kind k block sack
+kind w block workbench
 kind j block paint pot
-kind 6 block wrapping table
-kind t block small table
-kind u sit stool
-kind l block long table
+kind i sit corner sofa
+kind a sit armchair
 kind 2 block postbox
 grid Workshop 6 6
-A01 Ct. Cu. C.. B.. B..
-A01 C.. C.. C.. Bj. B..
-A.. C.. C62 C62 B.. B..
-A.. D.. D.. Dl3 E.. E..
-A.. D.. D.. Dl3 E.. E..
-A.. D.. D.. Du. E2. E..
-open Workshop 1 5 W door
+B.. B.. C.. C.. E.. E..
+B.. B.. C.. Cj. E.. E..
+Bw. B.. Cj. C.. E.. E2.
+A.. A.. A.. D.. D.. Di2
+Am1 A.. A.. Da. Di2 Di2
+Am1 Ak. A.. D.. D.. D..
+open Workshop 1 3 W door
 open Workshop 4 2 N door closed
-open Workshop 4 6 N door
-open Workshop 5 2 W door
-open Workshop 1 6 N window
-open Workshop 2 6 E window
-open Workshop 1 2 W window
-open Workshop 1 4 N window
-open Workshop 4 2 W window
+open Workshop 1 5 W door
+open Workshop 4 4 N door
+open Workshop 5 1 W window
 open Workshop 6 2 S window
-open Workshop 4 6 E window
+open Workshop 1 1 W window
+open Workshop 3 1 W window
+open Workshop 1 4 N window
+open Workshop 6 4 S window
 open Workshop 6 6 E window
+open Workshop 1 6 N window
+open Workshop 1 6 E window
 person S Santa m
-person N Noel m
-person T Tinsel m
-person V Vixen f
 person G Ginger m
+person M Mrs_Claus f
+person N Noel m
+person P Pebble f
 silent ? Snow_globe m
-barred animals V B C D E off 0 u
-clue S is row 6
-clue N is beside u
-clue T is in C
-clue V is beside 0
-clue G is beside l
-clue G is row 4
-extra S is corner
-extra T is beside t
-solution S=1:6:6 N=1:1:4 T=1:2:2 V=1:3:1 G=1:4:3 ?=1:5:5
+clue S is on i
+clue G is on a
+clue M is beside 2
+clue N is in A
+clue P is beside w
+extra S is col 6
+extra N is beside k
+solution S=1:4:6 G=1:5:4 M=1:3:5 N=1:6:3 P=1:2:1 ?=1:1:2
 ''',
   '''
 case christmas-easy-033
@@ -7635,56 +7616,53 @@ solution T=1:4:4 N=1:3:2 S=1:1:5 V=1:5:1 ?=1:2:3
 case book-christmas-02-17
 setting workshop
 lost stocking
-area A Break Room
+area A Paint Room
 area B Mail Room
-area C Wrapping Room
-area D Toy Bench
+area C Toy Bench
+area D Wrapping Room
 area E Store Room
-kind l block long table
-kind u sit stool
+kind j block paint pot
 kind 2 block postbox
-kind 5 sit mail sacks
-kind 6 block wrapping table
-kind t block small table
+kind 1 block service desk
 kind w block workbench
+kind 6 block wrapping table
+kind r sit round rug
 kind m block wardrobe
 grid Workshop 6 6
-D.. D.. Al1 A.. E.. E..
-Dw. D.. Al1 Au. E.. Em4
-D.. D.. A.. A.. E.. Em4
-C.. Cu. C.. B.. B.. B..
-C.. Ct. C.. B.. B52 B2.
-C.. C63 C63 B.. B52 B..
-open Workshop 3 3 W door
-open Workshop 4 1 N door
-open Workshop 1 5 W door
+C.. C.. Aj. A.. E.. E..
+Cw. C.. A.. Aj. Em3 Em3
+C.. C.. A.. A.. E.. E..
+D62 D62 D.. B.. B.. B2.
+D.. D.. D.. B11 B.. B..
+Dr. D.. D.. B11 B.. B..
+open Workshop 2 3 W door closed
+open Workshop 3 5 W door
+open Workshop 4 3 N door closed
 open Workshop 4 4 N door
 open Workshop 1 3 N window
-open Workshop 6 4 S window
+open Workshop 5 6 E window
 open Workshop 6 6 S window
-open Workshop 4 1 W window
-open Workshop 6 1 W window
 open Workshop 1 1 N window
 open Workshop 3 1 W window
+open Workshop 4 1 W window
+open Workshop 6 2 S window
 open Workshop 1 6 N window
-open Workshop 2 6 E window
-person M Mrs_Claus f
-person G Ginger m
-person S Santa m
-person N Noel m
+open Workshop 1 6 E window
 person J Juniper f
+person G Ginger m
+person T Tinsel m
+person M Mrs_Claus f
+person S Santa m
 silent ? Stocking m
-clue M is beside w
-clue G is in E
-clue S is beside 2
-clue N is beside u
-clue J is corner
-clue J is in D
-extra G is beside m
-extra G is col 5
-extra S is col 6
-extra N is row 4
-solution M=1:2:2 G=1:3:5 S=1:6:6 N=1:4:3 J=1:1:1 ?=1:5:4
+clue J is beside 6
+clue G is beside 2
+clue G is col 6
+clue T is row 2
+clue M is in A
+clue S is in C
+clue S is row 3
+extra M is col 4
+solution J=1:4:3 G=1:5:6 T=1:2:2 M=1:1:4 S=1:3:1 ?=1:6:5
 ''',
   '''
 case christmas-easy-038
@@ -7808,92 +7786,92 @@ case book-christmas-02-18
 setting workshop
 lost wreath
 area A Store Room
-area B Wrapping Room
-area C Break Room
-area D Mail Room
+area B Paint Room
+area C Mail Room
+area D Break Room
 area E Toy Bench
-kind s block shelf
-kind 6 block wrapping table
-kind i sit corner sofa
-kind a sit armchair
+kind m block wardrobe
+kind 7 block candle
+kind j block paint pot
 kind 2 block postbox
+kind e sit two-seat sofa
+kind r sit round rug
 kind w block workbench
 grid Workshop 6 6
-Ew. E.. A.. As. D.. D..
-E.. E.. A.. A.. D.. D2.
-E.. E.. As. A.. D.. D..
-B.. B.. B61 C.. C.. Ci2
-B.. B.. B61 Ca. Ci2 Ci2
-B.. B.. B.. C.. C.. C..
-open Workshop 2 3 W door
-open Workshop 4 2 N door closed
-open Workshop 3 5 W door closed
-open Workshop 4 4 N door
-open Workshop 1 4 N window
+E.. Ew. B.. B.. D.. D..
+E.. E.. B.. B.. Dr. De2
+E.. E.. B.. Bj. D.. De2
+A.. A7. A.. C.. C.. C..
+Am1 A.. A.. C.. C.. C2.
+Am1 A.. A.. C.. C.. C..
+open Workshop 3 3 W door
+open Workshop 4 1 N door
+open Workshop 1 5 W door
+open Workshop 4 4 W door
 open Workshop 4 1 W window
-open Workshop 6 1 S window
+open Workshop 5 1 W window
+open Workshop 1 3 N window
 open Workshop 5 6 E window
-open Workshop 6 6 S window
+open Workshop 6 4 S window
+open Workshop 1 5 N window
 open Workshop 1 6 N window
-open Workshop 3 6 E window
 open Workshop 1 1 W window
-open Workshop 2 1 W window
+open Workshop 1 2 N window
 person J Juniper f
+person P Pebble f
+person S Santa m
 person G Ginger m
-person N Noel m
 person M Mrs_Claus f
-person T Tinsel m
 silent ? Wreath m
-clue J is in E
-clue G is beside w
-clue N is in B
-clue M is col 5
-clue M is beside 2
-clue T is on a
-extra J is col 1
-extra N is beside 6
-solution J=1:3:1 G=1:1:2 N=1:6:3 M=1:2:5 T=1:5:4 ?=1:4:6
+clue J is on e
+clue P is row 6
+clue S is in B
+clue G is beside 2
+clue M is beside j
+clue M is col 4
+extra P is in A
+extra S is col 3
+solution J=1:3:6 P=1:6:2 S=1:1:3 G=1:5:5 M=1:2:4 ?=1:4:1
 ''',
   '''
 case christmas-easy-042
 setting workshop
 lost snow_globe
 area A Loading Bay
-area B Paint Room
+area B Wrapping Room
 area C Store Room
-area D Wrapping Room
+area D Break Room
 kind q block crate
-kind j block paint pot
-kind 4 block drying rack
-kind h block bookcase
 kind 6 block wrapping table
+kind m block wardrobe
+kind f block fireplace
 grid Workshop 5 5
-D.. D.. D.. C.. C..
-D.. D63 D63 Ch2 Ch2
-B.. B.. Bj. B.. B41
-B.. B.. B.. B.. B41
-A.. Aq. A.. A.. A..
-open Workshop 1 4 W door
-open Workshop 3 1 N door closed
-open Workshop 4 4 S door
-open Workshop 3 5 E window
-open Workshop 4 2 S window
-open Workshop 4 5 E window
-open Workshop 1 4 N window
-open Workshop 1 1 N window
-open Workshop 1 3 N window
+B.. B61 C.. Cm2 A..
+B.. B61 C.. Cm2 Aq.
+B.. B.. C.. C.. A..
+D.. D.. C.. C.. A..
+D.. Df. C.. C.. A..
+open Workshop 3 3 W door closed
+open Workshop 4 2 N door
+open Workshop 5 4 E door closed
+open Workshop 1 1 W window
+open Workshop 1 2 N window
+open Workshop 1 4 E window
+open Workshop 3 4 E window
+open Workshop 4 4 E window
+open Workshop 5 1 S window
+person B Blitzen m
 person M Mrs_Claus f
-person J Juniper f
 person S Santa m
-person T Tinsel m
+person N Noel m
 silent ? Snow_globe m
-clue M is col 3
-clue J is beside h
-clue S is in D
-clue T is beside 4
-clue T is row 4
-extra S is beside 6
-solution M=1:5:3 J=1:1:5 S=1:2:1 T=1:4:4 ?=1:3:2
+barred animals B B C D
+clue B is row 1
+clue M is beside f
+clue S is col 2
+clue S is beside 6
+clue N is col 4
+solution B=1:1:5 M=1:5:1 S=1:3:2 N=1:4:4 ?=1:2:3
 ''',
   '''
 case christmas-easy-043
@@ -7942,36 +7920,36 @@ setting village
 lost wreath
 area A Snowy Lane
 area B Bakery
-area C Market
-area D Square
-kind 4 sit wagon
-kind o block bread oven
-kind y block stall
+area C Square
+area D Ice Rink
+kind n block snow pile
+kind u block till counter
 kind i block hedge
+kind 2 sit toboggan
 grid Village 5 5
-Cy. C.. C.. B.. B..
-C.. C.. C.. B.. Bo.
-A.. A41 A41 A.. A..
-D.. D.. D.. Di2 D..
-D.. D.. D.. Di2 Di2
-open Village 2 4 S door
-open Village 1 5 E window
-open Village 2 4 W window
+D.. D23 C.. C.. Ci2
+D.. D23 C.. C.. Ci2
+An. An. A.. A.. A..
+B.. B.. Bu1 Bu1 B..
+B.. B.. B.. B.. B..
+open Village 4 5 N door
+open Village 4 1 N window
+open Village 4 4 N window
+open Village 5 2 S window
+person G Ginger m
 person D Dasher m
 person N Noel m
-person C Comet m
-person F Frosty m
+person V Vixen f
 silent ? Wreath m
-barred animals DC B off 4
-barred outdoors F B off 4
-clue D is col 2
-clue D is beside y
-clue N is beside i
-clue C is col 3
-clue C is in C
-clue F is col 4
+barred animals DV B off 2
+clue G is on 2
+clue G is row 2
+clue D is beside n
+clue N is beside u
+clue V is in C
 extra N is row 4
-solution D=1:1:2 N=1:4:5 C=1:2:3 F=1:3:4 ?=1:5:1
+extra V is beside i
+solution G=1:2:2 D=1:3:3 N=1:4:5 V=1:1:4 ?=1:5:1
 ''',
   '''
 case book-christmas-03-21
@@ -8422,37 +8400,35 @@ case christmas-easy-056
 setting village
 lost present
 area A Snowy Lane
-area B Inn
+area B Post Office
 area C Ice Rink
-area D Market
-kind j sit sledge
-kind a sit armchair
+area D Square
+kind 7 block pine tree
+kind e block postbox
+kind d block school desk
 kind 2 sit toboggan
-kind y block stall
+kind g sit sleigh
 grid Village 5 5
-Dy. D.. D.. C.. C21
-D.. D.. D.. C.. C21
-A.. A.. A.. Aj. A..
-B.. B.. Ba. B.. B..
-B.. B.. B.. B.. Ba.
-open Village 4 5 N door
-open Village 4 3 N window
-open Village 5 2 S window
-open Village 5 5 S window
-person D Dasher m
-person G Ginger m
+D.. D.. D.. C21 C21
+Dg2 Dg2 D.. C.. C..
+A.. A.. A.. A7. A7.
+Bd. B.. B.. B.. Be.
+B.. B.. B.. B.. B..
+open Village 4 2 N door
+open Village 4 4 N window
+open Village 4 5 E window
+open Village 5 5 E window
 person V Vixen f
-person T Tinsel m
+person D Dasher m
+person B Blitzen m
+person J Juniper f
 silent ? Present m
-barred animals DV B off j a 2
-clue D is col 1
-clue G is in D
-clue V is in A
-clue V is col 2
-clue T is beside a
-clue T is col 5
-extra G is row 1
-solution D=1:2:1 G=1:1:3 V=1:3:2 T=1:4:5 ?=1:5:4
+barred animals VDB B off 2 g
+clue V is beside 7
+clue D is col 4
+clue B is col 1
+clue J is beside d
+solution V=1:3:3 D=1:2:4 B=1:1:1 J=1:4:2 ?=1:5:5
 ''',
   '''
 case christmas-easy-057
@@ -8915,35 +8891,34 @@ case christmas-easy-068
 setting village
 lost mitten
 area A Snowy Lane
-area B Market
-area C Post Office
-area D Square
-kind 4 sit wagon
+area B Bakery
+area C Market
+area D Ice Rink
+kind l block lantern
+kind u block till counter
 kind y block stall
-kind e block postbox
-kind x block fir tree
-kind i block hedge
+kind j sit sledge
 grid Village 5 5
-B.. B.. By. C.. C..
-B.. B.. B.. C.. Ce.
-A41 A41 A.. A.. A..
-D.. D.. D.. D.. D..
-Di2 Di2 D.. D.. Dx.
-open Village 2 4 S door
-open Village 1 4 N window
-open Village 2 4 W window
-person F Frosty m
-person D Dasher m
-person S Santa m
+D.. D.. Cy. C.. C..
+D.. Dj. Cy. C.. C..
+A.. A.. A.. Al. A..
+Bu1 Bu1 B.. B.. B..
+B.. B.. B.. B.. B..
+open Village 4 3 N door closed
+open Village 4 2 N window
+open Village 5 1 W window
+open Village 5 4 S window
+person B Blitzen m
 person M Mrs_Claus f
+person G Ginger m
+person D Dasher m
 silent ? Mitten m
-barred animals D C off 4
-barred outdoors F C off 4
-clue F is corner
-clue D is beside x
-clue S is on 4
-clue M is col 5
-solution F=1:1:1 D=1:5:4 S=1:3:2 M=1:4:5 ?=1:2:3
+barred animals BD B off j
+clue B is beside y
+clue M is row 4
+clue G is on j
+clue D is col 3
+solution B=1:1:4 M=1:4:5 G=1:2:2 D=1:3:3 ?=1:5:1
 ''',
   '''
 case christmas-easy-069
@@ -9027,45 +9002,43 @@ case book-christmas-04-36
 setting village
 lost snow_globe
 area A Snowy Lane
-area B Square
-area C Market
+area B Market
+area C Square
 area D Ice Rink
 area E Inn
-kind i block hedge
-kind w sit long bench
+kind g sit sleigh
 kind y block stall
-kind 2 sit toboggan
-kind n block snow pile
-kind a sit armchair
+kind h block long table
+kind i block hedge
+kind 8 block snow bank
+kind k block bar counter
 grid Village 6 6
-Bw2 Bw2 Bw2 D.. D.. D23
-B.. B.. B.. D.. D.. D23
-B.. B.. B.. D.. D.. Dn.
-Ai1 Ai1 A.. A.. A.. A..
-Cy. C.. Cy. E.. E.. E..
-C.. C.. C.. E.. Ea. E..
-open Village 5 4 N door
-open Village 5 4 W window
-open Village 5 6 N window
-open Village 6 4 W window
-person S Santa m
-person T Tinsel m
-person V Vixen f
+B.. B.. B.. D.. D.. D..
+B.. By. B.. D.. D.. D..
+Bh2 Bh2 B.. D84 D84 D..
+A.. A.. A.. Ag1 Ag1 A..
+C.. C.. C.. Ek5 Ek5 E..
+Ci3 Ci3 C.. E.. E.. E..
+open Village 5 6 N door
+open Village 5 5 N window
+open Village 6 4 S window
+open Village 6 5 S window
+person G Ginger m
+person N Noel m
 person P Pebble f
-person F Frosty m
+person B Blitzen m
+person D Dasher m
 silent ? Snow_globe m
-barred animals V E off w 2 a
-barred outdoors F E off 2
-clue S is in E
-clue S is col 4
-clue T is beside y
-clue V is col 2
-clue V is beside w
-clue P is col 6
-clue F is beside i
-extra T is row 6
-extra P is on 2
-solution S=1:5:4 T=1:6:1 V=1:2:2 P=1:1:6 F=1:4:3 ?=1:3:5
+barred animals BD E off g
+clue G is col 5
+clue N is in A
+clue N is col 3
+clue P is beside 8
+clue P is col 4
+clue B is row 5
+clue D is beside y
+extra B is beside i
+solution G=1:6:5 N=1:4:3 P=1:2:4 B=1:5:1 D=1:1:2 ?=1:3:6
 ''',
   '''
 case christmas-easy-072
@@ -9193,49 +9166,46 @@ setting village
 lost present
 area A Snowy Lane
 area B Bakery
-area C Post Office
-area D Market
+area C Inn
+area D Ice Rink
 area E Square
-kind i block hedge
-kind z block pastry case
-kind c sit stool
-kind e block postbox
-kind y block stall
-kind h block long table
-kind m sit garden bench
+kind j sit sledge
+kind u block till counter
+kind f block fireplace
+kind 8 block snow bank
+kind w sit long bench
 grid Village 6 6
-Dh3 Dh3 D.. B.. Bz2 B..
-D.. D.. Dy. B.. Bz2 B..
-D.. D.. D.. Bc. B.. B..
-A.. A.. Ai1 Ai1 A.. A..
-E.. E.. E.. C.. C.. C..
-E.. Em. Em. C.. Ce. C..
-open Village 3 6 S door closed
-open Village 5 6 N door
+D.. D.. D82 B.. Bu1 Bu1
+D.. D.. D82 B.. B.. B..
+A.. Aj. Aj. A.. A.. A..
+Ew3 E.. E.. C.. C.. C..
+Ew3 E.. E.. Cf. C.. C..
+Ew3 E.. E.. C.. C.. C..
+open Village 2 5 S door
+open Village 4 6 N door closed
 open Village 1 4 W window
-open Village 2 6 E window
-open Village 3 4 S window
-open Village 5 4 W window
+open Village 1 5 N window
+open Village 2 6 S window
+open Village 4 5 N window
+open Village 4 6 E window
 open Village 5 6 E window
-open Village 6 4 S window
-person J Juniper f
-person P Pebble f
+person S Santa m
 person B Blitzen m
-person F Frosty m
-person M Mrs_Claus f
+person V Vixen f
+person D Dasher m
+person J Juniper f
 silent ? Present m
-barred animals B B C off c m
-barred outdoors F B C
-clue J is corner
-clue P is in C
-clue B is col 5
-clue F is beside h
-clue F is col 1
-clue M is on m
-clue M is col 3
-extra J is col 6
-extra P is col 4
-solution J=1:1:6 P=1:5:4 B=1:4:5 F=1:2:1 M=1:6:3 ?=1:3:2
+barred animals BVD B C off j w
+clue S is in B
+clue B is col 6
+clue V is beside w
+clue V is row 5
+clue D is corner
+clue J is beside f
+clue J is row 6
+extra S is row 2
+extra S is beside u
+solution S=1:2:5 B=1:3:6 V=1:5:2 D=1:1:1 J=1:6:4 ?=1:4:3
 ''',
   '''
 case christmas-easy-076
@@ -9327,84 +9297,93 @@ case christmas-easy-078
 setting workshop
 lost candy_cane
 area A Loading Bay
-area B Break Room
-area C Store Room
-area D Paint Room
+area B Wrapping Room
+area C Mail Room
+area D Toy Bench
 kind q block crate
-kind a sit armchair
-kind y block ladder
-kind j block paint pot
+kind 6 block wrapping table
+kind u sit stool
+kind 2 block postbox
+kind w block workbench
 grid Workshop 5 5
-B.. Ba. C.. C.. A..
-B.. B.. C.. C.. Aq.
-B.. B.. Cy1 C.. Aq.
-D.. D.. Cy1 C.. A..
-D.. Dj. Cy1 C.. A..
-open Workshop 2 3 W door closed
-open Workshop 4 1 N door
-open Workshop 4 4 E door closed
-open Workshop 1 1 N window
-open Workshop 2 1 W window
-open Workshop 1 4 E window
+D.. D.. B.. B.. A..
+D.. Dw. Bu. B.. A..
+D.. D.. B.. B.. A..
+C2. C.. B.. B.. Aq.
+C.. C.. B61 B61 A..
+open Workshop 3 3 W door closed
+open Workshop 4 2 N door
+open Workshop 3 4 E door
+open Workshop 1 3 N window
 open Workshop 2 4 E window
-open Workshop 3 4 E window
-open Workshop 5 1 S window
+open Workshop 5 4 S window
+open Workshop 5 1 W window
+open Workshop 1 1 N window
+open Workshop 3 1 W window
+person S Santa m
+person D Dasher m
 person N Noel m
-person P Pebble f
-person J Juniper f
-person F Frosty m
+person G Ginger m
 silent ? Candy_cane m
-barred outdoors F B C D
-clue N is beside j
-clue P is in D
-clue P is corner
-clue J is row 3
-clue F is col 5
-extra F is beside q
-solution N=1:4:2 P=1:5:1 J=1:3:4 F=1:1:5 ?=1:2:3
+barred animals D B C D off u
+clue S is beside w
+clue D is beside q
+clue N is in C
+clue N is col 2
+clue G is col 4
+clue G is beside 6
+solution S=1:2:1 D=1:3:5 N=1:5:2 G=1:4:4 ?=1:1:3
 ''',
   '''
 case book-christmas-04-32
 setting village
 lost star
 area A Snowy Lane
-area B Square
-area C Market
+area B Inn
+area C Post Office
 area D Bakery
 area E Ice Rink
-kind g sit sleigh
-kind j sit sledge
-kind y block stall
-kind o block bread oven
-kind 9 block ice sculpture
+kind i block hedge
+kind h block long table
+kind a sit armchair
+kind e block postbox
+kind u block till counter
+kind n block snow pile
 grid Village 6 6
-B.. B.. B.. D.. D.. D..
-B.. Bj. B.. Do. D.. D..
-B.. Bj. B.. Do. D.. D..
-Ag1 Ag1 A.. A.. A.. A..
-Cy. C.. Cy. E.. E.. E..
-C.. C.. C.. E.. E92 E92
-open Village 3 6 S door closed
-open Village 1 4 W window
+E.. E.. E.. Ce. C.. C..
+E.. E.. En. C.. C.. C..
+A.. A.. Ai1 Ai1 A.. A..
+D.. D.. D.. Bh2 B.. B..
+D.. Du3 Du3 Bh2 B.. B..
+D.. D.. D.. B.. Ba. B..
+open Village 2 5 S door
+open Village 4 1 N door
+open Village 4 6 N door closed
+open Village 4 4 N window
+open Village 5 6 E window
+open Village 6 4 S window
 open Village 1 5 N window
-open Village 3 4 S window
-person J Juniper f
-person F Frosty m
-person S Santa m
+open Village 2 4 S window
+open Village 2 6 E window
+open Village 4 2 N window
+open Village 5 1 W window
+open Village 6 1 S window
 person V Vixen f
+person S Santa m
+person M Mrs_Claus f
 person B Blitzen m
+person D Dasher m
 silent ? Star m
-barred animals VB D off g j
-barred outdoors F D off g
-clue J is on g
-clue F is row 3
-clue F is on j
-clue S is col 5
-clue V is col 6
-clue B is beside j
-extra S is in D
-extra B is col 3
-solution J=1:4:1 F=1:3:2 S=1:1:5 V=1:5:6 B=1:2:3 ?=1:6:4
+barred animals VBD B C D off a
+clue V is beside n
+clue S is beside h
+clue M is in D
+clue B is corner
+clue D is beside i
+extra S is beside a
+extra M is beside u
+extra M is row 4
+solution V=1:2:2 S=1:6:4 M=1:4:3 B=1:1:1 D=1:3:5 ?=1:5:6
 ''',
   '''
 case christmas-easy-080
@@ -9412,35 +9391,43 @@ setting village
 lost stocking
 area A Snowy Lane
 area B Bakery
-area C Square
-area D Market
-kind n block snow pile
+area C Inn
+area D Post Office
+kind l block lantern
 kind o block bread oven
-kind g sit sleigh
-kind y block stall
-kind h block long table
+kind b sit corner sofa
+kind a sit armchair
+kind e block postbox
 grid Village 5 5
-C.. C.. C.. B.. B..
-C.. Cg1 Cg1 B.. Bo.
-A.. An. A.. A.. A..
-D.. D.. D.. D.. Dh2
-D.. D.. Dy. D.. Dh2
-open Village 2 4 S door closed
-open Village 1 4 W window
-open Village 2 5 E window
-person C Comet m
+B.. Bo. B.. D.. D..
+B.. B.. Bo. De. D..
+A.. A.. A.. Al. A..
+C.. C.. C.. C.. Cb1
+C.. C.. Ca. Cb1 Cb1
+open Village 2 2 S door closed
+open Village 2 5 S door closed
+open Village 4 1 N door closed
+open Village 1 1 W window
+open Village 2 3 S window
+open Village 4 2 N window
+open Village 4 5 E window
+open Village 5 3 S window
+open Village 1 4 N window
+open Village 1 5 N window
+person F Frosty m
+person G Ginger m
+person S Santa m
 person P Pebble f
-person D Dasher m
-person T Tinsel m
 silent ? Stocking m
-barred animals CD B off g
-clue C is col 5
-clue P is on g
-clue P is col 2
-clue D is corner
-clue T is in B
-extra T is row 1
-solution C=1:3:5 P=1:2:2 D=1:5:1 T=1:1:4 ?=1:4:3
+barred outdoors F B C D
+clue F is col 5
+clue G is on b
+clue S is corner
+clue P is row 2
+extra G is row 5
+extra S is row 1
+extra P is in B
+solution F=1:3:5 G=1:5:4 S=1:1:1 P=1:2:2 ?=1:4:3
 ''',
   '''
 case christmas-easy-081
@@ -9521,43 +9508,44 @@ case book-christmas-04-33
 setting village
 lost bell
 area A Snowy Lane
-area B Market
-area C Post Office
-area D Ice Rink
+area B Bakery
+area C Ice Rink
+area D Inn
 area E Square
+kind 7 block pine tree
+kind u block till counter
+kind 8 block snow bank
 kind j sit sledge
-kind y block stall
-kind e block postbox
-kind 5 block service desk
-kind 9 block ice sculpture
-kind g sit sleigh
+kind r sit round rug
+kind w sit long bench
 grid Village 6 6
-D.. D.. D.. E.. E.. Eg3
-D.. D92 D92 E.. E.. Eg3
-A.. A.. A.. Aj. A.. A..
-By. B.. B.. C.. C.. C..
-B.. By. B.. C51 C.. C..
-B.. B.. B.. C51 C.. Ce.
-open Village 4 6 N door closed
-open Village 4 5 N window
-open Village 5 4 W window
-open Village 5 6 E window
+C.. Cj. C.. E.. E.. E..
+C.. C.. C.. E.. E.. E..
+C.. C82 C82 Ew3 Ew3 Ew3
+A7. A.. A.. A.. A.. A..
+D.. Dr. D.. B.. Bu1 Bu1
+D.. D.. D.. B.. B.. B..
+open Village 5 3 N door closed
+open Village 5 4 N door
+open Village 5 5 N window
+open Village 6 6 S window
+open Village 5 2 N window
+open Village 6 1 S window
+person P Pebble f
 person T Tinsel m
-person B Blitzen m
 person C Comet m
-person F Frosty m
-person S Santa m
+person D Dasher m
+person V Vixen f
 silent ? Bell m
-barred animals BC C off j g
-barred outdoors F C off g
-clue T is in E
-clue B is beside j
-clue C is row 5
-clue F is row 2
-clue F is beside 9
-clue S is beside 5
-extra T is row 1
-solution T=1:1:6 B=1:3:5 C=1:5:3 F=1:2:1 S=1:4:4 ?=1:6:2
+barred animals CDV B D off j w
+clue P is on w
+clue T is on r
+clue C is col 4
+clue D is beside w
+clue D is col 5
+clue V is in C
+clue V is col 3
+solution P=1:3:6 T=1:5:2 C=1:4:4 D=1:2:5 V=1:1:3 ?=1:6:1
 ''',
   '''
 case christmas-easy-084
@@ -9715,41 +9703,45 @@ setting village
 lost mitten
 area A Snowy Lane
 area B Market
-area C Bakery
-area D Square
-area E Ice Rink
-kind n block snow pile
+area C Post Office
+area D Inn
+area E Square
+kind g sit sleigh
 kind y block stall
-kind o block bread oven
-kind u block till counter
+kind h block long table
+kind e block postbox
+kind t block small table
 kind x block fir tree
-kind 2 sit toboggan
 grid Village 6 6
-E.. E22 E22 D.. D.. D..
-E.. E.. E.. D.. D.. Dx.
-A.. A.. An. An. A.. A..
-B.. By. B.. Cu1 Cu1 C..
-B.. B.. By. C.. Co. C..
-B.. B.. B.. C.. C.. C..
-open Village 4 6 N door closed
-open Village 4 4 N window
-open Village 4 6 E window
+Bh2 Bh2 B.. C.. C.. C..
+By. B.. B.. C.. C.. C..
+B.. B.. B.. C.. Ce. C..
+A.. A.. Ag1 Ag1 A.. A..
+E.. E.. E.. D.. Dt. D..
+E.. Ex. E.. D.. D.. Dt.
+open Village 3 6 S door
+open Village 5 6 N door
+open Village 1 6 N window
+open Village 2 4 W window
+open Village 3 4 S window
+open Village 5 5 N window
 open Village 6 4 S window
-person B Blitzen m
+open Village 6 6 S window
 person S Santa m
+person B Blitzen m
+person C Comet m
+person D Dasher m
 person M Mrs_Claus f
-person N Noel m
-person P Pebble f
 silent ? Mitten m
-barred animals B C off 2
+barred animals BCD C D off g
+clue S is beside e
+clue S is col 6
 clue B is row 5
-clue S is beside o
-clue M is in A
-clue N is beside 2
-clue N is col 2
-clue P is col 4
-extra P is in D
-solution B=1:5:1 S=1:6:5 M=1:3:6 N=1:2:2 P=1:1:4 ?=1:4:3
+clue B is beside x
+clue C is row 2
+clue D is in A
+clue M is beside t
+solution S=1:3:6 B=1:5:2 C=1:2:3 D=1:4:1 M=1:6:5 ?=1:1:4
 ''',
   '''
 case christmas-easy-089
@@ -9796,44 +9788,44 @@ solution J=1:5:2 F=1:4:5 S=1:2:4 M=1:1:1 ?=1:3:3
 case christmas-easy-090
 setting workshop
 lost wreath
-area A Break Room
-area B Paint Room
-area C Wrapping Room
-area D Toy Bench
-kind r sit round rug
-kind j block paint pot
-kind 6 block wrapping table
+area A Loading Bay
+area B Toy Bench
+area C Break Room
+area D Wrapping Room
+kind g sit sleigh
 kind w block workbench
-kind 3 block work table
+kind l block long table
+kind u sit stool
+kind 6 block wrapping table
+kind t block small table
 grid Workshop 5 5
-Dw. D.. D.. A.. A..
-D.. D.. D.. A.. A..
-D.. D32 D32 A.. Ar.
-C61 C61 C.. B.. B..
-C.. C.. C.. B.. Bj.
+A.. B.. B.. D.. D..
+A.. B.. Bw. D.. D..
+A.. B.. B.. D63 D63
+Ag1 Cu. C.. Dt. Du.
+Ag1 Cl2 Cl2 D.. D..
 open Workshop 1 4 W door closed
-open Workshop 4 4 N door
-open Workshop 4 3 E door
+open Workshop 4 3 N door closed
+open Workshop 2 2 W door
+open Workshop 1 2 W window
+open Workshop 3 2 W window
+open Workshop 5 2 W window
 open Workshop 1 5 E window
 open Workshop 2 5 E window
-open Workshop 5 5 S window
-open Workshop 4 1 W window
-open Workshop 5 1 S window
-open Workshop 1 1 N window
-open Workshop 1 3 N window
-person S Santa m
-person M Mrs_Claus f
+open Workshop 3 5 E window
+person J Juniper f
+person D Dasher m
+person T Tinsel m
 person G Ginger m
-person N Noel m
 silent ? Wreath m
-clue S is beside 6
-clue S is row 4
-clue M is on r
-clue G is in C
-clue N is row 2
-clue N is beside w
-extra G is row 5
-solution S=1:4:3 M=1:3:5 G=1:5:2 N=1:2:1 ?=1:1:4
+barred animals D B C D off g u
+clue J is col 5
+clue J is beside 6
+clue D is in A
+clue T is beside l
+clue G is beside w
+clue G is row 1
+solution J=1:2:5 D=1:3:1 T=1:4:2 G=1:1:3 ?=1:5:4
 ''',
   '''
 case christmas-easy-091
@@ -9879,43 +9871,47 @@ case book-christmas-04-35
 setting village
 lost candy_cane
 area A Snowy Lane
-area B Market
-area C Inn
-area D Square
-area E Ice Rink
+area B Square
+area C Post Office
+area D Market
+area E Inn
 kind i block hedge
+kind l block lantern
+kind e block postbox
 kind y block stall
-kind 4 sit wagon
-kind h block long table
-kind g sit sleigh
-kind 9 block ice sculpture
+kind t block small table
 grid Village 6 6
-D.. D.. D.. E95 E95 E..
-D.. Dg4 Dg4 E.. E.. E..
-A.. Ai1 Ai1 A.. A.. A..
-B.. B.. B.. C.. C.. C..
-B.. B.. B42 C.. Ch3 Ch3
-By. B.. B42 C.. C.. C..
-open Village 4 5 N door closed
-open Village 4 6 N window
+Dy. D.. D.. Et. E.. E..
+D.. Dy. D.. E.. E.. Et.
+A.. A.. Ai1 Ai1 A.. A..
+B.. B.. B.. C.. Ce. C..
+Bl. B.. B.. C.. C.. C..
+B.. B.. Bl. C.. C.. C..
+open Village 2 5 S door closed
+open Village 4 6 N door
+open Village 4 4 W window
 open Village 5 4 W window
-open Village 6 4 W window
-person D Dasher m
+open Village 6 4 S window
+open Village 1 5 N window
+open Village 1 6 N window
+open Village 2 6 E window
 person B Blitzen m
-person G Ginger m
+person J Juniper f
+person D Dasher m
+person M Mrs_Claus f
 person N Noel m
-person P Pebble f
 silent ? Candy_cane m
-barred animals DB C off 4 g
-clue D is col 1
-clue D is corner
-clue B is in A
-clue G is col 4
-clue G is beside h
-clue N is on 4
-clue P is beside 9
-extra P is row 2
-solution D=1:1:1 B=1:3:6 G=1:5:4 N=1:6:3 P=1:2:5 ?=1:4:2
+barred animals BD C E
+clue B is col 6
+clue J is in C
+clue J is row 6
+clue D is beside y
+clue D is col 3
+clue M is row 5
+clue N is beside t
+extra M is beside l
+extra N is col 5
+solution B=1:3:6 J=1:6:4 D=1:2:3 M=1:5:2 N=1:1:5 ?=1:4:1
 ''',
   '''
 case christmas-easy-093
@@ -10283,53 +10279,54 @@ solution P=1:4:1 G=1:1:2 M=1:6:3 T=1:5:4 V=1:3:5 ?=1:2:6
 case christmas-easy-102
 setting workshop
 lost star
-area A Mail Room
+area A Loading Bay
 area B Wrapping Room
-area C Toy Bench
-area D Break Room
-area E Paint Room
-kind 2 block postbox
+area C Paint Room
+area D Store Room
+area E Mail Room
+kind 0 sit wagon
 kind 6 block wrapping table
 kind r sit round rug
-kind w block workbench
-kind u sit stool
 kind j block paint pot
+kind h block bookcase
+kind q block crate
+kind 2 block postbox
 grid Workshop 6 6
-Cw. C.. A.. A.. Ej. E..
-C.. C.. A.. A2. Ej. E..
-C.. C.. A.. A.. E.. E..
-B.. B.. B.. Du. D.. D..
-B.. B61 Br. D.. D.. D..
-B.. B61 B.. D.. D.. Du.
-open Workshop 3 3 W door
+A.. B.. B.. B.. Cj. C..
+A.. Br. B.. B.. C.. Cj.
+A.. B.. B62 B62 C.. C..
+A.. D.. Dh3 Dh3 E.. E..
+A01 D.. D.. D.. E.. E..
+A01 D.. Dq. D.. E2. E..
+open Workshop 2 5 W door closed
 open Workshop 4 2 N door closed
-open Workshop 3 5 W door
-open Workshop 6 4 W door
-open Workshop 1 3 N window
-open Workshop 5 1 W window
-open Workshop 6 2 S window
-open Workshop 1 1 N window
+open Workshop 4 6 N door
+open Workshop 1 2 W door
 open Workshop 1 2 N window
-open Workshop 6 4 S window
-open Workshop 6 6 E window
-open Workshop 1 6 N window
+open Workshop 1 3 N window
 open Workshop 1 6 E window
-person S Santa m
-person G Ginger m
-person M Mrs_Claus f
+open Workshop 3 6 E window
+open Workshop 4 2 W window
+open Workshop 6 2 W window
+open Workshop 5 6 E window
+open Workshop 6 5 S window
 person J Juniper f
-person T Tinsel m
+person N Noel m
+person G Ginger m
+person P Pebble f
+person D Dasher m
 silent ? Star m
-clue S is in D
-clue G is beside r
-clue G is row 4
-clue M is row 5
-clue M is beside u
-clue J is beside w
-clue T is row 1
-clue T is beside 2
-extra S is row 6
-solution S=1:6:5 G=1:4:3 M=1:5:6 J=1:2:1 T=1:1:4 ?=1:3:2
+barred animals D B C D E off 0
+clue J is beside r
+clue N is beside q
+clue N is beside h
+clue G is in E
+clue P is row 3
+clue P is beside j
+clue D is in A
+extra J is col 2
+extra G is col 5
+solution J=1:1:2 N=1:5:3 G=1:4:5 P=1:3:6 D=1:2:1 ?=1:6:4
 ''',
   '''
 case christmas-easy-103
@@ -10382,44 +10379,43 @@ setting village
 lost mitten
 area A Snowy Lane
 area B Square
-area C Inn
+area C Ice Rink
 area D Market
-area E Ice Rink
+area E Bakery
 kind 7 block pine tree
-kind l block lantern
-kind h block long table
-kind r sit round rug
+kind g sit sleigh
+kind 9 block ice sculpture
 kind y block stall
-kind 2 sit toboggan
+kind o block bread oven
 grid Village 6 6
-B.. B.. Bl. C.. C.. C..
-B.. B.. B.. Cr. Ch1 Ch1
-B.. Bl. B.. C.. C.. C..
-A7. A.. A.. A.. A.. A7.
-E.. E22 E.. D.. Dy. D..
-E.. E22 E.. D.. D.. D..
-open Village 3 5 S door closed
-open Village 1 4 W window
-open Village 1 5 N window
-open Village 3 6 E window
-person B Blitzen m
-person P Pebble f
+C.. C.. C.. B.. B.. B..
+C.. C.. C92 B.. B.. B..
+C.. C.. C92 Bg1 Bg1 B..
+A7. A.. A.. A.. A.. A..
+D.. D.. Dy. Eo. Eo. E..
+D.. Dy. D.. E.. E.. E..
+open Village 5 6 N door
+open Village 5 4 N window
+open Village 6 4 S window
+open Village 6 4 W window
+person V Vixen f
+person F Frosty m
+person T Tinsel m
 person J Juniper f
 person C Comet m
-person T Tinsel m
 silent ? Mitten m
-barred animals BC C off 2
-clue B is beside l
-clue P is row 5
-clue P is on 2
-clue J is in A
-clue C is in D
-clue T is beside r
-clue T is row 3
-extra B is row 2
-extra J is beside 7
-extra C is col 6
-solution B=1:2:3 P=1:5:2 J=1:4:5 C=1:6:6 T=1:3:4 ?=1:1:1
+barred animals VC E off g
+barred outdoors F E off g
+clue V is col 6
+clue F is in C
+clue F is col 2
+clue T is col 4
+clue T is on g
+clue J is row 5
+clue C is beside g
+extra J is in D
+extra C is row 2
+solution V=1:4:6 F=1:1:2 T=1:3:4 J=1:5:1 C=1:2:5 ?=1:6:3
 ''',
   '''
 case book-christmas-05-43
@@ -10835,53 +10831,51 @@ solution F=1:5:5 G=1:2:4 T=1:1:1 D=1:6:6 S=1:4:3 ?=1:3:2
 case christmas-easy-114
 setting workshop
 lost candy_cane
-area A Loading Bay
-area B Toy Bench
-area C Paint Room
-area D Break Room
-area E Wrapping Room
-kind 0 sit wagon
-kind w block workbench
-kind b sit long bench
-kind j block paint pot
-kind l block long table
-kind u sit stool
+area A Break Room
+area B Wrapping Room
+area C Store Room
+area D Mail Room
+area E Paint Room
+kind i sit corner sofa
+kind r sit round rug
 kind 6 block wrapping table
+kind s block shelf
+kind 2 block postbox
+kind j block paint pot
 grid Workshop 6 6
-B.. B.. B.. E.. E.. A..
-B.. B.. Bb2 E64 E64 A..
-B.. B.. Bb2 E.. E.. A..
-Bw. B.. Bb2 Du. Dl3 A01
-C.. C.. C.. D.. Dl3 A01
-C.. Cj. Cj. D.. D.. A..
-open Workshop 1 4 W door closed
-open Workshop 5 2 N door closed
-open Workshop 5 4 W door closed
-open Workshop 3 5 E door
+B.. B62 C.. Cs. E.. E..
+B.. B62 C.. Cs. E.. E..
+B.. B.. C.. C.. E.. Ej.
+A.. Ar. Ai1 D.. D2. D..
+A.. Ai1 Ai1 D.. D.. D..
+A.. A.. A.. D.. D.. D..
+open Workshop 3 3 W door
+open Workshop 4 1 N door closed
+open Workshop 3 5 W door closed
+open Workshop 4 4 N door
+open Workshop 5 1 W window
+open Workshop 6 2 S window
 open Workshop 1 1 W window
-open Workshop 4 1 W window
-open Workshop 6 1 S window
-open Workshop 6 3 S window
-open Workshop 6 4 S window
-open Workshop 6 5 S window
+open Workshop 2 1 W window
 open Workshop 1 4 N window
-open Workshop 2 5 E window
-person G Ginger m
+open Workshop 4 6 E window
+open Workshop 5 6 E window
+open Workshop 1 6 N window
+open Workshop 2 6 E window
 person T Tinsel m
 person P Pebble f
-person N Noel m
 person M Mrs_Claus f
+person J Juniper f
+person S Santa m
 silent ? Candy_cane m
-clue G is corner
-clue T is beside 6
-clue P is beside u
-clue N is on b
-clue N is row 2
-clue M is in C
-extra G is col 6
-extra T is col 5
-extra M is beside j
-solution G=1:1:6 T=1:3:5 P=1:5:4 N=1:2:3 M=1:6:1 ?=1:4:2
+clue T is on r
+clue P is beside s
+clue M is beside 2
+clue J is in E
+clue S is row 2
+clue S is in C
+extra J is col 6
+solution T=1:4:2 P=1:3:4 M=1:5:5 J=1:1:6 S=1:2:3 ?=1:6:1
 ''',
   '''
 case christmas-easy-115
@@ -10938,46 +10932,42 @@ case christmas-easy-116
 setting village
 lost stocking
 area A Snowy Lane
-area B Market
-area C Inn
-area D Bakery
-area E Square
-kind 7 block pine tree
-kind y block stall
-kind h block long table
+area B Square
+area C Bakery
+area D Ice Rink
+area E Market
+kind l block lantern
+kind i block hedge
+kind x block fir tree
 kind o block bread oven
-kind g sit sleigh
+kind 2 sit toboggan
+kind y block stall
 grid Village 6 6
-Eg3 Eg3 E.. D.. D.. D..
-E.. E.. E.. D.. D.. Do.
-A7. A.. A.. A.. A.. A7.
-Bh1 Bh1 B.. C.. C.. C..
-B.. B.. By. C.. C.. Ch2
-B.. B.. B.. C.. C.. Ch2
-open Village 2 4 S door
-open Village 4 5 N door closed
-open Village 4 4 W window
-open Village 5 4 W window
-open Village 6 6 E window
-open Village 1 4 N window
-open Village 1 4 W window
-open Village 2 6 E window
-person C Comet m
-person D Dasher m
-person G Ginger m
+B.. B.. B.. C.. Co. Co.
+B.. Bx. B.. C.. C.. C..
+Bi1 Bi1 B.. C.. C.. C..
+Al. A.. A.. A.. A.. A..
+D.. D.. D.. Ey. E.. E..
+D.. D22 D22 Ey. E.. E..
+open Village 3 5 S door
+open Village 1 6 N window
+open Village 1 6 E window
+open Village 2 4 W window
+person S Santa m
+person J Juniper f
 person B Blitzen m
-person T Tinsel m
+person V Vixen f
+person N Noel m
 silent ? Stocking m
-barred animals CDB C D off g
-clue C is col 2
-clue C is beside h
-clue D is beside 7
-clue G is in C
-clue B is row 1
-clue T is in D
-extra G is row 4
-extra T is row 2
-solution C=1:5:2 D=1:3:5 G=1:4:6 B=1:1:3 T=1:2:4 ?=1:6:1
+barred animals BV C off 2
+clue S is beside y
+clue J is on 2
+clue B is beside l
+clue V is beside x
+clue N is col 6
+extra V is row 2
+extra N is in C
+solution S=1:5:5 J=1:6:3 B=1:4:2 V=1:2:1 N=1:3:6 ?=1:1:4
 ''',
   '''
 case christmas-easy-117
@@ -11505,46 +11495,53 @@ case christmas-easy-128
 setting village
 lost toy_drum
 area A Snowy Lane
-area B Market
-area C Post Office
-area D Square
+area B Post Office
+area C Ice Rink
+area D Inn
 area E Bakery
-kind 4 sit wagon
-kind y block stall
+kind 7 block pine tree
 kind e block postbox
-kind 5 block service desk
-kind x block fir tree
-kind z block pastry case
+kind 3 sit mail sacks
+kind 9 block ice sculpture
+kind b sit corner sofa
+kind r sit round rug
+kind u block till counter
 grid Village 6 6
-B.. B.. B.. C52 C52 C..
-B.. By. B.. Ce. C.. C..
-B.. B.. By. C.. C.. C..
-A.. A41 A41 A.. A.. A..
-D.. D.. D.. E.. Ez3 E..
-D.. D.. Dx. E.. Ez3 E..
-open Village 3 4 S door closed
-open Village 5 4 N door closed
+B.. Be. B.. Db3 Db3 D..
+B.. B.. B31 D.. Db3 D..
+B.. B.. B31 D.. Dr. D..
+A7. A.. A.. A7. A.. A..
+C92 C.. C.. Eu4 Eu4 E..
+C92 C.. C.. E.. E.. E..
+open Village 3 2 S door closed
+open Village 3 6 S door
+open Village 5 6 N door closed
+open Village 1 1 W window
+open Village 2 1 W window
+open Village 3 1 S window
 open Village 1 4 N window
 open Village 1 6 E window
-open Village 3 6 E window
-open Village 5 6 N window
-open Village 6 4 S window
-open Village 6 5 S window
-person J Juniper f
-person G Ginger m
-person D Dasher m
+open Village 3 5 S window
+open Village 5 4 W window
+open Village 5 6 E window
+open Village 6 6 E window
 person N Noel m
-person S Santa m
+person D Dasher m
+person M Mrs_Claus f
+person P Pebble f
+person C Comet m
 silent ? Toy_drum m
-barred animals D C E off 4
-clue J is beside 5
-clue G is beside 4
-clue D is corner
-clue N is in D
-clue S is beside x
-clue S is row 6
-extra N is row 5
-solution J=1:2:5 G=1:4:4 D=1:1:1 N=1:5:3 S=1:6:2 ?=1:3:6
+barred animals DC B D E off 3 b
+clue N is beside u
+clue N is col 4
+clue D is col 2
+clue M is beside b
+clue P is col 1
+clue P is beside e
+clue C is col 5
+extra D is in C
+extra M is col 6
+solution N=1:6:4 D=1:5:2 M=1:2:6 P=1:1:1 C=1:4:5 ?=1:3:3
 ''',
   '''
 case christmas-easy-129
@@ -11967,52 +11964,53 @@ solution C=1:1:2 N=1:2:3 M=1:6:1 J=1:3:6 S=1:4:5 ?=1:5:4
 case christmas-easy-138
 setting workshop
 lost present
-area A Toy Bench
-area B Break Room
-area C Paint Room
+area A Wrapping Room
+area B Toy Bench
+area C Break Room
 area D Mail Room
-area E Store Room
+area E Paint Room
+kind 6 block wrapping table
 kind w block workbench
-kind l block long table
-kind u sit stool
-kind j block paint pot
+kind x block fir tree
 kind 2 block postbox
 kind 1 block service desk
-kind s block shelf
+kind j block paint pot
 grid Workshop 6 6
-A.. A.. C.. C.. Es. E..
-A.. A.. C.. Cj. E.. Es.
-Aw. A.. C.. C.. E.. E..
-B.. B.. B.. D.. D.. D12
-B.. Bu. B.. D.. D.. D12
-Bl1 Bl1 B.. D2. D.. D..
-open Workshop 1 3 W door
+B.. Bw. C.. C.. E.. Ej.
+B.. B.. C.. C.. E.. Ej.
+B.. B.. Cx. C.. E.. E..
+A.. A.. A.. D.. D12 D2.
+A.. A.. A.. D.. D12 D..
+A.. A61 A61 D.. D.. D..
+open Workshop 2 3 W door
 open Workshop 4 2 N door closed
-open Workshop 3 5 W door
+open Workshop 1 5 W door closed
 open Workshop 4 4 N door
-open Workshop 1 1 N window
-open Workshop 1 1 W window
 open Workshop 5 1 W window
-open Workshop 6 2 S window
+open Workshop 6 1 S window
+open Workshop 1 2 N window
+open Workshop 2 1 W window
 open Workshop 1 3 N window
-open Workshop 6 4 S window
-open Workshop 6 6 S window
+open Workshop 4 6 E window
+open Workshop 6 6 E window
 open Workshop 1 6 N window
-open Workshop 3 6 E window
-person P Pebble f
-person S Santa m
-person N Noel m
-person G Ginger m
+open Workshop 1 6 E window
+person M Mrs_Claus f
 person J Juniper f
+person G Ginger m
+person P Pebble f
+person N Noel m
 silent ? Present m
-clue P is row 6
-clue S is beside w
-clue N is in E
-clue G is beside 2
-clue J is beside s
-clue J is row 2
-extra N is col 6
-solution P=1:6:3 S=1:3:2 N=1:1:6 G=1:5:4 J=1:2:5 ?=1:4:1
+clue M is row 5
+clue J is in C
+clue G is row 4
+clue P is beside x
+clue N is beside w
+clue N is row 2
+extra M is beside 1
+extra J is col 3
+extra G is in A
+solution M=1:5:6 J=1:1:3 G=1:4:1 P=1:3:4 N=1:2:2 ?=1:6:5
 ''',
   '''
 case book-christmas-07-61
@@ -12060,47 +12058,43 @@ case christmas-easy-140
 setting village
 lost bell
 area A Snowy Lane
-area B Post Office
-area C Square
-area D Bakery
+area B Ice Rink
+area C Post Office
+area D Square
 area E Market
-kind i block hedge
-kind e block postbox
-kind 3 sit mail sacks
 kind j sit sledge
-kind g sit sleigh
-kind o block bread oven
+kind 8 block snow bank
+kind e block postbox
+kind i block hedge
+kind m sit garden bench
 kind y block stall
 grid Village 6 6
-C.. C.. C.. B.. B32 Be.
-C.. Cg3 Cg3 B.. B32 B..
-C.. C.. Cj. B.. B.. B..
-A.. Ai1 Ai1 A.. A.. A..
-E.. Ey. E.. Do. D.. D..
-E.. E.. Ey. Do. D.. D..
-open Village 3 5 S door closed
-open Village 5 5 N door closed
+Ey. E.. E.. C.. C.. C..
+E.. Ey. E.. Ce. C.. C..
+A.. A.. Aj. A.. A.. Aj.
+B.. B.. B.. D.. D.. Dm.
+B.. B.. B81 D.. D.. D..
+Bj. B.. B81 D.. Di2 Di2
+open Village 2 5 S door
+open Village 1 4 N window
 open Village 1 6 N window
-open Village 2 6 E window
-open Village 3 6 E window
-open Village 5 4 N window
-open Village 5 6 E window
-open Village 6 4 S window
-person S Santa m
-person D Dasher m
-person V Vixen f
+open Village 2 6 S window
 person C Comet m
+person N Noel m
+person J Juniper f
 person B Blitzen m
+person M Mrs_Claus f
 silent ? Bell m
-barred animals DVCB B D off 3 j g
-clue S is beside e
-clue D is in E
-clue V is corner
-clue C is beside y
-clue C is col 2
-clue B is beside i
-extra D is row 5
-solution S=1:2:6 D=1:5:3 V=1:1:1 C=1:6:2 B=1:4:4 ?=1:3:5
+barred animals CB C off j m
+clue C is beside j
+clue C is col 4
+clue N is beside 8
+clue N is col 3
+clue J is col 5
+clue B is col 1
+clue M is beside m
+extra J is in C
+solution C=1:3:4 N=1:4:3 J=1:1:5 B=1:2:1 M=1:5:6 ?=1:6:2
 ''',
   '''
 case christmas-easy-141
@@ -12525,55 +12519,52 @@ solution N=1:1:2 P=1:2:5 V=1:6:1 G=1:4:6 S=1:5:4 ?=1:3:3
 case christmas-easy-150
 setting workshop
 lost mitten
-area A Paint Room
-area B Wrapping Room
-area C Mail Room
-area D Break Room
-area E Store Room
-kind j block paint pot
-kind 3 block work table
-kind 6 block wrapping table
-kind 2 block postbox
-kind i sit corner sofa
+area A Break Room
+area B Mail Room
+area C Paint Room
+area D Toy Bench
+area E Wrapping Room
 kind r sit round rug
-kind h block bookcase
+kind 2 block postbox
+kind j block paint pot
+kind w block workbench
+kind 6 block wrapping table
 grid Workshop 6 6
-B.. B.. C.. C.. E.. E..
-B.. B62 C.. C.. E.. E..
-B.. B62 C.. C2. Eh4 Eh4
-A.. A.. A.. D.. Dr. D..
-A.. Aj. A31 D.. Di3 Di3
-A.. A.. A31 D.. Di3 D..
-open Workshop 1 3 W door
+D.. D.. A.. A.. C.. C..
+Dw. D.. Ar. Ar. Cj. C..
+D.. D.. A.. A.. C.. C..
+E.. E.. E.. B2. B.. B..
+E.. E.. E61 B.. B.. B..
+E.. E.. E61 B.. B.. B..
+open Workshop 3 3 W door
 open Workshop 4 1 N door
 open Workshop 1 5 W door closed
-open Workshop 4 4 W door
-open Workshop 4 1 W window
-open Workshop 6 3 S window
-open Workshop 1 1 W window
-open Workshop 2 1 W window
-open Workshop 1 3 N window
+open Workshop 4 6 N door
+open Workshop 1 4 N window
 open Workshop 5 6 E window
 open Workshop 6 5 S window
-open Workshop 1 5 N window
-open Workshop 2 6 E window
-person M Mrs_Claus f
-person P Pebble f
-person G Ginger m
+open Workshop 1 6 E window
+open Workshop 3 6 E window
+open Workshop 1 2 N window
+open Workshop 3 1 W window
+open Workshop 4 1 W window
+open Workshop 5 1 W window
 person S Santa m
+person N Noel m
 person T Tinsel m
+person P Pebble f
+person M Mrs_Claus f
 silent ? Mitten m
-clue M is beside r
-clue P is beside 3
-clue P is row 4
-clue G is row 1
-clue G is in C
-clue S is in E
-clue T is in B
-extra S is col 6
-extra T is beside 6
-extra T is col 1
-solution M=1:5:5 P=1:4:3 G=1:1:4 S=1:2:6 T=1:3:1 ?=1:6:2
+clue S is row 2
+clue S is beside w
+clue N is in D
+clue T is beside 6
+clue P is corner
+clue M is in A
+clue M is row 3
+extra N is col 1
+extra P is col 6
+solution S=1:2:2 N=1:1:1 T=1:4:3 P=1:6:6 M=1:3:4 ?=1:5:5
 ''',
   '''
 case christmas-easy-151
@@ -13084,53 +13075,54 @@ solution T=1:5:3 G=1:3:6 P=1:2:5 J=1:4:2 F=1:6:4 ?=1:1:1
 case christmas-easy-162
 setting workshop
 lost wreath
-area A Mail Room
+area A Store Room
 area B Wrapping Room
 area C Break Room
-area D Toy Bench
-area E Paint Room
-kind 2 block postbox
+area D Paint Room
+area E Toy Bench
+kind s block shelf
 kind 6 block wrapping table
-kind e sit two-seat sofa
-kind r sit round rug
-kind w block workbench
+kind t block small table
+kind u sit stool
+kind l block long table
 kind j block paint pot
+kind w block workbench
 grid Workshop 6 6
-D.. D.. A.. A.. E.. E..
-Dw. D.. A.. A2. Ej. E..
-D.. D.. A.. A.. E.. Ej.
-B.. B.. B61 C.. C.. C..
-B.. B.. B61 C.. Cr. Ce2
-B.. B.. B.. C.. C.. Ce2
+E.. E.. A.. A.. D.. D..
+E.. E.. As. A.. Dj. Dj.
+Ew. E.. A.. As. D.. D..
+B61 B.. Bt. C.. C.. C..
+B61 B.. Bu. C.. C.. C..
+B.. B.. B.. Cl2 Cl2 Cu.
 open Workshop 3 3 W door
-open Workshop 4 1 N door
+open Workshop 4 2 N door
 open Workshop 1 5 W door
-open Workshop 4 4 N door
+open Workshop 4 5 N door closed
 open Workshop 1 3 N window
-open Workshop 4 1 W window
-open Workshop 6 2 S window
+open Workshop 6 1 S window
+open Workshop 6 1 W window
 open Workshop 6 4 S window
-open Workshop 6 6 E window
-open Workshop 1 2 N window
-open Workshop 2 1 W window
+open Workshop 6 5 S window
 open Workshop 1 5 N window
 open Workshop 1 6 N window
-person G Ginger m
-person T Tinsel m
+open Workshop 1 1 N window
+open Workshop 1 2 N window
 person S Santa m
+person T Tinsel m
+person P Pebble f
 person M Mrs_Claus f
-person N Noel m
+person J Juniper f
 silent ? Wreath m
-clue G is in A
-clue G is row 1
-clue T is beside 6
-clue T is row 6
-clue S is in E
-clue M is on r
-clue N is beside w
-extra S is beside j
-extra N is col 1
-solution G=1:1:4 T=1:6:3 S=1:2:6 M=1:5:5 N=1:3:1 ?=1:4:2
+clue S is in C
+clue S is col 5
+clue T is col 4
+clue P is beside j
+clue M is beside w
+clue J is beside 6
+clue J is beside t
+extra T is in A
+extra P is row 3
+solution S=1:5:5 T=1:1:4 P=1:3:6 M=1:2:1 J=1:4:2 ?=1:6:3
 ''',
   '''
 case christmas-easy-163
@@ -13654,54 +13646,52 @@ solution G=1:2:3 D=1:4:1 V=1:6:2 F=1:3:6 M=1:5:5 ?=1:1:4
 case christmas-easy-174
 setting workshop
 lost present
-area A Store Room
-area B Paint Room
+area A Paint Room
+area B Store Room
 area C Break Room
-area D Toy Bench
+area D Mail Room
 area E Wrapping Room
-kind m block wardrobe
 kind j block paint pot
+kind 3 block work table
+kind q block crate
 kind x block fir tree
-kind w block workbench
+kind 2 block postbox
 kind 6 block wrapping table
-kind t block small table
-kind u sit stool
 grid Workshop 6 6
-D.. D.. Am1 A.. C.. C..
-D.. D.. Am1 A.. C.. C..
-D.. Dw. A.. A.. C.. Cx.
-E.. E.. E.. Bj. B.. B..
-E.. E.. E62 B.. B.. Bj.
-Eu. Et. E62 B.. B.. B..
-open Workshop 4 1 N door closed
-open Workshop 3 3 S door
-open Workshop 1 5 W door
-open Workshop 4 5 N door
+E.. E.. B.. Bq. D.. D..
+E.. E.. B.. B.. D.. D..
+E62 E62 B.. Bq. D2. D..
+A.. Aj. A.. C.. C.. C..
+A31 A.. A.. C.. C.. C..
+A31 A.. A.. C.. Cx. C..
+open Workshop 2 3 W door
+open Workshop 2 5 W door closed
+open Workshop 4 3 N door
+open Workshop 4 6 N door
+open Workshop 5 1 W window
+open Workshop 6 1 W window
 open Workshop 1 3 N window
 open Workshop 6 4 S window
-open Workshop 6 5 S window
-open Workshop 1 6 N window
+open Workshop 6 6 E window
+open Workshop 1 5 N window
 open Workshop 3 6 E window
 open Workshop 1 1 W window
-open Workshop 1 2 N window
-open Workshop 5 1 W window
-open Workshop 6 3 S window
-person M Mrs_Claus f
+open Workshop 2 1 W window
 person P Pebble f
-person T Tinsel m
+person N Noel m
+person J Juniper f
 person S Santa m
-person G Ginger m
+person M Mrs_Claus f
 silent ? Present m
-clue M is beside 6
-clue P is in D
-clue P is row 2
-clue T is in A
-clue S is beside j
-clue S is col 5
-clue G is beside m
-clue G is row 3
-extra T is col 4
-solution M=1:5:2 P=1:2:1 T=1:1:4 S=1:4:5 G=1:3:3 ?=1:6:6
+clue P is in E
+clue N is beside x
+clue J is row 2
+clue J is beside q
+clue S is beside 3
+clue S is row 6
+clue M is beside 2
+extra P is col 1
+solution P=1:1:1 N=1:5:5 J=1:2:4 S=1:6:2 M=1:3:6 ?=1:4:3
 ''',
   '''
 case christmas-easy-175
@@ -13755,48 +13745,45 @@ case christmas-easy-176
 setting village
 lost bell
 area A Snowy Lane
-area B Post Office
-area C Market
-area D Inn
-area E Square
-kind l block lantern
+area B Square
+area C Post Office
+area D Ice Rink
+area E Inn
+kind i block hedge
+kind w sit long bench
 kind e block postbox
-kind 3 sit mail sacks
-kind y block stall
-kind 4 sit wagon
-kind 1 block piano
-kind g sit sleigh
+kind 2 sit toboggan
+kind j sit sledge
+kind t block small table
 grid Village 6 6
-Eg4 E.. E.. D.. D.. D13
-Eg4 E.. E.. D.. D.. D13
-A.. A.. A.. A.. A.. Al.
-C.. C.. C42 B.. B.. B..
-C.. C.. C42 B31 B.. Be.
-C.. C.. Cy. B31 B.. B..
-open Village 2 5 S door
-open Village 4 5 N door
-open Village 4 4 W window
-open Village 4 6 N window
+D23 D.. D.. Bw2 B.. B..
+D23 D.. D.. Bw2 B.. B..
+D.. Dj. D.. Bw2 B.. B..
+Ai1 Ai1 A.. A.. A.. A..
+E.. E.. E.. C.. C.. C..
+Et. Et. E.. C.. C.. Ce.
+open Village 5 3 N door
+open Village 5 5 N door closed
+open Village 5 6 E window
 open Village 6 6 E window
-open Village 1 5 N window
-open Village 2 4 S window
-open Village 2 4 W window
-person V Vixen f
-person S Santa m
-person F Frosty m
+open Village 5 1 W window
+open Village 5 2 N window
 person J Juniper f
-person B Blitzen m
+person T Tinsel m
+person S Santa m
+person D Dasher m
+person V Vixen f
 silent ? Bell m
-barred animals VB B D off 3 4 g
-barred outdoors F B D off 4 g
-clue V is beside g
-clue S is row 1
-clue S is beside 1
-clue F is corner
+barred animals DV C E off w 2 j
 clue J is beside e
-clue B is col 4
-extra J is col 6
-solution V=1:2:2 S=1:1:5 F=1:6:1 J=1:4:6 B=1:3:4 ?=1:5:3
+clue T is in D
+clue T is row 2
+clue S is beside t
+clue S is col 2
+clue D is beside i
+clue V is row 3
+extra V is in B
+solution J=1:6:5 T=1:2:1 S=1:5:2 D=1:4:3 V=1:3:6 ?=1:1:4
 ''',
   '''
 case book-christmas-10-91
@@ -14341,47 +14328,47 @@ case christmas-easy-188
 setting village
 lost snow_globe
 area A Snowy Lane
-area B Post Office
-area C Square
-area D Inn
-area E Ice Rink
-kind n block snow pile
-kind e block postbox
+area B Inn
+area C Bakery
+area D Market
+area E Square
 kind g sit sleigh
-kind l block lantern
-kind r sit round rug
-kind 9 block ice sculpture
+kind 1 block piano
+kind a sit armchair
+kind u block till counter
+kind y block stall
 grid Village 6 6
-C.. C.. Cg1 D.. D.. D..
-C.. C.. Cg1 D.. Dr. D..
-Cl. C.. C.. D.. D.. Dr.
-A.. A.. A.. A.. An. A..
-E.. E.. E.. B.. B.. Be.
-E92 E92 E.. B.. B.. B..
-open Village 3 4 S door closed
-open Village 5 4 N door closed
-open Village 5 4 W window
-open Village 5 5 N window
-open Village 6 4 S window
+D.. D.. D.. B.. B.. B12
+D.. D.. D.. B.. B.. B12
+Dy. Dy. D.. Ba. B.. B..
+A.. A.. A.. Ag1 Ag1 A..
+E.. Eg4 Eg4 Cu3 Cu3 C..
+E.. E.. E.. C.. C.. C..
+open Village 3 6 S door
+open Village 5 6 N door
 open Village 1 6 N window
-open Village 1 6 E window
-open Village 2 6 E window
+open Village 2 4 W window
+open Village 3 4 W window
+open Village 5 5 N window
+open Village 6 4 W window
+open Village 6 6 S window
+person J Juniper f
 person N Noel m
-person V Vixen f
+person G Ginger m
 person B Blitzen m
-person D Dasher m
 person C Comet m
 silent ? Snow_globe m
-barred animals VBDC B D off g
-clue N is beside r
-clue N is row 3
-clue V is in E
-clue B is beside l
-clue D is col 6
-clue C is row 6
-extra V is row 5
-extra V is beside 9
-solution N=1:3:5 V=1:5:2 B=1:2:1 D=1:4:6 C=1:6:3 ?=1:1:4
+barred animals BC B C off g a
+clue J is beside 1
+clue J is row 3
+clue N is on g
+clue G is beside u
+clue G is col 4
+clue B is beside g
+clue C is corner
+extra N is in E
+extra B is in A
+solution J=1:3:6 N=1:5:2 G=1:6:4 B=1:4:3 C=1:1:1 ?=1:2:5
 ''',
   '''
 case christmas-easy-189
@@ -14916,48 +14903,49 @@ case christmas-easy-200
 setting village
 lost toy_train
 area A Snowy Lane
-area B Market
-area C Post Office
-area D Bakery
-area E Inn
+area B Post Office
+area C Inn
+area D Square
+area E Bakery
 kind l block lantern
-kind y block stall
-kind h block long table
 kind e block postbox
+kind k block bar counter
+kind a sit armchair
+kind w sit long bench
 kind z block pastry case
-kind r sit round rug
 grid Village 6 6
-B.. B.. B.. D.. D.. D..
-B.. B.. Bh1 D.. D.. D..
-By. B.. Bh1 Dz2 Dz2 D..
-Al. A.. Al. A.. A.. A..
-C.. C.. C.. E.. E.. Er.
-C.. C.. Ce. E.. Er. E..
-open Village 3 6 S door
-open Village 5 2 N door closed
-open Village 5 4 N door closed
-open Village 5 1 W window
-open Village 6 1 W window
+Be. B.. B.. E.. Ez3 E..
+B.. B.. B.. E.. Ez3 E..
+A.. A.. Al. A.. A.. A..
+D.. D.. D.. C.. Ck1 Ck1
+D.. D.. D.. C.. C.. C..
+Dw2 Dw2 Dw2 C.. C.. Ca.
+open Village 2 1 S door closed
+open Village 2 4 S door closed
+open Village 4 4 N door
+open Village 1 1 N window
+open Village 2 1 W window
+open Village 4 5 N window
+open Village 4 6 E window
+open Village 6 4 S window
 open Village 1 5 N window
-open Village 2 4 W window
-open Village 3 4 S window
-open Village 5 6 E window
-open Village 6 6 S window
-person G Ginger m
-person B Blitzen m
-person V Vixen f
-person F Frosty m
-person M Mrs_Claus f
+open Village 1 6 E window
+person S Santa m
+person D Dasher m
+person J Juniper f
+person N Noel m
+person C Comet m
 silent ? Toy_train m
-barred animals BV C D E
-barred outdoors F C D E
-clue G is corner
-clue B is beside l
-clue V is beside h
-clue F is row 3
-clue M is beside y
-extra G is col 6
-solution G=1:6:6 B=1:4:4 V=1:1:3 F=1:3:2 M=1:2:1 ?=1:5:5
+barred animals DC B C E off a w
+clue S is in B
+clue D is col 3
+clue J is row 1
+clue J is beside e
+clue N is col 5
+clue N is beside k
+clue C is beside l
+extra S is row 2
+solution S=1:2:1 D=1:4:3 J=1:1:2 N=1:5:5 C=1:3:4 ?=1:6:6
 ''',
   '''
 case christmas-normal-001
@@ -15430,55 +15418,55 @@ solution G=1:4:3 P=1:6:2 N=1:5:6 M=1:1:4 C=1:3:1 ?=1:2:5
 case christmas-normal-010
 setting workshop
 lost toy_drum
-area A Wrapping Room
-area B Toy Bench
-area C Mail Room
-area D Break Room
-area E Paint Room
+area A Loading Bay
+area B Store Room
+area C Paint Room
+area D Wrapping Room
+area E Toy Bench
+kind q block crate
+kind k block sack
+kind j block paint pot
 kind 6 block wrapping table
 kind w block workbench
-kind 2 block postbox
-kind z block pool table
-kind j block paint pot
+kind 3 block work table
 grid Workshop 6 6
-B.. Bw. C.. C.. E.. Ej.
-B.. B.. C.. C2. Ej. E..
-B.. B.. C.. C.. E.. E..
-A.. A.. A.. D.. D.. D..
-A.. A.. A61 D.. Dz2 Dz2
-A.. A.. A61 D.. D.. D..
-open Workshop 2 3 W door
-open Workshop 4 2 N door
+E.. E32 E32 Ew. B.. B..
+E.. E.. E.. E.. B.. Bk.
+E.. E.. E.. E.. B.. Bk.
+D.. D.. D.. C.. C.. C..
+D.. D61 D61 C.. C.. Cj.
+A.. Aq. A.. Aq. A.. A..
 open Workshop 3 5 W door
+open Workshop 4 1 N door
 open Workshop 4 4 N door closed
-open Workshop 6 1 S window
-open Workshop 6 2 S window
-open Workshop 1 1 N window
-open Workshop 1 2 N window
-open Workshop 1 4 N window
-open Workshop 5 6 E window
-open Workshop 6 4 S window
+open Workshop 5 1 S door
 open Workshop 1 6 N window
-open Workshop 1 6 E window
-person T Tinsel m
-person G Ginger m
+open Workshop 2 6 E window
+open Workshop 4 6 E window
+open Workshop 5 6 S window
+open Workshop 4 1 W window
+open Workshop 5 1 W window
+open Workshop 1 1 W window
+open Workshop 1 3 N window
 person S Santa m
-person P Pebble f
+person C Comet m
 person J Juniper f
+person T Tinsel m
+person M Mrs_Claus f
 silent ? Toy_drum m
-clue T is in D
-clue G offset T * -2
-clue G only beside w
-clue S is not beside j
-clue P is line row j
-clue J with S
-clue J is line row z
-extra T is col 4
-extra T is line row 6
-extra S is areacorner
-extra S is in A
-extra P is in E
-solution T=1:6:4 G=1:2:2 S=1:4:3 P=1:1:5 J=1:5:1 ?=1:3:6
+barred animals C B C D E
+clue S offset M * -1
+clue C is line col 6
+clue J is line row 6
+clue J is beside j
+clue T offset S -1 *
+clue M with S
+extra S is row 2
+extra T is col 6
+extra T is corner
+extra M is in E
+extra M is line col q
+solution S=1:2:1 C=1:6:3 J=1:5:5 T=1:1:6 M=1:3:2 ?=1:4:4
 ''',
   '''
 case christmas-normal-011
@@ -15534,55 +15522,55 @@ solution C=1:1:4 J=1:2:6 F=1:6:2 V=1:3:3 T=1:4:5 ?=1:5:1
 case book-christmas-02-19
 setting workshop
 lost toy_train
-area A Break Room
+area A Loading Bay
 area B Mail Room
-area C Toy Bench
-area D Store Room
+area C Store Room
+area D Wrapping Room
 area E Paint Room
-kind z block pool table
-kind f block fireplace
+kind g sit sleigh
 kind 2 block postbox
-kind w block workbench
 kind m block wardrobe
+kind q block crate
+kind 6 block wrapping table
 kind j block paint pot
 grid Workshop 6 6
-C.. C.. B.. B2. E.. E..
-C.. C.. B.. B.. Ej. E..
-Cw. C.. B.. B.. E.. E..
-A.. A.. A.. Dm2 D.. D..
-A.. A.. A.. Dm2 D.. D..
-Az1 Az1 Af. D.. D.. D..
-open Workshop 3 3 W door
-open Workshop 4 2 N door
-open Workshop 3 5 W door
-open Workshop 4 5 N door closed
-open Workshop 5 1 W window
+A.. A.. A.. A.. Ag1 Ag1
+D.. D63 D.. C.. C.. Cq.
+D.. D63 D.. C.. C.. C..
+D.. D.. D.. Cm2 Cm2 C..
+B.. B.. B.. E.. E.. E..
+B.. B2. B.. Ej. Ej. E..
+open Workshop 2 4 W door
+open Workshop 5 2 N door
+open Workshop 5 6 N door
+open Workshop 2 3 N door closed
 open Workshop 6 1 W window
-open Workshop 1 3 N window
-open Workshop 1 2 N window
+open Workshop 6 3 S window
+open Workshop 2 5 N window
+open Workshop 2 6 E window
+open Workshop 2 1 W window
 open Workshop 3 1 W window
 open Workshop 5 6 E window
-open Workshop 6 6 E window
-open Workshop 1 6 N window
-open Workshop 3 6 E window
-person N Noel m
-person T Tinsel m
-person M Mrs_Claus f
+open Workshop 6 4 S window
 person S Santa m
-person P Pebble f
+person G Ginger m
+person J Juniper f
+person T Tinsel m
+person B Blitzen m
 silent ? Toy_train m
-clue N dir P 0 1
-clue T dir N 1 1
-clue M is beside z
-clue M is not border
-clue S is front window
-clue S is row 3
-clue P is beside 2
-extra N is in B
-extra N is row 2
-extra T is line col j
-extra T is in D
-solution N=1:2:4 T=1:6:5 M=1:5:2 S=1:3:6 P=1:1:3 ?=1:4:1
+barred animals B B C D E off g
+clue S with J
+clue G dir T 0 1
+clue G offset S -3 *
+clue J is line col g
+clue T is front door
+clue T is line row 6
+clue B is col 1
+extra S is line row j
+extra S is corner
+extra G is col 4
+extra J is beside j
+solution S=1:6:6 G=1:3:4 J=1:5:5 T=1:2:3 B=1:1:1 ?=1:4:2
 ''',
   '''
 case christmas-normal-013
@@ -15728,56 +15716,54 @@ case book-christmas-02-20
 setting workshop
 lost toy_drum
 area A Wrapping Room
-area B Paint Room
+area B Mail Room
 area C Break Room
-area D Store Room
-area E Mail Room
+area D Toy Bench
+area E Store Room
 kind 6 block wrapping table
-kind j block paint pot
-kind 3 block work table
-kind z block pool table
-kind y block ladder
+kind k block sack
 kind 2 block postbox
+kind r sit round rug
+kind w block workbench
+kind m block wardrobe
 grid Workshop 6 6
-A.. A.. Cz3 Cz3 E.. E2.
-A.. A.. C.. C.. E.. E..
-A61 A61 C.. C.. E.. E..
-B.. Bj. B.. D.. D.. D..
-B.. B.. B32 Dy4 Dy4 Dy4
-B.. B.. B32 D.. D.. D..
-open Workshop 2 3 W door
-open Workshop 3 5 W door
-open Workshop 4 3 N door
+D.. D.. B.. B2. E.. E..
+Dw. D.. B.. B.. E.. E..
+D.. D.. B.. B.. Em2 Em2
+A.. A.. Ak. C.. C.. C..
+A.. A61 A61 C.. C.. C..
+A.. A.. A.. Cr. Cr. C..
+open Workshop 1 3 W door
+open Workshop 4 2 N door
+open Workshop 2 5 W door
 open Workshop 4 4 N door closed
-open Workshop 1 1 W window
-open Workshop 1 2 N window
-open Workshop 5 1 W window
-open Workshop 6 1 W window
+open Workshop 4 1 W window
+open Workshop 6 1 S window
 open Workshop 1 4 N window
 open Workshop 4 6 E window
 open Workshop 5 6 E window
+open Workshop 1 1 N window
+open Workshop 1 1 W window
 open Workshop 1 6 N window
-open Workshop 1 6 E window
-person M Mrs_Claus f
+open Workshop 3 6 E window
 person G Ginger m
-person N Noel m
-person S Santa m
 person J Juniper f
+person N Noel m
+person P Pebble f
+person T Tinsel m
 silent ? Toy_drum m
-clue M is beside z
-clue M is col 3
-clue G is row 6
-clue G with J
-clue N is not beside 3
-clue S offset N -3 *
-clue S alone
-clue J is front window
-extra G is in B
-extra N is beside y
-extra N is line row j
-extra S is in E
-extra J is col 1
-solution M=1:2:3 G=1:6:2 N=1:4:6 S=1:1:5 J=1:5:1 ?=1:3:4
+clue G is line row r
+clue J with P
+clue N offset J * -2
+clue P is line row w
+clue P is in E
+clue T is beside w
+extra G is beside 6
+extra J is front window
+extra J is corner
+extra N is beside r
+extra T is line col w
+solution G=1:6:3 J=1:1:6 N=1:5:4 P=1:2:5 T=1:3:1 ?=1:4:2
 ''',
   '''
 case christmas-normal-017
@@ -16036,57 +16022,55 @@ solution D=1:1:2 G=1:6:6 P=1:3:5 J=1:2:3 F=1:4:1 ?=1:5:4
 case christmas-normal-022
 setting workshop
 lost mitten
-area A Loading Bay
-area B Toy Bench
+area A Break Room
+area B Mail Room
 area C Paint Room
-area D Store Room
-area E Break Room
-kind q block crate
-kind w block workbench
-kind 3 block work table
+area D Toy Bench
+area E Wrapping Room
 kind u sit stool
+kind 2 block postbox
 kind j block paint pot
-kind s block shelf
-kind l block long table
+kind w block workbench
+kind 6 block wrapping table
+kind t block small table
 grid Workshop 6 6
-B.. B.. B31 Bw. D.. D..
-B.. Bu. B31 B.. D.. Ds.
-B.. B.. B.. B.. D.. D..
-C.. C.. C.. E.. El2 El2
-Cj. C.. C.. E.. E.. Eu.
-A.. Aq. A.. A.. A.. A..
+D.. Dw. Au. Au. C.. C..
+D.. D.. A.. A.. C.. Cj.
+D.. D.. A.. A.. C.. C..
+E61 E.. E.. B.. B.. B..
+E61 Eu. E.. B.. B.. B2.
+E.. Et. E.. B.. B.. B..
+open Workshop 3 3 W door closed
+open Workshop 4 2 N door
 open Workshop 2 5 W door
-open Workshop 4 3 N door
 open Workshop 4 4 N door
-open Workshop 5 4 S door closed
-open Workshop 1 3 N window
-open Workshop 3 1 W window
-open Workshop 4 1 W window
-open Workshop 5 1 S window
-open Workshop 1 6 E window
-open Workshop 2 6 E window
+open Workshop 1 4 N window
 open Workshop 4 6 E window
-open Workshop 5 6 S window
-person D Dasher m
+open Workshop 6 6 E window
+open Workshop 1 5 N window
+open Workshop 2 6 E window
+open Workshop 1 2 N window
+open Workshop 3 1 W window
+open Workshop 6 1 S window
+open Workshop 6 3 S window
+person S Santa m
 person G Ginger m
 person N Noel m
-person P Pebble f
-person M Mrs_Claus f
+person T Tinsel m
+person J Juniper f
 silent ? Mitten m
-barred animals D B C D E off u
-clue D is not on u
-clue G with P
-clue N is line row u
-clue P offset G * -3
-clue M is row 5
-clue M is line col 3
-extra D is line col l
-extra G is row 3
-extra G is not border
-extra N is line row s
-extra N is front door
-extra P is row 1
-solution D=1:6:6 G=1:3:4 N=1:2:5 P=1:1:1 M=1:5:3 ?=1:4:2
+clue S is front door
+clue G is row 4
+clue N alone
+clue T only beside w
+clue J is in C
+clue J is front window
+extra S is in A
+extra S is areacorner
+extra G is in B
+extra N is col 1
+extra N is corner
+solution S=1:3:3 G=1:4:6 N=1:6:1 T=1:2:2 J=1:1:5 ?=1:5:4
 ''',
   '''
 case christmas-normal-023
@@ -16145,45 +16129,44 @@ setting village
 lost snow_globe
 area A Snowy Lane
 area B Square
-area C Market
-area D Ice Rink
-area E Inn
-kind 7 block pine tree
-kind x block fir tree
+area C Ice Rink
+area D Bakery
+area E Market
+kind l block lantern
 kind g sit sleigh
+kind j sit sledge
+kind 8 block snow bank
+kind o block bread oven
 kind y block stall
-kind 9 block ice sculpture
-kind n block snow pile
-kind r sit round rug
 grid Village 6 6
-D.. D92 D.. Bg1 B.. B..
-D.. D92 Dn. Bg1 B.. B..
-D.. D.. D.. B.. B.. Bx.
-A.. A7. A.. A.. A.. A7.
-C.. C.. C.. Er. E.. Er.
-Cy. Cy. C.. E.. E.. E..
-open Village 5 5 N door
-open Village 5 4 N window
-open Village 6 4 S window
-open Village 6 4 W window
-person P Pebble f
-person J Juniper f
+E.. Ey. Ey. D.. Do. D..
+E.. E.. E.. D.. D.. D..
+Al. A.. A.. A.. A.. Al.
+C.. C.. C.. B.. B.. B..
+Cj. C.. C82 B.. Bj. B..
+C.. C.. C82 B.. Bg1 Bg1
+open Village 2 5 S door closed
+open Village 1 4 N window
+open Village 1 6 E window
+open Village 2 6 S window
+person D Dasher m
 person M Mrs_Claus f
 person C Comet m
-person V Vixen f
+person B Blitzen m
+person T Tinsel m
 silent ? Snow_globe m
-barred animals CV E off g
-clue P is line row n
-clue J dir V 1 0
-clue M alone
-clue M is beside y
-clue C only beside x
-clue V is col 4
-extra P is border
-extra J is areacorner
-extra J is in E
-extra M is row 5
-solution P=1:2:1 J=1:6:6 M=1:5:2 C=1:3:5 V=1:4:4 ?=1:1:3
+barred animals DCB D off g j
+clue D is not beside y
+clue M dir D -1 1
+clue C only beside 8
+clue C is line col 8
+clue B is beside g
+clue T is in D
+clue T is line col l
+extra D is beside l
+extra M is not border
+extra M is line col o
+solution D=1:3:2 M=1:2:5 C=1:4:3 B=1:6:4 T=1:1:6 ?=1:5:1
 ''',
   '''
 case christmas-normal-025
@@ -16643,57 +16626,54 @@ solution N=1:4:6 P=1:2:1 T=1:3:3 F=1:6:5 M=1:5:2 ?=1:1:4
 case christmas-normal-034
 setting workshop
 lost stocking
-area A Break Room
+area A Loading Bay
 area B Store Room
-area C Toy Bench
-area D Wrapping Room
+area C Wrapping Room
+area D Break Room
 area E Paint Room
-kind l block long table
-kind u sit stool
-kind q block crate
-kind w block workbench
+kind 0 sit wagon
+kind k block sack
 kind 6 block wrapping table
-kind r sit round rug
+kind a sit armchair
 kind j block paint pot
 grid Workshop 6 6
-Cw. C.. Al1 Al1 E.. E..
-C.. C.. Au. A.. E.. Ej.
-C.. C.. A.. A.. E.. E..
-D.. D.. D.. B.. B.. B..
-D62 D.. D.. B.. B.. B..
-D62 D.. Dr. B.. Bq. Bq.
-open Workshop 3 3 W door closed
-open Workshop 4 1 N door
-open Workshop 3 5 W door
-open Workshop 4 4 N door closed
-open Workshop 1 3 N window
-open Workshop 5 6 E window
-open Workshop 6 6 E window
+C.. C.. C62 Bk. B.. A..
+Ck. C.. C62 B.. B.. A..
+C.. C.. C.. Bk. B.. A..
+D.. D.. D.. E.. E.. A01
+D.. D.. Da. E.. Ej. A01
+D.. D.. Da. Ej. E.. A..
+open Workshop 4 2 N door closed
+open Workshop 4 4 W door closed
+open Workshop 3 5 S door
+open Workshop 1 5 E door
+open Workshop 1 4 N window
+open Workshop 3 5 E window
 open Workshop 1 1 W window
-open Workshop 2 1 W window
+open Workshop 1 2 N window
 open Workshop 6 1 S window
 open Workshop 6 2 S window
-open Workshop 1 5 N window
-open Workshop 1 6 E window
-person P Pebble f
+open Workshop 4 5 E window
+open Workshop 6 5 E window
 person N Noel m
-person T Tinsel m
-person S Santa m
+person B Blitzen m
+person G Ginger m
+person M Mrs_Claus f
 person J Juniper f
 silent ? Stocking m
-clue P offset T 2 *
-clue N dir S -1 -1
-clue N is beside 6
-clue T is line col u
-clue T only beside u
-clue S is in D
-clue J is border
-extra P is line col l
-extra P is line row 6
-extra S is beside r
-extra J is front window
-extra J is line col j
-solution P=1:5:4 N=1:4:1 T=1:3:3 S=1:6:2 J=1:1:6 ?=1:2:5
+barred animals B B C D E off 0 a
+clue N dir M 1 -1
+clue B is row 6
+clue G only beside k
+clue M is beside j
+clue J is line row 6
+extra N is line row 0
+extra N is row 5
+extra G is row 2
+extra M is not border
+extra J is in C
+extra J is row 1
+solution N=1:5:1 B=1:6:6 G=1:2:4 M=1:4:5 J=1:1:2 ?=1:3:3
 ''',
   '''
 case book-christmas-03-30
@@ -16758,49 +16738,45 @@ case christmas-normal-036
 setting village
 lost toy_train
 area A Snowy Lane
-area B Market
-area C Inn
-area D Ice Rink
-area E Post Office
-kind i block hedge
+area B Bakery
+area C Ice Rink
+area D Market
+area E Inn
+kind l block lantern
+kind z block pastry case
+kind 9 block ice sculpture
 kind y block stall
-kind h block long table
-kind t block small table
-kind 8 block snow bank
-kind n block snow pile
-kind e block postbox
+kind 4 sit wagon
+kind r sit round rug
 grid Village 6 6
-C.. Ct. C.. E.. E.. Ee.
-C.. C.. Ct. E.. E.. E..
-A.. A.. A.. A.. Ai1 Ai1
-B.. B.. B.. Dn. D83 D83
-Bh2 Bh2 B.. D.. D.. D..
-B.. By. B.. D.. D.. D..
-open Village 2 1 S door closed
-open Village 2 4 S door
-open Village 1 2 N window
-open Village 2 2 S window
+Er. Er. E.. Bz1 B.. B..
+E.. E.. E.. Bz1 B.. B..
+A.. A.. A.. Al. A.. Al.
+C.. C.. C92 D.. D.. D..
+C.. C.. C92 D.. D.. D..
+C.. C.. C.. D43 D43 Dy.
+open Village 2 3 S door
+open Village 2 5 S door
+open Village 1 4 N window
 open Village 1 6 N window
-open Village 1 6 E window
-person P Pebble f
-person S Santa m
-person N Noel m
+open Village 1 3 N window
+open Village 2 1 S window
 person J Juniper f
-person G Ginger m
+person N Noel m
+person S Santa m
+person B Blitzen m
+person T Tinsel m
 silent ? Toy_train m
-clue P is beside t
-clue S only beside 8
-clue S is border
-clue N dir J -1 1
-clue J dir G 1 1
-clue G is row 1
-extra P is line col t
-extra N is col 4
-extra N is front door
-extra J is in B
-extra J is not border
-extra G is in C
-solution P=1:2:2 S=1:5:6 N=1:3:4 J=1:4:3 G=1:1:1 ?=1:6:5
+barred animals B B E off 4
+clue J is row 1
+clue N only beside y
+clue S is beside l
+clue B only beside 9
+clue T offset B * -2
+extra J is on r
+extra T is col 1
+extra T is front window
+solution J=1:1:2 N=1:5:6 S=1:3:5 B=1:6:3 T=1:2:1 ?=1:4:4
 ''',
   '''
 case christmas-normal-037
@@ -16908,55 +16884,46 @@ setting village
 lost stocking
 area A Snowy Lane
 area B Inn
-area C Market
+area C Ice Rink
 area D Square
-area E Post Office
-kind 7 block pine tree
+area E Market
+kind j sit sledge
 kind f block fireplace
 kind 1 block piano
+kind 2 sit toboggan
+kind i block hedge
 kind y block stall
-kind 4 sit wagon
-kind g sit sleigh
-kind e block postbox
 grid Village 6 6
-C.. Cy. C.. B.. B.. B11
-C.. C.. C42 B.. B.. B11
-C.. C.. C42 B.. B.. Bf.
-A7. A.. A.. A7. A.. A..
-D.. Dg3 Dg3 E.. E.. E..
-D.. D.. D.. E.. Ee. E..
-open Village 3 5 S door
-open Village 5 5 N door
-open Village 1 4 N window
-open Village 2 4 W window
-open Village 3 4 W window
-open Village 5 4 W window
-open Village 6 4 S window
-open Village 6 4 W window
-person J Juniper f
+C22 C.. C.. E.. E.. E..
+C22 C.. C.. E.. E.. Ey.
+A.. A.. A.. A.. A.. Aj.
+D.. D.. D.. B.. B.. B11
+D.. Di3 Di3 B.. B.. B11
+D.. D.. Di3 B.. Bf. B..
+open Village 4 4 N door closed
+open Village 4 4 W window
+open Village 4 5 N window
+open Village 6 6 E window
 person F Frosty m
-person S Santa m
 person V Vixen f
-person G Ginger m
+person T Tinsel m
+person S Santa m
+person B Blitzen m
 silent ? Stocking m
-barred animals V B E off 4 g
-barred outdoors F B E off 4 g
-clue J is line row 1
-clue F offset G * -1
-clue F only beside 7
-clue S offset V 1 *
-clue S is col 5
-clue V is not in B
-clue G is line row g
-extra J is line col 7
-extra J is border
-extra F is line col g
-extra S is not border
-extra V is beside 4
-extra V is beside y
-extra G is in E
-extra G is areacorner
-solution J=1:1:1 F=1:4:3 S=1:3:5 V=1:2:2 G=1:5:4 ?=1:6:6
+barred animals VB B off j 2
+barred outdoors F B off 2
+clue F dir S 1 0
+clue V dir F -1 -1
+clue V is row 1
+clue T only beside 1
+clue T is corner
+clue S with V
+clue B is col 2
+extra F is front window
+extra V is in C
+extra S is on 2
+extra B is beside i
+solution F=1:3:5 V=1:1:3 T=1:6:6 S=1:2:1 B=1:4:2 ?=1:5:4
 ''',
   '''
 case christmas-normal-040
@@ -17160,45 +17127,49 @@ case book-christmas-04-38
 setting village
 lost wreath
 area A Snowy Lane
-area B Post Office
-area C Ice Rink
-area D Square
-area E Bakery
-kind i block hedge
+area B Bakery
+area C Post Office
+area D Market
+area E Square
+kind 4 sit wagon
+kind u block till counter
 kind e block postbox
-kind 2 sit toboggan
-kind n block snow pile
-kind j sit sledge
-kind z block pastry case
+kind y block stall
+kind h block long table
+kind g sit sleigh
 grid Village 6 6
-C.. C.. Cn. D.. D.. D..
-C.. C.. C.. D.. D.. Dj.
-C22 C22 C.. D.. Dj. D..
-A.. A.. A.. A.. Ai1 Ai1
-E.. E.. E.. B.. B.. B..
-E.. Ez3 Ez3 Be. B.. B..
-open Village 5 2 N door
-open Village 5 4 N door
+D.. Dy. Dh3 B.. Bu2 Bu2
+D.. D.. Dh3 B.. B.. B..
+D.. D.. D.. B.. B.. B..
+A41 A41 A.. A.. A.. A..
+E.. E.. E.. C.. C.. C..
+E.. Eg4 Eg4 C.. Ce. C..
+open Village 3 4 S door closed
+open Village 5 5 N door closed
+open Village 1 4 W window
+open Village 1 5 N window
+open Village 2 4 W window
+open Village 5 4 W window
+open Village 5 6 N window
 open Village 6 4 S window
-open Village 6 5 S window
-open Village 5 3 N window
-open Village 6 3 S window
-person J Juniper f
-person C Comet m
-person B Blitzen m
+person F Frosty m
 person V Vixen f
 person G Ginger m
+person T Tinsel m
+person C Comet m
 silent ? Wreath m
-barred animals CBV B E off 2 j
-clue J is not beside e
-clue C is in C
-clue B is beside n
-clue V is col 3
-clue G only on j
-extra J is line col j
-extra C is beside 2
-extra C is line col 2
-solution J=1:6:6 C=1:2:1 B=1:1:2 V=1:4:3 G=1:3:5 ?=1:5:4
+barred animals VC B C off 4 g
+barred outdoors F B C off 4 g
+clue F is beside 4
+clue V offset T -1 *
+clue V is beside g
+clue G is front window
+clue T is not in E
+clue C only beside y
+extra V is row 5
+extra G is line row h
+extra T is line row e
+solution F=1:4:3 V=1:5:2 G=1:2:4 T=1:6:6 C=1:1:1 ?=1:3:5
 ''',
   '''
 case christmas-normal-045
@@ -17256,57 +17227,53 @@ solution B=1:1:4 S=1:4:6 J=1:3:3 G=1:6:1 P=1:2:2 ?=1:5:5
 case christmas-normal-046
 setting workshop
 lost toy_drum
-area A Break Room
-area B Store Room
+area A Loading Bay
+area B Mail Room
 area C Wrapping Room
-area D Mail Room
-area E Toy Bench
-kind a sit armchair
-kind h block bookcase
-kind 6 block wrapping table
-kind r sit round rug
+area D Paint Room
+area E Break Room
+kind 0 sit wagon
 kind 2 block postbox
-kind w block workbench
+kind 6 block wrapping table
+kind j block paint pot
+kind 4 block drying rack
+kind x block fir tree
 grid Workshop 6 6
-E.. E.. A.. A.. D.. D..
-Ew. E.. Aa. A.. D.. D..
-E.. E.. Aa. A.. D2. D..
-C.. C.. C.. B.. Bh1 Bh1
-C.. C.. C62 B.. B.. B..
-Cr. C.. C62 B.. B.. B..
-open Workshop 1 3 W door closed
-open Workshop 4 2 N door closed
-open Workshop 2 5 W door
+C.. C.. C.. D.. D.. D..
+C.. C.. C.. D.. D43 Dj.
+C.. C62 C62 D.. D43 D..
+B.. B.. B.. E.. E.. E..
+B.. B.. B2. E.. E.. Ex.
+A01 A01 A.. A.. A.. A..
+open Workshop 2 4 W door
+open Workshop 4 1 N door closed
 open Workshop 4 4 N door
-open Workshop 1 3 N window
-open Workshop 5 6 E window
-open Workshop 6 4 S window
-open Workshop 4 1 W window
-open Workshop 6 2 S window
-open Workshop 1 6 N window
-open Workshop 1 6 E window
+open Workshop 5 4 S door
+open Workshop 5 1 S window
+open Workshop 5 1 W window
 open Workshop 1 2 N window
-open Workshop 3 1 W window
-person T Tinsel m
+open Workshop 1 3 N window
+open Workshop 1 5 N window
+open Workshop 1 6 N window
+open Workshop 5 5 S window
+open Workshop 5 6 E window
 person S Santa m
-person J Juniper f
-person N Noel m
 person P Pebble f
+person N Noel m
+person T Tinsel m
+person G Ginger m
 silent ? Toy_drum m
-clue T offset S 3 *
-clue T is front window
-clue S is line row w
-clue J is not border
-clue N offset S * -3
-clue N is line row a
-clue P is line col r
-extra T is line row 6
-extra S is line col h
-extra J is line row h
-extra J is in C
-extra N is line row 2
-extra P is beside w
-solution T=1:5:6 S=1:2:5 J=1:4:3 N=1:3:2 P=1:1:1 ?=1:6:4
+clue S dir P 1 -1
+clue S is front window
+clue P is front door
+clue N is beside 0
+clue T is beside 6
+clue G is not border
+extra S is line row 2
+extra P is beside 4
+extra T is line row j
+extra G is line col 4
+solution S=1:5:1 P=1:3:4 N=1:6:3 T=1:2:2 G=1:4:5 ?=1:1:6
 ''',
   '''
 case christmas-normal-047
@@ -17359,59 +17326,59 @@ case book-christmas-04-39
 setting village
 lost toy_train
 area A Snowy Lane
-area B Inn
-area C Post Office
-area D Market
-area E Ice Rink
-area F Square
-kind 4 sit wagon
-kind n block snow pile
+area B Square
+area C Market
+area D Post Office
+area E Inn
+area F Bakery
+kind i block hedge
+kind g sit sleigh
+kind l block lantern
+kind y block stall
 kind h block long table
 kind e block postbox
-kind y block stall
-kind 9 block ice sculpture
-kind g sit sleigh
+kind f block fireplace
+kind u block till counter
 grid Village 7 7
-E.. E94 B.. B.. D.. D.. D..
-E.. E94 Bh2 B.. D.. D43 D..
-E.. E.. Bh2 B.. Dy. D43 D..
-A.. A.. A.. A.. A.. A.. A41
-A.. An. An. A.. A.. A.. A41
-Fg5 Fg5 F.. F.. Ce. C.. C..
-F.. F.. F.. F.. C.. C.. C..
+B.. B.. B.. D.. D.. F.. F..
+Bg3 B.. Bl. De. D.. Fu5 Fu5
+Bg3 B.. B.. D.. D.. F.. F..
+Ai2 Ai2 A.. A.. Ai1 A.. A..
+Ai2 A.. A.. A.. Ai1 A.. A..
+C.. Cy. C.. C.. E.. E.. E..
+C.. C.. Ch4 Ch4 E.. E.. Ef.
 open Village 3 4 S door
-open Village 6 6 N door
-open Village 1 3 N window
-open Village 2 3 W window
-open Village 3 4 E window
-open Village 6 5 N window
-open Village 6 7 E window
-open Village 7 5 S window
+open Village 3 6 S door
+open Village 6 7 N door
+open Village 1 4 W window
+open Village 3 5 S window
+open Village 6 5 W window
+open Village 6 6 N window
+open Village 7 7 E window
+open Village 1 7 E window
+open Village 3 7 E window
+person V Vixen f
 person J Juniper f
 person N Noel m
-person D Dasher m
-person B Blitzen m
-person G Ginger m
+person P Pebble f
 person S Santa m
+person M Mrs_Claus f
 silent ? Toy_train m
-barred animals DB B C off 4 g
-clue J is line row e
-clue N is not in C
-clue D offset N 2 *
-clue D is row 5
-clue B dir N 0 1
-clue B is row 1
-clue G with J
-clue G only beside g
-clue S is line col g
-extra J is areacorner
-extra J is in F
-extra N is line row y
-extra N is in D
-extra B is line col 4
-extra G is border
-extra S is beside 9
-solution J=1:6:4 N=1:3:6 D=1:5:5 B=1:1:7 G=1:7:2 S=1:2:1 ?=1:4:3
+barred animals V D E F off g
+clue V offset P * -2
+clue J offset M 3 *
+clue J is in E
+clue N is beside e
+clue P is line col e
+clue P is row 5
+clue S is line row f
+clue M is line col f
+extra V is col 2
+extra J is line row y
+extra N is line row g
+extra S is in C
+extra M only beside u
+solution V=1:1:2 J=1:6:6 N=1:2:5 P=1:5:4 S=1:7:1 M=1:3:7 ?=1:4:3
 ''',
   '''
 case christmas-normal-049
@@ -17869,57 +17836,57 @@ solution V=1:1:3 N=1:4:2 C=1:7:6 P=1:2:7 F=1:6:5 T=1:5:4 ?=1:3:1
 case christmas-normal-058
 setting workshop
 lost bell
-area A Loading Bay
-area B Break Room
-area C Toy Bench
-area D Mail Room
-area E Store Room
-kind q block crate
-kind x block fir tree
+area A Toy Bench
+area B Mail Room
+area C Store Room
+area D Paint Room
+area E Wrapping Room
 kind w block workbench
-kind 3 block work table
-kind k block sack
 kind 2 block postbox
+kind 7 block candle
+kind h block bookcase
+kind j block paint pot
+kind 6 block wrapping table
 grid Workshop 6 6
-C.. C.. C.. C.. D.. D..
-C.. C.. C.. Ck. D2. D..
-C31 C31 Cw. C.. D.. D..
-B.. B.. Bx. E.. E.. Ek.
-B.. B.. B.. E.. E.. Ek.
-A.. A.. A.. A.. Aq. A..
-open Workshop 3 5 W door closed
+A.. Aw. B.. B.. Dj. D..
+A.. A.. B2. B.. D.. D..
+A.. A.. B.. B.. Dj. D..
+E.. E.. E.. C.. C.. C..
+E.. E.. E62 C.. C.. C7.
+E.. E.. E62 Ch1 Ch1 C..
+open Workshop 3 3 W door
+open Workshop 4 1 N door
+open Workshop 2 5 W door closed
 open Workshop 4 4 N door closed
-open Workshop 5 3 E door closed
-open Workshop 5 3 S door closed
-open Workshop 5 1 S window
-open Workshop 5 1 W window
-open Workshop 1 2 N window
+open Workshop 1 1 N window
 open Workshop 3 1 W window
-open Workshop 1 6 N window
-open Workshop 2 6 E window
-open Workshop 4 6 E window
-open Workshop 5 4 S window
-person C Comet m
-person G Ginger m
-person N Noel m
-person M Mrs_Claus f
+open Workshop 1 4 N window
+open Workshop 5 6 E window
+open Workshop 6 4 S window
+open Workshop 1 6 E window
+open Workshop 3 6 E window
+open Workshop 6 1 S window
+open Workshop 6 1 W window
+person P Pebble f
+person T Tinsel m
+person S Santa m
 person J Juniper f
+person N Noel m
 silent ? Bell m
-barred animals C B C D E
-clue C dir M 0 1
-clue G is line col w
-clue N offset G -2 *
-clue N is beside 2
-clue M is not beside 3
-clue M is col 2
-clue J is not border
-extra C is corner
-extra G is line row k
-extra N is areacorner
-extra M is border
-extra J is line row x
-extra J is in E
-solution C=1:6:6 G=1:5:3 N=1:3:5 M=1:1:2 J=1:4:4 ?=1:2:1
+clue P dir J 1 0
+clue P only beside 7
+clue T is areacorner
+clue T is border
+clue S dir T -1 -1
+clue J only beside 6
+clue N is in A
+extra P is line row 6
+extra T is row 3
+extra S is line row w
+extra S is in B
+extra J is not border
+extra N only beside w
+solution P=1:5:5 T=1:3:6 S=1:1:4 J=1:4:3 N=1:2:2 ?=1:6:1
 ''',
   '''
 case christmas-normal-059
@@ -17975,51 +17942,51 @@ case christmas-normal-060
 setting village
 lost candy_cane
 area A Snowy Lane
-area B Bakery
-area C Post Office
-area D Ice Rink
-area E Inn
-kind l block lantern
-kind u block till counter
-kind s block bread rack
+area B Post Office
+area C Bakery
+area D Inn
+area E Market
+kind i block hedge
 kind e block postbox
-kind 2 sit toboggan
-kind j sit sledge
-kind r sit round rug
+kind u block till counter
+kind h block long table
+kind y block stall
 grid Village 6 6
-D.. D.. D.. B.. Bu1 Bu1
-D.. D.. Dj. B.. Bs. B..
-D22 D22 D.. B.. B.. B..
-Al. Al. A.. A.. A.. A..
-Ce. C.. C.. Er. E.. E..
-C.. C.. C.. Er. E.. E..
+E.. E.. E.. C.. C.. C..
+E.. Ey. E.. Cu2 Cu2 C..
+Eh4 Eh4 E.. C.. C.. C..
+Ai1 Ai1 A.. A.. A.. A..
+B.. B.. B.. D.. D.. D..
+Be. B.. B.. D.. Dh3 Dh3
 open Village 3 6 S door
 open Village 5 3 N door
 open Village 5 6 N door closed
+open Village 5 2 N window
+open Village 6 3 S window
 open Village 1 4 W window
-open Village 1 5 N window
 open Village 2 4 W window
-open Village 5 1 N window
-open Village 6 1 S window
+open Village 3 4 W window
 open Village 5 6 E window
 open Village 6 6 E window
-person G Ginger m
-person C Comet m
-person J Juniper f
-person B Blitzen m
+person D Dasher m
+person N Noel m
+person S Santa m
 person T Tinsel m
+person C Comet m
 silent ? Candy_cane m
-barred animals CB B C E off 2 j
-clue G dir J -1 -1
-clue G is areacorner
-clue C offset B -3 *
-clue C is col 2
-clue J is beside r
-clue B only beside l
-clue T is beside e
-extra G is in B
-extra J is line col s
-solution G=1:3:4 C=1:1:2 J=1:5:5 B=1:4:3 T=1:6:1 ?=1:2:6
+barred animals DC B C D
+clue D offset S -1 *
+clue N only beside h
+clue S is not in E
+clue T is row 6
+clue C is beside i
+extra D is line col i
+extra D is row 1
+extra N is row 5
+extra S is border
+extra S is beside u
+extra T is in B
+solution D=1:1:1 N=1:5:5 S=1:2:6 T=1:6:2 C=1:4:3 ?=1:3:4
 ''',
   '''
 case christmas-normal-061
@@ -18489,52 +18456,55 @@ solution T=1:3:2 B=1:1:3 J=1:4:6 N=1:2:4 S=1:5:5 ?=1:6:1
 case christmas-normal-070
 setting workshop
 lost snow_globe
-area A Break Room
-area B Wrapping Room
-area C Toy Bench
-area D Store Room
-area E Mail Room
-kind e sit two-seat sofa
-kind r sit round rug
-kind 6 block wrapping table
-kind k block sack
-kind w block workbench
-kind s block shelf
+area A Loading Bay
+area B Mail Room
+area C Break Room
+area D Toy Bench
+area E Paint Room
+kind g sit sleigh
 kind 2 block postbox
+kind r sit round rug
+kind w block workbench
+kind 3 block work table
+kind k block sack
+kind j block paint pot
 grid Workshop 6 6
-Cw. C.. Ar. Ae1 E.. E..
-C.. C.. A.. Ae1 E.. E2.
-C.. C.. A.. A.. E.. E..
-Bk. B.. B62 D.. D.. D..
-B.. B.. B62 D.. D.. D..
-B.. B.. B.. D.. Ds. Ds.
-open Workshop 3 3 W door
-open Workshop 4 2 N door
-open Workshop 3 5 W door closed
-open Workshop 4 4 N door closed
-open Workshop 1 3 N window
-open Workshop 6 1 S window
+A.. A.. Ag1 Ag1 A.. A..
+Dk. D.. D32 D32 C.. C..
+Dw. D.. D.. D.. Cr. C..
+D.. D.. D.. D.. C.. Cr.
+B.. B2. B.. E.. E.. E..
+B.. B.. B.. Ej. Ej. E..
+open Workshop 4 5 W door
+open Workshop 5 3 N door
+open Workshop 5 4 N door
+open Workshop 2 6 N door
+open Workshop 5 1 W window
 open Workshop 6 3 S window
-open Workshop 1 1 W window
-open Workshop 3 1 W window
-open Workshop 5 6 E window
-open Workshop 6 6 S window
-open Workshop 1 6 E window
-open Workshop 2 6 E window
-person J Juniper f
-person S Santa m
-person M Mrs_Claus f
+open Workshop 2 5 N window
+open Workshop 3 6 E window
+open Workshop 2 3 N window
+open Workshop 2 4 N window
+open Workshop 6 5 S window
+open Workshop 6 6 E window
 person G Ginger m
 person P Pebble f
+person M Mrs_Claus f
+person J Juniper f
+person B Blitzen m
 silent ? Snow_globe m
-clue J only beside k
-clue S dir M 0 1
-clue M is row 5
-clue G is on e
-clue P is beside r
-extra S is beside 2
-extra M only beside s
-solution J=1:4:2 S=1:3:6 M=1:5:5 G=1:1:4 P=1:2:3 ?=1:6:1
+barred animals B B C D E off g
+clue G is line col 2
+clue P is beside j
+clue P is border
+clue M is row 2
+clue J dir G -1 1
+clue B offset J * -2
+extra G is line row r
+extra M is in C
+extra J is line row w
+extra J is line col 3
+solution G=1:4:2 P=1:6:6 M=1:2:5 J=1:3:3 B=1:1:1 ?=1:5:4
 ''',
   '''
 case book-christmas-06-56
@@ -18593,45 +18563,51 @@ lost toy_train
 area A Snowy Lane
 area B Bakery
 area C Inn
-area D Market
-area E Square
-kind i block hedge
-kind z block pastry case
-kind r sit round rug
-kind y block stall
+area D Ice Rink
+area E Post Office
 kind g sit sleigh
+kind o block bread oven
+kind h block long table
+kind 9 block ice sculpture
+kind e block postbox
 grid Village 6 6
-E.. Eg3 Eg3 Cr. C.. C..
-E.. E.. E.. C.. C.. C..
-A.. A.. A.. Ai1 Ai1 A..
-D.. D.. Dy. B.. B.. B..
-Dy. D.. D.. B.. B.. B..
-D.. D.. D.. Bz2 Bz2 B..
-open Village 2 6 S door
-open Village 4 6 N door closed
-open Village 4 5 N window
-open Village 4 6 E window
-open Village 6 4 W window
-open Village 1 5 N window
-open Village 1 6 N window
+D.. D93 D93 B.. Bo. Bo.
+D.. D.. D.. B.. B.. B..
+D.. D.. D.. B.. B.. B..
+A.. A.. A.. Ag1 Ag1 A..
+C.. C.. Ch2 E.. E.. E..
+C.. C.. Ch2 E.. Ee. E..
+open Village 3 6 S door
+open Village 5 2 N door
+open Village 5 6 N door closed
+open Village 1 4 N window
 open Village 1 6 E window
-person G Ginger m
-person M Mrs_Claus f
+open Village 3 4 W window
+open Village 6 1 S window
+open Village 6 3 S window
+open Village 6 4 S window
+open Village 6 6 S window
+person J Juniper f
 person P Pebble f
 person V Vixen f
-person B Blitzen m
+person N Noel m
+person F Frosty m
 silent ? Toy_train m
-barred animals VB B C off g
-clue G only on g
-clue M offset V * 3
-clue M is front window
-clue P is beside r
-clue V is not beside i
-clue B is front door
-extra M is line col i
-extra V is line col g
-extra V is beside y
-solution G=1:1:3 M=1:4:5 P=1:2:4 V=1:5:2 B=1:3:6 ?=1:6:1
+barred animals V B C E off g
+barred outdoors F B C E off g
+clue J dir N 0 -1
+clue J is beside o
+clue P offset N -1 *
+clue V is in A
+clue N alone
+clue F is line row 9
+extra J is line col g
+extra P is front door
+extra P is line col 9
+extra V is beside g
+extra N is line row h
+extra N is col 6
+solution J=1:2:5 P=1:5:2 V=1:4:3 N=1:6:6 F=1:1:1 ?=1:3:4
 ''',
   '''
 case christmas-normal-073
@@ -19089,52 +19065,53 @@ solution N=1:2:4 J=1:3:1 T=1:4:6 M=1:1:3 P=1:6:2 ?=1:5:5
 case christmas-normal-082
 setting workshop
 lost toy_drum
-area A Toy Bench
-area B Paint Room
+area A Paint Room
+area B Store Room
 area C Wrapping Room
-area D Break Room
+area D Toy Bench
 area E Mail Room
-kind w block workbench
 kind j block paint pot
+kind m block wardrobe
+kind s block shelf
 kind 6 block wrapping table
-kind l block long table
-kind u sit stool
+kind w block workbench
 kind 2 block postbox
 grid Workshop 6 6
-A.. A.. B.. B.. E.. E..
-A.. A.. Bj. B.. E.. E2.
-A.. Aw. B.. B.. E.. E..
-C.. C.. C.. D.. Dl2 Du.
-C.. C.. C.. D.. Dl2 D..
-C.. C61 C61 D.. D.. D..
-open Workshop 1 3 W door
-open Workshop 4 1 N door
-open Workshop 2 5 W door
+D.. D.. A.. A.. E.. E..
+D.. D.. A.. Aj. E.. E..
+Dw. D.. A.. A.. E2. E..
+C.. C.. C.. B.. B.. B..
+C.. C.. C62 B.. Bs. B..
+C.. C.. C62 Bm1 Bm1 B..
+open Workshop 3 3 W door closed
+open Workshop 4 2 N door
+open Workshop 1 5 W door
 open Workshop 4 4 N door
-open Workshop 1 1 W window
-open Workshop 3 1 W window
-open Workshop 1 4 N window
-open Workshop 4 1 W window
-open Workshop 6 1 S window
-open Workshop 5 6 E window
+open Workshop 1 3 N window
 open Workshop 6 4 S window
-open Workshop 1 6 N window
+open Workshop 6 5 S window
+open Workshop 6 1 S window
+open Workshop 6 1 W window
+open Workshop 1 1 N window
+open Workshop 1 1 W window
+open Workshop 1 6 E window
 open Workshop 2 6 E window
 person J Juniper f
-person N Noel m
-person S Santa m
-person P Pebble f
+person M Mrs_Claus f
 person T Tinsel m
+person S Santa m
+person G Ginger m
 silent ? Toy_drum m
-clue J offset T * -1
-clue N is beside u
-clue S only beside 2
-clue P is beside w
-clue T is line row l
-extra J is in A
-extra J is col 2
-extra T is line col j
-solution J=1:1:2 N=1:5:6 S=1:2:5 P=1:3:1 T=1:4:3 ?=1:6:4
+clue J is beside 2
+clue M is beside 6
+clue T is line col 2
+clue S is row 1
+clue G is in D
+extra M is line row 6
+extra T is not border
+extra S is in A
+extra G is row 2
+solution J=1:3:6 M=1:6:2 T=1:4:5 S=1:1:3 G=1:2:1 ?=1:5:4
 ''',
   '''
 case christmas-normal-083
@@ -19194,50 +19171,52 @@ case christmas-normal-084
 setting village
 lost star
 area A Snowy Lane
-area B Ice Rink
-area C Inn
-area D Bakery
-area E Post Office
-kind l block lantern
-kind 9 block ice sculpture
-kind f block fireplace
-kind u block till counter
+area B Bakery
+area C Square
+area D Post Office
+area E Inn
+kind g sit sleigh
+kind z block pastry case
+kind j sit sledge
 kind e block postbox
+kind 3 sit mail sacks
+kind h block long table
 grid Village 6 6
-B.. B.. B.. D.. D.. D..
-B.. B.. B.. Du2 Du2 D..
-B.. B91 B91 D.. D.. D..
-A.. A.. Al. A.. A.. Al.
-E.. E.. Ee. C.. C.. C..
-E.. E.. E.. Cf. C.. C..
-open Village 3 4 S door closed
-open Village 5 1 N door closed
-open Village 5 4 N door
-open Village 5 6 E window
-open Village 6 6 S window
+E.. E.. Eh4 B.. B.. Bz2
+E.. E.. Eh4 B.. B.. Bz2
+A.. A.. Ag1 Ag1 A.. A..
+C.. C.. C.. D.. D33 D..
+C.. C.. C.. D.. D33 D..
+Cj. C.. Cj. D.. De. D..
+open Village 2 1 S door
+open Village 2 5 S door
+open Village 4 6 N door
 open Village 1 5 N window
-open Village 1 6 N window
-open Village 2 4 W window
-open Village 5 3 N window
-open Village 6 1 W window
+open Village 2 6 S window
+open Village 4 4 W window
+open Village 4 5 N window
+open Village 5 6 E window
+open Village 1 2 N window
+open Village 2 3 S window
+person V Vixen f
+person B Blitzen m
+person D Dasher m
 person C Comet m
-person F Frosty m
-person S Santa m
-person P Pebble f
 person T Tinsel m
 silent ? Star m
-barred animals C C D E
-barred outdoors F C D E
-clue C dir T 0 -1
-clue C is row 1
-clue F is col 5
-clue S offset C 1 *
-clue P is beside e
-clue T is in E
-clue T is line row e
-extra S is beside u
-extra S is border
-solution C=1:1:1 F=1:4:5 S=1:2:6 P=1:6:3 T=1:5:2 ?=1:3:4
+barred animals VBDC B D E off g j 3
+clue V is not beside h
+clue B dir D 1 -1
+clue D is beside j
+clue C offset T 1 *
+clue T is line col e
+extra V is line row 3
+extra B is col 2
+extra D is line col j
+extra C is in A
+extra C is front window
+extra T is line row h
+solution V=1:4:1 B=1:6:2 D=1:5:3 C=1:3:6 T=1:2:5 ?=1:1:4
 ''',
   '''
 case book-christmas-06-58
@@ -19795,51 +19774,48 @@ case christmas-normal-096
 setting village
 lost candy_cane
 area A Snowy Lane
-area B Market
-area C Post Office
+area B Bakery
+area C Market
 area D Inn
-area E Square
-kind 4 sit wagon
+area E Ice Rink
+kind i block hedge
+kind z block pastry case
 kind y block stall
-kind h block long table
-kind e block postbox
+kind 1 block piano
 kind t block small table
-kind j sit sledge
+kind 9 block ice sculpture
 grid Village 6 6
-Bh2 B.. B.. C.. C.. C..
-Bh2 By. B.. C.. C.. C..
-B.. B.. B.. C.. Ce. C..
-A41 A41 A.. A.. A.. A..
-E.. E.. E.. Dt. Dt. D..
-E.. Ej. Ej. D.. D.. D..
-open Village 3 6 S door
-open Village 5 6 N door
-open Village 1 5 N window
-open Village 1 6 E window
-open Village 3 6 E window
+C.. Cy. C.. D.. D13 D13
+C.. C.. C.. D.. D.. Dt.
+Cy. C.. C.. D.. D.. D..
+Ai1 Ai1 A.. A.. A.. A..
+E.. E94 E.. B.. B.. B..
+E.. E94 E.. B.. Bz2 Bz2
+open Village 3 5 S door
+open Village 5 5 N door
 open Village 5 4 N window
 open Village 6 4 S window
 open Village 6 4 W window
-person F Frosty m
-person G Ginger m
-person C Comet m
-person J Juniper f
-person M Mrs_Claus f
+open Village 1 4 N window
+open Village 2 4 W window
+open Village 3 4 S window
+person N Noel m
+person B Blitzen m
+person T Tinsel m
+person P Pebble f
+person D Dasher m
 silent ? Candy_cane m
-barred animals C C D off 4 j
-barred outdoors F C D off 4
-clue F offset C * -2
-clue G is col 5
-clue C is not in D
-clue J is line row y
-clue J alone
-clue M is on 4
-extra F is line col h
-extra G is border
-extra C is line col j
-extra C is areacorner
-extra J is line col t
-solution F=1:3:1 G=1:6:5 C=1:1:3 J=1:2:4 M=1:4:2 ?=1:5:6
+barred animals BD B D
+clue N is line row z
+clue B is beside i
+clue T is not in D
+clue P offset B * 1
+clue D is row 3
+extra N is beside 9
+extra T only beside z
+extra T is line col z
+extra P is beside 1
+solution N=1:6:1 B=1:4:3 T=1:5:6 P=1:1:4 D=1:3:2 ?=1:2:5
 ''',
   '''
 case christmas-normal-097
@@ -20345,65 +20321,64 @@ solution J=1:1:3 D=1:7:7 T=1:5:1 N=1:2:6 M=1:3:4 P=1:6:2 ?=1:4:5
 case christmas-normal-106
 setting workshop
 lost snow_globe
-area A Loading Bay
-area B Mail Room
-area C Store Room
+area A Wrapping Room
+area B Store Room
+area C Mail Room
 area D Paint Room
 area E Toy Bench
 area F Break Room
-kind 0 sit wagon
-kind 2 block postbox
-kind 5 sit mail sacks
+kind 6 block wrapping table
 kind u sit stool
-kind h block bookcase
+kind m block wardrobe
+kind 2 block postbox
 kind j block paint pot
-kind w block workbench
 kind 3 block work table
+kind w block workbench
 kind x block fir tree
 grid Workshop 7 7
-E.. E.. E34 B.. B.. B2. A01
-Ew. E.. E34 B52 B52 B.. A01
-E.. E.. E.. B.. B.. Bu. A..
-C.. C.. C.. B.. B.. B.. A..
-Ch3 Ch3 C.. D.. Dj. D.. A..
-F.. F.. F.. Dj. D.. D.. A..
-Fx. F.. F.. D.. D.. D.. A..
+E.. E34 E34 B.. B.. D.. D..
+E.. E.. E.. B.. B.. Dj. D..
+E.. E.. E.. B.. B.. D.. D..
+E.. E.. Ew. Bm2 Bm2 D33 D33
+A.. A.. A.. C.. C.. F.. F..
+A.. A.. A.. C.. C2. Fx. F..
+Au. A61 A61 C.. C.. F.. F..
 open Workshop 3 4 W door
-open Workshop 4 3 N door
-open Workshop 5 6 N door closed
-open Workshop 6 3 N door
-open Workshop 7 6 E door
-open Workshop 1 4 N window
-open Workshop 4 6 E window
-open Workshop 4 1 W window
-open Workshop 5 6 E window
-open Workshop 7 5 S window
-open Workshop 1 1 N window
-open Workshop 1 2 N window
-open Workshop 6 1 W window
-open Workshop 7 3 S window
+open Workshop 5 1 N door closed
+open Workshop 3 6 W door
+open Workshop 6 4 W door
+open Workshop 5 6 W door closed
+open Workshop 7 1 S window
+open Workshop 7 1 W window
+open Workshop 1 5 N window
+open Workshop 7 4 S window
+open Workshop 1 7 E window
+open Workshop 2 7 E window
+open Workshop 1 1 W window
+open Workshop 2 1 W window
+open Workshop 5 7 E window
+open Workshop 6 7 E window
+person G Ginger m
 person P Pebble f
+person N Noel m
 person S Santa m
-person J Juniper f
-person B Blitzen m
 person T Tinsel m
-person M Mrs_Claus f
+person J Juniper f
 silent ? Snow_globe m
-barred animals B B C D E F off 0 5 u
-clue P is in B
-clue S is line col w
-clue J is line row j
-clue B is beside 0
-clue T offset B 1 *
-clue T is front door
-clue M is beside u
-extra P is line row 0
+clue G offset S * -3
+clue G is row 5
+clue P is front door
+clue N is line row 3
+clue S offset P * -1
+clue T is line row m
+clue J is in B
+extra G is in A
 extra P is line col j
-extra S is front window
-extra J is line col 5
-extra T is in C
-extra M is line col 2
-solution P=1:1:5 S=1:6:1 J=1:5:4 B=1:3:7 T=1:4:3 M=1:2:6 ?=1:7:2
+extra N is in D
+extra S is line row u
+extra S is line col m
+extra J is line row j
+solution G=1:5:2 P=1:3:6 N=1:1:7 S=1:7:5 T=1:4:1 J=1:2:4 ?=1:6:3
 ''',
   '''
 case book-christmas-08-74
@@ -20461,56 +20436,58 @@ case christmas-normal-108
 setting village
 lost wreath
 area A Snowy Lane
-area B Ice Rink
-area C Market
-area D Square
-area E Bakery
-area F Inn
-kind l block lantern
-kind j sit sledge
+area B Post Office
+area C Inn
+area D Bakery
+area E Ice Rink
+area F Square
+kind 4 sit wagon
+kind n block snow pile
+kind e block postbox
+kind r sit round rug
+kind o block bread oven
 kind 2 sit toboggan
-kind y block stall
-kind g sit sleigh
-kind z block pastry case
-kind h block long table
+kind w sit long bench
 grid Village 7 7
-C.. C.. C.. F.. Fh4 B.. B21
-C.. Cy. C.. F.. Fh4 B.. B21
-C.. Cy. C.. F.. F.. B.. B..
-A.. Aj. A.. A.. A.. Aj. A..
-A.. A.. A.. A.. A.. Al. Al.
-D.. Dg2 Dg2 D.. E.. Ez3 Ez3
-D.. D.. D.. D.. E.. E.. E..
+F.. F.. Fw3 C.. C.. E.. E..
+F.. F.. Fw3 Cr. C.. E.. E22
+F.. F.. Fw3 C.. C.. E.. E22
+A41 A.. An. A.. A.. An. A..
+A41 A.. A.. A.. A.. A.. A..
+B.. B.. B.. B.. D.. D.. Do.
+B.. Be. B.. B.. D.. Do. D..
 open Village 3 5 S door closed
+open Village 6 4 N door
 open Village 6 5 N door closed
-open Village 6 6 N window
-open Village 7 5 S window
-open Village 7 6 S window
+open Village 6 2 N window
+open Village 7 1 W window
+open Village 7 2 S window
 open Village 1 5 N window
-open Village 2 5 E window
+open Village 2 4 W window
 open Village 3 5 E window
-person V Vixen f
-person C Comet m
-person D Dasher m
-person N Noel m
-person M Mrs_Claus f
+open Village 6 7 E window
+open Village 7 7 S window
+person S Santa m
 person J Juniper f
+person G Ginger m
+person P Pebble f
+person B Blitzen m
+person D Dasher m
 silent ? Wreath m
-barred animals VCD E F off j 2 g
-clue V is not beside j
-clue C offset V * 1
-clue C only beside y
-clue D is col 6
-clue N is beside z
-clue M is line row g
-clue J is line row 2
-extra V is border
-extra V is areacorner
-extra C is line col g
-extra N is line col z
-extra M is not border
-extra J is col 4
-solution V=1:5:1 C=1:1:2 D=1:3:6 N=1:7:7 M=1:6:5 J=1:2:4 ?=1:4:3
+barred animals BD B C D off 4 2 w
+clue S is beside e
+clue J offset D -2 *
+clue G is on 2
+clue P only beside o
+clue B offset P * 1
+clue D is front door
+extra S is front window
+extra J is in F
+extra J is areacorner
+extra P is line row e
+extra B is in E
+extra D is row 5
+solution S=1:6:2 J=1:3:3 G=1:2:7 P=1:7:5 B=1:1:6 D=1:5:4 ?=1:4:1
 ''',
   '''
 case christmas-normal-109
@@ -21058,64 +21035,62 @@ solution S=1:1:4 N=1:5:5 P=1:3:1 M=1:4:2 C=1:7:3 T=1:6:7 ?=1:2:6
 case christmas-normal-118
 setting workshop
 lost toy_train
-area A Toy Bench
-area B Mail Room
-area C Paint Room
-area D Break Room
-area E Store Room
-area F Wrapping Room
-kind w block workbench
+area A Loading Bay
+area B Store Room
+area C Toy Bench
+area D Mail Room
+area E Paint Room
+area F Break Room
+kind 0 sit wagon
+kind h block bookcase
 kind k block sack
+kind w block workbench
+kind 3 block work table
 kind 2 block postbox
-kind 5 sit mail sacks
 kind j block paint pot
-kind l block long table
 kind u sit stool
-kind m block wardrobe
-kind 6 block wrapping table
-kind t block small table
 grid Workshop 7 7
-Aw. A.. A.. B.. B.. D.. D..
-A.. A.. A.. B.. B51 D.. D..
-A.. A.. Ak. B2. B51 Du. D..
-A.. A.. Ak. B.. B.. Dl2 Dl2
-Ft. F.. F.. C.. C.. E.. E..
-Fu. F.. F64 C.. Cj. E.. Em3
-F.. F.. F64 C.. Cj. E.. Em3
-open Workshop 2 4 W door closed
-open Workshop 5 2 N door
-open Workshop 1 6 W door
-open Workshop 5 5 N door
-open Workshop 5 6 W door
-open Workshop 1 1 W window
+A01 C.. C33 C.. B.. Bh2 Bh2
+A01 C.. C33 C.. B.. B.. B..
+A.. Cw. C.. C.. B.. B.. Bk.
+A.. D.. D.. D.. B.. B.. B..
+A.. D2. D.. D.. E.. E.. E..
+A.. F.. F.. F.. E.. E.. Ej.
+A.. Fu. F.. F.. E.. Ej. E..
+open Workshop 3 5 W door
+open Workshop 4 3 N door closed
+open Workshop 5 6 N door
+open Workshop 6 3 N door
+open Workshop 4 2 W door closed
+open Workshop 1 7 N window
+open Workshop 1 7 E window
 open Workshop 1 3 N window
-open Workshop 1 4 N window
+open Workshop 2 2 W window
+open Workshop 5 2 W window
 open Workshop 7 5 S window
-open Workshop 1 6 N window
-open Workshop 4 7 E window
-open Workshop 6 7 E window
-open Workshop 7 7 S window
-open Workshop 5 1 W window
-open Workshop 7 3 S window
+open Workshop 7 7 E window
+open Workshop 7 2 S window
+open Workshop 7 4 S window
+person B Blitzen m
 person J Juniper f
-person N Noel m
-person P Pebble f
 person S Santa m
 person M Mrs_Claus f
-person G Ginger m
+person T Tinsel m
+person N Noel m
 silent ? Toy_train m
-clue J only beside 6
-clue N is in A
-clue P is not in E
-clue S offset P * -3
-clue S is line row u
-clue M is beside l
-clue G is front window
-extra J is col 2
-extra N is line row l
-extra P is col 7
-extra S is line row m
-solution J=1:7:2 N=1:4:1 P=1:2:7 S=1:6:4 M=1:3:6 G=1:1:3 ?=1:5:5
+barred animals B B C D E F off 0 u
+clue B is not in C
+clue J dir T 0 -1
+clue S is line col 2
+clue M only beside j
+clue M is col 6
+clue T only beside 3
+clue N is beside h
+clue N is not beside k
+extra J only beside 2
+extra S is in F
+extra T is row 2
+solution B=1:3:1 J=1:5:3 S=1:7:2 M=1:6:6 T=1:2:4 N=1:1:5 ?=1:4:7
 ''',
   '''
 case christmas-normal-119
@@ -21182,61 +21157,57 @@ case christmas-normal-120
 setting village
 lost present
 area A Snowy Lane
-area B Ice Rink
+area B Inn
 area C Market
-area D Inn
-area E Post Office
+area D Post Office
+area E Ice Rink
 area F Square
 kind i block hedge
-kind n block snow pile
-kind 9 block ice sculpture
-kind y block stall
-kind 4 sit wagon
+kind l block lantern
 kind f block fireplace
+kind y block stall
+kind h block long table
 kind e block postbox
-kind g sit sleigh
+kind 2 sit toboggan
 kind j sit sledge
 grid Village 7 7
-F.. F.. F.. F.. D.. D.. Df.
-Fg4 Fg4 Fj. F.. D.. D.. D..
-Ai1 Ai1 A.. An. A.. A.. An.
-A.. A.. A.. A.. A.. A.. A..
-B.. B.. E.. E.. C.. C43 C43
-B.. B.. E.. E.. C.. C.. C..
-B92 B92 Ee. E.. C.. Cy. C..
-open Village 2 6 S door
-open Village 5 4 N door closed
-open Village 1 6 N window
-open Village 1 7 N window
-open Village 2 7 S window
-open Village 5 3 W window
-open Village 6 4 E window
-open Village 7 4 S window
-person F Frosty m
-person P Pebble f
-person T Tinsel m
+C.. C.. C.. B.. B.. E24 E..
+C.. Ch3 Cy. Bf. B.. E24 E..
+C.. Ch3 C.. B.. B.. E.. E..
+A.. Ai2 Al. A.. A.. A.. A..
+A.. Ai2 A.. Ai1 Ai1 A.. A..
+F.. F.. Fi5 Fj. D.. D.. D..
+F.. F.. Fi5 F.. D.. D.. De.
+open Village 3 5 S door
+open Village 6 7 N door closed
+open Village 1 4 W window
+open Village 2 5 E window
+open Village 3 4 W window
+open Village 6 5 N window
+open Village 6 6 N window
+open Village 7 5 S window
 person J Juniper f
-person V Vixen f
 person D Dasher m
+person B Blitzen m
+person F Frosty m
+person T Tinsel m
+person V Vixen f
 silent ? Present m
-barred animals VD D E off 4 g j
-barred outdoors F D E off 4 g
-clue F offset P -1 *
-clue F is col 5
-clue P with T
-clue T is in E
-clue J is line col f
-clue V is line row f
-clue D is col 1
-clue D alone
-extra F is in A
-extra P is line col j
-extra T is areacorner
-extra T is line col n
-extra J is line col 4
-extra V only beside g
-extra D is in B
-solution F=1:4:5 P=1:5:3 T=1:7:4 J=1:2:7 V=1:1:2 D=1:6:1 ?=1:3:6
+barred animals DBV B D off 2 j
+barred outdoors F B D off 2
+clue J is in B
+clue D is row 2
+clue B dir D -1 1
+clue B dir T 0 1
+clue F is line col j
+clue T is front window
+clue V is border
+extra J is col 5
+extra J is not border
+extra B is line col e
+extra T is line row j
+extra V is line row e
+solution J=1:3:5 D=1:2:1 B=1:1:7 F=1:4:4 T=1:6:6 V=1:7:2 ?=1:5:3
 ''',
   '''
 case book-christmas-08-77
@@ -21874,57 +21845,53 @@ case christmas-normal-132
 setting village
 lost candy_cane
 area A Snowy Lane
-area B Market
-area C Square
+area B Square
+area C Post Office
 area D Ice Rink
-area E Inn
-area F Bakery
-kind 4 sit wagon
-kind 7 block pine tree
-kind y block stall
+area E Market
+area F Inn
 kind i block hedge
+kind g sit sleigh
+kind e block postbox
 kind 2 sit toboggan
-kind h block long table
-kind u block till counter
+kind y block stall
+kind t block small table
 grid Village 7 7
-B.. By. B.. Fu5 Fu5 D.. D..
-B.. B.. By. F.. F.. D.. D..
-B.. B.. B.. F.. F.. D23 D23
-A.. A.. A.. A7. A.. A.. A..
-A.. A.. A.. A.. A.. A41 A41
-C.. C.. C.. C.. E.. E.. E..
-C.. C.. Ci2 Ci2 Eh4 Eh4 E..
-open Village 3 5 S door
-open Village 6 5 N door closed
-open Village 6 5 W window
-open Village 7 5 S window
-open Village 7 6 S window
-open Village 1 5 N window
-open Village 1 5 E window
-open Village 3 5 E window
+D24 D.. D.. E.. E.. E.. E..
+D24 D.. D.. Ey. E.. E.. Ey.
+A.. A.. A.. Ag2 Ag2 A.. A..
+A.. A.. Ai1 Ai1 A.. A.. A..
+B.. B.. B.. Ft. F.. Ce. C..
+B.. B.. B.. F.. F.. C.. C..
+Bi3 Bi3 B.. F.. Ft. C.. C..
+open Village 5 5 N door closed
+open Village 5 7 N door
+open Village 5 7 E window
+open Village 7 7 E window
+open Village 5 4 N window
+open Village 5 4 W window
 person N Noel m
-person P Pebble f
-person S Santa m
-person F Frosty m
 person C Comet m
-person D Dasher m
+person B Blitzen m
+person S Santa m
+person V Vixen f
+person J Juniper f
 silent ? Candy_cane m
-barred animals CD E F off 4 2
-barred outdoors F E F off 4 2
-clue N offset C * 2
-clue P offset D -2 *
-clue P is col 6
+barred animals CBV C F off g 2
+clue N offset C * 3
+clue N is corner
+clue C is not beside 2
+clue B is not on 2
 clue S is on 2
-clue F is beside y
-clue C is not border
-clue D is line col i
-extra N is in F
-extra N is line row y
-extra P is line col 4
-extra F is border
-extra C is row 5
-extra D is line col 7
-solution N=1:2:5 P=1:4:6 S=1:3:7 F=1:1:1 C=1:5:3 D=1:6:4 ?=1:7:2
+clue V offset B 1 *
+clue V is beside i
+clue J is on g
+extra N is line col y
+extra C is line col i
+extra C is border
+extra B is row 5
+extra V is not border
+solution N=1:7:7 C=1:1:4 B=1:5:3 S=1:2:1 V=1:6:2 J=1:3:5 ?=1:4:6
 ''',
   '''
 case christmas-normal-133
@@ -22478,68 +22445,64 @@ solution P=1:4:4 G=1:7:2 S=1:1:6 J=1:5:3 D=1:3:7 M=1:2:5 ?=1:6:1
 case christmas-normal-142
 setting workshop
 lost snow_globe
-area A Break Room
+area A Loading Bay
 area B Store Room
-area C Mail Room
-area D Toy Bench
+area C Toy Bench
+area D Paint Room
 area E Wrapping Room
-area F Paint Room
-kind l block long table
-kind u sit stool
-kind m block wardrobe
-kind 2 block postbox
-kind 5 sit mail sacks
+area F Mail Room
+kind q block crate
+kind h block bookcase
 kind w block workbench
 kind 3 block work table
-kind 6 block wrapping table
-kind t block small table
 kind j block paint pot
+kind 6 block wrapping table
+kind u sit stool
+kind 2 block postbox
 grid Workshop 7 7
-D.. D.. D.. A.. Al1 C.. C2.
-D.. D.. D.. A.. Al1 C53 C53
-Dw. D.. D.. A.. Au. C.. C..
-D.. D34 D34 A.. A.. C.. C..
-E.. E.. E65 B.. B.. Fj. F..
-Eu. Et. E65 B.. Bm2 F.. F..
-E.. E.. E.. B.. Bm2 F.. Fj.
-open Workshop 1 4 W door closed
-open Workshop 5 1 N door
-open Workshop 4 6 W door closed
-open Workshop 5 5 N door
-open Workshop 5 7 N door closed
+C.. C.. Cw. Eu. E.. E.. A..
+C.. C.. C.. E.. E.. E.. Aq.
+C32 C32 C.. E.. E.. E.. A..
+B.. B.. B.. E64 E64 E.. A..
+B.. Bh1 Bh1 D.. D.. Dj. A..
+F.. F2. F.. D.. D.. D.. A..
+F.. F.. F.. D33 D33 D.. Aq.
+open Workshop 3 4 W door
+open Workshop 4 3 N door closed
+open Workshop 6 1 N door closed
+open Workshop 6 4 W door closed
+open Workshop 4 6 E door
+open Workshop 4 1 W window
+open Workshop 1 1 N window
+open Workshop 1 3 N window
+open Workshop 7 4 S window
+open Workshop 7 6 E window
 open Workshop 1 5 N window
-open Workshop 7 5 S window
-open Workshop 1 6 N window
-open Workshop 1 7 N window
-open Workshop 1 2 N window
-open Workshop 2 1 W window
-open Workshop 5 1 W window
+open Workshop 3 6 E window
+open Workshop 6 1 W window
 open Workshop 7 2 S window
-open Workshop 6 7 E window
-open Workshop 7 7 S window
-person N Noel m
+person S Santa m
 person G Ginger m
-person J Juniper f
-person T Tinsel m
+person B Blitzen m
 person P Pebble f
+person T Tinsel m
 person M Mrs_Claus f
 silent ? Snow_globe m
-clue N with G
-clue G is not on u
-clue G is beside l
-clue J is front door
-clue T is in D
-clue P offset J 2 *
-clue P is beside u
-clue M is areacorner
-extra N is line col u
-extra N is line col m
-extra J is line row j
-extra J is border
-extra T is line row u
-extra P is col 1
-extra M is line row 2
-solution N=1:4:5 G=1:2:4 J=1:5:7 T=1:3:2 P=1:7:1 M=1:1:3 ?=1:6:6
+barred animals B B C D E F off u
+clue S is front window
+clue G is line row h
+clue G is col 4
+clue B is line row u
+clue P is in C
+clue T offset P 3 *
+clue M is in D
+extra S is line col 3
+extra S is areacorner
+extra P is line col w
+extra T is line row 2
+extra T is not border
+extra M is line col j
+solution S=1:4:1 G=1:5:4 B=1:1:7 P=1:3:3 T=1:6:5 M=1:7:6 ?=1:2:2
 ''',
   '''
 case christmas-normal-143
@@ -23211,67 +23174,66 @@ solution S=1:1:7 B=1:3:6 F=1:4:5 T=1:6:4 J=1:7:1 N=1:2:3 ?=1:5:2
 case christmas-normal-154
 setting workshop
 lost toy_train
-area A Mail Room
-area B Toy Bench
+area A Break Room
+area B Mail Room
 area C Paint Room
-area D Break Room
-area E Store Room
+area D Store Room
+area E Toy Bench
 area F Wrapping Room
+kind z block pool table
+kind x block fir tree
 kind 2 block postbox
-kind 5 sit mail sacks
+kind j block paint pot
+kind 4 block drying rack
+kind h block bookcase
 kind w block workbench
 kind 3 block work table
-kind j block paint pot
-kind e sit two-seat sofa
-kind r sit round rug
-kind m block wardrobe
 kind 6 block wrapping table
-kind k block sack
 grid Workshop 7 7
-B.. B32 B.. A.. A.. De3 D..
-B.. B32 B.. A.. A51 De3 D..
-B.. B.. B.. A.. A51 Dr. D..
-Bw. B.. B.. A.. A2. D.. D..
-F65 F65 F.. C.. C.. E.. E..
-F.. Fk. F.. C.. C.. E.. E..
-F.. F.. F.. Cj. Cj. Em4 Em4
-open Workshop 4 4 W door
-open Workshop 5 3 N door
+E.. E.. E.. A.. A.. C42 C42
+Ew. E.. E.. Az1 A.. C.. C..
+E.. E.. E34 Az1 A.. C.. C..
+E.. E.. E34 A.. Ax. C.. Cj.
+F.. F.. F65 B.. B.. Dh3 Dh3
+F.. F.. F65 B.. B2. D.. D..
+F.. F.. F.. B.. B.. D.. D..
+open Workshop 1 4 W door
+open Workshop 5 1 N door
+open Workshop 3 6 W door
 open Workshop 5 4 N door
-open Workshop 6 6 W door
-open Workshop 4 6 S door
+open Workshop 7 6 W door closed
 open Workshop 1 5 N window
-open Workshop 1 3 N window
-open Workshop 3 1 W window
 open Workshop 7 5 S window
-open Workshop 1 7 E window
-open Workshop 3 7 E window
-open Workshop 7 6 S window
+open Workshop 1 7 N window
+open Workshop 4 7 E window
+open Workshop 5 7 E window
 open Workshop 7 7 S window
-open Workshop 7 1 S window
-open Workshop 7 2 S window
-person J Juniper f
+open Workshop 1 1 W window
+open Workshop 4 1 W window
+open Workshop 6 1 W window
+open Workshop 7 1 W window
 person N Noel m
-person M Mrs_Claus f
-person P Pebble f
-person G Ginger m
 person S Santa m
+person J Juniper f
+person G Ginger m
+person T Tinsel m
+person M Mrs_Claus f
 silent ? Toy_train m
-clue J is beside 6
-clue N alone
-clue M dir N 1 1
-clue M is line row r
-clue P is border
-clue G offset P * -3
-clue G is line col 6
-clue S is areacorner
-clue S is in C
-extra N is line row 5
-extra N is row 2
-extra M is front window
-extra P is in A
-extra G is line row j
-solution J=1:6:1 N=1:2:3 M=1:3:7 P=1:1:5 G=1:7:2 S=1:5:4 ?=1:4:6
+clue N is front window
+clue S offset M -1 *
+clue S is row 3
+clue J offset S 3 *
+clue J with N
+clue G is in C
+clue T is col 2
+clue M is line col 4
+extra N is row 7
+extra S is in E
+extra J is beside 2
+extra G is line row w
+extra T is line row 6
+extra M only beside j
+solution N=1:7:5 S=1:3:1 J=1:6:4 G=1:2:7 T=1:5:2 M=1:4:6 ?=1:1:3
 ''',
   '''
 case christmas-normal-155
@@ -23341,60 +23303,57 @@ case christmas-normal-156
 setting village
 lost present
 area A Snowy Lane
-area B Inn
-area C Ice Rink
-area D Bakery
-area E Square
-area F Post Office
-kind 4 sit wagon
-kind l block lantern
+area B Ice Rink
+area C Bakery
+area D Post Office
+area E Inn
+area F Market
+kind 0 block log pile
 kind j sit sledge
-kind f block fireplace
 kind 9 block ice sculpture
-kind z block pastry case
-kind m sit garden bench
+kind o block bread oven
 kind e block postbox
+kind t block small table
+kind y block stall
+kind 4 sit wagon
 grid Village 7 7
-D.. D.. D.. D.. B.. B.. Bf.
-D.. Dz3 Dz3 D.. B.. B.. B..
-A.. A.. A.. A.. A.. A41 Al.
-A.. A.. Aj. A.. Al. A41 A..
-C.. C.. F.. F.. E.. E.. E..
-C.. C.. Fe. F.. E.. E.. Em.
-C92 C92 F.. F.. E.. Em. E..
-open Village 2 1 S door
-open Village 2 5 S door closed
-open Village 5 4 N door
-open Village 1 7 N window
-open Village 2 6 S window
-open Village 1 1 N window
-open Village 1 1 W window
-open Village 2 1 W window
-open Village 5 3 N window
-open Village 5 3 W window
-open Village 5 4 E window
-person C Comet m
-person J Juniper f
-person M Mrs_Claus f
+F43 F43 F.. C.. C.. E.. E..
+Fy. F.. F.. Co. C.. E.. E..
+F.. F.. F.. C.. Co. E.. Et.
+A.. A.. Aj. A.. A.. A.. A..
+A.. A01 A01 A01 A.. A.. A..
+B.. B.. B.. B.. D.. D.. D..
+B.. B.. B92 B92 D.. D.. De.
+open Village 3 4 S door closed
+open Village 3 6 S door
+open Village 6 6 N door
+open Village 1 4 W window
+open Village 2 4 W window
+open Village 6 5 N window
+open Village 7 5 S window
+open Village 7 7 S window
+open Village 1 7 E window
+open Village 2 7 E window
 person S Santa m
-person N Noel m
-person G Ginger m
+person V Vixen f
+person D Dasher m
+person P Pebble f
+person B Blitzen m
+person M Mrs_Claus f
 silent ? Present m
-barred animals C B D F off 4 j m
-clue C offset J * -3
-clue C offset S * 2
-clue J only on 4
-clue M only beside m
-clue S is row 6
-clue N with M
-clue G is line col 9
-extra M is line col l
-extra M is line col m
-extra S is in C
-extra N is in E
-extra N is areacorner
-extra G is line col z
-solution C=1:3:3 J=1:4:6 M=1:7:7 S=1:6:1 N=1:5:5 G=1:1:2 ?=1:2:4
+barred animals VDB C D E off j 4
+clue S is beside 9
+clue V offset M 1 *
+clue D is front door
+clue D is line row 0
+clue P is front window
+clue P is in C
+clue B is line col 9
+clue M is beside t
+extra V is line row o
+extra B is line col j
+extra B is not border
+solution S=1:7:2 V=1:3:1 D=1:5:6 P=1:1:4 B=1:6:3 M=1:2:7 ?=1:4:5
 ''',
   '''
 case book-christmas-10-96
@@ -24040,58 +23999,54 @@ case christmas-normal-168
 setting village
 lost mitten
 area A Snowy Lane
-area B Ice Rink
-area C Post Office
-area D Market
-area E Bakery
-area F Square
+area B Market
+area C Bakery
+area D Ice Rink
+area E Square
+area F Post Office
 kind 0 block log pile
-kind 9 block ice sculpture
-kind e block postbox
 kind y block stall
-kind h block long table
 kind z block pastry case
+kind n block snow pile
 kind g sit sleigh
-kind m sit garden bench
+kind e block postbox
 grid Village 7 7
-D.. D.. D.. E.. Ez4 B.. B..
-Dh3 Dh3 Dy. E.. Ez4 B.. B..
-D.. D.. D.. E.. E.. B92 B92
+B.. B.. B.. F.. F.. C.. C..
+B.. By. B.. F.. F.. C.. Cz2
+B.. By. B.. Fe. F.. C.. Cz2
 A.. A.. A.. A.. A.. A.. A..
-A.. A.. A01 A01 A01 A.. A..
-F.. F.. Fm. F.. Ce. C.. C..
-F.. Fg5 Fg5 F.. C.. C.. C..
-open Village 3 4 S door closed
-open Village 6 7 N door closed
-open Village 6 5 W window
-open Village 6 7 E window
-open Village 7 6 S window
+A01 A01 A01 A.. A.. A.. A..
+Dn. D.. D.. E.. Eg3 E.. E..
+D.. D.. Dn. E.. Eg3 E.. E..
+open Village 3 5 S door closed
+open Village 3 6 S door
+open Village 1 6 N window
+open Village 2 7 E window
 open Village 1 5 N window
-open Village 1 5 E window
-open Village 3 5 E window
-person J Juniper f
-person B Blitzen m
-person M Mrs_Claus f
-person F Frosty m
+open Village 2 4 W window
 person N Noel m
+person S Santa m
+person J Juniper f
+person D Dasher m
 person T Tinsel m
+person B Blitzen m
 silent ? Mitten m
-barred animals B C E off g m
-barred outdoors F C E off g
-clue J offset F 1 *
-clue J is line col 0
-clue B only beside 9
-clue M dir T -1 1
-clue M is beside 0
-clue F is border
-clue N is front window
-clue T only beside e
-extra J is in A
-extra M is line row 0
-extra F is beside h
-extra F is col 1
-extra N is line row e
-solution J=1:4:3 B=1:2:7 M=1:5:6 F=1:3:1 N=1:6:4 T=1:7:5 ?=1:1:2
+barred animals DB C F off g
+clue N is col 6
+clue S is in C
+clue J offset D -2 *
+clue J only beside 0
+clue D with N
+clue T is border
+clue B is areacorner
+extra N is line row g
+extra S only beside z
+extra J is line col 0
+extra D is col 4
+extra D is line row n
+extra T is line row y
+extra B is line row e
+solution N=1:7:6 S=1:1:7 J=1:4:2 D=1:6:4 T=1:2:1 B=1:3:3 ?=1:5:5
 ''',
   '''
 case christmas-normal-169
@@ -24627,67 +24582,66 @@ solution T=1:4:2 B=1:7:3 S=1:2:5 N=1:1:7 G=1:3:6 J=1:6:1 ?=1:5:4
 case christmas-normal-178
 setting workshop
 lost candy_cane
-area A Wrapping Room
+area A Toy Bench
 area B Store Room
-area C Toy Bench
-area D Break Room
+area C Break Room
+area D Paint Room
 area E Mail Room
-area F Paint Room
-kind 6 block wrapping table
-kind h block bookcase
+area F Wrapping Room
 kind w block workbench
-kind b sit long bench
-kind u sit stool
-kind 2 block postbox
-kind 5 sit mail sacks
+kind 3 block work table
+kind y block ladder
+kind a sit armchair
 kind j block paint pot
+kind 2 block postbox
+kind 6 block wrapping table
 grid Workshop 7 7
-Cb3 C.. Cw. B.. B.. E.. E..
-Cb3 C.. C.. Bh2 Bh2 E54 E2.
-Cb3 C.. C.. B.. B.. E54 E..
-C.. C.. C.. B.. B.. E.. E..
-A.. A.. A.. Du. D.. Fj. F..
-A.. A61 A61 D.. D.. F.. F..
-A.. A.. A.. Du. D.. F.. Fj.
-open Workshop 4 4 W door
-open Workshop 5 3 N door
+A.. A.. A.. B.. B.. D.. D..
+A.. A.. A.. B.. By2 D33 D33
+A.. A.. A.. B.. By2 D.. Dj.
+A31 A31 Aw. B.. By2 D.. D..
+F.. F.. F.. C.. C.. E2. E..
+F.. F.. F.. C.. C.. E.. E..
+F.. F64 F64 C.. Ca. E.. E..
+open Workshop 2 4 W door
 open Workshop 1 6 W door
-open Workshop 5 5 N door closed
+open Workshop 5 4 N door
 open Workshop 5 7 N door
-open Workshop 7 1 S window
-open Workshop 7 2 S window
-open Workshop 1 4 N window
-open Workshop 1 2 N window
-open Workshop 4 1 W window
-open Workshop 7 4 S window
-open Workshop 1 7 N window
+open Workshop 6 3 E door closed
+open Workshop 1 3 N window
+open Workshop 3 1 W window
+open Workshop 1 5 N window
+open Workshop 7 5 S window
 open Workshop 1 7 E window
+open Workshop 3 7 E window
+open Workshop 6 7 E window
 open Workshop 7 6 S window
-open Workshop 7 7 E window
-person J Juniper f
+open Workshop 6 1 W window
+open Workshop 7 1 S window
+person G Ginger m
 person S Santa m
 person M Mrs_Claus f
-person G Ginger m
-person P Pebble f
+person N Noel m
 person T Tinsel m
+person J Juniper f
 silent ? Candy_cane m
-clue J offset M * 3
-clue S is col 6
-clue M is front window
-clue G dir S -1 -1
-clue G is col 5
-clue P only beside b
-clue T is beside 5
-clue T with S
-extra J is line col u
-extra J is not border
-extra S is areacorner
-extra S is in E
-extra M is col 1
-extra G is line row b
-extra P is line row 5
-extra T is border
-solution J=1:6:4 S=1:4:6 M=1:7:1 G=1:1:5 P=1:2:2 T=1:3:7 ?=1:5:3
+clue G is col 2
+clue S dir T -1 1
+clue S is in C
+clue M is line row 6
+clue M is not in E
+clue N offset G -2 *
+clue N is line col 2
+clue T is not beside 3
+clue J is beside y
+extra G is line row y
+extra S is row 5
+extra M is line row a
+extra N is beside 3
+extra T is front door
+extra T is row 6
+extra J is line row 3
+solution G=1:3:2 S=1:5:5 M=1:7:1 N=1:1:6 T=1:6:3 J=1:2:4 ?=1:4:7
 ''',
   '''
 case christmas-normal-179
@@ -25348,66 +25302,64 @@ solution S=1:3:3 J=1:6:6 N=1:2:4 G=1:1:7 C=1:7:1 M=1:4:5 ?=1:5:2
 case christmas-normal-190
 setting workshop
 lost wreath
-area A Toy Bench
-area B Paint Room
-area C Mail Room
+area A Loading Bay
+area B Mail Room
+area C Break Room
 area D Wrapping Room
-area E Break Room
-area F Store Room
+area E Toy Bench
+area F Paint Room
+kind q block crate
+kind 2 block postbox
+kind z block pool table
+kind x block fir tree
+kind 6 block wrapping table
+kind r sit round rug
 kind w block workbench
 kind 3 block work table
-kind u sit stool
 kind j block paint pot
-kind 4 block drying rack
-kind 2 block postbox
-kind 6 block wrapping table
-kind k block sack
-kind i sit corner sofa
-kind r sit round rug
-kind h block bookcase
 grid Workshop 7 7
-Au. A.. A.. B.. B.. E.. E..
-A.. A31 A.. Bj. B42 Ei4 Er.
-A.. A31 A.. B.. B42 Ei4 Ei4
-A.. A.. Aw. B.. B.. E.. E..
-D.. D.. D.. C.. C2. Fh5 Fh5
-Dk. D.. D.. C.. C.. F.. F..
-D63 D63 D.. C.. C.. F.. F..
+E.. E.. E.. B.. B2. F.. Fj.
+Ew. E.. E33 B.. B.. Fj. F..
+E.. E.. E33 B.. B.. F.. F..
+D.. D.. Dr. D.. C.. Cz1 Cz1
+D62 D.. D.. D.. C.. C.. C..
+D62 D.. D.. D.. C.. C.. Cx.
+A.. A.. A.. Aq. A.. Aq. A..
 open Workshop 1 4 W door closed
-open Workshop 5 1 N door
-open Workshop 4 6 W door closed
-open Workshop 5 4 N door closed
-open Workshop 6 6 W door closed
-open Workshop 1 3 N window
-open Workshop 3 1 W window
-open Workshop 1 4 N window
-open Workshop 7 4 S window
-open Workshop 6 1 W window
-open Workshop 7 2 S window
+open Workshop 4 2 N door closed
+open Workshop 3 6 W door closed
+open Workshop 4 5 N door closed
+open Workshop 6 3 S door closed
+open Workshop 1 5 N window
+open Workshop 5 7 E window
+open Workshop 6 6 S window
+open Workshop 4 1 W window
+open Workshop 6 4 S window
+open Workshop 1 1 W window
+open Workshop 1 2 N window
 open Workshop 1 7 E window
-open Workshop 4 7 E window
-open Workshop 6 7 E window
-open Workshop 7 6 S window
-person T Tinsel m
-person N Noel m
+open Workshop 2 7 E window
 person M Mrs_Claus f
-person S Santa m
 person G Ginger m
+person T Tinsel m
+person S Santa m
+person D Dasher m
 person J Juniper f
 silent ? Wreath m
-clue T only on u
-clue N is beside 2
-clue M is beside i
-clue S is line row 2
-clue S alone
+barred animals D B C D E F
+clue M only beside z
+clue G offset T * -2
 clue G is front door
-clue J is col 6
-extra M is col 7
-extra S is line col 6
-extra G is line row w
-extra G is in B
-extra J is in F
-solution T=1:1:1 N=1:6:5 M=1:2:7 S=1:5:2 G=1:4:4 J=1:7:6 ?=1:3:3
+clue T is line row 2
+clue S is col 7
+clue D is in A
+clue J only on r
+extra M is not border
+extra G is in E
+extra T is line col q
+extra S is line row 3
+extra D is corner
+solution M=1:5:6 G=1:3:2 T=1:1:4 S=1:2:7 D=1:7:1 J=1:4:3 ?=1:6:5
 ''',
   '''
 case christmas-normal-191
@@ -25474,56 +25426,61 @@ case christmas-normal-192
 setting village
 lost present
 area A Snowy Lane
-area B Inn
-area C Bakery
-area D Ice Rink
-area E Market
-area F Post Office
-kind p block fence
-kind a sit armchair
-kind o block bread oven
-kind 8 block snow bank
-kind y block stall
-kind 4 sit wagon
+area B Post Office
+area C Ice Rink
+area D Square
+area E Inn
+area F Bakery
+kind 0 block log pile
+kind 7 block pine tree
 kind e block postbox
+kind 3 sit mail sacks
+kind 9 block ice sculpture
+kind i block hedge
+kind t block small table
+kind u block till counter
 grid Village 7 7
-D.. D.. D.. D.. B.. B.. B..
-D.. D82 D82 D.. Ba. B.. Ba.
-A.. A.. Ap1 Ap1 Ap1 A.. A..
-A.. A.. A.. A.. A.. A.. A..
-E.. E.. E.. Co. C.. Fe. F..
-E.. E43 E43 C.. C.. F.. F..
-E.. Ey. E.. C.. C.. F.. F..
-open Village 2 6 S door
-open Village 5 5 N door
-open Village 5 7 N door
-open Village 1 5 N window
-open Village 1 6 N window
+B.. Be. B.. B.. E.. E.. Et.
+B.. B.. B32 B32 E.. E.. E..
+A.. A.. A.. A.. A.. A7. A..
+A01 A01 A01 A.. A.. A.. A..
+D.. Di4 Di4 F.. F.. C.. C..
+D.. Di4 D.. Fu5 Fu5 C93 C93
+D.. D.. D.. F.. F.. C.. C..
+open Village 2 1 S door closed
+open Village 2 5 S door
+open Village 5 4 N door
+open Village 1 2 N window
+open Village 1 3 N window
+open Village 2 4 S window
+open Village 1 7 N window
 open Village 1 7 E window
-open Village 5 4 W window
+open Village 5 5 N window
 open Village 7 4 S window
-open Village 5 6 N window
-open Village 5 7 E window
-person P Pebble f
-person C Comet m
-person N Noel m
-person T Tinsel m
+open Village 7 5 S window
 person B Blitzen m
+person T Tinsel m
+person F Frosty m
+person D Dasher m
 person M Mrs_Claus f
+person G Ginger m
 silent ? Present m
-barred animals CB B C F off a 4
-clue P offset M * 1
-clue P is front window
-clue C is line row 8
-clue N is beside 8
-clue T is line col o
-clue B is row 7
-clue M is col 5
-extra P is not border
-extra N is line col 8
-extra T is in C
-extra M is front door
-solution P=1:4:6 C=1:2:1 N=1:1:2 T=1:6:4 B=1:7:3 M=1:5:5 ?=1:3:7
+barred animals BD B E F off 3
+barred outdoors F B E F
+clue B dir M 0 -1
+clue T with D
+clue T is front window
+clue F is not border
+clue D only beside 0
+clue M is line row t
+clue M is areacorner
+clue G only on 3
+extra B is border
+extra B only beside i
+extra T is in A
+extra D is line col i
+extra M is in B
+solution B=1:6:1 T=1:4:5 F=1:5:6 D=1:3:2 M=1:1:4 G=1:2:3 ?=1:7:7
 ''',
   '''
 case christmas-normal-193
@@ -26055,64 +26012,67 @@ solution M=1:2:2 N=1:7:5 J=1:6:7 B=1:1:1 G=1:3:4 T=1:4:3 ?=1:5:6
 case christmas-hard-002
 setting workshop
 lost star
-area A Mail Room
-area B Wrapping Room
-area C Paint Room
-area D Toy Bench
-area E Break Room
-area F Store Room
+area A Loading Bay
+area B Break Room
+area C Wrapping Room
+area D Mail Room
+area E Store Room
+area F Toy Bench
+kind 0 sit wagon
+kind l block long table
+kind u sit stool
+kind 6 block wrapping table
+kind t block small table
 kind 2 block postbox
 kind 5 sit mail sacks
-kind 6 block wrapping table
-kind j block paint pot
+kind 7 block candle
 kind w block workbench
 kind 3 block work table
-kind a sit armchair
-kind 7 block candle
 grid Workshop 7 7
-D.. Dw. D.. A.. A.. E.. E..
-D.. D.. D.. A51 A2. E.. E..
-D.. D.. D33 A51 A.. E.. Ea.
-D.. D.. D33 A.. A.. E.. Ea.
-B.. B.. B.. C.. C.. F.. F7.
-B.. B.. B.. C.. Cj. F.. F7.
-B62 B62 B.. C.. Cj. F.. F..
-open Workshop 1 4 W door
-open Workshop 5 2 N door closed
-open Workshop 4 6 W door closed
+F.. Fw. F35 C.. Ct. Cu. A..
+F.. F.. F35 C.. C63 C63 A..
+F.. F.. F.. C.. C.. C.. A01
+B.. Bu. B.. C.. C.. C.. A01
+Bl2 Bl2 B.. D2. D.. D.. A..
+E.. E7. E7. D.. D.. D.. A..
+E.. E.. E.. D.. D54 D54 A..
+open Workshop 3 4 W door
+open Workshop 4 1 N door closed
 open Workshop 5 5 N door
-open Workshop 5 6 N door
-open Workshop 1 4 N window
-open Workshop 7 1 S window
-open Workshop 7 3 S window
+open Workshop 7 3 E door closed
+open Workshop 6 6 E door
+open Workshop 5 1 W window
+open Workshop 1 6 N window
+open Workshop 3 6 E window
 open Workshop 7 5 S window
-open Workshop 1 1 W window
-open Workshop 3 1 W window
-open Workshop 1 7 E window
-open Workshop 2 7 E window
 open Workshop 7 6 S window
-open Workshop 7 7 S window
-person S Santa m hat,glasses,scarf
-person P Pebble f
-person G Ginger m hat
-person N Noel m
+open Workshop 6 1 W window
+open Workshop 7 2 S window
+open Workshop 1 2 N window
+open Workshop 1 3 N window
+person P Pebble f hat,scarf
 person T Tinsel m
-person M Mrs_Claus f
+person G Ginger m glasses,scarf
+person N Noel m
+person F Frosty m hat
+person J Juniper f hat,scarf
 silent ? Star m
-clue S is line col a
-clue P is on 5
-clue G is beside j
-clue N is not beside 3
-clue T dir S 1 0
-clue T is in B|C
-clue M is col 3
-clue M only beside 3
-extra S is in E
-extra G is line row 7
-extra N is line row 6
-extra N is in F
-extra T is line col w
-solution S=1:1:7 P=1:3:4 G=1:5:5 N=1:7:6 T=1:6:2 M=1:2:3 ?=1:4:1
+barred outdoors F B C D E F off 0
+clue P dir F 1 -1
+clue T is not in A
+clue G others hat 1
+clue G only beside 2
+clue N offset P -1 *
+clue N is beside l
+clue F is line row 6
+clue J notwith N
+clue * group scarf not border
+extra P is in A|D
+extra P is in D|E
+extra T is line col 6
+extra N is not border
+extra J is beside 3
+solution P=1:5:6 T=1:7:5 G=1:6:4 N=1:4:2 F=1:2:7 J=1:3:3 ?=1:1:1
 ''',
   '''
 case christmas-hard-003
@@ -26181,60 +26141,58 @@ case christmas-hard-004
 setting village
 lost mitten
 area A Snowy Lane
-area B Square
-area C Bakery
-area D Inn
-area E Ice Rink
-area F Post Office
-kind i block hedge
+area B Ice Rink
+area C Post Office
+area D Square
+area E Market
+area F Bakery
 kind l block lantern
-kind g sit sleigh
-kind z block pastry case
-kind h block long table
-kind 9 block ice sculpture
+kind 0 block log pile
+kind j sit sledge
 kind e block postbox
+kind y block stall
+kind h block long table
+kind o block bread oven
 grid Village 7 7
-E.. E.. E95 E.. C.. C.. C..
-E.. E.. E95 E.. C.. Cz3 Cz3
+D.. D.. D.. F.. Fo. B.. B..
+D.. Dj. D.. F.. Fo. Bj. B..
+D.. D.. Dj. F.. F.. B.. Bj.
+A01 A01 A01 A.. A.. A.. A..
 A.. A.. A.. A.. A.. Al. A..
-Ai1 Ai1 A.. A.. A.. A.. A..
-B.. B.. B.. D.. D.. F.. F..
-B.. B.. B.. D.. Dh4 F.. F..
-B.. Bg2 Bg2 D.. Dh4 Fe. F..
-open Village 2 5 S door
-open Village 5 5 N door closed
-open Village 5 6 N door
-open Village 1 5 W window
-open Village 1 6 N window
-open Village 2 5 W window
-open Village 6 4 W window
-open Village 7 4 S window
-open Village 6 7 E window
+Ey. E.. E.. Eh2 C.. C.. C..
+E.. E.. E.. Eh2 C.. C.. Ce.
+open Village 3 5 S door
+open Village 6 5 N door closed
+open Village 6 7 N window
+open Village 7 5 W window
 open Village 7 7 E window
-person C Comet m scarf
-person D Dasher m
-person V Vixen f hat,glasses
-person S Santa m
-person J Juniper f
-person F Frosty m hat,glasses
+open Village 1 5 N window
+open Village 2 4 W window
+open Village 2 5 E window
+person T Tinsel m hat
+person B Blitzen m
+person C Comet m hat,glasses
+person V Vixen f hat
+person G Ginger m glasses
+person N Noel m hat,glasses
 silent ? Mitten m
-barred animals CDV C D F off g
-barred outdoors F C D F off g
-clue C only beside 9
-clue D dir C 0 1
-clue D is line col 9
-clue V dir D 1 1
-clue S is row 1
-clue J is line row e
-clue J only beside e
-clue F others m 0
-extra C is line row z
-extra D is in A|F
-extra V is line row i
-extra S is in C
-extra S is areacorner
-extra F is in B
-solution C=1:2:2 D=1:3:3 V=1:4:4 S=1:1:5 J=1:7:7 F=1:6:1 ?=1:5:6
+barred animals BCV C F off j
+clue T is row 3
+clue T is in C|D
+clue B dir T -1 -1
+clue B is col 2
+clue C others hat 1
+clue C is line col e
+clue V others f 0
+clue G is front door
+clue N is row 5
+extra T is areacorner
+extra B is in A|D
+extra V is line row o
+extra V is beside j
+extra G is in A|C
+extra N is not border
+solution T=1:3:3 B=1:1:2 C=1:4:7 V=1:2:1 G=1:6:5 N=1:5:4 ?=1:7:6
 ''',
   '''
 case book-christmas-04-40
@@ -26903,49 +26861,46 @@ kind l block lantern
 kind e block postbox
 kind y block stall
 kind h block long table
-kind j sit sledge
-kind a sit armchair
+kind i block hedge
 kind 8 block snow bank
 grid Village 7 7
-Ch2 Cy. C.. Be. B.. F83 F..
-Ch2 C.. C.. B.. B.. F83 F..
-C.. C.. C.. B.. B.. F.. F..
+C.. C.. C.. Be. B.. F.. F..
+Cy. Ch2 C.. B.. B.. F.. F85
+C.. Ch2 C.. B.. B.. F.. F85
 Al. A.. A.. A.. A.. A.. Al.
 A.. A41 A41 A.. A.. A.. A..
-D.. D.. Dj. Dj. E.. E.. Ea.
-D.. D.. D.. D.. E.. E.. Ea.
+D.. D.. Di3 Di3 E.. E.. E..
+D.. D.. Di3 D.. E.. Eh4 Eh4
 open Village 3 5 S door
-open Village 6 6 N door closed
+open Village 6 7 N door
 open Village 1 5 N window
-open Village 2 4 W window
-open Village 2 5 E window
-open Village 6 5 W window
-open Village 6 7 E window
+open Village 1 5 E window
+open Village 3 4 W window
+open Village 6 6 N window
 open Village 7 5 S window
-person F Frosty m
-person J Juniper f scarf
+open Village 7 7 E window
+person N Noel m scarf
 person B Blitzen m
-person G Ginger m scarf
-person M Mrs_Claus f hat
-person T Tinsel m
+person V Vixen f scarf
+person P Pebble f hat
+person G Ginger m
+person S Santa m scarf
 silent ? Stocking m
-barred animals B B E off 4 j a
-barred outdoors F B E off 4
-clue F is line row l
-clue J is front window
-clue J is row 1
-clue B is not in D
-clue B offset F * 1
-clue G is line col e
-clue M is line row h
-clue T is in B|E
-clue T is front door
-extra F is beside 4
-extra B is in B|C
-extra G is in C|D
-extra M is border
-extra M is in B|F
-solution F=1:4:2 J=1:1:5 B=1:3:3 G=1:7:4 M=1:2:7 T=1:6:6 ?=1:5:1
+barred animals BV B E off 4
+clue N others m 0
+clue N is in C|F
+clue B offset P -2 2
+clue V only beside l
+clue P is line row h
+clue G only on 4
+clue S is line col y
+extra N is in C
+extra B is in D|F
+extra B is line row e
+extra V is line row l
+extra P is in A|B
+extra S is in D|E
+solution N=1:2:3 B=1:1:7 V=1:4:6 P=1:3:5 G=1:5:2 S=1:6:1 ?=1:7:4
 ''',
   '''
 case christmas-hard-017
@@ -27484,67 +27439,67 @@ solution J=1:2:3 V=1:1:5 S=1:4:1 M=1:3:7 T=1:5:6 P=1:6:2 ?=1:7:4
 case christmas-hard-026
 setting workshop
 lost wreath
-area A Break Room
-area B Paint Room
-area C Store Room
+area A Paint Room
+area B Store Room
+area C Mail Room
 area D Wrapping Room
-area E Mail Room
-area F Toy Bench
-kind r sit round rug
-kind e sit two-seat sofa
+area E Toy Bench
+area F Break Room
 kind j block paint pot
-kind m block wardrobe
-kind 6 block wrapping table
-kind 2 block postbox
-kind w block workbench
 kind 3 block work table
+kind q block crate
+kind 2 block postbox
+kind 5 sit mail sacks
+kind 6 block wrapping table
+kind k block sack
+kind w block workbench
+kind u sit stool
+kind r sit round rug
 grid Workshop 7 7
-F.. Fw. F.. A.. Ae1 C.. C..
-F.. F.. F34 Ar. Ae1 C.. C..
-F.. F.. F34 A.. A.. C.. Cm2
-F.. F.. F.. Ar. A.. C.. Cm2
-D.. D.. D.. B.. B.. E.. E2.
-D.. D.. D.. Bj. B.. E.. E..
-D63 D63 D.. B.. Bj. E.. E..
+E.. E.. E.. A.. A.. C.. C..
+Eu. E.. E.. A.. A.. C2. C52
+E.. Eu. E.. A31 A31 C.. C52
+E.. E.. Ew. A.. Aj. C.. C..
+D.. D.. D.. B.. Bq. F.. F..
+Dk. D.. D.. Bq. B.. Fr. Fr.
+D.. D63 D63 B.. B.. F.. F..
 open Workshop 1 4 W door
-open Workshop 5 3 N door
-open Workshop 3 6 W door
-open Workshop 5 5 N door
+open Workshop 5 2 N door closed
+open Workshop 1 6 W door
+open Workshop 5 4 N door
 open Workshop 5 6 N door closed
-open Workshop 1 4 N window
+open Workshop 1 5 N window
 open Workshop 7 4 S window
 open Workshop 1 7 E window
 open Workshop 4 7 E window
-open Workshop 5 1 W window
-open Workshop 7 3 S window
+open Workshop 7 1 S window
+open Workshop 7 2 S window
+open Workshop 1 1 W window
+open Workshop 1 3 N window
 open Workshop 5 7 E window
 open Workshop 6 7 E window
-open Workshop 1 1 W window
-open Workshop 3 1 W window
-person S Santa m scarf
-person M Mrs_Claus f scarf
+person P Pebble f scarf
+person M Mrs_Claus f hat
 person J Juniper f
-person G Ginger m glasses,scarf
 person N Noel m
-person T Tinsel m
+person S Santa m
+person G Ginger m hat
 silent ? Wreath m
-clue S dir T -1 -1
-clue M is in C|E
-clue M is not areacorner
-clue J is row 3
-clue G is line row w
-clue G is col 7
-clue N is row 5
+clue P offset S -2 1
+clue M is in B
+clue J is line col u
 clue N is front window
-clue T with N
-clue * count 1 on e
-extra S is in F
-extra S is not border
-extra M is in B|E
-extra J is line col j
-extra T is line row j
-extra T is in B|D
-solution S=1:4:2 M=1:6:6 J=1:3:4 G=1:1:7 N=1:5:1 T=1:7:3 ?=1:2:5
+clue N is beside u
+clue S others scarf 1
+clue G only beside q
+extra P is in C|F
+extra P is in A|C
+extra M is line row 6
+extra J only beside 6
+extra S is line row w
+extra S is in C
+extra G is beside q x2
+solution P=1:2:7 M=1:7:5 J=1:6:2 N=1:1:1 S=1:4:6 G=1:5:4 ?=1:3:3
 ''',
   '''
 case christmas-hard-027
@@ -27610,61 +27565,60 @@ case christmas-hard-028
 setting village
 lost toy_drum
 area A Snowy Lane
-area B Inn
-area C Market
-area D Ice Rink
-area E Post Office
-area F Bakery
-kind i block hedge
-kind 7 block pine tree
+area B Post Office
+area C Inn
+area D Bakery
+area E Ice Rink
+area F Square
+kind g sit sleigh
 kind j sit sledge
-kind t block small table
-kind y block stall
-kind 2 sit toboggan
 kind e block postbox
-kind o block bread oven
+kind t block small table
+kind z block pastry case
+kind 2 sit toboggan
+kind x block fir tree
 grid Village 7 7
-C.. Cy. C.. F.. F.. D.. D22
-C.. C.. C.. Fo. F.. D.. D22
-C.. C.. Cy. F.. Fo. D.. D..
-Ai1 A7. A.. A.. A.. A.. A7.
-Ai1 A.. A.. Aj. A.. A.. A..
-B.. B.. B.. B.. E.. Ee. E..
-Bt. Bt. B.. B.. E.. E.. E..
-open Village 3 4 S door closed
-open Village 6 3 N door
+E.. E.. Ct. Ct. F.. F.. F..
+E23 E23 C.. C.. F.. F.. F..
+E.. E.. C.. C.. F.. Fx. F..
+A.. A.. A.. A.. A.. Aj. A..
+Ag1 Ag1 A.. A.. A.. A.. Aj.
+D.. Dz2 Dz2 D.. B.. Be. B..
+D.. D.. D.. D.. B.. B.. B..
+open Village 3 3 S door
+open Village 6 4 N door closed
 open Village 6 5 N door closed
-open Village 6 2 N window
+open Village 7 5 S window
+open Village 7 6 S window
+open Village 1 3 W window
+open Village 1 4 E window
+open Village 3 4 E window
+open Village 6 1 W window
+open Village 7 1 S window
 open Village 7 1 W window
-open Village 7 3 S window
-open Village 6 7 N window
-open Village 7 7 S window
-open Village 1 4 N window
-open Village 1 5 N window
-open Village 2 5 E window
-person V Vixen f scarf
-person G Ginger m
-person S Santa m glasses
-person J Juniper f hat,scarf
-person T Tinsel m hat,glasses
-person P Pebble f hat,scarf
+person V Vixen f
+person P Pebble f
+person B Blitzen m
+person G Ginger m hat
+person D Dasher m hat,scarf
+person M Mrs_Claus f hat
 silent ? Toy_drum m
-barred animals V B E F off j 2
-clue V is line col y
-clue G is line col 2
-clue S offset V -3 *
-clue S is in C|E
-clue J only beside j
-clue T is beside t
-clue P is in C|D
-extra V only beside 7
-extra G is in D|E
-extra S is in B|C
-extra J is row 5
-extra T is row 6
-extra P is beside 2
-extra P is col 6
-solution V=1:4:3 G=1:3:7 S=1:1:1 J=1:5:5 T=1:6:2 P=1:2:6 ?=1:7:4
+barred animals VBD B C D off g j 2
+clue V is line row 2
+clue P is on g
+clue B dir V 0 1
+clue B is line row t
+clue G alonewith M
+clue G is front door
+clue D is border
+clue M is col 1
+extra V is not border
+extra B is in F
+extra G is in C|D
+extra D is in C|F
+extra D is col 7
+extra M is in D
+solution V=1:2:5 P=1:5:2 B=1:1:6 G=1:6:4 D=1:3:7 M=1:7:1 ?=1:4:3
 ''',
   '''
 case christmas-hard-029
@@ -28218,65 +28172,66 @@ solution V=1:1:6 M=1:4:1 S=1:7:7 N=1:3:3 G=1:6:2 J=1:2:4 ?=1:5:5
 case christmas-hard-038
 setting workshop
 lost present
-area A Wrapping Room
-area B Break Room
-area C Paint Room
-area D Store Room
-area E Toy Bench
-area F Mail Room
-kind 6 block wrapping table
-kind k block sack
-kind l block long table
-kind u sit stool
-kind j block paint pot
-kind h block bookcase
-kind w block workbench
+area A Mail Room
+area B Toy Bench
+area C Wrapping Room
+area D Break Room
+area E Store Room
+area F Paint Room
 kind 2 block postbox
+kind w block workbench
+kind u sit stool
+kind 6 block wrapping table
+kind r sit round rug
+kind z block pool table
+kind y block ladder
+kind j block paint pot
 grid Workshop 7 7
-Eu. Ew. E.. B.. Bl2 Dh3 Dh3
-E.. E.. E.. Bu. Bl2 D.. D..
-E.. Eu. E.. B.. B.. D.. D..
-E.. E.. E.. B.. B.. D.. D..
-A.. A.. A.. C.. Cj. F.. F..
-A.. A.. A61 C.. C.. F.. F2.
-A.. Ak. A61 C.. Cj. F.. F..
-open Workshop 4 4 W door
-open Workshop 5 2 N door
-open Workshop 3 6 W door closed
-open Workshop 5 4 N door
-open Workshop 5 7 N door
+B.. B.. B.. A.. A.. Ey3 E..
+B.. B.. Bu. A2. A.. Ey3 E..
+B.. Bu. Bw. A.. A.. Ey3 E..
+B.. B.. B.. A.. A.. E.. E..
+Cr. C.. C.. Dz2 D.. F.. Fj.
+C.. C61 C61 Dz2 D.. F.. F..
+C.. C.. C.. D.. D.. Fj. F..
+open Workshop 1 4 W door
+open Workshop 5 3 N door closed
+open Workshop 4 6 W door closed
+open Workshop 5 5 N door closed
+open Workshop 5 6 N door
+open Workshop 1 4 N window
+open Workshop 1 1 N window
+open Workshop 1 3 N window
 open Workshop 6 1 W window
 open Workshop 7 1 W window
-open Workshop 1 5 N window
 open Workshop 7 4 S window
 open Workshop 1 6 N window
-open Workshop 2 7 E window
-open Workshop 1 2 N window
-open Workshop 1 3 N window
+open Workshop 3 7 E window
+open Workshop 6 7 E window
 open Workshop 7 6 S window
-open Workshop 7 7 E window
-person J Juniper f
-person G Ginger m scarf
-person P Pebble f glasses
-person N Noel m
-person S Santa m hat
+person J Juniper f glasses
+person P Pebble f scarf
+person S Santa m
+person G Ginger m hat,scarf
 person T Tinsel m
+person M Mrs_Claus f hat
 silent ? Present m
-clue J is col 5
-clue G is line col k
-clue P dir T 0 -1
-clue N is front door
-clue N offset S -3 *
-clue N is row 3
-clue S with G
-clue T is in C|D
-extra J is in A|B
-extra G is in A|F
-extra P is in E|F
-extra P is in D|E
-extra S is in A
-extra T is col 4
-solution J=1:4:5 G=1:5:2 P=1:1:3 N=1:3:6 S=1:6:1 T=1:7:4 ?=1:2:7
+clue J is not beside w
+clue P dir J -1 0
+clue P is not areacorner
+clue S is in E
+clue S is front window
+clue G is row 4
+clue T is line col w
+clue M is col 5
+clue * group hat border
+extra J is beside z
+extra P is in C|F
+extra G is in B|E
+extra G is in A|B
+extra T is front door
+extra M is line row y
+solution J=1:7:4 P=1:6:6 S=1:3:7 G=1:4:1 T=1:5:3 M=1:1:5 ?=1:2:2
 ''',
   '''
 case christmas-hard-039
@@ -28944,56 +28899,58 @@ area F Store Room
 kind w block workbench
 kind k block sack
 kind 2 block postbox
-kind 5 sit mail sacks
 kind 6 block wrapping table
 kind j block paint pot
-kind z block pool table
-kind q block crate
+kind l block long table
+kind u sit stool
 grid Workshop 7 7
-A.. A.. A.. B2. B.. Ez3 Ez3
-A.. A.. A.. B.. B51 E.. E..
-Ak. A.. A.. B.. B51 E.. E..
+A.. A.. A.. B2. B.. Eu. El2
+A.. A.. A.. B.. B.. E.. El2
+Ak. A.. A.. B.. B.. E.. E..
 Aw. A.. Ak. B.. B.. E.. E..
-C.. C.. C62 D.. Dj. Fq. F..
-C.. C.. C62 D.. Dj. F.. F..
-C.. C.. C.. D.. D.. F.. F..
+C.. C.. Ck. D.. D.. F.. F..
+C.. C.. C61 D.. Dj. F.. Fk.
+C.. C.. C61 Dj. D.. F.. Fk.
 open Workshop 2 4 W door
 open Workshop 5 2 N door
-open Workshop 4 6 W door
-open Workshop 5 4 N door closed
+open Workshop 3 6 W door closed
+open Workshop 5 5 N door closed
 open Workshop 5 7 N door
-open Workshop 1 1 N window
 open Workshop 1 1 W window
-open Workshop 1 4 N window
+open Workshop 1 3 N window
+open Workshop 1 5 N window
 open Workshop 7 1 S window
 open Workshop 7 1 W window
-open Workshop 7 5 S window
-open Workshop 1 6 N window
+open Workshop 7 4 S window
+open Workshop 1 7 E window
 open Workshop 4 7 E window
-open Workshop 7 6 S window
+open Workshop 6 7 E window
 open Workshop 7 7 E window
-person M Mrs_Claus f glasses
-person S Santa m
-person G Ginger m
+person P Pebble f scarf
+person N Noel m glasses
+person T Tinsel m hat
+person M Mrs_Claus f
 person J Juniper f
-person P Pebble f hat,scarf
-person T Tinsel m hat,glasses
+person G Ginger m
 silent ? Mitten m
-clue M offset J 3 -1
-clue S is beside z
-clue S is col 7
-clue G others f 0
-clue J only beside 5
-clue P is line row 2
-clue P is col 2
-clue T is not areacorner
-extra M is row 7
-extra M is in D|E
-extra G is in C
-extra J is front door
-extra T is not border
-extra T is in A|F
-solution M=1:7:4 S=1:2:7 G=1:5:1 J=1:4:5 P=1:1:2 T=1:6:6 ?=1:3:3
+clue P offset T -1 3
+clue N is line col k
+clue T is in A|D
+clue M dir N 0 1
+clue M is in A|B
+clue M is not in B
+clue J is not front door
+clue J is in C|E
+clue G is not in A
+clue G is in A|C
+clue * count 0 on u
+extra P is in D|E
+extra P is in B|E
+extra N is row 1
+extra T is col 4
+extra J is line row l
+extra G is row 6
+solution P=1:4:7 N=1:1:1 T=1:5:4 M=1:3:3 J=1:2:6 G=1:6:2 ?=1:7:5
 ''',
   '''
 case christmas-hard-051
@@ -29070,72 +29027,66 @@ case christmas-hard-052
 setting village
 lost stocking
 area A Snowy Lane
-area B Bakery
-area C Inn
-area D Square
+area B Ice Rink
+area C Bakery
+area D Inn
 area E Market
-area F Ice Rink
-area G Post Office
-kind g sit sleigh
-kind n block snow pile
-kind u block till counter
-kind a sit armchair
-kind l block lantern
-kind y block stall
+area F Post Office
+area G Square
 kind 4 sit wagon
-kind 9 block ice sculpture
 kind j sit sledge
+kind 9 block ice sculpture
+kind o block bread oven
+kind h block long table
+kind y block stall
 kind e block postbox
 kind 5 block service desk
+kind i block hedge
 grid Village 8 8
-F95 Fj. F.. Bu2 Bu2 Dg3 D.. Dl.
-F95 F.. F.. B.. B.. Dg3 D.. D..
-F.. F.. F.. B.. B.. D.. D.. D..
-A.. A.. A.. A.. A.. An. A.. A..
-A.. Ag1 Ag1 A.. A.. A.. A.. An.
-Ey. E44 E44 G.. G.. G.. C.. C..
-E.. E.. E.. G56 G56 G.. Ca. C..
-E.. E.. E.. Ge. G.. G.. C.. C..
+B.. B.. B.. D.. D.. E.. E.. Eh4
+B.. B.. B.. D.. Dh3 E.. E.. Eh4
+B.. B92 B92 D.. Dh3 Ey. E.. E..
+A.. A.. A.. A.. A41 A41 Aj. A..
+A.. A.. A.. A.. Aj. A.. A.. A..
+G.. Gi6 G.. F55 F.. F.. C.. C..
+Gi6 Gi6 G.. F55 F.. F.. C.. C..
+G.. G.. G.. Fe. F.. F.. Co. C..
 open Village 3 4 S door
 open Village 6 6 N door
-open Village 6 7 N door
-open Village 1 5 N window
-open Village 2 4 W window
-open Village 2 5 E window
-open Village 7 8 E window
+open Village 6 8 N door closed
+open Village 6 8 E window
 open Village 8 8 E window
-open Village 6 5 N window
-open Village 8 4 S window
+open Village 1 4 W window
+open Village 1 5 N window
+open Village 3 5 E window
+open Village 6 4 N window
+open Village 7 4 W window
 open Village 8 6 S window
-person N Noel m
-person B Blitzen m glasses
-person F Frosty m glasses
-person S Santa m hat,scarf
+person G Ginger m hat,glasses
+person V Vixen f
+person T Tinsel m scarf
 person C Comet m hat
-person P Pebble f hat,scarf
-person T Tinsel m glasses
+person P Pebble f
+person N Noel m hat,glasses,scarf
+person M Mrs_Claus f
 silent ? Stocking m
-barred animals BC B C G off g a 4 j
-barred outdoors F B C G off g 4
-clue N with F
-clue N is on j
-clue B offset T -3 *
-clue B is beside g
-clue F dir P -1 0
-clue S alonewith P
-clue S is line col 5
-clue C offset P * 2
-clue C is col 7
-clue P is in D|G
-clue T is in C
-extra B is in A|F
-extra F is beside 9
-extra F is border
-extra S is in A|G
-extra C is line row 9
-extra P is col 5
-extra T is beside a
-solution N=1:1:2 B=1:4:3 F=1:3:1 S=1:6:4 C=1:2:7 P=1:8:5 T=1:7:8 ?=1:5:6
+barred animals VC C D F off 4 j
+clue G offset M * -1
+clue V is border
+clue V is row 5
+clue T is front window
+clue C is line col h
+clue P is in D|E
+clue N is in D|F
+clue M is line row e
+clue M is line col y
+clue * group scarf not border
+extra G only beside 5
+extra T is not border
+extra P is in A|E
+extra P is beside h
+extra N is col 4
+solution G=1:6:5 V=1:5:1 T=1:7:3 C=1:3:8 P=1:1:7 N=1:2:4 M=1:8:6 ?=1:4:2
 ''',
   '''
 case christmas-hard-053
@@ -29741,77 +29692,76 @@ case christmas-hard-062
 setting workshop
 lost wreath
 area A Loading Bay
-area B Toy Bench
-area C Store Room
+area B Store Room
+area C Paint Room
 area D Wrapping Room
-area E Paint Room
-area F Break Room
-area G Mail Room
-kind g sit sleigh
-kind w block workbench
-kind b sit long bench
-kind 3 block work table
+area E Mail Room
+area F Toy Bench
+area G Break Room
+kind 0 sit wagon
 kind m block wardrobe
-kind 6 block wrapping table
-kind t block small table
-kind u sit stool
+kind 7 block candle
 kind j block paint pot
-kind e sit two-seat sofa
-kind r sit round rug
+kind 4 block drying rack
+kind 6 block wrapping table
 kind 2 block postbox
+kind 1 block service desk
+kind w block workbench
+kind 3 block work table
+kind l block long table
+kind u sit stool
 grid Workshop 8 8
-A.. A.. A.. A.. Ag1 Ag1 A.. A..
-B.. B.. Bw. B.. Cm4 Cm4 F.. F..
-B.. B.. B.. B.. C.. C.. F.. F..
-B.. B.. B33 B33 C.. C.. Fr. Fe7
-B.. Bb2 Bb2 Bb2 C.. C.. F.. Fe7
-Dt. D65 D65 E.. E36 E36 G.. G..
-Du. D.. D.. Ej. E.. E.. G.. G..
-D.. D.. D.. E.. E.. E.. G.. G2.
-open Workshop 3 5 W door
-open Workshop 3 7 W door
-open Workshop 6 7 N door closed
-open Workshop 8 6 E door
-open Workshop 8 3 E door
-open Workshop 2 4 N door
-open Workshop 2 1 N window
-open Workshop 2 3 N window
-open Workshop 2 6 N window
-open Workshop 8 1 S window
-open Workshop 8 3 S window
-open Workshop 8 4 S window
-open Workshop 2 7 N window
-open Workshop 3 8 E window
+F.. F.. F.. F.. B7. B.. E.. E..
+F.. F.. F.. F.. B.. Bm2 E.. E15
+F.. F36 Fw. F.. B.. Bm2 E.. E15
+F.. F36 F.. F.. B.. B.. E.. E2.
+D.. D.. D.. C.. C.. C43 G.. G..
+D.. D.. D.. C.. Cj. C43 Gu. G..
+D64 D64 D.. C.. C.. C.. Gl7 Gl7
+A.. A.. A.. A.. A.. A.. A01 A01
+open Workshop 4 5 W door
+open Workshop 5 1 N door
+open Workshop 5 4 N door
+open Workshop 4 7 W door
+open Workshop 5 7 N door
+open Workshop 7 4 S door closed
+open Workshop 1 6 N window
+open Workshop 7 5 S window
+open Workshop 5 1 W window
+open Workshop 7 3 S window
+open Workshop 1 8 E window
+open Workshop 2 8 E window
+open Workshop 1 1 W window
+open Workshop 4 1 W window
+open Workshop 6 8 E window
 open Workshop 7 8 E window
-open Workshop 8 8 S window
-person P Pebble f glasses,scarf
-person D Dasher m hat,glasses,scarf
-person J Juniper f glasses,scarf
-person S Santa m hat,glasses
-person G Ginger m
-person T Tinsel m hat
-person M Mrs_Claus f hat
+person M Mrs_Claus f scarf
+person F Frosty m
+person J Juniper f
+person S Santa m hat
+person P Pebble f hat
+person G Ginger m glasses
+person N Noel m scarf
 silent ? Wreath m
-barred animals D B C D E F G off g b u e
-clue P is in D|E
-clue D is not front door
-clue J offset T 2 *
-clue J is beside e
-clue S is line row b
-clue S is col 6
-clue G others f 1
-clue G is row 7
-clue T dir D 1 -1
-clue T only beside w
-clue M is in G
+barred outdoors F B C D E F G off 0
+clue M dir S 0 -1
+clue F dir N 0 -1
+clue J is beside 7
+clue S is not in C
+clue P is in C
+clue G others hat 1
+clue G is line col 1
+clue N is front window
+clue * group scarf border
+clue * count 1 on u
+extra M is line row w
+extra M is in E|F
+extra F is line col 6
+extra S is beside l
 extra P is front door
-extra P is front window
-extra D is line col 6
-extra J is not border
-extra G is line col g
-extra T is line row m
-extra M is line row t
-solution P=1:8:4 D=1:1:3 J=1:4:7 S=1:5:6 G=1:7:5 T=1:2:2 M=1:6:8 ?=1:3:1
+extra G is areacorner
+extra N is in B|E
+solution M=1:3:1 F=1:8:2 J=1:2:5 S=1:6:7 P=1:7:4 G=1:5:8 N=1:1:6 ?=1:4:3
 ''',
   '''
 case christmas-hard-063
@@ -29888,72 +29838,67 @@ case christmas-hard-064
 setting village
 lost toy_drum
 area A Snowy Lane
-area B Square
-area C Inn
+area B Post Office
+area C Bakery
 area D Ice Rink
-area E Post Office
-area F Bakery
-area G Market
-kind 4 sit wagon
-kind 7 block pine tree
+area E Market
+area F Inn
+area G Square
 kind i block hedge
-kind w sit long bench
-kind r sit round rug
-kind 9 block ice sculpture
+kind n block snow pile
 kind e block postbox
-kind 5 block service desk
-kind u block till counter
+kind o block bread oven
+kind j sit sledge
+kind 8 block snow bank
 kind y block stall
+kind 4 sit wagon
+kind t block small table
+kind g sit sleigh
 grid Village 8 8
-Gy. G.. Gy. F.. Fu6 Fu6 D94 D94
-G.. G.. G.. F.. F.. F.. D.. D..
-A.. A.. A.. A7. A.. A.. A.. A41
-A.. Ai2 Ai2 A.. A.. A.. A.. A41
-B.. B.. Bw3 C.. C.. C.. E.. E..
-B.. B.. Bw3 C.. C.. C.. Ee. E..
-B.. B.. Bw3 C.. Cr. C.. E55 E55
-B.. B.. B.. Cr. C.. C.. E.. E..
-open Village 2 6 S door closed
-open Village 5 4 N door
-open Village 5 7 N door
-open Village 5 5 N window
-open Village 5 6 N window
-open Village 8 4 S window
-open Village 5 8 N window
-open Village 7 8 E window
-open Village 1 4 N window
+D.. D.. D.. B.. B.. E.. E.. E..
+D82 D.. D.. B.. B.. Ey. E43 E43
+D82 D.. D.. B.. B.. E.. E.. E..
+D.. D.. Dj. Be. B.. E.. E.. E..
+A.. A.. A.. A.. A.. A.. A.. A..
+An. A.. An. A.. Ai1 Ai1 A.. A..
+G.. G.. G.. F.. F.. Ft. C.. C..
+G.. Gg4 Gg4 F.. F.. Ft. Co. C..
+open Village 4 5 S door closed
+open Village 7 4 N door
+open Village 7 7 N door closed
 open Village 1 5 N window
-open Village 1 6 N window
-person P Pebble f
+open Village 2 5 E window
+open Village 4 5 E window
+open Village 8 7 S window
+open Village 8 8 S window
+open Village 8 4 S window
+open Village 8 5 S window
+person S Santa m hat,glasses,scarf
+person D Dasher m hat
+person C Comet m hat,glasses
+person M Mrs_Claus f hat,glasses
+person B Blitzen m glasses,scarf
+person V Vixen f
 person G Ginger m hat
-person V Vixen f scarf
-person M Mrs_Claus f
-person B Blitzen m hat
-person C Comet m
-person F Frosty m
 silent ? Toy_drum m
-barred animals VBC C E F off 4 w
-barred outdoors F C E F off 4
-clue P is not beside r
-clue G is row 3
-clue V is in D|E
-clue M is beside r
-clue B others any 2
-clue C is line col y
-clue F offset M -2 *
-clue F is col 3
-clue * group hat border
-extra P is in E|F
-extra P is line col 7
-extra G is line col 5
-extra M is line col u
-extra M is not border
-extra B is in B|D
-extra B is in A|B
-extra C is in B|C
-extra C is col 1
-extra F is in B|E
-solution P=1:1:4 G=1:3:8 V=1:2:7 M=1:7:6 B=1:8:2 C=1:6:1 F=1:5:3 ?=1:4:5
+barred animals DCBV B C F off j 4 g
+clue S others f 0
+clue D is in A|G
+clue D is line col i
+clue C is border
+clue C is col 2
+clue M is in A|B
+clue M offset S * -1
+clue B is in A
+clue V dir S 1 0
+clue G dir M -1 1
+clue G is col 8
+extra S is in E|F
+extra S is in D|F
+extra M is in B|D
+extra B is col 7
+extra G is line row 8
+solution S=1:7:5 D=1:5:6 C=1:1:2 M=1:3:4 B=1:6:7 V=1:8:1 G=1:2:8 ?=1:4:3
 ''',
   '''
 case christmas-hard-065
@@ -30700,68 +30645,68 @@ case christmas-hard-076
 setting village
 lost bell
 area A Snowy Lane
-area B Market
-area C Square
-area D Bakery
-area E Inn
-area F Ice Rink
-area G Post Office
-kind g sit sleigh
+area B Inn
+area C Ice Rink
+area D Market
+area E Square
+area F Post Office
+area G Bakery
+kind p block fence
+kind 7 block pine tree
+kind h block long table
 kind j sit sledge
 kind y block stall
-kind w sit long bench
-kind z block pastry case
-kind a sit armchair
-kind 9 block ice sculpture
-kind n block snow pile
+kind l block lantern
+kind g sit sleigh
 kind e block postbox
+kind 3 sit mail sacks
+kind Z block floor lamp
+kind o block bread oven
 grid Village 8 8
-F.. F95 F95 Dz4 Dz4 B.. B.. B..
-Fn. F.. F.. D.. D.. B.. B.. B..
-F.. F.. F.. D.. D.. Bw2 Bw2 Bw2
-F.. F.. F.. D.. D.. B.. B.. By.
-A.. Ag1 Ag1 A.. A.. A.. Aj. Aj.
-A.. A.. A.. A.. A.. A.. A.. A..
-Cg3 C.. C.. G.. G.. G.. E.. Ea.
-Cg3 C.. C.. Ge. G.. G.. E.. E..
-open Village 4 4 S door closed
-open Village 7 4 N door
-open Village 7 7 N door
-open Village 1 5 N window
-open Village 2 5 E window
-open Village 3 5 E window
-open Village 7 8 N window
-open Village 7 8 E window
-open Village 7 4 W window
-open Village 7 6 N window
-person N Noel m scarf
-person B Blitzen m glasses,scarf
-person D Dasher m hat
-person F Frosty m
-person V Vixen f hat,scarf
-person P Pebble f hat,scarf
-person S Santa m
+C.. C.. C.. G.. G.. E.. E.. E..
+C.. Cj. Cj. G.. Go. E.. Eg4 Eg4
+A.. A.. A.. A.. Ap1 Ap1 Ap1 A7.
+A.. A.. A.. A7. A.. A.. A.. A..
+D.. D.. Dy. F.. F.. F.. B.. B..
+D.. Dl. D.. Fe. F.. F.. B.. Bh2
+D.. D.. D.. FZ. F35 F.. B.. Bh2
+Dh3 Dh3 D.. F.. F35 F.. B.. B..
+open Village 2 4 S door closed
+open Village 5 6 N door
+open Village 5 7 N door
+open Village 5 8 N window
+open Village 6 8 E window
+open Village 5 4 N window
+open Village 5 5 N window
+open Village 6 4 W window
+open Village 1 5 E window
+open Village 2 5 S window
+person F Frosty m hat,scarf
+person P Pebble f hat,glasses
+person G Ginger m hat
+person D Dasher m glasses
+person V Vixen f hat
+person M Mrs_Claus f scarf
+person B Blitzen m
 silent ? Bell m
-barred animals BDV D E G off g j w a
-barred outdoors F D E G off g
-clue N is not front window
-clue N is col 5
-clue B offset D 3 *
-clue D notwith V
-clue F is line row 9
-clue F others m 1
-clue V is not beside g
-clue P offset B * 2
-clue P is in E|G
-clue S is beside e
-clue S offset D * 2
-extra N is in D|G
-extra B is in A|G
-extra D is line row w
-extra F is corner
-extra V only beside w
-extra P is border
-solution N=1:4:5 B=1:6:6 D=1:3:2 F=1:1:1 V=1:2:7 P=1:8:8 S=1:7:4 ?=1:5:3
+barred animals DVB B F G off j g 3
+barred outdoors F B F G off g
+clue F dir G 0 -1
+clue P is on j
+clue P diag F
+clue G dir B -1 0
+clue G is line row e
+clue D is front window
+clue V alonewith P
+clue V is not beside j
+clue M is corner
+clue B notwith V
+extra G is in E|F
+extra D is in A|B
+extra M is line col g
+extra B is line col h
+extra B is in D|G
+solution F=1:3:4 P=1:2:3 G=1:6:6 D=1:4:5 V=1:1:1 M=1:8:8 B=1:7:2 ?=1:5:7
 ''',
   '''
 case christmas-hard-077
@@ -31400,76 +31345,73 @@ setting workshop
 lost mitten
 area A Loading Bay
 area B Paint Room
-area C Store Room
+area C Wrapping Room
 area D Toy Bench
-area E Mail Room
-area F Break Room
-area G Wrapping Room
+area E Store Room
+area F Mail Room
+area G Break Room
 kind q block crate
 kind g sit sleigh
 kind j block paint pot
-kind 4 block drying rack
-kind h block bookcase
-kind 7 block candle
+kind 3 block work table
+kind 6 block wrapping table
 kind w block workbench
 kind b sit long bench
+kind k block sack
+kind m block wardrobe
+kind 7 block candle
 kind 2 block postbox
-kind u sit stool
-kind 6 block wrapping table
-kind t block small table
+kind 1 block service desk
+kind f block fireplace
 grid Workshop 8 8
-D.. D.. Dw. D.. G65 G65 G.. Aq.
-D.. D.. D.. D.. G.. G.. G.. A..
-D.. Db4 Db4 Db4 G.. Gu. Gt. Ag1
-D.. D.. D.. D.. C.. C.. C.. Ag1
-B.. B.. Bj. B42 C.. Ch3 Ch3 A..
-B.. B.. B.. B42 C.. C7. C.. A..
-E.. E.. E.. E.. Fu. F.. F.. A..
-E.. E2. E.. E.. F.. F.. Fu. A..
-open Workshop 2 5 W door closed
-open Workshop 4 5 W door
-open Workshop 5 1 N door closed
+A.. Dw. D.. Db4 D.. C.. C.. C..
+Ag1 D.. D.. Db4 D.. C.. C.. C..
+Ag1 Dk. D.. Db4 D.. C.. C63 C63
+A.. D.. D.. D.. D.. E.. E7. Em5
+A.. B32 B32 Bj. B.. E.. E.. Em5
+Aq. B.. B.. B.. B.. E.. E.. E..
+A.. F.. F16 F16 F.. G.. G.. G..
+A.. F.. F2. F.. F.. G.. G.. Gf.
+open Workshop 2 6 W door
+open Workshop 4 6 W door closed
+open Workshop 5 5 N door
 open Workshop 7 7 N door closed
-open Workshop 7 1 N door
-open Workshop 2 7 E door
-open Workshop 6 1 W window
-open Workshop 4 7 E window
+open Workshop 7 5 N door
+open Workshop 7 2 W door
+open Workshop 5 2 W window
+open Workshop 1 8 N window
+open Workshop 2 8 E window
 open Workshop 1 3 N window
-open Workshop 3 1 W window
-open Workshop 8 1 W window
-open Workshop 8 4 S window
-open Workshop 7 7 E window
-open Workshop 8 5 S window
 open Workshop 1 5 N window
-open Workshop 1 6 N window
-person J Juniper f glasses
-person M Mrs_Claus f glasses,scarf
-person S Santa m hat
-person G Ginger m glasses,scarf
-person T Tinsel m scarf
-person P Pebble f hat,glasses
-person N Noel m hat,scarf
+open Workshop 6 8 E window
+open Workshop 8 2 S window
+open Workshop 8 4 S window
+open Workshop 8 7 S window
+open Workshop 8 8 S window
+person V Vixen f
+person G Ginger m hat,glasses
+person P Pebble f glasses,scarf
+person S Santa m
+person J Juniper f glasses,scarf
+person M Mrs_Claus f hat,scarf
+person N Noel m hat
 silent ? Mitten m
-clue J is beside w
-clue M alonewith N
-clue S is in B|D
-clue G offset T -2 *
-clue G offset S -3 3
-clue T others m 0
-clue P offset T * -2
-clue N is not in E
-clue N is not border
-clue N is line row u
-extra J is border
-extra M is areacorner
-extra M is line col u
-extra S is in B|C
-extra S is front door
-extra G is beside b
-extra T is on g
-extra P is line col 6
-extra P is in G
-solution J=1:1:2 M=1:8:5 S=1:5:1 G=1:2:4 T=1:4:8 P=1:3:6 N=1:7:7 ?=1:6:3
+barred animals V B C D E F G off g b
+clue V notwith S
+clue G is line row w
+clue P is line col 1
+clue P offset J * -1
+clue P offset N -3 *
+clue S only beside 2
+clue J is in B|D
+clue M is front window
+clue N is beside 7
+extra G is in C|G
+extra G is areacorner
+extra J is line row g
+extra J only on b
+extra M is in E|F
+solution V=1:4:1 G=1:1:6 P=1:2:3 S=1:8:2 J=1:3:4 M=1:6:8 N=1:5:7 ?=1:7:5
 ''',
   '''
 case christmas-hard-087
@@ -31549,73 +31491,70 @@ case christmas-hard-088
 setting village
 lost snow_globe
 area A Snowy Lane
-area B Square
-area C Bakery
-area D Inn
-area E Ice Rink
-area F Post Office
-area G Market
-kind g sit sleigh
-kind 7 block pine tree
-kind l block lantern
-kind m sit garden bench
-kind x block fir tree
-kind u block till counter
-kind Z block floor lamp
+area B Inn
+area C Ice Rink
+area D Post Office
+area E Bakery
+area F Market
+area G Square
+kind i block hedge
+kind n block snow pile
+kind h block long table
 kind a sit armchair
 kind 8 block snow bank
-kind j sit sledge
 kind e block postbox
+kind u block till counter
+kind t block small table
+kind c sit stool
 kind y block stall
+kind 4 sit wagon
+kind g sit sleigh
 grid Village 8 8
-E84 E84 E.. C.. C.. Bg2 Bg2 B..
-Ej. E.. E.. C.. C.. B.. B.. Bx.
-E.. Ej. E.. Cu3 Cu3 B.. B.. B..
-E.. E.. E.. C.. CZ. B.. B.. Bm.
-A.. Al. A.. A.. A.. A.. A7. A..
-A.. A.. A.. Ag1 Ag1 A.. A.. A7.
-Gy. Gy. G.. F.. F.. F.. D.. Da.
-G.. G.. G.. F.. F.. Fe. D.. D..
-open Village 4 4 S door
-open Village 7 6 N door closed
-open Village 7 7 N door
+F45 F45 F.. B.. B.. B.. D.. D..
+F.. F.. F.. B.. Bh2 Ba. D.. De.
+F.. F.. Fy. B.. Bh2 B.. D.. D..
+A.. A.. Ai1 Ai1 A.. A.. A.. A..
+A.. A.. A.. Ai1 A.. An. A.. An.
+G.. G.. G.. E.. E.. E.. C.. C..
+G.. G.. Gg6 Ec. Eu4 Eu4 C83 C..
+G.. G.. Gg6 Et. E.. E.. C83 C..
+open Village 3 6 S door closed
+open Village 3 7 S door closed
+open Village 6 5 N door
 open Village 1 4 N window
-open Village 1 5 E window
-open Village 4 4 W window
-open Village 7 8 N window
-open Village 8 7 S window
-open Village 7 4 W window
-open Village 8 6 S window
-person T Tinsel m scarf
-person P Pebble f
+open Village 1 4 W window
+open Village 3 4 S window
+open Village 1 7 N window
+open Village 2 8 E window
+open Village 6 6 N window
+open Village 7 6 E window
+open Village 8 4 W window
+person P Pebble f glasses
 person G Ginger m
-person S Santa m
-person V Vixen f
 person N Noel m
-person F Frosty m
+person B Blitzen m
+person M Mrs_Claus f
+person C Comet m hat
+person V Vixen f hat,scarf
 silent ? Snow_globe m
-barred animals V C D F off g m a j
-barred outdoors F C D F off g
-clue T dir N 1 0
-clue T is in D
-clue P is on g
-clue P is line col e
-clue G is row 6
-clue G is front door
-clue S is col 4
-clue V is areacorner
-clue N others m 0
-clue N is line col y
-clue F is not beside l
-clue F is line col 8
-clue * count 1 on j
-extra T is line col m
-extra S is in C|E
-extra V is in E
-extra V is line row Z
-extra N is line row u
-extra F only beside y
-solution T=1:7:8 P=1:1:6 G=1:6:7 S=1:2:4 V=1:4:3 N=1:3:2 F=1:8:1 ?=1:5:5
+barred animals BCV B D E off a c 4 g
+clue P is in D
+clue G is on c
+clue N is beside h
+clue B offset G * -2
+clue B is in D|F
+clue M is border
+clue C dir P 1 1
+clue C is line row 8
+clue V offset P 1 *
+extra P is line col 8
+extra P is line row h
+extra N is line col u
+extra M is in E|G
+extra M is in B|G
+extra C is in C
+extra V is row 4
+solution P=1:3:7 G=1:7:4 N=1:1:5 B=1:2:2 M=1:6:1 C=1:8:8 V=1:4:6 ?=1:5:3
 ''',
   '''
 case christmas-hard-089
@@ -32260,75 +32199,75 @@ setting workshop
 lost stocking
 area A Loading Bay
 area B Paint Room
-area C Break Room
-area D Toy Bench
-area E Store Room
-area F Mail Room
-area G Wrapping Room
-kind q block crate
+area C Wrapping Room
+area D Mail Room
+area E Break Room
+area F Toy Bench
+area G Store Room
 kind 0 sit wagon
 kind j block paint pot
-kind 3 block work table
-kind x block fir tree
-kind w block workbench
-kind b sit long bench
-kind k block sack
-kind h block bookcase
-kind 2 block postbox
 kind 6 block wrapping table
+kind r sit round rug
+kind 2 block postbox
+kind e sit two-seat sofa
+kind w block workbench
+kind 3 block work table
 kind u sit stool
+kind k block sack
 grid Workshop 8 8
-A.. Aq. A.. A.. A.. A.. A01 A01
-D.. D.. D.. D.. B.. B.. Eq. E..
-D.. Db3 Db3 Db3 B32 Bj. E.. E..
-D.. D.. D.. D.. B32 B.. E.. E..
-D.. Dw. Dk. D.. B.. B.. Eh4 Eh4
-G.. G.. G65 C.. C.. C.. F.. F..
-G.. G.. G65 C.. C.. C.. F2. F..
-G.. Gu. G.. C.. Cx. C.. F.. F..
+A.. A01 A01 A.. A.. A.. A.. A..
+F.. F.. F.. Fw. B.. B.. E.. E..
+F.. F.. F.. F34 B.. Bj. E.. E..
+F.. F.. F.. F34 B.. Bj. Ee3 E..
+F.. F.. Fu. F.. B.. B.. Ee3 Er.
+C62 C.. C.. D.. D2. D.. G.. Gk.
+C62 C.. C.. D.. D.. D.. G.. G..
+Cr. C.. C.. D.. D.. D.. G.. G..
 open Workshop 5 5 W door
-open Workshop 6 1 N door closed
+open Workshop 6 2 N door
 open Workshop 6 4 N door
-open Workshop 4 7 W door
-open Workshop 6 7 W door
-open Workshop 2 3 N door
-open Workshop 2 5 N window
-open Workshop 8 4 S window
-open Workshop 2 2 N window
-open Workshop 5 1 W window
-open Workshop 2 8 N window
-open Workshop 5 8 E window
-open Workshop 8 7 S window
-open Workshop 8 8 E window
+open Workshop 2 7 W door
+open Workshop 7 7 W door closed
+open Workshop 2 5 N door
+open Workshop 2 6 N window
 open Workshop 7 1 W window
 open Workshop 8 1 W window
-person P Pebble f
-person B Blitzen m glasses,scarf
-person T Tinsel m
-person G Ginger m hat,glasses
-person M Mrs_Claus f scarf
-person J Juniper f hat,glasses
+open Workshop 8 5 S window
+open Workshop 2 8 N window
+open Workshop 3 8 E window
+open Workshop 2 1 N window
+open Workshop 5 1 W window
+open Workshop 8 7 S window
+open Workshop 8 8 S window
+person G Ginger m
+person T Tinsel m hat
+person M Mrs_Claus f
 person S Santa m
+person J Juniper f glasses
+person N Noel m scarf
+person F Frosty m
 silent ? Stocking m
-barred animals B B C D E F G off 0 b u
-clue P is line col j
-clue B is line col 6
-clue T is not front door
-clue T is in A|D
-clue G dir S 0 1
-clue G is in B|D
-clue M only beside 2
-clue M is front window
-clue J is line col q
-clue J is beside w
-clue S dir T -1 0
-clue * count 1 on b
-extra P is in B|C
-extra P is in A|C
-extra T is in D|G
-extra G is beside 3
-extra S is in D
-solution P=1:7:6 B=1:1:3 T=1:3:4 G=1:5:5 M=1:8:7 J=1:4:2 S=1:2:1 ?=1:6:8
+barred outdoors F B C D E F G off 0
+clue G is not front door
+clue T others glasses 1
+clue T offset J -2 1
+clue T diag F
+clue M is beside u
+clue M alone
+clue S is col 1
+clue J is not beside j
+clue N notwith M
+clue F is in A|E
+extra G is in C|D
+extra G is line row 6
+extra M is line col 0
+extra S is in C|F
+extra S is front window
+extra J is beside r
+extra J is in E|G
+extra N is in A|B
+extra N is not border
+solution G=1:7:4 T=1:3:8 M=1:4:3 S=1:8:1 J=1:5:7 N=1:2:5 F=1:1:6 ?=1:6:2
 ''',
   '''
 case christmas-hard-099
@@ -32405,69 +32344,70 @@ case christmas-hard-100
 setting village
 lost toy_train
 area A Snowy Lane
-area B Market
-area C Ice Rink
-area D Inn
-area E Bakery
-area F Post Office
-area G Square
-kind i block hedge
+area B Inn
+area C Market
+area D Ice Rink
+area E Post Office
+area F Square
+area G Bakery
+kind 4 sit wagon
 kind n block snow pile
-kind y block stall
-kind m sit garden bench
-kind 9 block ice sculpture
-kind j sit sledge
+kind 7 block pine tree
 kind 1 block piano
-kind o block bread oven
+kind y block stall
+kind q block crate
+kind 9 block ice sculpture
 kind e block postbox
+kind 3 sit mail sacks
+kind g sit sleigh
+kind o block bread oven
 grid Village 8 8
-G.. G.. Gj. Fe. F.. F.. D13 D..
-G.. G.. Gj. F.. F.. F.. D13 D..
-A.. A.. A.. A.. A.. A.. A.. A..
-An. A.. A.. A.. Ai1 Ai1 A.. A..
-Cj. C.. C92 E.. E.. Bm. B.. B..
-C.. C.. C92 E.. E.. B.. B.. B..
-C.. C.. C.. E.. Eo. B.. By. By.
-C.. C.. C.. Eo. E.. B.. B.. B..
-open Village 2 6 S door
-open Village 2 8 S door
-open Village 5 4 N door
-open Village 1 7 N window
+C.. Cy. C.. E34 Ee. E.. B.. B..
+C.. Cq. C.. E34 E.. E.. B.. B..
+C.. C.. C.. E.. E.. E.. B12 B..
+Cy. C.. C.. E.. E.. E.. B12 B..
+A.. A.. A.. A7. A.. A.. A.. A..
+A.. A41 A41 An. A.. A.. A.. A..
+D.. D93 D.. G.. G.. Fg5 F.. F..
+D.. D93 D.. G.. Go. Fg5 F.. F..
+open Village 4 5 S door
+open Village 4 8 S door closed
+open Village 7 5 N door
 open Village 1 8 N window
-open Village 5 5 E window
-open Village 7 5 E window
-open Village 8 4 S window
-open Village 1 4 W window
+open Village 1 8 E window
+open Village 1 4 N window
 open Village 2 4 W window
-person B Blitzen m hat,glasses
-person T Tinsel m hat
-person J Juniper f hat
-person V Vixen f hat,scarf
-person F Frosty m glasses,scarf
-person C Comet m hat,scarf
-person G Ginger m hat,scarf
+open Village 4 6 S window
+open Village 7 5 E window
+open Village 8 5 S window
+person C Comet m glasses
+person P Pebble f glasses,scarf
+person N Noel m hat,scarf
+person S Santa m hat
+person M Mrs_Claus f scarf
+person F Frosty m hat,scarf
+person T Tinsel m
 silent ? Toy_train m
-barred animals BVC D E F off m j
-barred outdoors F D E F
-clue B is in C
-clue B is col 2
-clue T is line col o
-clue J is col 4
-clue V is not areacorner
-clue V offset C 2 1
-clue F offset G 3 *
-clue C is not beside y
-clue G is in F
-extra B is line row o
-extra T is line col i
-extra T is in B|F
-extra J is in B|E
-extra V is in A|B
-extra F is in C|G
-extra F is in A|C
-extra C is row 4
-extra G is line col m
-solution B=1:8:2 T=1:1:5 J=1:7:4 V=1:6:8 F=1:5:1 C=1:4:7 G=1:2:6 ?=1:3:3
+barred animals C B E G off 4 3 g
+barred outdoors F B E G off 4 g
+clue C others m 0
+clue C is in C|D
+clue P is front door
+clue N dir F 0 1
+clue N is col 4
+clue S is row 2
+clue S is line col 1
+clue M only on 4
+clue M is line col y
+clue F is corner
+clue T with P
+clue T is line row e
+extra C is in B|C
+extra P is line row y
+extra N is in A|G
+extra F is col 1
+extra T is in B|E
+solution C=1:3:3 P=1:4:5 N=1:7:4 S=1:2:7 M=1:6:2 F=1:8:1 T=1:1:6 ?=1:5:8
 ''',
   '''
 case book-christmas-09-90
@@ -33049,65 +32989,66 @@ setting workshop
 lost toy_drum
 area A Paint Room
 area B Toy Bench
-area C Store Room
-area D Wrapping Room
-area E Loading Bay
-area F Mail Room
+area C Break Room
+area D Mail Room
+area E Wrapping Room
+area F Loading Bay
 kind j block paint pot
 kind w block workbench
-kind m block wardrobe
-kind 6 block wrapping table
-kind g sit sleigh
+kind z block pool table
 kind 2 block postbox
+kind 6 block wrapping table
+kind q block crate
 grid Toy_Floor 4 4
-A.. Aj. C.. Cm1
-A.. Aj. C.. Cm1
-B.. A.. A.. C..
-B.. B.. Bw. C..
+A.. A.. B.. B..
+A.. A.. Bw. Cz1
+Aj. A.. C.. Cz1
+C.. C.. C.. C..
 grid Packing_Floor 4 4
-F.. F.. F.. F..
-D.. F2. F.. E..
-D.. F.. E.. Eg3
-D62 D62 E.. Eg3
-open Toy_Floor 2 3 S door closed
-open Toy_Floor 3 1 N door
-open Packing_Floor 2 1 N door closed
-open Packing_Floor 2 3 S door closed
-open Toy_Floor 1 1 N window
-open Toy_Floor 4 1 W window
-open Toy_Floor 4 2 S window
-open Toy_Floor 1 4 N window
-open Toy_Floor 4 4 E window
-open Packing_Floor 2 1 W window
-open Packing_Floor 4 2 E window
+D.. D.. E62 E..
+D2. D.. E62 E..
+D.. E.. E.. E..
+F.. F.. Fq. E..
+open Toy_Floor 1 3 W door closed
+open Toy_Floor 4 2 N door
+open Packing_Floor 3 2 W door closed
+open Packing_Floor 3 1 S door
+open Toy_Floor 1 1 W window
+open Toy_Floor 3 1 W window
+open Toy_Floor 1 3 N window
+open Toy_Floor 4 1 S window
+open Toy_Floor 4 4 S window
 open Packing_Floor 1 1 W window
+open Packing_Floor 2 1 W window
 open Packing_Floor 1 3 N window
-open Packing_Floor 1 4 E window
-person V Vixen f
-person S Santa m
-person D Dasher m
-person N Noel m
-person G Ginger m
+open Packing_Floor 2 4 E window
+open Packing_Floor 4 4 E window
+person T Tinsel m
 person J Juniper f
 person M Mrs_Claus f
+person V Vixen f
+person N Noel m
+person G Ginger m
+person S Santa m
 silent ? Toy_drum m
-barred animals VD A B C D F off g
-clue V is grid Packing_Floor
-clue S offset V -1 *
-clue D dir G 1 0
-clue N is in B|E
-clue G is front window
-clue J dir M -1 1
-clue M is not in C
-extra S is line col 2
-extra N is line row w
-extra G is in F
-extra G is corner
-extra J is beside m
-extra J is line row m
-extra M is in A|C
-extra M is front door
-solution V=2:4:3 S=2:3:2 D=2:2:4 N=1:4:2 G=2:1:1 J=1:1:3 M=1:2:1 ?=1:3:4
+barred animals V A B C D E
+clue T is line col w
+clue J samegrid G
+clue M is in A|D
+clue V offset J 2 -2
+clue N is in E
+clue G offset V -3 *
+clue S is front door
+extra T is in C
+extra J is in C|E
+extra J is in B|E
+extra M is beside j
+extra N is not border
+extra G is row 1
+extra G is grid Packing_Floor
+extra S is in A|E
+extra S is grid Toy_Floor
+solution T=1:3:3 J=2:2:4 M=1:2:1 V=2:4:2 N=2:3:3 G=2:1:1 S=1:1:2 ?=1:4:4
 ''',
   '''
 case christmas-hard-111
@@ -33178,61 +33119,63 @@ case christmas-hard-112
 setting village
 lost bell
 area A Inn
-area B Square
-area C Market
-area D Ice Rink
-area E Snowy Lane
-area F Bakery
-kind a sit armchair
-kind x block fir tree
+area B Snowy Lane
+area C Ice Rink
+area D Market
+area E Square
+area F Post Office
+kind r sit round rug
+kind g sit sleigh
+kind n block snow pile
 kind y block stall
-kind 9 block ice sculpture
-kind 7 block pine tree
-kind o block bread oven
+kind i block hedge
+kind x block fir tree
+kind e block postbox
 grid Upper_Village 4 4
-Bx. B.. C.. C..
-B.. B.. C.. Cy.
-B.. B.. C.. C..
-A.. Aa. A.. A..
+Cn. C.. B.. Bg1
+A.. C.. B.. Bg1
+A.. A.. A.. B..
+A.. Ar. Ar. B..
 grid Lower_Village 4 4
-D.. E7. E.. F..
-D.. D91 Fo. F..
-D.. D91 Fo. F..
-D.. D.. F.. F..
-open Upper_Village 4 3 N door
-open Lower_Village 1 4 W door
-open Upper_Village 4 1 N window
-open Upper_Village 4 2 N window
-open Upper_Village 4 4 S window
-open Lower_Village 1 4 E window
-open Lower_Village 3 3 W window
-open Lower_Village 4 4 S window
+E.. E.. D.. Dy.
+Ei2 Ex. E.. D..
+Ei2 E.. E.. F..
+Fe. F.. F.. F..
+open Upper_Village 3 3 N door
+open Lower_Village 4 2 N door closed
+open Upper_Village 3 1 W window
+open Upper_Village 3 2 N window
+open Upper_Village 4 1 S window
+open Lower_Village 3 4 W window
+open Lower_Village 4 1 N window
+open Lower_Village 4 3 S window
+person F Frosty m
+person N Noel m
+person D Dasher m
 person S Santa m
-person B Blitzen m
-person P Pebble f
-person J Juniper f
+person G Ginger m
 person M Mrs_Claus f
 person V Vixen f
-person G Ginger m
 silent ? Bell m
-barred animals BV A F off a
-clue S only beside 7
-clue B notwith M
-clue P diag S
-clue J is col 1
-clue M is front window
-clue V offset G 1 *
-clue V is beside x
-clue G is in A|B
-extra B is in B|C
-extra B is in C|D
-extra P is beside o
-extra P is line row o
-extra J is in D|F
-extra M is corner
-extra M is in A|C
-extra G is line col a
-solution S=2:1:3 B=1:3:3 P=2:2:4 J=2:3:1 M=1:4:4 V=1:2:1 G=1:1:2 ?=2:4:2
+barred animals DV A F off g
+barred outdoors F A F off g
+clue F offset N 1 1
+clue N dir S 0 1
+clue D only beside x
+clue S is row 3
+clue G is beside y
+clue M others m 0
+clue V dir F 1 1
+extra F is line row g
+extra N is in C|E
+extra N is grid Upper_Village
+extra D is line col x
+extra S is front window
+extra S is in A
+extra M is line row e
+extra V is in B
+extra V is col 4
+solution F=1:2:3 N=1:1:2 D=2:3:2 S=1:3:1 G=2:2:4 M=2:4:3 V=1:4:4 ?=2:1:1
 ''',
   '''
 case christmas-hard-113
@@ -33825,66 +33768,63 @@ setting workshop
 lost mitten
 area A Toy Bench
 area B Paint Room
-area C Store Room
-area D Wrapping Room
-area E Loading Bay
-area F Mail Room
+area C Break Room
+area D Mail Room
+area E Wrapping Room
+area F Loading Bay
 kind w block workbench
 kind j block paint pot
-kind k block sack
-kind 6 block wrapping table
-kind 0 sit wagon
+kind r sit round rug
 kind 2 block postbox
+kind 6 block wrapping table
+kind q block crate
 grid Toy_Floor 4 4
-C.. C.. A.. A..
-C.. C.. A.. A..
-Ck. Aw. A.. A..
-Bj. B.. B.. B..
+Bj. B.. B.. Cr.
+C.. C.. C.. C..
+C.. A.. A.. Aw.
+Cr. A.. A.. A..
 grid Packing_Floor 4 4
-F.. F.. F.. F2.
-E.. E.. F.. F..
-E02 E02 D61 D..
-E.. E.. D61 D..
-open Toy_Floor 1 3 W door closed
-open Toy_Floor 4 3 N door
-open Packing_Floor 3 4 N door closed
-open Packing_Floor 2 3 W door closed
-open Toy_Floor 1 3 N window
-open Toy_Floor 3 4 E window
+D2. D.. Fq. F..
+D.. D.. F.. F..
+E.. E.. E61 Fq.
+E.. E.. E61 F..
+open Toy_Floor 2 3 N door
+open Toy_Floor 3 3 N door closed
+open Packing_Floor 3 1 N door closed
+open Packing_Floor 2 2 E door
 open Toy_Floor 4 2 S window
-open Toy_Floor 4 3 S window
-open Toy_Floor 1 1 W window
+open Toy_Floor 4 4 E window
+open Toy_Floor 1 2 N window
+open Toy_Floor 2 1 W window
 open Toy_Floor 3 1 W window
-open Packing_Floor 4 3 S window
-open Packing_Floor 4 4 E window
-open Packing_Floor 1 1 S window
+open Packing_Floor 1 1 W window
 open Packing_Floor 1 2 N window
-open Packing_Floor 1 4 E window
-person J Juniper f
-person P Pebble f
-person G Ginger m
-person M Mrs_Claus f
+open Packing_Floor 3 3 E window
+open Packing_Floor 4 3 S window
 person T Tinsel m
 person S Santa m
-person V Vixen f
+person B Blitzen m
+person F Frosty m
+person J Juniper f
+person G Ginger m
+person P Pebble f
 silent ? Mitten m
-barred animals V A B C D F off 0
-clue J is in A|E
-clue P is beside 2
-clue G is not beside w
-clue M offset T 3 *
-clue M is not areacorner
-clue T offset G -1 1
-clue S is in B|F
-clue S is line col 2
-clue V is col 2
-extra J is in A|B
-extra J is front window
-extra G is line col j
-extra M is in B|E
-extra T is in C|D
-extra T is in B|C
-solution J=1:3:4 P=2:1:3 G=1:2:1 M=1:4:3 T=1:1:2 S=2:2:4 V=2:4:2 ?=2:3:1
+barred animals B A B C D E
+barred outdoors F A B C D E
+clue T dir G 1 -1
+clue S is line row r
+clue B is corner
+clue F is not in A
+clue J dir S 1 1
+clue J is not beside r
+clue G is in C|D
+clue P is beside w
+extra T is areacorner
+extra T is line row q
+extra S is in B|C
+extra J is in C|F
+extra G is front window
+solution T=2:3:1 S=1:1:2 B=2:4:4 F=2:2:3 J=1:2:3 G=2:1:2 P=1:4:4 ?=1:3:1
 ''',
   '''
 case christmas-hard-123
@@ -33956,62 +33896,62 @@ case christmas-hard-124
 setting village
 lost snow_globe
 area A Snowy Lane
-area B Bakery
-area C Ice Rink
+area B Ice Rink
+area C Inn
 area D Square
 area E Market
-area F Inn
-kind l block lantern
-kind u block till counter
-kind n block snow pile
-kind i block hedge
+area F Post Office
+kind 4 sit wagon
+kind 9 block ice sculpture
+kind r sit round rug
+kind j sit sledge
 kind y block stall
-kind a sit armchair
+kind e block postbox
 grid Upper_Village 4 4
-B.. B.. Bu1 Bu1
-B.. B.. B.. A..
-C.. Cn. C.. Al.
-A.. A.. A.. Al.
+A41 B.. B.. B..
+A41 A.. B92 B92
+A.. A.. C.. C..
+A.. A.. Cr. C..
 grid Lower_Village 4 4
-D.. F.. F.. F..
-D.. D.. Fa. Fa.
-Di2 Di2 D.. Ey.
-Di2 D.. E.. E..
-open Upper_Village 2 3 E door
-open Lower_Village 1 2 W door closed
-open Upper_Village 1 1 N window
-open Upper_Village 1 4 N window
-open Upper_Village 2 3 S window
-open Lower_Village 1 2 S window
-open Lower_Village 1 4 N window
-open Lower_Village 2 4 E window
+F.. Fe. F.. D..
+E.. E.. D.. D..
+E.. E.. D.. D..
+Ey. E.. E.. Dj.
+open Upper_Village 3 3 W door
+open Lower_Village 1 3 E door closed
+open Upper_Village 3 4 E window
+open Upper_Village 4 3 S window
+open Lower_Village 1 2 N window
+open Lower_Village 1 3 S window
+person M Mrs_Claus f
+person N Noel m
 person F Frosty m
 person G Ginger m
-person T Tinsel m
-person N Noel m
-person B Blitzen m
+person S Santa m
 person C Comet m
-person P Pebble f
+person J Juniper f
 silent ? Snow_globe m
-barred animals BC B F off a
-barred outdoors F B F
-clue F is in E|F
-clue G dir T -1 0
-clue T is not in D
-clue N offset P * -1
-clue B is line col i
-clue C offset T -1 -2
-clue P others any 1
-extra G is in B|D
-extra G is line col n
-extra T is line col u
-extra T is in A|B
-extra N is in D|F
-extra B is line row a
-extra C is in C
-extra P is in C|D
-extra P is in D|E
-solution F=2:4:4 G=1:1:2 T=1:4:3 N=2:1:2 B=2:2:1 C=1:3:1 P=2:3:3 ?=1:2:4
+barred animals C C F off 4 j
+barred outdoors F C F off 4
+clue M is not beside y
+clue N is grid Lower_Village
+clue F is row 3
+clue G is on r
+clue G others any 1
+clue S offset F 1 3
+clue C offset M * 1
+clue C is in A|D
+clue J samegrid C
+extra M is areacorner
+extra M is in A
+extra N is beside e
+extra F is in E
+extra S is in C|D
+extra S is in D|F
+extra C is in A|B
+extra J is in C|F
+extra J is col 4
+solution M=1:1:1 N=2:1:3 F=2:3:1 G=1:4:3 S=2:4:4 C=1:2:2 J=1:3:4 ?=2:2:2
 ''',
   '''
 case christmas-hard-125
@@ -34603,66 +34543,67 @@ solution B=1:3:2 N=2:1:3 G=1:1:1 P=2:2:4 D=1:4:4 V=1:2:3 T=2:4:1 ?=2:3:2
 case christmas-hard-134
 setting workshop
 lost stocking
-area A Paint Room
-area B Toy Bench
+area A Toy Bench
+area B Paint Room
 area C Break Room
-area D Mail Room
-area E Loading Bay
-area F Wrapping Room
-kind j block paint pot
+area D Wrapping Room
+area E Mail Room
+area F Loading Bay
 kind w block workbench
-kind f block fireplace
-kind 2 block postbox
-kind 0 sit wagon
+kind j block paint pot
+kind r sit round rug
 kind 6 block wrapping table
+kind 2 block postbox
+kind g sit sleigh
 grid Toy_Floor 4 4
-A.. Aj. C.. Cf.
-A.. A.. C.. C..
-A.. A.. C.. C..
-B.. Bw. B.. B..
+Cr. C.. C.. C..
+B.. B.. B.. Cr.
+Bj. A.. A.. A..
+B.. A.. Aw. A..
 grid Packing_Floor 4 4
-E.. E01 E01 E..
-D.. F.. E.. E..
-D.. F.. F62 F62
-D.. D2. D.. F..
-open Toy_Floor 2 3 W door
-open Toy_Floor 4 1 N door
-open Packing_Floor 2 2 W door
-open Packing_Floor 2 1 N door
-open Toy_Floor 1 1 N window
-open Toy_Floor 1 2 N window
+F.. F.. F.. F..
+Fg2 F.. F.. D61
+Fg2 E2. D.. D61
+E.. E.. D.. D..
+open Toy_Floor 2 3 N door closed
+open Toy_Floor 3 2 N door closed
+open Packing_Floor 4 2 E door
+open Packing_Floor 3 3 N door closed
 open Toy_Floor 4 2 S window
-open Toy_Floor 4 4 E window
-open Toy_Floor 1 4 N window
+open Toy_Floor 4 4 S window
+open Toy_Floor 3 1 W window
+open Toy_Floor 1 3 N window
 open Toy_Floor 2 4 E window
-open Packing_Floor 4 1 S window
-open Packing_Floor 4 3 S window
-open Packing_Floor 3 3 N window
-open Packing_Floor 4 4 E window
-person J Juniper f
-person N Noel m
-person T Tinsel m
-person S Santa m
-person B Blitzen m
-person C Comet m
+open Packing_Floor 2 4 N window
+open Packing_Floor 4 4 S window
+open Packing_Floor 4 1 N window
+open Packing_Floor 4 1 W window
 person G Ginger m
+person C Comet m
+person F Frosty m
+person T Tinsel m
+person M Mrs_Claus f
+person S Santa m
+person P Pebble f
 silent ? Stocking m
-barred animals BC A B C D F off 0
-clue J samegrid T
-clue N dir T -1 -1
-clue N is front door
-clue T is in C|E
-clue S is line col 2
-clue B others any 1
-clue C is front window
-clue G offset T 1 -1
-extra J is beside j
-extra N is in A|C
-extra T is line col f
-extra S is in C|F
-extra B is line row 0
-extra G is beside w
-solution J=1:1:1 N=1:2:2 T=1:3:4 S=2:3:2 B=2:1:1 C=2:2:3 G=1:4:3 ?=2:4:4
+barred animals C A B C D E off g
+barred outdoors F A B C D E off g
+clue G dir S 0 -1
+clue C samegrid T
+clue F offset M * -2
+clue T notwith F
+clue M is line row 2
+clue S is beside w
+clue P diag G
+clue P is col 3
+extra G is in C|E
+extra G is in B|C
+extra C is col 2
+extra F is corner
+extra T is beside 6
+extra S is row 4
+extra P is in A|B
+solution G=1:1:1 C=2:2:2 F=2:1:1 T=2:4:4 M=2:3:3 S=1:4:2 P=1:3:3 ?=1:2:4
 ''',
   '''
 case book-christmas-11-107
@@ -34732,43 +34673,42 @@ area C Inn
 area D Ice Rink
 area E Market
 area F Bakery
-kind 7 block pine tree
+kind g sit sleigh
 kind m sit garden bench
-kind r sit round rug
-kind 9 block ice sculpture
+kind t block small table
+kind 8 block snow bank
 kind y block stall
+kind l block lantern
 kind u block till counter
 grid Village 6 8
-Ey. E.. E.. Ey. E.. D.. D.. D91
-E.. E.. E.. E.. E.. D.. D.. D91
-A.. A.. A.. A.. A7. A.. A.. A7.
-B.. B.. B.. C.. C.. C.. F.. F..
-B.. B.. B.. C.. Cr. C.. Fu2 Fu2
-Bm. Bm. B.. C.. C.. Cr. F.. F..
-open Village 4 6 N door
-open Village 4 7 N door
-open Village 4 5 N window
-open Village 6 4 S window
-open Village 6 5 S window
-open Village 5 8 E window
+D.. D.. D82 E.. Ey. El. E.. Ey.
+D.. D.. D82 E.. E.. E.. E.. E..
+A.. Ag1 Ag1 A.. A.. A.. A.. A..
+B.. B.. Bm. F.. Fu3 Fu3 C.. C..
+B.. B.. B.. F.. F.. F.. C.. Ct.
+B.. B.. Bm. F.. F.. F.. C.. Ct.
+open Village 4 4 N door
+open Village 4 8 N door
+open Village 4 7 N window
 open Village 6 7 S window
+open Village 4 4 W window
+open Village 4 6 N window
+open Village 6 4 S window
+person S Santa m hat,scarf
 person N Noel m hat,glasses
-person D Dasher m
-person M Mrs_Claus f
-person V Vixen f scarf
-person T Tinsel m hat
+person J Juniper f scarf
+person P Pebble f hat,glasses
+person D Dasher m scarf
 silent ? Toy_train m
-barred animals DV C F off m
-clue N is line col 7
-clue N is line row m
-clue D is beside m
-clue M only beside y
-clue M is col 3
-clue V is line col u
-clue T others glasses 1
-clue T is col 4
-extra T is areacorner
-solution N=1:6:5 D=1:5:1 M=1:1:3 V=1:3:7 T=1:4:4 ?=1:2:2
+barred animals D C F off g m
+clue S only beside g
+clue N is corner
+clue J is in A|F
+clue P only on m
+clue D is col 5
+clue * group glasses border
+extra J is line col l
+solution S=1:3:4 N=1:1:1 J=1:5:6 P=1:6:3 D=1:2:5 ?=1:4:2
 ''',
   '''
 case christmas-hard-137
@@ -35411,56 +35351,56 @@ case christmas-hard-148
 setting village
 lost star
 area A Snowy Lane
-area B Market
+area B Post Office
 area C Bakery
-area D Ice Rink
-area E Inn
-area F Post Office
-kind j sit sledge
+area D Market
+area E Ice Rink
+area F Square
+kind i block hedge
+kind n block snow pile
+kind e block postbox
+kind u block till counter
 kind y block stall
 kind h block long table
-kind u block till counter
-kind 8 block snow bank
-kind v sit long sofa
-kind r sit round rug
-kind e block postbox
+kind 2 sit toboggan
+kind w sit long bench
 grid Village 6 8
-D83 D83 D.. F.. F.. B.. B.. B..
-D.. Dj. D.. F.. Fe. B.. B.. Bh1
-D.. D.. D.. F.. F.. By. B.. Bh1
-A.. A.. Aj. A.. A.. A.. A.. Aj.
-E.. Ev4 Ev4 Ev4 C.. Cu2 Cu2 C..
-E.. E.. E.. Er. C.. C.. C.. C..
-open Village 3 5 S door closed
-open Village 5 1 N door
-open Village 5 5 N door closed
-open Village 5 8 N window
+Fw5 Fw5 Fw5 F.. F.. C.. Cu2 Cu2
+F.. F.. F.. F.. F.. C.. C.. C..
+An. A.. Ai1 Ai1 A.. A.. A.. A..
+E.. E24 E24 B.. B.. D.. D.. D..
+E.. E.. E.. B.. B.. D.. D.. Dh3
+E.. En. E.. B.. Be. Dy. D.. Dh3
+open Village 2 8 S door closed
+open Village 4 5 N door
+open Village 4 4 W window
+open Village 6 4 S window
 open Village 6 5 S window
-open Village 6 7 S window
-open Village 5 2 N window
-open Village 6 1 S window
-open Village 6 2 S window
-open Village 1 4 N window
-open Village 1 5 N window
-open Village 3 4 W window
-person G Ginger m
-person T Tinsel m hat
-person J Juniper f hat,glasses
-person N Noel m hat
-person B Blitzen m glasses
+open Village 1 7 N window
+open Village 1 8 E window
+open Village 2 6 S window
+person J Juniper f hat
+person C Comet m
+person B Blitzen m
+person P Pebble f glasses,scarf
+person F Frosty m
 silent ? Star m
-barred animals B C E F off j v
-clue G is beside y
-clue T is on v
-clue J dir G 1 -1
-clue J is front window
-clue N dir T 1 1
-clue N is line col h
+barred animals CB B C off 2 w
+barred outdoors F B C off 2
+clue J is in D|E
+clue J is line col y
+clue C is in B|D
+clue C is line col h
+clue B is not border
 clue B is col 4
-extra T is line col j
-extra J is in C|D
-extra N is in C|E
-solution G=1:2:6 T=1:5:2 J=1:3:3 N=1:6:8 B=1:4:4 ?=1:1:7
+clue P is col 3
+clue F is line col w
+clue * count 0 on w
+extra P is in E
+extra P is line col 2
+extra F is line row n
+extra F is line col n
+solution J=1:5:6 C=1:4:8 B=1:2:4 P=1:6:3 F=1:3:2 ?=1:1:5
 ''',
   '''
 case christmas-hard-149
@@ -35976,60 +35916,59 @@ case christmas-hard-158
 setting workshop
 lost bell
 area A Loading Bay
-area B Mail Room
-area C Paint Room
-area D Store Room
+area B Store Room
+area C Mail Room
+area D Paint Room
 area E Wrapping Room
-area F Toy Bench
+area F Break Room
 kind q block crate
+kind h block bookcase
 kind 2 block postbox
 kind j block paint pot
-kind 3 block work table
-kind s block shelf
 kind 6 block wrapping table
-kind u sit stool
-kind w block workbench
+kind e sit two-seat sofa
+kind r sit round rug
 grid Workshop 6 8
-F.. F.. F.. B2. B.. D.. Ds. Aq.
-F.. F.. F.. B.. B.. D.. D.. Aq.
-F.. F.. Fw. B.. B.. Ds. D.. A..
-E.. E.. E.. E62 C.. C.. C.. A..
-Eu. E.. E.. E62 Cj. C.. C31 A..
-E.. E.. E.. E.. C.. C.. C31 A..
-open Workshop 2 4 W door closed
-open Workshop 4 1 N door
-open Workshop 2 6 W door
-open Workshop 4 5 N door
-open Workshop 3 7 E door
-open Workshop 1 5 N window
+A.. E.. E.. E.. C.. C.. F.. Fe3
+Aq. E.. E.. E.. C2. C.. F.. Fe3
+Aq. E62 E62 E.. C.. C.. F.. Fr.
+A.. B.. B.. B.. B.. D.. Dj. D..
+A.. Bq. B.. B.. B.. D.. D.. D..
+A.. Bh1 Bh1 B.. Bq. D.. Dj. D..
+open Workshop 3 5 W door closed
+open Workshop 4 4 N door closed
+open Workshop 2 7 W door
+open Workshop 4 6 N door
+open Workshop 1 2 W door
+open Workshop 6 2 W window
 open Workshop 6 5 S window
-open Workshop 6 6 S window
 open Workshop 1 6 N window
-open Workshop 1 7 E window
-open Workshop 5 1 W window
-open Workshop 6 1 W window
-open Workshop 1 1 N window
-open Workshop 2 1 W window
-person G Ginger m hat
-person T Tinsel m
-person P Pebble f hat
-person N Noel m
-person D Dasher m
+open Workshop 4 8 E window
+open Workshop 5 8 E window
+open Workshop 1 2 N window
+open Workshop 2 2 W window
+open Workshop 1 8 N window
+open Workshop 1 8 E window
+person T Tinsel m glasses,scarf
+person G Ginger m
+person J Juniper f hat,glasses
+person C Comet m glasses
+person S Santa m hat,scarf
 silent ? Bell m
-barred animals D B C D E F off u
-clue G offset T 3 *
-clue G offset D * -2
-clue T only beside s
-clue P is row 5
-clue P is not border
-clue N is line col w
-clue N is not areacorner
-clue D is in A|D
-extra G is in C
-extra T is areacorner
-extra P is in E
-extra D is line row 6
-solution G=1:6:6 T=1:3:7 P=1:5:2 N=1:2:3 D=1:4:8 ?=1:1:1
+barred animals C B C D E F off e
+clue T is on r
+clue G dir T 0 -1
+clue J only beside h
+clue J offset G * -2
+clue J only beside q
+clue C is in A|F
+clue S is beside 2
+clue S others any 1
+clue S is line row 2
+extra G is line col 2
+extra G is in A|C
+extra C is line row j
+solution T=1:3:8 G=1:1:5 J=1:5:3 C=1:6:1 S=1:2:6 ?=1:4:4
 ''',
   '''
 case christmas-hard-159
@@ -36095,52 +36034,52 @@ case christmas-hard-160
 setting village
 lost candy_cane
 area A Snowy Lane
-area B Post Office
-area C Market
-area D Ice Rink
-area E Inn
-area F Square
-kind p block fence
-kind e block postbox
-kind y block stall
-kind 9 block ice sculpture
-kind f block fireplace
+area B Square
+area C Inn
+area D Market
+area E Ice Rink
+area F Bakery
 kind i block hedge
-kind m sit garden bench
+kind g sit sleigh
+kind l block lantern
+kind t block small table
+kind y block stall
+kind h block long table
+kind 2 sit toboggan
+kind z block pastry case
 grid Village 6 8
-C.. C.. Cy. E.. E.. E.. B.. B..
-C.. C.. C.. E.. E.. E.. B.. B..
-C.. C.. Cy. E.. Ef. E.. B.. Be.
-Ap1 Ap1 Ap1 A.. A.. A.. A.. A..
-D.. D.. D.. Fm. F.. F.. F.. F..
-D92 D92 D.. F.. F.. Fi3 Fi3 F..
-open Village 3 6 S door closed
-open Village 3 7 S door
-open Village 1 8 N window
-open Village 3 8 S window
-open Village 1 4 N window
-open Village 1 5 N window
-open Village 1 6 N window
-person C Comet m glasses
-person M Mrs_Claus f
-person T Tinsel m hat
-person G Ginger m hat,scarf
-person J Juniper f hat
+Dy. D.. D.. D.. D.. E24 E24 E..
+Dh3 Dh3 D.. D.. D.. E.. E.. E..
+A.. A.. Ai1 Ai1 A.. A.. A.. A..
+Bl. Bg2 B.. C.. C.. C.. F.. F..
+B.. Bg2 B.. C.. C.. C.. Fz5 Fz5
+B.. B.. B.. C.. Ct. Ct. F.. F..
+open Village 4 5 N door
+open Village 4 8 N door
+open Village 4 4 N window
+open Village 4 6 N window
+open Village 5 4 W window
+open Village 4 8 E window
+open Village 6 8 E window
+person S Santa m hat,scarf
+person F Frosty m hat
+person J Juniper f glasses
+person C Comet m
+person B Blitzen m
 silent ? Candy_cane m
-barred animals C B E off m
-clue C is line col f
-clue M is not beside f
-clue T is corner
-clue G is in B|F
-clue G is col 8
-clue J with M
-clue J is in E
-clue J is line col m
-extra M is in C|E
-extra M is line col i
-extra T is in B|C
-extra G is in D|F
-solution C=1:4:5 M=1:2:6 T=1:1:1 G=1:6:8 J=1:3:4 ?=1:5:7
+barred animals CB C F off g 2
+barred outdoors F C F off g 2
+clue S is not in B
+clue S is line row t
+clue F is beside h
+clue J is beside t
+clue C is in E
+clue B is col 7
+extra S is beside z
+extra J is row 5
+extra C is line row h
+extra C is areacorner
+solution S=1:6:8 F=1:1:2 J=1:5:5 C=1:2:6 B=1:3:7 ?=1:4:4
 ''',
   '''
 case book-christmas-11-110
@@ -36797,65 +36736,67 @@ case christmas-hard-172
 setting village
 lost toy_train
 area A Snowy Lane
-area B Bakery
-area C Ice Rink
-area D Square
+area B Post Office
+area C Square
+area D Market
 area E Inn
-area F Market
-area G Post Office
-kind g sit sleigh
-kind n block snow pile
-kind o block bread oven
-kind 2 sit toboggan
-kind m sit garden bench
-kind b sit corner sofa
-kind a sit armchair
-kind y block stall
+area F Bakery
+area G Ice Rink
+kind p block fence
+kind 7 block pine tree
 kind e block postbox
+kind g sit sleigh
+kind x block fir tree
+kind y block stall
+kind 4 sit wagon
+kind a sit armchair
+kind z block pastry case
+kind n block snow pile
 grid Village 8 8
---- C.. C.. Ge. G.. F.. F.. F..
-C22 C22 C.. G.. G.. F.. Fy. Fy.
-A.. A.. A.. An. A.. A.. Ag1 A..
-An. A.. A.. A.. A.. A.. Ag1 A..
-D.. D.. D.. E.. E.. E.. Bo. B..
-Dm. D.. Dg3 E.. Ea. E.. B.. B..
---- D.. Dg3 Eb4 Eb4 E.. B.. Bo.
---- --- D.. E.. Eb4 E.. B.. B..
-open Village 2 5 S door
-open Village 5 6 N door
-open Village 5 8 N door closed
-open Village 5 7 N window
-open Village 6 8 E window
-open Village 5 5 N window
+C.. Cx. C.. Fz4 F.. F.. Be. ---
+C.. C.. C.. Fz4 F.. F.. B.. B..
+C.. Cg2 Cg2 F.. F.. F.. B.. B..
+A.. A.. Ap1 Ap1 Ap1 A.. A.. A..
+A.. A7. A.. A7. A.. A.. A.. A..
+G.. G.. G.. Ea. E.. D.. D.. Dy.
+G.. G.. G.. E.. E.. D.. D43 D43
+G.. Gn. Gn. Ea. E.. D.. D.. ---
+open Village 3 6 S door closed
+open Village 3 8 S door closed
+open Village 6 5 N door
+open Village 2 8 N window
+open Village 2 8 E window
+open Village 6 4 W window
 open Village 7 4 W window
-open Village 8 5 S window
-open Village 1 5 N window
-open Village 2 4 S window
-person V Vixen f
-person S Santa m
-person D Dasher m
-person T Tinsel m
-person C Comet m
+open Village 7 5 E window
+open Village 1 4 N window
+open Village 1 4 W window
+open Village 1 6 N window
+person M Mrs_Claus f
 person F Frosty m
-person J Juniper f
+person P Pebble f
+person G Ginger m
+person B Blitzen m
+person S Santa m
+person C Comet m
 silent ? Toy_train m
-barred animals VDC B E G off g 2 m b a
-barred outdoors F B E G off g 2
-clue V is line col 2
-clue S is beside n
-clue D is line row b
-clue T is front window
-clue C only beside 2
-clue F dir T -1 -1
-clue F is not beside y
-clue J is line row o
-extra V is row 3
-extra S is line col b
-extra T is in B|E
-extra T is line row g
-extra J is in E|G
-extra J is row 5
-solution V=1:3:1 S=1:4:4 D=1:7:2 T=1:6:8 C=1:2:3 F=1:1:6 J=1:5:5 ?=1:8:7
+barred animals BC B E F off g 4 a
+barred outdoors F B E F off g 4
+clue M dir P 0 1
+clue F dir G -1 -1
+clue P is areacorner
+clue P is col 7
+clue G only beside g
+clue B is line row p
+clue B is front door
+clue S is beside a x2
+clue C others any 1
+extra M is in A|B
+extra M is in B|C
+extra F is line row z
+extra G is line col n
+extra C is in A|E
+solution M=1:3:8 F=1:1:1 P=1:8:7 G=1:2:2 B=1:4:6 S=1:7:4 C=1:5:3 ?=1:6:5
 ''',
   '''
 case christmas-hard-173
@@ -37493,75 +37434,73 @@ case christmas-hard-182
 setting workshop
 lost toy_drum
 area A Loading Bay
-area B Paint Room
-area C Store Room
-area D Mail Room
-area E Toy Bench
-area F Break Room
-area G Wrapping Room
+area B Store Room
+area C Wrapping Room
+area D Paint Room
+area E Break Room
+area F Mail Room
+area G Toy Bench
 kind 0 sit wagon
-kind j block paint pot
-kind 7 block candle
-kind 2 block postbox
-kind 1 block service desk
-kind w block workbench
-kind b sit long bench
-kind u sit stool
-kind a sit armchair
+kind m block wardrobe
 kind 6 block wrapping table
+kind r sit round rug
+kind j block paint pot
+kind 4 block drying rack
+kind 2 block postbox
+kind w block workbench
+kind 3 block work table
 kind k block sack
 grid Workshop 8 8
-E.. E.. Eb3 E.. G.. G.. G.. ---
-Ew. E.. Eb3 E.. G.. G64 Gk. A..
-E.. Eu. Eb3 E.. G.. G64 G.. A..
-E.. Eu. E.. E.. C.. C.. C.. A..
-Bj. B.. Bj. B.. C.. C.. C7. A01
-B.. B.. B.. B.. C.. C7. C.. A01
-D12 D12 D.. D.. F.. Fa. F.. A..
-D2. D.. D.. D.. Fa. F.. F.. ---
-open Workshop 1 5 W door closed
-open Workshop 4 5 W door
-open Workshop 5 4 N door
-open Workshop 7 5 N door
-open Workshop 7 4 N door
-open Workshop 3 7 E door closed
-open Workshop 5 1 W window
-open Workshop 5 7 E window
+--- A01 A01 A.. A.. A.. --- ---
+G.. G.. Gw. G.. B.. Bm2 Er. ---
+G.. G35 G.. G.. B.. Bm2 E.. E..
+G.. G35 G.. Gk. B.. B.. E.. E..
+G.. G.. G.. G.. B.. B.. E.. Er.
+C.. C.. C63 D.. D.. Dj. F2. F..
+C.. C.. C63 D44 D44 D.. F.. F..
+C.. Cr. C.. D.. D.. D.. F.. F..
+open Workshop 5 5 W door
+open Workshop 6 1 N door
+open Workshop 6 4 N door closed
+open Workshop 4 7 W door
+open Workshop 8 7 W door closed
+open Workshop 2 4 N door
+open Workshop 2 6 N window
 open Workshop 7 1 W window
-open Workshop 8 2 S window
-open Workshop 1 1 N window
-open Workshop 4 1 W window
-open Workshop 7 7 E window
-open Workshop 8 5 S window
-open Workshop 1 6 N window
-open Workshop 1 7 E window
-person P Pebble f
-person F Frosty m
-person T Tinsel m
-person J Juniper f
+open Workshop 8 3 S window
+open Workshop 8 4 S window
+open Workshop 2 7 N window
+open Workshop 5 8 E window
+open Workshop 6 8 E window
+open Workshop 7 8 E window
+open Workshop 2 3 N window
+open Workshop 5 1 W window
 person G Ginger m
-person N Noel m
+person B Blitzen m
+person S Santa m
+person J Juniper f
+person T Tinsel m
+person P Pebble f
 person M Mrs_Claus f
 silent ? Toy_drum m
-barred outdoors F B C D E F G off 0
-clue P is in A|D
-clue F is not in E
-clue T is in A|G
-clue T is col 6
-clue J offset M -2 1
-clue J is on u
-clue G is line row 2
-clue N dir G 0 -1
-clue N is line row u
-clue M is in B
-extra P is beside 1
-extra F is corner
-extra G is in A|F
-extra G is line row a
-extra N is in B|G
-extra M is beside j
-extra M is row 6
-solution P=1:7:3 F=1:2:8 T=1:1:6 J=1:4:2 G=1:8:7 N=1:3:5 M=1:6:1 ?=1:5:4
+barred animals B B C D E F G off 0
+clue G is front door
+clue B notwith S
+clue S offset M * -1
+clue S is line row 4
+clue J is in D|F
+clue T offset M -3 3
+clue P is line col w
+clue M alone
+extra G is in D|E
+extra G is not border
+extra S is in C
+extra J only beside 4
+extra T is beside m
+extra T is line col 4
+extra P is line row r
+extra M is beside 3
+solution G=1:4:7 B=1:1:6 S=1:7:1 J=1:6:4 T=1:2:5 P=1:8:3 M=1:5:2 ?=1:3:8
 ''',
   '''
 case christmas-hard-183
@@ -37641,70 +37580,66 @@ case christmas-hard-184
 setting village
 lost star
 area A Snowy Lane
-area B Inn
-area C Bakery
-area D Post Office
-area E Square
-area F Ice Rink
+area B Square
+area C Ice Rink
+area D Inn
+area E Post Office
+area F Bakery
 area G Market
-kind i block hedge
-kind 7 block pine tree
+kind 4 sit wagon
 kind j sit sledge
-kind b sit corner sofa
-kind r sit round rug
-kind u block till counter
+kind l block lantern
+kind 9 block ice sculpture
+kind a sit armchair
 kind e block postbox
-kind g sit sleigh
-kind x block fir tree
-kind n block snow pile
+kind o block bread oven
 kind y block stall
 grid Village 8 8
---- --- G.. Cu3 Cu3 C.. F.. F..
---- Gy. G.. C.. C.. C.. F.. Fn.
-A.. A.. A.. A.. A.. A7. A.. A..
-Ai1 Ai1 A.. A7. Aj. A.. A.. A..
-E.. E.. Eg4 Br. Bb2 B.. D.. D..
-E.. E.. Eg4 Bb2 Bb2 B.. D.. De.
-E.. E.. E.. B.. B.. B.. D.. ---
-E.. Ex. E.. B.. B.. B.. --- ---
-open Village 2 5 S door
-open Village 5 6 N door
-open Village 5 8 N door
-open Village 5 4 W window
-open Village 6 4 W window
-open Village 8 5 S window
+C.. C.. C.. E.. E.. B.. --- ---
+C.. C.. C92 E.. E.. B.. B.. ---
+C.. C.. C92 Ee. E.. B.. B.. Bl.
+A.. A.. A.. A.. A.. Aj. A.. A..
+Aj. A.. A.. A41 A41 A.. A.. A..
+G43 G.. G.. F.. Fo. F.. D.. Da.
+G43 G.. Gy. F.. F.. F.. D.. D..
+G.. G.. G.. F.. F.. Fo. D.. ---
+open Village 3 5 S door
+open Village 6 6 N door
+open Village 6 7 N door closed
+open Village 6 8 N window
+open Village 7 8 S window
+open Village 1 4 N window
 open Village 1 4 W window
-open Village 1 5 N window
-open Village 1 6 N window
-open Village 6 8 E window
-open Village 7 7 E window
+open Village 2 4 W window
+open Village 6 5 N window
+open Village 8 4 S window
+open Village 8 6 S window
 person M Mrs_Claus f
-person S Santa m
-person B Blitzen m
-person F Frosty m
-person G Ginger m
 person C Comet m
+person G Ginger m
+person J Juniper f
 person T Tinsel m
+person P Pebble f
+person N Noel m
 silent ? Star m
-barred animals BC B C D off j b g
-barred outdoors F B C D off g
-clue M is not in C
-clue S is front door
-clue B offset F -3 -1
-clue F others m 1
-clue F is line row g
-clue G is col 4
-clue C is in A|C
-clue C is not front door
-clue T offset G -2 *
-extra M is in C|F
-extra S is line col j
-extra B is in A|D
-extra G is line col r
-extra G is line col b
-extra T is front window
-extra T is not border
-solution M=1:1:8 S=1:2:5 B=1:3:1 F=1:6:2 G=1:7:4 C=1:4:7 T=1:5:3 ?=1:8:6
+barred animals C D E F off 4 j a
+clue M is border
+clue C with P
+clue G is beside 4
+clue J is front window
+clue T only on 4
+clue T is line row y
+clue P is areacorner
+clue P is row 5
+clue N is in B|D
+clue N diag M
+clue N is row 2
+extra M is col 5
+extra C is line col 9
+extra C is line row j
+extra G is line row o
+extra J is in C|F
+solution M=1:1:5 C=1:4:3 G=1:6:2 J=1:8:4 T=1:7:1 P=1:5:8 N=1:2:6 ?=1:3:7
 ''',
   '''
 case christmas-hard-185
@@ -38324,72 +38259,75 @@ case christmas-hard-194
 setting workshop
 lost bell
 area A Loading Bay
-area B Toy Bench
+area B Wrapping Room
 area C Paint Room
-area D Break Room
-area E Mail Room
+area D Mail Room
+area E Break Room
 area F Store Room
-area G Wrapping Room
-kind 0 sit wagon
-kind w block workbench
-kind b sit long bench
-kind u sit stool
-kind j block paint pot
-kind f block fireplace
-kind 2 block postbox
-kind h block bookcase
+area G Toy Bench
+kind q block crate
 kind 6 block wrapping table
+kind j block paint pot
+kind 4 block drying rack
+kind 2 block postbox
+kind 1 block service desk
+kind l block long table
+kind u sit stool
+kind k block sack
+kind w block workbench
+kind 3 block work table
 grid Workshop 8 8
---- --- A01 A01 A.. A.. --- ---
---- B.. B.. B.. Cj. C.. E2. ---
-B.. Bb2 B.. B.. C.. C.. E.. E..
-Bw. Bb2 B.. Bu. C.. Cj. E.. E..
-B.. Bb2 B.. B.. C.. C.. E.. E..
-G.. G.. G.. D.. D.. D.. Fh3 Fh3
-G64 G64 G.. D.. Df. D.. F.. F..
-G.. G.. G.. D.. D.. D.. F.. F..
-open Workshop 3 5 W door closed
+Aq. Aq. A.. A.. A.. A.. --- ---
+G.. G.. G.. G.. C.. C.. E.. ---
+G.. G.. G35 G35 C42 C42 Eu. E..
+Gk. Gw. G.. G.. C.. Cj. El4 E..
+G.. G.. G.. G.. C.. C.. El4 E..
+B.. B.. B.. D2. D.. D.. F.. Fk.
+B61 B61 B.. D.. D.. D13 F.. F..
+--- B.. B.. D.. D.. D13 F.. F..
+open Workshop 5 5 W door closed
 open Workshop 6 1 N door
-open Workshop 6 4 N door
-open Workshop 3 7 W door
-open Workshop 8 7 W door
-open Workshop 2 6 N door
-open Workshop 2 2 W window
-open Workshop 2 4 N window
+open Workshop 2 7 W door closed
+open Workshop 6 5 N door
+open Workshop 6 7 W door closed
+open Workshop 2 4 N door closed
+open Workshop 6 1 W window
+open Workshop 8 2 S window
 open Workshop 2 5 N window
-open Workshop 8 6 S window
-open Workshop 2 7 N window
+open Workshop 8 5 S window
+open Workshop 2 7 E window
 open Workshop 4 8 E window
 open Workshop 7 8 E window
 open Workshop 8 7 S window
-open Workshop 7 1 W window
-open Workshop 8 1 S window
+open Workshop 2 2 N window
+open Workshop 3 1 W window
+person V Vixen f
+person P Pebble f
+person N Noel m
 person J Juniper f
 person T Tinsel m
-person P Pebble f
-person S Santa m
-person B Blitzen m
 person M Mrs_Claus f
-person G Ginger m
+person S Santa m
 silent ? Bell m
-barred animals B B C D E F G off 0 b u
-clue J others m 0
-clue J is row 6
-clue T is line col 0
-clue P is corner
-clue S is line col 2
-clue B only beside 0
-clue M is areacorner
-clue M is row 5
-clue G is line col w
-clue * count 1 on b
-extra J is front door
-extra T is line row 2
-extra P is row 3
-extra S is in F
-extra M is in C
-extra G is in E|G
-solution J=1:6:4 T=1:2:3 P=1:3:8 S=1:7:7 B=1:1:5 M=1:5:6 G=1:8:1 ?=1:4:2
+barred animals V B C D E F G off u
+clue V is front door
+clue P is in E|F
+clue N diag V
+clue J only beside 4
+clue T offset J * -3
+clue M is line row 2
+clue M others m 0
+clue S is line row u
+clue S is col 8
+extra P is in F
+extra P is line col u
+extra N is in E|G
+extra N is in C|G
+extra J is col 5
+extra T is in B|E
+extra T is areacorner
+extra M is in C|D
+solution V=1:1:4 P=1:7:7 N=1:2:3 J=1:4:5 T=1:8:2 M=1:6:6 S=1:3:8 ?=1:5:1
 ''',
   '''
 case christmas-hard-195
@@ -39161,75 +39099,73 @@ case christmas-expert-006
 setting workshop
 lost snow_globe
 area A Loading Bay
-area B Paint Room
+area B Store Room
 area C Mail Room
-area D Toy Bench
-area E Store Room
-area F Break Room
-area G Wrapping Room
+area D Paint Room
+area E Break Room
+area F Wrapping Room
+area G Toy Bench
+kind q block crate
 kind g sit sleigh
+kind m block wardrobe
+kind 2 block postbox
+kind 5 sit mail sacks
 kind j block paint pot
 kind 3 block work table
-kind 2 block postbox
-kind 1 block service desk
-kind w block workbench
-kind k block sack
-kind 7 block candle
-kind h block bookcase
-kind l block long table
 kind u sit stool
 kind 6 block wrapping table
+kind w block workbench
+kind b sit long bench
 grid Workshop 8 8
-A.. A.. A.. A.. A.. Ag1 Ag1 A..
-D.. D.. D.. D.. B.. B.. Eh4 Eh4
-D.. D.. D.. D.. B.. B.. E.. E..
-D.. D.. D.. Dw. B.. Bj. E.. E7.
-Dk. D.. Dk. D.. B32 B32 E.. E..
-G66 G.. G.. C.. C.. C.. F.. F..
-G66 G.. G.. C13 C13 C.. Fu. Fl5
-G.. G.. G.. C2. C.. C.. F.. Fl5
-open Workshop 3 5 W door
-open Workshop 6 2 N door
-open Workshop 6 4 N door
-open Workshop 3 7 W door closed
-open Workshop 6 7 W door closed
-open Workshop 2 3 N door
-open Workshop 2 6 N window
-open Workshop 8 6 S window
-open Workshop 2 4 N window
-open Workshop 4 1 W window
-open Workshop 2 7 N window
-open Workshop 2 8 N window
-open Workshop 7 8 E window
-open Workshop 8 8 S window
-open Workshop 8 1 S window
-open Workshop 8 2 S window
-person F Frosty m glasses,scarf
-person J Juniper f hat,scarf
-person S Santa m glasses
-person N Noel m hat,scarf
-person G Ginger m glasses
+G.. G.. G.. Gb6 F.. F.. F.. A..
+G.. Gw. G.. Gb6 F65 F65 F.. Ag1
+G.. G.. G.. Gb6 F.. F.. F.. Ag1
+G.. G.. G.. G.. C53 C53 C.. Aq.
+B.. Bm2 B.. B.. C2. C.. C.. A..
+B.. Bm2 B.. B.. C.. C.. C.. A..
+D.. D.. D34 D34 Eu. E.. E.. A..
+D.. D.. Dj. D.. E.. E.. Eu. A..
+open Workshop 5 1 N door
+open Workshop 6 5 W door
+open Workshop 7 1 N door
+open Workshop 3 7 S door closed
+open Workshop 7 6 N door
+open Workshop 5 7 E door closed
+open Workshop 5 1 W window
+open Workshop 6 7 E window
+open Workshop 8 1 W window
+open Workshop 8 3 S window
+open Workshop 7 7 E window
+open Workshop 8 5 S window
+open Workshop 1 5 N window
+open Workshop 1 7 N window
+open Workshop 1 1 N window
+open Workshop 3 1 W window
 person P Pebble f hat
-person M Mrs_Claus f hat,glasses
+person J Juniper f hat,glasses
+person N Noel m
+person T Tinsel m
+person G Ginger m
+person M Mrs_Claus f glasses,scarf
+person B Blitzen m scarf
 silent ? Snow_globe m
-barred outdoors F B C D E F G off g
-clue F dir G -1 -1
-clue J dir N 0 1
-clue J is line row 3
-clue S is line col h
-clue N is in D|G
-clue G others m 0
-clue P is in C|E
-clue P is row 3
-clue M is sees w
-clue M others glasses 1
-extra J is in D|F
-extra S is beside 7
-extra S is sees h
-extra N is beside 6
-extra G is in C
-extra M is not sees g
-solution F=1:1:5 J=1:5:2 S=1:4:7 N=1:8:1 G=1:7:6 P=1:3:8 M=1:6:4 ?=1:2:3
+barred animals B B C D E F G off g 5 u b
+clue P dir T 1 -1
+clue P dist T 4
+clue J alone
+clue N dist J 9
+clue N only on u
+clue T is line row w
+clue G is beside 3
+clue M is not beside m
+clue B is sees m
+extra P is in B|F
+extra J is in C|F
+extra J is front window
+extra T is in C|G
+extra M is not sees 2
+extra M is not sees 3
+solution P=1:5:3 J=1:1:5 N=1:8:7 T=1:2:4 G=1:7:2 M=1:4:6 B=1:6:8 ?=1:3:1
 ''',
   '''
 case christmas-expert-007
@@ -39307,67 +39243,68 @@ case christmas-expert-008
 setting village
 lost wreath
 area A Snowy Lane
-area B Inn
-area C Bakery
-area D Market
-area E Ice Rink
-area F Post Office
-area G Square
-kind p block fence
+area B Square
+area C Market
+area D Ice Rink
+area E Post Office
+area F Inn
+area G Bakery
+kind i block hedge
 kind 7 block pine tree
-kind r sit round rug
-kind z block pastry case
-kind y block stall
-kind h block long table
-kind 9 block ice sculpture
-kind e block postbox
 kind g sit sleigh
+kind y block stall
+kind 2 sit toboggan
+kind n block snow pile
+kind e block postbox
+kind r sit round rug
+kind u block till counter
 grid Village 8 8
-D.. D.. D.. B.. B.. B.. E.. E94
-Dh3 D.. Dy. B.. B.. B.. E.. E94
-Dh3 D.. D.. Br. B.. Br. E.. E..
-A.. A.. A.. A.. A.. Ap1 Ap1 Ap1
-A.. A.. A7. A.. A.. A.. A.. A..
-Gg5 G.. G.. C.. Cz2 C.. F.. F..
-Gg5 G.. G.. C.. Cz2 C.. F.. Fe.
-G.. G.. G.. C.. C.. C.. F.. F..
-open Village 3 5 S door
-open Village 6 6 N door
-open Village 6 8 N door
+D.. D.. D.. Fr. F.. B.. B.. B..
+D.. D.. D.. F.. F.. Bi2 B.. B..
+Dn. D.. D.. F.. F.. Bi2 Bg3 Bg3
+D24 D24 D.. Fr. F.. B.. B.. B..
+A.. Ai1 Ai1 A.. A.. A.. A.. A..
+A.. A.. A.. A.. A7. A.. A.. A7.
+Cy. Cy. C.. G.. Gu5 Gu5 E.. Ee.
+C.. C.. C.. G.. G.. G.. E.. E..
+open Village 4 5 S door
+open Village 7 4 N door
+open Village 7 7 N door
+open Village 8 7 S window
+open Village 8 8 E window
 open Village 1 4 W window
 open Village 2 4 W window
-open Village 3 4 S window
-open Village 6 4 N window
-open Village 7 4 W window
-open Village 8 6 S window
-open Village 6 7 N window
-open Village 8 8 S window
-person V Vixen f glasses
-person M Mrs_Claus f glasses,scarf
-person J Juniper f hat
-person D Dasher m
-person B Blitzen m hat
-person G Ginger m
-person S Santa m hat,glasses
+open Village 3 5 E window
+open Village 7 6 N window
+open Village 8 4 S window
+person P Pebble f glasses
+person D Dasher m scarf
+person B Blitzen m
+person M Mrs_Claus f hat
+person T Tinsel m hat
+person C Comet m glasses,scarf
+person G Ginger m hat,scarf
 silent ? Wreath m
-barred animals VDB B C F off g
-clue V offset J 1 *
-clue M is beside p
-clue M is not sees 7
-clue J dir S -1 0
-clue J is not front door
-clue D others m 1
-clue D is not sees y
-clue B is corner
-clue G only beside r
-clue S is sees p
-clue S is line col r
-extra V is line row e
-extra J is in B|F
-extra D is not sees 9
-extra G is line row y
-extra S is in C|D
-solution V=1:7:3 M=1:4:5 J=1:6:7 D=1:3:2 B=1:1:1 G=1:2:4 S=1:8:6 ?=1:5:8
+barred animals DBC E F G off g 2
+clue P offset C * 2
+clue P only beside g
+clue D offset M * -3
+clue B only beside 7
+clue M is sees u
+clue T dist D 10
+clue C is row 5
+clue G is sees n
+clue G is line col y
+extra P is row 4
+extra D is sees y
+extra B is line row 7
+extra B is not sees u
+extra M is areacorner
+extra T is in F|G
+extra C is not sees 7
+extra C is not border
+extra G is beside n
+solution P=1:4:8 D=1:8:1 B=1:6:7 M=1:7:4 T=1:2:5 C=1:5:6 G=1:3:2 ?=1:1:3
 ''',
   '''
 case christmas-expert-009
@@ -40005,77 +39942,71 @@ case christmas-expert-018
 setting workshop
 lost toy_train
 area A Loading Bay
-area B Paint Room
-area C Break Room
-area D Store Room
-area E Toy Bench
-area F Mail Room
-area G Wrapping Room
+area B Wrapping Room
+area C Paint Room
+area D Mail Room
+area E Store Room
+area F Break Room
+area G Toy Bench
 kind g sit sleigh
-kind j block paint pot
-kind 3 block work table
-kind f block fireplace
-kind e sit two-seat sofa
-kind a sit armchair
-kind m block wardrobe
-kind s block shelf
-kind w block workbench
-kind b sit long bench
-kind k block sack
-kind 2 block postbox
 kind 6 block wrapping table
-kind u sit stool
+kind j block paint pot
+kind 4 block drying rack
+kind 2 block postbox
+kind 7 block candle
+kind z block pool table
+kind w block workbench
+kind 3 block work table
 grid Workshop 8 8
-Ek. E.. E.. E.. Bj. B.. Dm4 D..
-Eb5 Eb5 Eb5 E.. B.. B.. Dm4 D..
-E.. E.. E.. E.. B32 B.. D.. D..
-Ew. E.. E.. E.. B32 B.. Ds. D..
-G.. G.. G66 C.. C.. Ca. F2. F..
-G.. G.. G66 C.. C.. Ce3 F.. F..
-G.. Gu. G.. Cf. C.. Ce3 F.. F..
-A.. A.. A.. A.. Ag1 Ag1 A.. A..
-open Workshop 2 5 W door
-open Workshop 5 2 N door
-open Workshop 5 4 N door
-open Workshop 3 7 W door
-open Workshop 5 8 N door closed
-open Workshop 7 3 S door closed
-open Workshop 1 6 N window
-open Workshop 7 5 S window
-open Workshop 1 7 N window
-open Workshop 2 8 E window
-open Workshop 1 1 N window
-open Workshop 3 1 W window
-open Workshop 6 8 E window
-open Workshop 7 8 S window
+G.. Gw. G.. G.. C.. C.. E.. E7.
+G.. G.. G.. G.. Cj. C43 E.. E7.
+G36 G.. G.. G35 C.. C43 E.. E..
+G36 G.. G.. G35 C.. C.. E.. E..
+B62 B62 B.. D.. D.. D.. F.. F..
+B.. B.. B.. D.. D.. D2. F.. F..
+B.. B.. B.. D.. D.. D.. Fz4 Fz4
+A.. A.. A.. A.. A.. Ag1 Ag1 A..
+open Workshop 1 5 W door
+open Workshop 5 3 N door
+open Workshop 4 7 W door
+open Workshop 5 5 N door
+open Workshop 5 7 N door
+open Workshop 7 1 S door closed
 open Workshop 5 1 W window
 open Workshop 7 1 W window
-person N Noel m hat
-person P Pebble f hat
-person S Santa m
-person F Frosty m glasses,scarf
-person G Ginger m scarf
-person M Mrs_Claus f scarf
+open Workshop 1 6 N window
+open Workshop 7 4 S window
+open Workshop 1 8 N window
+open Workshop 3 8 E window
+open Workshop 6 8 E window
+open Workshop 7 7 S window
+open Workshop 1 2 N window
+open Workshop 1 4 N window
+person S Santa m scarf
 person T Tinsel m glasses
+person P Pebble f hat,scarf
+person G Ginger m glasses
+person F Frosty m hat,glasses
+person J Juniper f glasses
+person N Noel m hat,scarf
 silent ? Toy_train m
 barred outdoors F B C D E F G off g
-clue N is sees b
-clue N is not in E
-clue P dist G 5
-clue P others glasses 1
-clue S is beside j
-clue F is in A|F
-clue G offset M 3 -1
-clue M is sees f
-clue T dist F 10
-extra N is in A|B
-extra P is not sees g
-extra G is not sees f
-extra G is not sees a
-extra M is col 4
-extra M is not sees b
-extra T is line row 2
-solution N=1:2:5 P=1:6:7 S=1:1:6 F=1:8:1 G=1:7:3 M=1:4:4 T=1:5:8 ?=1:3:2
+clue S is line row 4
+clue T with G
+clue P dist J 4
+clue G is not areacorner
+clue F dist T 11
+clue J only beside 3
+clue N is line col 4
+clue N is row 7
+extra S is line col g
+extra T is in B|G
+extra P is in B|C
+extra P is line col 3
+extra G is in E|G
+extra G is in F|G
+extra J is col 3
+solution S=1:3:7 T=1:1:4 P=1:6:1 G=1:2:2 F=1:8:8 J=1:4:3 N=1:7:6 ?=1:5:5
 ''',
   '''
 case christmas-expert-019
@@ -40153,73 +40084,66 @@ case christmas-expert-020
 setting village
 lost present
 area A Snowy Lane
-area B Ice Rink
-area C Inn
-area D Bakery
-area E Square
+area B Bakery
+area C Square
+area D Ice Rink
+area E Inn
 area F Post Office
 area G Market
-kind g sit sleigh
-kind n block snow pile
-kind 8 block snow bank
-kind k block bar counter
-kind z block pastry case
-kind o block bread oven
+kind 4 sit wagon
 kind l block lantern
-kind x block fir tree
+kind z block pastry case
+kind g sit sleigh
+kind m sit garden bench
+kind 2 sit toboggan
+kind h block long table
+kind t block small table
 kind e block postbox
 kind y block stall
 grid Village 8 8
-Gy. G.. G.. F.. F.. Fe. Ck3 Ck3
-G.. Gy. G.. F.. F.. F.. C.. C..
-An. A.. A.. A.. An. A.. A.. Ag1
-A.. A.. A.. A.. A.. A.. A.. Ag1
-B82 B82 B.. Do. D.. El. E.. E..
-B.. B.. B.. D.. Dz4 E.. E.. E..
-Bn. Bn. B.. D.. Dz4 E.. E.. El.
-B.. B.. B.. D.. D.. E.. Ex. E..
-open Village 2 4 S door
-open Village 2 7 S door
-open Village 5 5 N door
-open Village 1 8 N window
-open Village 2 8 S window
-open Village 5 4 W window
-open Village 6 5 E window
-open Village 8 4 W window
-open Village 1 4 N window
-open Village 1 4 W window
-person N Noel m hat
-person V Vixen f hat
-person J Juniper f
-person M Mrs_Claus f glasses
+C.. C.. C.. E.. E.. Et. B.. B..
+C.. Cm. C.. E.. E.. E.. B.. Bz2
+C.. C.. Cm. E.. E.. E.. B.. Bz2
+C.. Cg3 Cg3 E.. Eh5 Eh5 B.. B..
+A.. Al. A.. A.. A.. A41 A41 A..
+A.. A.. A.. A.. A.. A.. Al. A..
+D.. D.. D.. F.. Fe. G.. G.. G..
+D.. D24 D24 F.. F.. G.. G.. Gy.
+open Village 4 4 S door closed
+open Village 4 8 S door closed
+open Village 7 4 N door closed
+open Village 1 8 E window
+open Village 3 8 E window
+open Village 1 5 N window
+open Village 3 4 W window
+open Village 4 4 W window
+open Village 7 5 E window
+open Village 8 4 S window
+person D Dasher m scarf
 person P Pebble f glasses
-person D Dasher m glasses
-person C Comet m hat,scarf
+person B Blitzen m glasses
+person C Comet m scarf
+person M Mrs_Claus f glasses,scarf
+person T Tinsel m glasses
+person G Ginger m
 silent ? Present m
-barred animals VDC C D F off g
-clue N is sees e
-clue V others f 1
-clue V is line row 8
-clue J dir P 1 0
-clue M dir V -1 0
-clue P is not on g
-clue D is line col 8
-clue C is sees n
-clue C alonewith P
-clue * group hat not border
-clue * group glasses border
-extra N is areacorner
-extra N is in D|F
-extra V is in E|F
-extra J is not sees g
-extra J is not sees n
-extra M is line col z
-extra M is in A|F
-extra P is in A
-extra D is in B|E
-extra D is not sees 8
-extra C is in A|G
-solution N=1:2:6 V=1:5:7 J=1:6:8 M=1:1:5 P=1:4:1 D=1:8:2 C=1:3:4 ?=1:7:3
+barred animals DBC B E F off 4 g m 2
+clue D is row 7
+clue D is beside 2
+clue P is beside h
+clue B notwith C
+clue C only beside l
+clue M is line col m
+clue M is line row m
+clue T dir B -1 0
+clue G offset T -1 -3
+extra P is sees m
+extra B is in G
+extra C is border
+extra T is in A|F
+extra G is line row h
+extra G is sees g
+solution D=1:7:2 P=1:3:6 B=1:8:7 C=1:6:8 M=1:2:3 T=1:5:4 G=1:4:1 ?=1:1:5
 ''',
   '''
 case christmas-expert-021
@@ -40860,72 +40784,79 @@ case christmas-expert-030
 setting workshop
 lost star
 area A Loading Bay
-area B Toy Bench
-area C Break Room
-area D Store Room
+area B Mail Room
+area C Store Room
+area D Break Room
 area E Paint Room
-area F Mail Room
-area G Wrapping Room
-kind g sit sleigh
-kind w block workbench
-kind k block sack
-kind z block pool table
-kind q block crate
-kind j block paint pot
-kind 4 block drying rack
+area F Wrapping Room
+area G Toy Bench
+kind 0 sit wagon
+kind n block snow pile
 kind 2 block postbox
+kind 5 sit mail sacks
+kind h block bookcase
+kind 7 block candle
+kind a sit armchair
+kind j block paint pot
 kind 6 block wrapping table
+kind w block workbench
+kind 3 block work table
+kind k block sack
 grid Workshop 8 8
-A.. A.. Ag1 Ag1 A.. A.. A.. A..
-B.. Bk. B.. B.. C.. C.. E.. E..
-B.. B.. B.. Bw. C.. C.. E43 E43
-B.. B.. B.. B.. C.. Cz2 E.. Ej.
-B.. B.. B.. Bk. C.. Cz2 E.. E..
-G.. G.. G.. D.. Dq. D.. F.. F2.
-G.. G64 G.. D.. D.. D.. F.. F..
-G.. G64 G.. D.. D.. Dq. F.. F..
-open Workshop 4 5 W door
-open Workshop 6 1 N door closed
-open Workshop 2 7 W door closed
-open Workshop 7 4 W door closed
-open Workshop 6 7 N door
-open Workshop 2 5 N door
-open Workshop 2 1 W window
-open Workshop 4 1 W window
-open Workshop 2 6 N window
-open Workshop 8 5 S window
-open Workshop 2 8 E window
+A01 G.. G.. G.. Gw. F.. F.. F64
+A01 G.. G.. G.. G.. F.. F.. F64
+A.. G.. G.. G.. G35 F.. F.. F..
+A.. G.. Gk. G.. G35 C.. C.. C..
+A.. B.. B52 B2. B.. C.. C7. C..
+A.. B.. B52 B.. B.. Ch3 Ch3 C..
+A.. D.. D.. D.. D.. E.. Ej. E..
+An. Da. D.. Da. D.. E.. Ej. E..
+open Workshop 2 6 W door
+open Workshop 5 2 N door closed
+open Workshop 4 8 N door
+open Workshop 7 5 N door closed
+open Workshop 7 8 N door
+open Workshop 4 2 W door
+open Workshop 5 2 W window
 open Workshop 5 8 E window
-open Workshop 6 8 E window
-open Workshop 7 8 E window
-open Workshop 8 1 S window
+open Workshop 8 2 W window
 open Workshop 8 3 S window
-person T Tinsel m
-person P Pebble f hat
-person B Blitzen m hat,glasses
+open Workshop 8 7 S window
+open Workshop 8 8 E window
+open Workshop 1 7 N window
+open Workshop 2 8 E window
+open Workshop 1 3 N window
+open Workshop 3 2 W window
+person J Juniper f glasses
+person B Blitzen m
 person S Santa m hat
-person J Juniper f hat
-person G Ginger m
-person M Mrs_Claus f glasses,scarf
+person T Tinsel m scarf
+person M Mrs_Claus f
+person N Noel m glasses
+person G Ginger m glasses
 silent ? Star m
-barred animals B B C D E F G off g
-clue T offset G 2 *
-clue T is beside j
-clue P dist J 10
-clue B notwith S
-clue S is row 3
-clue J is line row 6
-clue J is in B|F
-clue G is line col z
-clue M is not areacorner
-extra P is not sees 6
-extra P is not sees g
-extra S is not sees k
-extra S is in B|E
-extra J is sees 2
-extra G is in C|G
-extra M is sees q
-solution T=1:4:7 P=1:5:1 B=1:1:2 S=1:3:3 J=1:8:8 G=1:2:6 M=1:7:5 ?=1:6:4
+barred animals B B C D E F G off 0 5 a
+clue J is line col a
+clue J is line row h
+clue B offset S 2 *
+clue B is not beside 0
+clue S dir M 0 1
+clue T is not sees 7
+clue T is in C|G
+clue M others glasses 1
+clue N is sees 6
+clue N offset T * -2
+clue G is not border
+clue G is line col 5
+extra B is not sees k
+extra S is row 3
+extra S is in A|F
+extra T is not sees 3
+extra M is in D|E
+extra M is line col 3
+extra N is in A|G
+extra G is not sees 6
+solution J=1:6:2 B=1:5:1 S=1:3:8 T=1:4:6 M=1:8:5 N=1:2:4 G=1:7:3 ?=1:1:7
 ''',
   '''
 case christmas-expert-031
@@ -41002,70 +40933,69 @@ case christmas-expert-032
 setting village
 lost candy_cane
 area A Snowy Lane
-area B Post Office
-area C Inn
-area D Square
-area E Market
-area F Ice Rink
-area G Bakery
-kind 4 sit wagon
-kind 7 block pine tree
+area B Inn
+area C Post Office
+area D Ice Rink
+area E Square
+area F Bakery
+area G Market
+kind i block hedge
+kind j sit sledge
+kind t block small table
 kind e block postbox
-kind 3 sit mail sacks
-kind r sit round rug
+kind 9 block ice sculpture
+kind 8 block snow bank
 kind g sit sleigh
-kind m sit garden bench
+kind u block till counter
 kind y block stall
-kind 2 sit toboggan
-kind z block pastry case
 grid Village 8 8
-D.. D.. D.. B.. B.. B.. F.. F..
-D.. D.. D.. B.. B32 Be. F.. F24
-D.. Dm. Dg3 B.. B32 B.. F.. F24
-D.. Dm. Dg3 B.. B.. B.. F.. F..
-A7. A.. A7. A.. A.. A.. A.. A..
-A.. A41 A41 A.. A.. A.. A.. A..
-E.. E.. E.. C.. Cr. Cr. G.. G..
-Ey. E.. E.. C.. C.. C.. Gz5 Gz5
-open Village 4 5 S door
-open Village 7 4 N door
-open Village 7 8 N door closed
-open Village 1 4 W window
-open Village 1 6 E window
-open Village 4 4 W window
-open Village 7 5 N window
+G.. G.. Gy. Fu5 Fu5 F.. Ce. C..
+Gy. G.. G.. F.. F.. F.. C.. C..
+A.. Aj. A.. Aj. A.. A.. A.. Ai1
+A.. A.. A.. A.. A.. A.. Ai1 Ai1
+D.. D83 D83 B.. Bt. E.. E.. Ej.
+D.. D.. D.. Bt. B.. E.. E.. E..
+D.. D92 D92 B.. B.. E.. Eg4 Eg4
+D.. D.. D.. B.. B.. E.. E.. E..
+open Village 2 6 S door
+open Village 2 7 S door closed
+open Village 5 4 N door
+open Village 5 5 N window
+open Village 6 4 W window
 open Village 8 4 S window
-open Village 8 7 S window
-open Village 8 8 E window
-person F Frosty m hat,glasses
-person N Noel m scarf
-person B Blitzen m
-person T Tinsel m hat,glasses
-person G Ginger m
-person J Juniper f scarf
-person C Comet m hat,scarf
+open Village 1 8 N window
+open Village 1 8 E window
+open Village 1 4 W window
+open Village 1 6 N window
+person S Santa m hat,glasses
+person M Mrs_Claus f
+person J Juniper f
+person C Comet m glasses,scarf
+person G Ginger m scarf
+person B Blitzen m hat
+person P Pebble f hat
 silent ? Candy_cane m
-barred animals BC B C G off 4 3 g m 2
-barred outdoors F B C G off 4 g 2
-clue F is line col y
-clue N offset J -3 *
-clue N alone
-clue B is beside 7
-clue T is sees r
-clue T is row 4
-clue G is line row z
-clue J is line col 7
-clue C is not areacorner
-extra F is in A|E
-extra N is not sees 4
-extra B is row 5
-extra G is in C|F
-extra G is areacorner
-extra J is line col g
-extra J is in A|D
-extra C is in E|F
-extra C is in D|F
-solution F=1:7:1 N=1:3:2 B=1:5:4 T=1:4:5 G=1:8:6 J=1:6:3 C=1:2:7 ?=1:1:8
+barred animals CB B C F off j g
+clue S offset J -1 *
+clue S is col 5
+clue M is not beside g
+clue M is in B|E
+clue J others any 1
+clue J is in D
+clue C dir M 1 -1
+clue G is line col t
+clue B is col 8
+clue P is in A|G
+clue * more G C
+extra S is in A|C
+extra M is not sees j
+extra J is sees 8
+extra C is sees 9
+extra C is col 3
+extra G is in E|F
+extra P is beside y
+extra P is line col j
+solution S=1:4:5 M=1:7:7 J=1:5:1 C=1:8:3 G=1:2:4 B=1:6:8 P=1:1:2 ?=1:3:6
 ''',
   '''
 case christmas-expert-033
@@ -41709,72 +41639,73 @@ case christmas-expert-042
 setting workshop
 lost snow_globe
 area A Loading Bay
-area B Mail Room
+area B Paint Room
 area C Store Room
-area D Toy Bench
-area E Break Room
-area F Wrapping Room
-area G Paint Room
-kind g sit sleigh
-kind 2 block postbox
-kind 5 sit mail sacks
+area D Break Room
+area E Mail Room
+area F Toy Bench
+area G Wrapping Room
+kind 0 sit wagon
+kind j block paint pot
+kind 4 block drying rack
 kind k block sack
+kind h block bookcase
+kind e sit two-seat sofa
+kind r sit round rug
+kind 2 block postbox
 kind w block workbench
 kind 3 block work table
-kind u sit stool
 kind 6 block wrapping table
-kind j block paint pot
 grid Workshop 8 8
-D.. D.. Du. D.. B.. B.. E.. E..
-Dw. D33 D33 D.. B2. B.. E.. E..
-D.. D.. D.. D.. B.. B.. E.. Eu.
-D.. D.. D.. D.. B52 B52 E.. Eu.
-F.. F.. F.. C.. C.. C.. G.. G..
-F.. F64 F.. C.. C.. C.. Gj. Gj.
-F.. F64 F.. Ck. Ck. C.. G.. G..
-A.. A.. Ag1 Ag1 A.. A.. A.. A..
-open Workshop 1 5 W door
-open Workshop 5 3 N door
-open Workshop 5 4 N door
-open Workshop 1 7 W door
-open Workshop 7 7 W door
-open Workshop 7 8 S door
-open Workshop 1 5 N window
-open Workshop 7 6 S window
-open Workshop 1 1 W window
-open Workshop 1 3 N window
-open Workshop 1 8 E window
-open Workshop 2 8 E window
-open Workshop 6 1 W window
-open Workshop 7 2 S window
+A.. A.. A01 A01 A.. A.. A.. A..
+F.. F.. F.. Fk. B.. Bj. D.. D..
+F.. F.. F.. F.. B.. B.. D.. Dr.
+F.. F35 Fw. F.. B.. B42 D.. De4
+F.. F35 F.. Fk. B.. B42 D.. De4
+G.. G.. G.. C.. Ch3 Ch3 E.. E..
+G.. G.. G66 C.. C.. Ck. E.. E..
+G.. G.. G66 C.. C.. C.. E.. E2.
+open Workshop 3 5 W door
+open Workshop 6 3 N door closed
+open Workshop 3 7 W door
+open Workshop 6 4 W door
+open Workshop 6 7 N door
+open Workshop 2 2 N door
+open Workshop 2 6 N window
+open Workshop 8 6 S window
+open Workshop 2 8 N window
+open Workshop 4 8 E window
 open Workshop 6 8 E window
-open Workshop 7 8 E window
-person M Mrs_Claus f hat
-person N Noel m hat,scarf
-person T Tinsel m
-person G Ginger m hat,scarf
-person V Vixen f hat,scarf
-person S Santa m
-person J Juniper f
+open Workshop 8 7 S window
+open Workshop 2 4 N window
+open Workshop 4 1 W window
+open Workshop 8 1 S window
+open Workshop 8 3 S window
+person P Pebble f
+person C Comet m hat,glasses
+person N Noel m
+person G Ginger m hat
+person T Tinsel m hat
+person J Juniper f hat,scarf
+person M Mrs_Claus f hat,glasses
 silent ? Snow_globe m
-barred animals V B C D E F G off g 5 u
-clue M only beside u
-clue N others any 1
-clue T is line col 2
-clue T is beside k
-clue G is sees u
-clue V is col 2
-clue S is beside 3
-clue J is sees k
-clue * group scarf border
-extra M is col 8
-extra N is not sees k
-extra N is in A|D
-extra G is in B|C
-extra S is line col g
-extra S is line col 3
+barred animals C B C D E F G off 0 e
+clue P is not on 0
+clue C is line col 2
+clue N is beside 4
+clue G is front window
+clue T is line col w
+clue J only beside k
+clue M is sees h
+extra P is in D|E
+extra N is not sees j
+extra G is in F|G
+extra T is not sees k
+extra T is line col 0
 extra J is in C|G
-solution M=1:2:8 N=1:4:1 T=1:6:5 G=1:1:6 V=1:8:2 S=1:3:3 J=1:7:7 ?=1:5:4
+extra M is not sees 6
+extra M is in E|G
+solution P=1:2:7 C=1:1:8 N=1:5:5 G=1:4:1 T=1:3:3 J=1:8:6 M=1:6:2 ?=1:7:4
 ''',
   '''
 case christmas-expert-043
@@ -41850,64 +41781,67 @@ case christmas-expert-044
 setting village
 lost wreath
 area A Snowy Lane
-area B Post Office
-area C Bakery
-area D Ice Rink
-area E Market
-area F Square
-area G Inn
-kind n block snow pile
-kind e block postbox
-kind 5 block service desk
-kind z block pastry case
-kind 8 block snow bank
+area B Market
+area C Ice Rink
+area D Bakery
+area E Post Office
+area F Inn
+area G Square
+kind p block fence
+kind l block lantern
 kind y block stall
-kind q block crate
-kind i block hedge
-kind a sit armchair
+kind 8 block snow bank
+kind o block bread oven
+kind e block postbox
+kind r sit round rug
 grid Village 8 8
-Fi4 F.. F.. Cz2 C.. C.. G.. Ga.
-Fi4 F.. F.. Cz2 C.. C.. G.. G..
+B.. B.. By. Ee. E.. E.. C.. C82
+By. B.. B.. E.. E.. E.. C.. C82
+B.. B.. B.. E.. E.. E.. C.. C..
 A.. A.. A.. A.. A.. A.. A.. A..
-A.. A.. A.. A.. An. A.. A.. An.
-Ey. E.. E.. B.. B.. B.. D.. D..
-E.. Eq. E.. B.. B.. B.. D.. D..
-E.. Ey. E.. B.. B51 Be. D.. D83
-E.. E.. E.. B.. B51 B.. D.. D83
-open Village 2 5 S door closed
-open Village 2 7 S door
-open Village 5 6 N door
-open Village 5 5 N window
-open Village 5 6 E window
-open Village 6 6 E window
-open Village 1 5 N window
+Al. A.. A.. A.. Ap1 Ap1 Ap1 A..
+G.. G.. G.. D.. Do. D.. F.. F..
+G.. Gl. G.. D.. D.. D.. Fr. F..
+G.. Gl. G.. D.. D.. Do. F.. F..
+open Village 3 6 S door
+open Village 6 4 N door closed
+open Village 6 8 N door
+open Village 6 5 N window
+open Village 6 6 N window
+open Village 8 5 S window
+open Village 1 4 N window
 open Village 2 4 W window
-open Village 1 8 N window
-open Village 1 8 E window
-person B Blitzen m scarf
-person N Noel m
-person S Santa m
-person T Tinsel m hat
-person P Pebble f hat,glasses
-person M Mrs_Claus f
-person D Dasher m hat
+open Village 3 5 S window
+open Village 7 8 E window
+open Village 8 8 E window
+person D Dasher m
+person V Vixen f hat,glasses
+person F Frosty m glasses,scarf
+person P Pebble f glasses
+person J Juniper f
+person G Ginger m hat,scarf
+person M Mrs_Claus f hat
 silent ? Wreath m
-barred animals BD B C G off a
-clue B offset T 1 *
-clue B is front door
-clue N is line row q
-clue S only beside z
-clue T others any 1
-clue P is in B
-clue M offset N 2 -1
-clue D dir B 0 1
-extra N is in E|G
-extra T is in C
-extra P only beside 5
-extra P is line col z
-extra M is beside y
-extra D is in C|D
-solution B=1:3:7 N=1:6:3 S=1:1:5 T=1:2:6 P=1:7:4 M=1:8:2 D=1:5:8 ?=1:4:1
+barred animals DV D E F
+barred outdoors F D E F
+clue D is sees y
+clue V is line col y
+clue V is line row p
+clue F others hat 1
+clue P is col 5
+clue P is sees o
+clue J offset D 3 *
+clue J is sees p
+clue G is in B|F
+clue G is not areacorner
+clue M is in C|F
+clue M is row 2
+extra D is beside y
+extra D is areacorner
+extra F is in A|E
+extra J is front window
+extra G is in D|F
+solution D=1:3:1 V=1:5:3 F=1:4:4 P=1:8:5 J=1:6:6 G=1:7:8 M=1:2:7 ?=1:1:2
 ''',
   '''
 case christmas-expert-045
@@ -42555,77 +42489,72 @@ case christmas-expert-054
 setting workshop
 lost toy_train
 area A Loading Bay
-area B Store Room
+area B Toy Bench
 area C Break Room
 area D Mail Room
-area E Paint Room
-area F Toy Bench
-area G Wrapping Room
+area E Wrapping Room
+area F Paint Room
+area G Store Room
 kind 0 sit wagon
-kind 7 block candle
-kind b sit long bench
-kind 2 block postbox
-kind 1 block service desk
-kind j block paint pot
 kind w block workbench
+kind k block sack
 kind 3 block work table
-kind u sit stool
+kind x block fir tree
+kind 2 block postbox
 kind 6 block wrapping table
-kind r sit round rug
+kind j block paint pot
+kind 4 block drying rack
+kind 7 block candle
 grid Workshop 8 8
-F.. F.. F.. F34 B.. B.. D.. D..
-F.. F.. F.. F34 B7. B.. D.. D13
-F.. Fw. F.. F.. B7. B.. D.. D13
-F.. F.. F.. Fu. B.. B.. D.. D2.
-Gr. G.. G.. C.. C.. C.. E.. E..
-G.. G.. G.. Cb2 Cb2 Cb2 Ej. E..
-G.. G65 G65 C.. C.. C.. Ej. E..
-A.. A01 A01 A.. A.. A.. A.. A..
+B.. B.. B.. B.. E.. E.. E.. A..
+B.. B32 B.. B.. E63 E63 E.. A..
+B.. B32 Bw. B.. E.. E.. E.. A..
+B.. B.. B.. Bk. D.. D.. D.. A..
+C.. C.. Cx. C.. D.. D.. D2. A01
+C.. C.. C.. C.. D.. D.. D.. A01
+F.. F.. Fj. F44 G.. G.. G.. A..
+F.. F.. F.. F44 G7. G.. G.. A..
+open Workshop 3 5 W door
 open Workshop 5 2 N door
-open Workshop 5 4 W door
-open Workshop 4 6 S door closed
-open Workshop 5 7 W door
-open Workshop 2 7 W door closed
-open Workshop 7 4 S door
-open Workshop 1 5 N window
-open Workshop 7 6 S window
-open Workshop 1 8 N window
-open Workshop 3 8 E window
-open Workshop 5 8 E window
-open Workshop 7 7 S window
+open Workshop 4 5 N door
+open Workshop 7 2 N door
+open Workshop 7 6 N door closed
+open Workshop 2 7 E door closed
 open Workshop 1 2 N window
-open Workshop 1 3 N window
-open Workshop 7 1 S window
-open Workshop 7 1 W window
-person M Mrs_Claus f hat
-person G Ginger m
-person P Pebble f glasses
-person S Santa m
+open Workshop 2 1 W window
+open Workshop 6 1 W window
+open Workshop 5 7 E window
+open Workshop 1 5 N window
+open Workshop 1 7 N window
+open Workshop 8 1 S window
+open Workshop 8 3 S window
+open Workshop 7 7 E window
+open Workshop 8 6 S window
+person G Ginger m scarf
+person S Santa m glasses
+person F Frosty m hat
+person N Noel m glasses,scarf
 person T Tinsel m hat
-person C Comet m
-person J Juniper f scarf
+person M Mrs_Claus f
+person P Pebble f
 silent ? Toy_train m
-barred animals C B C D E F G off 0 b u
-clue M dir C -1 -1
-clue M is col 5
-clue G dir T -1 0
-clue G is line row w
-clue P dist S 9
-clue P alonewith G
-clue S is sees r
-clue T is sees w
-clue C is not areacorner
-clue J is not sees 6
-clue J others hat 1
-clue * count 0 on b
+barred outdoors F B C D E F G off 0
+clue G is sees w
+clue G is col 6
+clue S is beside j
+clue F is front door
+clue N offset M -3 1
+clue T is line col 2
+clue M dir F 1 0
+clue P dir F 1 -1
+clue P is line col 4
+extra N is in B|E
+extra N is not border
+extra T is in B|D
 extra M is in B|F
-extra G is in F|G
-extra P is not sees 0
-extra S is in E|G
-extra S is not sees j
-extra T is in B|G
-extra J is in A|B
-solution M=1:4:5 G=1:3:4 P=1:1:3 S=1:5:8 T=1:6:2 C=1:8:7 J=1:2:6 ?=1:7:1
+extra M is row 7
+extra P is not sees w
+solution G=1:3:6 S=1:8:3 F=1:2:8 N=1:4:2 T=1:6:7 M=1:7:1 P=1:5:4 ?=1:1:5
 ''',
   '''
 case christmas-expert-055
@@ -42703,67 +42632,70 @@ setting village
 lost present
 area A Snowy Lane
 area B Ice Rink
-area C Post Office
-area D Inn
-area E Market
-area F Bakery
-area G Square
-kind l block lantern
-kind 8 block snow bank
-kind e block postbox
-kind h block long table
-kind y block stall
+area C Inn
+area D Square
+area E Bakery
+area F Post Office
+area G Market
+kind 0 block log pile
+kind j sit sledge
+kind 2 sit toboggan
+kind r sit round rug
+kind i block hedge
 kind z block pastry case
-kind m sit garden bench
+kind e block postbox
+kind y block stall
 grid Village 8 8
-G.. Gm. G.. C.. C.. C.. F.. Fz5
-G.. G.. Gm. C.. C.. Ce. F.. Fz5
+G.. G.. G.. Fe. F.. F.. C.. C..
+G.. Gy. Gy. F.. F.. F.. C.. Cr.
 A.. A.. A.. A.. A.. A.. A.. A..
-A.. A.. A.. Al. A.. A.. A.. Al.
-E.. E.. E.. D.. D.. D.. B.. B..
-E.. E.. Ey. Dh2 Dh2 D.. B.. B..
-Eh4 E.. E.. D.. D.. D.. B81 B..
-Eh4 E.. E.. D.. Dh3 Dh3 B81 B..
-open Village 2 4 S door
+A.. A01 A01 A01 A.. Aj. A.. A..
+B.. B.. B.. E.. E.. Di3 Di3 D..
+B.. Bj. B22 E.. E.. D.. D.. D..
+B.. B.. B22 E.. E.. D.. D.. D..
+B.. B.. B.. Ez4 Ez4 D.. D.. D..
+open Village 2 6 S door closed
 open Village 2 7 S door
-open Village 5 6 N door
+open Village 5 5 N door
+open Village 1 7 N window
+open Village 2 8 S window
+open Village 6 4 W window
+open Village 7 4 W window
+open Village 8 5 S window
 open Village 1 4 N window
 open Village 1 6 N window
-open Village 5 4 N window
-open Village 5 6 E window
-open Village 8 5 S window
-open Village 1 8 E window
-open Village 2 8 E window
-person C Comet m glasses
-person T Tinsel m hat
-person F Frosty m
-person M Mrs_Claus f
-person S Santa m hat,glasses
-person B Blitzen m glasses,scarf
-person N Noel m hat,glasses
+person P Pebble f glasses,scarf
+person T Tinsel m
+person S Santa m
+person F Frosty m hat,scarf
+person M Mrs_Claus f hat
+person B Blitzen m
+person V Vixen f hat,glasses,scarf
 silent ? Present m
-barred animals CB C D F off m
-barred outdoors F C D F
-clue C dir S -1 -1
-clue T is not beside l
-clue F is line row y
-clue M others glasses 1
-clue M is corner
-clue S offset N 1 -1
-clue B alonewith N
-clue N offset B * 3
-clue * group hat not border
-extra C is line col m
-extra C is beside m
-extra T is in D|E
-extra T is not sees y
-extra F is in B|D
-extra S is in D|G
-extra S is line col h
-extra B is in A|C
-extra N is in A|E
-extra N is sees l
-solution C=1:2:2 T=1:7:4 F=1:6:7 M=1:1:1 S=1:5:5 B=1:3:3 N=1:4:6 ?=1:8:8
+barred animals BV C E F off j 2
+barred outdoors F C E F off 2
+clue P is not sees j
+clue T others any 1
+clue T is in B|C
+clue S dist V 4
+clue F is col 2
+clue M dist S 9
+clue M is line col 0
+clue B is line row i
+clue B is not sees 2
+clue V is not in F
+clue * group scarf not border
+clue * more C D
+extra P is in A|F
+extra P is in D|F
+extra T is line row z
+extra S is col 8
+extra F is in A|B
+extra F is line col j
+extra M is in B|E
+extra B is in B|G
+extra V is in A|E
+solution P=1:2:6 T=1:8:3 S=1:1:8 F=1:3:2 M=1:6:4 B=1:5:1 V=1:4:7 ?=1:7:5
 ''',
   '''
 case christmas-expert-057
@@ -43395,72 +43327,72 @@ setting workshop
 lost star
 area A Loading Bay
 area B Wrapping Room
-area C Break Room
-area D Paint Room
-area E Toy Bench
-area F Store Room
-area G Mail Room
-kind q block crate
+area C Paint Room
+area D Mail Room
+area E Store Room
+area F Toy Bench
+area G Break Room
+kind g sit sleigh
 kind 6 block wrapping table
-kind u sit stool
-kind e sit two-seat sofa
-kind r sit round rug
 kind j block paint pot
 kind 3 block work table
-kind w block workbench
-kind y block ladder
 kind 2 block postbox
+kind 5 sit mail sacks
+kind k block sack
+kind w block workbench
+kind r sit round rug
 grid Workshop 8 8
-E.. E.. E.. E.. Ce2 Ce2 Fy6 F..
-E.. E.. E.. E.. Cr. C.. Fy6 F..
-E35 E.. E.. E34 C.. C.. Fy6 F..
-E35 E.. Ew. E34 C.. C.. F.. F..
-B.. B.. B61 Dj. D.. D.. G.. G..
-B.. Bu. B61 D.. D33 D.. G.. G2.
-B.. B.. B.. D.. D33 D.. G.. G..
-A.. Aq. A.. A.. A.. A.. A.. Aq.
-open Workshop 5 2 N door closed
-open Workshop 7 4 W door
-open Workshop 4 5 S door
-open Workshop 7 7 W door
-open Workshop 4 7 W door closed
-open Workshop 7 1 S door
-open Workshop 6 1 W window
-open Workshop 7 1 W window
-open Workshop 1 5 N window
-open Workshop 7 4 S window
-open Workshop 1 2 N window
-open Workshop 1 3 N window
-open Workshop 1 8 E window
+A.. F.. Fw. F.. F.. B.. B.. B..
+Ag1 F35 F.. F.. F.. B62 B.. B..
+Ag1 F35 F.. F.. F.. B62 B.. B..
+A.. F.. F.. F.. F.. D.. D.. D..
+A.. C.. C33 C.. C.. D.. D54 D2.
+A.. C.. C33 C.. Cj. D.. D54 D..
+A.. E.. E.. E.. Ek. Gr. G.. G..
+A.. E.. E.. E.. Ek. Gr. G.. G..
+open Workshop 1 6 W door
+open Workshop 4 6 W door
+open Workshop 5 4 N door closed
+open Workshop 7 8 N door
+open Workshop 7 2 N door closed
+open Workshop 4 2 W door
+open Workshop 1 8 N window
 open Workshop 3 8 E window
-open Workshop 7 7 S window
-open Workshop 7 8 S window
-person T Tinsel m
-person P Pebble f hat
-person F Frosty m hat
-person G Ginger m scarf
-person N Noel m glasses,scarf
-person M Mrs_Claus f
-person S Santa m hat
+open Workshop 5 2 W window
+open Workshop 4 8 E window
+open Workshop 8 2 W window
+open Workshop 8 4 S window
+open Workshop 1 4 N window
+open Workshop 1 5 N window
+open Workshop 7 8 E window
+open Workshop 8 8 S window
+person P Pebble f
+person G Ginger m glasses,scarf
+person C Comet m hat
+person M Mrs_Claus f hat,glasses,scarf
+person J Juniper f hat,glasses
+person S Santa m hat,glasses
+person N Noel m hat
 silent ? Star m
-barred outdoors F B C D E F G
-clue T is front door
-clue P dir G 0 -1
-clue F is beside q
-clue G only beside u
-clue G is beside 6
-clue N is not beside 3
-clue M with P
-clue M dir P 1 1
-clue S offset N * 1
-clue S is not sees 3
-extra T is line col e
-extra P is in B|E
-extra N is in B|C
-extra N is not sees r
-extra M is in E|F
-extra S is in C|G
-solution T=1:4:5 P=1:1:1 F=1:8:3 G=1:5:2 N=1:3:6 M=1:2:4 S=1:6:7 ?=1:7:8
+barred animals C B C D E F G off g 5
+clue P dir M 1 1
+clue P is border
+clue G is row 2
+clue C is sees g
+clue M is row 4
+clue M is beside 3
+clue J dir G 1 1
+clue J is in C|D
+clue S is on r
+clue N is not beside j
+clue N is in C|E
+extra P is line row k
+extra G is in B|G
+extra C is not sees k
+extra C is not sees 3
+extra J is beside 5
+extra N is in A|C
+solution P=1:8:3 G=1:2:7 C=1:1:1 M=1:4:2 J=1:6:8 S=1:7:6 N=1:5:4 ?=1:3:5
 ''',
   '''
 case christmas-expert-067
@@ -43539,70 +43471,72 @@ setting village
 lost mitten
 area A Snowy Lane
 area B Square
-area C Ice Rink
-area D Bakery
-area E Market
-area F Inn
-area G Post Office
-kind i block hedge
-kind l block lantern
-kind j sit sledge
+area C Inn
+area D Market
+area E Post Office
+area F Ice Rink
+area G Bakery
 kind g sit sleigh
-kind 9 block ice sculpture
-kind o block bread oven
-kind y block stall
+kind j sit sledge
+kind n block snow pile
+kind i block hedge
 kind h block long table
-kind t block small table
+kind y block stall
 kind e block postbox
+kind 8 block snow bank
+kind o block bread oven
+kind z block pastry case
 grid Village 8 8
-B.. B.. Bg3 F.. F.. Ft. C94 C..
-B.. B.. Bg3 F.. Ft. F.. C94 C..
-B.. B.. Bj. F.. F.. F.. C.. C..
-Ai1 A.. A.. A.. A.. A.. Ai2 Ai2
-Ai1 A.. A.. Al. A.. A.. A.. A..
-E.. E.. E.. D.. D.. D.. G.. G..
-Eh5 Eh5 E.. D.. Do. Do. Ge. G..
-Ey. E.. E.. D.. D.. D.. G.. G..
+F.. F.. F.. C.. Ch3 B.. B.. B..
+F.. F.. F.. C.. Ch3 Bi2 Bi2 B..
+F85 F85 Fj. C.. C.. B.. B.. B..
+A.. A.. A.. A.. A.. A.. Aj. A..
+An. Ag1 Ag1 Aj. A.. A.. A.. A..
+D.. D.. D.. Gz6 Go. G.. E.. E..
+D.. D.. Dy. Gz6 G.. G.. E.. Ee.
+D.. Dh4 Dh4 G.. G.. G.. E.. E..
 open Village 3 4 S door
-open Village 6 5 N door
+open Village 6 6 N door closed
 open Village 6 8 N door
-open Village 6 4 N window
-open Village 7 4 W window
-open Village 8 4 S window
 open Village 1 4 W window
-open Village 1 5 N window
-open Village 3 6 S window
+open Village 1 5 E window
+open Village 3 5 E window
+open Village 6 8 E window
 open Village 7 8 E window
-open Village 8 8 S window
+open Village 6 4 W window
+open Village 6 5 N window
+open Village 8 5 S window
+person C Comet m hat
+person V Vixen f glasses
+person B Blitzen m glasses
+person S Santa m scarf
+person P Pebble f glasses
+person J Juniper f
 person N Noel m
-person C Comet m
-person D Dasher m hat
-person M Mrs_Claus f glasses
-person S Santa m hat
-person B Blitzen m hat
-person F Frosty m
 silent ? Mitten m
-barred animals CDB D F G off j g
-barred outdoors F D F G off g
-clue N with S
-clue C is row 5
-clue D is not sees e
-clue M is front door
-clue S is sees i
-clue B is line col i
-clue B others hat 1
-clue F offset B 2 *
-extra N is sees e
-extra N is line col e
-extra C is line col t
-extra D is line row t
-extra M is not sees l
-extra S is front window
-extra S is in F|G
-extra B is sees g
-extra F is not sees o
-extra F is not sees t
-solution N=1:8:7 C=1:5:6 D=1:2:2 M=1:6:5 S=1:7:8 B=1:1:1 F=1:3:3 ?=1:4:4
+barred animals CVB C E G off g j
+clue C is not in A
+clue V offset B -1 2
+clue V dist C 8
+clue B alonewith V
+clue S is line col j
+clue P offset N 1 *
+clue P is col 2
+clue J with N
+clue J is line row j
+clue N others f 1
+extra C is not sees z
+extra C is not sees y
+extra V is not sees j
+extra B is not border
+extra B is in B|G
+extra S is not sees i
+extra S is not sees h
+extra P is in C|D
+extra J is not sees e
+extra N is beside j
+extra N is in A|D
+solution C=1:1:1 V=1:2:8 B=1:3:6 S=1:8:4 P=1:6:2 J=1:4:3 N=1:5:7 ?=1:7:5
 ''',
   '''
 case christmas-expert-069
@@ -44297,77 +44231,82 @@ case christmas-expert-078
 setting workshop
 lost candy_cane
 area A Loading Bay
-area B Wrapping Room
-area C Toy Bench
-area D Break Room
-area E Store Room
-area F Paint Room
-area G Mail Room
+area B Paint Room
+area C Wrapping Room
+area D Store Room
+area E Mail Room
+area F Toy Bench
+area G Break Room
 kind g sit sleigh
-kind 0 sit wagon
-kind q block crate
-kind 6 block wrapping table
-kind w block workbench
-kind b sit long bench
-kind x block fir tree
-kind y block ladder
+kind n block snow pile
 kind j block paint pot
+kind 4 block drying rack
+kind 6 block wrapping table
+kind 7 block candle
+kind h block bookcase
 kind 2 block postbox
-kind 5 sit mail sacks
+kind w block workbench
+kind 3 block work table
+kind k block sack
+kind l block long table
+kind u sit stool
 grid Workshop 9 9
-A.. A.. A.. A.. A.. A02 Ag1 Ag1 A..
-Aq. A.. A.. A.. Aq. A02 A.. A.. A..
-C.. C.. C.. C.. D.. D.. D.. Fj. F..
-C.. Cb4 Cb4 Cb4 D.. Dx. D.. Fj. F..
-Cw. C.. C.. C.. Db5 Db5 Db5 F.. F..
-C.. C.. C.. C.. D.. D.. D.. F.. F..
-B.. B.. B.. E.. E.. Ey6 G.. G.. G..
-B.. B.. B63 E.. E.. Ey6 G.. G.. G57
-B.. B.. B63 E.. E.. Ey6 G2. G.. G57
-open Workshop 6 5 W door
-open Workshop 7 2 N door closed
-open Workshop 7 4 N door
-open Workshop 6 8 W door closed
-open Workshop 7 7 N door
-open Workshop 3 4 N door
-open Workshop 7 1 W window
-open Workshop 8 1 W window
-open Workshop 3 3 N window
-open Workshop 6 1 W window
-open Workshop 3 6 N window
-open Workshop 9 4 S window
-open Workshop 3 8 N window
-open Workshop 3 9 N window
-open Workshop 8 9 E window
-open Workshop 9 9 E window
-person T Tinsel m hat,glasses
+A.. A.. Fk. F.. F.. F.. C.. C.. C..
+A.. Ag1 F.. Fw. F.. F.. C63 C63 C..
+A.. Ag1 F.. F.. F.. F.. C.. C.. C..
+An. A.. F.. F.. F35 F35 D.. D.. D..
+A.. A.. B.. B.. B.. B.. D.. D.. D..
+A.. A.. B42 Bj. B.. B.. Dh4 Dh4 D7.
+A.. A.. B42 B.. B.. B.. G.. G.. G..
+A.. A.. E.. E2. E.. E.. G.. Gl6 Gl6
+A.. An. E.. E.. E.. E.. G.. Gu. G..
+open Workshop 1 7 W door closed
+open Workshop 5 3 N door closed
+open Workshop 4 7 N door closed
+open Workshop 7 7 W door closed
+open Workshop 8 6 N door closed
+open Workshop 4 3 W door closed
+open Workshop 7 3 W window
+open Workshop 1 7 N window
+open Workshop 3 9 E window
+open Workshop 6 9 E window
+open Workshop 8 3 W window
+open Workshop 9 6 S window
+open Workshop 1 3 N window
+open Workshop 1 5 N window
+open Workshop 7 9 E window
+open Workshop 9 7 S window
+person T Tinsel m hat
 person J Juniper f hat,glasses
-person S Santa m
-person G Ginger m hat
+person S Santa m hat,scarf
 person P Pebble f hat
-person F Frosty m hat,glasses,scarf
-person M Mrs_Claus f
-person N Noel m glasses
+person D Dasher m
+person G Ginger m hat
+person N Noel m
+person B Blitzen m hat,glasses
 silent ? Candy_cane m
-barred outdoors F B C D E F G off g 0
-clue T is line row b
-clue J is in D|G
-clue S offset J * -3
-clue G is in E|F
-clue G is front door
-clue P is on b
-clue F dir P -1 -1
-clue M is front window
-clue M others hat 1
-clue M is col 1
-clue N is beside q
-clue N is not beside 0
-extra T is line col 5
-extra J is sees 5
-extra S is col 5
-extra P is in A|C
-extra N is not sees b
-solution T=1:5:9 J=1:9:8 S=1:3:5 G=1:7:4 P=1:4:3 F=1:1:2 M=1:6:1 N=1:2:6 ?=1:8:7
+barred animals DB B C D E F G off g u
+clue T is not in F
+clue T dir J 0 -1
+clue J is row 3
+clue S is not border
+clue P is line col j
+clue P is row 7
+clue D is not on u
+clue G is beside l
+clue G others m 1
+clue N is in C|E
+clue N is areacorner
+clue B is line row h
+clue * group glasses not border
+extra T is in B
+extra J is not sees w
+extra J is in A|F
+extra S is not sees 4
+extra S is not sees n
+extra G is line col 6
+extra N is in C|D
+solution T=1:5:5 J=1:3:6 S=1:8:7 P=1:7:4 D=1:2:1 G=1:9:8 N=1:1:9 B=1:6:2 ?=1:4:3
 ''',
   '''
 case christmas-expert-079
@@ -44454,78 +44393,81 @@ case christmas-expert-080
 setting village
 lost stocking
 area A Snowy Lane
-area B Post Office
-area C Ice Rink
-area D Square
-area E Market
-area F Bakery
-area G Inn
+area B Square
+area C Market
+area D Ice Rink
+area E Post Office
+area F Inn
+area G Bakery
 kind i block hedge
-kind l block lantern
 kind j sit sledge
-kind e block postbox
-kind 3 sit mail sacks
-kind 2 sit toboggan
+kind 7 block pine tree
+kind g sit sleigh
+kind m sit garden bench
 kind y block stall
 kind 4 sit wagon
-kind o block bread oven
-kind t block small table
-kind c sit stool
-kind r sit round rug
+kind 8 block snow bank
+kind n block snow pile
+kind e block postbox
+kind f block fireplace
+kind b sit corner sofa
+kind a sit armchair
+kind u block till counter
 grid Village 9 9
-C.. C.. C.. Gr. Gr. G.. E.. E.. E..
-C.. C.. C.. G.. G.. G.. Ey. E.. E..
-C23 C23 C.. G.. G.. G.. E.. E44 E44
-A.. A.. A.. A.. A.. Aj. A.. Ai1 Al.
-A.. Aj. A.. A.. A.. A.. A.. Ai1 A..
-D.. D.. D.. F.. Ft. F.. Be. B.. B..
-D.. D.. D.. F.. Fc. Fo. B32 B32 B..
-D.. Dj. D.. F.. Fo. F.. B.. B.. B..
-D.. D.. Dj. F.. F.. F.. B.. B.. B..
-open Village 3 4 S door closed
-open Village 6 6 N door
-open Village 6 9 N door
-open Village 6 8 N window
-open Village 6 9 E window
-open Village 9 7 S window
-open Village 6 4 N window
-open Village 6 4 W window
+C.. C.. C.. G.. G.. G.. E.. E.. E..
+C.. C.. Cy. G.. Gu6 Gu6 E.. E.. Ee.
+C43 C43 C.. G.. G.. G.. E.. E.. E..
+A.. A.. A.. Ai1 Ai1 A.. A7. A.. A..
+A.. A7. A.. A.. A.. Aj. A.. Aj. A..
+D.. D.. Dn. F.. F.. F.. B.. B.. Bm.
+Dn. D.. D84 Fa. Fb5 Fb5 B.. B.. B..
+D.. D.. D84 F.. F.. Fb5 B.. Bg2 Bg2
+D.. D.. D.. Ff. F.. F.. B.. B.. B..
+open Village 3 6 S door
+open Village 3 9 S door
+open Village 6 5 N door closed
+open Village 1 8 N window
+open Village 1 9 E window
+open Village 3 7 S window
+open Village 6 6 E window
+open Village 8 4 W window
 open Village 9 5 S window
-open Village 1 5 N window
-open Village 2 4 W window
-open Village 3 4 W window
-person G Ginger m scarf
-person V Vixen f hat
-person M Mrs_Claus f glasses
+open Village 1 4 N window
+open Village 1 4 W window
+open Village 3 4 S window
+person J Juniper f glasses,scarf
+person D Dasher m
+person B Blitzen m
+person P Pebble f scarf
 person T Tinsel m hat
-person D Dasher m hat
-person F Frosty m hat
 person C Comet m
-person N Noel m
+person S Santa m hat,glasses,scarf
+person F Frosty m
 silent ? Stocking m
-barred animals VDC B F G off j 3 2 4 c
-barred outdoors F B F G off 2 4
-clue G offset V -1 -3
-clue V offset M * 2
-clue M is in B|C
-clue T is not sees r
-clue D others hat 1
-clue F is on j
-clue C is col 1
-clue C is line row j
-clue N is in B|D
-clue N is border
-clue * more A G
-extra G is in G
-extra V is in E
-extra M only on 3
-extra T is not sees y
-extra T is not sees o
-extra D is in A|G
-extra F is in A|F
-extra C is in C|D
-extra N is in A|D
-solution G=1:1:6 V=1:2:9 M=1:7:7 T=1:6:4 D=1:4:5 F=1:5:2 C=1:8:1 N=1:9:3 ?=1:3:8
+barred animals DBC E F G off j g m 4 b a
+barred outdoors F E F G off g 4
+clue J is sees j
+clue D others m 1
+clue D is row 8
+clue D is beside 8
+clue B is line col 4
+clue P is not sees f
+clue T offset J -1 1
+clue C is sees e
+clue S is not beside m
+clue F dir B 1 0
+clue * group glasses beside u
+extra J is front door
+extra J is sees u
+extra B is line row m
+extra P is not sees i
+extra P is not sees m
+extra T is in E|G
+extra T is in D|E
+extra S is in G
+extra F is row 7
+extra F is not sees n
+solution J=1:3:6 D=1:8:2 B=1:6:1 P=1:9:3 T=1:2:7 C=1:4:9 S=1:1:5 F=1:7:8 ?=1:5:4
 ''',
   '''
 case christmas-expert-081
@@ -45223,83 +45165,80 @@ case christmas-expert-090
 setting workshop
 lost wreath
 area A Loading Bay
-area B Break Room
-area C Mail Room
-area D Store Room
-area E Wrapping Room
-area F Toy Bench
-area G Paint Room
-kind 0 sit wagon
-kind k block sack
+area B Paint Room
+area C Store Room
+area D Wrapping Room
+area E Break Room
+area F Mail Room
+area G Toy Bench
 kind q block crate
-kind u sit stool
-kind 2 block postbox
-kind 1 block service desk
-kind 7 block candle
-kind 6 block wrapping table
-kind w block workbench
-kind b sit long bench
+kind 0 sit wagon
 kind j block paint pot
 kind 4 block drying rack
+kind k block sack
+kind 6 block wrapping table
+kind f block fireplace
+kind z block pool table
+kind 2 block postbox
+kind w block workbench
+kind b sit long bench
+kind u sit stool
 grid Workshop 9 9
-A.. A.. A.. A.. A.. A.. A.. A.. A..
-A.. A01 A01 Ak. A.. Aq. A.. A.. A..
-F.. F.. F.. F.. B.. B.. B.. D.. D..
-Fk. F.. F.. Fb4 B.. Bu. B.. D7. D..
-F.. F.. F.. Fb4 B.. B.. B.. D.. D..
-F.. Fw. F.. Fb4 B.. B.. Bu. D.. D7.
-E.. E.. E.. C12 C.. C2. G.. G.. Gj.
-E.. E.. E63 C12 C.. C.. G.. G.. G..
-E.. Ek. E63 C.. C.. C.. G45 G45 G..
-open Workshop 3 5 W door closed
-open Workshop 7 3 N door closed
-open Workshop 5 8 W door closed
-open Workshop 7 5 N door
-open Workshop 7 8 N door closed
-open Workshop 3 5 N door
-open Workshop 3 7 N window
-open Workshop 9 4 S window
-open Workshop 3 9 N window
+G.. G.. Gu. G.. B.. B42 Bj. E.. E..
+Gw. G.. G.. G.. B.. B42 B.. E.. Ez4
+G.. Gb5 Gb5 Gb5 B.. Bj. B.. E.. Ez4
+G.. G.. G.. G.. B.. B.. B.. E.. Ef.
+D.. D.. D.. Ck. C.. C.. F2. F.. F..
+D.. D.. D63 C.. C.. C.. F.. F.. F..
+D.. D.. D63 C.. Ck. C.. F.. F.. F..
+Aq. A.. A.. A.. A.. A.. A01 A.. A..
+Aq. A.. A.. A.. A.. A.. A01 A.. A..
+open Workshop 1 5 W door closed
+open Workshop 5 3 N door
+open Workshop 3 8 W door closed
+open Workshop 5 6 N door
+open Workshop 5 8 N door
+open Workshop 7 4 S door
+open Workshop 1 6 N window
+open Workshop 7 6 S window
+open Workshop 7 1 S window
+open Workshop 7 1 W window
+open Workshop 1 8 N window
 open Workshop 4 9 E window
-open Workshop 9 1 S window
-open Workshop 9 3 S window
-open Workshop 3 3 N window
-open Workshop 5 1 W window
-open Workshop 9 7 S window
-open Workshop 9 9 S window
-person P Pebble f hat,glasses
+open Workshop 6 9 E window
+open Workshop 7 7 S window
+open Workshop 1 2 N window
+open Workshop 1 3 N window
+person T Tinsel m hat,scarf
+person P Pebble f glasses
 person C Comet m
-person J Juniper f hat,scarf
-person G Ginger m hat,glasses,scarf
+person J Juniper f
+person G Ginger m hat,scarf
+person S Santa m glasses
 person M Mrs_Claus f
-person S Santa m
-person V Vixen f hat
-person N Noel m glasses
+person N Noel m
 silent ? Wreath m
-barred animals CV B C D E F G off 0 u b
-clue P only beside 7
-clue C is sees q
-clue J is line row 4
-clue J others glasses 1
-clue G offset P -1 *
-clue G is line col 4
-clue M is front window
-clue S is sees k
-clue V is beside 0
-clue N is not beside 1
-clue * more A F
-extra P is line row u
-extra C is line col 7
-extra J is in C|F
-extra G is in B|F
-extra M is not sees 7
-extra M is not sees j
-extra S is not sees 6
-extra S is line col k
-extra V is row 1
-extra N is in C|D
-extra N is in C|G
-solution P=1:4:9 C=1:2:8 J=1:9:4 G=1:3:7 M=1:5:1 S=1:7:2 V=1:1:3 N=1:8:6 ?=1:6:5
+barred animals C B C D E F G off 0 b u
+clue T is sees j
+clue P is on b
+clue C is corner
+clue J is in A|F
+clue G is line col b
+clue G is in C
+clue S is in A|E
+clue M is line col 0
+clue M is not beside j
+clue N is not areacorner
+clue * count 1 on u
+extra T is not sees 4
+extra T is not sees q
+extra P is not sees u
+extra J is col 5
+extra S is line row 4
+extra M is areacorner
+extra N is in D|E
+extra N is in D|F
+solution T=1:5:6 P=1:3:2 C=1:9:9 J=1:8:5 G=1:7:4 S=1:2:8 M=1:4:7 N=1:6:1 ?=1:1:3
 ''',
   '''
 case christmas-expert-091
@@ -45386,78 +45325,74 @@ case christmas-expert-092
 setting village
 lost present
 area A Snowy Lane
-area B Bakery
-area C Ice Rink
-area D Square
-area E Inn
-area F Market
-area G Post Office
-kind 4 sit wagon
-kind n block snow pile
-kind o block bread oven
-kind u block till counter
-kind 2 sit toboggan
+area B Square
+area C Market
+area D Ice Rink
+area E Bakery
+area F Post Office
+area G Inn
+kind i block hedge
+kind 0 block log pile
 kind w sit long bench
-kind m sit garden bench
-kind h block long table
+kind l block lantern
 kind y block stall
+kind 8 block snow bank
+kind j sit sledge
+kind z block pastry case
 kind e block postbox
+kind 3 sit mail sacks
+kind r sit round rug
 grid Village 9 9
-Dw4 D.. D.. Bo. B.. B.. Eh5 E.. E..
-Dw4 D.. D.. B.. B.. B.. Eh5 E.. Eh6
-Dw4 D.. D.. B.. Bu2 Bu2 E.. E.. Eh6
-D.. D.. Dm. B.. B.. B.. E.. E.. E..
-A.. A.. A.. A.. A.. A.. A.. A.. An.
-A.. A.. A.. A.. A.. A.. A41 A41 An.
-F.. F.. Fy. G.. G.. Ge. C.. C.. C..
-F.. F.. F47 G.. G.. G.. C.. Cn. C23
-F.. F.. F47 G.. G.. G.. C.. C.. C23
-open Village 4 5 S door closed
-open Village 4 8 S door
-open Village 7 5 N door closed
-open Village 1 4 W window
-open Village 3 4 W window
-open Village 4 4 W window
-open Village 1 8 N window
+C.. Cy. C.. E.. Ez5 E.. G.. G.. Gr.
+C.. Cy. C.. E.. Ez5 E.. G.. G.. Gr.
+A.. A.. A.. A.. A.. A.. A.. A.. A..
+Ai1 Ai1 A02 A02 A02 A.. A.. A.. A..
+Bl. B.. B.. F.. F.. F.. D.. D.. Dj.
+B.. B.. Bw3 F37 F37 F.. D.. D.. Dj.
+B.. B.. Bw3 Fe. F.. F.. D.. D.. D..
+B.. B.. Bw3 F.. F36 F36 D.. D.. D84
+B.. B.. Bl. F.. F.. F.. D.. D.. D84
+open Village 2 6 S door
+open Village 2 7 S door
+open Village 5 6 N door closed
+open Village 1 6 N window
+open Village 2 4 S window
+open Village 5 5 N window
+open Village 7 6 E window
+open Village 9 6 E window
 open Village 1 9 N window
-open Village 4 7 S window
-open Village 7 6 N window
-open Village 9 4 S window
-open Village 9 6 S window
-person T Tinsel m hat
-person C Comet m hat
-person M Mrs_Claus f hat,scarf
-person N Noel m
-person F Frosty m
+open Village 2 9 E window
+person M Mrs_Claus f
 person S Santa m hat
-person V Vixen f
-person J Juniper f scarf
+person P Pebble f
+person T Tinsel m
+person V Vixen f hat
+person N Noel m
+person D Dasher m hat,scarf
+person C Comet m glasses
 silent ? Present m
-barred animals CV B E G off 4 2 w m
-barred outdoors F B E G off 4 2
-clue T with M
-clue C others f 0
-clue M is col 6
-clue M is not border
-clue N is line row m
-clue N only beside h
-clue F is on w
-clue S dir C -1 0
-clue S is sees e
-clue S is line col o
-clue V dir M 0 -1
-clue J is not sees 2
-clue J is in C
-clue * count 0 on 4
-extra T is in B|D
-extra T is in B|F
-extra C is not sees w
-extra C is not sees h
-extra M is in A|B
-extra F is not sees o
-extra V is in A|G
-extra J is beside n
-solution T=1:1:5 C=1:9:2 M=1:2:6 N=1:4:9 F=1:3:1 S=1:7:4 V=1:6:3 J=1:8:7 ?=1:5:8
+barred animals VDC E F G off w j 3
+clue M is beside j
+clue S offset T 2 -1
+clue P dir D 0 1
+clue T is in B|E
+clue V dist D 3
+clue N is in F
+clue D is not sees 3
+clue C is row 6
+clue C only beside w
+clue * count 1 on 3
+extra M is sees 8
+extra S is in A|D
+extra S is not sees j
+extra P is sees r
+extra T is row 1
+extra V is sees j
+extra V is not sees e
+extra N is line col z
+extra N is line row 8
+extra D is line row 0
+solution M=1:7:9 S=1:3:3 P=1:2:7 T=1:1:4 V=1:5:8 N=1:8:5 D=1:4:6 C=1:6:2 ?=1:9:1
 ''',
   '''
 case christmas-expert-093
@@ -46163,82 +46098,83 @@ case christmas-expert-102
 setting workshop
 lost star
 area A Loading Bay
-area B Toy Bench
-area C Break Room
+area B Paint Room
+area C Store Room
 area D Wrapping Room
-area E Mail Room
-area F Store Room
-area G Paint Room
+area E Toy Bench
+area F Break Room
+area G Mail Room
 kind q block crate
-kind g sit sleigh
-kind n block snow pile
+kind 0 sit wagon
+kind j block paint pot
+kind 3 block work table
+kind s block shelf
+kind m block wardrobe
+kind 6 block wrapping table
+kind r sit round rug
 kind w block workbench
 kind b sit long bench
 kind k block sack
-kind z block pool table
-kind r sit round rug
-kind 6 block wrapping table
-kind t block small table
+kind l block long table
 kind u sit stool
 kind 2 block postbox
-kind h block bookcase
-kind j block paint pot
+kind 1 block service desk
 grid Workshop 9 9
-B.. B.. Bb2 B.. Dt. Du. D.. Aq. A..
-B.. Bk. Bb2 B.. D.. D.. D.. A.. A..
-Bk. B.. Bb2 B.. D.. D64 D64 A.. A..
-B.. B.. B.. Bw. E.. E.. E2. A.. Ag1
-C.. C.. C.. C.. E.. E.. E.. A.. Ag1
-C.. Cr. C.. Cz3 E.. E.. E.. A.. A..
-C.. C.. Cr. Cz3 G.. G.. G.. A.. A..
-F.. F.. F.. F.. Gj. G.. G.. A.. A..
-F.. Fh5 Fh5 F.. G.. Gj. G.. An. A..
-open Workshop 2 5 W door closed
-open Workshop 5 3 N door
-open Workshop 4 5 N door
-open Workshop 8 1 N door
-open Workshop 7 7 N door
-open Workshop 5 7 E door closed
-open Workshop 1 3 N window
-open Workshop 1 4 N window
-open Workshop 5 1 W window
-open Workshop 1 7 N window
-open Workshop 1 7 E window
+E.. Eb5 E.. E.. D.. Dr. D.. A.. A..
+E.. Eb5 Ew. E.. D.. D.. D.. A.. A..
+E.. Eb5 E.. E.. D.. D64 D64 A01 A01
+Ek. E.. E.. E.. C.. C.. C.. A.. A..
+B.. B.. B.. B.. C.. C.. C.. A.. A..
+B.. B32 B32 Bj. Cm3 Cm3 Cs. A.. A..
+B.. B.. B.. B.. G17 G.. G2. A.. Aq.
+Fl6 Fu. F.. F.. G17 G.. G.. A.. A..
+Fl6 F.. F.. F.. G.. G.. G.. Aq. A..
+open Workshop 3 5 W door closed
+open Workshop 4 5 W door closed
+open Workshop 5 4 N door
+open Workshop 8 3 N door closed
+open Workshop 9 5 W door
+open Workshop 2 7 E door
+open Workshop 6 1 W window
 open Workshop 4 7 E window
-open Workshop 9 1 S window
-open Workshop 9 4 S window
-open Workshop 7 7 E window
-open Workshop 9 6 S window
+open Workshop 1 6 N window
+open Workshop 3 7 E window
+open Workshop 1 1 N window
+open Workshop 1 4 N window
+open Workshop 8 1 W window
+open Workshop 9 1 W window
+open Workshop 8 7 E window
+open Workshop 9 5 S window
+person M Mrs_Claus f
 person D Dasher m
-person C Comet m hat,scarf
-person G Ginger m glasses,scarf
-person T Tinsel m hat
-person S Santa m hat
-person J Juniper f hat,glasses
-person N Noel m hat
-person P Pebble f
+person P Pebble f hat
+person G Ginger m hat,scarf
+person T Tinsel m
+person B Blitzen m hat,glasses,scarf
+person J Juniper f
+person N Noel m
 silent ? Star m
-barred animals DC B C D E F G off g b u
-clue D dir C 1 1
-clue D is not sees n
-clue C is not in F
-clue G is not areacorner
-clue T with G
-clue S is sees r
-clue S is row 3
-clue J dir N -1 1
-clue N is line row 2
-clue N is line col u
-clue P dir S 0 -1
-clue * count 1 on r
-extra C is not sees g
-extra G is on r
-extra T is beside z
-extra J is areacorner
-extra J is col 7
-extra P is in A|F
-extra P is border
-solution D=1:8:9 C=1:7:8 G=1:6:2 T=1:5:4 S=1:3:3 J=1:1:7 N=1:4:6 P=1:9:1 ?=1:2:5
+barred animals DB B C D E F G off 0 b u
+clue M is not sees k
+clue D offset M * 1
+clue P is sees l
+clue G diag T
+clue G is not beside w
+clue T only beside b
+clue B is row 1
+clue J is col 3
+clue J is not front door
+clue N with P
+extra M is sees s
+extra D is line row m
+extra P is in A|G
+extra P is not sees 2
+extra G is not sees u
+extra T is line col k
+extra J is in B|E
+extra N is not sees w
+extra N is not sees q
+solution M=1:4:7 D=1:6:8 P=1:9:5 G=1:3:2 T=1:2:1 B=1:1:9 J=1:5:3 N=1:8:6 ?=1:7:4
 ''',
   '''
 case christmas-expert-103
@@ -46320,78 +46256,77 @@ setting village
 lost mitten
 area A Snowy Lane
 area B Market
-area C Post Office
-area D Square
-area E Ice Rink
-area F Bakery
-area G Inn
-kind 0 block log pile
+area C Ice Rink
+area D Bakery
+area E Post Office
+area F Inn
+area G Square
 kind l block lantern
+kind g sit sleigh
 kind y block stall
-kind m sit garden bench
+kind 4 sit wagon
+kind 9 block ice sculpture
+kind n block snow pile
+kind o block bread oven
 kind e block postbox
 kind 5 block service desk
 kind Z block floor lamp
-kind j sit sledge
-kind 8 block snow bank
-kind u block till counter
-kind o block bread oven
-kind h block long table
-kind t block small table
+kind a sit armchair
+kind x block fir tree
 grid Village 9 9
-B.. B.. B.. C.. C52 C52 F.. F.. F..
-B.. B.. B.. Ce. C.. C.. F.. F.. F..
-B.. By. B.. C.. CZ. C.. Fu4 Fu4 FZ.
-B.. Bm. By. C.. C.. C.. F.. Fo. F..
-A.. A.. A.. A.. A.. A.. Al. A.. A..
-A01 A01 A01 A.. A.. A.. A.. Al. A..
-D.. D.. D.. G.. G.. G.. E83 E.. E..
-D.. Dj. D.. G.. Gt. G.. E83 E.. E..
-D.. D.. Dj. G.. Gh5 Gh5 Ej. E.. E..
-open Village 4 5 S door
-open Village 4 9 S door
-open Village 7 6 N door closed
+G.. G.. G.. D.. D.. D.. F.. F.. F..
+G.. G.. Gx. D.. Do. D.. Fa. Fa. F..
+Al. A.. A.. A.. A.. A.. A.. A.. A..
+A.. A.. Ag1 Ag1 A.. A.. A.. A.. Al.
+By. B.. B42 E.. E.. E.. Cn. C.. C..
+B.. B.. B42 EZ. E.. E.. C.. C.. C93
+B.. B.. B.. E.. E54 E.. C.. C.. C93
+B.. B.. B.. Ee. E54 E.. Cn. C.. C..
+B.. B.. By. E.. E.. EZ. C.. C.. C..
+open Village 2 4 S door
+open Village 2 9 S door
+open Village 5 5 N door closed
 open Village 1 4 W window
-open Village 2 4 W window
-open Village 4 6 S window
+open Village 1 5 N window
+open Village 5 4 W window
+open Village 5 6 E window
+open Village 8 4 W window
 open Village 1 7 N window
-open Village 2 9 E window
-open Village 4 9 E window
-open Village 7 4 N window
-open Village 7 6 E window
-open Village 9 6 E window
-person J Juniper f hat
-person G Ginger m hat,glasses,scarf
-person B Blitzen m
-person C Comet m hat,glasses
-person P Pebble f
-person F Frosty m hat
-person N Noel m glasses
-person M Mrs_Claus f hat,scarf
+open Village 2 8 S window
+person C Comet m glasses
+person G Ginger m scarf
+person N Noel m hat,glasses
+person F Frosty m
+person D Dasher m hat
+person S Santa m scarf
+person B Blitzen m hat
+person T Tinsel m
 silent ? Mitten m
-barred animals BC C F G off m j
-barred outdoors F C F G
-clue J is line col u
-clue J is not beside u
-clue G is sees 5
-clue B dir F -1 1
-clue C offset J 1 *
-clue P is line row j
-clue F dist M 7
-clue N is line col m
-clue N with M
-clue M only beside l
-extra J is not sees j
-extra G is not sees l
-extra G is col 6
-extra B is line row 8
-extra C is line row e
-extra P is sees t
-extra F is border
-extra F is on j
-extra N is not sees 5
-extra M is row 6
-solution J=1:1:8 G=1:3:6 B=1:7:9 C=1:2:1 P=1:8:4 F=1:9:3 N=1:5:2 M=1:6:7 ?=1:4:5
+barred animals CDB D E F off g 4 a
+barred outdoors F D E F off g 4
+clue C is line row o
+clue G others glasses 1
+clue N is not sees e
+clue F dir G 0 -1
+clue D dir S -1 0
+clue D is beside 4
+clue S offset G * 1
+clue S is line row Z
+clue B is not in B
+clue T is sees a
+clue T others hat 1
+clue * group glasses border
+extra G is line row 9
+extra G is not sees 9
+extra N is in E|G
+extra N is in A|E
+extra F is in D|G
+extra D is sees y
+extra S is not sees Z
+extra B is line row l
+extra B is line col g
+extra T is in A
+solution C=1:2:1 G=1:7:6 N=1:9:5 F=1:1:3 D=1:5:2 S=1:6:7 B=1:3:4 T=1:4:8 ?=1:8:9
 ''',
   '''
 case christmas-expert-105
@@ -47074,61 +47009,64 @@ case christmas-expert-114
 setting workshop
 lost candy_cane
 rule liar
-area A Loading Bay
-area B Toy Bench
-area C Store Room
+area A Store Room
+area B Paint Room
+area C Break Room
 area D Wrapping Room
-area E Break Room
-area F Mail Room
-kind q block crate
-kind w block workbench
-kind 3 block work table
+area E Mail Room
+area F Toy Bench
+kind 7 block candle
+kind h block bookcase
+kind j block paint pot
+kind i sit corner sofa
+kind r sit round rug
 kind 6 block wrapping table
 kind u sit stool
-kind x block fir tree
 kind 2 block postbox
+kind w block workbench
+kind 3 block work table
 grid Workshop 7 7
-Aq. B31 B31 B.. D.. D.. D..
-A.. B.. B.. B.. D.. D.. Du.
-A.. B.. B.. Bw. D.. D.. D62
-Aq. C.. C.. C.. D.. D.. D62
-A.. C.. C.. Cq. E.. E.. E..
-A.. F.. F.. F2. E.. E.. E..
-A.. F.. F.. F.. E.. Ex. E..
-open Workshop 2 5 W door
-open Workshop 4 2 N door closed
-open Workshop 5 6 N door
-open Workshop 6 3 N door closed
-open Workshop 3 2 W door
-open Workshop 1 2 W window
-open Workshop 1 4 N window
-open Workshop 5 2 W window
+Fw. F.. F.. Ah1 Ah1 C.. Ci2
+F.. F.. F34 A.. A.. Ci2 Ci2
+F.. F.. F34 A.. A.. C.. Cr.
+F.. F.. F.. A.. A7. C.. C..
+D.. Du. D.. B.. B.. E.. E..
+D63 D63 D.. B.. B.. E2. E..
+D.. D.. D.. B.. Bj. E.. E..
+open Workshop 4 4 W door
+open Workshop 5 3 N door closed
+open Workshop 3 6 W door closed
+open Workshop 5 4 N door closed
+open Workshop 5 7 N door
+open Workshop 1 5 N window
+open Workshop 7 4 S window
 open Workshop 1 7 E window
 open Workshop 2 7 E window
-open Workshop 5 7 E window
-open Workshop 7 5 S window
+open Workshop 7 1 S window
 open Workshop 7 2 S window
-open Workshop 7 3 S window
-person P Pebble f
-person S Santa m
-person N Noel m
-person F Frosty m
+open Workshop 6 7 E window
+open Workshop 7 6 S window
+open Workshop 1 2 N window
+open Workshop 1 3 N window
+person J Juniper f
 person G Ginger m
 person T Tinsel m
+person M Mrs_Claus f
+person P Pebble f
+person S Santa m
 silent ? Candy_cane m
-barred outdoors F B C D E F
-clue P is sees x
-clue P offset S * 1
-clue P is not front window
-clue S is beside u
-clue S is not border
-clue N is row 5
-clue N is in E
-clue F is sees w
-clue G is line row x
-clue T dir S 1 -1
-clue T is col 2
-solution P=1:1:6 S=1:2:5 N=1:5:7 F=1:3:1 G=1:7:4 T=1:4:2 ?=1:6:3
+clue J is col 4
+clue G is beside 6
+clue G is in A|E
+clue T is sees r
+clue T others m 1
+clue T is not front door
+clue M is in C|D
+clue P offset J -1 *
+clue P is line col w
+clue S dir M 1 0
+clue * count 0 on u
+solution J=1:4:4 G=1:2:5 T=1:6:7 M=1:5:3 P=1:3:1 S=1:7:6 ?=1:1:2
 ''',
   '''
 case christmas-expert-115
@@ -47206,47 +47144,48 @@ kind n block snow pile
 kind o block bread oven
 kind 9 block ice sculpture
 kind e block postbox
-kind 5 block service desk
-kind h block long table
-kind m sit garden bench
+kind 3 sit mail sacks
+kind r sit round rug
+kind g sit sleigh
+kind x block fir tree
 grid Village 7 7
-D.. D.. D53 De. B.. B.. B..
-D.. D.. D53 D.. B.. Bo. B..
+D.. D.. D33 De. B.. B.. B..
+D.. D.. D33 D.. B.. Bo. B..
 A.. A.. Al. A.. Ai1 A.. A..
 An. A.. A.. A.. Ai1 A.. A..
-C.. C.. E.. E.. Fm. F.. F..
-C92 C92 E.. Eh4 F.. F.. Fm.
-C.. C.. E.. Eh4 F.. F.. F..
+C.. C.. E.. E.. F.. F.. F..
+C92 C92 E.. E.. F.. Fg4 F..
+C.. C.. Er. Er. Fx. Fg4 F..
 open Village 2 2 S door closed
 open Village 2 7 S door closed
-open Village 5 3 N door
-open Village 1 7 N window
-open Village 2 5 S window
-open Village 1 1 N window
-open Village 1 4 N window
-open Village 2 3 S window
-open Village 5 4 E window
-open Village 6 3 W window
-open Village 7 4 S window
-person G Ginger m
-person M Mrs_Claus f
-person D Dasher m
-person J Juniper f
-person T Tinsel m
+open Village 5 4 N door
+open Village 1 6 N window
+open Village 1 7 E window
+open Village 1 2 N window
+open Village 2 1 S window
+open Village 2 4 S window
+open Village 5 3 N window
+open Village 6 4 E window
+open Village 7 3 S window
+person N Noel m
+person S Santa m
+person F Frosty m
 person P Pebble f
+person D Dasher m
+person G Ginger m
 silent ? Stocking m
-barred animals D B D E off m
-clue G is sees i
-clue M dir D 1 0
-clue M dir G 0 1
-clue M is col 4
-clue D notwith T
-clue J is beside n
-clue J is not areacorner
-clue T is front door
-clue T with J
-clue P is not beside m
-solution G=1:4:2 M=1:5:4 D=1:3:1 J=1:1:6 T=1:2:7 P=1:7:5 ?=1:6:3
+barred animals D B D E off 3 g
+barred outdoors F B D E off g
+clue N is in B|C
+clue S is line row x
+clue F dist P 6
+clue F is beside i
+clue P is beside r
+clue P is in D
+clue D is border
+clue G with S
+clue G is col 2
+solution N=1:2:5 S=1:7:1 F=1:4:6 P=1:1:3 D=1:6:7 G=1:5:2 ?=1:3:4
 ''',
   '''
 case christmas-expert-117
@@ -47774,59 +47713,59 @@ setting workshop
 lost wreath
 rule liar
 area A Paint Room
-area B Store Room
-area C Break Room
-area D Mail Room
+area B Mail Room
+area C Store Room
+area D Break Room
 area E Wrapping Room
 area F Toy Bench
 kind j block paint pot
-kind m block wardrobe
-kind b sit long bench
 kind 2 block postbox
+kind q block crate
+kind u sit stool
 kind 6 block wrapping table
 kind w block workbench
 kind 3 block work table
 grid Workshop 7 7
-F.. F.. F.. A.. A.. C.. Cb2
-F34 F.. F.. A.. A.. C.. Cb2
-F34 F.. F.. Aj. A.. C.. Cb2
-F.. Fw. F.. A.. Aj. C.. C..
-E.. E.. E63 B.. B.. D.. D..
-E.. E.. E63 B.. B.. D.. D2.
-E.. E.. E.. Bm1 Bm1 D.. D..
+F.. F32 F.. A.. A.. C.. C..
+Fw. F32 F.. A.. A.. Cq. C..
+F.. F.. F.. Aj. A.. C.. C..
+F.. F.. F.. Aj. A.. C.. Cq.
+E.. E.. E.. B.. B.. Du. D..
+E.. E.. E61 B2. B.. D.. D..
+E.. E.. E61 B.. B.. Du. D..
 open Workshop 2 4 W door closed
 open Workshop 5 1 N door
-open Workshop 3 6 W door closed
-open Workshop 5 4 N door closed
-open Workshop 5 6 N door closed
+open Workshop 4 6 W door
+open Workshop 5 5 N door
+open Workshop 6 6 W door
 open Workshop 1 5 N window
 open Workshop 7 5 S window
 open Workshop 1 7 N window
-open Workshop 2 7 E window
-open Workshop 5 7 E window
+open Workshop 4 7 E window
 open Workshop 7 6 S window
+open Workshop 7 7 E window
 open Workshop 6 1 W window
-open Workshop 7 2 S window
-open Workshop 1 1 W window
+open Workshop 7 1 S window
+open Workshop 1 3 N window
 open Workshop 4 1 W window
-person M Mrs_Claus f
-person G Ginger m
 person P Pebble f
-person N Noel m
-person T Tinsel m
 person J Juniper f
+person S Santa m
+person T Tinsel m
+person G Ginger m
+person M Mrs_Claus f
 silent ? Wreath m
-clue M is sees 3
-clue G is not front door
-clue G with T
-clue P offset J -2 2
-clue P others m 1
-clue P is on b
-clue N is beside 6
-clue N is line row w
-clue T is not sees 3
-clue J is row 5
-solution M=1:7:1 G=1:2:2 P=1:3:7 N=1:4:6 T=1:1:3 J=1:5:5 ?=1:6:4
+clue P alone
+clue J dir T -1 1
+clue J is col 5
+clue J is areacorner
+clue S is beside w
+clue S is in B|E
+clue T only beside w
+clue G is sees j
+clue M is line col 6
+clue * more B D
+solution P=1:7:4 J=1:1:5 S=1:6:2 T=1:3:1 G=1:4:6 M=1:5:3 ?=1:2:7
 ''',
   '''
 case christmas-expert-127
@@ -47891,55 +47830,55 @@ setting village
 lost toy_drum
 rule liar
 area A Snowy Lane
-area B Square
-area C Ice Rink
-area D Post Office
-area E Market
+area B Ice Rink
+area C Inn
+area D Square
+area E Post Office
 area F Bakery
-kind 4 sit wagon
-kind j sit sledge
 kind i block hedge
+kind g sit sleigh
+kind 8 block snow bank
+kind t block small table
+kind x block fir tree
 kind e block postbox
-kind y block stall
-kind h block long table
 kind u block till counter
 grid Village 7 7
-E.. E.. E.. E.. D.. D.. D..
-Eh3 Eh3 Ey. E.. D.. De. D..
-A.. Aj. A.. A.. A.. A41 A..
-A.. A.. A.. Aj. A.. A41 A..
-C.. C.. F.. F.. Bi2 Bi2 B..
-C.. C.. Fu4 Fu4 B.. Bi2 B..
-C.. Cj. F.. F.. B.. B.. B..
+B.. B.. B.. B.. E.. E.. Ee.
+B83 B83 B.. B.. E.. E.. E..
+A.. A.. A.. Ag2 A.. A.. A..
+A.. Ai1 Ai1 Ag2 A.. A.. A..
+D.. D.. D.. F.. F.. Ct. C..
+D.. D.. Dx. Fu4 Fu4 Ct. C..
+D.. D.. D.. F.. F.. C.. C..
 open Village 2 7 S door closed
-open Village 5 3 N door
-open Village 1 5 W window
-open Village 1 7 N window
-open Village 2 6 S window
-open Village 5 3 W window
-open Village 6 3 W window
-open Village 7 3 S window
-person B Blitzen m
+open Village 5 5 N door closed
+open Village 5 7 N door closed
+open Village 5 7 E window
+open Village 7 6 S window
+open Village 1 6 N window
+open Village 1 7 E window
+open Village 2 7 E window
+open Village 5 4 W window
+open Village 6 4 W window
+person G Ginger m
+person N Noel m
 person F Frosty m
+person D Dasher m
 person V Vixen f
-person P Pebble f
-person S Santa m
-person J Juniper f
+person T Tinsel m
 silent ? Toy_drum m
-barred animals BV D F off 4 j
-barred outdoors F D F off 4
-clue B is not sees u
-clue B is row 6
-clue F diag S
-clue F dist P 8
-clue V is line col u
-clue P is beside j
-clue P is beside e
-clue P is line col i
-clue S is in C|F
-clue J is in A
-clue J is front window
-solution B=1:6:7 F=1:7:2 V=1:1:3 P=1:2:5 S=1:5:4 J=1:3:6 ?=1:4:1
+barred animals DV C E F off g
+barred outdoors F C E F off g
+clue G is row 3
+clue G is line col t
+clue N diag D
+clue N is line row t
+clue F is row 5
+clue D with V
+clue V is in A
+clue V is row 2
+clue T is beside x
+solution G=1:3:6 N=1:6:7 F=1:5:1 D=1:1:2 V=1:2:4 T=1:7:3 ?=1:4:5
 ''',
   '''
 case christmas-expert-129
@@ -48453,56 +48392,59 @@ lost present
 rule liar
 area A Loading Bay
 area B Store Room
-area C Paint Room
-area D Break Room
-area E Toy Bench
-area F Mail Room
-kind g sit sleigh
+area C Mail Room
+area D Paint Room
+area E Break Room
+area F Wrapping Room
+kind 0 sit wagon
 kind h block bookcase
-kind s block shelf
+kind k block sack
+kind 2 block postbox
 kind j block paint pot
+kind 4 block drying rack
 kind l block long table
 kind u sit stool
-kind w block workbench
-kind 2 block postbox
+kind 6 block wrapping table
+kind r sit round rug
 grid Workshop 7 7
-E.. E.. E.. Cj. C.. F.. F..
-E.. E.. E.. C.. C.. F.. F2.
-E.. E.. Ew. C.. Cj. F.. F..
-Bs. B.. B.. B.. D.. D.. D..
-B.. B.. Bs. B.. Dl3 Dl3 Du.
-B.. Bh2 Bh2 B.. D.. D.. D..
-A.. A.. A.. Ag1 Ag1 A.. A..
+F.. F65 Fr. C.. C2. El4 Eu.
+F.. F65 F.. C.. C.. El4 E..
+F.. F.. F.. C.. C.. E.. E..
+B.. Bh2 Bh2 B.. D43 D43 D..
+B.. B.. Bk. B.. Dj. D.. D..
+B.. B.. B.. B.. D.. D.. D..
+A.. A.. A.. A.. A.. A01 A01
 open Workshop 2 4 W door closed
-open Workshop 4 2 N door
-open Workshop 2 6 W door
-open Workshop 4 5 W door
-open Workshop 6 6 S door
-open Workshop 4 1 W window
+open Workshop 4 1 N door
+open Workshop 3 6 W door closed
+open Workshop 6 5 W door closed
+open Workshop 6 1 S door
+open Workshop 6 1 W window
 open Workshop 6 2 S window
-open Workshop 1 5 N window
+open Workshop 1 4 N window
 open Workshop 6 5 S window
-open Workshop 6 7 S window
-open Workshop 1 1 N window
-open Workshop 1 1 W window
+open Workshop 6 6 S window
 open Workshop 1 7 E window
 open Workshop 3 7 E window
-person J Juniper f
-person N Noel m
-person V Vixen f
-person P Pebble f
-person T Tinsel m
+open Workshop 1 1 N window
+open Workshop 2 1 W window
 person G Ginger m
+person N Noel m
+person J Juniper f
+person B Blitzen m
+person M Mrs_Claus f
+person P Pebble f
 silent ? Present m
-barred animals V B C D E F off g u
-clue J is beside j
-clue J is in F
-clue N offset P -1 -1
-clue V is sees l
-clue P is sees 2
-clue T is front door
-clue G is in C|D
-solution J=1:3:7 N=1:1:3 V=1:7:6 P=1:2:4 T=1:4:2 G=1:6:5 ?=1:5:1
+barred animals B B C D E F off 0 u
+clue G only beside h
+clue N is sees 4
+clue J dist P 4
+clue B is col 5
+clue M is beside h
+clue M is front window
+clue P is sees k
+clue P is line col r
+solution G=1:4:4 N=1:5:6 J=1:3:2 B=1:7:5 M=1:1:7 P=1:6:3 ?=1:2:1
 ''',
   '''
 case christmas-expert-139
@@ -48575,43 +48517,43 @@ kind 7 block pine tree
 kind z block pastry case
 kind g sit sleigh
 kind e block postbox
-kind 2 sit toboggan
+kind 9 block ice sculpture
 kind y block stall
+kind h block long table
 grid Village 7 7
-C.. C.. C.. B.. B.. E24 E..
-C.. C.. C.. B.. Bz2 E24 E..
-Cg3 Cg3 C.. B.. Bz2 E.. E..
+C.. C.. C.. B.. B.. E.. E..
+C.. C.. C.. B.. Bz2 E.. E94
+Cg3 Cg3 C.. B.. Bz2 E.. E94
 A7. A.. A.. A.. A.. A.. A..
 A.. A.. Aj. A.. A41 A41 A..
-F.. F.. F.. F.. D.. D.. D..
-F.. Fy. Fy. F.. D.. D.. De.
+Fh5 F.. Fy. F.. D.. D.. D..
+Fh5 F.. F.. F.. D.. D.. De.
 open Village 3 4 S door
 open Village 6 7 N door
-open Village 1 5 N window
-open Village 1 5 E window
-open Village 2 5 E window
-open Village 6 5 N window
-open Village 6 7 E window
-open Village 7 5 S window
-person F Frosty m
-person V Vixen f
-person B Blitzen m
-person C Comet m
+open Village 1 4 W window
+open Village 2 4 W window
+open Village 3 5 E window
+open Village 6 6 N window
+open Village 7 5 W window
+open Village 7 7 S window
+person M Mrs_Claus f
+person J Juniper f
+person D Dasher m
 person T Tinsel m
-person G Ginger m
+person V Vixen f
+person N Noel m
 silent ? Bell m
-barred animals VBC B D off 4 j g 2
-barred outdoors F B D off 4 g 2
-clue F offset G * -1
-clue F is line row y
-clue V is not sees 2
-clue B is in D|F
-clue C others m 1
-clue T is in B|F
-clue T is not beside z
-clue G is beside g
-clue G is row 5
-solution F=1:7:1 V=1:3:7 B=1:6:3 C=1:4:5 T=1:1:4 G=1:5:2 ?=1:2:6
+barred animals DV B D off 4 j g
+clue M is in D
+clue J dir T -1 -1
+clue D is not on 4
+clue T is beside z
+clue T is not sees e
+clue T is beside y
+clue V dist J 8
+clue V with D
+clue N only beside 7
+solution M=1:7:5 J=1:3:1 D=1:2:6 T=1:6:4 V=1:1:7 N=1:4:2 ?=1:5:3
 ''',
   '''
 case christmas-expert-141
@@ -49248,53 +49190,54 @@ setting village
 lost stocking
 rule liar
 area A Snowy Lane
-area B Square
-area C Bakery
+area B Post Office
+area C Inn
 area D Market
-area E Post Office
-area F Ice Rink
-kind j sit sledge
-kind i block hedge
-kind g sit sleigh
-kind o block bread oven
-kind y block stall
+area E Ice Rink
+area F Square
+kind l block lantern
+kind n block snow pile
 kind e block postbox
-kind 8 block snow bank
+kind a sit armchair
+kind y block stall
+kind h block long table
+kind i block hedge
 grid Village 7 7
-D.. Dy. D.. D.. E.. E.. Ee.
-D.. D.. Dy. D.. E.. E.. E..
-A.. A.. A.. A.. A.. Ai1 A..
-Aj. A.. A.. A.. A.. Ai1 Aj.
-B.. B.. B.. Co. C.. F.. F..
-B.. B.. Bg2 C.. C.. F.. F83
-Bj. B.. Bg2 Co. C.. F.. F83
+F.. Fi2 Fi2 F.. C.. C.. Ca.
+F.. F.. F.. F.. Ca. C.. C..
+A.. A.. A.. Al. A.. An. A..
+A.. A.. A.. A.. A.. Al. A..
+D.. D.. D.. B.. B.. E.. E..
+D.. D.. Dh1 Be. B.. E.. E..
+D.. Dy. Dh1 B.. B.. E.. En.
 open Village 2 7 S door
-open Village 5 5 N door
+open Village 5 4 N door
 open Village 5 5 E window
-open Village 6 5 E window
-open Village 7 5 S window
-open Village 1 6 N window
+open Village 6 4 W window
+open Village 7 4 S window
+open Village 1 5 W window
 open Village 1 7 N window
-open Village 1 7 E window
-person F Frosty m
+open Village 2 6 S window
+person N Noel m
+person G Ginger m
 person J Juniper f
-person V Vixen f
-person S Santa m
-person T Tinsel m
+person M Mrs_Claus f
 person B Blitzen m
+person S Santa m
 silent ? Stocking m
-barred animals VB C E off j g
-barred outdoors F C E off g
-clue F is line col y
+barred animals B B C off a
+clue N is in A|C
+clue G is line row h
+clue G is line col a
 clue J is beside i
-clue J alone
-clue J is not sees e
-clue V dist B 6
-clue S with T
-clue S is in C|F
-clue T is front window
-clue B is in E|F
-solution F=1:1:3 J=1:2:6 V=1:4:2 S=1:6:4 T=1:7:5 B=1:5:7 ?=1:3:1
+clue J is in C|E
+clue M is sees l
+clue B dist N 3
+clue B alone
+clue B is not areacorner
+clue S only beside l
+clue * more A B
+solution N=1:4:1 G=1:6:7 J=1:1:5 M=1:5:4 B=1:2:2 S=1:3:3 ?=1:7:6
 ''',
   '''
 case christmas-expert-153
@@ -49893,71 +49836,70 @@ area A Loading Bay
 area B Store Room
 area C Mail Room
 area D Paint Room
-area E Break Room
-area F Toy Bench
-area G Wrapping Room
-kind 0 sit wagon
-kind q block crate
-kind m block wardrobe
+area E Toy Bench
+area F Wrapping Room
+area G Break Room
+kind g sit sleigh
+kind h block bookcase
 kind 2 block postbox
+kind 5 sit mail sacks
 kind j block paint pot
-kind 3 block work table
-kind z block pool table
 kind w block workbench
-kind 6 block wrapping table
 kind k block sack
+kind 6 block wrapping table
+kind u sit stool
+kind l block long table
 grid Workshop 8 8
-A.. A.. A.. A01 A01 A.. A.. Aq.
-F36 F.. F.. F.. B.. B.. Dj. D..
-F36 F.. F35 F35 B.. B.. D.. D..
-F.. F.. Fw. F.. Bm2 B.. D.. D33
-F.. F.. F.. F.. Bm2 B.. D.. D33
-G.. G.. G.. C.. C.. C.. Ez4 E..
-G67 G67 G.. C.. C.. C2. Ez4 E..
-Gk. G.. G.. C.. C.. C.. E.. E..
+E.. E.. E.. Ek. F.. F.. F.. A..
+Ew. E.. E.. E.. F.. F64 F64 A..
+E.. E.. E.. Ek. F.. Fu. F.. A..
+E.. E.. E.. E.. C53 C53 C.. A..
+B.. B.. Bh2 Bh2 C.. C.. C.. Ag1
+B.. B.. B.. B.. C2. C.. C.. Ag1
+D.. D.. Dj. D.. Gl5 G.. G.. A..
+Dj. D.. D.. D.. Gl5 Gu. G.. A..
 open Workshop 2 5 W door
-open Workshop 6 2 N door
-open Workshop 6 4 N door closed
-open Workshop 5 7 W door closed
-open Workshop 8 7 W door closed
-open Workshop 2 3 N door
-open Workshop 2 5 N window
-open Workshop 8 4 S window
-open Workshop 2 7 N window
-open Workshop 2 8 E window
-open Workshop 7 8 E window
-open Workshop 8 8 E window
-open Workshop 2 1 W window
-open Workshop 4 1 W window
-open Workshop 8 1 S window
-open Workshop 8 1 W window
-person F Frosty m
-person J Juniper f
+open Workshop 5 1 N door
+open Workshop 4 7 N door
+open Workshop 7 4 N door
+open Workshop 7 6 N door closed
+open Workshop 3 7 E door
+open Workshop 5 1 W window
+open Workshop 6 7 E window
+open Workshop 7 1 W window
+open Workshop 8 3 S window
+open Workshop 1 1 W window
+open Workshop 1 2 N window
+open Workshop 1 7 N window
+open Workshop 1 7 E window
+open Workshop 8 5 S window
+open Workshop 8 7 S window
 person M Mrs_Claus f
-person P Pebble f
 person T Tinsel m
+person P Pebble f
 person N Noel m
+person J Juniper f
+person C Comet m
 person G Ginger m
 silent ? Wreath m
-barred outdoors F B C D E F G off 0
-clue F dist N 3
-clue F dist T 10
-clue J is in E|F
-clue M is beside m
-clue P is in F
-clue T is not sees 3
-clue N is sees 3
-clue G is in A|G
-clue G offset P * -2
-extra J is beside z
-extra M is not sees 0
-extra P is not sees 6
-extra P is sees w
-extra T is not sees 2
-extra T is in C
-extra N is in B|G
-extra G is line row z
-solution F=1:1:7 J=1:7:8 M=1:4:6 P=1:5:3 T=1:8:4 N=1:2:5 G=1:6:1 ?=1:3:2
+barred animals C B C D E F G off g 5 u
+clue M is beside u
+clue T offset J * -2
+clue P is in B|F
+clue N offset G * -1
+clue N is in B|G
+clue J is line row g
+clue C is sees u
+clue G is row 8
+extra M is in A|G
+extra T is in B|E
+extra T is not sees 6
+extra P is areacorner
+extra P is not sees u
+extra N is in B|D
+extra J is beside 5
+extra G only beside j
+solution M=1:7:6 T=1:4:3 P=1:1:7 N=1:6:1 J=1:5:5 C=1:3:8 G=1:8:2 ?=1:2:4
 ''',
   '''
 case christmas-expert-163
@@ -50038,69 +49980,71 @@ lost toy_drum
 rule notouch
 area A Snowy Lane
 area B Bakery
-area C Square
+area C Market
 area D Post Office
-area E Market
-area F Ice Rink
-area G Inn
-kind 4 sit wagon
-kind l block lantern
+area E Square
+area F Inn
+area G Ice Rink
 kind j sit sledge
+kind z block pastry case
 kind o block bread oven
-kind i block hedge
-kind e block postbox
 kind y block stall
-kind 9 block ice sculpture
-kind t block small table
+kind 4 sit wagon
+kind e block postbox
+kind i block hedge
+kind b sit corner sofa
+kind a sit armchair
+kind 8 block snow bank
 grid Village 8 8
-E.. E.. Ey. G.. G.. G.. D.. D..
-E.. E.. Ey. Gt. G.. Gt. D.. De.
-Aj. A.. A41 A41 A.. A.. A.. A..
-Al. A.. A.. Al. A.. A.. A.. A..
-Fj. F.. F.. Bo. B.. C.. C.. C..
-F.. Fj. F93 B.. B.. Ci2 Ci2 C..
-F.. F.. F93 B.. B.. Ci2 C.. C..
-F.. F.. F.. Bo. B.. C.. Cl. C..
-open Village 2 5 S door closed
-open Village 2 7 S door
-open Village 5 5 N door
-open Village 5 4 W window
-open Village 6 4 W window
-open Village 8 4 W window
-open Village 1 8 N window
-open Village 1 8 E window
-open Village 1 4 N window
+C.. C42 C42 Bo. Bz1 Bz1 F.. F..
+C.. C.. C.. Bo. B.. B.. Fb4 Fb4
+C.. C.. Cy. B.. B.. B.. Fb4 F..
+C.. C.. Cy. B.. B.. B.. Fa. F..
+A.. A.. A.. A.. A.. A.. Aj. A..
+A.. A.. A.. A.. A.. A.. A.. Aj.
+E.. E.. E.. D.. D.. D.. G.. G..
+E.. Ei3 Ei3 D.. D.. De. G85 G85
+open Village 4 5 S door
+open Village 4 8 S door
+open Village 7 6 N door
 open Village 1 5 N window
-person F Frosty m
+open Village 1 6 N window
+open Village 2 4 W window
+open Village 7 4 W window
+open Village 7 6 E window
+open Village 8 6 E window
+open Village 1 8 E window
+open Village 4 8 E window
 person N Noel m
 person T Tinsel m
-person D Dasher m
-person J Juniper f
 person P Pebble f
-person B Blitzen m
+person J Juniper f
+person F Frosty m
+person M Mrs_Claus f
+person C Comet m
 silent ? Toy_drum m
-barred animals DB B D G off 4 j
-barred outdoors F B D G off 4
-clue F is row 5
-clue F with B
-clue N is in E|F
-clue N is line col l
-clue T is on 4
-clue T is line col y
-clue D is not in E
-clue J is not front door
-clue P is line row e
-clue B only beside i
-clue * more F D
-extra F is in C|E
-extra N is in D|E
-extra D is in B|F
-extra J is not sees j
-extra J is not sees l
-extra P is not sees e
-extra P is not border
-extra B is sees l
-solution F=1:5:8 N=1:1:1 T=1:3:3 D=1:8:2 J=1:6:4 P=1:2:5 B=1:7:7 ?=1:4:6
+barred animals C B D F off j 4 b a
+barred outdoors F B D F off 4
+clue N is not front window
+clue T dir J 0 1
+clue T others any 1
+clue P others f 1
+clue P only on b
+clue J is row 4
+clue F is sees e
+clue M dir N 0 1
+clue C alonewith N
+extra N is in A|E
+extra N is not sees z
+extra T is in B|E
+extra P is line col a
+extra J is in B|G
+extra J is areacorner
+extra M is in F|G
+extra M is not sees a
+extra C is line col i
+extra C is row 7
+solution N=1:8:1 T=1:2:5 P=1:3:7 J=1:4:4 F=1:6:6 M=1:1:8 C=1:7:3 ?=1:5:2
 ''',
   '''
 case christmas-expert-165
@@ -50755,72 +50699,74 @@ setting workshop
 lost present
 rule notouch
 area A Loading Bay
-area B Mail Room
-area C Paint Room
-area D Break Room
-area E Wrapping Room
-area F Toy Bench
-area G Store Room
+area B Toy Bench
+area C Store Room
+area D Mail Room
+area E Paint Room
+area F Break Room
+area G Wrapping Room
+kind g sit sleigh
 kind q block crate
-kind 2 block postbox
-kind j block paint pot
-kind 3 block work table
-kind b sit long bench
-kind 6 block wrapping table
 kind w block workbench
+kind 3 block work table
 kind u sit stool
-kind 7 block candle
+kind s block shelf
+kind 2 block postbox
+kind 1 block service desk
+kind j block paint pot
+kind r sit round rug
+kind 6 block wrapping table
 grid Workshop 8 8
-F.. Fb4 Fu. F.. E.. E.. E.. A..
-F.. Fb4 F.. F.. E.. E.. E.. Aq.
-Fw. Fb4 F.. Fu. E.. E63 E63 A..
-F.. F.. F.. F.. C.. Cj. C.. A..
-B.. B.. B.. B.. C31 C31 C.. A..
-B2. B.. B.. B.. C.. C.. C.. A..
-D.. Db2 Db2 Db2 G.. G.. G7. A..
-D.. D.. D.. D.. G.. G7. G.. Aq.
-open Workshop 2 5 W door
-open Workshop 4 5 W door
-open Workshop 5 2 N door
-open Workshop 7 5 N door
-open Workshop 8 4 E door
-open Workshop 4 7 E door closed
-open Workshop 5 1 W window
-open Workshop 5 7 E window
-open Workshop 8 1 S window
-open Workshop 8 2 S window
+B.. B.. B32 B.. C.. C.. E.. Ej.
+B.. B.. B32 B.. C.. C.. E.. E..
+Bw. B.. Bu. Bu. Cs. Cs. E.. E..
+B.. B.. B.. B.. C.. C.. E.. Ej.
+G.. G64 G64 D.. D2. D.. F.. F..
+G.. G.. G.. D.. D.. D13 F.. F..
+G.. G.. G.. D.. D.. D13 Fr. F..
+A.. Ag1 Ag1 A.. A.. A.. Aq. A..
+open Workshop 1 5 W door
+open Workshop 5 1 N door
+open Workshop 5 4 N door
+open Workshop 4 7 W door
+open Workshop 5 7 W door
+open Workshop 7 5 S door
+open Workshop 1 2 N window
+open Workshop 1 3 N window
 open Workshop 1 6 N window
-open Workshop 3 7 E window
-open Workshop 1 1 N window
-open Workshop 1 1 W window
-open Workshop 7 7 E window
-open Workshop 8 7 E window
-person F Frosty m
-person T Tinsel m
-person J Juniper f
+open Workshop 7 4 S window
+open Workshop 1 7 N window
+open Workshop 1 8 N window
+open Workshop 6 8 E window
+open Workshop 7 8 E window
+open Workshop 7 1 S window
+open Workshop 7 1 W window
 person M Mrs_Claus f
-person P Pebble f
+person G Ginger m
 person N Noel m
+person T Tinsel m
+person P Pebble f
+person B Blitzen m
 person S Santa m
 silent ? Present m
-barred outdoors F B C D E F G
-clue F is not beside j
-clue T dir F -1 0
-clue T is corner
-clue J is line col u
-clue M is sees j
-clue P is in C|F
-clue P is line row b
-clue N is line col 6
-clue N is line row 7
-clue S others f 1
-extra T is in A|F
-extra J is on b
-extra M is in C|G
-extra P is not sees w
-extra S is col 2
-extra S is in D|F
-solution F=1:5:8 T=1:1:1 J=1:7:3 M=1:4:5 P=1:2:4 N=1:8:7 S=1:3:2 ?=1:6:6
+barred animals B B C D E F G off g u
+clue M offset S -3 -1
+clue G is in C|G
+clue N is sees w
+clue T only beside j
+clue T is line col r
+clue P dist N 8
+clue B others f 0
+clue S is line col 2
+extra M is on u
+extra G is line row r
+extra N is line col w
+extra N is not sees 3
+extra P is not sees j
+extra P is col 6
+extra B is not sees u
+extra S is line row 1
+solution M=1:3:4 G=1:7:3 N=1:5:1 T=1:4:7 P=1:2:6 B=1:8:8 S=1:6:5 ?=1:1:2
 ''',
   '''
 case christmas-expert-175
@@ -50902,70 +50848,69 @@ lost bell
 rule notouch
 area A Snowy Lane
 area B Bakery
-area C Post Office
-area D Square
+area C Ice Rink
+area D Inn
 area E Market
-area F Inn
-area G Ice Rink
+area F Square
+area G Post Office
 kind i block hedge
-kind j sit sledge
-kind u block till counter
-kind e block postbox
-kind w sit long bench
-kind y block stall
-kind r sit round rug
-kind f block fireplace
+kind 7 block pine tree
+kind z block pastry case
+kind t block small table
+kind c sit stool
 kind 2 sit toboggan
+kind h block long table
+kind f block fireplace
+kind y block stall
+kind m sit garden bench
+kind l block lantern
+kind e block postbox
 grid Village 8 8
-G24 G.. G.. C.. Ce. Ey. E.. E..
-G24 G.. G.. C.. C.. E.. E.. Ey.
-A.. A.. A.. A.. Ai1 Ai1 Aj. A..
-A.. A.. A.. A.. A.. A.. A.. Aj.
-Dw3 Dw3 Dw3 Fr. F.. F.. B.. B..
-D.. D.. D.. F.. F.. F.. Bu2 Bu2
-D.. D.. D.. F.. F.. F.. B.. B..
-D.. D.. D.. F.. Ff. Fr. B.. B..
-open Village 2 4 S door
-open Village 5 6 N door
-open Village 5 7 N door
-open Village 5 8 N window
-open Village 8 8 S window
-open Village 1 5 N window
-open Village 2 5 E window
-open Village 5 5 N window
-open Village 6 4 W window
+E.. E.. E.. B.. Bc. Bt. D.. D..
+E.. E.. E.. B.. B.. Bz2 D.. Dh4
+E.. Em. Ey. B.. B.. Bz2 D.. Dh4
+E.. Em. Ey. B.. B.. B.. Df. D..
+A.. A.. A.. A.. A7. A.. Ai1 A..
+A.. A.. A.. A.. A.. A.. Ai1 Ai1
+Fl. F.. F.. G.. G.. G.. C.. C..
+F.. F.. Fl. G.. Ge. G.. C23 C23
+open Village 4 4 S door
+open Village 4 8 S door
+open Village 7 4 N door
+open Village 1 4 W window
+open Village 2 4 W window
+open Village 4 5 S window
+open Village 1 8 N window
+open Village 3 8 E window
+open Village 7 6 N window
 open Village 8 4 S window
-person C Comet m
-person V Vixen f
-person P Pebble f
-person B Blitzen m
+open Village 8 5 S window
 person M Mrs_Claus f
+person N Noel m
+person V Vixen f
+person G Ginger m
+person D Dasher m
 person T Tinsel m
-person F Frosty m
+person P Pebble f
 silent ? Bell m
-barred animals CVB B C F off j w 2
-barred outdoors F B C F off 2
-clue C alone
-clue V is areacorner
-clue P is col 5
-clue B dir C -1 0
-clue M is front window
-clue M only beside r
-clue T is line col y
-clue F is row 3
-clue * more B G
-clue * count 1 on r
-extra C is not sees i
-extra V is line col w
-extra V is not sees 2
-extra P is not sees j
-extra P is not sees r
-extra B is in E|F
-extra T is border
-extra T is in A|B
-extra F is not sees u
-extra F is sees i
-solution C=1:7:2 V=1:4:1 P=1:2:5 B=1:1:7 M=1:6:4 T=1:5:8 F=1:3:3 ?=1:8:6
+barred animals VD B D G off c 2 m
+clue M is on m
+clue N is in C|E
+clue V dist D 5
+clue V alonewith M
+clue G is in F|G
+clue D is not sees m
+clue T is line col z
+clue P notwith G
+extra N is line row l
+extra V is in E|G
+extra G is beside e
+extra D is in A|F
+extra T is areacorner
+extra T is not border
+extra P is beside h
+extra P is sees f
+solution M=1:3:2 N=1:8:8 V=1:1:3 G=1:7:5 D=1:5:4 T=1:4:6 P=1:2:7 ?=1:6:1
 ''',
   '''
 case christmas-expert-177
@@ -51625,77 +51570,73 @@ setting workshop
 lost mitten
 rule notouch
 area A Loading Bay
-area B Store Room
-area C Paint Room
-area D Mail Room
-area E Break Room
-area F Toy Bench
-area G Wrapping Room
+area B Mail Room
+area C Store Room
+area D Break Room
+area E Toy Bench
+area F Wrapping Room
+area G Paint Room
 kind g sit sleigh
-kind m block wardrobe
-kind q block crate
-kind j block paint pot
+kind k block sack
 kind 2 block postbox
-kind 5 sit mail sacks
-kind a sit armchair
+kind 7 block candle
+kind l block long table
+kind u sit stool
 kind w block workbench
 kind b sit long bench
-kind u sit stool
 kind 6 block wrapping table
+kind j block paint pot
 grid Workshop 8 8
-A.. A.. A.. A.. A.. Ag1 Ag1 A..
-F.. F.. Fu. F.. B.. B.. D.. D2.
-F.. F.. F.. F.. B.. B.. D53 D53
-F.. F.. F.. F.. Bq. Bm2 D.. D..
-Fb4 Fb4 Fb4 Fw. B.. Bm2 D.. D..
-G.. G.. G.. C.. C.. Cj. E.. E..
-G.. G.. G.. C.. C.. C.. E.. Ea.
-G65 G65 G.. C.. C.. Cj. E.. E..
-open Workshop 2 5 W door
-open Workshop 2 7 W door
-open Workshop 6 5 N door
-open Workshop 6 8 N door
-open Workshop 8 3 E door closed
-open Workshop 2 4 N door closed
-open Workshop 2 6 N window
+Eb3 E.. E.. E.. F.. F.. F.. A..
+Eb3 Eu. E.. E.. F.. F64 F64 A..
+Eb3 E.. E.. E.. F.. F.. F.. A..
+Ew. E.. E.. E.. C.. C7. C7. A..
+B.. B2. B.. B.. C.. C.. C.. Ag1
+B.. B.. B.. B.. C.. C.. C.. Ag1
+D.. D.. D.. Du. G.. Gj. Gj. A..
+D.. D.. Dl2 Dl2 G.. G.. G.. Ak.
+open Workshop 3 5 W door
+open Workshop 4 5 W door
+open Workshop 5 4 N door
+open Workshop 7 5 N door closed
+open Workshop 7 2 N door closed
+open Workshop 3 7 E door closed
+open Workshop 6 1 W window
+open Workshop 6 7 E window
+open Workshop 8 1 S window
+open Workshop 8 1 W window
+open Workshop 1 2 N window
+open Workshop 2 1 W window
+open Workshop 1 7 N window
+open Workshop 2 7 E window
+open Workshop 8 5 S window
 open Workshop 8 6 S window
-open Workshop 2 8 E window
-open Workshop 4 8 E window
-open Workshop 6 8 E window
-open Workshop 8 8 S window
-open Workshop 2 3 N window
-open Workshop 4 1 W window
-open Workshop 7 1 W window
-open Workshop 8 2 S window
-person J Juniper f
-person T Tinsel m
 person N Noel m
-person V Vixen f
 person G Ginger m
-person S Santa m
 person M Mrs_Claus f
+person C Comet m
+person P Pebble f
+person S Santa m
+person J Juniper f
 silent ? Mitten m
-barred animals V B C D E F G off g 5 a b u
-clue J is not sees 6
-clue T offset N -3 1
-clue N is in B|C
-clue V is sees g
-clue G is in B|E
-clue S dist V 11
-clue M is sees u
-clue * group f border
-extra J is not sees u
-extra J is border
-extra T is beside 5
-extra T is line row m
-extra N is not sees 2
-extra N is not sees m
-extra V is beside g
-extra G only beside m
-extra S is in G
-extra M is areacorner
-extra M is not sees w
-solution J=1:8:4 T=1:4:7 N=1:7:6 V=1:1:8 G=1:5:5 S=1:6:2 M=1:2:1 ?=1:3:3
+barred animals C B C D E F G off g u b
+clue N dir G 0 1
+clue N offset C * -2
+clue G is not sees g
+clue M is not beside j
+clue C dir N -1 0
+clue P is sees u
+clue P is col 4
+clue S only beside l
+clue J is sees 7
+clue J others f 2
+extra N is in C|G
+extra G is in C
+extra G is col 5
+extra M is on b
+extra S is line col l
+extra J is in E
+solution N=1:8:6 G=1:5:5 M=1:1:1 C=1:3:8 P=1:2:4 S=1:7:3 J=1:4:2 ?=1:6:7
 ''',
   '''
 case christmas-expert-187
@@ -51774,66 +51715,71 @@ setting village
 lost snow_globe
 rule notouch
 area A Snowy Lane
-area B Ice Rink
-area C Square
-area D Bakery
-area E Market
-area F Post Office
-area G Inn
+area B Square
+area C Ice Rink
+area D Post Office
+area E Inn
+area F Market
+area G Bakery
+kind 7 block pine tree
 kind i block hedge
-kind n block snow pile
-kind 9 block ice sculpture
-kind g sit sleigh
-kind x block fir tree
-kind o block bread oven
-kind y block stall
+kind l block lantern
+kind 2 sit toboggan
 kind e block postbox
-kind h block long table
+kind 3 sit mail sacks
+kind v sit long sofa
+kind r sit round rug
+kind y block stall
+kind 4 sit wagon
+kind u block till counter
 grid Village 8 8
-E.. E.. E.. G.. G.. G.. D.. Do.
-E.. E.. Ey. Gh4 Gh4 G.. D.. D..
-Ai1 Ai1 A.. A.. An. A.. A.. A..
-Ai1 A.. A.. A.. A.. A.. A.. A..
-B.. B.. B92 F.. F.. C.. C.. C..
-B.. B.. B92 F.. F.. C.. C.. C..
-B.. B.. B.. F.. F.. Cg3 Cg3 C..
-Bn. B.. Bn. F.. Fe. C.. C.. Cx.
-open Village 2 6 S door
-open Village 2 8 S door closed
-open Village 5 5 N door
-open Village 1 7 N window
-open Village 1 8 E window
-open Village 6 4 W window
+B.. Bl. B.. Ev4 Ev4 Ev4 C.. C..
+B.. B.. Bl. Er. E.. E.. C22 C..
+B.. B.. B.. E.. E.. E.. C22 C..
+A.. A.. A.. A.. A.. A.. A.. A..
+A.. Ai1 Ai1 A.. A.. A.. A.. A7.
+F.. F.. F.. D.. D.. De. G.. G..
+F.. F.. F.. D.. D33 D33 Gu6 Gu6
+F45 F45 Fy. D.. D.. D.. G.. G..
+open Village 3 4 S door
+open Village 6 4 N door
+open Village 6 7 N door closed
+open Village 6 5 N window
 open Village 7 4 W window
-open Village 8 4 S window
-open Village 1 4 W window
-open Village 1 5 N window
-person S Santa m
-person B Blitzen m
-person M Mrs_Claus f
-person T Tinsel m
+open Village 8 5 S window
+open Village 1 4 N window
+open Village 1 6 E window
+open Village 3 6 E window
+open Village 6 8 E window
+open Village 8 8 E window
 person F Frosty m
 person V Vixen f
+person D Dasher m
+person N Noel m
 person J Juniper f
+person P Pebble f
+person C Comet m
 silent ? Snow_globe m
-barred animals BV D F G off g
-barred outdoors F D F G off g
-clue S is beside o
-clue B dir F -1 -1
-clue M is beside i
-clue T others f 1
-clue T is in E|F
-clue F is row 7
-clue F is in A|B
-clue V notwith T
-clue J is border
-extra B is not sees 9
-extra T is sees 9
-extra F is not border
-extra V is not sees n
-extra J is front window
-extra J is in F|G
-solution S=1:1:7 B=1:2:1 M=1:3:3 T=1:6:5 F=1:7:2 V=1:5:8 J=1:8:4 ?=1:4:6
+barred animals VDC D E G off 2 3 v 4
+barred outdoors F D E G off 2 4
+clue F is col 2
+clue V dir J 1 -1
+clue D with F
+clue N is sees e
+clue J is in A|E
+clue P is front window
+clue C offset N * -1
+clue C is not sees i
+clue * count 1 on 3
+extra F is not sees 3
+extra V is in F|G
+extra D is line col 4
+extra D is in B|C
+extra N is beside e
+extra J is row 2
+extra P is beside u
+extra C is line col 3
+solution F=1:3:2 V=1:6:3 D=1:1:1 N=1:7:6 J=1:2:4 P=1:8:8 C=1:4:5 ?=1:5:7
 ''',
   '''
 case christmas-expert-189
@@ -52486,77 +52432,75 @@ setting workshop
 lost stocking
 rule notouch
 area A Loading Bay
-area B Toy Bench
-area C Break Room
-area D Store Room
-area E Paint Room
-area F Mail Room
-area G Wrapping Room
-kind 0 sit wagon
-kind w block workbench
-kind u sit stool
-kind b sit long bench
-kind e sit two-seat sofa
-kind a sit armchair
-kind k block sack
+area B Paint Room
+area C Mail Room
+area D Break Room
+area E Wrapping Room
+area F Store Room
+area G Toy Bench
+kind q block crate
+kind g sit sleigh
 kind j block paint pot
-kind 3 block work table
+kind 4 block drying rack
 kind 2 block postbox
+kind l block long table
+kind u sit stool
 kind 6 block wrapping table
-kind r sit round rug
+kind h block bookcase
+kind w block workbench
+kind 3 block work table
 grid Workshop 8 8
-A.. A.. A.. A01 A01 A.. A.. A..
-Bw. B.. B.. Bb2 C.. C.. E34 E..
-B.. B.. B.. Bb2 Ce3 C.. E34 E..
-B.. B.. B.. Bb2 Ce3 C.. E.. Ej.
-B.. B.. Bu. B.. Ca. C.. E.. E..
-G.. G.. G.. D.. D.. Dk. F.. F..
-G.. Gr. G65 D.. D.. Dk. F.. F2.
-G.. G.. G65 D.. D.. D.. F.. F..
-open Workshop 6 1 N door closed
-open Workshop 6 4 N door closed
-open Workshop 8 7 W door
-open Workshop 5 7 S door
-open Workshop 5 6 E door
-open Workshop 2 3 N door
-open Workshop 2 2 N window
-open Workshop 4 1 W window
-open Workshop 2 6 N window
-open Workshop 8 6 S window
-open Workshop 2 8 E window
-open Workshop 4 8 E window
-open Workshop 7 8 E window
+A.. A.. A.. Aq. A.. Ag1 Ag1 A..
+G.. G.. G.. G.. B.. Bj. Du. Dl3
+G.. G.. G.. G.. B.. B.. D.. Dl3
+G.. G.. Gw. G36 B.. B.. D.. D..
+G.. G.. G.. G36 B42 B42 D.. D..
+E.. E.. E.. C.. C.. C.. Fh5 Fh5
+E.. E.. E.. C.. C2. C.. F.. F..
+E.. E64 E64 C.. C.. C.. F.. F..
+open Workshop 2 5 W door closed
+open Workshop 6 3 N door closed
+open Workshop 3 7 W door
+open Workshop 7 4 W door
+open Workshop 7 7 W door
+open Workshop 2 1 N door
+open Workshop 2 5 N window
+open Workshop 8 5 S window
+open Workshop 2 7 N window
+open Workshop 3 8 E window
+open Workshop 6 1 W window
+open Workshop 8 3 S window
+open Workshop 8 7 S window
 open Workshop 8 8 S window
-open Workshop 8 1 S window
-open Workshop 8 2 S window
-person G Ginger m
+open Workshop 2 1 W window
+open Workshop 3 1 W window
 person P Pebble f
-person C Comet m
 person M Mrs_Claus f
 person N Noel m
 person T Tinsel m
-person S Santa m
+person J Juniper f
+person D Dasher m
+person G Ginger m
 silent ? Stocking m
-barred animals C B C D E F G off 0 u b e a
-clue G is line row e
-clue P offset N * 1
-clue C is sees u
-clue M dir P 1 0
-clue M is in C|D
-clue N is in B
-clue N is not areacorner
-clue T is sees 3
-clue T is in F|G
-clue S dist C 10
-extra G is in C|G
-extra P is beside u
-extra P is line row a
-extra M is line row r
-extra N is line row 3
-extra T is areacorner
-extra S is not sees u
-extra S is not sees 6
-solution G=1:4:6 P=1:5:2 C=1:1:3 M=1:7:4 N=1:3:1 T=1:8:7 S=1:6:8 ?=1:2:5
+barred animals D B C D E F G off g u
+clue P dir G 1 0
+clue M offset J 3 1
+clue N is not sees j
+clue T dir J 1 -1
+clue T others m 1
+clue J is line col w
+clue D is in A|C
+clue G is beside 4
+extra P is line col u
+extra P is not sees u
+extra M is in B|C
+extra M is not sees 2
+extra N is not sees q
+extra N is in A|G
+extra T is in C|G
+extra J is beside w
+extra D is not sees 4
+solution P=1:7:7 M=1:6:4 N=1:2:1 T=1:5:2 J=1:3:3 D=1:1:8 G=1:4:6 ?=1:8:5
 ''',
   '''
 case christmas-expert-199
@@ -52639,70 +52583,71 @@ setting village
 lost toy_train
 rule notouch
 area A Snowy Lane
-area B Ice Rink
-area C Market
-area D Bakery
-area E Post Office
-area F Square
-area G Inn
-kind g sit sleigh
-kind 7 block pine tree
-kind 2 sit toboggan
-kind j sit sledge
-kind y block stall
+area B Bakery
+area C Inn
+area D Market
+area E Square
+area F Post Office
+area G Ice Rink
 kind 4 sit wagon
-kind q block crate
-kind z block pastry case
-kind e block postbox
+kind 7 block pine tree
 kind l block lantern
-kind t block small table
+kind u block till counter
+kind 1 block piano
+kind y block stall
+kind i block hedge
+kind e block postbox
+kind 9 block ice sculpture
+kind n block snow pile
 grid Village 8 8
-B22 B22 B.. E.. E.. C43 C.. C..
-B.. B.. B.. E.. E.. C43 Cq. C..
-B.. B.. B.. E.. Ee. C.. C.. C..
-Bj. B.. B.. E.. E.. C.. C.. Cy.
-A.. A.. A.. A7. A.. A.. A.. A..
-A.. A7. A.. A.. Ag1 Ag1 A.. A..
-F.. Fl. F.. G.. Gt. G.. D.. Dz4
-F.. F.. F.. G.. Gt. G.. D.. Dz4
-open Village 4 5 S door
-open Village 7 4 N door
-open Village 7 7 N door closed
-open Village 7 8 E window
-open Village 8 8 S window
+D.. D.. D.. Fe. F.. F.. B.. B..
+D.. D.. D.. F.. F.. F.. Bu2 Bu2
+Dy. Dy. D.. F.. F.. F.. B.. B..
+A7. A.. A.. A.. A7. A.. A.. A..
+A.. A.. Al. A.. A41 A41 A.. A..
+G.. G.. G.. C.. C.. E.. E.. E..
+Gn. G.. G.. C.. C13 E.. E.. Ei4
+G.. G95 G95 C.. C13 E.. Ei4 Ei4
+open Village 3 6 S door
+open Village 3 8 S door
+open Village 6 4 N door
+open Village 1 8 N window
+open Village 3 7 S window
+open Village 6 5 N window
+open Village 7 5 E window
+open Village 8 4 W window
 open Village 1 5 N window
 open Village 2 4 W window
-open Village 4 5 E window
-open Village 7 6 N window
-open Village 8 4 W window
+open Village 3 5 S window
+person N Noel m
 person V Vixen f
-person P Pebble f
-person T Tinsel m
-person F Frosty m
+person C Comet m
 person G Ginger m
-person B Blitzen m
-person J Juniper f
+person P Pebble f
+person S Santa m
+person F Frosty m
 silent ? Toy_train m
-barred animals VB D E G off g 2 j 4
-barred outdoors F D E G off g 2 4
-clue V dist G 8
-clue V is in A|D
-clue P is line row t
-clue T is sees 7
-clue T dir V 0 1
-clue F is not beside l
-clue G dist T 8
-clue B is beside 2
-clue B with F
-clue J is col 7
-extra P is sees g
-extra T is in F|G
-extra F is not sees y
-extra F is not sees e
-extra G is line col e
-extra B is row 2
-extra J is beside q
-solution V=1:5:1 P=1:7:6 T=1:8:4 F=1:4:3 G=1:1:5 B=1:2:2 J=1:3:7 ?=1:6:8
+barred animals VC B C F off 4
+barred outdoors F B C F off 4
+clue N dist P 9
+clue V is sees u
+clue C is line col y
+clue G is not sees i
+clue G offset P -1 *
+clue P dir N 1 -1
+clue S is in A|B
+clue F is in D|E
+clue * group m not border
+extra N is line col 4
+extra V is sees 7
+extra C is line row u
+extra G is sees 9
+extra P is line row 9
+extra P is not sees 1
+extra S only beside l
+extra F is row 6
+extra F is sees i
+solution N=1:3:5 V=1:4:8 C=1:2:2 G=1:7:3 P=1:8:1 S=1:5:4 F=1:6:7 ?=1:1:6
 ''',
   '''
 case christmas-huge-001
@@ -53448,88 +53393,86 @@ case christmas-huge-010
 setting workshop
 lost toy_drum
 area A Loading Bay
-area B Paint Room
-area C Mail Room
-area D Store Room
+area B Toy Bench
+area C Store Room
+area D Paint Room
 area E Break Room
 area F Wrapping Room
-area G Toy Bench
+area G Mail Room
 kind q block crate
-kind y block ladder
+kind n block snow pile
 kind k block sack
-kind j block paint pot
+kind w block workbench
 kind 3 block work table
+kind u sit stool
+kind h block bookcase
+kind j block paint pot
+kind 7 block candle
+kind z block pool table
+kind 6 block wrapping table
 kind 2 block postbox
 kind 5 sit mail sacks
-kind m block wardrobe
-kind e sit two-seat sofa
-kind r sit round rug
-kind 6 block wrapping table
-kind u sit stool
-kind w block workbench
-kind b sit long bench
 grid Workshop 10 10
-G.. Gk. G.. G.. B.. B.. B.. D.. D.. D..
-G.. G.. G.. G.. B.. B.. Bj. D.. Dm4 Dm4
-Gw. G.. G.. G.. B32 B32 B.. D.. Dq. D..
-G.. Gb8 Gb8 Gb8 B.. B.. B.. D.. D.. D..
-Fu. F.. F.. F66 C.. C2. C.. E.. E.. E..
-F.. F.. F.. F66 C53 C.. C.. E.. E.. E..
-F67 F67 F.. F.. C53 C.. C.. E.. E.. Ee5
-F.. F.. F.. F.. C.. C.. C.. E.. Er. Ee5
-A.. A.. A.. A.. A.. Ay1 Ay1 Ay1 Aq. A..
-A.. Aq. Ak. A.. A.. A.. A.. A.. A.. A..
-open Workshop 1 5 W door
-open Workshop 3 8 W door
-open Workshop 5 7 N door
-open Workshop 5 9 N door
-open Workshop 8 4 E door closed
-open Workshop 8 3 S door
-open Workshop 1 7 N window
-open Workshop 8 7 S window
-open Workshop 1 8 N window
-open Workshop 4 10 E window
-open Workshop 7 10 E window
-open Workshop 8 10 S window
-open Workshop 7 1 W window
-open Workshop 8 1 W window
+Bw. B.. B31 B31 F.. F.. F.. Fk. Aq. A..
+B.. B.. B.. B.. F.. F.. F.. F.. A.. A..
+Bu. B.. B.. B.. F.. F65 F65 F.. A.. A..
+B.. B.. B.. B.. F.. F.. Fk. F.. An. A..
+C.. C.. C.. C.. Dj. D.. D.. D.. A.. Ak.
+C.. Ch2 Ch2 C.. D.. D7. D.. D.. Ak. A..
+C.. C.. C.. Ck. D.. D33 D33 D.. A.. A..
+E.. E.. E.. E.. G.. G.. G.. G.. A.. A..
+E.. E.. Ez4 E.. G2. G.. G.. G.. A.. A..
+E.. E.. Ez4 E.. G.. G56 G56 G.. Aq. A..
+open Workshop 2 5 W door
+open Workshop 5 4 N door
+open Workshop 5 6 N door closed
+open Workshop 8 1 N door closed
+open Workshop 8 5 N door
+open Workshop 3 8 E door
+open Workshop 1 1 N window
 open Workshop 1 3 N window
-open Workshop 4 1 W window
-person B Blitzen m hat,glasses
+open Workshop 7 1 W window
+open Workshop 5 8 E window
+open Workshop 9 1 W window
+open Workshop 10 1 S window
+open Workshop 1 6 N window
+open Workshop 1 8 E window
+open Workshop 10 5 S window
+open Workshop 10 7 S window
+person J Juniper f glasses
+person N Noel m hat,scarf
+person M Mrs_Claus f
 person S Santa m hat,scarf
-person M Mrs_Claus f scarf
-person C Comet m hat,glasses
-person P Pebble f hat
+person P Pebble f glasses
 person T Tinsel m hat,scarf
-person N Noel m
-person J Juniper f hat
-person G Ginger m hat,glasses
+person F Frosty m hat
+person G Ginger m hat
+person D Dasher m hat
 silent ? Toy_drum m
-barred animals BC B C D E F G off 5 e u b
-clue B is row 9
-clue B is not sees q
-clue S is sees r
-clue S offset P 2 1
-clue M is front window
-clue C dir M 1 -1
-clue P is not sees u
-clue T is line row u
-clue N is front door
-clue N others glasses 1
-clue J is beside 5
-clue G is line row e
-extra B is not border
-extra S is sees q
-extra M is not sees j
-extra M is line row k
-extra P is beside m
-extra T is areacorner
-extra T is not sees 5
-extra N is not sees 2
-extra J is line col y
-extra G is not sees e
-extra G is not sees r
-solution B=1:9:4 S=1:4:9 M=1:1:3 C=1:10:1 P=1:2:8 T=1:5:10 N=1:8:5 J=1:6:6 G=1:7:7 ?=1:3:2
+barred animals D B C D E F G off u 5
+barred outdoors F B C D E F G
+clue J others glasses 1
+clue N is line row k
+clue M is sees z
+clue S is beside j
+clue P is sees 3
+clue T is beside k
+clue F is border
+clue F is not beside q
+clue G is on 5
+clue D is line row z
+clue * group glasses beside h
+extra J is in C|F
+extra N is line col u
+extra N is not sees k
+extra M is not border
+extra M is line col h
+extra P is line col k
+extra P is in C|D
+extra T is not sees n
+extra T is not sees h
+extra D is line row 2
+solution J=1:7:2 N=1:4:1 M=1:8:3 S=1:5:6 P=1:6:4 T=1:2:8 F=1:3:10 G=1:10:7 D=1:9:9 ?=1:1:5
 ''',
   '''
 case christmas-huge-011
@@ -53624,84 +53567,83 @@ case christmas-huge-012
 setting village
 lost bell
 area A Snowy Lane
-area B Post Office
-area C Bakery
-area D Ice Rink
-area E Inn
-area F Square
-area G Market
+area B Market
+area C Ice Rink
+area D Post Office
+area E Square
+area F Bakery
+area G Inn
 kind 0 block log pile
-kind e block postbox
-kind 3 sit mail sacks
-kind Z block floor lamp
-kind z block pastry case
-kind c sit stool
-kind 2 sit toboggan
-kind 9 block ice sculpture
-kind j sit sledge
-kind k block bar counter
-kind a sit armchair
-kind i block hedge
-kind x block fir tree
+kind 4 sit wagon
+kind n block snow pile
 kind y block stall
 kind h block long table
+kind l block lantern
+kind 8 block snow bank
+kind e block postbox
+kind 5 block service desk
+kind g sit sleigh
+kind m sit garden bench
+kind z block pastry case
+kind s block bread rack
 grid Village 10 10
-D.. D.. Dj. B.. B.. B33 F.. F.. F.. F..
-D.. D.. D.. B.. B.. B33 F.. F.. Fj. F..
-D.. D.. D.. B.. B.. B.. F.. Fx. F.. F..
-D.. D25 D96 B.. B.. B.. F.. F.. Fi8 Fi8
-D.. D25 D96 BZ. B.. Be. F.. F.. Fi8 Fj.
-A.. A.. A.. A.. A.. A.. A.. A02 A02 A02
-A01 A01 A01 A.. A.. A.. A.. A.. A.. A..
-Gy. G.. G.. G.. Ek7 Ek7 E.. Cc. C.. Cz4
-Gh9 Gh9 G.. G.. E.. E.. E.. C.. C.. Cz4
-G.. G.. G.. Gy. E.. E.. Ea. C.. C.. C..
+C.. C.. Cn. F.. F.. Fz7 B.. B.. Bl. Bl.
+C.. C84 C.. F.. F.. Fz7 B.. B.. B.. B..
+C.. C84 C.. F.. Fs. Fs. B.. By. B.. B..
+C.. C.. C.. F.. F.. F.. B.. By. B.. Bh3
+C.. C.. C.. F.. F.. F.. B.. B.. B.. Bh3
+A.. A.. A.. A.. A.. A.. A42 A01 A01 A01
+A.. A.. An. A.. A.. An. A42 A.. A.. A..
+E.. E.. E.. E.. G.. G.. G.. D.. D55 D55
+E.. Eg6 Eg6 E.. G.. G.. Gh8 D.. D.. D..
+Em. E.. E.. E.. G.. G.. Gh8 D.. De. D..
 open Village 5 5 S door
-open Village 8 7 N door closed
-open Village 8 9 N door closed
+open Village 8 5 N door closed
+open Village 8 8 N door closed
+open Village 8 10 N window
+open Village 10 8 S window
+open Village 10 9 S window
 open Village 1 5 N window
 open Village 3 6 E window
-open Village 5 6 S window
-open Village 8 10 E window
-open Village 9 10 E window
-open Village 10 10 E window
-open Village 8 5 W window
-open Village 10 5 S window
-open Village 10 6 S window
-person T Tinsel m scarf
-person P Pebble f
-person N Noel m hat,scarf
-person F Frosty m hat,glasses
+open Village 5 4 W window
+open Village 8 7 N window
+open Village 10 5 W window
+open Village 10 7 S window
+person F Frosty m
+person B Blitzen m hat,glasses,scarf
+person P Pebble f hat,glasses,scarf
+person S Santa m
+person D Dasher m
+person G Ginger m scarf
+person C Comet m scarf
 person J Juniper f hat
-person B Blitzen m hat,scarf
-person S Santa m hat
-person G Ginger m hat,scarf
-person C Comet m glasses
+person V Vixen f
 silent ? Bell m
-barred animals BC B C E off 3 c 2 j a
-barred outdoors F B C E off 2
-clue T is in A|C
-clue T is line col z
-clue P is in D|E
-clue P is areacorner
-clue N only beside x
-clue F is in C|F
-clue J offset N 3 *
-clue J is sees e
-clue B dist N 5
-clue S only beside c
-clue G is row 2
-clue C is not in D
-clue * group glasses not border
-extra P is in B|D
-extra N is line col c
-extra F is not sees j
-extra J is col 6
-extra B is col 5
-extra G is line row 3
-extra G is not border
-extra C is line row h
-solution T=1:10:10 P=1:1:1 N=1:4:8 F=1:5:7 J=1:7:6 B=1:6:5 S=1:8:9 G=1:2:4 C=1:9:3 ?=1:3:2
+barred animals BDCV D F G off 4 g m
+barred outdoors F D F G off 4 g
+clue F is sees s
+clue B is not beside e
+clue P dir G -1 0
+clue S is line row 8
+clue D offset V * 1
+clue D is beside n
+clue G is beside 5
+clue C others m 0
+clue C is not beside l
+clue J offset P * -3
+clue J is line row 5
+clue V is row 10
+clue * more A B
+extra F is in A|F
+extra B is in C|E
+extra P is in A|D
+extra P is not sees e
+extra S is beside s
+extra D is not sees s
+extra G is line row g
+extra C only beside y
+extra J is not sees m
+solution F=1:6:5 B=1:1:1 P=1:7:10 S=1:3:4 D=1:2:3 G=1:9:9 C=1:5:8 J=1:8:7 V=1:10:2 ?=1:4:6
 ''',
   '''
 case christmas-huge-013
@@ -54465,86 +54407,89 @@ case christmas-huge-022
 setting workshop
 lost mitten
 area A Loading Bay
-area B Break Room
-area C Wrapping Room
+area B Wrapping Room
+area C Paint Room
 area D Toy Bench
-area E Paint Room
-area F Store Room
-area G Mail Room
+area E Mail Room
+area F Break Room
+area G Store Room
+kind q block crate
 kind 0 sit wagon
-kind y block ladder
-kind k block sack
-kind a sit armchair
-kind x block fir tree
+kind g sit sleigh
 kind 6 block wrapping table
-kind w block workbench
-kind 3 block work table
+kind t block small table
+kind u sit stool
+kind k block sack
 kind j block paint pot
-kind 7 block candle
-kind h block bookcase
-kind s block shelf
+kind 3 block work table
+kind w block workbench
+kind b sit long bench
 kind 2 block postbox
 kind 5 sit mail sacks
+kind d block school desk
+kind m block wardrobe
 grid Workshop 10 10
-A.. A.. Ak. A.. A.. Ay2 Ay2 Ay2 A.. A..
-A.. A.. A.. A01 A01 A.. A.. A.. A.. A..
-D.. D.. D.. D.. B.. B.. B.. F.. Fs. F..
-D.. D.. D.. D.. B.. B.. B.. F.. F.. F..
-D.. D.. Dk. Dw. Ba. B.. Ba. F.. F.. F..
-D.. D.. D35 D35 B.. Bx. B.. F.. Fh6 Fh6
-C.. C.. C.. C.. E.. E.. E7. G.. G2. G..
-C.. C.. C.. C.. E.. E.. E.. G.. G57 G..
-C63 C.. C64 C.. Ej. E.. E.. G.. G57 G..
-C63 C.. C64 C.. E.. E.. Ej. G.. G.. G..
-open Workshop 4 5 W door closed
-open Workshop 7 2 N door closed
-open Workshop 3 8 W door
-open Workshop 7 5 N door
-open Workshop 7 8 N door closed
-open Workshop 3 3 N door
-open Workshop 3 5 N window
-open Workshop 8 1 W window
-open Workshop 10 4 S window
-open Workshop 3 4 N window
-open Workshop 5 1 W window
-open Workshop 10 7 S window
-open Workshop 3 8 N window
-open Workshop 4 10 E window
-open Workshop 7 10 E window
-open Workshop 10 10 S window
-person J Juniper f
-person M Mrs_Claus f scarf
+D.. D.. D.. D.. B.. B.. B.. B.. A.. A..
+D.. D.. D.. D.. B.. B.. B.. B.. A.. A..
+Db5 Db5 Db5 D.. B.. B.. Bk. B.. A.. A..
+D.. Dw. D.. D.. Bt. Bu. B63 B63 A.. Ag2
+C.. C.. Cj. C.. E.. E2. E.. E.. A.. Ag2
+C.. C.. C34 C.. Eu. E.. E56 E56 A.. A..
+C.. C.. C34 C.. Ed. E.. E.. E.. A.. A..
+Fb7 F.. F.. F.. Gm8 Gk. G.. G.. A.. A01
+Fb7 F.. F.. F.. Gm8 G.. G.. G.. A.. A01
+Fb7 F.. F.. F.. G.. G.. G.. G.. Aq. A..
+open Workshop 3 5 W door closed
+open Workshop 5 4 N door
+open Workshop 5 5 W door
+open Workshop 8 2 N door closed
+open Workshop 8 8 N door closed
+open Workshop 1 8 E door closed
+open Workshop 1 6 N window
+open Workshop 3 8 E window
+open Workshop 7 1 W window
+open Workshop 1 2 N window
+open Workshop 1 4 N window
+open Workshop 6 8 E window
+open Workshop 9 1 W window
+open Workshop 10 1 W window
+open Workshop 10 6 S window
+open Workshop 10 8 S window
+person S Santa m hat,glasses
+person N Noel m glasses
+person M Mrs_Claus f
+person V Vixen f scarf
+person J Juniper f glasses
 person C Comet m scarf
-person N Noel m
-person S Santa m hat
-person T Tinsel m hat
-person P Pebble f glasses,scarf
-person D Dasher m hat,glasses
-person G Ginger m scarf
+person T Tinsel m
+person G Ginger m hat,scarf
+person P Pebble f scarf
 silent ? Mitten m
-barred animals CD B C D E F G off 0 a 5
-clue J is row 10
-clue M offset J * -3
-clue M is row 6
-clue C is beside 0
-clue N is beside s
-clue S only beside j
-clue T is front window
-clue P is in A|C
-clue P others hat 1
-clue D is corner
-clue G is line col k
-extra J is in A|G
-extra J is not sees 5
-extra M is in A|B
-extra C only beside y
-extra N is not border
-extra S is not sees a
-extra S is line col a
-extra T is sees 6
-extra P is line col 0
-extra G is in B|D
-solution J=1:10:8 M=1:6:5 C=1:2:6 N=1:4:9 S=1:9:7 T=1:8:1 P=1:7:4 D=1:1:10 G=1:3:3 ?=1:5:2
+barred animals VC B C D E F G off 0 g u b 5
+clue S others glasses 1
+clue S is sees t
+clue N only on 5
+clue M alonewith P
+clue V is not beside 5
+clue J is not border
+clue C dist G 4
+clue T is line col j
+clue T is row 9
+clue G is not sees 5
+clue G is areacorner
+clue P dist M 2
+clue P is on b
+clue * count 0 on u
+extra S is line col m
+extra M is sees b
+extra M is line col b
+extra V is border
+extra J is not sees g
+extra J is not sees 2
+extra C is sees q
+extra G is in C|G
+extra P is in B|D
+solution S=1:1:5 N=1:6:7 M=1:4:1 V=1:7:10 J=1:2:6 C=1:5:9 T=1:9:3 G=1:8:8 P=1:3:2 ?=1:10:4
 ''',
   '''
 case christmas-huge-023
@@ -54665,54 +54610,53 @@ C.. C.. C.. C.. Eu6 Eu6 E.. B.. B.. B..
 C.. C.. C.. Cw3 EZ. E.. E.. Bt. B.. B..
 C.. Cy. C.. Cw3 E.. E.. E.. B.. B.. B12
 C.. C.. C.. Cw3 EZ. E.. E.. B.. Bt. B12
-open Village 2 5 S door closed
-open Village 5 6 N door
-open Village 5 10 N door
-open Village 5 9 N window
+open Village 2 4 S door closed
+open Village 5 7 N door
+open Village 5 8 N door closed
+open Village 5 10 N window
 open Village 6 10 E window
-open Village 10 10 S window
-open Village 5 5 W window
-open Village 5 7 N window
-open Village 6 5 W window
+open Village 9 10 E window
+open Village 5 5 N window
+open Village 8 5 W window
+open Village 10 5 S window
+open Village 1 4 N window
 open Village 1 4 W window
-open Village 1 6 N window
-open Village 2 6 E window
+open Village 2 4 W window
+person P Pebble f
 person S Santa m
-person J Juniper f hat
-person G Ginger m hat
-person M Mrs_Claus f hat,glasses,scarf
-person T Tinsel m glasses
+person N Noel m glasses
 person D Dasher m
-person F Frosty m glasses
-person N Noel m hat
-person B Blitzen m hat,scarf
+person T Tinsel m scarf
+person F Frosty m hat,scarf
+person G Ginger m
+person M Mrs_Claus f scarf
+person J Juniper f hat
 silent ? Snow_globe m
-barred animals DB B E G off g w 4
+barred animals D B E G off g w 4
 barred outdoors F B E G off g 4
-clue S is col 2
-clue J dist N 9
-clue G is sees x
-clue M dir G -1 0
-clue T is sees u
-clue T is border
-clue D is beside 4
-clue F only beside w
-clue F is not sees y
-clue N offset S 2 *
-clue N is in A|C
-clue B is not beside 8
-clue * more F E
-extra S is in A|G
-extra J is not sees 4
-extra J is not sees x
-extra G is line col g
-extra M is col 7
-extra M is in C|F
-extra D is line col 4
-extra F is not border
-extra N is not sees 1
-extra B is sees n
-solution S=1:3:2 J=1:9:8 G=1:2:9 M=1:1:7 T=1:10:6 D=1:6:1 F=1:7:4 N=1:5:3 B=1:4:5 ?=1:8:10
+clue P is beside w
+clue S is front door
+clue N is beside x
+clue D is front window
+clue T only beside u
+clue T alonewith G
+clue F dir N 1 -1
+clue F is in E|F
+clue G is not areacorner
+clue M is row 6
+clue M is sees y
+clue J dir T -1 -1
+clue J is line col 4
+extra P is line row t
+extra S is col 8
+extra N is row 1
+extra D is in A|F
+extra T is line col n
+extra F is line row 8
+extra G is not sees 1
+extra G is not sees Z
+extra J is not sees y
+solution P=1:10:3 S=1:5:8 N=1:1:10 D=1:4:5 T=1:8:6 F=1:2:9 G=1:9:7 M=1:6:2 J=1:7:1 ?=1:3:4
 ''',
   '''
 case christmas-huge-025
@@ -55469,88 +55413,88 @@ case christmas-huge-034
 setting workshop
 lost stocking
 area A Loading Bay
-area B Break Room
-area C Wrapping Room
-area D Store Room
-area E Paint Room
+area B Mail Room
+area C Break Room
+area D Wrapping Room
+area E Store Room
 area F Toy Bench
-area G Mail Room
+area G Paint Room
 kind g sit sleigh
-kind n block snow pile
 kind k block sack
-kind b sit long bench
-kind 6 block wrapping table
-kind u sit stool
-kind r sit round rug
-kind s block shelf
-kind q block crate
-kind j block paint pot
-kind 4 block drying rack
-kind w block workbench
-kind 3 block work table
+kind n block snow pile
 kind 2 block postbox
-kind 5 sit mail sacks
+kind u sit stool
+kind l block long table
+kind f block fireplace
+kind 6 block wrapping table
+kind m block wardrobe
+kind q block crate
+kind w block workbench
+kind b sit long bench
+kind j block paint pot
 grid Workshop 10 10
-F.. F.. F.. F36 B.. Bb2 B.. E.. E.. E..
-F.. F.. F.. F36 B.. Bb2 B.. E.. E.. E..
-F.. F.. F35 F.. B.. Bb2 B.. E.. E.. E44
-F.. F.. F35 Fw. B.. B.. B.. E.. Ej. E44
-C.. C.. C.. Cu. D.. D.. D.. G.. G.. G..
-C.. C.. C63 C.. Ds. D.. D.. G57 G57 G..
-C.. Cu. C63 C.. D.. D.. D.. G.. G.. G..
-Cr. C.. C.. C.. Dq. Ds. D.. G.. G.. G2.
-Ak. A.. An. A.. A.. Ag1 A.. A.. A.. A..
-A.. A.. A.. Ak. A.. Ag1 A.. A.. A.. An.
-open Workshop 3 5 W door
-open Workshop 5 2 N door
-open Workshop 2 8 W door
-open Workshop 5 7 N door closed
-open Workshop 5 8 N door
-open Workshop 8 4 S door
-open Workshop 1 7 N window
-open Workshop 7 1 W window
-open Workshop 8 2 S window
-open Workshop 8 7 S window
-open Workshop 1 10 N window
-open Workshop 1 10 E window
-open Workshop 1 3 N window
-open Workshop 2 1 W window
-open Workshop 6 10 E window
-open Workshop 7 10 E window
-person P Pebble f scarf
+F.. F.. F.. F.. D.. D.. D.. D.. A.. A..
+Fw. F.. F.. F.. D.. D.. D.. D.. Ag1 Ag1
+F.. F.. F.. F.. D63 D63 D.. D.. A.. A..
+Fb5 Fb5 Fb5 F.. D.. D.. D.. Du. A.. A..
+B.. Bu. B.. B.. Cl2 Cl2 Cu. C.. Ak. A..
+B.. Bu. B.. B.. C.. C.. C.. C.. A.. A..
+B.. B2. B.. B.. C.. C.. Cf. C.. Ak. A..
+E.. E.. E.. E.. G.. Gj. G.. G.. A.. A..
+E.. E.. Eq. E.. G.. G.. G.. Gj. A.. An.
+Eq. E.. Em4 Em4 G.. Gw. G.. G.. A.. A..
+open Workshop 2 5 W door
+open Workshop 5 4 N door closed
+open Workshop 6 5 W door closed
+open Workshop 8 1 N door
+open Workshop 8 8 N door
+open Workshop 1 8 E door closed
+open Workshop 6 1 W window
+open Workshop 6 8 E window
+open Workshop 1 5 N window
+open Workshop 1 8 N window
+open Workshop 10 1 S window
+open Workshop 10 4 S window
+open Workshop 1 1 N window
+open Workshop 3 1 W window
+open Workshop 10 5 S window
+open Workshop 10 7 S window
+person J Juniper f hat,glasses,scarf
+person T Tinsel m hat
 person M Mrs_Claus f scarf
-person G Ginger m hat
-person N Noel m
-person T Tinsel m glasses
-person J Juniper f hat,scarf
-person S Santa m
-person C Comet m hat,glasses
 person F Frosty m
+person G Ginger m
+person N Noel m scarf
+person D Dasher m hat,scarf
+person P Pebble f hat
+person S Santa m
 silent ? Stocking m
-barred animals C B C D E F G off g b u 5
+barred animals D B C D E F G off g u b
 barred outdoors F B C D E F G off g
-clue P is in C|G
-clue P dir J 0 1
-clue M dir T -1 1
-clue G is border
-clue G is beside 5
-clue N only beside b
-clue T is line row 4
-clue T is areacorner
-clue J dist F 9
-clue J only beside u
-clue S is sees b
-clue C is col 8
-clue F others f 0
-clue * group f not border
-extra P is sees 5
-extra M is on b
-extra N is row 1
-extra T is not sees 5
-extra J is line col 3
-extra S is sees 3
-extra F only beside g
-solution P=1:8:9 M=1:2:6 G=1:6:10 N=1:1:5 T=1:4:1 J=1:5:3 S=1:3:4 C=1:9:8 F=1:10:7 ?=1:7:2
+clue J is sees q
+clue T is beside w
+clue M offset S 2 *
+clue M others hat 1
+clue M is front door
+clue F is line row q
+clue G is sees 6
+clue N is row 6
+clue N only beside l
+clue D offset J 1 *
+clue D only beside n
+clue P is line col m
+clue S is in F|G
+extra J is in B|C
+extra T is in D|G
+extra F is border
+extra G is not sees u
+extra G is beside 6
+extra D is not sees k
+extra P is not sees 2
+extra P is not sees w
+extra S is in F
+extra S is sees w
+solution J=1:7:1 T=1:9:6 M=1:4:4 F=1:10:9 G=1:3:7 N=1:6:5 D=1:8:10 P=1:1:3 S=1:2:2 ?=1:5:8
 ''',
   '''
 case christmas-huge-035
@@ -55638,83 +55582,83 @@ case christmas-huge-036
 setting village
 lost toy_train
 area A Snowy Lane
-area B Bakery
-area C Market
-area D Post Office
-area E Ice Rink
-area F Square
-area G Inn
-kind g sit sleigh
-kind l block lantern
-kind 7 block pine tree
-kind n block snow pile
-kind z block pastry case
-kind s block bread rack
-kind Z block floor lamp
-kind y block stall
+area B Square
+area C Ice Rink
+area D Inn
+area E Market
+area F Post Office
+area G Bakery
 kind 4 sit wagon
-kind m sit garden bench
-kind e block postbox
-kind 3 sit mail sacks
-kind 8 block snow bank
-kind j sit sledge
+kind 7 block pine tree
+kind g sit sleigh
 kind w sit long bench
-kind r sit round rug
+kind j sit sledge
+kind 8 block snow bank
+kind n block snow pile
+kind h block long table
+kind y block stall
+kind e block postbox
+kind d block school desk
+kind u block till counter
 grid Village 10 10
-E.. E.. E.. B.. B.. B.. C.. Cm. Cm. C..
-E.. E.. E.. B.. BZ. Bz2 C.. Cy. C.. C43
-E.. Ej. Ej. B.. B.. Bz2 C.. C.. C.. C43
-E.. E85 E85 B.. B.. Bs. C.. C.. C.. Cy.
-A.. A.. A.. A.. A.. A.. A.. An. A.. A..
-A.. Ag1 Ag1 A7. A.. A7. Al. A.. A.. A..
-F.. F.. F.. Fw6 G.. G.. G.. De. D.. D..
-Fj. F.. F.. Fw6 G.. G.. G.. D.. D.. D..
-F.. F.. F.. Fw6 G.. G.. G.. D.. D34 D..
-F.. F.. F.. F.. Gr. G.. Gr. D.. D34 D..
-open Village 4 4 S door
-open Village 7 5 N door
-open Village 7 9 N door closed
-open Village 1 4 W window
-open Village 1 6 E window
-open Village 3 4 W window
-open Village 7 10 E window
-open Village 8 10 E window
-open Village 9 10 E window
-open Village 7 6 N window
-open Village 8 5 W window
-open Village 10 7 S window
-person F Frosty m glasses
-person M Mrs_Claus f glasses,scarf
-person S Santa m scarf
-person C Comet m scarf
-person G Ginger m hat
-person D Dasher m
-person T Tinsel m glasses,scarf
+E.. Ey. E.. E.. D.. D.. D.. G.. Gu8 Gu8
+E.. Ey. E.. E.. D.. Dh6 Dh6 G.. G.. G..
+Ag2 A.. A.. A.. A.. A.. A.. A7. A.. A..
+Ag2 A.. A.. A41 A41 A.. A.. A.. A.. A7.
+B.. Bj. B.. B.. F.. F.. Fe. C.. C.. C..
+B.. B.. B.. B.. F.. F.. Fw7 Cn. C.. C..
+Bw3 B.. B.. B.. F.. F.. Fw7 C.. C85 C85
+Bw3 B.. B.. B.. F.. F.. Fw7 C.. C.. C..
+Bw3 B.. B.. B.. F.. F.. Fd. C.. C.. C84
+B.. Bj. B.. B.. F.. F.. F.. C.. C.. C84
+open Village 2 5 S door closed
+open Village 2 9 S door
+open Village 5 6 N door
+open Village 1 5 N window
+open Village 1 5 W window
+open Village 5 7 N window
+open Village 6 7 E window
+open Village 9 5 W window
+open Village 1 10 N window
+open Village 2 10 E window
+person C Comet m glasses
+person V Vixen f scarf
+person B Blitzen m glasses
+person T Tinsel m glasses
+person N Noel m hat,glasses,scarf
+person F Frosty m scarf
+person M Mrs_Claus f hat,glasses
+person G Ginger m
 person J Juniper f
-person V Vixen f glasses
 silent ? Toy_train m
-barred animals CDV B D G off g 4 m 3 j w
-barred outdoors F B D G off g 4
-clue F dist V 9
-clue F is line row r
-clue M is line col 7
-clue M is row 8
-clue S is in B|D
-clue S is sees 7
-clue C others f 1
-clue G is areacorner
-clue D is beside 8
-clue T only beside z
-clue J is corner
-clue V is line row l
-extra S is line row y
-extra C is sees n
-extra C is not sees l
-extra G is sees r
-extra G is col 7
-extra J is line col 4
-extra V is line col m
-solution F=1:10:3 M=1:8:6 S=1:2:4 C=1:5:9 G=1:7:7 D=1:4:1 T=1:3:5 J=1:1:10 V=1:6:8 ?=1:9:2
+barred animals CVB D F G off 4 g w j
+barred outdoors F D F G off 4 g
+clue C notwith T
+clue V dist F 6
+clue V is line row 4
+clue B dir C 1 -1
+clue B is sees w
+clue T is row 8
+clue T is beside w
+clue N dir T 1 1
+clue F is on w
+clue M is not beside n
+clue G others glasses 2
+clue J is in A|C
+clue J is col 9
+clue J is not beside 8
+clue * group f not border
+extra C is not sees w
+extra C is not sees 4
+extra V is not sees 7
+extra B is line row 8
+extra N is not sees n
+extra N is line row j
+extra M is not sees u
+extra M is not sees y
+extra G is in E|F
+extra G is in A|F
+solution C=1:1:4 V=1:4:2 B=1:7:3 T=1:8:6 N=1:10:7 F=1:9:1 M=1:2:8 G=1:6:5 J=1:5:9 ?=1:3:10
 ''',
   '''
 case christmas-huge-037
@@ -56480,84 +56424,89 @@ case christmas-huge-046
 setting workshop
 lost toy_drum
 area A Loading Bay
-area B Wrapping Room
+area B Store Room
 area C Toy Bench
-area D Paint Room
-area E Mail Room
-area F Break Room
-area G Store Room
+area D Wrapping Room
+area E Paint Room
+area F Mail Room
+area G Break Room
 kind q block crate
 kind y block ladder
+kind n block snow pile
 kind k block sack
-kind 6 block wrapping table
-kind u sit stool
-kind w block workbench
-kind 3 block work table
-kind j block paint pot
-kind 2 block postbox
-kind 5 sit mail sacks
-kind i sit corner sofa
-kind r sit round rug
-kind h block bookcase
 kind s block shelf
+kind w block workbench
+kind u sit stool
+kind 6 block wrapping table
+kind t block small table
+kind j block paint pot
+kind b sit long bench
+kind 2 block postbox
+kind 1 block service desk
+kind e sit two-seat sofa
+kind r sit round rug
 grid Workshop 10 10
-A.. A.. A.. Ay1 Ay1 Ay1 A.. A.. A.. A..
-A.. Aq. Ak. A.. A.. A.. A.. Aq. A.. Ak.
-C.. Cw. C.. C.. Dw. D.. D.. F.. Fi6 Fr.
-C.. C.. C.. C33 D.. D.. D.. F.. Fi6 Fi6
-C.. C34 C.. C33 D.. D.. D.. F.. F.. F..
-C.. C34 C.. C.. D.. Dj. Dj. F.. F.. F..
-B.. B.. B.. B.. E.. E55 E55 G.. G.. G..
-B.. B.. Bu. B.. E2. E.. E.. G.. G.. G..
-Bu. B.. B.. B62 E.. E.. E.. G.. Gh7 Gh7
-B.. B.. B.. B62 E.. E.. E.. G.. Gs. G..
-open Workshop 6 5 W door
+A.. A.. A.. A.. A.. An. A.. A.. A.. Aq.
+A.. A.. A.. Ay1 Ay1 Ay1 A.. A.. Aq. A..
+C.. C.. Cu. C.. B.. B.. Bk. F.. F.. F..
+C.. C.. C.. C.. B.. B.. B.. F.. F.. F2.
+C.. C.. C.. C.. B.. B.. B.. F.. F.. F14
+C.. Cw. C.. Cu. B.. Bs. Bk. F.. F.. F14
+D.. Dt. Du. D.. Eb3 Eb3 Eb3 Ge5 G.. G..
+D62 D62 Dt. Du. E.. E.. E.. Ge5 G.. G..
+D.. D.. D.. D.. E.. E.. E.. Gr. G.. G..
+D.. D.. D.. D.. E.. E.. Ej. G.. G.. G..
+open Workshop 3 5 W door
 open Workshop 7 1 N door
-open Workshop 4 8 W door closed
-open Workshop 7 5 N door closed
-open Workshop 7 10 N door
+open Workshop 5 8 W door closed
+open Workshop 9 5 W door
+open Workshop 7 9 N door
 open Workshop 3 1 N door
+open Workshop 3 7 N window
+open Workshop 3 1 W window
+open Workshop 6 1 W window
 open Workshop 9 1 W window
-open Workshop 10 3 S window
-open Workshop 3 3 N window
-open Workshop 5 1 W window
-open Workshop 3 6 N window
+open Workshop 10 4 S window
 open Workshop 10 6 S window
-open Workshop 3 8 N window
+open Workshop 3 10 N window
 open Workshop 3 10 E window
-open Workshop 7 10 E window
-open Workshop 10 10 E window
-person D Dasher m
-person G Ginger m scarf
-person P Pebble f scarf
-person N Noel m hat,glasses,scarf
-person M Mrs_Claus f hat
-person T Tinsel m
-person B Blitzen m scarf
-person J Juniper f glasses
-person S Santa m hat,glasses
+open Workshop 10 8 S window
+open Workshop 10 10 S window
+person N Noel m scarf
+person M Mrs_Claus f hat,glasses
+person J Juniper f glasses,scarf
+person P Pebble f hat,scarf
+person B Blitzen m
+person C Comet m hat,scarf
+person S Santa m glasses
+person G Ginger m hat,scarf
+person T Tinsel m hat,glasses
 silent ? Toy_drum m
-barred animals DB B C D E F G off u 5 i
-clue D is line col w
-clue G dist B 11
-clue G only on u
-clue P is line row u
-clue P others m 1
-clue N is front door
-clue M is not areacorner
-clue M is in D|E
-clue T is beside j
-clue B notwith N
-clue J is line col k
-clue J is beside s
-clue S only beside w
-extra P is not sees 2
-extra N is in F
-extra M is not sees w
-extra T is not sees 3
-extra B is sees q
-extra S is in C|G
-solution D=1:1:2 G=1:9:1 P=1:8:4 N=1:4:8 M=1:7:6 T=1:5:7 B=1:2:5 J=1:10:10 S=1:3:3 ?=1:6:9
+barred animals BC B C D E F G off u b e
+clue N is border
+clue M is front window
+clue J is col 10
+clue P offset N -3 2
+clue B is not sees q
+clue C is not sees y
+clue C is beside q
+clue S only beside 6
+clue G is in C|G
+clue G is not beside u
+clue T is in E|G
+extra N is sees j
+extra M is not sees 2
+extra M is not sees b
+extra J is not sees r
+extra J is in F|G
+extra P is line col j
+extra B is beside y
+extra B is line col u
+extra S is line row r
+extra G is not border
+extra T is line col y
+extra T is not sees j
+solution N=1:10:5 M=1:6:1 J=1:3:10 P=1:7:7 B=1:2:3 C=1:1:9 S=1:9:2 G=1:4:4 T=1:8:6 ?=1:5:8
 ''',
   '''
 case christmas-huge-047
@@ -56650,87 +56599,83 @@ case christmas-huge-048
 setting village
 lost star
 area A Snowy Lane
-area B Post Office
-area C Ice Rink
-area D Inn
-area E Bakery
-area F Market
+area B Inn
+area C Post Office
+area D Market
+area E Ice Rink
+area F Bakery
 area G Square
-kind n block snow pile
-kind 0 block log pile
 kind g sit sleigh
-kind e block postbox
-kind w sit long bench
-kind 9 block ice sculpture
+kind j sit sledge
+kind l block lantern
 kind b sit corner sofa
 kind a sit armchair
-kind t block small table
-kind z block pastry case
+kind e block postbox
+kind 3 sit mail sacks
 kind y block stall
-kind 4 sit wagon
-kind j sit sledge
+kind w sit long bench
+kind q block crate
+kind 9 block ice sculpture
+kind o block bread oven
+kind i block hedge
 grid Village 10 10
-Cn. C.. C.. E.. Ez6 Ez6 G.. Gj. G.. G..
-C94 C94 C.. E.. E.. E.. G.. G.. G.. G..
-C.. C.. C.. E.. E.. E.. G.. Gw8 Gw8 Gw8
-A.. A.. A.. A.. A.. A.. A.. A.. An. A..
-Ag2 Ag2 A.. A01 A01 A01 A.. A.. A.. An.
-F.. F.. F.. F.. D.. D.. D.. B.. B.. Bw3
-F.. F.. F.. F.. D.. D.. Db5 B.. B.. Bw3
-F.. F.. F.. Fy. Da. Db5 Db5 Be. B.. Bw3
-F.. Fy. F.. F47 D.. D.. D.. B.. B.. B..
-F.. F.. F.. F47 D.. D.. Dt. B.. B.. B..
-open Village 3 4 S door
-open Village 6 7 N door closed
-open Village 6 8 N door
-open Village 6 10 E window
-open Village 7 10 E window
-open Village 10 10 E window
-open Village 6 6 N window
-open Village 7 5 W window
-open Village 10 5 S window
-open Village 1 4 W window
+E.. E.. E.. B.. B.. B.. D.. D.. D.. Dw4
+E.. E.. Ej. B.. Ba. B.. D.. D.. D.. Dw4
+E.. E.. E.. Bb2 Bb2 B.. D.. D.. D.. Dw4
+E.. Ej. E.. B.. Bb2 B.. Dy. Dq. D.. D..
+E.. E95 E95 B.. B.. B.. D.. D.. D.. Dy.
+A.. A.. Aj. A.. A.. Al. A.. A.. A.. Ag1
+A.. A.. A.. A.. A.. Aj. A.. A.. A.. Ag1
+G.. G.. Gj. G.. Fo. F.. F.. C.. C.. C..
+G.. Gi6 Gi6 G.. F.. F.. F.. Ce. C.. C33
+G.. G.. Gi6 G.. Fo. F.. F.. C.. C.. C33
+open Village 5 4 S door
+open Village 8 7 N door
+open Village 8 9 N door
+open Village 1 5 N window
+open Village 1 6 N window
 open Village 2 6 E window
-open Village 3 6 S window
-person S Santa m
-person P Pebble f
-person T Tinsel m hat
-person B Blitzen m hat,scarf
-person F Frosty m hat
+open Village 8 8 N window
+open Village 8 10 N window
+open Village 10 10 S window
+open Village 8 5 N window
+open Village 8 6 N window
+open Village 9 5 W window
 person G Ginger m
-person C Comet m
-person V Vixen f glasses,scarf
-person J Juniper f glasses,scarf
+person B Blitzen m hat,glasses
+person T Tinsel m glasses,scarf
+person S Santa m hat,glasses
+person V Vixen f hat,glasses
+person C Comet m scarf
+person M Mrs_Claus f
+person P Pebble f
+person D Dasher m glasses
 silent ? Star m
-barred animals BCV B D E off g w b a 4 j
-barred outdoors F B D E off g 4
-clue S is in A|E
-clue S is not sees 0
-clue P is line row w
-clue P is in E
-clue T offset F -1 -1
-clue T with V
-clue B others hat 1
-clue F is col 3
+barred animals BVCD B C F off g j b a 3 w
+clue G is in B
 clue G is front window
-clue C is col 9
-clue V is not sees b
-clue J dist F 4
-clue J is beside y
-clue * count 0 on w
+clue B offset S 2 *
+clue B only beside q
+clue T offset M -2 *
+clue T is line col o
+clue S with C
+clue V is not front door
+clue C others hat 1
+clue M is sees b
+clue P is line row 3
+clue D is line row e
+clue * count 1 on j
+extra G is line col l
+extra B is not sees w
+extra T is line row y
+extra S is not sees j
 extra S is in B|E
-extra P is sees z
-extra T is in A|C
-extra B is line row y
-extra B is not sees 4
-extra F is in F
-extra F is not border
-extra G is line row 4
-extra C is in B|G
 extra V is not sees 9
-extra V is not sees j
-extra J is line col y
-solution S=1:2:5 P=1:3:6 T=1:5:2 B=1:8:1 F=1:6:3 G=1:10:10 C=1:1:9 V=1:4:7 J=1:9:4 ?=1:7:8
+extra C is in E|F
+extra M is in A
+extra P is in C|F
+extra P is areacorner
+solution G=1:1:6 B=1:4:9 T=1:5:5 S=1:2:3 V=1:6:7 C=1:3:2 M=1:7:4 P=1:10:8 D=1:9:1 ?=1:8:10
 ''',
   '''
 case christmas-huge-049
@@ -57504,79 +57449,86 @@ case christmas-huge-058
 setting workshop
 lost bell
 area A Loading Bay
-area B Store Room
-area C Toy Bench
-area D Paint Room
-area E Wrapping Room
-area F Mail Room
-area G Break Room
-kind 0 sit wagon
+area B Mail Room
+area C Paint Room
+area D Toy Bench
+area E Break Room
+area F Wrapping Room
+area G Store Room
+kind q block crate
+kind y block ladder
 kind k block sack
-kind n block snow pile
-kind h block bookcase
-kind 7 block candle
-kind w block workbench
-kind 3 block work table
-kind j block paint pot
-kind 6 block wrapping table
-kind r sit round rug
 kind 2 block postbox
 kind 5 sit mail sacks
+kind j block paint pot
+kind 3 block work table
+kind w block workbench
+kind b sit long bench
 kind z block pool table
-kind u sit stool
+kind f block fireplace
+kind 6 block wrapping table
 grid Workshop 10 10
-C.. C.. C.. C.. B.. B7. B.. F.. F57 F57
-C33 C33 C.. C.. B.. B.. B.. F.. F.. F..
-Cw. C.. C34 C34 B.. B.. B.. F2. F.. F..
-C.. C.. C.. C.. Bh2 Bh2 B.. F.. F.. F..
-E.. E.. E66 E.. D.. D.. Dj. G.. G.. G..
-E.. Er. E66 E.. D.. D.. D35 G.. Gz8 Gu.
-E.. Ek. E.. E.. D.. D.. D35 G.. Gz8 G..
-E.. E.. E.. E.. D.. D.. D.. G.. G.. G..
-A.. A.. A.. A.. A.. A.. A.. An. A.. Ak.
-A.. A.. Ak. A.. A.. A.. A.. An. A01 A01
-open Workshop 2 5 W door closed
-open Workshop 5 2 N door closed
-open Workshop 4 8 W door
-open Workshop 8 5 W door
-open Workshop 5 8 N door
-open Workshop 8 3 S door closed
-open Workshop 1 5 N window
-open Workshop 1 3 N window
+A.. A.. A.. A.. Aq. A.. Ak. A.. A.. A..
+A.. Ay1 Ay1 Ay1 A.. A.. A.. A.. A.. Aq.
+D.. D.. D.. D.. B.. B.. B2. E.. Ez5 E..
+Db4 Db4 Db4 D.. B.. B.. B.. E.. Ez5 Ef.
+D.. D.. D.. D.. B.. B.. B.. E.. E.. E..
+Dw. D.. D.. D.. B.. B52 B52 E.. E.. E..
+F.. F.. F.. F.. C.. C33 C.. Gy8 Gy8 Gy8
+F.. F.. F.. F.. C.. C33 C.. G.. G.. G..
+F.. F67 F.. F66 C.. C.. C.. G.. G.. G..
+F.. F67 F.. F66 C.. Cj. C.. G.. G.. G..
+open Workshop 3 5 W door closed
+open Workshop 7 3 N door
+open Workshop 5 8 W door
+open Workshop 7 5 N door closed
+open Workshop 10 8 W door closed
+open Workshop 3 6 N door closed
+open Workshop 3 5 N window
+open Workshop 10 5 S window
+open Workshop 3 3 N window
 open Workshop 4 1 W window
-open Workshop 8 7 S window
-open Workshop 5 1 W window
-open Workshop 8 4 S window
-open Workshop 1 10 N window
-open Workshop 1 10 E window
-open Workshop 7 10 E window
-open Workshop 8 9 S window
-person T Tinsel m
-person G Ginger m
-person B Blitzen m hat
-person P Pebble f glasses
-person J Juniper f hat,glasses
+open Workshop 3 9 N window
+open Workshop 5 10 E window
+open Workshop 8 1 W window
+open Workshop 9 1 W window
+open Workshop 9 10 E window
+open Workshop 10 8 S window
+person N Noel m glasses
+person J Juniper f
+person P Pebble f
+person S Santa m scarf
+person T Tinsel m hat
+person V Vixen f hat
+person B Blitzen m scarf
+person G Ginger m scarf
 person M Mrs_Claus f
-person D Dasher m hat,glasses
-person S Santa m
-person N Noel m glasses,scarf
 silent ? Bell m
-barred animals BD B C D E F G off 0 5 u
-clue T is row 7
-clue G only beside 7
-clue G is line col h
-clue B dir G 1 0
-clue P is sees r
-clue J is beside 3 x2
-clue M is in B|G
-clue D dist T 11
-clue S with G
-clue N only beside j
-extra T is in G
-extra M is not border
-extra S is in B|D
-extra S is not sees h
-solution T=1:7:10 G=1:1:5 B=1:9:9 P=1:6:1 J=1:2:3 M=1:8:8 D=1:10:2 S=1:3:7 N=1:5:6 ?=1:4:4
+barred animals VB B C D E F G off 5 b
+clue N offset S 2 -2
+clue J is not front door
+clue J is col 8
+clue P is line row y
+clue S is not on 5
+clue T is sees b
+clue T is line row 3
+clue V dir J -1 0
+clue B is line col k
+clue G only beside b
+clue M is in B|E
+clue M is not sees z
+clue * more D F
+clue * group scarf not border
+extra N is in D|F
+extra N is line col y
+extra J is not sees k
+extra P is in B|C
+extra S is not sees f
+extra S is line row z
+extra V is line row k
+extra G is line row 2
+extra M is in A|E
+solution N=1:6:4 J=1:9:8 P=1:7:5 S=1:4:6 T=1:8:3 V=1:1:1 B=1:2:7 G=1:3:2 M=1:5:10 ?=1:10:9
 ''',
   '''
 case christmas-huge-059
@@ -57666,82 +57618,87 @@ setting village
 lost candy_cane
 area A Snowy Lane
 area B Square
-area C Bakery
-area D Ice Rink
-area E Market
-area F Post Office
-area G Inn
-kind 0 block log pile
+area C Post Office
+area D Market
+area E Inn
+area F Bakery
+area G Ice Rink
 kind n block snow pile
-kind i block hedge
-kind x block fir tree
-kind o block bread oven
-kind z block pastry case
-kind c sit stool
-kind 9 block ice sculpture
+kind p block fence
+kind g sit sleigh
+kind l block lantern
 kind j sit sledge
-kind y block stall
-kind w sit long bench
 kind e block postbox
 kind 3 sit mail sacks
-kind f block fireplace
+kind 5 block service desk
+kind y block stall
+kind h block long table
+kind a sit armchair
 kind k block bar counter
+kind u block till counter
+kind t block small table
+kind c sit stool
+kind 8 block snow bank
 grid Village 10 10
-Bx. B.. B.. B.. F.. F.. F.. Cz3 C.. C..
-B.. Bi2 B.. B.. F36 F.. F.. Cz3 C.. C..
-B.. Bi2 Bi2 B.. F36 F.. F.. C.. C.. Cc.
-B.. B.. B.. B.. F.. Fe. F.. Co. C.. C..
-A.. A.. A.. A.. A.. A.. A.. An. A.. A..
-A.. A.. A.. A.. A01 A01 A01 A.. A.. A..
-D.. D.. D.. G.. Gk7 Gk7 Ew5 Ew5 Ew5 E..
-D.. D.. D.. G.. G.. G.. E.. Ey. E.. E..
-Dj. Dj. D.. G.. Gf. G.. E.. E.. E.. E..
-D94 D94 D.. G.. G.. G.. E.. E.. E.. E..
-open Village 4 7 S door
-open Village 4 10 S door
-open Village 7 4 N door
-open Village 1 8 N window
-open Village 1 10 N window
-open Village 4 8 S window
-open Village 1 5 N window
+Dy. D.. D.. D.. Ek6 Ek6 E.. G88 G88 G..
+D.. D.. D.. Dy. E.. Ea. E.. G.. G.. G..
+D.. Dh5 Dh5 D.. E.. E.. E.. G.. G.. G..
+Ap1 Ap1 Ap1 A.. A.. A.. A.. A.. A.. A..
+A.. A.. A.. A.. A.. A.. A.. A.. An. An.
+Bj. B.. B.. Bj. C.. C.. C.. F.. F.. F..
+B.. B.. Bl. B.. Ce. C54 C.. F.. Fu7 Fu7
+Bg2 Bg2 B.. B.. C.. C54 C.. F.. F.. Ft.
+B.. B.. B.. B.. C.. C.. C.. F.. F.. Fc.
+B.. B.. B.. B.. C.. C33 C33 F.. Fc. Ft.
+open Village 3 7 S door
+open Village 6 5 N door
+open Village 6 8 N door
+open Village 6 6 N window
+open Village 6 7 N window
+open Village 8 5 W window
+open Village 1 7 N window
 open Village 2 5 W window
-open Village 4 6 S window
-open Village 7 6 N window
-open Village 9 6 E window
-open Village 10 6 E window
-person P Pebble f hat
-person V Vixen f glasses
+open Village 3 6 S window
+open Village 6 10 N window
+open Village 9 10 E window
+open Village 10 8 S window
+person G Ginger m hat,glasses,scarf
+person T Tinsel m hat
+person V Vixen f hat
+person J Juniper f scarf
+person P Pebble f glasses,scarf
+person F Frosty m hat
+person C Comet m hat,glasses
 person B Blitzen m
-person F Frosty m glasses
-person D Dasher m hat,glasses
-person T Tinsel m hat,glasses
-person S Santa m scarf
-person N Noel m
-person M Mrs_Claus f
+person N Noel m hat
 silent ? Candy_cane m
-barred animals VBD C F G off c j w 3
-barred outdoors F C F G
-clue P is line row k
-clue V is in C|E
-clue V is areacorner
-clue B dir F -1 1
-clue B is col 6
-clue F others f 1
-clue F is border
-clue D is line row f
-clue D is line col w
-clue T only beside o
-clue S only beside e
-clue N others hat 1
-clue N is not beside c
-clue M is col 2
-extra P is line col i
-extra F is not sees n
-extra D is sees w
-extra S is line col k
-extra N is line row i
-extra M is in B|G
-solution P=1:7:3 V=1:10:10 B=1:5:6 F=1:8:1 D=1:9:7 T=1:3:8 S=1:4:5 N=1:2:9 M=1:1:2 ?=1:6:4
+barred animals VCB C E F off g j 3 a c
+barred outdoors F C E F off g
+clue G is sees 3
+clue T is not sees u
+clue V is sees e
+clue J others scarf 1
+clue J is row 2
+clue P is in A|B
+clue F is col 1
+clue C is line row n
+clue B only beside j
+clue N is line col l
+clue N is not sees l
+clue * count 0 on j
+extra G is not sees a
+extra G is in E
+extra T is in D|F
+extra T is in A|F
+extra J is not sees h
+extra P is line row t
+extra F is in B|G
+extra F is line col j
+extra C is not sees p
+extra C is not sees 3
+extra B is row 7
+extra N is sees h
+solution G=1:3:7 T=1:9:10 V=1:4:5 J=1:2:6 P=1:8:2 F=1:10:1 C=1:5:8 B=1:7:4 N=1:1:3 ?=1:6:9
 ''',
   '''
 case christmas-huge-061
@@ -58504,92 +58461,96 @@ case christmas-huge-070
 setting workshop
 lost snow_globe
 area A Toy Bench
-area B Store Room
-area C Break Room
+area B Mail Room
+area C Wrapping Room
 area D Paint Room
-area E Loading Bay
-area F Mail Room
-area G Wrapping Room
+area E Break Room
+area F Loading Bay
+area G Store Room
 kind w block workbench
-kind b sit long bench
-kind k block sack
-kind u sit stool
-kind q block crate
-kind z block pool table
-kind j block paint pot
-kind g sit sleigh
-kind y block ladder
 kind 2 block postbox
-kind 5 sit mail sacks
+kind 1 block service desk
+kind d block school desk
+kind u sit stool
 kind 6 block wrapping table
-kind t block small table
+kind j block paint pot
+kind b sit long bench
+kind f block fireplace
+kind g sit sleigh
+kind n block snow pile
+kind q block crate
+kind 0 sit wagon
+kind k block sack
 grid Workshop 11 11
-Cz3 Cz3 C.. C.. F.. F.. F56 F56 D.. D.. Dj.
-A.. A.. A.. Ak. F.. F.. F.. F.. D.. D.. Dj.
-A.. A.. A.. Au. A.. A.. F2. F.. D.. D.. D..
-A.. A.. A.. A.. A.. F.. F.. F.. G.. Gu. Gt.
-B.. A.. A.. A.. A.. A.. F.. F.. Gt. G.. G..
-B.. A.. A.. A.. A.. Ak. Aw. G.. Gu. G.. G..
-Bq. Ab1 A.. A.. Ek. A.. A.. G.. G.. G.. G..
-A.. Ab1 E.. E.. E.. E.. A.. A.. A.. G67 G67
-A.. Ab1 A.. E.. E.. E.. E.. A.. Ab2 Ab2 Ab2
-E.. Eg4 E.. Ey5 Ey5 Ey5 E.. A.. A.. A.. A..
-E.. Eg4 E.. E.. E.. E.. A.. A.. Au. A.. A..
-open Workshop 1 5 W door closed
-open Workshop 2 3 N door closed
-open Workshop 3 9 W door closed
-open Workshop 6 8 N door
-open Workshop 5 1 E door
-open Workshop 8 7 S door closed
-open Workshop 7 6 S window
-open Workshop 8 1 W window
-open Workshop 9 3 S window
-open Workshop 7 1 W window
-open Workshop 1 1 W window
-open Workshop 1 3 N window
-open Workshop 1 11 N window
-open Workshop 3 11 E window
-open Workshop 1 5 N window
-open Workshop 5 11 E window
+E.. E.. E.. E.. F.. F.. F.. F.. F.. F.. Fg6
+E.. E.. Eb5 F.. F.. F.. F.. F.. F.. F.. Fg6
+E.. E.. Eb5 E.. F.. F.. F.. F.. F.. F07 F07
+E.. E.. Eb5 A.. A.. F.. Fn. Fq. F.. F.. F..
+E.. Ef. E.. A.. A.. F.. B.. B.. B.. Fn. Fq.
+C.. C.. C.. Aw. A.. B.. B.. B.. B.. F.. B..
+C63 C63 Cu. C.. B.. B.. B.. B.. B.. B.. B..
+C.. C.. B11 B.. B.. B.. B.. D.. D.. D.. D..
+C.. C.. B11 B2. B.. B.. B.. D.. D.. D.. Dj.
+C.. B.. Bu. Bd. B12 B12 Db4 Db4 Db4 D.. D..
+C.. B.. B.. Bu. Bd. B.. D.. D.. D.. G.. Gk.
+open Workshop 5 4 W door closed
+open Workshop 6 3 N door
+open Workshop 7 5 N door
+open Workshop 8 8 W door
+open Workshop 11 10 W door closed
+open Workshop 5 7 W door
+open Workshop 4 5 E window
+open Workshop 6 9 E window
+open Workshop 7 10 N window
 open Workshop 7 11 E window
-person N Noel m
-person C Comet m
-person V Vixen f
-person S Santa m
-person M Mrs_Claus f scarf
-person J Juniper f hat,glasses,scarf
-person B Blitzen m scarf
-person G Ginger m hat,glasses,scarf
-person P Pebble f scarf
-person T Tinsel m hat,glasses,scarf
+open Workshop 6 1 W window
+open Workshop 7 1 W window
+open Workshop 10 11 E window
+open Workshop 11 9 S window
+open Workshop 1 1 W window
+open Workshop 2 1 W window
+open Workshop 3 4 N window
+open Workshop 11 11 S window
+person V Vixen f hat
+person F Frosty m hat,glasses
+person M Mrs_Claus f glasses
+person P Pebble f
+person J Juniper f glasses
+person N Noel m hat
+person G Ginger m
+person T Tinsel m hat
+person S Santa m hat
+person C Comet m glasses,scarf
 silent ? Snow_globe m
-barred animals CVB A B C D F G off b u g 5
-clue N is front door
-clue C is line row u
-clue C is not areacorner
-clue V is not beside y
-clue S is col 2
-clue S is not front door
-clue M is row 6
-clue J dist B 7
-clue J is line col 6
-clue B notwith P
-clue G dist M 9
-clue P others hat 2
-clue P is areacorner
-clue P is row 2
-clue T is on 5
-clue T alone
-extra N is not sees b
-extra N is not sees u
-extra V is line row 6
-extra S is in A|C
-extra M is in A|G
+barred animals VC A B C D E G off u b g 0
+barred outdoors F A B C D E G off g 0
+clue V only beside n
+clue F is not sees q
+clue F is line col 0
+clue M is line row d
+clue P is sees 1
+clue P with J
+clue J is line col q
+clue N is col 1
+clue G is beside d
+clue T is sees u
+clue T only beside f
+clue S is front door
+clue C is row 2
+clue * more F B
+clue * count 0 on b
+extra V is not sees 0
+extra M is not sees 6
 extra M is not sees k
-extra J is in A
-extra G is not border
-extra G is in A|D
-solution N=1:3:9 C=1:11:5 V=1:8:6 S=1:4:2 M=1:6:11 J=1:10:10 B=1:9:4 G=1:5:3 P=1:2:1 T=1:1:7 ?=1:7:8
+extra P is not sees n
+extra J is sees j
+extra N is front window
+extra N is not sees b
+extra G is on u
+extra S is in B|E
+extra S is in B|D
+extra C is line col b
+solution V=1:4:6 F=1:1:10 M=1:10:11 P=1:8:9 J=1:9:8 N=1:6:1 G=1:11:4 T=1:5:3 S=1:7:5 C=1:2:7 ?=1:3:2
 ''',
   '''
 case christmas-huge-071
@@ -58689,89 +58650,88 @@ setting village
 lost toy_train
 area A Snowy Lane
 area B Ice Rink
-area C Market
-area D Inn
-area E Bakery
+area C Bakery
+area D Square
+area E Market
 area F Post Office
-area G Square
-kind 0 block log pile
-kind l block lantern
-kind n block snow pile
+area G Inn
+kind p block fence
+kind j sit sledge
 kind 8 block snow bank
+kind 9 block ice sculpture
+kind u block till counter
+kind c sit stool
+kind i block hedge
+kind x block fir tree
+kind l block lantern
 kind y block stall
 kind h block long table
-kind m sit garden bench
-kind t block small table
-kind z block pastry case
-kind c sit stool
 kind e block postbox
 kind 5 block service desk
-kind w sit long bench
+kind b sit corner sofa
+kind a sit armchair
 grid Village 11 11
-G.. G.. Gl. G.. G.. F.. Fe. F56 D.. D.. D..
-G.. G.. G.. G.. G.. F.. F.. F56 Dt. D.. D..
-Gw7 Gw7 Gw7 G.. G.. F.. F.. F.. D.. D.. Dt.
-A.. A.. A.. A.. A.. A.. A.. A.. A.. Al. A..
-A.. A01 A01 A01 A.. An. A.. A.. A.. A.. A..
-B.. B.. B.. E.. E.. E.. Cm. C.. C.. C.. C..
-B.. B.. B.. E.. E.. E.. Ch4 C.. C.. C.. C..
-B.. B83 B.. Ez5 Ez5 E.. Ch4 Cy. C.. C.. C..
-B.. B83 B.. Et. E.. E.. C.. C.. C.. C.. C..
-B.. B.. B82 Ec. E.. Ec. C.. C.. C.. Cl. C..
-B.. B.. B82 E.. E.. Et. C.. Cl. C.. Cm. C..
+Eh7 Eh7 E.. E.. E.. C.. Cu4 Cu4 G.. G.. Gba
+Ey. E.. E.. E.. E.. Cc. C.. C.. G.. Gba Gba
+E.. E.. E.. E.. E.. C.. C.. C.. G.. G.. Ga.
+A.. A.. A.. A.. A.. A.. Ap1 Ap1 Ap1 A.. A..
+A.. Aj. A.. A.. A.. A.. A.. Aj. A.. A.. A..
+D.. D.. D.. D.. Dx. F.. F.. F.. B.. B.. B..
+D.. Dl. D.. Di6 Di6 F.. F.. F.. B.. B.. B..
+D.. D.. D.. D.. D.. F.. F.. F.. B.. B82 B..
+Dj. D.. D.. Di5 Di5 F59 Fe. F58 B.. B82 B..
+Dj. D.. D.. D.. Di5 F59 F.. F58 B.. B.. B93
+D.. D.. Dl. D.. D.. F.. F.. F.. B.. B.. B93
 open Village 3 6 S door
-open Village 3 9 S door closed
-open Village 6 5 N door closed
-open Village 1 10 N window
-open Village 1 11 E window
-open Village 3 11 S window
-open Village 6 4 N window
-open Village 7 6 E window
-open Village 8 6 E window
+open Village 3 10 S door
+open Village 6 6 N door
 open Village 1 7 N window
-open Village 3 6 W window
-open Village 3 7 S window
-person P Pebble f hat
-person B Blitzen m
-person S Santa m glasses,scarf
-person M Mrs_Claus f hat,glasses
-person G Ginger m glasses,scarf
-person T Tinsel m hat,glasses
-person V Vixen f
-person N Noel m
-person J Juniper f hat
-person C Comet m hat
+open Village 2 6 W window
+open Village 3 8 S window
+open Village 6 8 N window
+open Village 7 8 E window
+open Village 8 8 E window
+open Village 1 10 N window
+open Village 2 11 E window
+open Village 3 11 S window
+person V Vixen f hat,glasses
+person C Comet m scarf
+person F Frosty m
+person B Blitzen m glasses,scarf
+person G Ginger m scarf
+person D Dasher m
+person M Mrs_Claus f scarf
+person P Pebble f
+person T Tinsel m
+person S Santa m
 silent ? Toy_train m
-barred animals BVC D E F off m c w
-clue P is not sees c
-clue B is not sees w
-clue S is not sees t
-clue S alonewith P
-clue S is line col t
-clue M others hat 1
-clue M only on m
-clue G is not beside z
-clue G is in E|G
-clue T with J
-clue T is front window
-clue V dir T -1 0
-clue V is col 1
-clue N is border
-clue J is line col 0
-clue J dist B 11
-clue C offset J -1 *
-extra P is in A|E
-extra B is not sees 0
-extra B is in A|G
-extra G is not sees h
-extra T is sees h
-extra V is line row h
-extra N is in D
-extra N is beside t
-extra J is not sees z
-extra C is in A|C
-extra C is line row l
-solution P=1:5:10 B=1:1:5 S=1:4:9 M=1:6:7 G=1:3:2 T=1:8:6 V=1:7:1 N=1:2:11 J=1:11:4 C=1:10:8 ?=1:9:3
+barred animals VCBD C F G off j c b a
+barred outdoors F C F G
+clue V only beside 8
+clue C offset T 1 *
+clue C is not front window
+clue F is line row x
+clue B only beside p
+clue G is in C|D
+clue G is line col p
+clue D is line col b
+clue M is beside e
+clue M only beside 5
+clue P with F
+clue P dist M 8
+clue T is col 9
+clue S dir C 0 -1
+extra V is line col a
+extra C is not sees p
+extra F is in D|F
+extra B is not sees j
+extra G is line row a
+extra D is sees 8
+extra P only beside j
+extra T is in F|G
+extra S is in A|D
+extra S is line row i
+solution V=1:9:11 C=1:2:4 F=1:6:2 B=1:4:6 G=1:3:8 D=1:11:10 M=1:10:7 P=1:8:1 T=1:1:9 S=1:7:3 ?=1:5:5
 ''',
   '''
 case christmas-huge-073
@@ -59582,102 +59542,91 @@ solution S=1:2:8 G=1:6:2 N=1:7:6 B=1:4:10 C=1:11:3 V=1:10:5 D=1:1:11 P=1:3:1 M=1
 case christmas-huge-082
 setting workshop
 lost toy_drum
-area A Toy Bench
-area B Wrapping Room
-area C Store Room
-area D Mail Room
-area E Paint Room
-area F Loading Bay
-area G Break Room
-kind w block workbench
-kind 6 block wrapping table
-kind k block sack
-kind q block crate
-kind 7 block candle
+area A Mail Room
+area B Store Room
+area C Paint Room
+area D Break Room
+area E Wrapping Room
+area F Toy Bench
+area G Loading Bay
 kind 2 block postbox
 kind 5 sit mail sacks
+kind q block crate
 kind j block paint pot
-kind 4 block drying rack
+kind 3 block work table
 kind u sit stool
-kind 0 sit wagon
+kind 7 block candle
 kind z block pool table
-kind a sit armchair
-kind x block fir tree
-kind e sit two-seat sofa
-kind r sit round rug
+kind 6 block wrapping table
+kind w block workbench
+kind 0 sit wagon
+kind g sit sleigh
 grid Workshop 11 11
-E.. B.. B.. B.. B.. B.. B.. B.. C.. C.. C7.
-Eu. E.. E.. B.. B61 B61 Bk. F.. C.. C.. C..
-E.. E.. E.. B.. F.. F.. F.. F.. F.. C.. Cq.
-E.. Eu. E.. B.. Bk. F.. F.. F.. F.. Cq. C..
-Ej. E.. E.. B.. F.. F.. Fq. F04 F04 C.. Fk.
-E.. E.. E.. B.. G.. Gr. Ge6 Ge6 F.. F.. F..
-Ej. E.. G.. G.. G.. G.. G.. G.. A.. Fq. D..
-E.. E.. Gz5 Gz5 G.. G.. Ga. A.. A.. F.. D..
-E.. E.. G.. G.. G.. G.. G.. G.. Aw. D2. D..
-E.. Ew. Ga. G.. Gx. G.. G.. D.. D52 D.. D..
-E43 E43 G.. G.. G.. G.. D.. D.. D52 D.. D..
-open Workshop 2 4 W door
-open Workshop 7 3 W door closed
-open Workshop 1 9 W door closed
-open Workshop 7 9 W door
-open Workshop 11 7 W door
-open Workshop 5 10 S door closed
-open Workshop 7 9 N window
-open Workshop 1 5 N window
-open Workshop 1 6 N window
-open Workshop 2 7 S window
-open Workshop 1 9 N window
-open Workshop 1 11 E window
-open Workshop 4 10 W window
-open Workshop 7 11 N window
-open Workshop 8 11 W window
-open Workshop 9 11 E window
+C.. Cj. C.. C.. C.. C.. C.. C.. Cu. C32 C32
+C7. C.. Cu. C.. C.. C.. C.. C.. C.. C.. C..
+C.. C.. C.. C.. C.. C.. C.. C.. C.. C.. C..
+C.. C.. Cj. C.. C.. C.. C.. C.. C.. C.. C..
+D.. C.. C.. C.. C33 C33 C.. C.. C.. G.. C7.
+D.. C.. C.. A.. A.. A.. A.. C.. G.. G.. Gq.
+D.. D.. A.. A.. A51 A51 A.. G.. Gq. Gg7 Gg7
+Dz4 Dz4 A.. A2. A.. G.. G.. G.. G.. G.. G06
+B.. Bq. B.. B.. A.. G.. G.. G.. G.. G.. G06
+Fw. F.. F.. F.. E.. E.. G.. G.. G.. G.. G..
+F.. E.. E.. E65 E65 E.. E.. E.. G.. G.. G..
+open Workshop 5 1 N door
+open Workshop 6 4 W door
+open Workshop 9 3 N door
+open Workshop 10 5 N door closed
+open Workshop 10 3 N door
+open Workshop 4 10 S door
+open Workshop 7 7 E window
+open Workshop 8 5 E window
+open Workshop 9 1 W window
 open Workshop 1 1 N window
-open Workshop 2 1 W window
-open Workshop 6 1 W window
-open Workshop 6 6 N window
-open Workshop 6 8 N window
+open Workshop 1 2 N window
+open Workshop 6 8 E window
+open Workshop 7 1 W window
 open Workshop 11 3 S window
-person P Pebble f hat,glasses,scarf
-person V Vixen f
-person D Dasher m
-person S Santa m glasses
-person M Mrs_Claus f hat
-person T Tinsel m hat
-person C Comet m hat,glasses
+open Workshop 11 5 S window
+open Workshop 11 8 N window
+open Workshop 10 1 W window
+person B Blitzen m
 person J Juniper f hat,scarf
-person G Ginger m
-person F Frosty m hat,glasses
+person S Santa m glasses,scarf
+person G Ginger m scarf
+person F Frosty m hat,scarf
+person D Dasher m scarf
+person T Tinsel m hat,scarf
+person P Pebble f hat,scarf
+person V Vixen f hat
+person N Noel m hat,glasses
 silent ? Toy_drum m
-barred animals VDC A B C D E G off 5 u 0 a e
-barred outdoors F A B C D E G off 0
-clue P dist C 6
-clue V is beside q
-clue V is row 4
-clue D is row 3
-clue S is in E|F
-clue M dir V -1 -1
-clue M is line col 6
-clue T is sees k
-clue T is not areacorner
-clue T is line row 5
-clue C is line row j
-clue J is in B|C
-clue J is front door
-clue G is in E
-clue F is sees w
-clue * group glasses not border
-extra P is line col z
-extra P is beside z
-extra D is not sees k
-extra S is sees j
-extra S is line col 4
-extra M is sees 6
-extra J is in B|G
-extra G is sees 4
-extra G is not sees w
-solution P=1:9:3 V=1:4:7 D=1:3:8 S=1:7:2 M=1:1:6 T=1:10:11 C=1:5:5 J=1:2:4 G=1:8:1 F=1:6:9 ?=1:11:10
+barred animals BDV A B C D E F off 5 u 0 g
+barred outdoors F A B C D E F off 0 g
+clue B dir P 0 1
+clue B dist G 9
+clue J with P
+clue S dist G 5
+clue G is row 2
+clue F offset V 3 -3
+clue D is line row 5
+clue T is sees u
+clue P is row 3
+clue P is line col 3
+clue V is sees 3
+clue N is not border
+extra B is line row z
+extra J is not sees 6
+extra J is not sees 2
+extra S is not sees 7
+extra S is not sees q
+extra G is not sees g
+extra G is not sees j
+extra T is line row 3
+extra T is line row j
+extra P is line col 5
+extra N is in C|F
+solution B=1:8:9 J=1:4:11 S=1:5:4 G=1:2:6 F=1:9:7 D=1:7:8 T=1:1:3 P=1:3:5 V=1:6:10 N=1:10:2 ?=1:11:1
 ''',
   '''
 case christmas-huge-083
@@ -59776,88 +59725,90 @@ case christmas-huge-084
 setting village
 lost star
 area A Snowy Lane
-area B Bakery
-area C Market
-area D Square
+area B Post Office
+area C Bakery
+area D Market
 area E Inn
 area F Ice Rink
-area G Post Office
+area G Square
 kind i block hedge
-kind j sit sledge
-kind u block till counter
-kind y block stall
-kind h block long table
-kind q block crate
-kind 4 sit wagon
-kind l block lantern
-kind f block fireplace
-kind 9 block ice sculpture
-kind 2 sit toboggan
 kind n block snow pile
+kind l block lantern
 kind e block postbox
+kind w sit long bench
+kind z block pastry case
+kind s block bread rack
+kind y block stall
+kind 4 sit wagon
+kind h block long table
+kind 1 block piano
+kind t block small table
+kind 8 block snow bank
+kind j sit sledge
+kind g sit sleigh
+kind m sit garden bench
+kind x block fir tree
 grid Village 11 11
-C.. C.. C.. C.. Cy. Bu3 Bu3 B.. F.. F98 F98
-Ch6 Cy. C.. C.. C.. B.. B.. B.. F.. F.. F..
-Ch6 C.. C.. C.. C.. B.. B.. B.. F.. F.. F..
-C.. Ch5 Cq. C.. C.. B.. B.. B.. Fn. F29 F29
-C.. Ch5 C.. C.. C.. B.. Bu4 Bu4 F.. Fn. F..
-C.. C47 Cq. C.. C.. B.. B.. B.. F.. F.. F..
-C.. C47 C.. C.. C.. B.. B.. B.. F.. F.. F..
-Aj. A.. A.. A.. A.. A.. A.. A.. A.. A.. A..
-Aj. A.. Ai2 Ai2 A.. A.. A.. A.. Ai1 Ai1 A..
-Dl. D.. D.. D.. D.. E.. E.. Ef. G.. G.. G..
-D.. D.. D.. Dj. D.. E.. E.. E.. G.. Ge. G..
-open Village 7 6 S door closed
-open Village 10 7 N door
-open Village 10 11 N door closed
-open Village 1 8 N window
-open Village 4 6 W window
-open Village 7 7 S window
-open Village 10 8 N window
-open Village 11 8 S window
-open Village 11 9 S window
-open Village 11 10 S window
-person T Tinsel m scarf
-person F Frosty m
-person N Noel m glasses
-person P Pebble f
-person S Santa m hat
-person M Mrs_Claus f
-person B Blitzen m
+D.. D.. Dy. D.. D.. B.. B.. B.. E.. E.. E..
+D.. D.. D.. D.. D.. B.. Bw2 B.. E.. Et. E..
+D.. D.. D.. D.. D.. Be. Bw2 B.. E16 E.. E..
+D.. Dh5 D.. D.. Dy. B.. Bw2 B.. E16 E.. E..
+D.. Dh5 D.. D44 D44 B.. B.. B.. E.. E.. E..
+An. A.. A.. A.. A.. A.. A.. A.. A.. Al. A..
+A.. A.. Ai1 Ai1 A.. An. A.. A.. A.. A.. A..
+G.. G.. G.. Gm. G.. C.. C.. C.. Fj. F.. Fn.
+G.. G.. G.. G.. G.. C.. Cs. C.. F.. F.. F..
+Gj. G.. G.. G.. G.. C.. C.. C.. F87 F87 F..
+G.. G.. Gg8 Gg8 Gx. C.. Cz3 Cz3 F.. F.. F..
+open Village 5 7 S door
+open Village 5 9 S door
+open Village 8 8 N door closed
+open Village 1 6 N window
+open Village 1 7 N window
+open Village 5 6 S window
+open Village 8 6 N window
+open Village 9 6 W window
+open Village 11 6 S window
+open Village 1 9 N window
+open Village 2 11 E window
+open Village 5 11 E window
 person G Ginger m hat
-person D Dasher m hat,glasses
-person C Comet m
+person P Pebble f hat
+person D Dasher m scarf
+person M Mrs_Claus f
+person N Noel m glasses
+person V Vixen f hat,glasses
+person J Juniper f glasses
+person F Frosty m
+person T Tinsel m hat,scarf
+person B Blitzen m hat,glasses,scarf
 silent ? Star m
-barred animals BDC B E G off j 4 2
-barred outdoors F B E G off 4 2
-clue T dir S -1 0
-clue T is in C|E
-clue F dist N 4
-clue F is not sees q
-clue N is sees y
-clue P is border
-clue P is line row 4
-clue S is line col 4
-clue M others hat 1
-clue B is front window
-clue B is sees u
-clue G others m 1
-clue G is beside 9
-clue G is not sees 2
-clue D is not sees y
-clue D is line row u
-clue C is row 7
-extra T is row 10
-extra F is not sees l
-extra N is line col i
-extra N is beside y
-extra P is sees 2
-extra S is in B|D
-extra M is line col y
-extra M is not sees 4
-extra D is line row n
-extra C is in B|F
-solution T=1:10:6 F=1:4:1 N=1:2:3 P=1:6:11 S=1:11:2 M=1:3:5 B=1:8:7 G=1:1:9 D=1:5:4 C=1:7:10 ?=1:9:8
+barred animals DVB B C E off w 4 j g m
+barred outdoors F B C E off 4 g
+clue G is line col z
+clue P is row 5
+clue D is line row i
+clue M is front window
+clue N others m 1
+clue N is row 8
+clue V dist J 13
+clue V with B
+clue J is line col 4
+clue F is sees s
+clue T is line col w
+clue B offset D -3 1
+extra G only beside w
+extra P is in E|F
+extra P is not sees 1
+extra D is beside i
+extra M is in D|E
+extra N is not sees s
+extra V is not sees j
+extra J is beside x
+extra F is not sees g
+extra T is in C|D
+extra B is line row h
+solution G=1:3:8 P=1:5:10 D=1:7:2 M=1:2:11 N=1:8:6 V=1:1:1 J=1:11:4 F=1:9:5 T=1:10:7 B=1:4:3 ?=1:6:9
 ''',
   '''
 case christmas-huge-085
@@ -60666,98 +60617,97 @@ solution F=1:5:6 T=1:6:11 S=1:10:3 D=1:11:1 P=1:3:5 C=1:7:2 G=1:9:9 B=1:4:7 N=1:
 case christmas-huge-094
 setting workshop
 lost bell
-area A Loading Bay
-area B Toy Bench
+area A Toy Bench
+area B Mail Room
 area C Break Room
 area D Wrapping Room
-area E Mail Room
+area E Store Room
 area F Paint Room
-area G Store Room
+area G Loading Bay
+kind w block workbench
+kind 2 block postbox
+kind 5 sit mail sacks
+kind u sit stool
+kind f block fireplace
+kind 6 block wrapping table
+kind k block sack
+kind s block shelf
+kind j block paint pot
+kind 3 block work table
+kind 7 block candle
 kind q block crate
 kind 0 sit wagon
 kind n block snow pile
-kind w block workbench
-kind b sit long bench
-kind a sit armchair
-kind 6 block wrapping table
-kind k block sack
-kind 2 block postbox
-kind 5 sit mail sacks
-kind j block paint pot
-kind u sit stool
-kind 4 block drying rack
-kind 7 block candle
-kind y block ladder
+kind g sit sleigh
 grid Workshop 11 11
-A.. A.. A.. A.. A.. B.. B.. B.. B.. B.. B..
-E.. An. A.. A.. A.. B.. B.. B.. Bb3 Bb3 Bb3
-E.. A.. A01 Aq. A.. A.. A.. Bw. B.. B.. B..
-E.. E.. A01 A.. A.. A.. B.. B.. B.. B.. B..
-E.. E.. Aq. A.. A.. A.. Bb2 Bb2 Bb2 D.. D..
-E.. E.. A.. A.. A.. An. Fu. B.. D.. D.. D64
-E2. E.. E.. Ca. C.. F.. F.. F.. D.. D.. D64
-E55 E55 G.. G.. C.. F.. F.. F.. F.. D.. D..
-G.. E.. Gy7 G.. G.. F46 F46 Fu. F.. D.. D..
-G.. E.. Gy7 G7. G.. Fj. F.. F.. F.. D.. D..
-G7. G.. Gy7 G.. G.. F.. F.. Fj. F.. Dk. Dk.
-open Workshop 6 9 W door closed
-open Workshop 7 8 N door closed
-open Workshop 7 5 E door
-open Workshop 11 5 E door closed
-open Workshop 10 2 S door
-open Workshop 4 7 W door closed
-open Workshop 1 6 W window
-open Workshop 1 9 N window
+A.. A.. F.. F.. F.. F.. F34 F34 E.. Es. Ek.
+A.. Aw. F.. F.. Fu. F.. E.. E.. E.. E.. E..
+F.. F7. F.. F.. F.. G.. G.. E.. Es. E.. E..
+Fu. F.. F.. F.. F.. G.. G.. Ek. E.. E.. E..
+F.. F.. F.. F.. Fj. G05 G.. G.. E.. E.. E..
+F.. F.. Gn. F33 F33 G05 Gn. G.. E.. E.. E..
+G.. Fj. G.. G.. G.. G.. G.. Gg6 B.. B.. C..
+G.. G.. Gq. G.. G.. G.. G.. Gg6 B51 B51 Cf.
+G.. G.. Gq. G.. D.. D.. Du. D62 Bu. B.. B..
+G.. G.. G.. D.. D.. D.. D.. D62 B.. B.. B..
+G.. G.. G.. D.. D.. D.. D.. B.. B.. B.. B2.
+open Workshop 3 1 N door
+open Workshop 2 7 W door closed
+open Workshop 7 10 N door
+open Workshop 7 11 N door
+open Workshop 11 7 E door closed
+open Workshop 9 5 N door
+open Workshop 2 1 W window
+open Workshop 8 9 W window
+open Workshop 10 11 E window
+open Workshop 11 10 S window
+open Workshop 7 11 E window
+open Workshop 9 6 N window
+open Workshop 9 8 N window
+open Workshop 11 4 S window
+open Workshop 1 10 N window
 open Workshop 3 8 W window
-open Workshop 7 4 N window
-open Workshop 5 11 E window
-open Workshop 8 11 E window
-open Workshop 9 11 E window
-open Workshop 3 1 E window
-open Workshop 3 1 W window
-open Workshop 4 2 E window
-open Workshop 6 7 W window
-open Workshop 11 8 S window
-open Workshop 9 1 W window
-open Workshop 11 3 S window
-person M Mrs_Claus f glasses
-person C Comet m glasses
-person P Pebble f hat
-person G Ginger m scarf
+open Workshop 4 8 W window
+open Workshop 1 7 N window
+open Workshop 4 5 E window
+open Workshop 5 1 W window
+person V Vixen f hat,glasses,scarf
+person B Blitzen m scarf
+person T Tinsel m hat
 person J Juniper f
-person N Noel m scarf
-person B Blitzen m hat
-person T Tinsel m hat,glasses
+person P Pebble f hat
 person D Dasher m
-person V Vixen f
+person C Comet m
+person S Santa m hat
+person F Frosty m glasses
+person G Ginger m hat
 silent ? Bell m
-barred animals CBDV B C D E F G off 0 b a 5 u
-clue M dist V 7
-clue M is front door
-clue C is in A
-clue P is not sees b
-clue G others glasses 2
-clue G is not sees 6
-clue J dir D -1 0
-clue N is beside j
-clue B is border
-clue B is not sees 0
-clue T only beside k
-clue D is sees w
-clue D is line col n
-clue V dir P -1 -1
-clue * count 0 on u
-extra M is line row n
-extra C is sees q
-extra C is line row q
-extra P is not sees w
-extra P is not sees y
-extra G is not sees n
-extra J is sees 2
-extra N is not sees u
-extra N is line col b
-extra V is line row 0
-solution M=1:6:9 C=1:5:5 P=1:8:8 G=1:9:10 J=1:2:1 N=1:11:7 B=1:1:2 T=1:10:11 D=1:3:6 V=1:4:4 ?=1:7:3
+barred animals VBDC A B C D E F off 5 u 0 g
+barred outdoors F A B C D E F off 0 g
+clue V is row 5
+clue B others hat 1
+clue T is row 7
+clue J is line row s
+clue P dist B 4
+clue D is line col u
+clue C is beside q
+clue S offset P -1 *
+clue S is sees 3
+clue F is not sees q
+clue G is in F
+clue G is on u
+extra B is beside g
+extra B is beside n
+extra T is in A|B
+extra J is not sees 0
+extra J is not sees u
+extra P is line row k
+extra P is in C|E
+extra D is sees q
+extra C is not sees g
+extra S is not sees k
+extra F is line row 2
+solution V=1:5:7 B=1:6:8 T=1:7:9 J=1:1:6 P=1:4:10 D=1:8:1 C=1:10:3 S=1:3:4 F=1:11:2 G=1:2:5 ?=1:9:11
 ''',
   '''
 case christmas-huge-095
@@ -60859,91 +60809,89 @@ case christmas-huge-096
 setting village
 lost candy_cane
 area A Snowy Lane
-area B Market
-area C Inn
-area D Ice Rink
-area E Bakery
-area F Square
+area B Ice Rink
+area C Square
+area D Bakery
+area E Market
+area F Inn
 area G Post Office
 kind g sit sleigh
-kind p block fence
-kind 7 block pine tree
+kind n block snow pile
+kind l block lantern
+kind 9 block ice sculpture
+kind j sit sledge
+kind i block hedge
+kind w sit long bench
+kind u block till counter
 kind y block stall
 kind h block long table
-kind m sit garden bench
-kind l block lantern
-kind 1 block piano
-kind f block fireplace
-kind k block bar counter
-kind 8 block snow bank
-kind n block snow pile
-kind o block bread oven
-kind z block pastry case
+kind v sit long sofa
+kind r sit round rug
 kind e block postbox
 kind 5 block service desk
 grid Village 11 11
-B.. B.. B.. B.. B.. C.. Ck6 Ck6 Ez8 E.. E..
-B.. B.. B.. B.. B.. C.. C.. C.. Ez8 E.. E..
-B.. Bh3 Bh3 Bm. B.. C.. C.. C.. E.. E.. E..
-B.. B.. B.. By. By. C.. C.. C.. E.. Eo. E..
-B.. B.. B.. B.. B.. Cf. C.. C15 E.. E.. Eo.
-B.. Bl. B.. Bh4 Bh4 C.. C.. C15 E.. Ez9 Ez9
-A.. A.. Ap2 Ap2 Ap2 A.. A.. A.. A.. A.. A..
-Ag1 Ag1 A7. A.. A.. A.. A.. A.. A.. A.. A..
-F.. Fl. Fl. F.. F.. G.. G.. G.. D.. D.. D..
-F.. F.. F.. Fga F.. Ge. G5b G5b D.. D87 D87
-F.. F.. F.. Fga F.. G.. G.. G.. Dn. D.. D..
-open Village 6 6 S door
-open Village 6 9 S door closed
-open Village 9 7 N door
-open Village 1 6 N window
-open Village 1 7 N window
-open Village 6 7 S window
-open Village 1 10 N window
-open Village 3 11 E window
-open Village 6 11 E window
-open Village 9 6 W window
-open Village 10 8 E window
-open Village 11 6 W window
-person P Pebble f
+Eh7 Eh7 E.. E.. E.. Du6 Du6 D.. G.. G.. Ge.
+E.. E.. E.. E.. E.. D.. D.. D.. G.. G59 G..
+Ey. E.. Ey. E.. E.. D.. D.. D.. G.. G59 G..
+A.. A.. A.. A.. A.. A.. A.. A.. Ag1 Ag1 A..
+A.. Al. A.. A.. A.. An. A.. An. A.. A.. A..
+C.. C.. C.. Cw5 C.. Fr. F.. F.. B.. B.. B..
+C.. C.. C.. Cw5 C.. F.. F.. Fv8 B.. B.. B..
+C.. Cl. C.. Cw5 Ci3 F.. Fr. Fv8 B.. Bj. B..
+C.. C.. C.. C.. Ci3 F.. F.. Fv8 Bn. B.. Bn.
+C.. C.. C.. C.. C.. F.. F.. F.. B.. B92 B..
+C.. Ci4 Ci4 C.. C.. F.. F.. F.. B.. B92 B..
+open Village 3 6 S door closed
+open Village 3 11 S door closed
+open Village 6 7 N door closed
+open Village 1 6 W window
+open Village 1 8 N window
+open Village 3 6 W window
+open Village 7 8 E window
+open Village 8 8 E window
+open Village 11 6 S window
+open Village 1 11 N window
+open Village 2 11 E window
+open Village 3 10 S window
+person C Comet m
+person V Vixen f
+person F Frosty m
+person N Noel m
+person D Dasher m hat,scarf
+person P Pebble f scarf
+person M Mrs_Claus f hat
+person S Santa m
 person G Ginger m hat
-person V Vixen f hat,scarf
-person T Tinsel m hat,scarf
-person D Dasher m
-person S Santa m hat
-person J Juniper f hat,scarf
-person M Mrs_Claus f hat,glasses
-person F Frosty m hat,glasses
-person N Noel m scarf
+person T Tinsel m hat
 silent ? Candy_cane m
-barred animals VD C E G off g m
-barred outdoors F C E G off g
-clue P is sees 5
-clue P others hat 1
-clue P only beside f
-clue G is in D
-clue G is not beside 8
+barred animals CVD D F G off g j w v
+barred outdoors F D F G off g
+clue C offset T 3 *
+clue C dist N 12
 clue V is beside l
-clue T alone
-clue D alonewith V J
-clue S is beside 1
-clue J dist F 13
-clue J is line row h
-clue M is row 1
-clue F is not sees 8
-clue N only on g
-extra V is sees h
-extra T is line row g
-extra T is not sees f
-extra D is line col l
-extra D is not sees p
-extra S is line row o
-extra J is col 1
-extra M is not sees h
-extra M is not sees m
-extra F is line col o
-extra N is line col p
-solution P=1:5:7 G=1:9:9 V=1:6:3 T=1:11:6 D=1:2:2 S=1:4:8 J=1:3:1 M=1:1:11 F=1:7:10 N=1:10:4 ?=1:8:5
+clue V is border
+clue F dist V 13
+clue N dir D -1 0
+clue D only beside w
+clue D is line row l
+clue P alonewith C D
+clue M is sees e
+clue M is areacorner
+clue S is in B|E
+clue S is sees y
+clue G is beside 9
+clue T is col 6
+extra C is not sees j
+extra F is beside n
+extra F is in B|F
+extra N is not sees i
+extra N is not sees h
+extra P is in C
+extra P is line col l
+extra S is not sees u
+extra G is line col e
+extra T is beside r
+solution C=1:10:4 V=1:5:1 F=1:9:10 N=1:2:8 D=1:8:3 P=1:6:2 M=1:1:9 S=1:3:5 G=1:11:11 T=1:7:6 ?=1:4:7
 ''',
   '''
 case christmas-huge-097
@@ -61767,101 +61715,96 @@ solution T=1:4:8 V=1:5:3 B=1:2:2 G=1:7:10 N=1:3:5 C=1:1:6 S=1:10:9 M=1:9:11 F=1:
 case christmas-huge-106
 setting workshop
 lost snow_globe
-area A Paint Room
-area B Loading Bay
-area C Mail Room
-area D Store Room
-area E Wrapping Room
+area A Break Room
+area B Mail Room
+area C Wrapping Room
+area D Paint Room
+area E Loading Bay
 area F Toy Bench
-area G Break Room
-kind j block paint pot
-kind 3 block work table
-kind q block crate
-kind y block ladder
-kind n block snow pile
+area G Store Room
+kind x block fir tree
 kind 2 block postbox
-kind b sit long bench
+kind 5 sit mail sacks
 kind u sit stool
-kind k block sack
-kind m block wardrobe
-kind 7 block candle
 kind 6 block wrapping table
+kind r sit round rug
+kind j block paint pot
+kind 4 block drying rack
+kind 7 block candle
+kind 0 sit wagon
+kind n block snow pile
+kind k block sack
 kind w block workbench
-kind l block long table
-kind a sit armchair
+kind 3 block work table
+kind y block ladder
 grid Workshop 11 11
-Bn. B.. B.. By2 A.. A.. Aj. F.. C.. C2. C..
-B.. B.. B.. By2 A.. Aj. A31 F.. Fw. C.. C..
-B.. B.. B.. By2 A.. A.. A31 F.. F.. C.. C..
-Bq. B.. Bq. B.. A.. A.. A.. F.. C.. C.. C..
-B.. B.. G.. G.. A.. G.. F.. F.. C.. Cu. Cu.
-G.. G.. G.. G.. G.. G.. D.. D.. Cb3 Cb3 Cb3
-G.. G.. G.. Ga. Ga. G.. D.. D7. C.. C.. C..
-G.. Gl7 Gb6 Gb6 Gb6 G.. D.. D.. D.. D.. C..
-G.. Gl7 Gu. G.. G.. G.. D.. Dm4 Dm4 D.. D..
-E65 E65 E.. E.. D.. D.. Dk. D.. D.. D.. Dk.
-E.. E.. E.. E.. E.. D.. D.. D.. D7. D.. D..
-open Workshop 5 7 N door closed
-open Workshop 6 5 N door
-open Workshop 1 9 W door
-open Workshop 6 7 N door
-open Workshop 10 4 N door
-open Workshop 6 2 N door closed
-open Workshop 1 5 W window
-open Workshop 2 5 W window
-open Workshop 1 11 N window
-open Workshop 4 11 E window
-open Workshop 6 11 E window
+D.. D.. D.. E.. E.. Ek. B.. B.. B.. B.. B..
+D7. D45 D45 D.. En. En. B.. B.. B.. B.. B..
+D.. D.. D.. D.. E.. E.. E.. B.. B.. B.. B..
+D.. D44 D44 D.. E.. E.. B52 B52 B.. B.. Bu.
+D7. Dj. D.. D.. D.. E06 E06 B.. B2. B51 B51
+D.. D.. D.. D.. E.. E.. E.. F.. Gy9 G.. G..
+C.. C.. Cr. D.. F38 E.. E.. F.. Gy9 G.. G..
+C.. C63 C63 F.. F38 F.. F.. F.. Gy9 G.. G..
+C.. C.. C.. F.. F.. F.. F.. F.. Fk. G.. A..
+Cr. C.. C.. F.. F.. F.. F37 F37 A.. A.. A..
+C.. C.. C.. F.. F.. F.. Fw. F.. A.. A.. Ax.
+open Workshop 8 4 N door
+open Workshop 7 1 N door closed
+open Workshop 5 8 S door closed
+open Workshop 11 9 W door
+open Workshop 9 10 S door closed
+open Workshop 4 4 E door
 open Workshop 10 11 E window
+open Workshop 11 9 S window
+open Workshop 1 9 N window
+open Workshop 2 7 W window
+open Workshop 3 8 W window
+open Workshop 10 1 W window
+open Workshop 11 3 S window
+open Workshop 1 2 N window
+open Workshop 1 3 N window
+open Workshop 4 1 W window
+open Workshop 6 8 W window
+open Workshop 8 7 N window
 open Workshop 11 7 S window
-open Workshop 11 11 S window
-open Workshop 11 1 S window
-open Workshop 11 2 S window
-open Workshop 1 8 N window
-open Workshop 5 3 W window
-open Workshop 6 1 W window
-open Workshop 7 1 W window
-person C Comet m
-person N Noel m glasses,scarf
+open Workshop 8 11 E window
 person P Pebble f glasses
-person T Tinsel m hat
-person S Santa m
-person G Ginger m glasses,scarf
-person M Mrs_Claus f glasses
-person B Blitzen m glasses,scarf
 person J Juniper f glasses
-person F Frosty m glasses
+person M Mrs_Claus f hat,glasses,scarf
+person S Santa m
+person N Noel m hat,glasses
+person T Tinsel m hat,glasses
+person C Comet m
+person B Blitzen m hat
+person D Dasher m
+person G Ginger m
 silent ? Snow_globe m
-barred animals CB A C D E F G off b u a
-barred outdoors F A C D E F G
-clue C is beside y
-clue N notwith G
-clue N others hat 1
-clue P is not sees m
-clue T is not on b
-clue S notwith T
-clue G dist S 7
-clue G only beside u
-clue M is border
-clue B offset N -1 *
-clue B is beside n
-clue J is in D|F
-clue J offset S -3 *
-clue F is line col q
-clue * count 0 on b
-extra C is col 3
-extra C is not sees n
-extra N is not sees 3
-extra P is in B|D
-extra P is not sees k
-extra T is not border
-extra T is not sees u
-extra S is in D|E
-extra G is in D|G
-extra M is in E|F
-extra M is in A|E
-extra J is in A|D
-solution C=1:3:3 N=1:2:11 P=1:6:8 T=1:4:9 S=1:10:10 G=1:9:4 M=1:11:5 B=1:1:2 J=1:7:7 F=1:5:1 ?=1:8:6
+barred animals CBD A B C D F G off 5 u 0
+clue P alonewith S
+clue J is sees w
+clue M is col 1
+clue S is row 6
+clue S is sees j
+clue N offset B 1 *
+clue T only beside y
+clue C dir T -1 -1
+clue B is not front window
+clue D dir C 0 -1
+clue D dist B 8
+clue G only beside 6
+clue * count 1 on 5
+extra P is col 5
+extra P is not sees 4
+extra J is in A|B
+extra M is front window
+extra N is in B|C
+extra N is line row 7
+extra T is line row 3
+extra C is line col w
+extra B is sees k
+extra G is line col r
+solution P=1:5:5 J=1:11:9 M=1:10:1 S=1:6:2 N=1:2:11 T=1:8:10 C=1:3:7 B=1:1:4 D=1:7:6 G=1:9:3 ?=1:4:8
 ''',
   '''
 case christmas-huge-107
@@ -61971,7 +61914,7 @@ kind b sit corner sofa
 kind r sit round rug
 kind 9 block ice sculpture
 kind e block postbox
-kind 5 block service desk
+kind Z block floor lamp
 kind y block stall
 kind h block long table
 kind m sit garden bench
@@ -61980,16 +61923,16 @@ kind o block bread oven
 kind c sit stool
 grid Village 11 11
 F.. F.. F.. Fj. F.. G.. Gc. Go. C93 Cj. C..
-F.. F.. Fg7 F.. F.. G.. G.. G.. C93 C.. C..
-F.. Fj. Fg7 F.. F.. G.. G.. G.. C.. C.. C..
+F.. F.. Fg6 F.. F.. G.. G.. G.. C93 C.. C..
+F.. Fj. Fg6 F.. F.. G.. G.. G.. C.. C.. C..
 F.. F.. F.. F.. F.. Go. G.. G.. C.. C.. Cj.
 A.. A.. A.. A.. A.. A.. An. A.. A.. A.. A..
 A.. A.. Aj. A.. Aj. A41 A41 A.. A.. A.. A..
-E.. E.. E46 E.. E.. B.. Bb2 B.. D.. D.. D..
-E.. E.. E46 E.. Eh5 Bb2 Bb2 B.. De. D.. D54
-E.. E.. E.. Em. Eh5 B.. Br. B.. D.. D.. D54
+E.. E.. E45 E.. E.. B.. Bb2 B.. D.. D.. D..
+E.. E.. E45 E.. Eh4 Bb2 Bb2 B.. De. D.. DZ.
+E.. E.. E.. Em. Eh4 B.. Br. B.. D.. D.. D..
 E.. E.. E.. E.. E.. B.. B.. B.. D.. D.. D..
-Ey. E.. Ey. E.. E.. B.. B.. B.. D.. D.. D..
+Ey. E.. Ey. E.. E.. B.. B.. B.. D.. D.. DZ.
 open Village 4 8 S door
 open Village 7 8 N door
 open Village 7 11 N door closed
@@ -62015,31 +61958,29 @@ person F Frosty m
 silent ? Wreath m
 barred animals BCVD B D G off 4 j b m g c
 barred outdoors F B D G off 4 g
-clue S is line row 4
-clue S only beside e
-clue T offset S * -3
+clue S dir T -1 0
+clue S is line col e
+clue T is front window
+clue T is in B|F
 clue B is sees o
-clue B dist G 10
-clue C is line row 5
-clue M is beside 5
-clue V is col 2
+clue B is not sees n
+clue C only beside m
+clue C dir M -1 -1
+clue M is in B|D
+clue V is line row e
+clue G alonewith D
 clue G only beside j
-clue D with G
-clue D is areacorner
-clue N is in F|G
-clue F dist V 15
-clue F is col 10
-extra T is sees b
-extra T is in B|E
-extra C is beside m
-extra M is line col 5
-extra V is in E|G
-extra V is not sees m
-extra G is line row j
-extra G is in B|F
-extra D is line col h
-extra N is beside c
-extra F is in C
+clue G is not beside g
+clue D is row 4
+clue N is sees c
+clue F dir G -1 1
+extra S is not sees Z
+extra T is not sees 4
+extra C is line row h
+extra M is border
+extra M is not sees e
+extra N only beside c
+extra F is row 1
 solution S=1:7:9 T=1:11:6 B=1:6:8 C=1:9:3 M=1:10:11 V=1:8:2 G=1:3:1 D=1:4:5 N=1:2:7 F=1:1:10 ?=1:5:4
 ''',
   '''
@@ -62857,93 +62798,97 @@ solution B=1:7:11 V=1:2:10 N=1:4:2 S=1:8:5 C=1:1:8 G=1:10:7 T=1:9:6 D=1:3:4 P=1:
 case christmas-huge-118
 setting workshop
 lost toy_train
-area A Mail Room
-area B Break Room
-area C Store Room
-area D Wrapping Room
+area A Wrapping Room
+area B Mail Room
+area C Paint Room
+area D Toy Bench
 area E Loading Bay
-area F Paint Room
-area G Toy Bench
-kind 2 block postbox
-kind f block fireplace
-kind b sit long bench
-kind a sit armchair
-kind h block bookcase
-kind m block wardrobe
-kind 7 block candle
+area F Break Room
+area G Store Room
 kind 6 block wrapping table
-kind r sit round rug
-kind 0 sit wagon
 kind k block sack
+kind 2 block postbox
+kind 1 block service desk
 kind j block paint pot
+kind w block workbench
 kind 3 block work table
 kind u sit stool
-kind w block workbench
+kind b sit long bench
+kind g sit sleigh
+kind l block long table
+kind m block wardrobe
+kind y block ladder
 grid Workshop 11 11
-G.. G.. Ch4 Ch4 A.. A2. D.. D.. D.. D.. D..
-G.. G.. C.. C.. A.. A.. A.. D.. D.. Dr. D..
-G.. Gk. Gw. C.. A.. A.. A.. D65 D65 D.. Dr.
-G.. G.. G.. C7. C.. C.. C.. C.. C.. C.. C..
-G.. Gk. B.. C.. Cm3 Cm3 C.. C.. Ch2 Ch2 C..
-B.. B.. B.. B.. B.. C.. C.. C.. E.. E.. C..
-B.. B.. B.. Bb1 Ba. Bf. F7. Fj. E.. C.. C..
-F.. B.. B.. Bb1 B.. B.. F.. E06 E.. E.. E..
-F.. B.. F.. Bb1 B.. F.. Fj. E06 E.. E.. E..
-Fu. F37 F37 F.. F.. F.. F.. E.. E.. E.. E..
-F.. F.. Fu. F.. F.. F.. F.. E.. Ek. Ek. E..
-open Workshop 2 3 W door
-open Workshop 5 3 N door
-open Workshop 3 7 S door closed
-open Workshop 3 10 S door
-open Workshop 9 1 E door
-open Workshop 7 11 S door
-open Workshop 1 6 N window
-open Workshop 6 1 W window
-open Workshop 1 4 N window
-open Workshop 6 8 E window
-open Workshop 7 10 S window
-open Workshop 1 9 N window
-open Workshop 1 11 E window
-open Workshop 9 1 W window
-open Workshop 11 1 S window
-open Workshop 11 3 S window
-open Workshop 1 2 N window
+D.. D.. D.. D.. F.. F.. Fl9 Fl9 Fu. F.. Fb8
+D.. D.. D33 D.. Dw. D.. F.. Fu. F.. F.. Fb8
+C.. D.. D33 Du. D34 F.. F.. Fl7 F.. F.. Fb8
+Cj. D.. D.. D.. D34 D.. F.. Fl7 F.. F.. F..
+C.. C.. D.. D.. D.. D.. D.. A.. Ak. A.. F..
+C.. Cj. Ek. Du. D.. D.. D.. A.. A.. A.. F..
+C.. E.. E.. D.. D.. Db5 A61 A61 A.. A.. A..
+E.. Ek. Eg6 D.. D.. Db5 G.. B.. B.. B12 B12
+E.. E.. Eg6 E.. E.. Db5 G.. Gma B2. B.. B..
+G.. G.. G.. G.. G.. G.. G.. Gma G.. B.. B..
+G.. G.. G.. G.. G.. Gyb Gyb Gyb G.. G.. G..
+open Workshop 1 5 W door closed
+open Workshop 3 1 E door closed
+open Workshop 5 8 W door
+open Workshop 8 9 N door
+open Workshop 10 9 E door closed
+open Workshop 10 2 N door
+open Workshop 7 11 E window
+open Workshop 8 11 E window
+open Workshop 4 1 W window
 open Workshop 5 1 W window
-person T Tinsel m hat,glasses
-person F Frosty m glasses,scarf
-person S Santa m hat
-person N Noel m glasses
-person J Juniper f
-person D Dasher m glasses
-person P Pebble f
-person G Ginger m
-person B Blitzen m scarf
-person M Mrs_Claus f glasses
+open Workshop 7 1 E window
+open Workshop 1 4 N window
+open Workshop 7 4 W window
+open Workshop 8 4 W window
+open Workshop 1 6 N window
+open Workshop 1 8 N window
+open Workshop 6 11 E window
+open Workshop 10 4 N window
+open Workshop 11 1 S window
+open Workshop 11 11 S window
+person F Frosty m
+person C Comet m glasses,scarf
+person M Mrs_Claus f hat
+person N Noel m hat
+person J Juniper f hat,glasses
+person P Pebble f hat,glasses,scarf
+person V Vixen f hat
+person T Tinsel m scarf
+person S Santa m glasses,scarf
+person G Ginger m glasses,scarf
 silent ? Toy_train m
-barred animals DB A B C D F G off b a 0 u
-barred outdoors F A B C D F G off 0
-clue T is in F
-clue F only beside 0
-clue S is sees w
-clue S others f 1
-clue N is beside 2
-clue J is corner
-clue D offset M * 3
-clue P is not in D
-clue G dir M 1 1
-clue G dist M 8
-clue B is front door
-clue M others glasses 1
-extra T is line col 7
-extra T is sees j
-extra F is line col h
-extra S is not sees b
-extra J is row 1
-extra P is in A|B
-extra G is not sees w
-extra M is line row w
-extra M is in A|E
-solution T=1:10:7 F=1:9:9 S=1:5:3 N=1:2:6 J=1:1:1 D=1:11:8 P=1:7:4 G=1:6:10 B=1:8:11 M=1:3:5 ?=1:4:2
+barred animals CV A B C D F G off u b g
+barred outdoors F A B C D F G off g
+clue F is row 9
+clue C dir J -1 1
+clue M is not beside w
+clue N is in B|F
+clue N is col 10
+clue J others m 1
+clue P dir S 1 -1
+clue P is line row j
+clue V is in E|G
+clue T dist S 2
+clue S is line col k
+clue G is not beside m
+clue * count 0 on b
+clue * group m not border
+extra C is sees g
+extra M is not sees k
+extra M is not sees 2
+extra N is in E|F
+extra J is row 11
+extra J is line col j
+extra P is not border
+extra T is line row 3
+extra S is sees b
+extra G is in G
+extra G is line row m
+solution F=1:9:5 C=1:7:3 M=1:5:11 N=1:4:10 J=1:11:2 P=1:6:7 V=1:8:1 T=1:2:8 S=1:3:9 G=1:10:6 ?=1:1:4
 ''',
   '''
 case christmas-huge-119
@@ -63041,92 +62986,90 @@ case christmas-huge-120
 setting village
 lost present
 area A Snowy Lane
-area B Inn
-area C Post Office
-area D Bakery
-area E Market
-area F Square
-area G Ice Rink
-kind 4 sit wagon
-kind l block lantern
+area B Post Office
+area C Square
+area D Market
+area E Inn
+area F Ice Rink
+area G Bakery
+kind g sit sleigh
 kind n block snow pile
-kind j sit sledge
-kind h block long table
-kind t block small table
+kind 7 block pine tree
 kind e block postbox
-kind Z block floor lamp
-kind u block till counter
-kind c sit stool
-kind y block stall
-kind w sit long bench
-kind x block fir tree
+kind 5 block service desk
+kind d block school desk
 kind m sit garden bench
-kind 8 block snow bank
+kind x block fir tree
+kind w sit long bench
+kind y block stall
+kind 4 sit wagon
+kind q block crate
+kind b sit corner sofa
+kind a sit armchair
+kind 2 sit toboggan
+kind j sit sledge
+kind u block till counter
+kind Z block floor lamp
 grid Village 11 11
-E.. E.. E.. E.. E.. B.. Bt. B.. D.. D.. D..
-E.. Ey. Ew4 E.. E.. B.. B.. B.. Dc. D.. D..
-E.. E.. Ew4 E.. E.. Bh2 B.. B.. DZ. D.. D..
-E.. E.. Ew4 E.. E.. Bh2 B.. Bt. D.. Du3 Du3
-E.. E.. Ey. E.. E.. B.. B.. B.. D.. D.. D..
-A.. An. A.. A.. A.. A.. Al. An. A.. A.. A..
-A.. Al. A.. Aj. A.. A.. A.. A.. A.. A41 A41
-F.. Fw5 Fw5 Fw5 Fm. CZ. C.. C.. G.. G.. G86
-F.. F.. F.. F.. F.. C.. C.. C.. G.. G.. G86
-Fm. F.. F.. F.. F.. Ce. C.. C.. G.. G.. G..
-F.. F.. F.. Fx. F.. C.. C.. CZ. G.. G.. G..
-open Village 5 6 S door closed
-open Village 5 10 S door closed
-open Village 8 8 N door
-open Village 1 6 N window
-open Village 3 6 W window
-open Village 4 6 W window
-open Village 8 8 E window
-open Village 9 6 W window
+D.. D.. D.. D.. D.. E.. E.. Eb6 Gu8 Gu8 G..
+Dy. D.. D.. D.. D45 E.. Eb6 Eb6 G.. GZ. G..
+D.. D.. D.. Dq. D45 E.. Ea. E.. G.. G.. G..
+D.. D.. D.. Dy. Dq. E.. E.. E.. G.. GZ. G..
+A.. A.. A.. A.. A.. A.. An. A.. A.. An. A..
+A.. A.. A7. A.. Ag1 Ag1 A.. A.. A.. A.. A..
+C.. C.. C.. C.. C.. Bd. B.. B.. F.. F.. F27
+Cw4 Cw4 Cw4 C.. C.. B.. B.. Be. F.. F.. F27
+C.. Cm. Cx. C.. Cm. B.. B52 B52 F.. F.. F..
+Cg3 Cg3 C.. C.. C.. Bd. B.. B.. Fj. F.. F..
+C.. C.. C.. C.. C.. B.. B.. B.. F.. F.. Fj.
+open Village 4 6 S door
+open Village 4 9 S door closed
+open Village 7 8 N door
+open Village 7 8 E window
 open Village 10 6 W window
-open Village 1 9 N window
+open Village 11 7 S window
+open Village 1 7 N window
+open Village 2 6 W window
+open Village 4 8 S window
 open Village 1 11 N window
-open Village 3 11 E window
-person C Comet m glasses
-person G Ginger m glasses
-person T Tinsel m scarf
-person N Noel m hat,glasses
-person V Vixen f hat
+open Village 2 11 E window
+open Village 4 10 S window
+person M Mrs_Claus f
+person S Santa m glasses
 person F Frosty m scarf
+person G Ginger m
+person C Comet m hat
 person B Blitzen m
-person S Santa m
-person P Pebble f scarf
-person M Mrs_Claus f scarf
+person N Noel m hat,scarf
+person J Juniper f scarf
+person P Pebble f
+person V Vixen f hat,scarf
 silent ? Present m
-barred animals CVB B C D off 4 j c w m
-barred outdoors F B C D off 4
-clue C is in E|G
-clue G is sees Z
-clue T is on j
-clue N is line row w
-clue V is beside y
-clue F with B
-clue B is sees e
-clue S only beside Z
-clue P is col 6
-clue P is line row c
-clue M offset C * -1
-clue M others m 0
-clue * count 1 on m
-clue * group scarf not border
-extra C is sees 8
-extra C is not border
-extra G is line row Z
-extra G is in D
-extra N is line row u
-extra N is not sees u
-extra V is line col l
-extra V is not sees w
-extra F is in F
-extra B is line col y
-extra S is in C
-extra S is not sees n
-extra M is not sees x
-solution C=1:9:9 G=1:3:11 T=1:7:4 N=1:4:1 V=1:1:2 F=1:8:5 B=1:10:3 S=1:11:7 P=1:2:6 M=1:5:8 ?=1:6:10
+barred animals CBV B E G off g m w 4 b a 2 j
+barred outdoors F B E G off g 4 2
+clue M is not areacorner
+clue M is sees u
+clue S is beside 2
+clue F is line col 4
+clue G dist F 2
+clue C is corner
+clue B dir J -1 0
+clue B is line row e
+clue N others glasses 1
+clue N is line row g
+clue J notwith V
+clue P is sees e
+clue P only on b
+clue V is in B|C
+clue V is line col m
+extra S is not sees d
+extra G is line row 7
+extra B is line col q
+extra N is in E|F
+extra J is in A|B
+extra J is line col a
+extra V is line row 2
+solution M=1:3:9 S=1:9:11 F=1:5:5 G=1:6:6 C=1:1:1 B=1:8:4 N=1:10:10 J=1:11:7 P=1:2:8 V=1:7:2 ?=1:4:3
 ''',
   '''
 case christmas-huge-121
@@ -63949,97 +63892,97 @@ solution C=1:9:5 F=1:5:3 N=1:7:7 T=1:6:11 B=1:10:2 S=1:11:4 M=1:1:1 G=1:3:9 V=1:
 case christmas-huge-130
 setting workshop
 lost star
-area A Store Room
-area B Break Room
-area C Loading Bay
-area D Mail Room
-area E Paint Room
+area A Break Room
+area B Paint Room
+area C Toy Bench
+area D Store Room
+area E Loading Bay
 area F Wrapping Room
-area G Toy Bench
-kind q block crate
-kind a sit armchair
-kind g sit sleigh
+area G Mail Room
+kind z block pool table
+kind j block paint pot
+kind w block workbench
+kind s block shelf
+kind m block wardrobe
 kind k block sack
+kind y block ladder
+kind g sit sleigh
 kind n block snow pile
+kind q block crate
+kind 6 block wrapping table
 kind 2 block postbox
-kind 1 block service desk
 kind b sit long bench
 kind u sit stool
-kind j block paint pot
-kind 4 block drying rack
-kind 6 block wrapping table
-kind w block workbench
-kind 3 block work table
 grid Workshop 11 11
-Db3 Db3 Db3 D.. D.. C.. Cq. C.. C.. C.. Cq.
-D.. D.. D.. D.. D.. C.. Ck. C.. C.. Cn. C..
-B.. D.. D.. D.. D.. C.. C.. C.. Ck. C.. G..
-Ba. B.. D.. D.. D12 Cg1 C.. C.. C.. C.. G..
-Ba. B.. Du. D.. D12 Cg1 C.. Cn. C.. G.. G..
-E.. B.. D2. D.. Db4 D.. C.. C.. G.. G.. G37
-E.. E.. D.. D.. Db4 D.. C.. C.. G.. G.. G37
-E.. E.. D.. D.. Db4 F.. C.. C.. Gw. G38 A..
-E.. E45 E45 F.. D.. F66 C.. C.. G.. G38 Aq.
-Ej. E.. E.. F.. F.. F66 G.. G.. G.. G.. A..
-E.. E.. E.. F.. F.. F.. G.. G.. Gk. G.. A..
-open Workshop 4 2 E door closed
-open Workshop 7 2 E door closed
-open Workshop 8 6 N door
-open Workshop 11 7 W door
-open Workshop 10 11 W door
-open Workshop 4 11 W door closed
-open Workshop 9 11 E window
-open Workshop 11 11 E window
-open Workshop 5 1 W window
-open Workshop 1 1 W window
-open Workshop 1 4 N window
-open Workshop 1 5 E window
+G.. G.. G.. G.. G.. G.. A.. Az1 Az1 A.. A..
+D.. Gb8 Gb8 Gb8 G.. G.. G.. G.. A.. Eg5 E..
+Dk. D.. D.. G.. G.. G.. G.. G.. En. Eg5 E..
+D.. D.. Dm4 D.. G.. G.. G.. E.. E.. Eq. En.
+D.. D.. Dm4 D.. D.. G.. G2. E.. Ek. E.. E..
+D.. D.. D.. Dm2 Dm2 D.. Gu. C.. E.. E.. E..
+D.. Dy3 D.. Ds. D.. D.. B.. Cw. C.. Ek. E..
+D.. Dy3 D.. D.. D.. B.. Bj. C.. C.. E.. E..
+Ds. Dy3 F.. D.. F.. F.. B.. Bw. B.. E.. E..
+F.. Dk. F.. F.. F.. F.. B.. B.. B.. B.. B..
+F.. F66 F66 F.. F67 F67 F.. F.. B.. B.. Bj.
+open Workshop 2 9 W door
+open Workshop 2 1 N door
+open Workshop 7 7 W door
+open Workshop 9 5 W door
+open Workshop 8 9 S door closed
+open Workshop 8 9 E door
+open Workshop 1 8 N window
+open Workshop 1 10 S window
+open Workshop 1 11 S window
+open Workshop 10 11 N window
+open Workshop 11 10 S window
+open Workshop 6 8 N window
+open Workshop 7 9 E window
+open Workshop 4 1 W window
 open Workshop 6 1 W window
-open Workshop 10 1 W window
 open Workshop 11 1 W window
-open Workshop 9 6 E window
+open Workshop 11 4 S window
 open Workshop 11 6 S window
-open Workshop 5 10 W window
-open Workshop 6 11 E window
-open Workshop 10 7 N window
-person V Vixen f hat,scarf
-person B Blitzen m hat,scarf
-person N Noel m hat,scarf
-person T Tinsel m
-person F Frosty m
-person M Mrs_Claus f glasses
-person G Ginger m scarf
-person J Juniper f glasses,scarf
-person P Pebble f glasses,scarf
-person S Santa m hat
+open Workshop 1 1 W window
+open Workshop 1 2 N window
+open Workshop 1 3 N window
+person G Ginger m glasses,scarf
+person D Dasher m hat,glasses,scarf
+person S Santa m
+person B Blitzen m glasses
+person P Pebble f
+person M Mrs_Claus f hat,glasses
+person N Noel m glasses
+person J Juniper f hat
+person V Vixen f scarf
+person F Frosty m hat,glasses,scarf
 silent ? Star m
-barred animals VB A B D E F G off a g b u
-barred outdoors F A B D E F G off g
-clue V is line row 1
-clue V is beside k
-clue B is sees g
-clue N is sees k
-clue T is line row j
-clue F only beside n
-clue M others scarf 2
-clue G dist B 9
-clue J is on u
-clue P is in C
-clue P is not sees 6
-clue S is beside 3
-clue * more F A
-extra B is col 6
-extra N is row 11
-extra N is in C|F
-extra T is in C|E
-extra F is line col n
-extra F is not sees k
-extra M is in D
-extra M is col 1
-extra G is line col 1
-extra P is col 7
-extra S is line row 3
-solution V=1:4:9 B=1:1:6 N=1:11:4 T=1:10:2 F=1:6:8 M=1:2:1 G=1:9:5 J=1:5:3 P=1:8:7 S=1:7:10 ?=1:3:11
+barred animals DBV A B C D F G off g b u
+barred outdoors F A B C D F G off g
+clue G dist B 14
+clue D is row 8
+clue S is line row b
+clue B notwith S
+clue P is not sees y
+clue M with N
+clue N is in F
+clue N offset P -1 1
+clue J is in A
+clue V is in A|E
+clue F offset J 3 2
+extra G is in A|D
+extra G is not sees z
+extra S is line col 6
+extra B is not sees j
+extra P is sees 6
+extra P is line col b
+extra M is in B|F
+extra N is line col m
+extra J is border
+extra J is beside z
+extra V is sees w
+extra F is line col z
+solution G=1:7:1 D=1:8:10 S=1:2:6 B=1:3:11 P=1:11:4 M=1:9:3 N=1:10:5 J=1:1:7 V=1:5:8 F=1:4:9 ?=1:6:2
 ''',
   '''
 case christmas-huge-131
@@ -64134,90 +64077,89 @@ case christmas-huge-132
 setting village
 lost candy_cane
 area A Snowy Lane
-area B Square
-area C Post Office
-area D Bakery
-area E Ice Rink
-area F Market
-area G Inn
-kind p block fence
-kind n block snow pile
-kind 7 block pine tree
-kind i block hedge
-kind g sit sleigh
-kind j sit sledge
-kind e block postbox
-kind Z block floor lamp
-kind o block bread oven
-kind u block till counter
-kind 9 block ice sculpture
-kind y block stall
+area B Bakery
+area C Market
+area D Inn
+area E Post Office
+area F Ice Rink
+area G Square
 kind 4 sit wagon
+kind p block fence
+kind o block bread oven
+kind z block pastry case
+kind y block stall
+kind w sit long bench
 kind h block long table
-kind a sit armchair
+kind f block fireplace
+kind e block postbox
+kind d block school desk
+kind 2 sit toboggan
+kind x block fir tree
+kind i block hedge
+kind j sit sledge
 grid Village 11 11
-F.. F.. F.. Fy. F.. G.. G.. Ga. D.. D.. D..
-F.. F.. F.. F.. F.. G.. G.. Gh7 D.. D.. D..
-F.. F46 F.. F.. F.. G.. G.. Gh7 Du4 Du4 Do.
-F.. F46 Fy. F.. F.. G.. G.. G.. D.. D.. D..
-A.. A.. A.. A.. A.. A.. A.. An. A.. A.. A..
-A7. A.. A.. A.. Ap1 Ap1 Ap1 A.. A.. A.. A..
-E.. E.. Ej. C.. C.. CZ. B.. B.. B.. B.. B..
-E.. E.. E.. C.. C.. Ce. B.. Bj. B.. B.. B..
-E.. Ej. E95 C.. C.. CZ. Bi2 Bi2 B.. B.. Bg3
-E.. E.. E95 C.. C.. C.. Bi2 B.. B.. B.. Bg3
-E.. E.. E.. C.. C.. C.. B.. B.. B.. B.. B..
-open Village 4 6 S door closed
-open Village 4 9 S door
-open Village 7 4 N door closed
-open Village 7 5 N window
-open Village 7 6 N window
-open Village 8 4 W window
-open Village 1 11 N window
-open Village 1 11 E window
-open Village 3 11 E window
-open Village 1 6 W window
-open Village 1 7 N window
-open Village 4 6 W window
-person C Comet m
-person J Juniper f hat
-person P Pebble f scarf
-person V Vixen f
+F.. F.. F29 D.. Df. D.. G.. G.. G.. G.. Gia
+F.. F.. F29 D.. D.. D.. G.. G.. G.. Gj. Gia
+F.. F.. F.. D.. D.. D.. Gj. G.. G.. G.. Gx.
+A41 A.. A.. A.. A.. Ap2 Ap2 Ap2 A.. A.. A..
+A41 A.. A.. A.. A.. A.. A.. A.. A.. A.. A..
+C.. C.. C.. C.. C.. E.. E.. E.. Bz4 B.. B..
+C45 C45 C.. C.. C.. E.. E.. E.. Bz4 B.. B..
+Cy. C.. Cw6 Cw6 Cw6 E.. E.. Ed. B.. B.. B..
+C.. C.. C.. C.. C.. E.. E.. Ee. B.. Bz3 Bz3
+C.. C.. Cy. Ch7 Ch7 Ed. E.. E.. B.. B.. Bo.
+C.. C.. C.. C.. C.. Ew8 Ew8 Ew8 B.. B.. B..
+open Village 3 4 S door
+open Village 6 6 N door
+open Village 6 11 N door
+open Village 7 11 E window
+open Village 9 11 E window
+open Village 11 11 E window
+open Village 1 4 N window
+open Village 1 5 N window
+open Village 1 6 E window
+open Village 6 8 N window
+open Village 9 6 W window
+open Village 11 7 S window
+person P Pebble f
+person F Frosty m
 person S Santa m
-person G Ginger m scarf
-person B Blitzen m hat,glasses
-person N Noel m hat
-person D Dasher m hat
-person M Mrs_Claus f scarf
+person G Ginger m
+person C Comet m
+person J Juniper f
+person D Dasher m scarf
+person N Noel m glasses
+person T Tinsel m glasses
+person V Vixen f hat,glasses,scarf
 silent ? Candy_cane m
-barred animals CVBD C D G off g j 4 a
-clue C dir M -1 -1
-clue C is line row o
-clue J only beside o
-clue P alone
-clue P is not beside a
-clue V others scarf 1
-clue S is sees p
-clue G is on j
-clue B others hat 1
-clue B is in B|G
-clue N is not in A
-clue N offset S 1 *
-clue N is col 10
-clue D is line col n
-clue M is in F|G
-clue * group m not border
-extra C is line col y
-extra P is not sees g
-extra V is in E|F
-extra V is corner
-extra S is in C|F
-extra G is in E|G
-extra B is sees g
-extra D is not sees i
-extra M is in A|F
-extra M is sees y
-solution C=1:3:3 J=1:2:11 P=1:1:6 V=1:11:1 S=1:7:5 G=1:9:2 B=1:10:9 N=1:8:10 D=1:6:8 M=1:4:4 ?=1:5:7
+barred animals CDV B D E off 4 w 2 j
+barred outdoors F B D E off 4 2
+clue P is sees p
+clue P is line row w
+clue F others any 1
+clue S offset F 1 *
+clue S is in D|E
+clue G is col 9
+clue C offset J * 2
+clue C is sees x
+clue J is in G
+clue D is not beside w
+clue D is line col 2
+clue N alonewith F
+clue T is col 5
+clue V is line row e
+clue V is col 2
+extra F is in A|E
+extra S is in B|E
+extra G is line row d
+extra C is beside j
+extra J is sees f
+extra J is line col w
+extra D is not sees 2
+extra N is in A|B
+extra N is in A|C
+extra T is in D|G
+solution P=1:8:6 F=1:5:4 S=1:6:7 G=1:10:9 C=1:3:10 J=1:1:8 D=1:11:3 N=1:4:1 T=1:2:5 V=1:9:2 ?=1:7:11
 ''',
   '''
 case christmas-huge-133
@@ -65085,100 +65027,98 @@ solution C=1:5:12 T=1:11:7 V=1:3:10 J=1:8:3 N=1:6:6 S=1:12:8 D=1:4:11 P=1:7:5 B=
 case christmas-huge-142
 setting workshop
 lost snow_globe
-area A Mail Room
-area B Loading Bay
-area C Store Room
-area D Toy Bench
-area E Wrapping Room
-area F Break Room
-area G Paint Room
+area A Loading Bay
+area B Break Room
+area C Wrapping Room
+area D Paint Room
+area E Toy Bench
+area F Mail Room
+area G Store Room
+kind q block crate
+kind y block ladder
+kind k block sack
+kind a sit armchair
+kind 6 block wrapping table
+kind r sit round rug
+kind j block paint pot
+kind 4 block drying rack
+kind w block workbench
+kind 3 block work table
 kind 2 block postbox
+kind b sit long bench
 kind 5 sit mail sacks
 kind u sit stool
-kind g sit sleigh
-kind n block snow pile
-kind y block ladder
-kind 0 sit wagon
-kind 7 block candle
-kind h block bookcase
-kind w block workbench
-kind k block sack
-kind 6 block wrapping table
-kind b sit long bench
-kind f block fireplace
-kind e sit two-seat sofa
-kind a sit armchair
-kind j block paint pot
+kind m block wardrobe
 grid Workshop 12 12
-E.. A.. A.. A.. A2. A.. Au. C.. Ch6 Ch6 C.. C..
-E.. E.. Eu. A.. A.. A51 A51 A.. C.. C.. C.. C7.
-E.. E.. E.. E.. A.. A.. A.. A.. F.. F.. C.. Fea
-E.. E.. Gj. E.. E.. A.. Au. A.. A.. F.. F.. Fea
-G.. G.. G.. E.. Eb8 A.. A.. A.. A.. Ff. F.. Fa.
-E.. E.. E.. E.. Eb8 E.. E.. E.. F.. F.. F.. F..
-E.. E.. E.. E.. Eb8 E67 E67 Eu. D.. D.. F.. D..
-E69 E.. E.. E.. B.. B.. B.. B.. D.. D.. D.. D..
-E69 E.. B.. B.. B.. B.. B.. B.. B.. B.. Dk. D..
-B.. B.. By3 By3 By3 B.. B.. B.. B.. B.. Dk. Dw.
-B.. B.. Bg2 B.. B.. Bn. B.. By4 By4 By4 Bn. B..
-B.. B.. Bg2 B.. B.. B05 B05 B.. B.. B.. B.. B..
-open Workshop 1 2 S door
-open Workshop 6 9 W door closed
-open Workshop 5 1 S door closed
-open Workshop 2 9 W door
-open Workshop 8 11 N door closed
-open Workshop 9 2 E door
+E.. G.. Gmb G.. C64 C64 C.. Cr. C.. C.. C.. A..
+E.. E.. Gmb G.. C.. C.. C63 C63 A.. C.. C.. A..
+Ek. E.. G.. Ek. C.. C.. C.. C.. A.. A.. A.. A..
+E37 Ew. E.. E.. E.. E.. B.. A.. A.. A.. A.. A..
+E37 E.. E.. E.. E.. B.. Ba. A.. Ay1 Ay1 Ay1 A..
+E.. E.. D.. E.. E.. Aq. A.. A.. A.. A.. A.. A..
+D.. D.. D.. E.. F.. Ay2 Ay2 Ay2 A.. A.. A.. A..
+D.. D.. D46 D.. F.. F.. F2. F.. F.. F.. A.. A..
+D.. D.. D46 D.. F.. F.. F5a F5a Fu. F59 F59 Ak.
+D.. D.. Dj. F.. F.. F.. F.. F.. F.. F.. A.. Aq.
+D.. D.. D.. F.. F.. F.. F.. F.. F.. Fu. A.. A..
+D.. D45 D45 F.. F.. F.. F.. Fb8 Fb8 Fb8 F.. A..
+open Workshop 3 3 S door closed
+open Workshop 3 5 S door
+open Workshop 5 6 W door
+open Workshop 7 3 E door
+open Workshop 7 5 N door
+open Workshop 2 10 S door
+open Workshop 5 6 S window
+open Workshop 1 5 N window
+open Workshop 1 9 S window
+open Workshop 1 10 N window
+open Workshop 8 1 W window
+open Workshop 10 1 W window
+open Workshop 12 1 S window
+open Workshop 2 1 W window
+open Workshop 6 5 E window
+open Workshop 8 8 N window
+open Workshop 12 4 S window
+open Workshop 12 11 N window
 open Workshop 1 2 N window
-open Workshop 1 4 N window
-open Workshop 1 9 N window
-open Workshop 1 12 E window
-open Workshop 8 9 W window
-open Workshop 9 11 W window
-open Workshop 10 12 E window
-open Workshop 4 1 W window
-open Workshop 7 1 W window
-open Workshop 7 5 S window
-open Workshop 5 12 E window
-open Workshop 5 1 W window
-person N Noel m scarf
-person S Santa m hat
-person V Vixen f hat
-person G Ginger m hat
-person F Frosty m glasses
-person J Juniper f scarf
-person T Tinsel m
-person M Mrs_Claus f
+person J Juniper f
+person D Dasher m hat
+person B Blitzen m
 person C Comet m
-person D Dasher m glasses
-person B Blitzen m hat,glasses,scarf
+person G Ginger m scarf
+person P Pebble f
+person N Noel m
+person F Frosty m
+person M Mrs_Claus f hat
+person V Vixen f scarf
+person S Santa m hat,glasses
 silent ? Snow_globe m
-barred animals VCDB A C D E F G off 5 u g 0 b e a
-barred outdoors F A C D E F G off g 0
-clue N is beside 6
-clue N only beside b
-clue S only beside u
-clue V is line row k
-clue V is line col u
-clue G is col 3
-clue F is beside y
-clue J others m 3
-clue T is line col b
-clue M is not sees k
-clue C is sees 6
-clue D dir V 0 -1
-clue B offset C 2 3
-extra S is in E|G
-extra V is line row w
-extra G is line col g
-extra F is line row 0
-extra F is line col h
-extra J is in E
-extra T is in A
-extra M is in E|F
-extra C is line col y
-extra D is line row 6
-extra D is not sees 6
-solution N=1:6:6 S=1:2:2 V=1:10:8 G=1:7:3 F=1:12:10 J=1:4:1 T=1:3:5 M=1:5:11 C=1:9:9 D=1:8:7 B=1:11:12 ?=1:1:4
+barred animals DBCV B C D E F G off a b 5 u
+barred outdoors F B C D E F G
+clue J is sees 6
+clue J others scarf 1
+clue D is areacorner
+clue D is not sees y
+clue B is line row 3
+clue B is col 10
+clue C is front window
+clue G is col 4
+clue G is sees b
+clue P dir N 1 -1
+clue P is line row 5
+clue N is line row q
+clue F dir V 0 1
+clue M is in A|F
+clue M is row 10
+clue V is not on u
+clue S is beside r
+extra J is not sees 5
+extra P is in D|G
+extra N is in E
+extra F is line row k
+extra M is in B|F
+extra V is line col b
+solution J=1:8:5 D=1:11:11 B=1:4:10 C=1:2:9 G=1:12:4 P=1:9:1 N=1:6:2 F=1:3:12 M=1:10:6 V=1:5:8 S=1:1:7 ?=1:7:3
 ''',
   '''
 case christmas-huge-143
@@ -65279,93 +65219,97 @@ case christmas-huge-144
 setting village
 lost wreath
 area A Snowy Lane
-area B Ice Rink
-area C Square
-area D Market
-area E Inn
-area F Post Office
-area G Bakery
-kind 0 block log pile
+area B Bakery
+area C Inn
+area D Post Office
+area E Market
+area F Ice Rink
+area G Square
 kind i block hedge
-kind 4 sit wagon
-kind 2 sit toboggan
-kind j sit sledge
-kind 9 block ice sculpture
-kind g sit sleigh
-kind m sit garden bench
-kind l block lantern
-kind y block stall
+kind 0 block log pile
+kind u block till counter
+kind z block pastry case
+kind s block bread rack
 kind t block small table
 kind e block postbox
 kind 3 sit mail sacks
-kind 5 block service desk
-kind u block till counter
-kind c sit stool
+kind Z block floor lamp
+kind d block school desk
+kind y block stall
+kind h block long table
+kind m sit garden bench
+kind w sit long bench
+kind 2 sit toboggan
+kind j sit sledge
+kind l block lantern
 grid Village 12 12
-D.. D.. D.. Dy. D.. G.. G.. Gu9 Gu9 Et. E.. E..
-Dy. Dl. D.. D.. D.. Gc. G.. G.. G.. Et. E.. E..
-A.. A.. A.. A.. A.. A43 A.. A.. A.. A.. A.. A..
-A.. Ai2 Ai2 A.. A.. A43 A.. A.. A.. A01 A01 A01
-B.. B.. B.. B.. F.. F.. F.. C.. C.. C.. Cm. C..
-B95 B.. B.. B.. F.. F.. F.. C.. C.. C.. C.. C..
-B95 B.. B.. B.. F.. F37 F.. Cg6 Cg6 C.. C.. Cl.
-B.. B.. B24 B24 F.. F37 F.. C.. C.. C.. C.. Cl.
-Bj. B.. B.. B.. F.. F58 F.. C.. C.. C.. Cj. C..
-B.. B.. B.. B.. Fe. F58 F.. C.. C.. C.. C.. C..
-B.. Bj. B.. B.. F.. F.. F.. C.. C.. C.. C.. Cj.
-B.. B.. B.. B.. F.. F.. F.. C.. C.. C.. Cm. C..
-open Village 2 8 S door closed
-open Village 2 12 S door closed
-open Village 5 5 N door
-open Village 1 11 N window
-open Village 2 10 S window
-open Village 6 7 E window
-open Village 9 5 W window
+Em. E.. E.. E.. E.. D.. D.. D.. D.. B.. B.. B..
+Eh8 Eh8 E.. Ey. E.. D.. D.. D.. D37 B.. B.. Bs.
+Ew9 Ew9 Ew9 E.. E.. D.. Dd. D.. D37 B.. B.. B..
+E.. E.. E.. E.. E.. D.. D.. D.. D.. B.. B.. Bz5
+Ey. E.. E.. Em. E.. D.. D.. DZ. D.. Bu4 Bu4 Bz5
+E.. E.. E.. E.. E.. D.. DZ. D.. D.. B.. B.. B..
+E.. E.. E.. E.. E.. Dd. De. D.. D36 B.. B.. B..
+E.. E.. E.. E.. E.. D.. D.. D.. D36 B.. B.. B..
+A.. A.. A.. A.. Ai2 Ai2 A.. A.. A.. A.. A.. A..
+A.. A.. A03 A03 A03 A.. A.. A.. A.. A.. Ai1 Ai1
+F.. F2a F2a F.. C.. C.. Ct. G.. G.. Gl. G.. G..
+F.. F.. Fj. F.. C.. C.. C.. G.. G.. G.. G.. Gl.
+open Village 8 8 S door
+open Village 8 12 S door
+open Village 11 6 N door
+open Village 1 12 N window
+open Village 1 12 E window
+open Village 4 12 E window
+open Village 11 5 N window
+open Village 11 7 N window
 open Village 12 5 W window
-open Village 1 6 N window
+open Village 1 6 W window
 open Village 1 8 N window
-open Village 2 6 S window
-person T Tinsel m hat
-person V Vixen f hat,glasses
-person C Comet m hat,scarf
+open Village 7 6 W window
+person B Blitzen m scarf
+person P Pebble f hat,glasses,scarf
+person S Santa m hat
 person N Noel m hat,scarf
-person M Mrs_Claus f hat,glasses,scarf
-person G Ginger m glasses
-person P Pebble f glasses
-person D Dasher m
-person B Blitzen m
-person S Santa m scarf
-person J Juniper f scarf
+person C Comet m hat,scarf
+person T Tinsel m hat,scarf
+person V Vixen f scarf
+person F Frosty m hat,scarf
+person J Juniper f
+person M Mrs_Claus f glasses,scarf
+person G Ginger m
 silent ? Wreath m
-barred animals VCDB E F G off 4 2 j g m 3 c
-clue T only beside 5
-clue V offset S 3 1
-clue C offset M -2 *
-clue C is beside 9
-clue N is beside u
-clue M is col 8
-clue G is in C|D
-clue G is line col g
-clue P is sees e
-clue P is not front door
-clue D others hat 1
-clue D is line col y
-clue B is row 9
-clue S is line row t
-clue J is beside m
-extra T is line col c
-extra V is line col 0
-extra V is in B|C
-extra C is line col l
-extra M is in C|F
-extra M is not sees m
-extra G is not sees l
-extra P is not sees 3
-extra D is in B|E
-extra B is in B
-extra S only beside t
-extra J is row 12
-solution T=1:11:6 V=1:5:12 C=1:6:2 N=1:1:7 M=1:8:8 G=1:10:9 P=1:3:5 D=1:7:4 B=1:9:3 S=1:2:11 J=1:12:10 ?=1:4:1
+barred animals BCV B C D off 3 m w 2 j
+barred outdoors F B C D off 2
+clue B dist P 5
+clue B with C
+clue P is beside Z x2
+clue S is line col e
+clue N dir C 1 -1
+clue N is in C|F
+clue C is row 8
+clue T is line row s
+clue V only beside m
+clue V is sees y
+clue F offset C * -3
+clue J offset M -2 *
+clue J is line col l
+clue M is sees z
+clue M only beside i
+clue G alonewith P
+clue * count 1 on w
+extra B is not sees z
+extra S is not sees d
+extra S is not sees 3
+extra N is row 11
+extra C is not sees w
+extra T is not sees y
+extra F is line col y
+extra F is row 3
+extra J is in B
+extra G is not sees 0
+extra G is in C|D
+solution B=1:4:5 P=1:6:8 S=1:12:7 N=1:11:2 C=1:8:4 T=1:2:11 V=1:5:3 F=1:3:1 J=1:7:10 M=1:9:12 G=1:1:6 ?=1:10:9
 ''',
   '''
 case christmas-huge-145
@@ -66227,101 +66171,104 @@ solution N=1:11:10 V=1:3:11 C=1:4:8 G=1:9:9 T=1:7:2 M=1:12:3 F=1:1:6 B=1:8:12 P=
 case christmas-huge-154
 setting workshop
 lost toy_train
-area A Toy Bench
+area A Break Room
 area B Paint Room
 area C Wrapping Room
-area D Store Room
+area D Mail Room
 area E Loading Bay
-area F Break Room
-area G Mail Room
-kind w block workbench
-kind 3 block work table
-kind u sit stool
+area F Toy Bench
+area G Store Room
+kind x block fir tree
 kind j block paint pot
 kind 6 block wrapping table
-kind k block sack
-kind t block small table
-kind p sit long rug
-kind y block ladder
-kind s block shelf
-kind g sit sleigh
-kind n block snow pile
-kind z block pool table
-kind 2 block postbox
 kind b sit long bench
+kind 2 block postbox
+kind 5 sit mail sacks
+kind d block school desk
+kind u sit stool
+kind q block crate
+kind y block ladder
+kind w block workbench
+kind k block sack
+kind s block shelf
+kind h block bookcase
 grid Workshop 12 12
-A.. C.. C.. C64 C64 C.. C.. C.. C.. E.. E.. E..
-A.. A.. C.. C.. C.. Ct. C.. E.. E.. E.. E.. E..
-A.. A.. C.. C.. C.. Cu. C.. C.. E.. Ey9 Ey9 Ey9
-A.. Aw. C63 C63 Ck. Cu. Ct. C.. E.. E.. E.. E..
-Au. A.. A.. Ds. C.. Cp5 Ck. C.. E.. E.. En. E..
-A32 A.. A.. D.. D.. Cp5 C.. C.. C.. E.. E.. Ey8
-A32 A.. A.. D.. D.. Cp5 C.. C.. C.. C.. E.. Ey8
-Bj. A.. A.. D.. D.. D.. D.. Gu. G.. E.. En. Ey8
-B.. A.. A.. D.. D.. D.. G.. G.. Gu. G2. Eg7 Eg7
-B.. A.. A.. D.. D.. Dy6 G.. Gbb Gbb Gbb G.. G..
-A.. A.. A.. D.. D.. Dy6 G.. G.. G.. G.. F.. Fza
-A31 A31 A.. D.. D.. Dy6 G.. G.. G.. G.. F.. Fza
-open Workshop 1 2 S door
-open Workshop 10 4 W door
-open Workshop 10 1 S door closed
-open Workshop 8 9 N door closed
-open Workshop 11 11 N door
-open Workshop 6 9 E door closed
-open Workshop 2 1 W window
-open Workshop 3 1 W window
-open Workshop 5 1 W window
-open Workshop 10 1 W window
-open Workshop 1 5 N window
+F.. F.. F.. Fw. Bj. B.. B.. Bj. E.. E.. E.. E..
+F.. F.. F.. F.. B.. B.. B.. E.. Eq. E.. E.. E..
+F.. F.. F.. F.. Fk. B.. E.. E.. Ey4 Ey4 Ey4 Eq.
+F.. Fb5 Fu. Fb6 F.. B.. E.. E.. E.. E.. E.. E..
+F.. Fb5 F.. Fb6 F.. F.. E.. E.. E.. C.. C.. C..
+F.. Fb5 F.. Fb6 F.. G.. Gs. C.. C.. C.. C.. C..
+F.. F.. Fu. F.. G.. G.. G.. G.. C61 C61 C.. C..
+F.. D.. D.. Gy7 Gy7 Gy7 Gk. G.. Gh8 Gh8 C.. C..
+F.. D.. D.. D.. G.. G.. G.. G.. G.. C.. C.. C..
+Dd. D.. D.. D.. D.. G.. G.. G.. A.. C.. C.. Cb2
+Du. D.. D.. D.. D.. G.. G.. G.. Ax. A.. C.. Cb2
+D.. D53 D53 D2. D.. D.. Gk. G.. G.. Gs. G.. Cb2
+open Workshop 4 6 W door
+open Workshop 7 5 W door
+open Workshop 8 2 W door closed
+open Workshop 6 8 S door
+open Workshop 10 9 N door closed
+open Workshop 5 12 N door
+open Workshop 1 7 N window
+open Workshop 1 8 N window
 open Workshop 1 8 S window
-open Workshop 3 8 N window
+open Workshop 5 11 N window
+open Workshop 6 9 N window
+open Workshop 11 12 E window
+open Workshop 12 1 S window
+open Workshop 12 2 S window
 open Workshop 12 4 S window
-open Workshop 12 11 S window
-open Workshop 8 9 E window
-open Workshop 9 10 E window
-open Workshop 10 11 N window
-person B Blitzen m hat,glasses
-person N Noel m
-person V Vixen f
-person P Pebble f glasses,scarf
-person G Ginger m hat
-person S Santa m hat,scarf
-person J Juniper f hat
-person D Dasher m hat
+open Workshop 1 1 N window
+open Workshop 2 1 W window
+open Workshop 4 1 W window
+open Workshop 6 7 N window
+open Workshop 12 10 S window
+person C Comet m hat
+person B Blitzen m
+person T Tinsel m hat
+person G Ginger m
+person J Juniper f
+person P Pebble f
+person D Dasher m glasses
+person S Santa m glasses
+person M Mrs_Claus f
 person F Frosty m hat
-person C Comet m
-person M Mrs_Claus f hat
+person N Noel m scarf
 silent ? Toy_train m
-barred animals BVDC A B C D F G off u g b
-barred outdoors F A B C D F G off g
-clue B dir S -1 1
-clue B is line row k
-clue N others scarf 1
-clue V is col 12
-clue P is beside 3
-clue G dir V 0 -1
-clue S is in A|C
-clue S others m 1
-clue J is beside y
-clue D dist M 9
-clue D is beside n
-clue F is line row 3
-clue C diag G
-clue M is in G
-clue * count 0 on p
-extra B is line col u
-extra N is in B|C
-extra N is line col 6
-extra P is border
-extra P is line row y
-extra G is line row j
-extra S is line row n
-extra J is in B|D
-extra J is not border
-extra D is sees y
-extra C is not sees y
-extra M is row 12
-solution B=1:4:9 N=1:3:3 V=1:1:12 P=1:11:1 G=1:8:2 S=1:5:5 J=1:9:6 D=1:7:11 F=1:6:10 C=1:2:8 M=1:12:7 ?=1:10:4
+barred animals CBD A B C D F G off b 5 u
+barred outdoors F A B C D F G
+clue C offset D * 1
+clue C is front window
+clue B only beside q
+clue T is sees 2
+clue G is areacorner
+clue G is not border
+clue J others m 1
+clue J is front door
+clue P is col 5
+clue P is not sees u
+clue D is beside y
+clue S others f 1
+clue M is not on b
+clue F with D
+clue N is line col h
+clue N is row 9
+clue * group f not border
+clue * group hat not border
+extra B is line col q
+extra T is beside 2
+extra G is in G
+extra J is in D|G
+extra P is in B|D
+extra D is line row q
+extra S is line row j
+extra S is not sees q
+extra M is on u
+extra M is in C|F
+extra F is sees s
+solution C=1:5:9 B=1:2:12 T=1:11:4 G=1:6:6 J=1:8:2 P=1:10:5 D=1:3:8 S=1:1:1 M=1:7:3 F=1:4:7 N=1:9:10 ?=1:12:11
 ''',
   '''
 case christmas-huge-155
@@ -66426,96 +66373,92 @@ setting village
 lost present
 area A Snowy Lane
 area B Market
-area C Bakery
+area C Square
 area D Ice Rink
 area E Inn
-area F Square
-area G Post Office
-kind i block hedge
-kind j sit sledge
-kind l block lantern
-kind y block stall
+area F Post Office
+area G Bakery
 kind 4 sit wagon
-kind h block long table
-kind z block pastry case
-kind s block bread rack
-kind Z block floor lamp
-kind 2 sit toboggan
-kind n block snow pile
+kind j sit sledge
+kind y block stall
+kind m sit garden bench
+kind l block lantern
+kind g sit sleigh
+kind i block hedge
+kind 8 block snow bank
 kind b sit corner sofa
 kind r sit round rug
-kind a sit armchair
-kind g sit sleigh
-kind x block fir tree
 kind e block postbox
 kind 3 sit mail sacks
+kind o block bread oven
+kind 6 sit corner bench
 grid Village 12 12
-B.. B.. B.. By. B.. C.. C.. C.. C.. E.. E.. E..
-B.. B.. B.. B.. B.. C.. Cz4 Cs. C.. E.. E.. Ea.
-Bh3 B42 B.. B.. B.. CZ. Cz4 C.. C.. E.. E.. E..
-Bh3 B42 B.. B.. B.. Cz5 C.. C.. C.. Er. Eb7 Eb7
-B.. B.. B.. B.. By. Cz5 C.. C.. Cs. E.. E.. Eb7
-A.. A.. A.. A.. A.. A.. A.. A.. A.. A.. A.. A..
-Ai1 Ai1 Aj. A.. A.. A.. Al. A.. Aj. A.. A.. A..
-F.. F.. F.. F.. Fi9 G.. G.. G.. GZ. D.. D.. D..
-F.. Fl. Fx. Fi9 Fi9 G.. G.. GZ. Ge. D.. D.. Dn.
-F.. F.. F.. F.. F.. G.. G.. G.. G.. D.. D.. D..
-F.. F.. F.. Fl. F.. G.. G.. G.. G.. D.. D.. D..
-F.. F.. Fg8 Fg8 F.. G.. G.. G3a G3a D.. D26 D26
-open Village 5 8 S door
-open Village 5 11 S door
+D.. D.. D.. D.. Fe. F.. F.. B.. By. B.. B.. B..
+D.. D.. Dj. D.. F37 F37 F.. Bm. B.. B.. B.. B..
+Dj. D.. D.. D.. F.. F.. F.. B.. B.. B.. Bl. B..
+D.. D84 D.. D.. F36 F.. F.. B.. Bm. B.. By. B..
+D.. D84 D.. D.. F36 F.. F.. B.. Bl. B.. B.. B..
+A41 A.. Aj. Aj. A.. A.. A.. A.. A.. A.. A.. A..
+A41 A.. A.. A.. A.. A.. A.. A.. A.. A.. A.. A..
+C.. C.. C.. C.. C.. G.. G.. G.. G.. E.. E.. E..
+C.. C.. C.. C.. C.. G.. G.. G68 G68 E.. E.. Eb5
+C.. Cg2 Cg2 C.. C.. G.. G.. G.. G68 Er. Eb5 Eb5
+C.. C.. C.. Cj. C.. Go. G.. G.. G.. E.. E.. E..
+Ci3 Ci3 Cj. C.. C.. G.. G.. G.. G.. E.. E.. E..
+open Village 5 6 S door
 open Village 8 6 N door
-open Village 1 8 N window
-open Village 4 6 W window
-open Village 5 6 S window
-open Village 1 11 N window
-open Village 2 12 E window
-open Village 5 10 S window
-open Village 8 8 N window
-open Village 10 9 E window
-open Village 11 9 E window
-person G Ginger m glasses
-person M Mrs_Claus f
-person P Pebble f hat
-person S Santa m glasses,scarf
-person V Vixen f glasses
-person F Frosty m
-person B Blitzen m
-person T Tinsel m hat
-person J Juniper f scarf
+open Village 8 12 N door
+open Village 8 11 N window
+open Village 9 12 E window
+open Village 12 11 S window
+open Village 1 5 W window
+open Village 3 5 W window
+open Village 4 7 E window
+open Village 8 9 N window
+open Village 9 6 W window
+open Village 12 7 S window
+person G Ginger m
 person C Comet m hat,glasses
-person D Dasher m
+person T Tinsel m
+person N Noel m glasses,scarf
+person V Vixen f
+person B Blitzen m
+person P Pebble f
+person J Juniper f
+person S Santa m hat,scarf
+person D Dasher m hat,scarf
+person F Frosty m
 silent ? Present m
-barred animals VBCD C E G off j 4 2 b a g 3
-barred outdoors F C E G off 4 2 g
-clue G dist S 9
-clue G is line col b
-clue M others f 1
-clue M notwith V
-clue P is col 7
-clue S dist B 11
-clue V is in B|G
-clue F is line row g
-clue B others hat 1
-clue B is sees z
-clue T is beside 3
-clue J is row 10
-clue C dist D 9
-clue D is sees s
-clue D is not beside l
-clue * group scarf not border
-extra G is in C|E
-extra M is in F
-extra P is in C|F
-extra S is beside n
-extra S is line row Z
-extra V is row 3
-extra B is not sees j
-extra T is line row l
-extra J is in A|F
-extra J is not sees g
-extra C is line col g
-solution G=1:1:12 M=1:8:1 P=1:5:7 S=1:9:11 V=1:3:4 F=1:12:10 B=1:4:5 T=1:11:9 J=1:10:2 C=1:2:3 D=1:6:8 ?=1:7:6
+barred animals CVBD E F G off 4 j m g b 3 6
+barred outdoors F E F G off 4 g
+clue G is sees 3
+clue G is areacorner
+clue C is corner
+clue T offset V * -1
+clue N only beside b
+clue N is row 9
+clue V is col 2
+clue V is in C
+clue B is front window
+clue P is in B|F
+clue J is in D|G
+clue J is line row i
+clue S is row 5
+clue D dist S 2
+clue D is in C|D
+clue F with D
+clue * more F B
+clue * count 0 on j
+extra T is line col j
+extra T is not sees e
+extra B is in A|F
+extra P is col 7
+extra J is sees 6
+extra S is in C|F
+extra D is col 4
+extra F is not sees g
+extra F is sees j
+solution G=1:8:6 C=1:1:12 T=1:10:1 N=1:9:11 V=1:11:2 B=1:7:9 P=1:2:7 J=1:12:8 S=1:5:5 D=1:4:4 F=1:3:3 ?=1:6:10
 ''',
   '''
 case christmas-huge-157
@@ -67397,100 +67340,101 @@ solution G=1:5:3 P=1:2:2 C=1:8:8 D=1:6:7 S=1:7:12 T=1:10:5 B=1:11:9 F=1:12:10 J=
 case christmas-huge-166
 setting workshop
 lost star
-area A Mail Room
-area B Store Room
-area C Toy Bench
-area D Wrapping Room
-area E Paint Room
-area F Break Room
-area G Loading Bay
+area A Wrapping Room
+area B Toy Bench
+area C Mail Room
+area D Break Room
+area E Loading Bay
+area F Paint Room
+area G Store Room
+kind 6 block wrapping table
+kind r sit round rug
+kind u sit stool
+kind p sit long rug
+kind w block workbench
+kind 3 block work table
+kind k block sack
 kind 2 block postbox
 kind 5 sit mail sacks
-kind 1 block service desk
-kind k block sack
-kind h block bookcase
-kind w block workbench
-kind b sit long bench
-kind 6 block wrapping table
-kind u sit stool
-kind r sit round rug
-kind j block paint pot
-kind l block long table
+kind d block school desk
+kind i sit corner sofa
 kind a sit armchair
 kind 0 sit wagon
+kind n block snow pile
 kind y block ladder
+kind j block paint pot
+kind s block shelf
 grid Workshop 12 12
-A.. A.. A.. A.. A.. Fu. Fl8 F.. F.. E.. E.. Eb7
-A.. A.. A.. A.. F.. F.. Fl8 F.. F.. E.. E.. Eb7
-B.. A12 A12 A.. F.. F.. F.. Fa. F.. E.. Eu. Eb7
-Bh3 Bh3 A.. A.. A.. Fr. Fr. F.. E.. E.. E.. Ej.
-B.. B.. A.. A.. A.. F.. F.. Fu. E.. E.. E.. E..
-B.. B.. A.. A.. A51 A51 D.. Du. E.. C.. Cw. C..
-B.. Bk. A.. A.. A.. A2. D66 D.. C.. C.. C.. C..
-B.. G.. G.. G.. D.. Dr. D66 D.. D.. C.. C.. C..
-G.. G.. G09 G09 D.. D.. D.. D.. D.. C.. C.. C..
-G.. G.. Gya G.. D.. D.. D.. Du. D65 Cb4 Cb4 Cb4
-G.. G.. Gya G.. D.. Dr. D.. D.. D65 D.. C.. C..
-G.. G.. Gya G.. G.. G.. D.. D.. D.. D.. D.. Ck.
-open Workshop 5 6 W door
-open Workshop 6 2 E door
-open Workshop 8 5 N door
-open Workshop 4 9 N door closed
+F.. A.. A.. A62 A.. A.. G.. G.. Gya Gya Gya G..
+F.. Fj. C.. A62 A.. Ar. A.. G.. Gs. G.. G.. G..
+F.. Fj. C.. C.. A.. Ar. A.. D.. G.. G.. D.. D..
+F.. F.. C.. C.. A.. A61 A.. D.. D.. D.. D.. D..
+F.. F.. C.. C.. Au. A61 Ap3 D.. D.. Da. D.. D..
+F.. C2. C.. Cu. A.. A.. Ap3 D.. D.. Di7 Di7 D..
+C.. C.. C.. Cd. A.. A.. Ap3 A.. A.. E.. Di7 E08
+C.. C56 C56 C.. C.. A.. A.. A.. E.. E.. E.. E08
+C.. B.. B.. Bk. C.. B.. B35 E.. E.. E.. E.. E..
+B.. B.. B.. B.. B34 B.. B35 E.. Ey9 E.. E.. En.
+B.. B.. B.. B.. B34 En. E.. E.. Ey9 E.. E.. E..
+B.. Bw. B.. B.. B.. Bk. E.. E.. Ey9 E.. E.. E..
+open Workshop 1 2 W door
+open Workshop 4 3 W door
+open Workshop 1 7 W door
+open Workshop 3 8 W door
+open Workshop 9 6 N door closed
 open Workshop 7 9 S door
-open Workshop 8 5 W door closed
-open Workshop 1 2 N window
-open Workshop 1 5 N window
-open Workshop 7 3 S window
-open Workshop 5 1 W window
-open Workshop 7 1 W window
-open Workshop 8 1 E window
-open Workshop 7 12 E window
-open Workshop 9 12 E window
-open Workshop 11 5 W window
-open Workshop 12 7 S window
-open Workshop 12 7 W window
-open Workshop 1 10 N window
-open Workshop 1 12 E window
+open Workshop 1 3 N window
 open Workshop 1 6 N window
-person N Noel m scarf
-person P Pebble f
-person S Santa m glasses,scarf
-person T Tinsel m glasses,scarf
-person M Mrs_Claus f scarf
-person J Juniper f hat,glasses,scarf
-person G Ginger m hat
-person C Comet m hat,glasses,scarf
+open Workshop 7 9 E window
+open Workshop 10 7 E window
+open Workshop 10 7 S window
+open Workshop 11 1 W window
+open Workshop 7 1 W window
+open Workshop 3 12 E window
+open Workshop 5 12 E window
+open Workshop 7 11 W window
+open Workshop 1 1 W window
+open Workshop 2 1 W window
+open Workshop 1 7 N window
+open Workshop 1 8 N window
 person D Dasher m
-person V Vixen f hat,glasses
-person B Blitzen m hat,scarf
+person G Ginger m hat
+person S Santa m hat,scarf
+person V Vixen f
+person M Mrs_Claus f
+person B Blitzen m hat,glasses
+person T Tinsel m hat
+person C Comet m
+person F Frosty m hat
+person P Pebble f
+person J Juniper f glasses
 silent ? Star m
-barred animals CDVB A B C D E F off 5 b u a 0
-clue N others any 1
-clue P is beside r
-clue S others scarf 1
-clue T is in E|G
-clue M is sees 6
-clue J dist N 6
-clue J dist T 9
-clue J alonewith P
-clue G is col 5
-clue C is line row 6
-clue D is areacorner
-clue V is front door
-clue B only beside y
-clue B is row 11
-extra N is in E
-extra P is sees a
-extra P is line col u
-extra S is sees b
-extra S is line row 0
-extra T is not sees u
-extra T is col 12
-extra M is not sees y
-extra M is line row k
-extra G is not sees 5
-extra C is line row y
-solution N=1:3:11 P=1:4:8 S=1:9:10 T=1:1:12 M=1:7:9 J=1:5:7 G=1:6:5 C=1:10:1 D=1:12:6 V=1:8:4 B=1:11:2 ?=1:2:3
+barred animals DVBC A B C D F G off u 5 i a 0
+barred outdoors F A B C D F G off 0
+clue D only beside 0
+clue G is line row r
+clue G others hat 1
+clue S is line col 6
+clue V offset F -2 -2
+clue M is sees y
+clue B dist P 7
+clue T only beside s
+clue C is in E|G
+clue F is border
+clue P dir F -1 0
+clue J is row 5
+clue * count 0 on u
+extra G is in B|C
+extra S is in A|C
+extra V is line col a
+extra M is front window
+extra B is line row k
+extra T is not sees y
+extra C is not sees p
+extra P is not sees r
+extra P is col 5
+extra J is in F
+solution D=1:8:11 G=1:2:3 S=1:4:4 V=1:9:10 M=1:1:6 B=1:12:7 T=1:3:9 C=1:10:8 F=1:11:12 P=1:7:5 J=1:5:2 ?=1:6:1
 ''',
   '''
 case christmas-huge-167
@@ -67598,98 +67542,100 @@ case christmas-huge-168
 setting village
 lost mitten
 area A Snowy Lane
-area B Bakery
+area B Ice Rink
 area C Market
-area D Ice Rink
-area E Square
-area F Inn
-area G Post Office
-kind g sit sleigh
-kind n block snow pile
-kind 7 block pine tree
-kind 0 block log pile
-kind o block bread oven
-kind z block pastry case
-kind Z block floor lamp
-kind y block stall
+area D Inn
+area E Post Office
+area F Bakery
+area G Square
 kind 4 sit wagon
-kind m sit garden bench
-kind l block lantern
-kind 9 block ice sculpture
-kind x block fir tree
+kind j sit sledge
+kind 0 block log pile
+kind 2 sit toboggan
+kind n block snow pile
+kind y block stall
 kind h block long table
-kind a sit armchair
-kind r sit round rug
+kind q block crate
+kind f block fireplace
+kind 1 block piano
 kind e block postbox
+kind 5 block service desk
+kind d block school desk
+kind o block bread oven
+kind Z block floor lamp
+kind w sit long bench
+kind x block fir tree
 grid Village 12 12
-C.. C.. C.. Cl. C.. F.. Fa. F.. F.. Bz3 Bz3 B..
-C.. Cy. C.. C.. C.. F.. F.. F.. F.. B.. B.. B..
-C.. C.. C.. C.. Cm. F.. F.. F.. F.. B.. B.. Bz4
-C.. C.. C.. C.. Cm. F.. F.. F.. Fh8 B.. B.. Bz4
-C45 C.. C.. C.. C.. F.. F.. Fr. Fh8 B.. B.. B..
-C45 C.. C.. C.. C.. F.. Fa. F.. F.. Bo. B.. B..
-C.. Cl. Cy. C.. C.. F.. Fr. Fh9 Fh9 B.. B.. B..
-C.. C.. C.. C.. C.. F.. F.. F.. F.. BZ. Bo. B..
-A.. An. A.. A.. A.. A.. A.. A.. A02 A02 A02 A..
-A.. A.. A.. Ag1 Ag1 A.. A.. A.. An. A.. A7. A..
-D.. D96 D.. D.. Ge. G.. G.. E.. E.. Ex. E.. E..
-D.. D96 D.. D.. G.. G.. G.. E.. Eg7 Eg7 E.. E..
-open Village 8 8 S door
-open Village 8 12 S door
-open Village 11 7 N door closed
-open Village 1 12 N window
-open Village 4 12 E window
-open Village 8 11 S window
+G.. G.. G.. Gwa G.. D17 D17 D.. D.. Fo. F.. F..
+Gx. G.. G.. Gwa Gj. D.. D.. D.. D.. F.. F.. F..
+G.. Gj. G.. Gwa G.. D.. D.. D.. D.. F.. F.. FZ.
+G.. G.. G.. G.. G.. D.. D.. D.. Df. F.. F.. Fo.
+A41 A41 A.. Aj. Aj. A.. A02 A02 A02 A.. A.. A..
+A.. A.. A.. A.. A.. A.. A.. A.. A.. A.. A.. A..
+C.. C.. C.. C.. C46 E.. E.. E.. E.. B.. B.. B..
+C.. C.. Cq. C.. C46 E58 E58 Ee. E.. B.. Bn. B..
+C.. C.. Cy. C.. C.. E.. E.. E.. E.. B.. B.. B..
+C.. C.. C.. C.. Ch4 E59 E.. E.. Ed. B.. Bn. B..
+C.. C.. Cq. C.. Ch4 E59 E.. E.. E.. B23 B23 B..
+C.. Ch5 Ch5 Cy. C.. E.. E.. E.. E.. B.. B.. B..
+open Village 4 6 S door
+open Village 4 10 S door
+open Village 7 9 N door
+open Village 1 7 N window
 open Village 1 8 N window
-open Village 1 9 N window
-open Village 6 6 W window
-open Village 11 5 W window
-open Village 12 5 W window
-open Village 12 6 S window
-person B Blitzen m hat,glasses
-person G Ginger m hat
-person T Tinsel m
+open Village 4 7 S window
+open Village 8 6 W window
+open Village 10 6 W window
+open Village 11 9 E window
+open Village 1 11 N window
+open Village 1 12 E window
+open Village 3 12 E window
+person J Juniper f
 person N Noel m
-person F Frosty m scarf
-person V Vixen f hat,glasses
-person P Pebble f glasses
-person J Juniper f glasses
-person S Santa m glasses,scarf
-person M Mrs_Claus f
-person D Dasher m hat,glasses,scarf
+person S Santa m
+person B Blitzen m glasses
+person P Pebble f scarf
+person C Comet m glasses
+person T Tinsel m
+person F Frosty m glasses
+person D Dasher m scarf
+person G Ginger m hat
+person M Mrs_Claus f scarf
 silent ? Mitten m
-barred animals BVD B F G off g 4 m a
-barred outdoors F B F G off g 4
-clue B is sees n
-clue B is line row g
-clue G others f 1
-clue T is beside r
-clue N only beside y
-clue F is line col 4
-clue F is row 3
-clue V is not beside h
-clue P is line col 7
-clue P is line row z
-clue J dir B 0 1
-clue J is row 5
-clue J is sees r
-clue S is line row l
-clue M is beside o
-clue D is sees y
-clue * group glasses not border
-extra B is not sees h
-extra G is line col Z
-extra G is not sees n
-extra T is col 8
-extra N is not sees 4
-extra V is not sees 9
-extra V is line row e
-extra S is not sees r
-extra S is in C|F
-extra M is line row o
-extra D is line col l
-extra D is beside l
-solution B=1:10:6 G=1:12:10 T=1:6:8 N=1:1:2 F=1:3:1 V=1:11:9 P=1:4:11 J=1:5:7 S=1:7:5 M=1:8:12 D=1:2:4 ?=1:9:3
+barred animals BCD D E F off 4 j 2 w
+barred outdoors F D E F off 4 2
+clue J is in D|E
+clue J is line row Z
+clue N is beside 5
+clue N is row 11
+clue S is in C|E
+clue S is not sees e
+clue B is in G
+clue B is not beside x
+clue B is line row j
+clue P alonewith D
+clue P is line row 4
+clue C others hat 1
+clue C only beside q
+clue T is not in A
+clue T is line col y
+clue F is sees d
+clue D is not beside w
+clue G dist D 9
+clue M is line row 1
+clue M others m 0
+clue * more E D
+extra J is not sees 1
+extra S is not sees h
+extra P is in A|B
+extra C is sees h
+extra T is not sees y
+extra D is line row 5
+extra D is line col o
+extra G is not sees j
+extra G is not sees x
+extra M is sees o
+solution J=1:3:8 N=1:11:7 S=1:9:6 B=1:2:3 P=1:7:10 C=1:8:2 T=1:4:4 F=1:6:9 D=1:10:12 G=1:12:5 M=1:1:11 ?=1:5:1
 ''',
   '''
 case christmas-huge-169
@@ -68566,104 +68512,105 @@ solution J=1:4:11 G=1:6:12 F=1:12:8 C=1:11:1 V=1:10:6 D=1:9:3 S=1:1:9 P=1:5:2 N=
 case christmas-huge-178
 setting workshop
 lost candy_cane
-area A Break Room
-area B Toy Bench
-area C Store Room
-area D Loading Bay
-area E Paint Room
-area F Wrapping Room
-area G Mail Room
-kind l block long table
+area A Mail Room
+area B Wrapping Room
+area C Loading Bay
+area D Break Room
+area E Toy Bench
+area F Store Room
+area G Paint Room
+kind 2 block postbox
+kind b sit long bench
+kind 6 block wrapping table
+kind t block small table
 kind u sit stool
-kind w block workbench
-kind m block wardrobe
-kind y block ladder
-kind k block sack
-kind g sit sleigh
 kind 0 sit wagon
 kind n block snow pile
+kind y block ladder
+kind x block fir tree
+kind a sit armchair
+kind w block workbench
+kind k block sack
+kind h block bookcase
+kind 7 block candle
+kind m block wardrobe
 kind j block paint pot
-kind 3 block work table
-kind 6 block wrapping table
-kind 2 block postbox
-kind 1 block service desk
-kind b sit long bench
 grid Workshop 12 12
-D.. D.. D.. F.. F69 E.. E.. E.. E38 E38 E.. E..
-D.. D.. D.. D06 F69 F.. E.. E.. Ej. E.. E37 E..
-D.. D.. D.. D06 Dk. D.. C.. E.. E.. E.. E37 E..
-D.. D.. D.. Dg5 Dg5 D.. C.. Ck. C.. C.. C.. Ck.
-D.. D.. D.. D.. D.. D.. D.. C.. C.. Cm3 Cm3 C..
-D.. A.. A.. D.. Dn. Cm2 C.. C.. C.. C.. C.. C..
-D.. A.. Al1 D.. G.. Cm2 C.. C.. C.. C.. C.. C..
-D.. A.. Al1 Au. G1a G.. C.. Cy4 Cy4 Cy4 C.. C..
-D.. D.. A.. A.. G1a G.. G.. G.. B.. B.. B.. B..
-Dn. D.. A.. G.. Gbb G.. G.. G.. B.. Bw. B.. G..
-D.. D.. D.. G.. Gbb G.. G.. G.. G.. G2. G.. G..
-Dk. D.. G.. G.. Gbb Gu. G.. Gu. G.. G.. G.. G..
-open Workshop 1 6 S door
-open Workshop 3 7 N door
-open Workshop 8 6 E door
-open Workshop 9 12 N door
-open Workshop 9 4 S door
-open Workshop 6 3 N door closed
-open Workshop 6 2 W window
-open Workshop 7 3 E window
-open Workshop 8 2 S window
-open Workshop 9 12 E window
-open Workshop 3 7 W window
-open Workshop 6 6 N window
-open Workshop 6 12 E window
-open Workshop 1 8 N window
-open Workshop 1 10 N window
-open Workshop 1 11 N window
-open Workshop 1 4 N window
-open Workshop 1 5 N window
-open Workshop 12 3 N window
-open Workshop 12 7 S window
-open Workshop 12 9 S window
-person T Tinsel m
-person G Ginger m scarf
-person B Blitzen m hat
-person C Comet m glasses
+A.. A.. A.. A.. E.. E.. E.. E.. C.. C.. C.. Cy6
+A.. A.. Ab1 Ab1 Ab1 E.. Ek. E.. E.. C.. C.. Cy6
+A.. A.. A.. A.. A2. E.. Ew. E.. E.. Cn. C.. Cy6
+A.. A.. A.. A.. A.. D.. D.. Ek. C.. C.. C.. C..
+B.. B.. B.. B.. D.. Da. Dx. G.. C.. C.. Cy5 C..
+B.. B.. B.. D.. D.. D.. D.. G.. Gj. C.. Cy5 C04
+B.. B.. B.. B.. D.. D.. Da. G.. C.. C.. Cy5 C04
+B.. B62 B.. F.. F.. D.. F.. Gj. G.. Cn. C.. C..
+B.. B62 B.. F.. Fh8 Fh8 Fm9 G.. F.. F.. C.. C..
+B.. Bb3 F.. Fk. F.. F.. Fm9 F.. Fk. F.. C.. C..
+Bu. Bb3 F.. F.. F.. F.. F.. F.. F.. F.. F.. F..
+Bt. Bb3 B.. F.. F.. F.. F.. F.. Fh7 Fh7 F.. F7.
+open Workshop 1 5 W door
+open Workshop 4 6 W door
+open Workshop 5 3 N door
+open Workshop 6 8 W door
+open Workshop 8 5 N door closed
+open Workshop 1 8 E door
+open Workshop 1 3 N window
+open Workshop 3 1 W window
+open Workshop 5 1 W window
+open Workshop 7 1 W window
+open Workshop 9 1 W window
+open Workshop 1 6 N window
+open Workshop 1 7 N window
+open Workshop 3 9 E window
+open Workshop 11 11 N window
+open Workshop 12 4 S window
+open Workshop 12 6 S window
+open Workshop 5 8 E window
+open Workshop 7 8 E window
+person B Blitzen m hat,scarf
+person N Noel m scarf
+person T Tinsel m hat
+person D Dasher m hat
+person M Mrs_Claus f hat,glasses
 person F Frosty m hat
-person V Vixen f glasses
+person V Vixen f hat
+person G Ginger m hat
+person S Santa m glasses
+person P Pebble f
 person J Juniper f hat,glasses
-person P Pebble f scarf
-person M Mrs_Claus f scarf
-person N Noel m
-person D Dasher m
 silent ? Candy_cane m
-barred animals BCVD A B C E F G off u g 0 b
-barred outdoors F A B C E F G off g 0
-clue T is front door
-clue G is line row b
-clue G is line col j
-clue B offset N 2 -3
-clue C is col 2
-clue F is not beside u
-clue V is areacorner
-clue J others scarf 2
-clue J is sees b
-clue P only beside 1
-clue M is beside 2
-clue N is line col y
-clue D dist F 7
-clue * group hat not border
-extra T is in C|F
-extra G is not sees u
-extra B is beside g
-extra B is line row m
-extra C is not border
-extra F is beside n
-extra F is sees g
-extra V is line col l
-extra J is sees 2
-extra P is not sees y
-extra M is not sees b
-extra N is in E|G
-extra N is in C|E
-solution T=1:8:12 G=1:10:9 B=1:5:5 C=1:4:2 F=1:6:4 V=1:1:3 J=1:11:7 P=1:9:6 M=1:12:10 N=1:3:8 D=1:2:1 ?=1:7:11
+barred animals BDV A B D E F G off b u 0 a
+barred outdoors F A B D E F G off 0
+clue B only beside y
+clue N is sees j
+clue N with T
+clue N is beside x
+clue T dist M 3
+clue D is line col n
+clue M is areacorner
+clue F is in C
+clue V is row 9
+clue G alone
+clue S is line row k
+clue S is in B|C
+clue P offset J 1 -3
+clue J is line col b
+clue * count 1 on a
+extra B is line row j
+extra T is in D|F
+extra T is line row x
+extra D is beside n
+extra M is not sees k
+extra M is not border
+extra F is sees y
+extra F is not sees n
+extra G is not sees 0
+extra G is not sees y
+extra S is not sees u
+extra P is not sees a
+extra P is not sees b
+extra J is sees b
+solution B=1:8:11 N=1:6:7 T=1:5:6 D=1:2:10 M=1:7:5 F=1:1:9 V=1:9:12 G=1:11:8 S=1:10:2 P=1:4:1 J=1:3:4 ?=1:12:3
 ''',
   '''
 case christmas-huge-179
@@ -68763,96 +68710,98 @@ case christmas-huge-180
 setting village
 lost stocking
 area A Snowy Lane
-area B Inn
-area C Ice Rink
-area D Market
-area E Bakery
-area F Post Office
-area G Square
-kind i block hedge
-kind p block fence
-kind j sit sledge
-kind v sit long sofa
-kind r sit round rug
-kind a sit armchair
-kind 1 block piano
-kind 2 sit toboggan
-kind y block stall
-kind m sit garden bench
-kind 4 sit wagon
+area B Square
+area C Market
+area D Post Office
+area E Inn
+area F Ice Rink
+area G Bakery
+kind 0 block log pile
 kind l block lantern
-kind u block till counter
-kind s block bread rack
-kind Z block floor lamp
+kind 7 block pine tree
+kind n block snow pile
+kind i block hedge
+kind g sit sleigh
+kind y block stall
+kind 4 sit wagon
 kind e block postbox
-kind w sit long bench
+kind 5 block service desk
+kind d block school desk
+kind a sit armchair
+kind f block fireplace
+kind t block small table
+kind 8 block snow bank
+kind 9 block ice sculpture
+kind z block pastry case
+kind u block till counter
 grid Village 12 12
-G.. G.. G.. G.. Gl. F.. Fe. F.. F.. C.. C.. C..
-G.. G.. G.. G.. G.. FZ. F.. Fw8 F.. C.. C25 C..
-G.. G.. G.. G.. G.. F.. F.. Fw8 F.. Cj. C25 C..
-G.. G.. Gw9 Gw9 Gw9 F.. F.. Fw8 F.. C.. C.. C..
-A.. A.. A.. A.. A.. A.. A.. Ai1 A.. Ap2 Ap2 Ap2
-A.. A.. A.. A.. Aj. A.. Ai1 Ai1 A.. A.. A.. A..
-Dl. D.. D.. D.. D.. B.. B.. B.. B14 E.. Es. E..
-D.. Dy. D.. D46 D46 B.. B.. B.. B14 EZ. E.. EZ.
-D.. D.. D.. D.. D.. B.. B.. B.. Bv3 Eu7 Eu7 E..
-D.. D.. Dm. D.. D.. B.. Ba. B.. Bv3 E.. E.. E..
-Dl. D.. D.. D.. D.. B.. B.. B.. Bv3 E.. E.. E..
-D.. D.. D.. D.. Dy. Ba. B.. B.. Br. E.. E.. E..
-open Village 4 9 S door closed
-open Village 7 6 N door
-open Village 7 12 N door
-open Village 7 7 N window
-open Village 7 9 N window
-open Village 12 9 S window
-open Village 7 10 N window
-open Village 10 12 E window
-open Village 12 10 S window
-open Village 1 6 W window
+B.. B.. B.. Bg3 B.. D.. D.. D.. D.. F.. F.. F..
+Bi2 Bi2 B.. Bg3 B.. Dd. D.. De. D.. F.. F.. F..
+B.. B.. Bi4 Bi4 B.. D.. D.. D.. D.. F.. F.. F87
+B.. B.. Bi4 B.. Bl. D.. D.. D56 D.. F98 F.. F87
+B.. B.. B.. B.. B.. D.. D.. D56 D.. F98 F.. F..
+A.. An. A.. A.. A.. A.. A.. A.. A.. A7. Al. A..
+A.. A01 A01 A01 A.. A.. A.. A.. Al. A.. A.. A..
+C.. C.. C.. C.. C.. E.. Et. E.. Ea. G.. Gua Gua
+C.. C.. C.. C.. Cy. E.. E.. E.. Ef. G.. G.. G..
+C.. Cy. C45 C45 C.. E.. E.. Ea. E.. G.. G.. G..
+C.. C.. C.. C.. C.. E.. E.. E.. Et. Gz9 G.. G..
+Cl. C.. C.. C.. Cl. E.. E.. E.. E.. Gz9 G.. G..
+open Village 5 9 S door
+open Village 8 8 N door
+open Village 8 10 N door
+open Village 1 9 E window
 open Village 3 6 W window
-open Village 3 9 E window
-person D Dasher m glasses
-person M Mrs_Claus f hat
-person F Frosty m hat,scarf
-person J Juniper f glasses
-person B Blitzen m glasses,scarf
-person C Comet m
-person N Noel m hat
-person T Tinsel m hat,glasses
-person G Ginger m
-person V Vixen f glasses
+open Village 5 6 W window
+open Village 8 9 N window
+open Village 11 6 W window
+open Village 12 6 S window
+open Village 8 12 E window
+open Village 9 12 E window
+open Village 12 12 E window
+person D Dasher m hat,scarf
+person M Mrs_Claus f hat,glasses
 person S Santa m
+person J Juniper f hat,glasses
+person V Vixen f
+person C Comet m hat,scarf
+person N Noel m glasses
+person B Blitzen m glasses
+person P Pebble f scarf
+person F Frosty m hat,scarf
+person G Ginger m glasses
 silent ? Stocking m
-barred animals DBCV B E F off j v a 2 m 4 w
-barred outdoors F B E F off 2 4
-clue D is col 10
-clue D is not in C
-clue M is on r
-clue F dir M -1 0
-clue J others hat 2
-clue J offset T 2 -3
-clue B is line col j
-clue C is line row w
-clue C is border
-clue N is beside a
-clue T is line row 1
-clue G is not sees l
-clue V offset C 2 *
-clue S dist C 4
-clue S others m 1
-clue * group scarf beside y
-extra F is sees y
-extra J is line row m
-extra B is in C|D
-extra B is line col y
-extra C is in A|G
-extra N is col 7
-extra T is line col p
-extra T is not border
-extra G is not sees p
-extra G is sees Z
-extra S is not sees 1
-solution D=1:6:10 M=1:12:9 F=1:7:2 J=1:10:8 B=1:11:5 C=1:2:1 N=1:9:7 T=1:8:11 G=1:3:6 V=1:4:12 S=1:1:4 ?=1:5:3
+barred animals DVCB D E G off g 4 a
+barred outdoors F D E G off g 4
+clue D is col 6
+clue M is line row z
+clue S is sees 7
+clue S is not front door
+clue J is front window
+clue V is row 4
+clue V offset B -3 3
+clue C is line row 4
+clue N dist P 10
+clue N is areacorner
+clue B notwith S
+clue P is not sees z
+clue F is line row 9
+clue G with V
+clue G only beside g
+extra M is in A|E
+extra M is not sees a
+extra S is col 10
+extra J is not sees i
+extra J is not sees f
+extra V is in B
+extra N is not sees t
+extra B is not sees l
+extra B is sees 0
+extra P is not sees 5
+extra P is not sees 7
+extra F is sees 5
+extra G is line col 4
+solution D=1:6:6 M=1:11:7 S=1:9:10 J=1:1:9 V=1:4:4 C=1:10:5 N=1:12:12 B=1:7:1 P=1:3:11 F=1:5:2 G=1:2:3 ?=1:8:8
 ''',
   '''
 case christmas-huge-181
@@ -69738,98 +69687,95 @@ solution C=1:12:9 V=1:4:1 D=1:11:7 F=1:5:4 N=1:8:8 G=1:7:12 P=1:9:3 B=1:1:2 M=1:
 case christmas-huge-190
 setting workshop
 lost wreath
-area A Wrapping Room
-area B Toy Bench
-area C Store Room
-area D Break Room
-area E Loading Bay
-area F Mail Room
-area G Paint Room
-kind 6 block wrapping table
-kind t block small table
-kind u sit stool
-kind w block workbench
-kind 3 block work table
-kind m block wardrobe
-kind i sit corner sofa
-kind r sit round rug
+area A Loading Bay
+area B Break Room
+area C Mail Room
+area D Toy Bench
+area E Wrapping Room
+area F Paint Room
+area G Store Room
 kind q block crate
-kind g sit sleigh
 kind y block ladder
+kind n block snow pile
 kind k block sack
+kind l block long table
+kind u sit stool
 kind 2 block postbox
+kind 1 block service desk
+kind 5 sit mail sacks
+kind w block workbench
+kind 6 block wrapping table
 kind j block paint pot
+kind b sit long bench
+kind h block bookcase
+kind s block shelf
 grid Workshop 12 12
-D.. D.. D.. D.. F.. F.. F.. B.. B.. B.. B.. B..
-D.. D.. D.. D.. F.. F2. B.. B.. B.. B.. B.. B..
-D.. D.. D.. D.. F.. F.. B32 Bw. B.. B.. G.. G..
-Cm4 C.. Dr. Di5 Di5 A.. B32 B.. B.. B.. Gj. G..
-Cm4 C.. D.. A.. Di5 A.. A.. A.. B.. B33 B33 G..
-C.. C.. A.. A.. A.. A.. A.. A.. E.. E.. Eg6 Eg6
-E.. A.. A.. A.. A.. Au. A61 At. Au. E.. E.. E..
-Ek. E.. A.. A.. A.. At. A61 A.. E.. Ek. E.. E..
-E.. E.. A.. A.. A.. A.. E.. E.. E.. E.. E.. E..
-E.. E.. A.. E.. E.. E.. E.. E.. E.. E.. E.. E..
-E.. Ey8 Ey8 Ey8 E.. E.. E.. E.. E.. E.. E.. E..
-E.. Eq. E.. E.. E.. E.. E.. Eq. Ey7 Ey7 Ey7 E..
-open Workshop 3 5 W door
-open Workshop 5 2 E door
-open Workshop 6 3 N door
-open Workshop 1 8 W door closed
-open Workshop 3 12 N door
-open Workshop 9 3 W door closed
-open Workshop 7 2 W window
-open Workshop 8 8 E window
-open Workshop 8 8 S window
-open Workshop 1 9 N window
-open Workshop 1 10 N window
+C.. C.. C56 C56 C.. C.. C.. E.. B.. B.. B.. Bl2
+C.. C.. C.. C14 E.. E.. E67 E.. B.. B.. B.. Bl2
+C.. C.. C.. C14 E.. E.. E67 Dk. B.. B.. B.. Bu.
+C.. C.. C15 Cu. E.. A.. D.. D.. Bl3 Bl3 Bu. B..
+C.. C.. C15 C.. A.. A.. D.. Dw. D.. B.. B.. B..
+C.. C.. Cu. A.. A.. A.. Fj. D.. Dk. B.. B.. B..
+C.. C.. A.. A.. A.. F.. Fb8 D.. D.. F.. Fw. F..
+C2. C.. A.. A.. Aq. F.. Fb8 F.. F.. F.. F.. F..
+Ay1 A.. Ak. A.. A.. F.. Fb8 F.. F.. F.. F.. F..
+Ay1 A.. A.. A.. A.. G.. G.. F.. Fj. F.. G.. Gq.
+Ay1 A.. A.. G.. G.. Gs. G.. G.. G.. G.. G.. G..
+An. A.. Gh9 Gh9 G.. Gq. G.. G.. G.. G.. G.. G..
+open Workshop 2 6 N door
+open Workshop 2 9 W door
+open Workshop 5 9 E door
+open Workshop 7 10 N door
+open Workshop 10 6 N door
+open Workshop 7 2 E door closed
 open Workshop 1 11 N window
-open Workshop 5 1 W window
+open Workshop 1 12 E window
+open Workshop 3 12 E window
 open Workshop 1 2 N window
-open Workshop 2 1 W window
 open Workshop 1 7 N window
-open Workshop 5 12 S window
-person N Noel m hat
-person S Santa m hat
-person G Ginger m scarf
-person F Frosty m hat
-person V Vixen f glasses,scarf
-person M Mrs_Claus f hat,glasses,scarf
-person D Dasher m hat
-person B Blitzen m
-person J Juniper f hat,scarf
-person C Comet m glasses
+open Workshop 7 1 W window
+open Workshop 5 7 W window
+open Workshop 1 8 N window
+open Workshop 6 7 W window
+open Workshop 7 6 N window
+open Workshop 12 3 N window
+open Workshop 12 3 S window
+open Workshop 12 7 S window
+person F Frosty m scarf
+person V Vixen f glasses
+person G Ginger m
+person B Blitzen m scarf
 person T Tinsel m
+person N Noel m
+person C Comet m
+person D Dasher m scarf
+person S Santa m
+person M Mrs_Claus f
+person J Juniper f hat,glasses,scarf
 silent ? Wreath m
-barred animals VDBC A B C D F G off u i g
-barred outdoors F A B C D F G off g
-clue N is line row j
-clue S is beside y
-clue S is not sees q
-clue G alone
-clue G is front door
-clue F is line row t
-clue V only beside g
-clue M is beside u
-clue D is line col m
-clue B is beside k
-clue J is line row m
-clue J is in F|G
-clue C is row 11
-clue C is line col u
-clue T is in D
-extra N is in B|F
-extra S is areacorner
-extra G is in D|F
-extra F is sees k
-extra F is not sees u
-extra V is row 7
-extra D is not sees y
-extra B is sees y
-extra B is line col 3
-extra T is col 3
-extra T is not sees i
-solution N=1:4:8 S=1:10:4 G=1:3:5 F=1:8:2 V=1:7:11 M=1:6:6 D=1:12:1 B=1:9:10 J=1:5:12 C=1:11:9 T=1:1:3 ?=1:2:7
+barred animals VBCD B C D E F G off u 5 b
+barred outdoors F B C D E F G
+clue F is line row j
+clue V dir T 1 -1
+clue G is row 8
+clue G is sees w
+clue B is line row l
+clue T is line col q
+clue N is in D
+clue N is line row u
+clue C is col 5
+clue D dist S 8
+clue D is border
+clue S is col 7
+clue M is areacorner
+clue J is sees 1
+clue J is row 3
+extra T is in C|F
+extra T is in A|F
+extra N is beside w
+extra S is in B|F
+extra M is in B|D
+solution F=1:10:4 V=1:11:3 G=1:8:11 B=1:4:6 T=1:7:12 N=1:6:8 C=1:5:5 D=1:12:2 S=1:9:7 M=1:1:9 J=1:3:1 ?=1:2:10
 ''',
   '''
 case christmas-huge-191
@@ -69936,98 +69882,98 @@ case christmas-huge-192
 setting village
 lost present
 area A Snowy Lane
-area B Square
+area B Market
 area C Inn
-area D Bakery
-area E Market
-area F Post Office
-area G Ice Rink
-kind p block fence
-kind j sit sledge
-kind g sit sleigh
+area D Ice Rink
+area E Post Office
+area F Square
+area G Bakery
 kind i block hedge
-kind x block fir tree
-kind l block lantern
-kind t block small table
-kind 1 block piano
-kind k block bar counter
-kind z block pastry case
-kind c sit stool
+kind 7 block pine tree
 kind y block stall
+kind 4 sit wagon
+kind q block crate
+kind m sit garden bench
 kind h block long table
-kind e block postbox
-kind 3 sit mail sacks
-kind Z block floor lamp
-kind n block snow pile
+kind t block small table
+kind a sit armchair
 kind 2 sit toboggan
+kind j sit sledge
+kind e block postbox
+kind w sit long bench
+kind g sit sleigh
+kind o block bread oven
+kind u block till counter
 grid Village 12 12
-G.. G.. G.. G.. D.. D.. D.. E.. E.. Eh9 E.. E..
-G2c G.. G.. G.. Dz8 D.. D.. E.. E.. Eh9 E.. E..
-G2c G.. G.. Gn. Dz8 Dc. D.. E.. E.. E.. Ey. E..
-Aj. A.. A.. Aj. A.. A.. A.. A.. A.. Ag2 Ag2 A..
-A.. Ap1 Ap1 Ap1 A.. A.. A.. A.. A.. A.. A.. A..
-Bl. Bx. B.. B.. B.. F.. F.. F.. F.. C.. Ck7 Ck7
-B.. B.. B.. B.. B.. F.. F.. F.. F.. C.. C.. C..
-B.. B.. B.. Bl. B.. FZ. F.. F.. F3b C.. C.. C..
-B.. B.. Bi4 Bi4 B.. F.. F.. FZ. F3b C.. C.. C..
-B.. B.. B.. B.. B.. F.. Fe. F.. F.. C.. C.. Ct.
-B.. B.. B.. Bi5 B.. F.. F.. F.. F.. C.. Ct. C16
-Bg3 Bg3 B.. Bi5 B.. F3a F3a F.. F.. C.. C.. C16
-open Village 3 7 S door
-open Village 6 7 N door
-open Village 6 10 N door
-open Village 6 12 N window
-open Village 7 12 E window
-open Village 9 12 E window
-open Village 1 5 N window
-open Village 1 6 N window
-open Village 2 7 E window
-open Village 6 9 N window
-open Village 7 6 W window
-open Village 9 6 W window
-person M Mrs_Claus f hat
-person D Dasher m hat
+B.. B.. B.. B.. B.. C.. C.. Ca. C.. Ew7 Ew7 Ew7
+B.. Bq. B.. B.. B.. C.. C.. C.. C.. E.. E.. E..
+B.. Bm. B.. B43 B43 Ct. C.. C.. Ch4 Ee. E.. E..
+By. B.. B.. B.. B.. C.. C.. C.. Ch4 E.. E.. E..
+B.. B.. B.. B.. Bq. Ch5 Ch5 Ca. C.. E.. E.. E..
+Bm. By. B.. B.. B.. Ct. C.. C.. C.. E.. E.. E..
+A.. A.. A.. A.. A.. A.. A.. A.. A.. A.. A.. Ai2
+A.. A.. A.. Ai1 Ai1 A.. A.. A.. A.. A7. A.. Ai2
+F.. F.. F.. Fg9 Fg9 G.. Go. G.. G.. D.. D.. Dj.
+F.. F.. F.. F.. F.. Gua Gua G.. G.. D.. D26 D..
+F.. Fi8 F.. F.. F.. G.. G.. Gub Gub D.. D26 D..
+Fi8 Fi8 F.. F.. F.. G.. G.. G.. Go. D.. D.. D..
+open Village 6 9 S door
+open Village 6 10 S door closed
+open Village 9 6 N door
+open Village 1 8 N window
+open Village 1 9 N window
+open Village 6 6 W window
+open Village 1 12 E window
+open Village 2 12 E window
+open Village 6 11 S window
+open Village 9 8 N window
+open Village 9 9 E window
+open Village 12 9 E window
+person N Noel m glasses,scarf
+person D Dasher m hat,scarf
 person C Comet m
-person N Noel m
-person S Santa m hat
-person B Blitzen m hat
-person T Tinsel m
-person F Frosty m
-person P Pebble f
-person G Ginger m glasses,scarf
-person V Vixen f hat,scarf
+person M Mrs_Claus f scarf
+person T Tinsel m scarf
+person J Juniper f hat
+person F Frosty m glasses
+person G Ginger m glasses
+person B Blitzen m hat,scarf
+person P Pebble f hat,glasses,scarf
+person V Vixen f scarf
 silent ? Present m
-barred animals DCBV C D F off j g c 3 2
-barred outdoors F C D F off g 2
-clue M is not sees 2
-clue D dist P 8
-clue D is col 2
-clue C is line col 2
-clue N is sees g
-clue N is sees k
-clue S is line row p
-clue B alonewith M
-clue T alonewith N G
-clue T is not beside t
-clue F is line col c
-clue P is beside 3
-clue G is row 10
-clue V dist G 10
-clue V is sees h
-extra M is line col j
-extra M is in B|G
-extra D is not sees i
-extra C is line row Z
-extra S is not sees j
-extra S is not sees k
-extra B is line col p
-extra B is not sees p
-extra T is line col t
-extra P is line row 1
-extra P is line row t
-extra G is in C
-extra V is line row h
-solution M=1:1:4 D=1:8:2 C=1:9:1 N=1:6:10 S=1:5:5 B=1:3:3 T=1:7:12 F=1:4:6 P=1:11:7 G=1:10:11 V=1:2:9 ?=1:12:8
+barred animals DCBV C E G off 4 m a 2 j w g
+barred outdoors F C E G off 4 2 g
+clue N is front window
+clue D is sees 7
+clue C is col 3
+clue M dir B 0 1
+clue M is line row h
+clue T offset P -3 -3
+clue T alonewith J P
+clue J is not beside i
+clue F is in F
+clue G dir B 1 -1
+clue G is on g
+clue B is line row m
+clue P is in C|F
+clue V alonewith N
+clue V is line row i
+clue * count 1 on m
+clue * count 0 on a
+extra N is sees o
+extra N is in D|E
+extra D is not sees h
+extra D is not sees w
+extra C is in A|C
+extra M is in E
+extra T is sees t
+extra J is in C|D
+extra J is line row w
+extra F is line col m
+extra F is border
+extra P is line col o
+extra V is in A|D
+solution N=1:12:10 D=1:8:8 C=1:7:3 M=1:4:11 T=1:2:6 J=1:1:7 F=1:10:1 G=1:9:4 B=1:6:5 P=1:5:9 V=1:11:12 ?=1:3:2
 ''',
   '''
 case christmas-huge-193

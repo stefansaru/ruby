@@ -151,7 +151,8 @@ void main() {
       // sacks, suitcase, luggage rack, pine tree and fallen tree, and four
       // furniture tops. One fewer since 2026-12-11: the chair's row went
       // with the chair (owner: "A stool instead"; the stool keeps its own).
-      expect(catCanBeOn.values.where((bool b) => b).length, 95);
+      // 96 since the rope coil on the Ship's Deck (2026-12-15).
+      expect(catCanBeOn.values.where((bool b) => b).length, 96);
       // The statue is a cat's seat, not a furniture top: a Cats case writes
       // it `sit`; people keep it blocked.
       final statue = catSettings

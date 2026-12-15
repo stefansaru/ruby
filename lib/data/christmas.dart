@@ -212,7 +212,7 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       AreaSpec('Store Room', 'skqyhm7'),
       // The mail sacks in place of Santa's toy sack (room audit, owner
       // 2026-12-05, "Approve all").
-      AreaSpec('Mail Room', 'ub251', must: '2', grid: 1),
+      AreaSpec('Mail Room', 'dub251', must: '2', grid: 1),
       AreaSpec('Break Room', 'aurxflbeiz'),
       AreaSpec('Loading Bay', 'gqn0yk', must: 'g0q', indoor: false, grid: 1),
     ],
@@ -224,6 +224,7 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       KindSpec('t', 'small table', sit: false),
       KindSpec('r', 'round rug', sit: true),
       KindSpec('q', 'crate', sit: false),
+      KindSpec('d', 'school desk', sit: false),
       KindSpec('a', 'armchair', sit: true),
       KindSpec('x', 'fir tree', sit: false),
       KindSpec('f', 'fireplace', sit: false),
@@ -381,7 +382,7 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       // (TODO 337, 2026-12-11): their light when they have no window
       // (GEN-088). The Inn has its fireplace.
       AreaSpec('Bakery', 'tcsouz6Z', must: 'ouz'),
-      AreaSpec('Post Office', '3we5Z', must: 'e'),
+      AreaSpec('Post Office', 'd3we5Z', must: 'e'),
       AreaSpec('Ice Rink', 'jn892', indoor: false),
       AreaSpec('Snowy Lane', 'nlgpi047j', indoor: false),
       // The pool table left the Inn on 2026-12-02 to free a code for the
@@ -401,6 +402,7 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       // replaced in the Bakery: the place's 36 codes are all in use.
       KindSpec('s', 'bread rack', sit: false),
       KindSpec('o', 'bread oven', sit: false),
+      KindSpec('d', 'school desk', sit: false),
       // Drawn for the trains; in the Inn since 2026-12-05 (room audit).
       KindSpec('k', 'bar counter', sit: false, shape: Shape.two),
       KindSpec('n', 'snow pile', sit: false),
