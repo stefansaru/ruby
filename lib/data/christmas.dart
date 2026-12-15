@@ -136,7 +136,7 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       AreaSpec('Bedroom', 'brcyzh9', must: 'b', grid: 1),
       AreaSpec('Kitchen', 'ctsodw5j', must: 'owj', grid: 0),
       AreaSpec('Hall', 'rxhz2v89'),
-      AreaSpec('Pantry', 's41yek9', must: 'sek', grid: 0),
+      AreaSpec('Pantry', 's41ek9', must: 'sek', grid: 0),
       AreaSpec('Porch', 'cnlv50', indoor: false, grid: 0),
       AreaSpec('Snowy Yard', 'nlgp0m67', indoor: false, grid: 0),
     ],
@@ -206,15 +206,15 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       // A candle in every workroom (TODO 328, night of 2026-12-10; the
       // Break Room has its fire and its tree): their light when they have
       // no window (GEN-088).
-      AreaSpec('Toy Bench', 'wukbo37', must: 'w', grid: 0),
-      AreaSpec('Paint Room', 'ubjwo347', must: 'j', grid: 0),
-      AreaSpec('Wrapping Room', 'tukrpbo67', must: '6', grid: 1),
+      AreaSpec('Toy Bench', 'wukb3', must: 'w', grid: 0),
+      AreaSpec('Paint Room', 'ubjw347', must: 'j', grid: 0),
+      AreaSpec('Wrapping Room', 'tukrpb6', must: '6', grid: 1),
       AreaSpec('Store Room', 'skqyhm7'),
       // The mail sacks in place of Santa's toy sack (room audit, owner
       // 2026-12-05, "Approve all").
-      AreaSpec('Mail Room', 'dub25o17', must: '2', grid: 1),
+      AreaSpec('Mail Room', 'ub251', must: '2', grid: 1),
       AreaSpec('Break Room', 'aurxflbeiz'),
-      AreaSpec('Loading Bay', 'gqn0yvk', must: 'g0q', indoor: false, grid: 1),
+      AreaSpec('Loading Bay', 'gqn0yk', must: 'g0q', indoor: false, grid: 1),
     ],
     <KindSpec>[
       KindSpec('w', 'workbench', sit: false),
@@ -224,7 +224,6 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       KindSpec('t', 'small table', sit: false),
       KindSpec('r', 'round rug', sit: true),
       KindSpec('q', 'crate', sit: false),
-      KindSpec('d', 'school desk', sit: false),
       KindSpec('a', 'armchair', sit: true),
       KindSpec('x', 'fir tree', sit: false),
       KindSpec('f', 'fireplace', sit: false),
@@ -237,11 +236,9 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       KindSpec('i', 'corner sofa', sit: true, shape: Shape.ell),
       KindSpec('m', 'wardrobe', sit: false, shape: Shape.two),
       KindSpec('p', 'long rug', sit: true, shape: Shape.three),
-      KindSpec('v', 'log pile', sit: false, shape: Shape.three),
       KindSpec('y', 'ladder', sit: false, shape: Shape.three),
       KindSpec('z', 'pool table', sit: false, shape: Shape.two),
       KindSpec('0', 'wagon', sit: true, shape: Shape.two),
-      KindSpec('o', 'corner bench', sit: true, shape: Shape.ell),
       KindSpec('j', 'paint pot', sit: false),
       KindSpec('2', 'postbox', sit: false),
       KindSpec('1', 'service desk', sit: false, shape: Shape.two),
@@ -294,7 +291,7 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       // same day (input/new26).
       // A candle in the Tack Room (TODO 328, night of 2026-12-10): its light
       // when it has no window (GEN-088); none in the hay.
-      AreaSpec('Tack Room', 'uqbvw01', must: '0', animals: true),
+      AreaSpec('Tack Room', 'uqbw01', must: '0', animals: true),
       AreaSpec('Sleigh Shed', 'gqapjku', must: 'g', animals: true),
       AreaSpec(
         'Paddock',
@@ -335,7 +332,6 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       KindSpec('j', 'wagon', sit: true, shape: Shape.two),
       KindSpec('r', 'footbridge', sit: true, shape: Shape.three),
       KindSpec('m', 'fallen tree', sit: true, shape: Shape.three),
-      KindSpec('v', 'corner bench', sit: true, shape: Shape.ell),
       KindSpec('x', 'reeds', sit: false, shape: Shape.ell),
       KindSpec('e', 'pine tree', sit: false),
       KindSpec('y', 'sledge', sit: true),
@@ -374,7 +370,7 @@ const List<SettingDef> christmasSettings = <SettingDef>[
     <String>['Upper Village', 'Lower Village'],
     <AreaSpec>[
       AreaSpec('Market', 'ymlq4hw', must: 'y', indoor: false),
-      AreaSpec('Square', 'xjlmw6ig', indoor: false),
+      AreaSpec('Square', 'xjlmwig', indoor: false),
       // The museum case left the Bakery (room audit, owner 2026-12-05);
       // since their drawings came the same day (input/new26) the bread oven
       // is its must in place of the stove, the pastry case in place of the
@@ -385,7 +381,7 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       // (TODO 337, 2026-12-11): their light when they have no window
       // (GEN-088). The Inn has its fireplace.
       AreaSpec('Bakery', 'tcsouz6Z', must: 'ouz'),
-      AreaSpec('Post Office', 'd3we65Z', must: 'e'),
+      AreaSpec('Post Office', '3we5Z', must: 'e'),
       AreaSpec('Ice Rink', 'jn892', indoor: false),
       AreaSpec('Snowy Lane', 'nlgpi047j', indoor: false),
       // The pool table left the Inn on 2026-12-02 to free a code for the
@@ -405,7 +401,6 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       // replaced in the Bakery: the place's 36 codes are all in use.
       KindSpec('s', 'bread rack', sit: false),
       KindSpec('o', 'bread oven', sit: false),
-      KindSpec('d', 'school desk', sit: false),
       // Drawn for the trains; in the Inn since 2026-12-05 (room audit).
       KindSpec('k', 'bar counter', sit: false, shape: Shape.two),
       KindSpec('n', 'snow pile', sit: false),
@@ -748,7 +743,7 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       // Landing its Upstairs twin (owner, 2026-12-10, night).
       AreaSpec('Hall', 'rpoiwuxqZ', grid: 0),
       AreaSpec('Landing', 'rpoiwuxqZ', grid: 1, onlyWithGrids: true),
-      AreaSpec('Snowy Garden', 'c348hij', indoor: false, grid: 0),
+      AreaSpec('Snowy Garden', '348hij', indoor: false, grid: 0),
       AreaSpec('Garage', 'av589', must: 'a', grid: 0, animals: true),
     ],
     <KindSpec>[
@@ -961,8 +956,8 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       // light when it has no window (GEN-088); the Classroom and the Hall
       // have their trees.
       AreaSpec('Library', 'dctogjq0', must: 'oq', grid: 1),
-      AreaSpec('Gym', 'mbvps', must: 'mv', grid: 0),
-      AreaSpec('Hall', 'cteobrapqw'),
+      AreaSpec('Gym', 'mbvs', must: 'mv', grid: 0),
+      AreaSpec('Hall', 'cteobraqw'),
       AreaSpec('Canteen', 'ctlbup', must: 'tlu', grid: 0),
       AreaSpec('Snowy Yard', 'nxyzihbf', indoor: false, grid: 0),
     ],

@@ -789,6 +789,9 @@ solution A=1:4:1 C=1:2:4 V=1:3:2
       // Deck has the lifeboat again since 2026-12-11 (owner, by multiple
       // choice) and three long kinds; the Bow waits still.
       'Bow', //
+      // The rooms whose misfits left them (owner, 2026-12-14, R26-10).
+      'Gym', 'Deck', 'Bridge', 'Field', 'Dino Room', 'Garage', 'Plaza', //
+      'Pantry', 'Toy Bench', 'Tack Room',
     };
     var areas = 0;
     for (final s in inPacks) {

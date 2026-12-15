@@ -41,7 +41,10 @@ bool drawnBorders = true;
 /// cutting one whose drawing reaches over the column line (option B of
 /// `output/scratch/more80/side_walls.png`), instead of under them (A, as
 /// built). Not decided (owner, 2026-12-13): off; the mockup turns it on.
-bool sideWallsInFront = false;
+///
+/// On since 2026-12-15 (owner, a town's Square: "The garden bench appears
+/// to be overlaping the wall. It should be displayed behind the wall"): B.
+bool sideWallsInFront = true;
 
 /// The art pixels of a square the border pieces are drawn at.
 const int borderArt = 64;

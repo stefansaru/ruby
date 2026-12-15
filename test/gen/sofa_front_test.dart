@@ -35,4 +35,41 @@ void main() {
     }
     expect(roofs, greaterThan(0));
   });
+
+  test('GEN-072 the objects keep to the areas they fit (owner, 2026-12-14, '
+      'R26-10, reviewed with ChatGPT)', () {
+    const away = <String, List<String>>{
+      'corner bench': <String>[
+        'Gym', 'Dino Room', 'Hall', 'Mail Room', 'Post Office', 'Paint Room', //
+        'Tack Room', 'Toy Bench', 'Wrapping Room', 'Bridge', 'Bow', 'Plaza', //
+        'Square', 'Rose Garden',
+      ],
+      'log pile': <String>['Loading Bay', 'Basement', 'Wine Cellar'],
+      'volleyball net': <String>['Yard'],
+      'cardboard box': <String>['Hall'],
+      'cat tree': <String>['Garage'],
+      'wardrobe': <String>['Pantry'],
+      'stool': <String>['Snowy Garden'],
+      'long table': <String>['Field'],
+      'small table': <String>['Field'],
+      'deck hatch': <String>['Pier'],
+      'school desk': <String>['Mail Room', 'Post Office'],
+      'deckchair': <String>['Bow'],
+      'candle': <String>['Mail Room', 'Toy Bench', 'Wrapping Room'],
+      'lifeboat': <String>['Deck'],
+    };
+    final bad = <String>{};
+    for (final t in texts) {
+      final c = parseCase(t);
+      for (final x in c.cells) {
+        if (x.kind < 0) continue;
+        final kind = c.kinds[x.kind].name;
+        final area = c.areas[x.area].name;
+        if (away[kind]?.contains(area) ?? false) {
+          bad.add('${c.id}: $kind in $area');
+        }
+      }
+    }
+    expect(bad, isEmpty);
+  });
 }

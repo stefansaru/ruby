@@ -115,7 +115,7 @@ void main() {
       plain(en.clue(c, Is(0, BesideKind(plant)), Mode.detective)),
       // Two potted plants in lesson 14 since 2026-12-09 (R03).
       // A plant borders another area (GEN-106).
-      'She was beside a potted plant, in the same area as the potted plant.',
+      'She was beside a potted plant.',
     );
     // Lesson 8's Terrace is its Suite since 2026-12-11 (the lessons
     // refurnished: a Hotel has no Terrace); the wording of an area one is

@@ -78,11 +78,13 @@ void main() {
       // stood on the open decks instead. The lifeboat is back on the Deck
       // alone since 2026-12-11 (owner, by multiple choice: "the lifeboat
       // back on the Ship's Deck"); the Bow keeps the rope and the anchor.
-      expect(areasOf('lifeboat'), <String>{'Deck'});
+      // Off the Deck again on 2026-12-14 (owner, R26-10: "it looks odd").
+      expect(areasOf('lifeboat'), isEmpty);
       // The Pier has the deck hatch (the rope coil until 2026-12-11) and the
       // barrel for an indoor stool and
       // table since the room audit (owner, 2026-12-05, "Approve all").
-      expect(areasOf('deck hatch'), <String>{'Deck', 'Bow', 'Pier'});
+      // Off the Pier on 2026-12-14 (owner, R26-10: a ship's hatch on a dock).
+      expect(areasOf('deck hatch'), <String>{'Deck', 'Bow'});
       expect(areasOf('anchor winch'), <String>{'Deck', 'Bow'});
       expect(areasOf('car'), <String>{'Garage', 'Street'});
       // A campfire also burns in the Cave (the room audit, 2026-12-01).
@@ -325,6 +327,20 @@ void main() {
         // back on the Deck since 2026-12-11 (owner, by multiple choice), its
         // third long kind; the Bow stays short.
         'ship Bow', //
+        // The objects that did not fit their room left it (owner,
+        // 2026-12-14, R26-10, the corner bench out of the Gym among them):
+        // these rooms keep two long kinds until one that fits is drawn.
+        'school Gym',
+        'ship Deck',
+        'ship Bridge',
+        'camp Field',
+        'museum Dino Room',
+        'home_cat Garage',
+        'paris Plaza',
+        'cabin Pantry',
+        'workshop Toy Bench',
+        'stable Tack Room',
+        'school_xmas Gym',
         // The Piste lies along the ski lift (GEN-103, 2026-12-13), most of
         // it the lift's pylons and chairs: a barrier is its long kind.
         'ski Piste',

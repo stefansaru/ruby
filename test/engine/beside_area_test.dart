@@ -15,11 +15,18 @@ import 'objects_test.dart' show farm;
 String plain(String s) => stripLinks(s).replaceAll('**', '');
 
 void main() {
-  final c = parseCase(farm);
+  // The farm with its tractor and bed taken for a plank bridge and a
+  // footbridge: since 2026-12-15 only a crossing says its area (owner,
+  // input/46.jpeg).
+  final c = parseCase(
+    farm
+        .replaceAll('kind a sit tractor', 'kind a sit plank bridge')
+        .replaceAll('kind b sit bed', 'kind b sit footbridge'),
+  );
   int at(String square) => lessonSquare(c, square);
   int kind(String name) => c.kinds.indexWhere((ObjectKind k) => k.name == name);
   const en = WordingEnGb();
-  final tractor = kind('tractor');
+  final tractor = kind('plank bridge');
   final stool = kind('stool');
   final adam = c.people.indexWhere((Person p) => p.name == 'Adam');
 
@@ -28,7 +35,7 @@ void main() {
     // The tractor on A3 and A4 (Yard) has A2 of the House above it.
     expect(besideCrossesAreas(c, tractor), isTrue);
     // The bed on B1 and B2 (House) has B3 of the Yard below it.
-    expect(besideCrossesAreas(c, kind('bed')), isTrue);
+    expect(besideCrossesAreas(c, kind('footbridge')), isTrue);
     // The stool on C1 has only House squares round it.
     expect(besideCrossesAreas(c, stool), isFalse);
   });
@@ -51,12 +58,12 @@ void main() {
     );
     expect(
       beside,
-      endsWith('beside a tractor, in the same area as the tractor.'),
+      endsWith('beside a plank bridge, in the same area as the plank bridge.'),
     );
     final not = plain(
       en.clue(c, Is(adam, Not(BesideKind(tractor))), Mode.detective),
     );
-    expect(not, endsWith(', in the same area as the tractor.'));
+    expect(not, endsWith(', in the same area as the plank bridge.'));
     final sides = plain(
       en.clue(c, Is(adam, BesideKind(tractor, exactly: 1)), Mode.detective),
     );
@@ -82,18 +89,18 @@ void main() {
 
   test('GEN-106 where the statement says "the" object, ", in its area"; '
       'with "a", ", in the same area as the" object (owner, 2026-12-14)', () {
-    final bed = kind('bed');
+    final bed = kind('footbridge');
     final said = plain(en.clue(c, Is(adam, BesideKind(bed)), Mode.detective));
-    expect(said, endsWith('beside the bed, in its area.'));
+    expect(said, endsWith('beside the footbridge, in its area.'));
     expect(
       plain(en.besideSameArea(c, tractor)),
       ', in the same area as the '
-      'tractor',
+      'plank bridge',
     );
     expect(
       plain(en.besideSameArea(c, bed, several: true)),
       ', in the same '
-      'area as the beds',
+      'area as the footbridges',
     );
     expect(
       plain(wordings[Language.ro]!.besideSameArea(c, bed)),
@@ -105,5 +112,16 @@ void main() {
       expect(one, matches('^[ ,]'), reason: w.language.name);
       expect(one, isNot(two), reason: w.language.name);
     }
+  });
+
+  test('GEN-106 a lamp, a bed or any object but a crossing says no area '
+      '(owner, 2026-12-15, input/46.jpeg)', () {
+    final f = parseCase(farm);
+    final t = f.kinds.indexWhere((ObjectKind k) => k.name == 'tractor');
+    expect(besideCrossesAreas(f, t), isFalse);
+    expect(
+      plain(en.clue(f, Is(adam, BesideKind(t)), Mode.detective)),
+      endsWith('beside a tractor.'),
+    );
   });
 }

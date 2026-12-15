@@ -1035,7 +1035,7 @@ const List<SettingDef> todaySettings = <SettingDef>[
       // The indoor dining chair and side table left the Pier for the rope
       // coil and the barrel drawn for the Ship (room audit, owner
       // 2026-12-05, "Approve all").
-      AreaSpec('Pier', '01lhf3', indoor: false),
+      AreaSpec('Pier', '1lhf3', indoor: false),
       // A reading lamp on the Cafe's side table (TODO 328, night of
       // 2026-12-10): the Cafe's light when it has no window (GEN-088).
       AreaSpec('Cafe', 'ctno2hr', must: 'ton2'),
@@ -1069,7 +1069,6 @@ const List<SettingDef> todaySettings = <SettingDef>[
       KindSpec('g', 'rock pool', sit: false, shape: Shape.two),
       KindSpec('z', 'beach grass', sit: false, shape: Shape.two),
       // The Ship's drawings, on the Pier since 2026-12-05 (room audit).
-      KindSpec('0', 'deck hatch', sit: true),
       KindSpec('1', 'barrel', sit: false),
       // Drawn on 2026-12-05 (input/new26, docs/Art.md 12.49; room audit,
       // owner, "Approve all"; the sheets "Cut all"):
@@ -1178,7 +1177,7 @@ const List<SettingDef> todaySettings = <SettingDef>[
       // window (GEN-088).
       AreaSpec('Shop', 'stbdqr', must: 'sd'),
       AreaSpec('Cafe', 'tckxojv', must: 'tokx'),
-      AreaSpec('Square', 'nmeihlwju', indoor: false),
+      AreaSpec('Square', 'nmeihlwu', indoor: false),
       // The reception desk left the Bank for the teller counter (owner,
       // 2026-12-05, "Remove the desk").
       // The long desk in the Bank, the City's office (owner, 2026-12-11, by
@@ -1323,10 +1322,10 @@ const List<SettingDef> todaySettings = <SettingDef>[
       // (GEN-088).
       AreaSpec('Classroom', 'dcojkbqu', must: 'djk', grid: 1),
       AreaSpec('Library', 'tcdojgqu', must: 'oq', grid: 1),
-      AreaSpec('Gym', 'mbpvs', must: 'mv', grid: 0),
-      AreaSpec('Hall', 'ctbarpoqu'),
+      AreaSpec('Gym', 'mbvs', must: 'mv', grid: 0),
+      AreaSpec('Hall', 'ctbaroqu'),
       AreaSpec('Canteen', 'tclxpb', must: 'tlx', grid: 0),
-      AreaSpec('Yard', 'neihbfwv', indoor: false, grid: 0),
+      AreaSpec('Yard', 'neihbfw', indoor: false, grid: 0),
     ],
     <KindSpec>[
       KindSpec('d', 'school desk', sit: false),
@@ -1447,18 +1446,20 @@ const List<SettingDef> todaySettings = <SettingDef>[
       // rope and the anchor (drawn on objects_deck, docs/Art.md 12.42, 12.43)
       // stand there instead. The lifeboat is back on the Deck since
       // 2026-12-11 (owner, by multiple choice: "the lifeboat back on the
-      // Ship's Deck"); the Bow stays without it.
+      // Ship's Deck"); the Bow stays without it. Off the Deck again on
+      // 2026-12-14 (owner, R26-10: "it looks odd ... looks like a regular
+      // boat"); what else stands on a deck is still open.
       // No indoor dining chair on the open deck (room audit, owner
       // 2026-12-05); a deckchair since its drawing came the same day
       // (input/new26), and the ship's wheel as the Bridge's must.
-      AreaSpec('Deck', 'lknhpayq', indoor: false, grid: 0),
-      AreaSpec('Bridge', 'ctsnhx', must: 'x', grid: 0),
+      AreaSpec('Deck', 'lknhpay', indoor: false, grid: 0),
+      AreaSpec('Bridge', 'ctsnx', must: 'x', grid: 0),
       // A reading lamp in the Cabin (TODO 328, night of 2026-12-10): its light
       // when it has no window (GEN-088).
       AreaSpec('Cabin', 'brctwsdo', must: 'b', grid: 1),
       AreaSpec('Galley', 'tlceghi', must: 'ei', grid: 1),
       AreaSpec('Hold', 'klfjm', must: 'kl', grid: 1),
-      AreaSpec('Bow', 'lnhpay', indoor: false, grid: 0),
+      AreaSpec('Bow', 'lnpa', indoor: false, grid: 0),
     ],
     <KindSpec>[
       KindSpec('c', 'stool', sit: true),
@@ -1496,7 +1497,6 @@ const List<SettingDef> todaySettings = <SettingDef>[
       KindSpec('o', 'reading lamp', sit: false),
       // Back on the Deck since 2026-12-11 (owner, by multiple choice), on a
       // free letter; it left the ship on 2026-12-04 (problem 79).
-      KindSpec('q', 'lifeboat', sit: true, shape: Shape.two),
     ],
     // A ship along its deck (GEN-090 as amended on 2026-12-11; the audit,
     // section 10): the Bridge and the Bow beside the Deck; the Lower Deck, with
@@ -1527,7 +1527,7 @@ const List<SettingDef> todaySettings = <SettingDef>[
       AreaSpec('Tents', 'n0pim', must: 'n', indoor: false),
       AreaSpec('Lake', 'bkahjswx', indoor: false, grid: 0, namesGrid: true),
       AreaSpec('Woods', 'elkmidy', must: 'ey', indoor: false),
-      AreaSpec('Field', '0topvdz', indoor: false),
+      AreaSpec('Field', '0pvdz', indoor: false),
       AreaSpec('Kitchen', 'tcogqr', must: 'gr'),
     ],
     <KindSpec>[
@@ -1648,7 +1648,7 @@ const List<SettingDef> todaySettings = <SettingDef>[
       AreaSpec('Playground', 'wnsglah', must: 'wsg', indoor: false),
       AreaSpec('Pond', 'bdiqvx2', indoor: false),
       AreaSpec('Path', 'nuhlam1', indoor: false),
-      AreaSpec('Rose Garden', 'fnhmljy3', must: 'y', indoor: false),
+      AreaSpec('Rose Garden', 'fnhmly3', must: 'y', indoor: false),
       // A reading lamp in the Cafe (TODO 328, night of 2026-12-10): its light
       // when it has no window (GEN-088).
       AreaSpec('Cafe', 'tckzojr', must: 'tokz'),
@@ -1728,9 +1728,9 @@ const List<SettingDef> todaySettings = <SettingDef>[
       // and get no lamp.
       // The fallen pillar in the Hall and the Gallery (owner, 2026-12-11, by
       // multiple choice: "the fallen pillar in the Museum").
-      AreaSpec('Hall', 'upleadmr'),
+      AreaSpec('Hall', 'upladmr'),
       AreaSpec('Gallery', 'vuldear', must: 'uvd'),
-      AreaSpec('Dino Room', 'odlep', must: 'o'),
+      AreaSpec('Dino Room', 'odlp', must: 'o'),
       AreaSpec('Gift Shop', 'vbdlpjxm', must: 'd', grid: 0),
       AreaSpec('Cafe', 'ctpkygeq', must: 'tgky', grid: 0),
       AreaSpec('Garden', 'nuphwlfi', must: 'iphw', indoor: false, grid: 0),

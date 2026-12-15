@@ -91,9 +91,9 @@ void main() {
       );
       expect(
         say(en, Is(anna, Not(BesideKind(rug)))),
-        // The rug borders another area (GEN-106); the statement already
-        // says "the round rug" (owner, 2026-12-14).
-        'She was not beside the round rug, in its area.',
+        // No area said: the rug is no crossing (GEN-106 as amended,
+        // owner, 2026-12-15).
+        'She was not beside the round rug.',
       );
       expect(say(en, Is(anna, Sees(table))), 'She could see the small table.');
       // A denied possession keeps its "no".
@@ -114,10 +114,7 @@ void main() {
       // vague object names); a noun with its adjective keeps its article
       // after "pe" and "lângă".
       // The car borders another area (GEN-106).
-      expect(
-        say(ro, Is(anna, BesideKind(car))),
-        'Era lângă mașină, în zona ei.',
-      );
+      expect(say(ro, Is(anna, BesideKind(car))), 'Era lângă mașină.');
       expect(say(ro, Is(anna, OnKind(rug))), 'Era pe covorul rotund.');
       expect(say(ro, Is(anna, OnKind(stool))), 'Era pe un taburet.');
       expect(
@@ -126,7 +123,7 @@ void main() {
       );
       expect(
         say(ro, Is(anna, Not(BesideKind(rug)))),
-        'Nu era lângă covorul rotund, în zona lui.',
+        'Nu era lângă covorul rotund.',
       );
       expect(say(ro, Is(anna, Sees(table))), 'Putea vedea masa mică.');
       expect(

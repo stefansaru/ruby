@@ -37,12 +37,12 @@ const List<SettingDef> catPlaces = <SettingDef>[
       AreaSpec('Living Room', 'crtplofdguy467Z', must: 'fdg', grid: 0),
       // The Hall Downstairs, the spine of the house plan (GEN-090); the
       // Landing its Upstairs twin (owner, 2026-12-10, night).
-      AreaSpec('Hall', 'rpoiwuq8Z', grid: 0),
+      AreaSpec('Hall', 'rpoiwuqZ', grid: 0),
       AreaSpec('Landing', 'rpoiwuq8Z', grid: 1, onlyWithGrids: true),
       AreaSpec('Garden', 'ctpehijm2', must: 'peh2', indoor: false, grid: 0),
       // Without the ladder (2026-12-05) a cat tree keeps the Garage's three
       // long kinds (a long bench left a slot of the Cats pack with no case).
-      AreaSpec('Garage', 'a5896', must: 'a', grid: 0),
+      AreaSpec('Garage', 'a589', must: 'a', grid: 0),
     ],
     <KindSpec>[
       KindSpec('c', 'stool', sit: true),
@@ -256,7 +256,7 @@ const List<SettingDef> catPlaces = <SettingDef>[
       AreaSpec('Bistro', 'ahpyvzs', must: 'ay'),
       AreaSpec('Terrace', 'hau0zn', indoor: false),
       AreaSpec('Kiosk Corner', 'kbino1', must: 'k', indoor: false),
-      AreaSpec('Plaza', 'fbenz1', indoor: false),
+      AreaSpec('Plaza', 'fben1', indoor: false),
       AreaSpec('Bookshop', 'drg2j36s', must: '2d'),
     ],
     <KindSpec>[
@@ -408,7 +408,7 @@ const List<SettingDef> catPlaces = <SettingDef>[
       // would share a word with the Reading Nook; no candle among cats.
       AreaSpec('Reading Nook', 'onrsqmg5', must: 'sr', grid: 1),
       AreaSpec('Kitchen', 'abtuve', must: 'uv', grid: 0),
-      AreaSpec('Hall', 'nwxymri5'),
+      AreaSpec('Hall', 'nwxymr5'),
       AreaSpec('Garden', 'zw01y23', must: 'w013', indoor: false, grid: 0),
       // Out of `awaitedAreas` with its cat bed (2026-12-03).
       AreaSpec('Nap Room', 'nopqmjg5', must: 'j', grid: 1),

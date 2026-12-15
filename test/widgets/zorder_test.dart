@@ -3,6 +3,7 @@
 // grid lines, back walls, objects, front walls, critters, highlights and
 // crosses, heads, and the tabs of the area names. The pixel tests of the
 // walls against the objects are border_paint_test's and wall_order_test's.
+import 'dart:io';
 import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart';
@@ -94,6 +95,13 @@ List<int> _where(List<Call> calls, bool Function(Call call) test) => <int>[
 ];
 
 (Mode, CaseDef) _case(String id) {
+  // The two cases as they were made on 2026-12-14, before the packs were
+  // made again that night (R26): the test reads their boards, not the packs'.
+  for (final t in File(
+    'test/widgets/zorder_cases.txt',
+  ).readAsStringSync().split('\n=====\n')) {
+    if (t.startsWith('case $id\n')) return (Mode.cat, parseCase(t));
+  }
   for (final (mode, texts) in <(Mode, List<String>)>[
     (Mode.detective, <String>[for (final p in casePacks.values) ...p]),
     (Mode.cat, catPackCases),
@@ -117,9 +125,9 @@ void main() {
   tearDown(() => headsInDepth = true);
 
   testWidgets('APP-UX-043 the z-order pair by pair (docs/Borders.md 12): '
-      'floors under grid lines under walls; the back walls and the walls '
-      'down the board under the objects of their row, an object reaching '
-      'over a side wall over its cap; the front walls over the objects of '
+      'floors under grid lines under walls; the back walls under the '
+      'objects of their row, the walls down the board over them (2026-12-15); '
+      'the front walls over the objects of '
       'their row; highlights and crosses over every object and wall; heads '
       'over all of them; the tabs last', (tester) async {
     await tester.runAsync(Art.load);
@@ -223,8 +231,11 @@ void main() {
     int rowOf(int call) =>
         (((calls[call].$2[2] as Rect).center.dy - top) / g.cell).floor();
     final bottomEdge = g.rectOf(3, 0).bottom;
+    // The walls down the board in front of the objects of their row since
+    // 2026-12-15 (owner: "the garden bench ... should be displayed behind
+    // the wall"; `sideWallsInFront`).
     for (final w in caps.where((int w) => rowOf(w) == 3)) {
-      expect(w, lessThan(car), reason: 'a wall down row 4 under the car');
+      expect(w, greaterThan(car), reason: 'a wall down row 4 over the car');
     }
     for (final w in faces) {
       expect(w, lessThan(car), reason: 'a top wall under the car');
@@ -237,13 +248,17 @@ void main() {
     for (final w in edgeLips) {
       expect(w, greaterThan(car), reason: "the board's bottom wall over it");
     }
-    // The sofa on rows 1 and 2: the top faces of row 1 and the walls down
-    // rows 1 and 2 under it (side walls A: it reaches over the Bedroom's).
+    // The sofa on rows 1 and 2: the top faces of row 1 under it; the walls
+    // down row 1 under it, those down its bottom row 2 over it (side walls
+    // B since 2026-12-15: a wall beside an object stands in front of it).
     for (final w in <int>[
       ...faces.where((int w) => rowOf(w) == 0),
-      ...caps.where((int w) => rowOf(w) <= 1),
+      ...caps.where((int w) => rowOf(w) == 0),
     ]) {
-      expect(w, lessThan(sofa), reason: 'a wall of rows 1 and 2 under it');
+      expect(w, lessThan(sofa), reason: 'a wall of row 1 under it');
+    }
+    for (final w in caps.where((int w) => rowOf(w) == 1)) {
+      expect(w, greaterThan(sofa), reason: 'a wall down row 2 over it');
     }
   });
 

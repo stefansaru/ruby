@@ -23,6 +23,7 @@ import 'en_us_cat_names.dart';
 /// Objects (`NameKind.object`).
 const Map<String, String> usObjects = <String, String>{
   'bin': 'trash can',
+  'aerial': 'antenna',
   'sledge': 'sled',
   'postbox': 'mailbox',
   'phone box': 'phone booth',

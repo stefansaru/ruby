@@ -54,6 +54,10 @@ class BesideKind extends CellTest {
   }
 }
 
+/// The objects that cross from one area to another, a statement beside
+/// which says its area (GEN-106 as amended on 2026-12-15).
+const Set<String> crossingKinds = <String>{'footbridge', 'plank bridge'};
+
 /// Whether a statement about being beside a [kind] in case [c] says its
 /// area: ", in the same area as the plank bridge" (GEN-106). True when an
 /// object of that kind has a square next to it, directly above, below, left
@@ -61,7 +65,14 @@ class BesideKind extends CellTest {
 /// would seem to hold and does not ([BesideKind] counts its own area only).
 /// Owner, 2026-12-14 00:26 (input/beside_same_area.png): "Why is 'beside the
 /// plank bridge' not valid on the Path?"; said "only where it matters".
+///
+/// Only for a crossing, whose two ends lie in other areas ([crossingKinds]):
+/// owner, 2026-12-15 (input/46.jpeg, "beside a street lamp, in the same
+/// area as the street lamp" on a platform): "it sounds weird ... let's just
+/// give this additional hint only for footbridges or similar that have
+/// different start and end areas".
 bool besideCrossesAreas(CaseDef c, int kind) {
+  if (!crossingKinds.contains(c.kinds[kind].name)) return false;
   for (var o = 0; o < c.cells.length; o++) {
     if (c.cells[o].kind != kind) continue;
     for (final s in Side.values) {

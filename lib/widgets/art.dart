@@ -1200,8 +1200,6 @@ const Map<String, Map<String, String>> areaDrawings =
         'Reception': 'office',
         'Detectives': 'office',
         'Front Desk': 'office',
-        'Post Office': 'office',
-        'Mail Room': 'office',
         'Commentary Box': 'office',
         'Practice Room': 'office',
         'Stage': 'office',
