@@ -904,7 +904,7 @@ CritterAt _moving(LifeSpot spot, double age, double left, [Offset? perch]) {
           ? loop(0, 110)
           : loop(1, k.stopMs.toDouble());
       final dx = leftward ? 32 - x : x;
-      return at(frame, Offset(dx, 29), leftward != k.drawnLeft, fade);
+      return at(frame, Offset(dx, walkerGround), leftward != k.drawnLeft, fade);
     case CritterWay.flier:
       // As the sparrow: flies in (its second motion), sits (its first),
       // flies off; mirrored to face the way it flies. On an object, on its
@@ -1023,6 +1023,12 @@ Rect critterBox(CritterAt c, Rect square, double cell, int w, int h) {
   );
 }
 
+/// Where a walker's feet are on its square, in art pixels of 32 from its
+/// top: the middle of the square, a little low (owner, 2026-12-14, R26-2:
+/// "walk in the middle of the square"; 29, its foot on the square's bottom
+/// edge, until then, where the wall in front of it drew over it).
+const double walkerGround = 22;
+
 /// The crawlers drawn from straight above, lying on the ground with their
 /// whole body ([critterShadow]).
 const Set<Critter> seenFromAbove = <Critter>{
@@ -1062,7 +1068,7 @@ const double flierShadowAlpha = 0.12;
 ]) {
   final k = c.kind;
   final (ground, strength) = switch (k.way) {
-    CritterWay.walker => (29.0, critterShadowAlpha),
+    CritterWay.walker => (walkerGround, critterShadowAlpha),
     CritterWay.leaper => (28.0, critterShadowAlpha),
     CritterWay.first when k == Critter.snail => (31.0, critterShadowAlpha),
     CritterWay.flier => (
@@ -1172,4 +1178,37 @@ List<(int, CritterAt, ui.Image)> critterFrames(
     return <(int, CritterAt, ui.Image)>[(n, c, image)];
   }
   return const <(int, CritterAt, ui.Image)>[];
+}
+
+/// The critters [frames] of case [c], each with the row its foot stands in
+/// (a bird on a crown, the row above), top row first: the board draws each
+/// after the walls and objects of its row, before those of the rows below
+/// (owner, 2026-12-14, R26-2).
+List<(int, CritterAt, ui.Image)> crittersByRow(
+  CaseDef c,
+  List<(int, CritterAt, ui.Image)> frames,
+) => <(int, CritterAt, ui.Image)>[
+  for (final (_, k, image) in frames)
+    (c.cells[footSquareOf(c, k.square, k.foot) ?? k.square].row, k, image),
+]..sort((a, b) => a.$1.compareTo(b.$1));
+
+/// The critters of a board in the order it draws them ([crittersByRow]),
+/// handed out row by row as the objects are drawn.
+class CritterQueue {
+  CritterQueue(this.critters);
+
+  final List<(int, CritterAt, ui.Image)> critters;
+  int _next = 0;
+
+  /// Draws, by [draw], every critter not yet drawn whose row is above
+  /// [row].
+  void drawAbove(
+    int row,
+    void Function(int row, CritterAt critter, ui.Image image) draw,
+  ) {
+    while (_next < critters.length && critters[_next].$1 < row) {
+      final (r, k, image) = critters[_next++];
+      draw(r, k, image);
+    }
+  }
 }

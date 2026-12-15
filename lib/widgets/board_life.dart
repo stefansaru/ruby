@@ -1296,52 +1296,59 @@ void paintLife(
     perch,
     footSquare,
   )) {
-    // Its soft shadow first, under its feet ([critterShadow]): an oval,
-    // darker in its inner half.
-    final shadow = critterShadow(
-      c,
-      rectOf(c.square),
-      cell,
-      image.width,
-      image.height,
-    );
-    if (shadow != null) {
-      final (oval, alpha) = shadow;
-      final ink = Paint()..color = shadowInk.withValues(alpha: alpha / 2);
-      canvas
-        ..drawOval(oval, ink)
-        ..drawOval(
-          Rect.fromCenter(
-            center: oval.center,
-            width: oval.width * 0.6,
-            height: oval.height * 0.6,
-          ),
-          ink,
-        );
-    }
-    final dest = critterBox(
-      c,
-      rectOf(c.square),
-      cell,
-      image.width,
-      image.height,
-    );
-    canvas.save();
-    if (c.flip) {
-      canvas
-        ..translate(dest.center.dx, 0)
-        ..scale(-1, 1)
-        ..translate(-dest.center.dx, 0);
-    }
-    canvas
-      ..drawImageRect(
-        image,
-        Rect.fromLTWH(0, 0, image.width.toDouble(), image.height.toDouble()),
-        dest,
-        Paint()
-          ..filterQuality = ui.FilterQuality.none
-          ..color = Color.fromRGBO(0, 0, 0, c.alpha),
-      )
-      ..restore();
+    paintCritter(canvas, c, image, rectOf, cell);
   }
+}
+
+/// Draws one critter [c] from [image], its soft shadow first, on the
+/// square [rectOf] gives (R26-2: the board draws each between the rows,
+/// in depth order, `CaseGrid`).
+void paintCritter(
+  Canvas canvas,
+  CritterAt c,
+  ui.Image image,
+  Rect Function(int index) rectOf,
+  double cell,
+) {
+  // Its soft shadow first, under its feet ([critterShadow]): an oval,
+  // darker in its inner half.
+  final shadow = critterShadow(
+    c,
+    rectOf(c.square),
+    cell,
+    image.width,
+    image.height,
+  );
+  if (shadow != null) {
+    final (oval, alpha) = shadow;
+    final ink = Paint()..color = shadowInk.withValues(alpha: alpha / 2);
+    canvas
+      ..drawOval(oval, ink)
+      ..drawOval(
+        Rect.fromCenter(
+          center: oval.center,
+          width: oval.width * 0.6,
+          height: oval.height * 0.6,
+        ),
+        ink,
+      );
+  }
+  final dest = critterBox(c, rectOf(c.square), cell, image.width, image.height);
+  canvas.save();
+  if (c.flip) {
+    canvas
+      ..translate(dest.center.dx, 0)
+      ..scale(-1, 1)
+      ..translate(-dest.center.dx, 0);
+  }
+  canvas
+    ..drawImageRect(
+      image,
+      Rect.fromLTWH(0, 0, image.width.toDouble(), image.height.toDouble()),
+      dest,
+      Paint()
+        ..filterQuality = ui.FilterQuality.none
+        ..color = Color.fromRGBO(0, 0, 0, c.alpha),
+    )
+    ..restore();
 }

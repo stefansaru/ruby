@@ -262,8 +262,8 @@ void main() {
     }
   });
 
-  testWidgets('APP-UX-043 the critters over the objects and the walls, under '
-      'every head (docs/Borders.md 12, 6)', (tester) async {
+  testWidgets('APP-UX-043 the critters among the objects and the walls, in '
+      'depth order, under every head (docs/Borders.md 12, 6; R26-2)', (tester) async {
     await tester.runAsync(Art.load);
     addTearDown(() => Art.loaded.value = null);
     final art = Art.loaded.value!;
@@ -298,8 +298,10 @@ void main() {
       expect(objects, isNotEmpty);
       expect(heads, isNotEmpty);
       expect(walls, isNotEmpty);
-      expect(ovals.first, greaterThan(objects.last), reason: 't $t');
-      expect(ovals.first, greaterThan(walls.last), reason: 't $t');
+      // In depth order since 2026-12-14 (R26-2): with the objects and the
+      // walls, between the rows, never after the heads.
+      expect(ovals.first, greaterThan(objects.first), reason: 't $t');
+      expect(ovals.first, greaterThan(walls.first), reason: 't $t');
       expect(ovals.last, lessThan(heads.first), reason: 't $t');
     }
     expect(found, isTrue, reason: 'a critter came in ten minutes');

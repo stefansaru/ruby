@@ -376,14 +376,16 @@ void main() {
     );
     final (oval, dark) = critterShadow(at(walker, 29), square, 64, 32)!;
     expect(dark, critterShadowAlpha);
-    // Under its feet: on the ground line, centred on its foot.
-    expect(oval.center, const Offset(32, 58));
+    // Under its feet: on its ground line, the middle of the square a little
+    // low (R26-2, 2026-12-14), centred on its foot.
+    expect(oval.center, const Offset(32, walkerGround * 2));
     expect(oval.height, lessThan(oval.width));
     final (_, faint) = critterShadow(at(flier, 28), square, 64, 32)!;
     expect(faint, lessThan(dark));
     final (high, higher) = critterShadow(at(flier, 22), square, 64, 32)!;
     expect(higher, lessThan(faint));
-    expect(high.center.dy, oval.center.dy - 2, reason: 'on the ground');
+    // A flier's on its own ground line (28), the walker's at the middle.
+    expect(high.center.dy, 56, reason: 'on the ground');
     expect(critterShadow(at(flier, 10), square, 64, 32), isNull);
     expect(critterShadow(at(swimmer, 26), square, 64, 32), isNull);
     // A crawler seen from above (the lizard): its shadow under the middle

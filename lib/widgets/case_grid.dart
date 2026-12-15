@@ -1244,12 +1244,37 @@ class _GridPainter extends CustomPainter {
     // Each object drawn, by its bottom row, its box and how to draw it again:
     // what may cover the lowest quarter of a head behind it.
     final fronts = <(int, Rect, List<int>, void Function())>[];
+    // The critters in depth order (R26-2, input/26: "a wall or object
+    // lower on the board hides it"), under every head ([crittersByRow]).
+    final critters = CritterQueue(
+      crittersByRow(
+        c,
+        critterFrames(
+          _lifePlan,
+          t,
+          (String key) => art?.drawing(key),
+          _blocked,
+          CritterStir.of(c.id, gridIndex),
+          art == null
+              ? null
+              : perchFinder(c, _things, art!.perches, art!.keyOf),
+          (int square, Offset foot) => footSquareOf(c, square, foot),
+        ),
+      ),
+    );
+    void crittersAbove(int row) => critters.drawAbove(row, (r, k, image) {
+      wallsAcross(r);
+      paintCritter(canvas, k, image, _rectAt, cell);
+    });
+
     for (final group in _things.order(gridIndex)) {
       final first = c.cells[group.first];
+      final bottom = group.map((int i) => c.cells[i].row).reduce(math.max);
+      crittersAbove(bottom);
       // The walls across the board above this object's bottom row: behind
       // it, so that a sofa at the top of its room rises over the wall at
       // its back (owner, 2026-12-12, "7: draw couch on top of wall").
-      wallsAcross(group.map((int i) => c.cells[i].row).reduce(math.max));
+      wallsAcross(bottom);
       // Its flight onto a board being drawn (APP-UX-020): not yet there,
       // on its way from the nearest edge, or landed.
       final flight = ms.isInfinite
@@ -1299,8 +1324,9 @@ class _GridPainter extends CustomPainter {
       }
     }
 
-    // The rest: the lips at the bottom of the lowest objects' rooms, in
-    // front of them, and the grid's bottom edge.
+    // The lowest rows' critters; the lips of the lowest rooms, in front of
+    // them, and the grid's bottom edge.
+    crittersAbove(1 << 30);
     wallsAcross(1 << 30);
     // The ski lift's cables, under every head (GEN-103).
     paintLiftCables(canvas, c, _things.liftOf(gridIndex), _things.boxAt);
@@ -1309,21 +1335,6 @@ class _GridPainter extends CustomPainter {
       _text(canvas, name, at, cell * 0.17, colour);
     }
 
-    // The creatures round the plants outdoors, over the objects and under
-    // every head (docs/ArtStyle.md 11).
-    paintLife(
-      canvas,
-      _lifePlan,
-      t,
-      (String key) => art?.drawing(key),
-      _rectAt,
-      cell,
-      _blocked,
-      CritterStir.of(c.id, gridIndex),
-      // A bird on a tree lands on one of its perches (owner, 2026-12-13).
-      art == null ? null : perchFinder(c, _things, art!.perches, art!.keyOf),
-      (int square, Offset foot) => footSquareOf(c, square, foot),
-    );
 
     // The shade of the rooms indoors and the light of their lamps
     // (APP-UX-037; no wall casts a shadow since 2026-12-13): over the
