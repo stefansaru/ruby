@@ -11,7 +11,10 @@ import 'package:flutter/painting.dart';
 import '../data/periods.dart';
 import '../engine/model.dart';
 import 'art.dart';
+import 'board_life.dart' show CritterAt, paintCritter;
+import 'board_objects.dart';
 import 'border_paint.dart';
+import 'critters.dart';
 import 'grid_geometry.dart';
 import 'station_paint.dart';
 
@@ -124,3 +127,37 @@ void paintOpenings(
   Side.south => (r.bottomLeft, r.bottomRight),
   Side.west => (r.topLeft, r.bottomLeft),
 };
+
+/// What stands on square [square], drawn again where a window shows it
+/// (owner, 2026-12-14, R26-1: "through which the real rendered pixels
+/// behind it show: floor texture, objects, critters"): the object it is
+/// part of, whole (the window clips it), and the critters on it.
+void paintOnSquare(
+  Canvas canvas,
+  int square,
+  BoardObjects things,
+  List<(int, CritterAt, ui.Image)> critters,
+  double? t,
+  Rect Function(int index) rectOf,
+  double cell,
+) {
+  final group = things.groups[square];
+  final layout = group == null ? null : things.layout(group, t: t);
+  if (layout != null) things.paintLayout(canvas, layout);
+  for (final (_, k, image) in critters) {
+    if (k.square == square) paintCritter(canvas, k, image, rectOf, cell);
+  }
+}
+
+/// The window's view of a board's squares ([BorderPainter.behind]).
+extension WindowView on CritterQueue {
+  /// Paints what stands on a square: [paintOnSquare] with these critters.
+  void Function(Canvas canvas, int square) onSquare(
+    BoardObjects things,
+    double? t,
+    Rect Function(int index) rectOf,
+    double cell,
+  ) =>
+      (Canvas canvas, int square) =>
+          paintOnSquare(canvas, square, things, critters, t, rectOf, cell);
+}

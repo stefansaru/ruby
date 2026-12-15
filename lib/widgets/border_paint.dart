@@ -299,6 +299,27 @@ class BorderPainter {
   /// carpet through).
   final Color page;
 
+  /// Paints what stands on a square (its objects and critters), seen
+  /// through a window of the wall in front of it (owner, 2026-12-14, R26-1:
+  /// "the real rendered pixels behind it show"); set by the board before
+  /// its walls are drawn. Null: the floor alone.
+  void Function(Canvas canvas, int square)? behind;
+
+  /// [behind] for square [giver] in the window [opening], at its own place,
+  /// not moved ([dy] 0): the pane shows what really reaches into it (owner,
+  /// 2026-12-15, by pictures: "Nothing shifted ... should appear directly
+  /// behind", output/scratch/more98/unshifted_*.png).
+  void _behind(Canvas canvas, Rect opening, int giver, double dy) {
+    final paint = behind;
+    if (paint == null) return;
+    canvas
+      ..save()
+      ..clipRect(opening)
+      ..translate(0, dy);
+    paint(canvas, giver);
+    canvas.restore();
+  }
+
   final CaseDef c;
   final int gridIndex;
   final GridGeometry g;
@@ -1089,7 +1110,19 @@ class BorderPainter {
       );
     }
     if (window && !e.onOutline) {
-      _glass(canvas, Rect.fromLTRB(wa, capTop, wb, sillTop));
+      final opening = Rect.fromLTRB(wa, capTop, wb, sillTop);
+      if (inner) {
+        // An inner wall lays no floor of the room behind under it (R4):
+        // its window does, then what stands there.
+        canvas
+          ..save()
+          ..clipRect(opening)
+          ..translate(0, bottom - room.top);
+        ground.floorOfSquare(canvas, e.giver);
+        canvas.restore();
+      }
+      _behind(canvas, opening, e.giver, 0);
+      _glass(canvas, opening);
     }
     if (window) {
       canvas.clipRect(
@@ -1280,11 +1313,8 @@ class BorderPainter {
         // Platform 2 and the Waiting Room showed the platform's snow; "must
         // be the Waiting Room's floor"), as the bottom edge's windows
         // show the room (section 12).
-        canvas
-          ..save()
-          ..clipRect(opening);
-        ground.floorOfSquare(canvas, e.owner);
-        canvas.restore();
+        // Since 2026-12-15 (R26-1) the room as the board drew it, its
+        // objects and critters too: the pane is a hole with a tint.
         _glass(canvas, opening);
       } else {
         canvas
@@ -1293,6 +1323,7 @@ class BorderPainter {
           ..translate(0, into.bottom - line);
         ground.floorOfSquare(canvas, e.giver);
         canvas.restore();
+        _behind(canvas, opening, e.giver, 0);
         _glass(canvas, opening);
       }
       canvas.clipRect(

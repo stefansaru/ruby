@@ -1262,6 +1262,7 @@ class _GridPainter extends CustomPainter {
         ),
       ),
     );
+    borders?.behind = critters.onSquare(_things, t, _rectAt, cell);
     void crittersAbove(int row) => critters.drawAbove(row, (r, k, image) {
       wallsAcross(r);
       paintCritter(canvas, k, image, _rectAt, cell);
@@ -1334,7 +1335,6 @@ class _GridPainter extends CustomPainter {
     for (final (name, at, colour) in names) {
       _text(canvas, name, at, cell * 0.17, colour);
     }
-
 
     // The shade of the rooms indoors and the light of their lamps
     // (APP-UX-037; no wall casts a shadow since 2026-12-13): over the

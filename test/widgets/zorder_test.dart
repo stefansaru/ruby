@@ -263,7 +263,9 @@ void main() {
   });
 
   testWidgets('APP-UX-043 the critters among the objects and the walls, in '
-      'depth order, under every head (docs/Borders.md 12, 6; R26-2)', (tester) async {
+      'depth order, under every head (docs/Borders.md 12, 6; R26-2)', (
+    tester,
+  ) async {
     await tester.runAsync(Art.load);
     addTearDown(() => Art.loaded.value = null);
     final art = Art.loaded.value!;
@@ -305,5 +307,18 @@ void main() {
       expect(ovals.last, lessThan(heads.first), reason: 't $t');
     }
     expect(found, isTrue, reason: 'a critter came in ten minutes');
+  });
+
+  testWidgets('APP-UX-043 a window shows what stands behind it: the life ring '
+      "on the Deck drawn again, unshifted, in the pane of the Hold's wall (owner, "
+      '2026-12-14, R26-1)', (tester) async {
+    await tester.runAsync(Art.load);
+    addTearDown(() => Art.loaded.value = null);
+    final art = Art.loaded.value!;
+    final (mode, c) = _case('tutorial-008');
+    await _pump(tester, CaseSession(c), mode);
+    final ring = art.drawing('objects/life_ring')!;
+    // Once in its square, once through the window below it.
+    expect(_drawing(_calls(tester), <ui.Image>{ring}), hasLength(2));
   });
 }
