@@ -299,7 +299,7 @@ A redraw is checked against its family on one sheet (section 16).
 
 ## 9. Tall things may rise into the square above
 
-*The board's one z-order, back to front (floors, soft edges, back walls, objects row by row, front walls, critters, crosses and highlights, heads), is docs/Borders.md 12 (owner, 2026-12-13).*
+*The board's one z-order, bottom to top, the whole of it, is docs/Borders.md 12.1 (owner, 2026-12-13; brought up to date 2026-12-15): floors, soft edges, grid lines, shadows; then row by row the back walls, the objects, the critters, the walls down the board and the front walls; the shade; what a hint lights; the heads; the weather, crosses, marks, glass, tabs.*
 
 A fixed list may rise **up to 10 art pixels (just under a third of a square) into the square
 above, never sideways, never below** (owner, 2026-12-11, by multiple choice). *Why:* a tree or
@@ -341,15 +341,22 @@ objects in order - first floor, then grid lines, then objects from top to bottom
 below appear on top of objects above"; and on round 2, by multiple choice: **heads drawn last**):
 
 1. the floors (and on ice and water the reflections, section 11);
-2. the grid lines and the walls down the board (west and east sides of the squares);
+2. the grid lines;
 3. the shadows of every standing object, one layer (section 10);
 4. the objects, row by row from the top, each by the row its bottom stands on (in one row from
-   the left), **each wall across the board drawn among them** (since 2026-12-12): after the
-   objects of the rows above it, before those of the rows below it;
-5. the doors and windows (since 2026-12-12);
-6. **every head** (and its look), after all the objects and the openings;
-7. the room names (faint over a head they cannot leave); the player's marks; the X of a piece on a
-   wrong square over all.
+   the left), **each wall drawn among them**: a wall across after the objects of the rows above it,
+   before those of the rows below it (since 2026-12-12); a wall down the board after the objects
+   of its row, before those below (since 2026-12-15; under every object until then); **the
+   critters among them**, each after the walls and objects of its foot's row (since 2026-12-15,
+   R26-2);
+5. the shade of the rooms; what a hint lights; the doors and windows the walls do not draw (since
+   2026-12-12);
+6. **every head** (and its look), after all the objects and the openings, in depth order capped at
+   its lowest quarter (docs/Borders.md 12.3, since 2026-12-14);
+7. the weather, the player's marks, the glass; the room names (faint over a head they cannot
+   leave); the X of a piece on a wrong square over all.
+
+The full list, with every layer's reason and date, is docs/Borders.md 12.1.
 
 *Why:* a thing lower on the board is nearer the camera and covers what stands behind it (the farm
 pack's order, any top-down game's). The heads come last so that **a rise never hides a person**:
@@ -372,8 +379,10 @@ covers objects". So the board draws every wall across the board (an area's top o
 the grid's top and bottom edges) with the objects: the line between rows r and r + 1 after
 every object standing on row r or above (it is the lip at the bottom of their room, in front
 of their feet) and before every object standing on row r + 1 or below (it is the wall at the
-back of their room, and their rise covers it). The walls down the board stay under every
-object. Since 2026-12-13 every drawing rises whole over that wall (above). A head is still drawn over it (heads last), and the doors and
+back of their room, and their rise covers it). The walls down the board stood under every
+object until 2026-12-15; since then each is drawn after the objects of its row (owner: "The garden
+bench appears to be overlaping the wall. It should be displayed behind the wall"; docs/Borders.md
+12.1). Since 2026-12-13 every drawing rises whole over that wall (above). A head is still drawn over it (heads last), and the doors and
 windows in a wall still go over it. `wallLineOf` (`lib/widgets/case_grid.dart`),
 `test/widgets/wall_order_test.dart`; before and after in
 output/scratch/more57/. *Why:* in a front-on view the wall behind a thing is farther from the
@@ -529,7 +538,8 @@ little; under the Motion switch, no new entry):
   period 2 s, each flake its own phase). A **light dusting** of single white pixels on the outdoor
   floors, at fixed hashed places, growing to **4%** of the floor's pixels over the first 8 s of a
   fall and melting over 8 s after it. Never on the drawings (only the floors).
-- Drawn over the objects and the heads but under the room names and the player's marks, at the
+- Drawn over the objects and the heads but under the room names and the player's marks, and
+  not over the walls' bands (since 2026-12-14, docs/Borders.md 16), at the
   same art pixel as the board (whole pixels, no blur). The Motion switch off: no weather at all,
   no darkening, no dusting.
 - *Why:* now and then, outdoors only and a little: the owner's ruling; the weather is mood, not

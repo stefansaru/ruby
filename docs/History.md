@@ -2492,3 +2492,32 @@ two buildings was split 4 + 4 px in their two materials ("the walls are somehow 
 an area's name that hung over a head moved only to the area's bottom wall, else stayed, drawn faint
 (2104 of them over the solved packs); the corner bench showed its own `_nw1` and `_ne1`, mirrors of
 its downward drawings. docs/Borders.md 13.
+
+## The side walls under the objects, the critters over them, the window's floor (until 2026-12-15)
+
+The z-order of docs/Borders.md 12 as written on 2026-12-13, superseded on 2026-12-14 and
+2026-12-15 (the audit of 2026-12-15 brought the section up to date):
+
+- **The walls down the board under every object** (2026-12-12 to 2026-12-15). Drawn with the grid
+  lines before any object (docs/ArtStyle.md 9), and with the drawn borders with the top line of
+  their row; an object whose drawing reached over a wall down the board covered its cap. The owner
+  chose this on 2026-12-13 ("side walls A", on `output/scratch/more80/side_walls.png`), B
+  (`sideWallsInFront`) kept off for the mockup. Turned round on 2026-12-15 01:43, on a town's
+  Square: "The garden bench appears to be overlaping the wall. It should be displayed behind the
+  wall": B, the wall after the objects of its row.
+- **The critters over every object and wall** (2026-12-12 to 2026-12-15): item 6 of the order,
+  after the front walls, under the crosses and the heads; a mouse stood over a room's front wall
+  (input/26). R26-2 (owner, 2026-12-14): drawn in depth order among the objects.
+- **A window showed the floor only** (until 2026-12-15): through a top wall the ground beyond,
+  through a lip from 2026-12-14 the room's own floor (before that the pale daylight, and on the
+  board's edge an opaque pane, as still now), through a wall down the board a solid sill, then a
+  pale sheen and streaks over a fill (2026-12-14), which read as opaque. In the first build of
+  R26-1 on 2026-12-15 the objects and critters of the square behind a top wall were drawn in its
+  pane shifted down as its floor is; the owner, by pictures (output/scratch/more98/unshifted_*.png):
+  "Nothing shifted ... should appear directly behind".
+- **A lamp's light through a door** (2026-12-10 to 2026-12-14): every light, a lamp's included,
+  went on into the room beyond an open door (owner, 2026-12-10: "Yes, through a door"). R26-13
+  (2026-12-14): a lamp's light and glow stay in its own area; only the day goes through.
+- **A window in the lip on the board's bottom edge showed what is behind it** (2026-12-13, round
+  6, until round 7 the same day): "the room, the foot of what stands against the wall"; since
+  round 7 an opaque pane (docs/Borders.md 13).

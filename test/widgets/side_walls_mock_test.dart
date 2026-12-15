@@ -1,6 +1,6 @@
 // The mockup of the side walls' question (owner, 2026-12-13, not decided):
 // a real board drawn with a wall down the board under the objects of its
-// row (A, as built) and over them (B, `sideWallsInFront`), written only
+// row (A, until 2026-12-15) and over them (B, `sideWallsInFront`, built since), written only
 // when RUBY_SHOTS names a folder: <folder>/side_walls_A.png, _B.png.
 import 'dart:io';
 import 'dart:ui' as ui;
@@ -33,7 +33,7 @@ void main() {
     tester.view.physicalSize = const Size(1440, 1440);
     tester.view.devicePixelRatio = 2;
     addTearDown(tester.view.reset);
-    addTearDown(() => sideWallsInFront = false);
+    addTearDown(() => sideWallsInFront = true);
     Progress.init(MemoryStore());
     Progress.setMode(Mode.cat);
     final c = parseCase(

@@ -1086,14 +1086,14 @@ class _GridPainter extends CustomPainter {
       ..strokeCap = StrokeCap.square
       ..color = _wallColor;
 
-    // The order of the board (owner, 2026-12-03, problem 51; tutorial
-    // audit A3; APP-UX-008; and on 2026-12-11, docs/ArtStyle.md 9:
-    // "first floor, then grid lines, then objects from top to bottom", the
-    // heads last): numbers; floor tiles and the reflections on ice and
-    // water; thin grid lines; walls; the shadows; the objects row by row
-    // from the top; the shade; what a hint lights; the people; the
-    // weather; crosses, a hint's marks; the glass; doors and windows; the
-    // tabs of the area names.
+    // The order of the board, bottom to top, is specified in
+    // docs/Borders.md 12 (owner, 2026-12-03, problem 51; APP-UX-008; the
+    // audit of 2026-12-15): numbers; floors; grid lines; car shells; the
+    // shadows; row by row the critters, the walls of each line and the
+    // objects (a wall down the board in front of its row's objects); the
+    // shade; what a hint lights; the heads; the weather; crosses, a
+    // hint's marks; the glass; the tabs of the area names; a wrong
+    // piece's X.
     final t = life?.value;
     final drawn = ms.isInfinite && !onPaper && art != null;
 
@@ -1152,10 +1152,9 @@ class _GridPainter extends CustomPainter {
     }
     if (scene) canvas.restore();
     // The thick walls, over the grid lines. A wall between a bobbing car
-    // and the still outdoors goes with the car. The walls down the board
-    // (west and east) here, under every object; each wall across the
-    // board with the objects ([wallsAcross]): over those of the row above
-    // it, under those of the row below it.
+    // and the still outdoors goes with the car. Every wall with the
+    // objects ([wallsAcross]): over those of the rows above its line,
+    // under those below; a wall down the board in front of its row's.
     final across = <int, List<void Function()>>{};
     // With the borders, their walls and low edges by line instead
     // (docs/Borders.md), and no dark line.

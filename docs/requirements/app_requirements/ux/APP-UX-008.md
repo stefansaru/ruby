@@ -6,17 +6,17 @@
 **NORM Sources:** (derived; no normative register exists yet)
 
 ## Requirement
-**The order of the board (since 2026-12-03).** A grid is drawn in this order, each over the one before:
+**The order of the board (since 2026-12-03).** A grid is drawn in this order, each over the one before. Since 2026-12-13 the whole order, with the walls, the critters and the heads in depth order, is specified in docs/Borders.md 12.1 (brought up to date by the audit of 2026-12-15); this list is the short form, and where they differ that section wins:
 
 1. the numbers round the grid;
 2. the **floor tiles**; since 2026-12-11 with what the weather does to the floors in the open and the reflections on ice and water (APP-UX-038);
 3. a **thin dark grey grid line** between the squares (`gridLineColor`, about a sixtieth of a square and never under one pixel), over the tiles, so that the squares show on every floor, pale ones (snow, ice, checks) too;
-4. the **thick walls**;
+4. the **thick walls**; since 2026-12-12 each wall across drawn among the objects (item 5), since 2026-12-15 each wall down the board too (docs/Borders.md 12.2);
    - since 2026-12-11, **the shadows** of the standing objects, one layer (APP-UX-038);
-5. the **objects** (reeds, beds, trees), over the grid lines and the walls; since 2026-12-11 **row by row from the top**, each by the row its bottom stands on and in a row from the left, so that a lower one covers a higher one (owner: "first floor, then grid lines, then objects from top to bottom"; APP-UX-038), with the creatures round the plants after them;
-   - since 2026-12-10, **the shade of the rooms indoors** (APP-UX-037): a 35% dim on every square indoors, lifted round each lamp and window within its room, and a shadow strip under and right of each wall of a room, over the objects and under everything that follows;
+5. the **objects** (reeds, beds, trees), over the grid lines and the walls behind them; since 2026-12-11 **row by row from the top**, each by the row its bottom stands on and in a row from the left, so that a lower one covers a higher one (owner: "first floor, then grid lines, then objects from top to bottom"; APP-UX-038); the walls in front of a row (its front walls, and since 2026-12-15 the walls down the board beside it) after it; the creatures among them in depth order since 2026-12-15 (R26-2; after every object from 2026-12-11 until then);
+   - since 2026-12-10, **the shade of the rooms indoors** (APP-UX-037): a dim on every square indoors, lifted round each lamp (in its own area since 2026-12-14) and window within its room, over the objects and under everything that follows (the shadow strips along the walls are gone since 2026-12-13, docs/Borders.md 13);
 6. what a hint's step lights (its rows, columns, squares, areas and objects); since 2026-12-12 the **doors and windows**, on the walls, before every head (the emulator audit of 2026-12-12: an open door's plank over Ginger's head, a window frame over Ben's chin; docs/features/BoardLife.md 12; from 2026-12-02 until then they were drawn after the glass, over the people);
-7. the **people and finds**, then the weather (APP-UX-038), then the **crosses** (the game's and the player's) and the marks of a hint (the crosses before the people from 2026-12-03 to 2026-12-11; a cross is on an empty square, so only the weather sees the change);
+7. the **people and finds** (in depth order capped at a quarter since 2026-12-14, docs/Borders.md 12.3), then the weather (APP-UX-038), then the **crosses** (the game's and the player's) and the marks of a hint (the crosses before the people from 2026-12-03 to 2026-12-11; a cross is on an empty square, so only the weather sees the change);
 8. the **magnifying glass** (APP-GAM-016);
 9. the **tabs with the area names**, over all of that, so that a name is never covered by a piece, a find, the glass, a lit outline, a door or a window (over the doors and windows since 2026-12-10; from 2026-12-02 until then the openings lay over the tabs, as "thin bars on the wall line" that were thought to hide no letter). A tab whose name covers a head it cannot move off (rule 5 of the places below finds no bottom wall) is drawn at 45% (`tabOverHead`, since the emulator audit of 2026-12-12: Anna under "Woods"), so the face shows through;
 10. the **X of every piece on a wrong square**, last (since 2026-12-12: it was hidden behind the front of the counter its person stood behind, APP-GAM-015).

@@ -32,18 +32,27 @@ the whole art pixel show on the board; the rest keep their old fit (section 2). 
 
 "please draw objects in order - first floor, then grid lines, then objects from top to bottom, so
 objects below appear on top of objects above"; on round 2, by multiple choice, **heads drawn last**.
-The board is drawn in this order (APP-UX-008 lists the whole of it):
+The board is drawn in this order (in short; docs/Borders.md 12.1 lists the whole of it, each
+layer with its reason and date, since the audit of 2026-12-15):
 
 1. the numbers; the floors (painted by code per area, section 9) and the waves on the water; the
-   weather on the floors in the open; the ice's glint; the reflections on ice and water;
-2. the grid lines; the walls;
+   ground borders and decor hills; a station's track; the weather on the floors in the open; the
+   ice's glint; the reflections on ice and water;
+2. the grid lines; the cars' shells (section 13);
 3. **the shadows**, one layer;
 4. **the objects, row by row from the top**: each by the row its bottom stands on, in a row from
    the left (`BoardObjects.order`), so a lower thing covers a higher one and a tall thing's rise;
-   the smoke of a chimney; the creatures;
-5. the shade of the rooms (APP-UX-037, unchanged: over the objects, as before);
+   the smoke of a chimney after its object; **the walls among them** (a back wall before its row's
+   objects, a front wall and, since 2026-12-15, a wall down the board after them,
+   docs/Borders.md 12.2); **the creatures among them**, each after the walls and objects of the
+   row its foot stands in and before those below (since 2026-12-15, R26-2: "a wall or object
+   lower on the board hides it"; over every object from 2026-12-12 until then); then the ski
+   lift's cables;
+5. the shade of the rooms (APP-UX-037, over the objects and the creatures; a lamp's light in its
+   own area since 2026-12-14, R26-13);
 6. what a hint lights; **the doors and windows** (before the heads since 2026-12-12, section
-   12); **every head** (after every object: a rise never hides a person);
+   12); **every head** (after every object: a rise never hides a person; since 2026-12-14 what
+   stands in front of a head may cover its lowest quarter, no more, docs/Borders.md 12.3);
 7. **the weather** (over the heads), then **the crosses** (since 2026-12-11 after the people: a
    cross is on an empty square, so only the weather sees the change), a hint's marks, the glass,
    the tabs of the area names (faint over a head they cannot leave), **the X of every wrong piece
@@ -479,8 +488,10 @@ that heads away from its cab (`Art.trainNose`). Every car is two squares wide si
 2026-12-12 (the owner's option A). The cars bob, gently (section 9, `trainCars`,
 `trainBobOf`): the shells and runners take each car's bob (`paintTrack`, `paintShells`,
 `shift`); a board with a train is drawn again every 100 ms (`lifeStep`). The order of the board (section
-1): the rails over the floors and under the lines and walls; the shells after the people
-and before the weather.
+1): the rails over the floors and under the lines and walls; the shells after the grid lines and
+under the shadows, the objects inside and the people (owner, 2026-12-13, input/train_inside.png:
+"The objects inside of the train should be drawn on top of the train"; after the people and before
+the weather until then), a head inside a car drawn over its shell.
 
 ## 14. The art install of 2026-12-12: critters, drawn scenes, water, seesaw, lights on the tops
 

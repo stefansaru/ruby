@@ -39,8 +39,8 @@ bool drawnBorders = true;
 
 /// Whether a wall down the board is drawn after the objects of its row,
 /// cutting one whose drawing reaches over the column line (option B of
-/// `output/scratch/more80/side_walls.png`), instead of under them (A, as
-/// built). Not decided (owner, 2026-12-13): off; the mockup turns it on.
+/// `output/scratch/more80/side_walls.png`), instead of under them (A).
+/// B since 2026-12-15 (docs/Borders.md 12); A until then.
 ///
 /// On since 2026-12-15 (owner, a town's Square: "The garden bench appears
 /// to be overlaping the wall. It should be displayed behind the wall"): B.
@@ -938,9 +938,12 @@ class BorderPainter {
 
   /// Every wall and low edge of the grid with the line across the board it
   /// is drawn with (0 the grid's top edge): a wall across with its own
-  /// line; one down the board, and a low edge down it, with the top line of
-  /// its row. On each line the faces first, then the caps down the board,
-  /// then the lips, the low edges and their rounded corners. The board
+  /// line; one down the board with the line below its row, so after its
+  /// row's objects ([sideWallsInFront], 2026-12-15); a low edge down the
+  /// board with the top line of its row. On each line the faces first, the
+  /// low edges down, then the fronts: the lips, the walls down the board of
+  /// the row above, the low edges across and their rounded corners
+  /// (docs/Borders.md 12.2). The board
   /// calls them in the order of their lines, between the objects
   /// (`CaseGrid`'s `wallsAcross`).
   Map<int, List<void Function(Canvas)>> byLine() {

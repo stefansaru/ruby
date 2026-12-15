@@ -735,76 +735,198 @@ The owner on the pictures of round 5 (`output/scratch/more79/r2`, TODO.md "on wa
 - Pictures: `output/scratch/more80/r2/*_before_vs_after.png` (farm, train, pond, forest, camp,
   beach, train inside).
 
-## 12. THE z-order (owner, 2026-12-13, as built)
+## 12. THE z-order (owner, 2026-12-13; brought up to date 2026-12-15, as built)
 
 The owner on the walls build r4 (input/zorder_bottom.png, a Cats house: the car and the bed of the
 bottom row drawn in front of the wall along the board's bottom edge): "a room's bottom wall,
 including the one along the board's bottom edge, is drawn IN FRONT of the objects standing against
-it", heads on top; and the one order of the board, back to front:
+it", heads on top. This section is **the one order of a grid**, the whole of it; docs/ArtStyle.md 9,
+docs/features/BoardLife.md 1 and APP-UX-008 point here. *Why one list:* the owner, 2026-12-15:
+"analyze this z ordering and make sure that everything is in order. Please make sure that this is
+specified and the docs are up to date" (the audit of that day read `_GridPainter._paintAll` in
+`lib/widgets/case_grid.dart` top to bottom; what it found is below). What it replaced is in
+docs/History.md ("The side walls under the objects, the critters over them, the window's floor").
 
-1. the floors (and the water, the rails, the weather on the floors);
-2. the soft edges (fringes, shores, snowy banks) and the grid lines;
-3. the rooms' back walls: the see-through face at the top of each room, and the walls down the
-   board;
-4. the objects, row by row from the top, each over the walls behind it;
-5. the front walls: each room's bottom wall (its lip), the one on the board's bottom edge too;
-6. the critters;
-7. the crosses and what a hint lights;
-8. the heads and their looks, on top, but in depth order capped at a quarter (below, 2026-12-14).
+*Why the order at all:* the view is front-on, so a thing lower on the board is nearer the camera
+and covers what stands behind it (owner, 2026-12-11: "first floor, then grid lines, then objects
+from top to bottom"); the heads come last because they are what the player reads (owner,
+2026-12-11, round 2: "heads drawn last"); the player's marks and the names over them because they
+must never be hidden (tutorial audit A3, 2026-12-03).
 
-*The heads in depth order, capped* (owner, 2026-12-13 night, on the mockups of
-`output/scratch/more87/`, the "capped" one chosen; built 2026-12-14): a head is drawn behind the
-walls and objects in front of it, the front wall at its room's bottom (a lip on the line below its
-row, a low edge there) and the objects of the rows below whose drawing rises into its square (a
-street lamp under a person), and over everything behind it, but it never loses more than its lowest
-quarter: beyond that the covering part goes under the head. *Why:* "more realistic", and a chin
-behind a counter reads as standing behind it; the cap keeps every face whole enough to know.
-*How:* the head is drawn last as before, in a layer, and the walls across of the next two lines and
-the objects of lower rows (not the one it is on, a bed two squares long) are drawn again inside its
-lowest quarter only, taking the head out where they are opaque (`headsInDepth`, `headCoverBand`,
-`lib/widgets/head_depth.dart`; the heads' visible boxes measured at load). Inside a train car a head
-stays over the car; under the glass and on paper it is whole. Looks (hats, glasses, scarves) are
-part of the head's layer and go with it. The crosses, a hint's marks and the critters keep their
-places in the order above. Tests: `heads_depth_test` (a head on a room's last row loses some of its
-lowest quarter and nothing above it); the order tests read the layers with every head on top.
+### 12.1 The order, bottom to top
 
-*How the code keeps it:* 3 to 5 are interleaved by line (`BorderPainter.byLine`, `wallsAcross` in
-`case_grid.dart`): a wall across on a square's south side goes with the line below its row, so it
-is drawn after that row's objects (in front of them) and before the next row's (behind them); a
-top face goes with its room's row, before its objects. Until 2026-12-13 the lip on the board's
-bottom edge went with its own row, under its objects (round 5's choice, undone). The crosses are
-drawn after the heads but only on empty squares, so none covers a head. *Kept from earlier
-rulings:* the weather (rain, snow) over everything in the open (docs/ArtStyle.md 11), the doors'
-and windows' drawings before the heads, the area names' tabs over all (owner, 2026-12-03, tutorial
-audit A3), the red X of a wrong piece last (APP-GAM-015).
+While the board is being drawn (APP-UX-020) all of it is clipped to the part the sweep has reached,
+from two squares above the box (owner, 2026-12-13 morning: a tall drawing of row 1 rises over it).
 
-*Decided (owner, 2026-12-13, "side walls A"):* an object whose drawing reaches over a wall down
-the board covers the wall's cap (A); B (`sideWallsInFront`, the wall cutting it) stays off, kept
-for the mockup (`output/scratch/more80/side_walls.png`, `side_walls_mock_test.dart`).
+1. **The grid numbers** round the grid (APP-UX-010). A tall drawing of row 1 rises over them (docs/ArtStyle.md 9, 2026-12-13).
+2. **The floors**, each area's painted as one texture (owner, 2026-12-11), a car's with its bob;
+   the waves on the water.
+3. **The ground borders**: two areas on one ground a shade apart (Q3) and the soft edges (fringes,
+   shores, snowy banks, R1), `paintGround`. *Why here:* they are the floor's own edges.
+4. **The decor hills** on a hills area's floor (docs/ArtStyle.md 22, 2026-12-12).
+5. **A station's track**: rails, platform edges, buffer stops, the cars' runners (docs/ArtStyle.md
+   20, 2026-12-12).
+6. **What the weather does to the floors** in the open (wet, dusting), the ice's glint, the
+   reflections on ice and water (docs/ArtStyle.md 11, 2026-12-11).
+7. **The grid lines**, a light line between two dark ones, on the floor only (Q1, owner
+   2026-12-12); faint on a door's scene. *Why:* everything that stands breaks them.
+8. **The cars' shells and couplers** (GEN-100), under the objects inside them and the people
+   (owner, 2026-12-13, input/train_inside.png: "The objects inside of the train should be drawn on
+   top of the train"; over both until then).
+9. **The shadows** of every standing object, one layer (docs/ArtStyle.md 10, 2026-12-11).
+10. **The rows, top to bottom, each with its walls, objects and critters** (12.2). The objects go
+    by the row their bottom stands on, in a row from the left (`BoardObjects.order`); before each
+    object the board draws every critter not yet drawn whose foot row is above the object's bottom
+    row (each after the walls of the lines down to its own row), then every wall not yet drawn of
+    a line down to the object's bottom row, then the object (its tops laid on it), then its smoke.
+    So:
+    - a **back wall** (the face at a room's top, on line r) is under every object and critter of
+      row r (owner, 2026-12-12, "7: draw couch on top of wall"; R3 as refined: "draw object over
+      the wall. The wall is behind the object");
+    - a **front wall** (a room's lip on line r + 1, the one on the board's bottom edge too) is over
+      every object and critter of row r and under those of row r + 1 (owner, 2026-12-13,
+      input/zorder_bottom.png);
+    - a **wall down the board** of row r is drawn with line r + 1: over the objects and critters of
+      its row (an object two rows tall is under the side walls of its bottom row and over those of
+      its upper row), under those of the rows below (owner, 2026-12-15 01:43, a town's Square:
+      "The garden bench appears to be overlaping the wall. It should be displayed behind the
+      wall": option B of `output/scratch/more80/side_walls.png`, `sideWallsInFront`; under every
+      object from 2026-12-12 until then, docs/History.md);
+    - a **low edge** across (a fence, a hedge, a kerb on line r) goes with that line, after the
+      faces and side walls of the line; a low edge down the board of row r goes with line r, under
+      the objects of its row (as built since 2026-12-13; not ruled by the owner either way);
+    - a **critter** is drawn after the walls and objects of the row its foot stands in (a bird on a
+      tree's crown, the row above) and before those of the rows below: a wall or object lower on
+      the board hides it (owner, 2026-12-14, R26-2: "a wall or object lower on the board hides
+      it"; over every object and wall from 2026-12-12 until 2026-12-15);
+    - an object's **tops** (the things laid on a table, docs/ArtStyle.md 1.1) are part of it,
+      clipped to its drawing, and stepped down below a wall across at the table's top so that none
+      is cut by it (owner, 2026-12-15 08:07, a till counter on the Pier: "These should not be
+      cropped"; `_topRects` in `board_objects.dart`);
+    - a chimney's or fire's **smoke** right after its object, so a lower row covers it.
+11. **The last critters and walls**: the critters of the bottom row, then the front walls on the
+    board's bottom edge in front of them.
+12. **The ski lift's cables** (GEN-103), over every object, under every head.
+13. The names of objects that have no drawing yet (the placeholder of an object while its art is
+    missing).
+14. **The shade of the rooms and the light of their lamps** (APP-UX-037), over the floors, the
+    walls, the objects and the critters, under everything the player reads or moves. A lamp's
+    light and glow stay in its own area (owner, 2026-12-14, R26-13: the Hall's floor lamps lit
+    the Garage and the Bedroom across the wall); only the day (a window's, no glow) goes on through
+    a door (owner, 2026-12-10, "Yes, through a door"). No wall casts a shadow (2026-12-13, section
+    13).
+15. **What a hint's step lights** (its rows, columns, squares, areas, objects) and a door scene's
+    tinted lines (the Detective door, owner 2026-12-14): over the objects and walls, under the
+    people (tutorial audit A3: an outline cut "Lobby").
+16. **The doors and windows the borders do not draw** (on the outline with no wall, on a low edge
+    or a blend; the window seats', GEN-080): before every head (the emulator audit of 2026-12-12: a
+    door's plank over Ginger's head, a window over Ben's chin; over the people from 2026-12-02 until
+    then). A door or window in a wall the borders lay is part of that wall, item 10.
+17. **The heads** (and their looks, and the thing to find), each with its swimmer's ripples under
+    it and the dust of a placement over its foot: over everything above, in depth order capped at
+    a quarter (12.3). Inside a car a little smaller and over the car's shell.
+18. **The weather** (rain, snow) over the squares in the open, over the objects and the heads, not
+    over the walls' bands (docs/ArtStyle.md 11, 2026-12-11; behind the walls since 2026-12-14,
+    section 16).
+19. **The crosses**, the game's and the player's (APP-GAM-017), after the heads since 2026-12-11:
+    a cross is only on an empty square, so it covers no head; only the weather sees the change.
+20. **A hint's marks** (its ticks, rings and the green pulse, docs/features/Hints.md).
+21. **The magnifying glass** (APP-GAM-016), over the pieces.
+22. **The solved celebration**, bursting from the find round the glass.
+23. **The tabs of the area names** (and a counting step's count), over all of the above: a piece,
+    the glass, a lit outline, a door or window never covers a name (owner, 2026-12-03, tutorial
+    audit A3; over the openings since 2026-12-10); moved off the heads where a corner is free
+    (section 13), else faint over the head (APP-UX-008).
+24. **The red X of every piece on a wrong square**, last (the emulator audit of 2026-12-12: hidden
+    behind a counter's front on Normal 10; APP-GAM-015). Under the glass it is drawn with its piece.
 
-A window in the lip on the board's bottom edge shows what is behind it (the room, the foot of what
-stands against the wall), no longer the pale daylight, which lay over a parked car's wheels once
-the lip came in front.
+### 12.2 One line's walls
 
-*The audit* (every place, smallest and largest case, solved: `output/scratch/more80/borders/`,
-`audit/sheet_*.png`): no wall over a head, no object in front of a front wall. Seen and left for the
-owner then, as they followed earlier rulings: the area names' tabs over a head where one stands on
-the tab's square (cat-tutorial-011 "Reading Nook", cat-tutorial-003 "Playground", tutorial-007
-"Platform 1", christmas-tutorial-010 "Platform 2"; the tabs over all since 2026-12-03; moved off
-the heads since, section 13); a counter's
-front over the chin of the head behind it (2026-12-12; the counters lose their standing places
-with the "beside counter" ruling, being done on main).
+Every wall and low edge goes with one line across the board (0 the grid's top edge;
+`BorderPainter.byLine`), and the board draws a line's pieces when the first object or critter of
+the row below it comes, or at the end (`wallsAcross`). On one line, in this order: the **faces**
+(a room's top wall on line r), the **low edges down the board** of row r, then the **fronts**: the
+lips (a room's bottom wall of row r - 1), the walls down the board of row r - 1 (since 2026-12-15),
+the low edges across and their rounded corners. *Why faces first:* the face is the farthest back
+of the line; a side wall and a lip meeting it close the corner over it (section 13, "Corners
+closed"). With the old dark line (`drawnBorders` off, the fallback) a wall across goes with its line
+the same way and a wall down the board is drawn before every object (`wallLineOf` is null for it).
 
-Tests (`test/widgets/border_paint_test.dart`): floor under soft edge (the shore), back wall under
-object (the sofa over the face behind it), object under front wall (the sofa's foot behind the lip,
-inner and on the edge), wall under head (the Hall's edge wall); `wall_order_test` for the lines.
+### 12.3 The heads in depth order, capped
 
-Tests per pair since round 7 (`test/widgets/zorder_test.dart`, on the calls of the grid's
-painter): floors under grid lines under walls; the walls down row 4 and every top face under the
-car of row 4, the bottom wall on the edge over it; the walls of rows 1 and 2 under the sofa there
-(side walls A; the test fails with option B); highlights and crosses over every object and wall;
-heads over all of them; the tabs last; the critters (their soft shadow) over the objects and walls
-and under every head.
+Owner, 2026-12-13 night, on the mockups of `output/scratch/more87/`, the "capped" one chosen; built
+2026-12-14: a head is drawn behind the walls and objects in front of it, the walls of the two lines
+below its row's top (its room's lip, a low edge there, the top wall of the room below, and since
+2026-12-15 the walls down the board of its own row and the next) and the objects of the rows below
+whose drawing rises into its square (a street lamp under a person), and over everything behind
+it, but it never loses more than its lowest quarter: beyond that the covering part goes under the
+head. *Why:* "more realistic", and a chin behind a counter reads as standing behind it; the cap
+keeps every face whole enough to know. *How:* the head is drawn last as before, in a layer, and
+those walls and objects (not the object it is on, a bed two squares long) are drawn again inside
+its lowest quarter only, taking the head out where they are opaque (`headsInDepth`,
+`headCoverBand`, `lib/widgets/head_depth.dart`; the heads' visible boxes measured at load). Inside a
+train car a head stays over the car; under the glass, while it drops in and on paper it is whole.
+Looks (hats, glasses, scarves) are part of the head's layer and go with it. A critter never covers
+a head (it is drawn in item 10, and never comes to a square with a head, docs/features/BoardLife.md
+14). Tests: `heads_depth_test` (a head on a room's last row loses some of its lowest quarter and
+nothing above it); the order tests read the layers with every head on top (`headsInDepth` off).
+
+### 12.4 What a window shows
+
+The pane is a hole in the wall with a light glass tint (`_glass`), through which what really
+stands behind it shows, at its own place, not shifted (owner, 2026-12-14, R26-1: "the real
+rendered pixels behind it show"; and 2026-12-15, by pictures, output/scratch/more98/unshifted_*.png:
+"Nothing shifted ... should appear directly behind"):
+
+- **a room's top wall** (the see-through face, or a station's solid wall across, drawn as a lip):
+  the floor of the area behind,
+  then the object and the critters of the square behind drawn again inside the opening, unmoved
+  (`BorderPainter.behind`, set by the board to `paintOnSquare` in `case_grid_openings.dart`
+  before any wall is drawn);
+- **a room's front wall** (a lip, the room behind it below) and **a wall down the board**: no
+  copy; the hole shows what the board has already drawn under it (the room's floor, the objects
+  and critters behind the wall);
+- the heads are not in the window: they are drawn after every wall, on top as everywhere;
+- **on the outline** a top window opens on the page's own colour (section 16), and a window in
+  the bottom wall on the board's edge stays an opaque pane with a glint (section 13: the front
+  wall whole).
+
+Until 2026-12-15 a window showed floors only (a lip's the room's floor, since 2026-12-14), and in
+the first build of R26-1 that day the window of a top wall showed the square behind shifted down
+as its floor is (docs/History.md).
+
+### 12.5 How the code keeps it, and the tests
+
+The order is `_GridPainter._paintAll` (`lib/widgets/case_grid.dart`): items 10 and 11 are the loop
+over `BoardObjects.order` (by bottom row, then left column) with `crittersAbove` (`CritterQueue`,
+`crittersByRow`, `lib/widgets/critters.dart`) and `wallsAcross`; the walls' pieces and their windows
+are `BorderPainter` (`lib/widgets/border_paint.dart`); the shade `paintShade`
+(`lib/widgets/grid_light.dart`); the head's cover `head_depth.dart`.
+
+Tests per pair (`test/widgets/zorder_test.dart` on the calls of the grid's painter, cases in
+`zorder_cases.txt`): floors under grid lines under walls; the top faces under the car of row 4,
+the walls down row 4 and the bottom wall on the edge over it; the walls of row 1 under the sofa of
+rows 1 and 2, the walls down row 2 over it (side walls B); highlights and crosses over every object
+and wall; heads over all of them; the tabs last; a critter (its soft shadow) after the first object
+and the first wall and under every head; a window of a top wall shows the life ring of the Deck
+again, unshifted. Pixel tests: `border_paint_test` (floor under the shore, back wall under the
+sofa, the sofa's foot behind the lip, inner and on the edge, wall under head), `wall_order_test`
+(the lines), `heads_depth_test`, `grid_light_test` (a lamp's light in its own area), `top_spots_test`
+(the tops), `board_order_test` (APP-UX-008: openings under the people, crosses after them, tabs).
+
+*Not pinned by a test* (the audit of 2026-12-15; TODO.md): a critter under an object or a front
+wall of a lower row and over the objects of its own row (the test above only places it after the
+first object); the shade between the objects and the heads; the weather between the heads and the
+crosses; the cables; a window of a front or side wall showing a critter.
+
+*The audit* of 2026-12-13 (every place, smallest and largest case, solved:
+`output/scratch/more80/borders/`, `audit/sheet_*.png`): no wall over a head, no object in front of
+a front wall. Seen and left for the owner then, as they followed earlier rulings: the area names'
+tabs over a head where one stands on the tab's square (cat-tutorial-011 "Reading Nook",
+cat-tutorial-003 "Playground", tutorial-007 "Platform 1", christmas-tutorial-010 "Platform 2"; the
+tabs over all since 2026-12-03; moved off the heads since, section 13); a counter's front over the
+chin of the head behind it (2026-12-12; the counters lose their standing places with the "beside
+counter" ruling).
 
 ## 13. Round 7, the final walls round (owner, 2026-12-13, as built)
 
@@ -831,7 +953,8 @@ three modes).
 - **The front wall whole**: a window in the bottom wall on the board's edge is an opaque pane
   (`edgePane`, a glint), no longer a hole the car's wheels showed through ("the wall simply covers
   the objects' lowest strip"; an open door is still a gap).
-- **Side walls A** (section 12): kept and tested.
+- **Side walls A** (section 12): kept and tested. *Turned round on 2026-12-15:* B, the wall
+  down the board in front of the objects of its row (section 12.1, item 10; docs/History.md).
 - **Tabs off the heads**: rule 6 of APP-UX-008 (`tabPlace`, `lib/widgets/tab_spot.dart`): a tab
   that would still cover a head moves to the first free corner of its area, flat at the top left,
   bottom left, top right, bottom right, then down or up a column at each corner, never beside
@@ -901,7 +1024,8 @@ are as before. Test: `border_paint_test` (the pale line and the foot on the plan
   bottom left window is not see through"): over a window seen through (a top face, an inner lip, a
   wall down the board, whose opening was a solid sill in the frame's colour until then) a pale sheen
   and two slanting streaks; a window in the bottom wall on the board's edge stays an opaque pane, as
-  ruled in section 13.
+  ruled in section 13. *Since 2026-12-15* (R26-1) the pane is a hole with a light tint showing what
+  stands behind it (section 12.4); the sheen over a fill read as opaque.
 
 
 
@@ -915,7 +1039,8 @@ are as before. Test: `border_paint_test` (the pale line and the foot on the plan
 - **Through a window in a room's front wall, the room** ("snow behind the window between Platform 2
   and the Waiting Room must be the Waiting Room's floor"): a window in a lip shows the room's own
   floor under the glass, as the bottom edge's windows do (section 12); a window in a top wall still
-  shows the ground beyond.
+  shows the ground beyond. *Since 2026-12-15* (R26-1) every window shows what stands behind it,
+  objects and critters too, unshifted (section 12.4).
 - **Rain and snow fall behind the walls** (input/20.jpeg: "falling snow drawn behind walls and only
   over outdoor/ice areas (not between Santa and the wall behind him)"): the weather is still drawn
   over the open squares after the heads, but no longer over the walls' bands (a wall across from
