@@ -2530,3 +2530,8 @@ The z-order of docs/Borders.md 12 as written on 2026-12-13, superseded on 2026-1
   its list (APP-GAM-012, 2026-12-13). Since the owner's choice of 2026-12-16 ("only the last
   played, but pulsating magnifying glass over the question mark") the case played last shows a
   magnifying glass there instead.
+- **Until 2026-12-16 a table's tops were cut at a wall between two areas and at the table's own
+  drawing** (stepped down below the wall since 2026-12-15, "These should not be cropped", but a
+  card reader and a till on a Cafe's shallow counter were still cut). The owner, 2026-12-16
+  (multiple choice): "Let it rise over the wall". Now docs/Borders.md 12.1, item 10.
+

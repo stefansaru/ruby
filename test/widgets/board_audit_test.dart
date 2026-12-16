@@ -297,6 +297,33 @@ void main() {
     // 2026-12-12, A-18: bowls over the board's top frame).
     expect(clip.top, closeTo(square.top + g.cell * 0.09 / 2, 0.01));
     expect(clip.bottom, closeTo(square.bottom, 0.01));
+
+    // Under a wall between two areas (the Kitchen's table under the
+    // Hall's wall): uncut over it, a square up (owner, 2026-12-16, a card
+    // reader cut on a Cafe's counter: "Let it rise over the wall").
+    final inner = parseCase(
+      _kitchen
+          .replaceAll('\r\n', '\n')
+          .replaceFirst(
+            'Kt. K.. K..\nH.. H.. H..\nH.. H.. H..',
+            'H.. H.. H..\nKt. K.. K..\nK.. K.. K..',
+          )
+          .replaceFirst('A=1:1:2 B=1:2:1 D=1:3:3', 'A=1:1:2 B=1:2:3 D=1:3:1'),
+    );
+    await _pump(tester, CaseSession(inner));
+    final calls2 = _calls(tester);
+    final basket2 = calls2.lastIndexWhere(
+      (k) =>
+          k.$1 == #drawImageRect &&
+          identical(k.$2.first, images['tops/bread_basket']),
+    );
+    expect(basket2, greaterThan(0));
+    final clip2 = <Rect>[
+      for (var i = basket2 - 1; i >= 0; i--)
+        if (calls2[i].$1 == #clipPath) (calls2[i].$2.first as Path).getBounds(),
+    ].first;
+    final under = g.rectOf(1, 0);
+    expect(clip2.top, closeTo(under.top - g.cell, 0.01));
   });
 
   test('APP-UX-038 a top wider than its face is drawn smaller on whole '

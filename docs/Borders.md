@@ -799,10 +799,14 @@ from two squares above the box (owner, 2026-12-13 morning: a tall drawing of row
       tree's crown, the row above) and before those of the rows below: a wall or object lower on
       the board hides it (owner, 2026-12-14, R26-2: "a wall or object lower on the board hides
       it"; over every object and wall from 2026-12-12 until 2026-12-15);
-    - an object's **tops** (the things laid on a table, docs/ArtStyle.md 1.1) are part of it,
-      clipped to its drawing, and stepped down below a wall across at the table's top so that none
-      is cut by it (owner, 2026-12-15 08:07, a till counter on the Pier: "These should not be
-      cropped"; `_topRects` in `board_objects.dart`);
+    - an object's **tops** (the things laid on a table, docs/ArtStyle.md 1.1) are drawn with it,
+      stepped down towards the face's front edge, and never cut by a wall between two areas at the
+      table's top: what still rises past the table's squares shows over that wall, as a sofa does
+      at a room's top (owner, 2026-12-16, a card reader and a till cut on a Cafe's counter: "Let it
+      rise over the wall"; `_topCut`, `paintLayout` in `board_objects.dart`). Only the board's top
+      frame cuts them, half a wall down (the gameplay audit of 2026-12-12, A-18). From 2026-12-15
+      08:07 ("These should not be cropped") until then they were stepped down below the wall but
+      still cut there and at the table's drawing (docs/History.md);
     - a chimney's or fire's **smoke** right after its object, so a lower row covers it.
 11. **The last critters and walls**: the critters of the bottom row, then the front walls on the
     board's bottom edge in front of them.

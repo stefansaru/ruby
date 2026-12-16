@@ -513,9 +513,11 @@ class BoardObjects {
         // [paintLayout] clips the tops, and a till was cut in half (owner,
         // 2026-12-15, a beach Cafe's till counter: "These should not be
         // cropped").
-        final clipTop = group.any((int i) => c.isWall(i, Side.north))
-            ? squares.top + g.cell * wallShare / 2
-            : squares.top;
+        // Since 2026-12-16 only the board's top frame cuts (over a wall
+        // between areas a top rises): the step aims below the squares' top
+        // all the same, and what is hidden is measured at the real cut.
+        final cut = squares.top + group.map(_topCut).reduce(math.max);
+        final clipTop = math.max(squares.top, cut);
         var down = math.max(0.0, clipTop - v.top);
         for (final l in names) {
           if (l.overlaps(v.translate(0, down))) {
@@ -534,7 +536,7 @@ class BoardObjects {
         }
         // How much of it is hidden: cut above the squares or under a name.
         final w = visible(at);
-        var hidden = math.max(0.0, squares.top - w.top) * w.width;
+        var hidden = math.max(0.0, cut - w.top) * w.width;
         for (final l in names) {
           final o = l.intersect(w);
           if (o.width > 0.01 && o.height > 0.01) hidden += o.width * o.height;
@@ -1106,33 +1108,42 @@ class BoardObjects {
     return (first != flipped ? lift : -lift) / pixelLabArt;
   }
 
+  /// Where the tops on square [i] are cut, from its top: under the board's
+  /// top frame half a wall down; over a wall between two areas a whole
+  /// square up, so a top rises over the drawn wall uncut (owner,
+  /// 2026-12-16); else at its top.
+  double _topCut(int i) {
+    if (!c.isWall(i, Side.north)) return 0;
+    return c.neighbor(i, Side.north) < 0 ? g.cell * wallShare / 2 : -g.cell;
+  }
+
   /// Draws [l] on [canvas], with [with_] (a silhouette's colour filter) or
   /// the plain paint of the drawings.
   void paintLayout(Canvas canvas, ObjectLayout l, [Paint? with_]) {
     canvas.save();
     final clip = l.clip;
     if (clip != null) canvas.clipPath(clip);
-    // The blank table, then its tops over it, upright.
+    // The blank table, then its tops over it, upright: those under their
+    // own cut only, not the table's drawing's (owner, 2026-12-16: a till
+    // taller than its counter's rise was cut there).
     _paintTurned(canvas, l, with_);
+    canvas
+      ..restore()
+      ..save();
     if (l.tops.isNotEmpty) {
       // Each top on its table's own squares only: never over the wall into
       // the room above (the emulator audit of 2026-12-12), whatever rise
       // the table's drawing has.
-      // Nor over the wall at its top (the gameplay audit of 2026-12-12,
-      // A-18: the worktop's bowls over the board's top frame on Easy 1):
-      // from under that wall.
+      // Nor over the board's top frame (the gameplay audit of 2026-12-12,
+      // A-18: the worktop's bowls over it on Easy 1): from under it. Over
+      // a wall between two areas it rises, as a sofa does at a room's top
+      // (owner, 2026-12-16, a card reader cut on a Cafe's counter: "Let it
+      // rise over the wall"; cut under it from 2026-12-12 until then).
       final own = Path();
       for (final i in l.group) {
         final r = g.rectOf(c.cells[i].row, c.cells[i].col);
         own.addRect(
-          c.isWall(i, Side.north)
-              ? Rect.fromLTRB(
-                  r.left,
-                  r.top + g.cell * wallShare / 2,
-                  r.right,
-                  r.bottom,
-                )
-              : r,
+          Rect.fromLTRB(r.left, r.top + _topCut(i), r.right, r.bottom),
         );
       }
       canvas
