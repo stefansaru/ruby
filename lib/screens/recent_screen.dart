@@ -206,6 +206,8 @@ class _Row {
       find: findFor(entry.id, header.lost, mode),
       mode: mode,
       started: started,
+      // The first row is the case played last (owner, 2026-12-16).
+      last: Recent.cases.value.firstOrNull?.sameAs(entry) ?? false,
     );
     return Semantics(
       button: true,

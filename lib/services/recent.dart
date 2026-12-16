@@ -111,6 +111,17 @@ abstract final class Recent {
   static final ValueNotifier<List<RecentCase>> cases =
       ValueNotifier<List<RecentCase>>(<RecentCase>[]);
 
+  /// The case [id] of [mode], played from its list (no book code), is the
+  /// one played last (owner, 2026-12-16: its row's mark is the magnifying
+  /// glass).
+  static bool isLast(Mode mode, String id) {
+    final first = cases.value.firstOrNull;
+    return first != null &&
+        first.book == null &&
+        first.mode == mode &&
+        first.id == id;
+  }
+
   /// Reads what was saved (from `Progress.init`); anything unreadable is
   /// nothing played.
   static void init(KeyValueStore store) {

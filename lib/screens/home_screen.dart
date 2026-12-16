@@ -15,6 +15,7 @@ import '../services/packs.dart';
 import '../services/progress.dart';
 import '../services/random_case.dart';
 import '../services/ready_cases.dart';
+import '../services/recent.dart';
 import '../services/saved_boards.dart';
 import '../services/sounds.dart';
 import '../theme/mode_look.dart';
@@ -776,14 +777,17 @@ class _ModeListScreenState extends State<ModeListScreen> {
 /// the drawing is not loaded, the drawn seal of before (or the green tick).
 /// 40 pixels: the seal was 32, and a find is a whole figure. A case left
 /// half done and not solved ([started], a board kept, APP-GAM-012) shows
-/// [StartedMark] in the find's place (owner, 2026-12-13).
+/// [StartedMark] in the find's place (owner, 2026-12-13); the case played
+/// last ([last], first of [Recent]) shows it with the magnifying glass over
+/// the question mark (owner, 2026-12-16).
 Widget? caseRowEnd({
   required bool solved,
   required Find find,
   required Mode mode,
   bool started = false,
+  bool last = false,
 }) {
-  if (!solved) return started ? const StartedMark() : null;
+  if (!solved) return started ? StartedMark(last: last) : null;
   return ValueListenableBuilder<Art?>(
     valueListenable: Art.loaded,
     builder: (context, art, _) {
@@ -821,9 +825,15 @@ const double findRowSize = 40;
 /// of the found icon; APP-GAM-012): `ui/mark_started`, [findRowSize]
 /// square, pulsing gently (its size from 88% to 100% and back in
 /// [StartedMark.period]); still under reduced motion (APP-UX-020). While
-/// the art is not loaded, Material's hourglass.
+/// the art is not loaded, Material's hourglass. The case played last
+/// ([last]) shows `ui/mark_last` instead, a magnifying glass over the
+/// question mark, pulsing the same way (owner, 2026-12-16: "only the last
+/// played, but pulsating magnifying glass over the question mark").
 class StartedMark extends StatefulWidget {
-  const StartedMark({super.key});
+  const StartedMark({super.key, this.last = false});
+
+  /// The case played last: the magnifying glass instead of the hourglass.
+  final bool last;
 
   /// One breath of the pulse, in and out.
   static const Duration period = Duration(milliseconds: 1600);
@@ -862,7 +872,7 @@ class _StartedMarkState extends State<StartedMark>
 
   @override
   Widget build(BuildContext context) => SizedBox.square(
-    key: const ValueKey<String>('started-mark'),
+    key: ValueKey<String>(widget.last ? 'last-mark' : 'started-mark'),
     dimension: findRowSize,
     child: AnimatedBuilder(
       animation: _pulse,
@@ -875,9 +885,9 @@ class _StartedMarkState extends State<StartedMark>
                 ),
         child: child,
       ),
-      child: const UiIcon(
-        UiArt.markStarted,
-        fallback: Icons.hourglass_bottom,
+      child: UiIcon(
+        widget.last ? UiArt.markLast : UiArt.markStarted,
+        fallback: widget.last ? Icons.search : Icons.hourglass_bottom,
         size: findRowSize,
         fallbackSize: 32,
       ),
@@ -1149,6 +1159,7 @@ class _PackList extends StatelessWidget {
     listenable: Listenable.merge(<Listenable>[
       Progress.solved,
       SavedBoards.changes,
+      Recent.cases,
       ListFilters.of(mode),
       ListFilters.hideGrids,
       Progress.heads,
@@ -1204,6 +1215,7 @@ class _PackList extends StatelessWidget {
               find: findFor(c.id, c.lost, mode),
               mode: mode,
               started: SavedBoards.has(SavedBoards.keyOf(mode: mode, id: c.id)),
+              last: Recent.isLast(mode, c.id),
             );
             if (pictures) {
               return _PictureRow(

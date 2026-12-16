@@ -22,6 +22,7 @@ Choices made overnight on 2026-12-13 while the owner slept, the quietest of each
 - [x] A saved case that no longer matches its pack (made again since) is discarded, never loaded wrongly; corrupt data never crashes (`test/engine/saved_board_test.dart`, `test/screens/resume_test.dart`). Silently, not with a message (2026-12-13, see Why)
 - [x] At most 200 boards are kept, the oldest forgotten (`test/screens/resume_test.dart`)
 - [x] A started case (a board kept, not solved) shows in its list a pulsing hourglass over a question mark in the place of the find; a solved case keeps its find; reduced motion stills it (owner, 2026-12-13; `test/screens/started_mark_test.dart`)
+- [x] The case played last, if left half done, shows a magnifying glass over the question mark instead of the hourglass, pulsing the same way; the other started cases keep the hourglass (owner, 2026-12-16; `test/screens/started_mark_test.dart`)
 - [ ] Notes per person (APP-GAM-003) are saved once they exist
 - [ ] Judged on a phone by the owner
 
@@ -33,6 +34,8 @@ Choices made overnight on 2026-12-13 while the owner slept, the quietest of each
 Not saved: the hint open on the grid (asked again with the lamp, free) and the statements' ticks and crosses, which are worked out from the board. The extra statements opened were already saved per case (`Progress.extrasShown`).
 
 **The mark in the lists** (owner, 2026-12-13: "a pulsating hourglass over a question mark" in the place of the found icon; solved cases keep the found icon): a row of a mode's level list whose case has a board kept (`SavedBoards.has`, keyed as the list opens it, `<mode>:<id>`) and is not solved ends in `StartedMark` (`lib/screens/home_screen.dart`): `ui/mark_started` (drawn by the agent with `tool/draw_started_icon.py` until the owner's own exists), 40 px as the find, its size breathing from 88% to 100% over 1.6 s; still at full size under reduced motion (APP-UX-020); Material's hourglass while the art is not loaded. The lists listen to `SavedBoards.changes`, which counts only a case joining or leaving the kept boards, not every move. It replaces the overnight choice of no mark (see Why). No screen-reader label yet (it would be new player copy).
+
+**The case played last** (owner, 2026-12-15: "When pressing back from a game, the most recent played game should show the magnifying glass over the question mark if not finished"; asked as multiple choice on 2026-12-16, he chose "only the last played, but pulsating magnifying glass over the question mark"): the row of the first case of `Recent` (`Recent.isLast`, a list case with no book code; on the Recent page the first row) shows `StartedMark(last: true)`: `ui/mark_last`, a magnifying glass over the same question mark (drawn by the agent with `tool/draw_last_icon.py` until the owner's own exists), with the same pulse and the same stillness under reduced motion; Material's search icon while the art is not loaded. Only one case is last, so the glass moves as soon as another case is opened. The lists also listen to `Recent.cases`.
 
 ## Related Tests
 - `test/engine/saved_board_test.dart`

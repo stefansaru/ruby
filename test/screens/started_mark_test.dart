@@ -11,6 +11,7 @@ import 'package:ruby/screens/app_theme.dart';
 import 'package:ruby/screens/home_screen.dart';
 import 'package:ruby/services/packs.dart';
 import 'package:ruby/services/progress.dart';
+import 'package:ruby/services/recent.dart';
 import 'package:ruby/services/saved_boards.dart';
 import 'package:ruby/services/store.dart';
 import 'package:ruby/widgets/art.dart';
@@ -19,6 +20,7 @@ import 'package:ruby/widgets/ui_art.dart';
 import '../support/taps.dart';
 
 final Finder mark = find.byKey(const ValueKey<String>('started-mark'));
+final Finder lastMark = find.byKey(const ValueKey<String>('last-mark'));
 
 double scaleOf(WidgetTester tester) => tester
     .widget<Transform>(
@@ -118,8 +120,10 @@ void main() {
   });
 
   testWidgets('APP-GAM-012 back from a case left half done, its row shows the '
-      'mark at once (owner, 2026-12-15: "the most recent played game should '
-      'show" it)', (tester) async {
+      'magnifying glass over the question mark at once (owner, 2026-12-15: '
+      '"the most recent played game should show" it; 2026-12-16)', (
+    tester,
+  ) async {
     await tester.runAsync(Art.load);
     addTearDown(() => Art.loaded.value = null);
     Progress.setMode(Mode.detective);
@@ -146,8 +150,63 @@ void main() {
       reason: 'the board was kept',
     );
     expect(
-      find.descendant(of: find.byKey(ValueKey<String>(c.id)), matching: mark),
+      find.descendant(
+        of: find.byKey(ValueKey<String>(c.id)),
+        matching: lastMark,
+      ),
       findsOneWidget,
     );
+    final icon = tester.widget<UiIcon>(
+      find.descendant(of: lastMark, matching: find.byType(UiIcon)),
+    );
+    expect(icon.name, UiArt.markLast);
+    expect(Art.loaded.value!.ui_(UiArt.markLast), isNotNull);
+  });
+
+  testWidgets('APP-GAM-012 only the case played last shows the pulsing '
+      'magnifying glass; other cases left half done keep the hourglass '
+      '(owner, 2026-12-16: "only the last played")', (tester) async {
+    Progress.setMode(Mode.detective);
+    final pack = packsFor(Mode.detective)['easy']!;
+    final older = parseCase(pack[0]);
+    final newer = parseCase(pack[1]);
+    for (final c in <CaseDef>[older, newer]) {
+      SavedBoards.write(
+        SavedBoards.keyOf(mode: Mode.detective, id: c.id),
+        'board',
+      );
+      Recent.note(c, pack[0], Mode.detective);
+    }
+    await pumpList(tester);
+    Finder inRow(String id, Finder f) =>
+        find.descendant(of: find.byKey(ValueKey<String>(id)), matching: f);
+    expect(inRow(newer.id, lastMark), findsOneWidget);
+    expect(inRow(older.id, mark), findsOneWidget);
+    expect(lastMark, findsOneWidget);
+    // It pulses as the hourglass does.
+    final sizes = <double>{};
+    for (var i = 0; i < 8; i++) {
+      await tester.pump(const Duration(milliseconds: 200));
+      sizes.add(
+        tester
+            .widget<Transform>(
+              find
+                  .descendant(of: lastMark, matching: find.byType(Transform))
+                  .first,
+            )
+            .transform
+            .entry(0, 0),
+      );
+    }
+    expect(sizes.length, greaterThan(2));
+    // The older one played again: the glass moves to it.
+    Recent.note(older, pack[0], Mode.detective);
+    await tester.pump();
+    expect(inRow(older.id, lastMark), findsOneWidget);
+    expect(inRow(newer.id, mark), findsOneWidget);
+    // Solved, the last case shows its find, and no glass is left.
+    Progress.markSolved(older.id);
+    await tester.pump();
+    expect(lastMark, findsNothing);
   });
 }

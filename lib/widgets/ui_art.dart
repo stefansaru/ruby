@@ -41,6 +41,11 @@ abstract final class UiArt {
   /// until the owner's own exists.
   static const String markStarted = 'mark_started';
 
+  /// The same for the case played last (owner, 2026-12-16: "pulsating
+  /// magnifying glass over the question mark"): drawn by the agent with
+  /// `tool/draw_last_icon.py` until the owner's own exists.
+  static const String markLast = 'mark_last';
+
   /// The magnifying glass over the last square.
   static const String magnifier = 'magnifier';
 
