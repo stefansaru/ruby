@@ -33928,6 +33928,390 @@
     1
    ],
    "status": "draft"
+  },
+  "objects/clock_station.png": {
+   "how": "pixellab64",
+   "note": "an area variant (docs/ArtPipeline.md L35, areaDrawings): PixelLab (create_1_direction_object, 2026-12-16, output/scratch/more99); laid on the grid of 64 a square as install_art.py lays",
+   "per_square": 64,
+   "rise": 1,
+   "size": [
+    64,
+    65
+   ],
+   "source": "raw/clock_station_v1.png",
+   "squares": [
+    1,
+    1
+   ],
+   "status": "draft"
+  },
+  "objects/clock_station_2.png": {
+   "how": "pixellab64",
+   "note": "an area variant (docs/ArtPipeline.md L35, areaDrawings): PixelLab (create_1_direction_object, 2026-12-16, output/scratch/more99); laid on the grid of 64 a square as install_art.py lays",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    64,
+    64
+   ],
+   "source": "raw/clock_station_v2.png",
+   "squares": [
+    1,
+    1
+   ],
+   "status": "draft"
+  },
+  "objects/reading_lamp_cafe.png": {
+   "how": "pixellab64",
+   "note": "an area variant (docs/ArtPipeline.md L35, areaDrawings): PixelLab (create_1_direction_object, 2026-12-16, output/scratch/more99); laid on the grid of 64 a square as install_art.py lays",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    64,
+    64
+   ],
+   "source": "raw/reading_lamp_cafe_v1.png",
+   "squares": [
+    1,
+    1
+   ],
+   "status": "draft"
+  },
+  "objects/reading_lamp_cafe_2.png": {
+   "how": "pixellab64",
+   "note": "an area variant (docs/ArtPipeline.md L35, areaDrawings): PixelLab (create_1_direction_object, 2026-12-16, output/scratch/more99); laid on the grid of 64 a square as install_art.py lays",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    64,
+    64
+   ],
+   "source": "raw/reading_lamp_cafe_v2.png",
+   "squares": [
+    1,
+    1
+   ],
+   "status": "draft"
+  },
+  "wide/wardrobe_backroom_h1.png": {
+   "how": "pixellab64",
+   "note": "an area variant (docs/ArtPipeline.md L35, areaDrawings): PixelLab (create_1_direction_object, 2026-12-16, output/scratch/more99); laid on the grid of 64 a square as install_art.py lays",
+   "per_square": 64,
+   "rise": 28,
+   "size": [
+    128,
+    92
+   ],
+   "source": "raw/wardrobe_backroom_lying_v1.png",
+   "squares": [
+    2,
+    1
+   ],
+   "status": "draft"
+  },
+  "wide/wardrobe_backroom_h2.png": {
+   "how": "pixellab64",
+   "note": "an area variant (docs/ArtPipeline.md L35, areaDrawings): PixelLab (create_1_direction_object, 2026-12-16, output/scratch/more99); laid on the grid of 64 a square as install_art.py lays",
+   "per_square": 64,
+   "rise": 28,
+   "size": [
+    128,
+    92
+   ],
+   "source": "raw/wardrobe_backroom_lying_v2.png",
+   "squares": [
+    2,
+    1
+   ],
+   "status": "draft"
+  },
+  "wide/wardrobe_backroom_v1.png": {
+   "how": "pixellab64",
+   "note": "an area variant (docs/ArtPipeline.md L35, areaDrawings): a free edit of the kind's own PixelLab draft (recoloured by script, 2026-12-16, output/scratch/more99); laid on the grid of 64 a square as install_art.py lays",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    64,
+    128
+   ],
+   "source": "raw/wardrobe_backroom_standing_v1.png",
+   "squares": [
+    1,
+    2
+   ],
+   "status": "draft"
+  },
+  "wide/wardrobe_backroom_v2.png": {
+   "how": "pixellab64",
+   "note": "an area variant (docs/ArtPipeline.md L35, areaDrawings): a free edit of the kind's own PixelLab draft (recoloured by script, 2026-12-16, output/scratch/more99); laid on the grid of 64 a square as install_art.py lays",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    64,
+    128
+   ],
+   "source": "raw/wardrobe_backroom_standing_v2.png",
+   "squares": [
+    1,
+    2
+   ],
+   "status": "draft"
+  },
+  "wide/clothes_rack_hall_h1.png": {
+   "how": "pixellab64",
+   "note": "an area variant (docs/ArtPipeline.md L35, areaDrawings): PixelLab (create_1_direction_object, 2026-12-16, output/scratch/more99); laid on the grid of 64 a square as install_art.py lays",
+   "per_square": 64,
+   "rise": 35,
+   "size": [
+    128,
+    99
+   ],
+   "source": "raw/clothes_rack_hall_lying_v1.png",
+   "squares": [
+    2,
+    1
+   ],
+   "status": "draft"
+  },
+  "wide/clothes_rack_hall_h2.png": {
+   "how": "pixellab64",
+   "note": "an area variant (docs/ArtPipeline.md L35, areaDrawings): PixelLab (create_1_direction_object, 2026-12-16, output/scratch/more99); laid on the grid of 64 a square as install_art.py lays",
+   "per_square": 64,
+   "rise": 47,
+   "size": [
+    128,
+    111
+   ],
+   "source": "raw/clothes_rack_hall_lying_v2.png",
+   "squares": [
+    2,
+    1
+   ],
+   "status": "draft"
+  },
+  "wide/barrier_station_h1.png": {
+   "how": "pixellab64",
+   "note": "an area variant (docs/ArtPipeline.md L35, areaDrawings): a free edit of the kind's own PixelLab draft (recoloured by script, 2026-12-16, output/scratch/more99); laid on the grid of 64 a square as install_art.py lays",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    192,
+    64
+   ],
+   "source": "raw/barrier_station_lying_v1.png",
+   "squares": [
+    3,
+    1
+   ],
+   "status": "draft"
+  },
+  "wide/barrier_station_h2.png": {
+   "how": "pixellab64",
+   "note": "an area variant (docs/ArtPipeline.md L35, areaDrawings): a free edit of the kind's own PixelLab draft (recoloured by script, 2026-12-16, output/scratch/more99); laid on the grid of 64 a square as install_art.py lays",
+   "per_square": 64,
+   "rise": 13,
+   "size": [
+    192,
+    77
+   ],
+   "source": "raw/barrier_station_lying_v2.png",
+   "squares": [
+    3,
+    1
+   ],
+   "status": "draft"
+  },
+  "wide/barrier_station_v1.png": {
+   "how": "pixellab64",
+   "note": "an area variant (docs/ArtPipeline.md L35, areaDrawings): a free edit of the kind's own PixelLab draft (recoloured by script, 2026-12-16, output/scratch/more99); laid on the grid of 64 a square as install_art.py lays",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    64,
+    192
+   ],
+   "source": "raw/barrier_station_standing_v1.png",
+   "squares": [
+    1,
+    3
+   ],
+   "status": "draft"
+  },
+  "wide/barrier_station_v2.png": {
+   "how": "pixellab64",
+   "note": "an area variant (docs/ArtPipeline.md L35, areaDrawings): a free edit of the kind's own PixelLab draft (recoloured by script, 2026-12-16, output/scratch/more99); laid on the grid of 64 a square as install_art.py lays",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    64,
+    192
+   ],
+   "source": "raw/barrier_station_standing_v2.png",
+   "squares": [
+    1,
+    3
+   ],
+   "status": "draft"
+  },
+  "wide/volleyball_net_gym_h1.png": {
+   "how": "pixellab64",
+   "note": "an area variant (docs/ArtPipeline.md L35, areaDrawings): a free edit of the kind's own PixelLab draft (recoloured by script, 2026-12-16, output/scratch/more99); laid on the grid of 64 a square as install_art.py lays",
+   "per_square": 64,
+   "rise": 12,
+   "size": [
+    192,
+    76
+   ],
+   "source": "raw/volleyball_net_gym_lying_v1.png",
+   "squares": [
+    3,
+    1
+   ],
+   "status": "draft"
+  },
+  "wide/volleyball_net_gym_h2.png": {
+   "how": "pixellab64",
+   "note": "an area variant (docs/ArtPipeline.md L35, areaDrawings): a free edit of the kind's own PixelLab draft (recoloured by script, 2026-12-16, output/scratch/more99); laid on the grid of 64 a square as install_art.py lays",
+   "per_square": 64,
+   "rise": 27,
+   "size": [
+    192,
+    91
+   ],
+   "source": "raw/volleyball_net_gym_lying_v2.png",
+   "squares": [
+    3,
+    1
+   ],
+   "status": "draft"
+  },
+  "wide/fence_stable_h1.png": {
+   "how": "pixellab64",
+   "note": "an area variant (docs/ArtPipeline.md L35, areaDrawings): drawn by the agent in code, no PixelLab (2026-12-16, output/scratch/more99): a draft; laid on the grid of 64 a square as install_art.py lays",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    192,
+    64
+   ],
+   "source": "raw/fence_stable_lying_v1.png",
+   "squares": [
+    3,
+    1
+   ],
+   "status": "draft"
+  },
+  "wide/fence_stable_h2.png": {
+   "how": "pixellab64",
+   "note": "an area variant (docs/ArtPipeline.md L35, areaDrawings): drawn by the agent in code, no PixelLab (2026-12-16, output/scratch/more99): a draft; laid on the grid of 64 a square as install_art.py lays",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    192,
+    64
+   ],
+   "source": "raw/fence_stable_lying_v2.png",
+   "squares": [
+    3,
+    1
+   ],
+   "status": "draft"
+  },
+  "wide/fence_stable_v1.png": {
+   "how": "pixellab64",
+   "note": "an area variant (docs/ArtPipeline.md L35, areaDrawings): drawn by the agent in code, no PixelLab (2026-12-16, output/scratch/more99): a draft; laid on the grid of 64 a square as install_art.py lays",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    64,
+    192
+   ],
+   "source": "raw/fence_stable_standing_v1.png",
+   "squares": [
+    1,
+    3
+   ],
+   "status": "draft"
+  },
+  "wide/fence_stable_v2.png": {
+   "how": "pixellab64",
+   "note": "an area variant (docs/ArtPipeline.md L35, areaDrawings): drawn by the agent in code, no PixelLab (2026-12-16, output/scratch/more99): a draft; laid on the grid of 64 a square as install_art.py lays",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    64,
+    192
+   ],
+   "source": "raw/fence_stable_standing_v2.png",
+   "squares": [
+    1,
+    3
+   ],
+   "status": "draft"
+  },
+  "wide/fence_pier_h1.png": {
+   "how": "pixellab64",
+   "note": "an area variant (docs/ArtPipeline.md L35, areaDrawings): drawn by the agent in code, no PixelLab (2026-12-16, output/scratch/more99): a draft; laid on the grid of 64 a square as install_art.py lays",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    192,
+    64
+   ],
+   "source": "raw/fence_pier_lying_v1.png",
+   "squares": [
+    3,
+    1
+   ],
+   "status": "draft"
+  },
+  "wide/fence_pier_h2.png": {
+   "how": "pixellab64",
+   "note": "an area variant (docs/ArtPipeline.md L35, areaDrawings): drawn by the agent in code, no PixelLab (2026-12-16, output/scratch/more99): a draft; laid on the grid of 64 a square as install_art.py lays",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    192,
+    64
+   ],
+   "source": "raw/fence_pier_lying_v2.png",
+   "squares": [
+    3,
+    1
+   ],
+   "status": "draft"
+  },
+  "wide/fence_pier_v1.png": {
+   "how": "pixellab64",
+   "note": "an area variant (docs/ArtPipeline.md L35, areaDrawings): drawn by the agent in code, no PixelLab (2026-12-16, output/scratch/more99): a draft; laid on the grid of 64 a square as install_art.py lays",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    64,
+    192
+   ],
+   "source": "raw/fence_pier_standing_v1.png",
+   "squares": [
+    1,
+    3
+   ],
+   "status": "draft"
+  },
+  "wide/fence_pier_v2.png": {
+   "how": "pixellab64",
+   "note": "an area variant (docs/ArtPipeline.md L35, areaDrawings): drawn by the agent in code, no PixelLab (2026-12-16, output/scratch/more99): a draft; laid on the grid of 64 a square as install_art.py lays",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    64,
+    192
+   ],
+   "source": "raw/fence_pier_standing_v2.png",
+   "squares": [
+    1,
+    3
+   ],
+   "status": "draft"
   }
  },
  "keep_up_to": 84,

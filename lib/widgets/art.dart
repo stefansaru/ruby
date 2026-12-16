@@ -1172,6 +1172,29 @@ const Map<String, int> oneSquareDrawings = <String, int>{'control desk': 3};
 /// - the school desk (a pupil's desk joined to its seat) in the offices,
 ///   the police station, the post rooms and the arena: an office desk.
 ///
+/// The owner, 2026-12-16 (TODO, "keep or draw an area variant, per row of
+/// area_fit.md": the seven clearest of its fourteen misfits now, the rest
+/// after bravo), drew these DRAFTS (output/scratch/more99):
+///
+/// - the street clock in the station's Ticket Hall and Waiting Room: an
+///   indoor clock, a longcase regulator and a pedestal clock (still: no
+///   frames of their own);
+/// - the road-works barrier on the Christmas station's Platforms and the
+///   Winter City's Station Hall: the same barrier painted station green,
+///   the second with a lower rail (a railing);
+/// - the reading lamp (a bedside table) in the Cafes, the Bistro, the
+///   Bookshop, the Rental Hut and the Chocolate Shop: a table lamp on a
+///   cafe sideboard;
+/// - the wardrobe in the Laundry, the Basement, the Store Room and the Tack
+///   Room: a plain pine cupboard and a grey-green metal one;
+/// - the clothes rack (a shop rail) in every Hall and Landing: a hall coat
+///   rack, lying across only (standing, it keeps its own coat-tree
+///   drawings, `wide/clothes_rack_v1`: no area drawing that way);
+/// - the white picket fence in the stable's Stalls: stall boards; on the
+///   Pier and the Jetty: a wooden rail and a rope on posts;
+/// - the beach volleyball net in the school Gym: steel posts, no guy ropes
+///   (lying across only, as its own).
+///
 /// Owner, 2026-12-13 evening (input/tall_choices.txt, A49 and A51): the
 /// stone steps are "unfit for an apartment; keep for museum, jungle etc.;
 /// regenerate with apartment stairs": the Apartment Building's Stairwell
@@ -1206,6 +1229,36 @@ const Map<String, Map<String, String>> areaDrawings =
         'Practice Room': 'office',
         'Stage': 'office',
       },
+      'clock': <String, String>{
+        'Ticket Hall': 'station',
+        'Waiting Room': 'station',
+      },
+      'barrier': <String, String>{
+        'Platform 1': 'station',
+        'Platform 2': 'station',
+        'Platform 3': 'station',
+        'Station Hall': 'station',
+      },
+      'reading lamp': <String, String>{
+        'Cafe': 'cafe',
+        'Bistro': 'cafe',
+        'Bookshop': 'cafe',
+        'Rental Hut': 'cafe',
+        'Chocolate Shop': 'cafe',
+      },
+      'wardrobe': <String, String>{
+        'Laundry': 'backroom',
+        'Basement': 'backroom',
+        'Store Room': 'backroom',
+        'Tack Room': 'backroom',
+      },
+      'clothes rack': <String, String>{'Hall': 'hall', 'Landing': 'hall'},
+      'fence': <String, String>{
+        'Stalls': 'stable',
+        'Pier': 'pier',
+        'Jetty': 'pier',
+      },
+      'volleyball net': <String, String>{'Gym': 'gym'},
     };
 
 /// The style of [kind]'s drawings in the area named [area], or null for

@@ -1813,7 +1813,7 @@ drawn with them since that night (APP-UX-012; "In the game" below).
   28 px; `panel_button` / `panel_button_pressed` for Next, Next case and the
   random case (`icon_dice`); `icon_filter` on a list's bar and the Book page's (APP-UX-040, a
   funnel drawn by the agent on 2026-12-12 by a script in the icons' palette, 32 x 32 art
-  pixels at 4 x 4, until the owner supplies one); `mark_started` at the end of a list's row of a case left half done (APP-GAM-012, an hourglass over a question mark, drawn by `tool/draw_started_icon.py` on 2026-12-13, until the owner supplies one); `icon_book` on a book case's bar and the menu's "Book code" (APP-UX-036, one closed book drawn the same way by `tool/draw_book_icon.py` on 2026-12-13, until the owner supplies one); `panel_solved`, `ribbon`, `stamp_green` (the words
+  pixels at 4 x 4, until the owner supplies one); `mark_started` at the end of a list's row of a case left half done (APP-GAM-012, an hourglass over a question mark, drawn by `tool/draw_started_icon.py` on 2026-12-13, until the owner supplies one); `mark_last` in its place for the case played last (APP-GAM-012, a magnifying glass over the same question mark, drawn by `tool/draw_last_icon.py` on 2026-12-16, until the owner supplies one); `icon_book` on a book case's bar and the menu's "Book code" (APP-UX-036, one closed book drawn the same way by `tool/draw_book_icon.py` on 2026-12-13, until the owner supplies one); `panel_solved`, `ribbon`, `stamp_green` (the words
   written over it at -14.5 degrees, measured on the image) and `burst_1` to
   `burst_4` (80 ms each, once) for the solved card; `panel_card` for the list of
   languages; `mark_badge_cross` on a wrong placed piece
@@ -5645,3 +5645,42 @@ instead of the new generated ones?").** `tool/pixellab/install_first_critters.py
 `life_bird_v2`, `life_snail_crawl`, `life_butterfly_v1` and `life_bee_v1` (left out on
 2026-12-12), each set moved down to the canvas's foot; drawn at half a 32nd a pixel, so they
 keep the old size on the board ("Small, like now"). Drafts.
+
+## 23. Area variants: a kind drawn for the area it stands in (2026-12-14 and 2026-12-16; DRAFTS)
+
+The standing rule (owner, 2026-12-13 13:39, after the station chair: "In principle, the objects
+design must be representative of the design specific in their compatible destined areas";
+docs/ArtPipeline.md L35): a kind whose drawing misfits an area it stands in gets drawings of its
+own for that area, `objects/<name>_<style>` and `_<style>_2` (one square) or
+`wide/<name>_<style>_h1`... (long), chosen by the area's name in `areaDrawings`
+(lib/widgets/art.dart). The kind and its rules stay one: no pack changes. Elsewhere the kind
+keeps its own drawings; a way with no area drawing (a long kind drawn lying across only) shows
+the kind's own.
+
+| Kind | Style | Areas | Drawings |
+|---|---|---|---|
+| steps | apartment | Stairwell | a plain building staircase (section 22) |
+| train seat | station | Waiting Room | linked wooden seats, a station bench (2026-12-14) |
+| train seat | stadium | Stands | plastic stadium seats (2026-12-14) |
+| stall | market | Spice Lane, Tea Stall, Food Court | summer market stalls, no garlands (2026-12-14) |
+| school desk | office | the office, police, post-room and arena areas | office desks with their blanks (2026-12-14) |
+| clock | station | Ticket Hall, Waiting Room | a longcase regulator, a pedestal clock; still (no frames) |
+| barrier | station | Platform 1 to 3 (the Christmas station), Station Hall | the barrier painted station green; the second a railing with a lower rail |
+| reading lamp | cafe | Cafe, Bistro, Bookshop, Rental Hut, Chocolate Shop | a table lamp on a cafe sideboard (green glass shade; cream shade over a shelf of cups) |
+| wardrobe | backroom | Laundry, Basement, Store Room, Tack Room | a plain pine cupboard, a grey-green metal cabinet; standing, the wardrobe's own recoloured to match |
+| clothes rack | hall | Hall, Landing | a dark coat board with brass hooks, an oak hall stand; lying across only (standing, its own coat-tree drawings) |
+| fence | stable | Stalls | stall boards; a barred stall front |
+| fence | pier | Pier, Jetty | a wooden rail on posts; a rope swag on posts |
+| volleyball net | gym | Gym | the net on blue steel posts without guy ropes; on grey steel posts; lying across only, as its own |
+
+The round of 2026-12-16 (owner: the seven clearest of the fourteen misfits of
+output/scratch/more89/area_fit.md now, the other seven after bravo; output/scratch/more99): 3
+PixelLab calls, 30 generations (the clocks, the cafe lamps, the cupboards and coat racks lying
+across). To stay within the owner's cap of about 30, the rest are free: the station barriers, the
+gym nets and the cupboards standing are the kinds' own PixelLab drafts recoloured by script (the
+nets' guy ropes cut, the railing's lower rail drawn); the stable and pier fences are drawn by the
+agent in code (`output/scratch/more99/make_variants.py`), plainer than PixelLab's, to redraw if
+the owner wants. The four standing candidates (cupboards, coat racks) came out turned or as front views and
+were not used. Every long one was then stretched over its squares by `tool/pixellab/fill_footprints.py --only` (footprint_art_test: no free-looking floor on a blocked square). The coat racks rise 35 and 47 art pixels over their row (taller than the
+shop rail they replace). Raw drafts and their .md in `sprites/pixellab/raw/`
+(`*_station_*`, `*_cafe_*`, `*_backroom_*`, `*_hall_*`, `*_stable_*`, `*_pier_*`, `*_gym_*`).

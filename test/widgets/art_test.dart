@@ -115,6 +115,16 @@ const Set<String> awaitedLost = <String>{};
 /// yet goes here.
 const Set<String> awaitedHeads = <String>{};
 
+/// The area styles of long kinds drawn lying across only (`<kind> <style>`):
+/// standing down a column they show the kind's own drawings (owner,
+/// 2026-12-16, output/scratch/more99: the hall coat rack, whose own standing
+/// drawings already read as coat trees; the gym net, whose own is drawn
+/// across only).
+const Set<String> acrossOnly = <String>{
+  'clothes rack hall',
+  'volleyball net gym',
+};
+
 /// The four of the cast who have no drawing of any kind yet.
 const Set<String> reindeer = <String>{'Dasher', 'Comet', 'Blitzen', 'Vixen'};
 
@@ -252,16 +262,25 @@ void main() {
       }
       for (final style in styles.values) {
         for (final way in <Lie>[Lie.h, Lie.v]) {
+          // Drawn lying across only (the hall coat rack, the gym net, owner
+          // 2026-12-16): standing, the kind's own drawings show.
+          final across = acrossOnly.contains('$kind $style');
           for (final pick in <int>[0, 1]) {
             final styled = art.long(kind, way, pick, style: style);
             final own = art.long(kind, way, pick);
             expect(
               styled?.name,
-              'wide/${artName(kind)}_${style}_${way.name}${pick + 1}',
+              across && way == Lie.v
+                  ? own?.name
+                  : 'wide/${artName(kind)}_${style}_${way.name}${pick + 1}',
               reason: '$kind $style ${way.name}',
             );
+            if (across && way == Lie.v) continue;
             expect(styled?.turns, 0);
-            expect(own?.name, 'wide/${artName(kind)}_${way.name}${pick + 1}');
+            // The kind's own: its drawing of this way, or (the volleyball
+            // net, drawn across only) its first drawing turned.
+            expect(own?.name, startsWith('wide/${artName(kind)}'));
+            expect(own?.name, isNot(contains('_${style}_')));
           }
         }
       }

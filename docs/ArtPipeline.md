@@ -366,7 +366,11 @@ check_art.py (stage 5).
   the area in `areaDrawings` (lib/widgets/art.dart); the kind and its rules stay one. The audit
   of 2026-12-14 (output/scratch/more89/area_fit.md) drew the station's waiting-room seats, the
   stadium seats, the summer market stall and the office desk, and listed fourteen more for the
-  owner.
+  owner; the round of 2026-12-16 (owner: the seven clearest now, the rest after bravo;
+  output/scratch/more99) drew the station clock, the station barrier, the cafe lamp, the
+  back-room cupboard, the hall coat rack, the stable and pier fences and the gym net (docs/Art.md
+  23). A long kind may have its area drawing one way only (lying across): the other way shows the
+  kind's own.
 
 **Long, tall and cornered objects**
 
