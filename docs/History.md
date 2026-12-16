@@ -2521,3 +2521,12 @@ The z-order of docs/Borders.md 12 as written on 2026-12-13, superseded on 2026-1
 - **A window in the lip on the board's bottom edge showed what is behind it** (2026-12-13, round
   6, until round 7 the same day): "the room, the foot of what stands against the wall"; since
   round 7 an opaque pane (docs/Borders.md 13).
+
+- **Until 2026-12-16 the copy of an object behind a window was drawn unridden and unmoved**
+  (`paintOnSquare`, R26-1 of 2026-12-15): in a bobbing train car or on a ridden seesaw the pane
+  could differ from the board by a pixel or a tilt. The z-order audit of 2026-12-15 found it; the
+  owner, 2026-12-16 (multiple choice): "fix before bravo". Now docs/Borders.md 12.4.
+- **Until 2026-12-16 every case left half done showed the hourglass over the question mark** in
+  its list (APP-GAM-012, 2026-12-13). Since the owner's choice of 2026-12-16 ("only the last
+  played, but pulsating magnifying glass over the question mark") the case played last shows a
+  magnifying glass there instead.

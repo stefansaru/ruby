@@ -15,10 +15,12 @@ import 'package:ruby/engine/model.dart';
 import 'package:ruby/engine/session.dart';
 import 'package:ruby/engine/story.dart';
 import 'package:ruby/widgets/art.dart';
+import 'package:ruby/widgets/board_life.dart' show Weather, WeatherPlan;
 import 'package:ruby/widgets/border_paint.dart';
 import 'package:ruby/widgets/border_plan.dart';
 import 'package:ruby/widgets/case_grid.dart';
 import 'package:ruby/widgets/floor_paint.dart';
+import 'package:ruby/widgets/grid_light.dart' show Shade;
 
 const Size _box = Size(420, 420);
 
@@ -88,6 +90,43 @@ List<int> _objects(List<Call> calls, Art art) => <int>[
       i,
 ];
 
+/// The rectangle each call of [calls] draws into, on the board: its own
+/// rectangle under the canvas's transform at that call (following save,
+/// saveLayer, restore, translate, scale and transform). Null for a call
+/// that is not a drawImageRect.
+List<Rect?> _onBoard(List<Call> calls) {
+  final stack = <Matrix4>[Matrix4.identity()];
+  final out = <Rect?>[];
+  for (final (method, args) in calls) {
+    Rect? rect;
+    switch (method) {
+      case #save || #saveLayer:
+        stack.add(stack.last.clone());
+      case #restore:
+        if (stack.length > 1) stack.removeLast();
+      case #translate:
+        stack.last.translateByDouble(
+          (args[0] as num).toDouble(),
+          (args[1] as num).toDouble(),
+          0,
+          1,
+        );
+      case #scale:
+        final sx = (args[0] as num).toDouble();
+        final sy = args.length > 1 && args[1] != null
+            ? (args[1] as num).toDouble()
+            : sx;
+        stack.last.scaleByDouble(sx, sy, 1, 1);
+      case #transform:
+        stack.last.multiply(Matrix4.fromFloat64List(args[0] as Float64List));
+      case #drawImageRect:
+        rect = MatrixUtils.transformRect(stack.last, args[2] as Rect);
+    }
+    out.add(rect);
+  }
+  return out;
+}
+
 /// The calls matching [test].
 List<int> _where(List<Call> calls, bool Function(Call call) test) => <int>[
   for (var i = 0; i < calls.length; i++)
@@ -97,9 +136,11 @@ List<int> _where(List<Call> calls, bool Function(Call call) test) => <int>[
 (Mode, CaseDef) _case(String id) {
   // The two cases as they were made on 2026-12-14, before the packs were
   // made again that night (R26): the test reads their boards, not the packs'.
+  // A Windows checkout may give the file CRLF line ends (2026-12-16: the
+  // two tests failed in a fresh worktree, falling back to the packs').
   for (final t in File(
     'test/widgets/zorder_cases.txt',
-  ).readAsStringSync().split('\n=====\n')) {
+  ).readAsStringSync().replaceAll('\r\n', '\n').split('\n=====\n')) {
     if (t.startsWith('case $id\n')) return (Mode.cat, parseCase(t));
   }
   for (final (mode, texts) in <(Mode, List<String>)>[
@@ -192,6 +233,14 @@ void main() {
           (k.$2[2] as Paint).color.toARGB32() == 0x99FFFFFF,
     );
     final tabs = _where(calls, (Call k) => k.$1 == #drawPath);
+    // The shade of the rooms (APP-UX-037): a square's black at its room's
+    // level (2026-12-16, the pair the audit of 2026-12-15 found untested).
+    final dims = <int>{for (final d in Shade.values) (d.dim * 255).round()};
+    final shade = _where(calls, (Call k) {
+      if (k.$1 != #drawRect) return false;
+      final colour = (k.$2[1] as Paint).color.toARGB32();
+      return colour & 0xFFFFFF == 0 && dims.contains(colour >> 24 & 0xFF);
+    });
     for (final (name, group) in <(String, List<int>)>[
       ('floors', floors),
       ('grid lines', gridLines),
@@ -203,6 +252,7 @@ void main() {
       ('highlights', highlights),
       ('crosses', crosses),
       ('tabs', tabs),
+      ('shade', shade),
     ]) {
       expect(group, isNotEmpty, reason: name);
     }
@@ -218,6 +268,11 @@ void main() {
     under('objects', objects, 'heads', heads);
     under('walls', walls, 'heads', heads);
     under('heads', heads, 'tabs', tabs);
+    // The shade over the floors, the walls and the objects, under the
+    // heads (docs/Borders.md 12.1, item 14).
+    under('objects', objects, 'shade', shade);
+    under('walls', walls, 'shade', shade);
+    under('shade', shade, 'heads', heads);
 
     // By row: the car stands on the bottom row (row 4). The walls down the
     // board on its row and the top faces of the rows above are drawn
@@ -274,6 +329,9 @@ void main() {
     s.place(0, c.solution![0]);
     final life = ValueNotifier<double>(0);
     var found = false;
+    var above = 0;
+    var below = 0;
+    var fronts = 0;
     for (var t = 0.0; t < 600 && !found; t += 1.5) {
       life.value = t;
       await _pump(tester, s, mode, life: life);
@@ -305,8 +363,111 @@ void main() {
       expect(ovals.first, greaterThan(objects.first), reason: 't $t');
       expect(ovals.first, greaterThan(walls.first), reason: 't $t');
       expect(ovals.last, lessThan(heads.first), reason: 't $t');
+      // Row by row (2026-12-16, the pair the audit of 2026-12-15 found
+      // untested): over every object of its own row and the rows above,
+      // under every object of a lower row and every front wall of its row
+      // and below. A critter's row is where its shadow lies, an object's
+      // where its foot stands (its drawing's bottom), a lip's the row whose
+      // bottom line it stands on.
+      final g = GridGeometry(c.grids.first, _box);
+      final top = g.rectOf(0, 0).top;
+      int rowAt(double y) => ((y - top) / g.cell).floor();
+      final shadow = calls[ovals.first].$2.first as Rect;
+      final row = rowAt(shadow.center.dy);
+      String? key(int call) => art.keyOf(calls[call].$2.first as Object);
+      final standing = objects.where(
+        (int o) => !(key(o)?.startsWith('tops/') ?? true),
+      );
+      final board = _onBoard(calls);
+      for (final o in standing) {
+        final foot = rowAt(board[o]!.bottom - g.cell / 4);
+        if (foot <= row) {
+          expect(o, lessThan(ovals.first), reason: 't $t, ${key(o)} above');
+          above++;
+        } else {
+          expect(o, greaterThan(ovals.first), reason: 't $t, ${key(o)} below');
+          below++;
+        }
+      }
+      final lips = _drawing(calls, <ui.Image>{
+        for (final e in plan.edges)
+          if (e.material != null)
+            if (art.drawing('borders/${e.material}_lip') case final ui.Image i)
+              i,
+      });
+      for (final w in lips) {
+        // A lip stands on its room's bottom line, a little above it.
+        final line = (board[w]!.bottom - top) / g.cell;
+        if (line.round() > row) {
+          expect(w, greaterThan(ovals.first), reason: 't $t, a front wall');
+          fronts++;
+        }
+      }
     }
     expect(found, isTrue, reason: 'a critter came in ten minutes');
+    expect(above, greaterThan(0), reason: 'an object of its row or above');
+    expect(below, greaterThan(0), reason: 'an object of a lower row');
+    expect(fronts, greaterThan(0), reason: 'a front wall in front of it');
+  });
+
+  testWidgets('APP-UX-043 the rain over the objects and the heads, under the '
+      'crosses (docs/Borders.md 12.1, items 18 and 19; 2026-12-16)', (
+    tester,
+  ) async {
+    await tester.runAsync(Art.load);
+    addTearDown(() => Art.loaded.value = null);
+    final art = Art.loaded.value!;
+    // The first Detective case of the packs with rain and an area in the
+    // open, read in the middle of its first shower.
+    late CaseDef c;
+    late WeatherPlan plan;
+    for (final t in <String>[for (final p in casePacks.values) ...p]) {
+      final x = parseCase(t);
+      final w = WeatherPlan.of(x, Mode.detective);
+      if (w.kind != Weather.rain) continue;
+      if (x.grids.length != 1) continue;
+      c = x;
+      plan = w;
+      break;
+    }
+    final (from, to) = plan.spells.first;
+    final life = ValueNotifier<double>((from + to) / 2);
+    expect(plan.fallingAt(life.value), isTrue);
+    final s = CaseSession(c);
+    s.place(0, c.solution![0]);
+    await _pump(tester, s, Mode.detective, life: life);
+    final calls = _calls(tester);
+    final rain = _where(
+      calls,
+      (Call k) =>
+          k.$1 == #drawRawPoints &&
+          (k.$2[2] as Paint).color.toARGB32() == 0xB3AEE6F5,
+    );
+    final heads = _drawing(calls, <ui.Image>{
+      if (pieceOf(
+            art,
+            c.people[0],
+            Mode.detective,
+            findOf(c, Mode.detective),
+            heads: true,
+          ).image
+          case final ui.Image i)
+        i,
+    });
+    final crosses = _where(
+      calls,
+      (Call k) =>
+          k.$1 == #drawLine &&
+          (k.$2[2] as Paint).color.toARGB32() == 0x99FFFFFF,
+    );
+    final objects = _objects(calls, art);
+    expect(rain, isNotEmpty, reason: c.id);
+    expect(heads, isNotEmpty);
+    expect(crosses, isNotEmpty);
+    expect(objects, isNotEmpty);
+    expect(objects.last, lessThan(rain.first), reason: 'objects under rain');
+    expect(heads.last, lessThan(rain.first), reason: 'heads under rain');
+    expect(rain.last, lessThan(crosses.first), reason: 'rain under crosses');
   });
 
   testWidgets('APP-UX-043 a window shows what stands behind it: the life ring '

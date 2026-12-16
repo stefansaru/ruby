@@ -3970,3 +3970,44 @@ drawn in its wall as main ruled, B-12 B; packs made again).
 - A scene's clock follows `BoardLife.allowed` as it changes (the start-up test of `edges_test`
   turns it off after `main` turned it on, or the doors never settle). `GridMarks` moved to
   `lib/widgets/grid_marks.dart` (exported by `case_grid.dart`), which stays under 2000 lines.
+
+## Seven area variants: station clock and barrier, cafe lamp, back-room cupboard, hall coat rack, stable and pier fences, gym net (2026-12-16, worktree agent, more99)
+
+- The owner, 2026-12-16 (TODO, "keep or draw an area variant, per row of area_fit.md"): the seven
+  clearest misfits of output/scratch/more89/area_fit.md drawn as DRAFTS and wired by area in
+  `areaDrawings` (lib/widgets/art.dart): the clock in the Ticket Hall and Waiting Room (a longcase
+  regulator, a pedestal clock), the barrier on the Christmas station's Platforms and in the
+  Station Hall (painted station green, a railing), the reading lamp in the Cafes, the Bistro, the
+  Bookshop, the Rental Hut and the Chocolate Shop (a table lamp on a cafe sideboard), the wardrobe
+  in the Laundry, Basement, Store Room and Tack Room (a pine cupboard, a metal cabinet), the
+  clothes rack in the Halls and Landings (coat racks, lying across only), the fence in the Stalls
+  (stall boards) and on the Pier and Jetty (a rail, a rope), the volleyball net in the Gym (steel
+  posts, no guy ropes). The Pantry and the Cellar of area_fit.md no longer list the wardrobe; the
+  Basement does. The other seven wait for after bravo.
+- PixelLab: 2,687 generations at the start, 2,657 at the end, 3 calls (the clocks and lamps at
+  64, the cupboards and coat racks lying and standing at 128; all four standing candidates came
+  out turned or as front views and were not used). The rest free: the barriers, nets and standing cupboards recoloured from the
+  kinds' own drafts; the fences drawn in code (docs/Art.md 23). The long ones stretched over their
+  squares by fill_footprints.py. Drafts and their .md in
+  sprites/pixellab/raw, check_art passes (two "small" warnings, as their sources).
+- `art_test`: a long kind's area style may be drawn across only (`acrossOnly`: the coat rack, the
+  gym net), standing it shows the kind's own. Before and after boards of thirteen pack cases,
+  the contact sheet `new_drawings.png`, the candidates and the scripts in
+  output/scratch/more99/. No pack changes.
+
+## The open items before bravo, by the owner's multiple choice (2026-12-16)
+
+- The case played last, left half done, shows a pulsing magnifying glass over the question mark
+  at the end of its row (owner: "only the last played, but pulsating magnifying glass over the
+  question mark"); the other started cases keep the hourglass. `ui/mark_last` drawn by the agent
+  (`tool/draw_last_icon.py`, the question mark of `mark_started`, the board magnifier's brass);
+  `StartedMark(last:)`, `Recent.isLast`; the level lists listen to `Recent.cases`; the Recent
+  page's first row. APP-GAM-012; `started_mark_test`.
+- The window copy draws the object behind as the board does: ridden (a seesaw tilts) and moved by
+  its car's bob and its float's lift (owner: "fix before bravo"); `paintOnSquare(ridden:, shift:)`,
+  one shift for the board's loop and the pane. docs/Borders.md 12.4; `window_copy_test`.
+- The z-order pairs the audit of 2026-12-15 left untested (owner: "now, before bravo"):
+  `zorder_test` (the critter row by row; the shade between the objects and the heads; the rain
+  between the heads and the crosses, read off the calls with the canvas's transform followed),
+  `front_window_test` (front and side windows are holes). docs/Borders.md 12.5.
+- The ship's Deck item ticked (its rope coil, life ring and ventilator were drawn on 2026-12-15).

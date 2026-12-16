@@ -882,7 +882,10 @@ rendered pixels behind it show"; and 2026-12-15, by pictures, output/scratch/mor
   the floor of the area behind,
   then the object and the critters of the square behind drawn again inside the opening, unmoved
   (`BorderPainter.behind`, set by the board to `paintOnSquare` in `case_grid_openings.dart`
-  before any wall is drawn);
+  before any wall is drawn); the object as the board draws it, ridden or not (a seesaw tilts
+  under its rider) and moved by its train car's bob and its float's lift, so the pane never
+  differs from the board (owner, 2026-12-16, "fix before bravo"; until then drawn unridden and
+  unmoved, docs/History.md);
 - **a room's front wall** (a lip, the room behind it below) and **a wall down the board**: no
   copy; the hole shows what the board has already drawn under it (the room's floor, the objects
   and critters behind the wall);
@@ -908,16 +911,23 @@ Tests per pair (`test/widgets/zorder_test.dart` on the calls of the grid's paint
 the walls down row 4 and the bottom wall on the edge over it; the walls of row 1 under the sofa of
 rows 1 and 2, the walls down row 2 over it (side walls B); highlights and crosses over every object
 and wall; heads over all of them; the tabs last; a critter (its soft shadow) after the first object
-and the first wall and under every head; a window of a top wall shows the life ring of the Deck
-again, unshifted. Pixel tests: `border_paint_test` (floor under the shore, back wall under the
+and the first wall and under every head, and row by row over every object of its own row and the
+rows above, under every object of a lower row and every front wall of its row and below (2026-12-16);
+the shade over the objects and walls and under the heads (2026-12-16); the rain over the objects and
+the heads and under the crosses (2026-12-16); a window of a top wall shows the life ring of the Deck
+again, unshifted. Pixel tests of the windows: `front_window_test` (a window in a front wall shows the
+sofa behind it, the whole wall hides it; a window in a wall down the board takes the colour of the
+floor behind it; 2026-12-16), `window_copy_test` (the copy behind a top wall's window is the board's
+own drawing, ridden and moved by its car's bob and its float's lift; owner, 2026-12-16: "fix before
+bravo"). Pixel tests: `border_paint_test` (floor under the shore, back wall under the
 sofa, the sofa's foot behind the lip, inner and on the edge, wall under head), `wall_order_test`
 (the lines), `heads_depth_test`, `grid_light_test` (a lamp's light in its own area), `top_spots_test`
 (the tops), `board_order_test` (APP-UX-008: openings under the people, crosses after them, tabs).
 
-*Not pinned by a test* (the audit of 2026-12-15; TODO.md): a critter under an object or a front
-wall of a lower row and over the objects of its own row (the test above only places it after the
-first object); the shade between the objects and the heads; the weather between the heads and the
-crosses; the cables; a window of a front or side wall showing a critter.
+*Not pinned by a test*: the ski lift's cables. The other pairs the audit of 2026-12-15 found
+untested have their tests since 2026-12-16 (owner: "now, before bravo"). A window of a front or
+side wall showing a critter is pinned in two halves: the critter is drawn before the front wall of
+its row (zorder_test) and the window is a hole showing what was drawn before it (front_window_test).
 
 *The audit* of 2026-12-13 (every place, smallest and largest case, solved:
 `output/scratch/more80/borders/`, `audit/sheet_*.png`): no wall over a head, no object in front of
