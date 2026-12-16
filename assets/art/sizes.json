@@ -30248,7 +30248,7 @@
   },
   "wide/service_desk_v1_blank.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "PixelLab (create_1_direction_object, 2026-12-17, output/scratch/more104), redrawn whole (the first draft ran off the top of its canvas); laid on the grid of 64 a square as install_art.py lays",
    "per_square": 64,
    "rise": 0,
    "size": [
@@ -30280,7 +30280,7 @@
   },
   "wide/service_desk_v2_blank.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "PixelLab (create_1_direction_object, 2026-12-17, output/scratch/more104), redrawn whole (the first draft ran off the top of its canvas); laid on the grid of 64 a square as install_art.py lays",
    "per_square": 64,
    "rise": 0,
    "size": [

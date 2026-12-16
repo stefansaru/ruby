@@ -4046,3 +4046,22 @@ drawn in its wall as main ruled, B-12 B; packs made again).
   areas nor at the table's drawing; the board's top frame still cuts (A-18); the choice of top
   measures the real cut. board_audit_test; output/scratch/more101/card_reader_before_after.png.
 
+## The service desk's standing blanks redrawn whole (2026-12-17, agent, more104)
+
+- Found 2026-12-17 (output/scratch/more102/cut_tops_raw_vs_installed.png): the service desk's
+  standing blanks (`wide/service_desk_v1_blank`, `_v2_blank`) were PixelLab drafts that ran off
+  the top of their canvas, so a desk standing down a column showed its far end cut flat. The
+  owner's choice: "Redraw standing". Both redrawn whole by PixelLab (create_1_direction_object at
+  128, the two lying blanks as style images): honey wood with iron brackets (v1), a pale cream
+  top over dark red-brown slats (v2), as the lying blanks; laid by
+  `output/scratch/more104/install_desks.py` (install_art.lay) and stretched by fill_footprints.py.
+  The cut drafts in `sprites/pixellab/replaced/*_2026-12-17cut`. The toy counter's standing
+  drawings were checked and are whole (redrawn in the audit of 2026-12-12): not touched.
+- `standing_top_art_test`: no standing drawing of `wide/` shows a raw draft that runs off its
+  canvas's top; eleven other standing drawings still do (bamboo, beach grass, footbridge v1,
+  planter v1, reception desk v1, seesaw v1, shop counter, wagon v1), listed in the test and
+  left for the owner (TODO).
+- PixelLab: 22 generations (two pro flash tries at 64 x 144 drew a person behind the desk and a
+  potted plant, not used; one call of four at 128). Pictures: output/scratch/more104/
+  (old_vs_new_service_desk_standing_blanks.png, compare_* of five Cats and Christmas cases). No
+  pack changes.

@@ -4,10 +4,10 @@ id: service_counter_standing
 variant: blank_v2
 kind: "service counter"
 group: object
-shows: "a bare weathered grey wood counter strip running off the top edge with a dark piece at its top right"
+shows: "a bare service counter running down one column: a plain pale cream top strip, its end of dark red-brown slats between two corner posts facing the viewer at the bottom"
 matches_name: yes
 canvas: 128x128
-object_box: 53x116
+object_box: 44x106
 squares: 2
 orientation: standing
 front_on: yes
@@ -22,11 +22,13 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: yes, blank variant
-contains: ["weathered grey wood top", "dark plank end", "dark shelf piece at the top right"]
+contains: ["pale cream top", "dark red-brown slatted end", "two corner posts"]
 contains_other_kinds: []
-issues: ["runs off the top edge of the canvas (cut)", "a stray dark shelf piece at the top right"]
+issues: []
 status: draft
 review: ""
 ---
 
-A weathered grey-wood counter running down a column, a dark plank end at the bottom; cut at the top of the canvas with a dark shelf piece at its upper right.
+A bare service counter running down a column with the plain pale cream top and dark red-brown slatted front of the lying blank v2; its far end is drawn whole with empty canvas above it, and its short end faces the viewer at the bottom, slats between two square corner posts.
+
+Made by PixelLab create_1_direction_object at 128, 2026-12-17 (output/scratch/more104), style images the two lying blanks (raw/service_counter_lying_blank_v1, _v2); redrawn whole because the first draft ran off the top of its canvas (replaced/service_counter_standing_blank_v2_2026-12-17cut.png).
