@@ -1180,13 +1180,17 @@ const Map<String, int> oneSquareDrawings = <String, int>{'control desk': 3};
 ///   indoor clock, a longcase regulator and a pedestal clock (still: no
 ///   frames of their own);
 /// - the road-works barrier on the Christmas station's Platforms and the
-///   Winter City's Station Hall: the same barrier painted station green,
-///   the second with a lower rail (a railing);
+///   Winter City's Station Hall: a line of station ticket gates, grey steel
+///   cabinets with turnstiles and pale cabinets with glass flaps (redrawn
+///   the same day, output/scratch/more100; the owner, of the barrier first
+///   painted station green: "why is it green???", and by multiple choice
+///   "Ticket barrier");
 /// - the reading lamp (a bedside table) in the Cafes, the Bistro, the
 ///   Bookshop, the Rental Hut and the Chocolate Shop: a table lamp on a
 ///   cafe sideboard;
 /// - the wardrobe in the Laundry, the Basement, the Store Room and the Tack
-///   Room: a plain pine cupboard and a grey-green metal one;
+///   Room: a plain pine cupboard and a grey-green metal one (standing,
+///   turned to the room as the wardrobe's own: `drawnBacks`);
 /// - the clothes rack (a shop rail) in every Hall and Landing: a hall coat
 ///   rack, lying across only (standing, it keeps its own coat-tree
 ///   drawings, `wide/clothes_rack_v1`: no area drawing that way);

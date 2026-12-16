@@ -292,6 +292,11 @@ const Set<String> backedKinds = <String>{
   // turns as every backed object does. Lying across, it is a front view and
   // stays as drawn.
   'wardrobe', //
+  // The larder shelves standing, the same way (2026-12-16, looked at with
+  // the wardrobe the owner saw facing a wall: more99/
+  // compare_wardrobe_cat-easy-178.png): the back at the left, the shelves
+  // open to the right; lying across, a front view.
+  'larder shelves', //
   // Redrawn standing on 2026-12-13 (owner, the disputed 44: "redraw"; its
   // fault was no mirror): its mirror along its left edge, turned to the
   // nearer wall.

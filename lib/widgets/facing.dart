@@ -70,6 +70,21 @@ const Map<String, Back> drawnBacks = <String, Back>{
   // never stood up (owner, 2026-12-11: "Never stand it").
   'wide/wardrobe_v1': Back.left,
   'wide/wardrobe_v2': Back.left,
+  // The back-room cupboards (areaDrawings, 2026-12-16), the wardrobe's own
+  // standing drawings recoloured: the doors and handle at the right too.
+  // Not listed when they were made, they stood with their doors to the
+  // Laundry's right wall (owner, 2026-12-16, more99/
+  // compare_wardrobe_cat-easy-178.png: "the wardrobe in the top right
+  // corner is facing the wrong way"). Every area drawing of a backed kind
+  // is now listed (facing_test).
+  'wide/wardrobe_backroom_v1': Back.left,
+  'wide/wardrobe_backroom_v2': Back.left,
+  // The larder shelves standing (looked at on 2026-12-16, with the
+  // wardrobe): seen from the side, the wooden back at the left and the
+  // shelves of jars open to the right. Lying across they face the camera
+  // and stay as drawn.
+  'wide/larder_shelves_v1': Back.left,
+  'wide/larder_shelves_v2': Back.left,
 };
 
 /// The side of its area whose wall is nearer the object of [c] on the

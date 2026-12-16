@@ -5665,9 +5665,9 @@ the kind's own.
 | stall | market | Spice Lane, Tea Stall, Food Court | summer market stalls, no garlands (2026-12-14) |
 | school desk | office | the office, police, post-room and arena areas | office desks with their blanks (2026-12-14) |
 | clock | station | Ticket Hall, Waiting Room | a longcase regulator, a pedestal clock; still (no frames) |
-| barrier | station | Platform 1 to 3 (the Christmas station), Station Hall | the barrier painted station green; the second a railing with a lower rail |
+| barrier | station | Platform 1 to 3 (the Christmas station), Station Hall | a line of station ticket gates: grey steel cabinets with turnstiles; pale cabinets with glass flaps (2026-12-16, more100; the green barrier before them in replaced/) |
 | reading lamp | cafe | Cafe, Bistro, Bookshop, Rental Hut, Chocolate Shop | a table lamp on a cafe sideboard (green glass shade; cream shade over a shelf of cups) |
-| wardrobe | backroom | Laundry, Basement, Store Room, Tack Room | a plain pine cupboard, a grey-green metal cabinet; standing, the wardrobe's own recoloured to match |
+| wardrobe | backroom | Laundry, Basement, Store Room, Tack Room | a plain pine cupboard, a grey-green metal cabinet; standing, the wardrobe's own recoloured to match, mirrored as the wardrobe's so its doors face the room (`drawnBacks`, since 2026-12-16: the owner saw one with its doors to the Laundry's right wall) |
 | clothes rack | hall | Hall, Landing | a dark coat board with brass hooks, an oak hall stand; lying across only (standing, its own coat-tree drawings) |
 | fence | stable | Stalls | stall boards; a barred stall front |
 | fence | pier | Pier, Jetty | a wooden rail on posts; a rope swag on posts |
@@ -5684,3 +5684,28 @@ the owner wants. The four standing candidates (cupboards, coat racks) came out t
 were not used. Every long one was then stretched over its squares by `tool/pixellab/fill_footprints.py --only` (footprint_art_test: no free-looking floor on a blocked square). The coat racks rise 35 and 47 art pixels over their row (taller than the
 shop rail they replace). Raw drafts and their .md in `sprites/pixellab/raw/`
 (`*_station_*`, `*_cafe_*`, `*_backroom_*`, `*_hall_*`, `*_stable_*`, `*_pier_*`, `*_gym_*`).
+
+The station barrier redrawn as a ticket gate (2026-12-16, output/scratch/more100). The owner, on
+more99/compare_barrier_christmas-hard-094.png: "what happened to the barrier ... why is it
+green???": the road-works barrier painted green read as a green plank on the platform. His choice
+by multiple choice, "Ticket barrier": the four `wide/barrier_station_*` are now PixelLab drafts of
+a line of station ticket gates, two looks each way (grey steel cabinets with chrome turnstiles;
+pale grey cabinets with glass flaps and green readers). 2 calls at 128 (four candidates each), 20
+generations: the first drew the two standing ones straight (cabinets seen along their fronts, one
+behind the other down the column, the last one's front at the bottom) but its lying ones slanted
+(each cabinet in an oblique view, refused by fault 4); the second, with the two standing
+candidates as style images, drew the lying ones straight. Drawn two squares long, each was made
+three long by repeating one whole gate module of its own (`output/scratch/more100/extend.py`; no
+pixel redrawn), laid on the grid and the lying ones stretched by fill_footprints.py (1.04x). The
+green recolours are kept in `sprites/pixellab/replaced/barrier_station_*_2026-12-16g.png`.
+Standing, a line of gates seen front-on looks a little like a rack of shelves at a large size;
+lying it reads at once.
+
+The wine rack redrawn (2026-12-16, more100). The owner, on more99/compare_wardrobe_cat-easy-178.png:
+"The wine cellar racks don't look like wine cellar racks, they look like walls": the R26-6 draft
+(a dark lattice with the bottle ends as dots) is now two PixelLab drafts, `objects/wine_rack`
+(a light oak cabinet of lying bottles with four upright bottles on its top) and
+`objects/wine_rack_2` (an open pine ladder rack of lying bottles), green and dark red glass, necks
+and corks drawn; one call at 64 (sixteen candidates), 10 generations. The R26-6 draft is in
+`sprites/pixellab/replaced/wine_rack_r26_2026-12-16.png`. Both fill about 95% of the square's
+width (the spec asks 80-90%).

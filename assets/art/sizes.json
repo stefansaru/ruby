@@ -33871,13 +33871,14 @@
   },
   "objects/wine_rack.png": {
    "how": "pixellab64",
-   "note": "PixelLab (owner, 2026-12-14, R26-6: the Wine Cellar), sprites/pixellab/raw_r26",
+   "note": "PixelLab (create_1_direction_object, 2026-12-16, output/scratch/more100): redrawn with its bottles showing (owner, 2026-12-16: the racks \"look like walls\"); the R26-6 draft is in sprites/pixellab/replaced/wine_rack_r26_2026-12-16.png; laid on the grid of 64 a square as install_art.py lays",
    "per_square": 64,
    "rise": 0,
    "size": [
     64,
     64
    ],
+   "source": "raw/wine_rack_v1.png",
    "squares": [
     1,
     1
@@ -34091,12 +34092,12 @@
   },
   "wide/barrier_station_h1.png": {
    "how": "pixellab64",
-   "note": "an area variant (docs/ArtPipeline.md L35, areaDrawings): a free edit of the kind's own PixelLab draft (recoloured by script, 2026-12-16, output/scratch/more99); laid on the grid of 64 a square as install_art.py lays",
+   "note": "an area variant (docs/ArtPipeline.md L35, areaDrawings): PixelLab (create_1_direction_object, 2026-12-16, output/scratch/more100), drawn two squares long and made three by repeating one gate module of its own (extend.py); laid on the grid of 64 a square as install_art.py lays",
    "per_square": 64,
-   "rise": 0,
+   "rise": 12,
    "size": [
     192,
-    64
+    76
    ],
    "source": "raw/barrier_station_lying_v1.png",
    "squares": [
@@ -34107,12 +34108,12 @@
   },
   "wide/barrier_station_h2.png": {
    "how": "pixellab64",
-   "note": "an area variant (docs/ArtPipeline.md L35, areaDrawings): a free edit of the kind's own PixelLab draft (recoloured by script, 2026-12-16, output/scratch/more99); laid on the grid of 64 a square as install_art.py lays",
+   "note": "an area variant (docs/ArtPipeline.md L35, areaDrawings): PixelLab (create_1_direction_object, 2026-12-16, output/scratch/more100), drawn two squares long and made three by repeating one gate module of its own (extend.py); laid on the grid of 64 a square as install_art.py lays",
    "per_square": 64,
-   "rise": 13,
+   "rise": 18,
    "size": [
     192,
-    77
+    82
    ],
    "source": "raw/barrier_station_lying_v2.png",
    "squares": [
@@ -34123,7 +34124,7 @@
   },
   "wide/barrier_station_v1.png": {
    "how": "pixellab64",
-   "note": "an area variant (docs/ArtPipeline.md L35, areaDrawings): a free edit of the kind's own PixelLab draft (recoloured by script, 2026-12-16, output/scratch/more99); laid on the grid of 64 a square as install_art.py lays",
+   "note": "an area variant (docs/ArtPipeline.md L35, areaDrawings): PixelLab (create_1_direction_object, 2026-12-16, output/scratch/more100), drawn two squares long and made three by repeating one gate module of its own (extend.py); laid on the grid of 64 a square as install_art.py lays",
    "per_square": 64,
    "rise": 0,
    "size": [
@@ -34139,7 +34140,7 @@
   },
   "wide/barrier_station_v2.png": {
    "how": "pixellab64",
-   "note": "an area variant (docs/ArtPipeline.md L35, areaDrawings): a free edit of the kind's own PixelLab draft (recoloured by script, 2026-12-16, output/scratch/more99); laid on the grid of 64 a square as install_art.py lays",
+   "note": "an area variant (docs/ArtPipeline.md L35, areaDrawings): PixelLab (create_1_direction_object, 2026-12-16, output/scratch/more100), drawn two squares long and made three by repeating one gate module of its own (extend.py); laid on the grid of 64 a square as install_art.py lays",
    "per_square": 64,
    "rise": 0,
    "size": [
@@ -34310,6 +34311,22 @@
    "squares": [
     1,
     3
+   ],
+   "status": "draft"
+  },
+  "objects/wine_rack_2.png": {
+   "how": "pixellab64",
+   "note": "PixelLab (create_1_direction_object, 2026-12-16, output/scratch/more100): redrawn with its bottles showing (owner, 2026-12-16: the racks \"look like walls\"); the R26-6 draft is in sprites/pixellab/replaced/wine_rack_r26_2026-12-16.png; laid on the grid of 64 a square as install_art.py lays",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    64,
+    64
+   ],
+   "source": "raw/wine_rack_v2.png",
+   "squares": [
+    1,
+    1
    ],
    "status": "draft"
   }

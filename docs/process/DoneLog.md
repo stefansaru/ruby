@@ -4011,3 +4011,38 @@ drawn in its wall as main ruled, B-12 B; packs made again).
   between the heads and the crosses, read off the calls with the canvas's transform followed),
   `front_window_test` (front and side windows are holes). docs/Borders.md 12.5.
 - The ship's Deck item ticked (its rope coil, life ring and ventilator were drawn on 2026-12-15).
+
+## The station ticket gates, the wine rack, the back-room cupboard turned to the room (2026-12-16, agent, more100)
+
+- The barrier in the station areas (Platforms 1 to 3, Station Hall) was the road-works barrier
+  painted green, a green plank on the board (owner: "why is it green???"). By his choice "Ticket
+  barrier", the four `wide/barrier_station_*` are PixelLab drafts of a line of ticket gates: grey
+  steel cabinets with turnstiles, pale cabinets with glass flaps; lying and standing. 2 calls at
+  128, 20 generations (the first call's lying ones came out slanted and were not used; the second
+  took the first's standing ones as style images). Each drawn two squares long and made three by
+  repeating one gate module of its own (`output/scratch/more100/extend.py`), then
+  fill_footprints.py. The green ones in `sprites/pixellab/replaced/*_2026-12-16g`. docs/Art.md 23.
+- The wine rack (owner: the racks "look like walls") redrawn by PixelLab, two looks
+  (`objects/wine_rack`, a cabinet of lying bottles with upright bottles on top; `objects/wine_rack_2`,
+  an open ladder rack), 1 call at 64, 10 generations; the R26-6 draft in
+  `sprites/pixellab/replaced/wine_rack_r26_2026-12-16.png`.
+- The back-room cupboard standing in Cats Easy 178's Laundry showed its doors to the right wall
+  (owner: "facing the wrong way"): the area drawings `wide/wardrobe_backroom_v1`, `_v2` were
+  missing from `drawnBacks`, so they were never mirrored (the wardrobe's own standing drawings
+  were listed and turn rightly). Listed, Back.left; the larder shelves standing (drawn from the
+  side, open to the right) are backed and listed too. `facing_test`: the case, and every area
+  drawing of a backed kind listed as its kind's own are. No other standing kind has a side front
+  (looked at over all 180 standing drawings, `output/scratch/more100/candidates/all_standing.png`).
+- PixelLab: 30 generations in all. Pictures: output/scratch/more100/ (contact_sheet.png;
+  compare_ticket_gate_* of four Christmas cases, compare_wardrobe_wine_cat-easy-178.png). No pack
+  changes.
+
+## A table's tops rise over the wall (2026-12-16)
+
+- The owner (output/scratch/more99/compare_reading_lamp_cat-easy-052.png): "the POS payment
+  machine is cutoff the top. Did we fix that?" It was not: a Cafe's shallow counter still cut its
+  card reader and its till, at the wall and at the counter's own drawing. His choice: "Let it rise
+  over the wall". `_topCut` and `paintLayout` (board_objects.dart): no cut at a wall between two
+  areas nor at the table's drawing; the board's top frame still cuts (A-18); the choice of top
+  measures the real cut. board_audit_test; output/scratch/more101/card_reader_before_after.png.
+

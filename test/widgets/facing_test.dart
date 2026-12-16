@@ -117,10 +117,16 @@ List<int> groupOf(CaseDef c, String name) => objectsOf(c)
     .firstWhere((List<int> g) => c.kinds[c.cells[g.first].kind].name == name);
 
 /// The kind a drawing's name is of: `wide/long_sofa_v2` is a long sofa,
-/// `objects/train_seat_2` a seat.
+/// `objects/train_seat_2` a seat; an area drawing ([areaDrawings]),
+/// `wide/wardrobe_backroom_v1`, is of its kind, a wardrobe.
 String kindOfDrawing(String drawing) {
   final file = drawing.split('/').last;
   final bare = file.replaceFirst(RegExp(r'_([hv]\d|2)$'), '');
+  for (final MapEntry(key: kind, value: styles) in areaDrawings.entries) {
+    for (final style in styles.values) {
+      if (bare == '${artName(kind)}_$style') return kind;
+    }
+  }
   return bare.replaceAll('_', ' ');
 }
 
@@ -537,6 +543,46 @@ silent V Victor m
       for (final file in <String>['objects/$name', 'objects/${name}_2']) {
         if (File('assets/art/$file.png').existsSync()) {
           expect(drawnBacks.keys, contains(file), reason: file);
+        }
+      }
+    }
+  });
+
+  test('APP-UX-016 the back-room cupboard of Cats Easy 178 faces into the '
+      'Laundry, and every area drawing of a backed kind is in the table as '
+      "the kind's own drawings are", () {
+    // Owner, 2026-12-16 (more99/compare_wardrobe_cat-easy-178.png): "the
+    // wardrobe in the top right corner is facing the wrong way". It stands
+    // down column 6 against the right wall; its doors are drawn at the
+    // right, so it is mirrored to show them to the room.
+    final c = parseCase(
+      catPackCases.firstWhere((String t) => t.contains('case cat-easy-178\n')),
+    );
+    final wardrobe = groupOf(c, 'wardrobe');
+    expect(c.areas[c.cells[wardrobe.first].area].name, 'Laundry');
+    expect(areaStyleOf('wardrobe', 'Laundry'), 'backroom');
+    expect(nearerWall(c, wardrobe), Back.right);
+    for (final d in <String>[
+      'wide/wardrobe_backroom_v1',
+      'wide/wardrobe_backroom_v2',
+      'wide/wardrobe_v1',
+      'wide/wardrobe_v2',
+    ]) {
+      expect(mirrorBack(c, wardrobe, d), isTrue, reason: d);
+    }
+    // The larder shelves standing, open to the right, turn the same way.
+    expect(drawnBacks['wide/larder_shelves_v1'], Back.left);
+    expect(drawnBacks['wide/larder_shelves_v2'], Back.left);
+    for (final MapEntry(key: kind, value: styles) in areaDrawings.entries) {
+      if (!backedKinds.contains(kind)) continue;
+      for (final style in styles.values.toSet()) {
+        for (final way in <String>['h', 'v']) {
+          for (final n in <int>[1, 2]) {
+            final own = 'wide/${artName(kind)}_$way$n';
+            final area = 'wide/${artName(kind)}_${style}_$way$n';
+            if (!File('assets/art/$area.png').existsSync()) continue;
+            expect(drawnBacks[area], drawnBacks[own], reason: area);
+          }
         }
       }
     }

@@ -145,7 +145,12 @@ them (12.61) is kept as a number.
   sheets, docs/Art.md 12.73): a standing whiteboard, clothes rack, larder shelf or roll cage is
   drawn front on, tall and narrow on its squares, never turned edge-on. *Why:* turned, a board or a
   rack is a bare strip at 32 pixels and cannot be named. A net never stands (the rules lay it only
-  across a row).
+  across a row). The PixelLab larder shelves standing (`wide/larder_shelves_v1`, `_v2`) are drawn
+  from the side all the same, the back at the left and the jars open to the right: since
+  2026-12-16 they are backed and listed in `drawnBacks`, so they open to the room, as the wardrobe
+  (looked at when the owner saw a back-room cupboard with its doors to a wall, more99/
+  compare_wardrobe_cat-easy-178.png). An area drawing of a backed kind (`areaDrawings`) is
+  listed as the kind's own are (facing_test).
 - **A corner object** is named by its empty quarter (`ne` = top right empty); its backs, if any,
   along its outer edges (12.23).
 
