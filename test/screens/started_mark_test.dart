@@ -5,6 +5,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ruby/engine/case_text.dart';
+import 'package:ruby/engine/model.dart';
 import 'package:ruby/engine/wording.dart' show Mode;
 import 'package:ruby/screens/app_theme.dart';
 import 'package:ruby/screens/home_screen.dart';
@@ -14,6 +15,8 @@ import 'package:ruby/services/saved_boards.dart';
 import 'package:ruby/services/store.dart';
 import 'package:ruby/widgets/art.dart';
 import 'package:ruby/widgets/ui_art.dart';
+
+import '../support/taps.dart';
 
 final Finder mark = find.byKey(const ValueKey<String>('started-mark'));
 
@@ -112,5 +115,39 @@ void main() {
       sizes.add(scaleOf(tester));
     }
     expect(sizes, <double>{1});
+  });
+
+  testWidgets('APP-GAM-012 back from a case left half done, its row shows the '
+      'mark at once (owner, 2026-12-15: "the most recent played game should '
+      'show" it)', (tester) async {
+    await tester.runAsync(Art.load);
+    addTearDown(() => Art.loaded.value = null);
+    Progress.setMode(Mode.detective);
+    final pack = packsFor(Mode.detective)['easy']!;
+    final c = parseCase(pack[0]);
+    await pumpList(tester);
+    await tester.tap(find.byKey(ValueKey<String>(c.id)));
+    for (var i = 0; i < 30; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    // One person on a free square, then back.
+    final free = c.cells.firstWhere((Cell x) => c.canOccupy(x.index));
+    await tapSquare(tester, c, free.index);
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    await tester.pageBack();
+    for (var i = 0; i < 20; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(
+      SavedBoards.has(SavedBoards.keyOf(mode: Mode.detective, id: c.id)),
+      isTrue,
+      reason: 'the board was kept',
+    );
+    expect(
+      find.descendant(of: find.byKey(ValueKey<String>(c.id)), matching: mark),
+      findsOneWidget,
+    );
   });
 }
