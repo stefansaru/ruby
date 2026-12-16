@@ -42,7 +42,7 @@ void main() {
       expect(kitchen.narrow, 100, reason: kitchen.name);
       if (language == Language.ro) {
         expect(kitchen.bottom, isTrue);
-        expect(kitchen.at, g.rectOf(2, 1).bottomLeft);
+        expect(kitchen.at, standingAt(c, g, kitchen, 2, 1));
         expect(
           kitchen.box.right,
           lessThanOrEqualTo(g.rectOf(2, 2).right + 0.01),
@@ -58,7 +58,7 @@ void main() {
       final hall = tabOf(c, g, 'Hall');
       expect(tabKind(hall), 'flat');
       expect(hall.bottom, isTrue);
-      expect(hall.at, g.rectOf(2, 3).bottomLeft);
+      expect(hall.at, standingAt(c, g, hall, 2, 3));
       expect(hall.box.right, lessThanOrEqualTo(g.rectOf(2, 3).right + 0.01));
     });
 
@@ -85,10 +85,10 @@ void main() {
         // "Acoperișuri" and "Mansardă" hold whole on the two squares of
         // their areas' bottom rows, not on the one top square.
         expect(roofs.bottom, isTrue);
-        expect(roofs.at, g.rectOf(3, 0).bottomLeft);
+        expect(roofs.at, standingAt(c, g, roofs, 3, 0));
         expect(roofs.box.right, lessThanOrEqualTo(g.rectOf(3, 1).right + 0.01));
         expect(attic.bottom, isTrue);
-        expect(attic.at, g.rectOf(3, 2).bottomLeft);
+        expect(attic.at, standingAt(c, g, attic, 3, 2));
       } else {
         // "Roofs" and "Attic" hold whole on their one top square.
         expect(roofs.bottom, isFalse);
@@ -113,15 +113,17 @@ void main() {
       expect(tabKind(playground), isNot('cut'));
       expect(playground.narrow, 100);
       expect(playground.bottom, isTrue);
-      expect(playground.at, g.rectOf(5, 2).bottomLeft);
+      expect(playground.at, standingAt(c, g, playground, 5, 2));
       expect(tabOf(c, g, 'Lawn').at, g.rectOf(0, 0).topLeft);
       expect(tabOf(c, g, 'Cafe').at, g.rectOf(2, 0).topLeft);
     });
   }
 
   testWidgets('APP-UX-008 a long name runs down its column, reading from the '
-      'top; on a bottom wall it stands on it; cut only when it fits neither '
-      'way (2026-12-09, N6)', (tester) async {
+      'top; on a bottom wall it stands on top of the wall, and where the '
+      "wall's height leaves the column too short it hangs from the column's "
+      'top instead; cut only when it fits neither way (2026-12-09, N6; the '
+      'wall, 2026-12-16, audit F6)', (tester) async {
     await loadGameFonts(tester);
     // The Hall: one square wide, a shelf on its top square.
     final c = parseCase(
@@ -133,12 +135,32 @@ void main() {
       g,
       tinyFace,
     ).firstWhere((AreaTab t) => t.name.startsWith('Downstairs'));
+    // Three squares hold the name, but not above the Hall's bottom wall on
+    // the board's edge: it hangs from the top of the column, over the
+    // shelf.
     final hall = hallOn(big);
     expect(tabKind(hall), 'vertical');
+    expect(footAt(c, big, 2, 3), greaterThan(0));
     expect(hall.box.left, closeTo(big.rectOf(0, 3).left, 0.01));
-    expect(hall.box.bottom, closeTo(big.rectOf(2, 3).bottom, 0.01));
-    expect(hall.box.top, greaterThanOrEqualTo(big.rectOf(0, 3).top - 0.01));
+    expect(hall.box.top, closeTo(big.rectOf(0, 3).top, 0.01));
+    expect(hall.box.bottom, lessThanOrEqualTo(big.rectOf(2, 3).bottom));
     expect(hall.box.width, closeTo(hall.height, 0.01));
+    // A shorter name stands up the column on top of the wall.
+    final short = parseCase(
+      problem124.replaceAll('area H Hall', 'area H Long Back Cloakroom'),
+    );
+    final sg = GridGeometry(short.grids.first, const Size(395, 395));
+    final up = areaTabs(
+      short,
+      sg,
+      tinyFace,
+    ).firstWhere((AreaTab t) => t.name.startsWith('Long'));
+    expect(tabKind(up), 'vertical');
+    expect(
+      up.box.bottom,
+      closeTo(sg.rectOf(2, 3).bottom - footAt(short, sg, 2, 3), 0.01),
+    );
+    expect(up.box.top, greaterThanOrEqualTo(sg.rectOf(0, 3).top - 0.01));
     final small = GridGeometry(c.grids.first, const Size(100, 100));
     expect(tabKind(hallOn(small)), 'cut');
     // Without the shelf: from the top down.
@@ -189,7 +211,10 @@ void main() {
     expect(roof.narrow, 100);
     expect(roof.most, isNull);
     expect(roof.box.left, closeTo(g.rectOf(0, 4).left, 0.01));
-    expect(roof.box.bottom, closeTo(g.rectOf(2, 4).bottom, 0.01));
+    expect(
+      roof.box.bottom,
+      closeTo(g.rectOf(2, 4).bottom - footAt(c, g, 2, 4), 0.01),
+    );
     expect(roof.box.top, greaterThanOrEqualTo(g.rectOf(0, 4).top - 0.01));
     // The rest of the board as before: the other names whole and flat.
     for (final t in areaTabs(c, g, tinyFace)) {
@@ -239,7 +264,10 @@ void main() {
     ).firstWhere((AreaTab t) => t.area == lawnTab.area);
     expect(stayed.bottom, isTrue);
     expect(stayed.box.right, closeTo(cg.rectOf(1, 1).right, 0.01));
-    expect(stayed.box.bottom, closeTo(cg.rectOf(1, 1).bottom, 0.01));
+    expect(
+      stayed.box.bottom,
+      closeTo(cg.rectOf(1, 1).bottom - footAt(crowded, cg, 1, 1), 0.01),
+    );
     expect(stayed.box.overlaps(cg.rectOf(0, 0).deflate(1)), isFalse);
     // With the Lawn one square longer, (2, 0), the Cafe's name hangs from
     // (2, 1) and the wall under (2, 0) is free: the Lawn's name goes to
@@ -257,7 +285,7 @@ void main() {
       pos: pos,
     ).firstWhere((AreaTab t) => t.area == lawn.area);
     expect(moved.bottom, isTrue);
-    expect(moved.at, g.rectOf(2, 0).bottomLeft);
+    expect(moved.at, standingAt(c, g, moved, 2, 0));
     expect(areaTabAt(c, g, tinyFace, moved.box.center, pos: pos), lawn.area);
   });
 
@@ -307,8 +335,13 @@ void main() {
             final hangs =
                 (box.top - g.rectOf(top.row, top.col).top).abs() < 0.5 &&
                 !mine(top.row - 1, top.col, t.area);
+            // On top of the wall there, if any (F6, 2026-12-16).
             final stands =
-                (box.bottom - g.rectOf(low.row, low.col).bottom).abs() < 0.5 &&
+                (box.bottom -
+                            g.rectOf(low.row, low.col).bottom +
+                            footAt(c, g, low.row, low.col, gi: gi))
+                        .abs() <
+                    0.5 &&
                 !mine(low.row + 1, low.col, t.area);
             expect(hangs || stands, isTrue, reason: '${c.id} ${t.name}');
           }

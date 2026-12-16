@@ -10,6 +10,7 @@ import 'package:ruby/engine/model.dart';
 import 'package:ruby/engine/wording.dart';
 import 'package:ruby/services/packs.dart';
 import 'package:ruby/theme/faces.dart';
+import 'package:ruby/widgets/border_paint.dart' show borderArt;
 import 'package:ruby/widgets/case_grid.dart';
 
 /// Problem 124: "Garaj" hung from the third row of its L; "Bucătărie"
@@ -179,4 +180,23 @@ Map<String, int> sweepTabs(Language language) {
   }
   setLanguage(Language.enGb);
   return counts;
+}
+
+/// How high the wall (or low edge) on the bottom of square ([r], [k]) of
+/// grid [gi] rises into it, in pixels of [g]: a tab standing on that wall
+/// stands on top of it (owner, 2026-12-16, audit F6).
+double footAt(CaseDef c, GridGeometry g, int r, int k, {int gi = 0}) =>
+    (tabFeetOf(c, gi)[c.grids[gi].cellAt[r][k]] ?? 0) * g.cell / borderArt;
+
+/// Where flat tab [t], standing on the bottom wall from square ([r], [k]),
+/// has its bottom left: on top of the highest wall under its name.
+Offset standingAt(CaseDef c, GridGeometry g, AreaTab t, int r, int k) {
+  final squares = ((t.nameBox.right - g.rectOf(r, k).left) / g.cell - 0.01)
+      .ceil();
+  var foot = 0.0;
+  for (var i = 0; i < squares; i++) {
+    final here = footAt(c, g, r, k + i);
+    if (here > foot) foot = here;
+  }
+  return g.rectOf(r, k).bottomLeft.translate(0, -foot);
 }

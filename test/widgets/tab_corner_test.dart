@@ -158,6 +158,94 @@ void main() {
     // 2026-12-14: 268, the frozen lake's "Pine Point" (owner) a longer tab
     // than the "Island" it was.
     // 2026-12-14 night: 278, the packs made again (R26-3, R26-4, R26-6).
-    expect(over.length, lessThanOrEqualTo(278), reason: '$over');
+    // 2026-12-16: 266, a tab standing on a wall now on top of it (F6), a
+    // name up a column taking a square more rather than reach past it.
+    expect(over.length, lessThanOrEqualTo(266), reason: '$over');
+  });
+
+  testWidgets('APP-UX-008 over every solved pack case, in English and '
+      "Romanian: every tab lies on its own area's squares, and one standing "
+      'on a bottom wall stands on top of it, never on the wall (owner, '
+      '2026-12-16, audit F6: "Cave" over the board\'s bottom stone wall)', (
+    tester,
+  ) async {
+    await loadGameFonts(tester);
+    final wrong = <String>[];
+    var tabs = 0;
+    for (final language in <Language>[Language.enGb, Language.ro]) {
+      setLanguage(language);
+      for (final mode in Mode.values) {
+        for (final text in packsFor(mode).values.expand((t) => t)) {
+          final c = parseCase(text);
+          for (var gi = 0; gi < c.grids.length; gi++) {
+            final g = phoneGeometry(c, gi);
+            final grid = c.grids[gi];
+            for (final t in areaTabs(c, g, tinyFace, pos: c.solution!)) {
+              tabs++;
+              final box = t.box.deflate(0.5);
+              for (var r = 0; r < grid.rows; r++) {
+                for (var k = 0; k < grid.cols; k++) {
+                  final square = g.rectOf(r, k);
+                  if (!square.overlaps(box)) continue;
+                  final at = grid.cellAt[r][k];
+                  if (at < 0 || c.cells[at].area != t.area) {
+                    wrong.add('${c.id} ${t.name} off its area at ($r, $k)');
+                    continue;
+                  }
+                  // On the wall at the bottom of a square it stands on.
+                  final standsHere =
+                      (t.bottom || t.upward) &&
+                      (box.bottom - square.bottom).abs() < g.cell / 2;
+                  if (standsHere &&
+                      box.bottom > square.bottom - footAt(c, g, r, k, gi: gi)) {
+                    wrong.add('${c.id} ${t.name} on the wall at ($r, $k)');
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+    expect(tabs, greaterThan(40000));
+    expect(wrong, isEmpty, reason: wrong.take(20).join('\n'));
+  });
+
+  testWidgets("APP-UX-008 the audit's case, Detective Very easy 3 solved: "
+      "the Cave's name, off the heads at its top, stands at its bottom left "
+      "on top of the board's bottom wall (owner, 2026-12-16, F6)", (
+    tester,
+  ) async {
+    await loadGameFonts(tester);
+    setLanguage(Language.enGb);
+    final c = parseCase(packsFor(Mode.detective)['tutorial']![2]);
+    final g = phoneGeometry(c, 0);
+    final cave = areaTabs(
+      c,
+      g,
+      tinyFace,
+      pos: c.solution!,
+    ).firstWhere((AreaTab t) => t.name == 'Cave');
+    expect(cave.bottom, isTrue);
+    final last = c.grids[0].rows - 1;
+    final foot = footAt(c, g, last, 0);
+    expect(foot, greaterThan(0), reason: 'the outer wall at the bottom');
+    expect(cave.at, standingAt(c, g, cave, last, 0));
+    expect(cave.box.bottom, lessThanOrEqualTo(g.rectOf(last, 0).bottom - foot));
+    // A tap on the tab's name finds it; the middle of its square stays
+    // the square's, though the tab now reaches nearer it.
+    final pos = c.solution!;
+    final square = g.rectOf(last, 0);
+    expect(
+      areaTabAt(
+        c,
+        g,
+        tinyFace,
+        cave.nameBox.bottomLeft.translate(8, -2),
+        pos: pos,
+      ),
+      cave.area,
+    );
+    expect(areaTabAt(c, g, tinyFace, square.center, pos: pos), -1);
   });
 }

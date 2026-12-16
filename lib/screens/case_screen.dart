@@ -19,7 +19,6 @@ import '../services/packs.dart';
 import '../services/progress.dart';
 import '../services/random_case.dart';
 import '../services/ready_cases.dart';
-import '../services/recent.dart';
 import '../services/sounds.dart';
 import '../theme/mode_look.dart';
 import '../widgets/art.dart';
@@ -146,9 +145,16 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
   );
 
   /// Keeps the board of a case left half done, which comes back with no
-  /// word said (APP-GAM-012); none in a lesson (APP-GAM-008).
+  /// word said (APP-GAM-012); none in a lesson (APP-GAM-008). At the first
+  /// move the case enters Recent (owner, 2026-12-16, F1; APP-UX-042).
   late final BoardKeeper? keeper = lesson == null
-      ? BoardKeeper.of(c.id, mode, widget.book?.code, widget.pack[widget.index])
+      ? BoardKeeper.of(
+          c,
+          mode,
+          widget.book?.code,
+          widget.pack[widget.index],
+          tier: widget.random?.tier,
+        )
       : null;
 
   /// The step of the walkthrough on screen; null when there is none, or
@@ -446,13 +452,6 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
     Progress.gridNumbers.addListener(_retold);
     Progress.language.addListener(_respoken);
     if (keeper?.resume(session) ?? false) _showSelected();
-    final text = lesson == null ? widget.pack[widget.index] : null;
-    Recent.noteOpened(
-      () => mounted && text != null ? (c, text, mode) : null,
-      book: widget.book?.code,
-      tier: widget.random?.tier,
-      then: (RecentCase p) => _played = p,
-    );
     if (walkSteps.isNotEmpty) {
       step = 0;
       _enterStep();
@@ -468,7 +467,7 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
     Progress.heads.removeListener(_retold);
     Progress.gridNumbers.removeListener(_retold);
     Progress.language.removeListener(_respoken);
-    keeper?.keep(session);
+    keeper?.leave(session);
     _idle?.cancel();
     _title?.cancel();
     pulse.dispose();
@@ -1063,9 +1062,6 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
     keeper?.keep(session);
   }
 
-  /// This case in the Recent list, once opened (APP-UX-042).
-  RecentCase? _played;
-
   void _placeOrLift(int cell) {
     // What the tap is about to do to the glass: the last piece put on
     // the square the glass shows is the piece being found.
@@ -1127,7 +1123,6 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
         xMode = false;
         _snapList();
         Progress.markSolved(c.id, book: widget.book?.code);
-        if (_played case final RecentCase p) Recent.solved(p);
         // The piece that was placed last is the one that pulses.
         _targetFound(session.personAt(cell));
       } else {

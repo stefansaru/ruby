@@ -976,6 +976,16 @@ three modes).
   before, 265 after, each with no corner free (a station's one-square rooms with someone in them,
   a column whose squares are all taken). The four boards of the audit are clear
   (`tab_corner_test.dart`).
+  *Amended 2026-12-16* (owner, the player audit's F6: on Detective Very easy 3 solved, "Cave",
+  moved to its bottom left corner, lay over the board's bottom stone wall; ruled "Tag stays in
+  its area"): a tab stays inside its own area, faded over a head where no free place is left,
+  and is never moved onto a wall. A tab standing on a bottom wall stands on top of the wall:
+  lifted by the height the wall rises into its squares (`tabFeetOf`, `area_tabs.dart`, from this
+  plan: a lip `lipArt` on the board's edge and against a car, `lipAboveArt` elsewhere; the cap of
+  a room's top face below, `innerAboveArt`, `outerAboveArt`, or `lipAboveArt` in stone; a low edge
+  of its own area, `lowEdgeMost`). Up a column the lift shortens the run (a square more, or
+  hanging from the column's top, before a cut). A tap near a square's middle stays the square's (`tabFreeMiddle`). Swept over every solved pack case in English and
+  Romanian (`tab_corner_test.dart`); 266 tabs over a head (APP-UX-008).
 - **Water corners** ("Please check water connections at the corners", easy-111): at an outer corner
   of the water the straight banks and their foam stop at the curve, and the curve leaves each bank
   at that bank's depth there, so the drifting bank no longer pokes stray foam pixels past it; a

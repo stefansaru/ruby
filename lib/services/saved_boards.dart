@@ -30,8 +30,15 @@ abstract final class SavedBoards {
 
   /// Counts every change of which cases have a board kept (not of a board
   /// itself, which changes on every move): the lists listen, to show a
-  /// case left half done (owner, 2026-12-13; APP-GAM-012).
+  /// case left half done (owner, 2026-12-13; APP-GAM-012); and once more
+  /// when a case is left with its board changed ([left]), so that its
+  /// picture shows the pieces placed so far (owner, 2026-12-16, F2).
   static final ValueNotifier<int> changes = ValueNotifier<int>(0);
+
+  /// A case was left with its board changed since it was opened: [changes]
+  /// counts it once the frame that closed the case is over (the lists
+  /// cannot be built again while the case screen is taken down).
+  static void left() => scheduleMicrotask(() => changes.value++);
 
   /// Whether a board is kept for [which].
   static bool has(String which) => _order.contains(which);

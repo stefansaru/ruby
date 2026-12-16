@@ -209,4 +209,50 @@ void main() {
     await tester.pump();
     expect(lastMark, findsNothing);
   });
+
+  testWidgets('APP-UX-042 a case opened and left without a move is not '
+      'played: Recent stays as it was and the glass stays on the case played '
+      'last; a first move puts it first and moves the glass (owner, '
+      '2026-12-16, audit F1: "Only after a move")', (tester) async {
+    Progress.setMode(Mode.detective);
+    final pack = packsFor(Mode.detective)['easy']!;
+    final before = parseCase(pack[0]);
+    final other = parseCase(pack[1]);
+    SavedBoards.write(
+      SavedBoards.keyOf(mode: Mode.detective, id: before.id),
+      'board',
+    );
+    Recent.note(before, pack[0], Mode.detective);
+    await pumpList(tester);
+    Finder inRow(String id, Finder f) =>
+        find.descendant(of: find.byKey(ValueKey<String>(id)), matching: f);
+    Future<void> wait([int tenths = 20]) async {
+      for (var i = 0; i < tenths; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+    }
+
+    // Opened, looked at, left.
+    await tester.tap(find.byKey(ValueKey<String>(other.id)));
+    await wait(30);
+    await tester.pageBack();
+    await wait();
+    expect(Recent.cases.value.map((RecentCase r) => r.id), <String>[before.id]);
+    expect(inRow(before.id, lastMark), findsOneWidget);
+    // Opened again, one person placed, left.
+    await tester.tap(find.byKey(ValueKey<String>(other.id)));
+    await wait(30);
+    final free = other.cells.firstWhere((Cell x) => other.canOccupy(x.index));
+    await tapSquare(tester, other, free.index);
+    await wait(10);
+    expect(Recent.cases.value.first.id, other.id, reason: 'at the move');
+    await tester.pageBack();
+    await wait();
+    expect(Recent.cases.value.map((RecentCase r) => r.id), <String>[
+      other.id,
+      before.id,
+    ]);
+    expect(inRow(other.id, lastMark), findsOneWidget);
+    expect(inRow(before.id, mark), findsOneWidget);
+  });
 }

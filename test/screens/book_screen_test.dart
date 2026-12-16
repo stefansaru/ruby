@@ -151,6 +151,50 @@ void main() {
     expect(message, findsNothing);
   });
 
+  testWidgets('APP-UX-035 the box shows the code as printed while it is '
+      'typed: the hyphen with the fourth digit, gone with it; pasted with or '
+      'without its hyphen, the same (owner, 2026-12-16, audit F7)', (
+    tester,
+  ) async {
+    await openBookPage(tester);
+    final code = codeOf(1, 48);
+    String shown() => tester.widget<TextField>(box).controller!.text;
+    for (var n = 1; n <= code.length; n++) {
+      final d = code[n - 1];
+      // A key at a time, as the keyboard sends it: the box as it is, one
+      // digit more at its end.
+      await tester.enterText(box, '${shown()}$d');
+      await tester.pump();
+      expect(shown(), formatBookCode(code.substring(0, n)));
+    }
+    expect(shown(), '${code.substring(0, 3)}-${code.substring(3)}');
+    expect(card(code), findsOneWidget);
+    // Deleting back to three digits takes the hyphen away.
+    for (var i = 0; i < 3; i++) {
+      final now = shown();
+      await tester.enterText(box, now.substring(0, now.length - 1));
+      await tester.pump();
+    }
+    expect(shown(), code.substring(0, 3));
+    expect(card(code), findsNothing);
+    // Pasted with its hyphen, without it, with a space.
+    for (final paste in <String>[
+      code,
+      '${code.substring(0, 3)}-${code.substring(3)}',
+      '${code.substring(0, 3)} ${code.substring(3)}',
+    ]) {
+      await tester.enterText(box, paste);
+      await tester.pump();
+      expect(shown(), formatBookCode(code), reason: paste);
+      expect(card(code), findsOneWidget, reason: paste);
+    }
+    // A letter stays as typed, and the box says why.
+    await tester.enterText(box, '48x');
+    await tester.pump();
+    expect(shown(), '48x');
+    expect(find.text(words.bookCodeNotDigit), findsOneWidget);
+  });
+
   testWidgets('APP-UX-035 a card plays its case in its own story without '
       'changing the doors; solved, only "Back", to the box and the card '
       'ticked; the last three opened under the empty box', (tester) async {
@@ -205,10 +249,8 @@ void main() {
     await tester.tap(back);
     await tester.pumpAndSettle();
     expect(find.byType(CaseScreen), findsNothing);
-    expect(
-      find.text('${code.substring(0, 3)}${code.substring(3)}'),
-      findsOneWidget,
-    );
+    // The box as it was left, the code with its hyphen (F7, 2026-12-16).
+    expect(find.text(formatBookCode(code)), findsOneWidget);
     expect(
       find.descendant(
         of: card(code),
@@ -343,6 +385,6 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(CaseScreen), findsNothing);
     expect(find.byType(BookScreen), findsOneWidget);
-    expect(find.text(code), findsOneWidget);
+    expect(find.text(formatBookCode(code)), findsOneWidget);
   });
 }

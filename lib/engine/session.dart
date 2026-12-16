@@ -222,9 +222,20 @@ class CaseSession {
       return act();
     } finally {
       _depth--;
-      if (!before.sameAs(this)) _history.add(before);
+      if (!before.sameAs(this)) {
+        _history.add(before);
+        _moves++;
+      }
     }
   }
+
+  /// How many actions of the player's changed the board since this
+  /// session began: a placement, a lift, a cross, a stroke, Start again,
+  /// an Undo. Putting a kept board back ([resume]) is none. A case enters
+  /// the Recent list at its first move, not when opened (owner,
+  /// 2026-12-16, audit F1: "Only after a move"; APP-UX-042).
+  int get moves => _moves;
+  int _moves = 0;
 
   /// True when there is an action to undo. Never once the case is solved:
   /// the board no longer changes then, as with a tap (Start again still
@@ -239,6 +250,7 @@ class CaseSession {
     endNotes();
     if (!canUndo) return false;
     final back = _history.removeLast();
+    _moves++;
     pos.setAll(0, back.pos);
     _notes
       ..clear()
@@ -320,7 +332,10 @@ class CaseSession {
     final from = _strokeFrom;
     if (from == null) return;
     _strokeFrom = null;
-    if (!from.sameAs(this)) _history.add(from);
+    if (!from.sameAs(this)) {
+      _history.add(from);
+      _moves++;
+    }
   }
 
   /// Lifts [person] off the board; nothing changes when they are not on it.

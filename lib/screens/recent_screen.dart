@@ -184,10 +184,12 @@ class _Row {
         : words.caseLine(null, tier);
   }
 
+  /// The name its board is kept under ([SavedBoards.keyOf]).
+  String get keyOf =>
+      SavedBoards.keyOf(mode: entry.mode, id: entry.id, book: entry.book);
+
   /// A board is kept for it, left half done (APP-GAM-012).
-  bool get started => SavedBoards.has(
-    SavedBoards.keyOf(mode: entry.mode, id: entry.id, book: entry.book),
-  );
+  bool get started => SavedBoards.has(keyOf);
 
   /// The row as the Book page's card (owner, 2026-12-14: "Recent's rows
   /// look like the book page's rows, with the small board picture";
@@ -237,6 +239,8 @@ class _Row {
                   text: text,
                   mode: mode,
                   solved: isSolved,
+                  // The pieces placed so far (owner, 2026-12-16, F2).
+                  board: SavedBoards.read(keyOf),
                   heads: Progress.heads.value,
                 ),
               ),

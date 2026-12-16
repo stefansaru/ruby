@@ -2534,4 +2534,20 @@ The z-order of docs/Borders.md 12 as written on 2026-12-13, superseded on 2026-1
   drawing** (stepped down below the wall since 2026-12-15, "These should not be cropped", but a
   card reader and a till on a Cafe's shallow counter were still cut). The owner, 2026-12-16
   (multiple choice): "Let it rise over the wall". Now docs/Borders.md 12.1, item 10.
+- **From 2026-12-13 to 2026-12-16 a case counted as played (the Recent door, the case played
+  last and its magnifying glass) as soon as it was opened** (owner, 2026-12-13 morning: "opening
+  a map should push it to the last played queue"). The player audit of 2026-12-16 (F1) found
+  that opening a case without a move, or looking at a solved one, took the glass off every row.
+  The owner, 2026-12-16 (multiple choice): "Only after a move" (APP-UX-042, APP-GAM-012).
+- **Until 2026-12-16 a half-done case's board picture was the bare board** on the Recent page
+  and in the lists ("solved when solved"). The owner, 2026-12-16 (audit F2): the pieces placed so
+  far (APP-UX-042, APP-GAM-012).
+- **Until 2026-12-16 an area's tab standing on a bottom wall stood on the wall's line**, so in a
+  room it lay over the lip drawn inside its squares since the walls of 2026-12-13, and over the
+  board's bottom wall when rule 6 moved it to a bottom corner ("Cave" on Detective Very easy 3
+  solved, the player audit's F6). The owner, 2026-12-16: "Tag stays in its area"; now on top of
+  the wall (APP-UX-008, docs/Borders.md 13).
+- **Until 2026-12-16 the Book page's box showed a code as typed** ("904855") while its hint and
+  every card printed "904-855". The owner, 2026-12-16 (audit F7): "Dash while typing"
+  (APP-UX-035, docs/features/BookCodes.md).
 

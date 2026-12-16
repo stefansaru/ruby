@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../engine/book_code.dart';
 import '../engine/tier.dart';
@@ -275,6 +276,8 @@ class _BookScreenState extends State<BookScreen> {
         focusNode: boxFocus,
         autofocus: widget.focus,
         keyboardType: TextInputType.number,
+        // The hyphen comes as the digits are typed (owner, 2026-12-16, F7).
+        inputFormatters: const <TextInputFormatter>[BookCodeFormatter()],
         textAlign: TextAlign.center,
         autocorrect: false,
         enableSuggestions: false,
@@ -476,6 +479,39 @@ class BookCaseCard extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Shows a book code as the book prints it while it is typed: the engine
+/// says what the box holds (`bookCodeAsTyped`; owner, 2026-12-16, the
+/// player audit's F7: "904855" showed without its hyphen).
+class BookCodeFormatter extends TextInputFormatter {
+  const BookCodeFormatter();
+
+  @override
+  TextEditingValue formatEditUpdate(
+    TextEditingValue oldValue,
+    TextEditingValue newValue,
+  ) {
+    // While a word is being composed (an IME), nothing is changed.
+    if (newValue.composing.isValid && !newValue.composing.isCollapsed) {
+      return newValue;
+    }
+    final shown = bookCodeAsTyped(
+      oldValue.text,
+      newValue.text,
+      newValue.selection.isValid
+          ? newValue.selection.extentOffset
+          : newValue.text.length,
+    );
+    if (shown.text == newValue.text &&
+        shown.cursor == newValue.selection.extentOffset) {
+      return newValue;
+    }
+    return TextEditingValue(
+      text: shown.text,
+      selection: TextSelection.collapsed(offset: shown.cursor),
     );
   }
 }

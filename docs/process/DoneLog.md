@@ -4046,3 +4046,31 @@ drawn in its wall as main ruled, B-12 B; packs made again).
   areas nor at the table's drawing; the board's top frame still cuts (A-18); the choice of top
   measures the real cut. board_audit_test; output/scratch/more101/card_reader_before_after.png.
 
+
+## The player audit's F1, F2, F6 and F7 (2026-12-16, agent)
+
+The owner's answers to output/audit_2026-12-16/report.md (multiple choice). No pack changes.
+
+- F1 "Only after a move": a case enters Recent, and becomes the case played last (the pulsing
+  glass on its row), at its first move, not when opened or a solved one looked at. The engine
+  counts the moves (`CaseSession.moves`: a placement, a lift, a cross, a stroke, Undo, Start
+  again; a board put back is none); `BoardKeeper` notes the case at the first keep after one and
+  ticks it solved; `Recent.noteOpened` is gone. The ruling of 2026-12-13 ("opening a map should
+  push it to the last played queue") is superseded (docs/History.md). Tests: started_mark_test
+  (opened and left: Recent and the glass unchanged; a move moves them), filters_recent_test,
+  saved_board_test (the moves).
+- F2: a half-done case's picture shows the pieces placed so far, on Recent and in the lists with
+  grids shown (`CasePicture.board`, the kept board put back by the engine, in the picture cache's
+  key); `SavedBoards.left` rebuilds the lists once a case is left with its board changed.
+  half_done_picture_test.
+- F6 "Tag stays in its area": a tab standing on a bottom wall stands on top of it, on its area's
+  floor (`tabFeetOf`, area_tabs.dart, from the borders plan); up a column the wall's height comes
+  off the run (narrower, a square more, or hanging from the column's top, before a cut). The
+  audit's "Cave" (Detective Very easy 3 solved) now on the cave's floor. tab_corner_test: the
+  case, and a sweep of every solved pack case in English and Romanian (no tab off its area or on
+  a wall); tab_place_test updated; tabs over a head 278 -> 266; Romanian cut names 24 -> 18
+  (English 0). APP-UX-008, docs/Borders.md 13.
+- F7 "Dash while typing": the Book page's box shows "904-855" as the digits come, pasted with or
+  without its hyphen the same; deleting the hyphen alone deletes the digit before it
+  (`bookCodeAsTyped`, the engine; `BookCodeFormatter`, book_screen.dart). book_code_test,
+  book_screen_test. APP-UX-035, docs/features/BookCodes.md.

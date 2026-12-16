@@ -152,3 +152,51 @@ BookCodeMatch classifyBookCode(String code, Iterable<String> known) {
 /// digits, a hyphen, the rest ("482-913"; a 7-digit code "482-9137").
 String formatBookCode(String code) =>
     code.length <= 3 ? code : '${code.substring(0, 3)}-${code.substring(3)}';
+
+/// What the box shows while a code is typed (owner, 2026-12-16, the player
+/// audit's F7, ruled "Dash while typing"): the digits with the hyphen of
+/// [formatBookCode] put in once a fourth digit comes ("904" then
+/// "904-8"), whatever separators were typed or pasted. [before] is the box
+/// before the edit, [after] after it with the cursor at [cursor]. Deleting
+/// the hyphen alone deletes the digit before it, so that the hyphen does
+/// not come straight back. Text with anything but ASCII digits and
+/// separators is left as typed: the box then says that a code has only
+/// digits ([normaliseBookCode]). The cursor stays after the same digits.
+({String text, int cursor}) bookCodeAsTyped(
+  String before,
+  String after,
+  int cursor,
+) {
+  var at = cursor.clamp(0, after.length);
+  var digits = StringBuffer();
+  var digitsBefore = 0;
+  for (var i = 0; i < after.length; i++) {
+    final unit = after.codeUnitAt(i);
+    if (unit >= 0x30 && unit <= 0x39) {
+      digits.write(after[i]);
+      if (i < at) digitsBefore++;
+    } else if (!_separators.contains(unit)) {
+      return (text: after, cursor: at);
+    }
+  }
+  // Only the hyphen went, by a backspace or a delete: the digit before it
+  // goes instead.
+  if (after.length == before.length - 1 &&
+      at < before.length &&
+      before[at] == '-' &&
+      after == before.substring(0, at) + before.substring(at + 1) &&
+      digitsBefore > 0) {
+    final d = digits.toString();
+    digits = StringBuffer()
+      ..write(d.substring(0, digitsBefore - 1))
+      ..write(d.substring(digitsBefore));
+    digitsBefore--;
+  }
+  final text = formatBookCode(digits.toString());
+  // After the same number of digits; never just after the hyphen.
+  at = 0;
+  for (var seen = 0; at < text.length && seen < digitsBefore; at++) {
+    if (text[at] != '-') seen++;
+  }
+  return (text: text, cursor: at);
+}

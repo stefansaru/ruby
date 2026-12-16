@@ -1226,6 +1226,10 @@ class _PackList extends StatelessWidget {
                   text: pack[i],
                   mode: mode,
                   solved: isSolved,
+                  // A case left half done shows its pieces (F2, 2026-12-16).
+                  board: SavedBoards.read(
+                    SavedBoards.keyOf(mode: mode, id: c.id),
+                  ),
                   heads: Progress.heads.value,
                 ),
                 title: tiled

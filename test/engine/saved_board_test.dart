@@ -144,4 +144,30 @@ void main() {
     // An empty board with no crosses is a board, and can be put back.
     expect(CaseSession(c).resume(one(minus), fp), isTrue);
   });
+
+  test('APP-UX-042 the moves are counted: each action that changes the '
+      'board, a stroke of crosses once, an Undo; a selection, an action that '
+      'changes nothing and a board put back are none (owner, 2026-12-16, '
+      'audit F1: a case is played at its first move)', () {
+    final s = CaseSession(c);
+    expect(s.moves, 0);
+    expect(s.resume(played().toSaved(fp), fp), isTrue);
+    expect(s.moves, 0, reason: 'a kept board put back');
+    s.select(1);
+    expect(s.moves, 0, reason: 'a selection');
+    expect(s.pos[2], -1);
+    s.remove(2);
+    expect(s.moves, 0, reason: 'lifting one not on the board');
+    expect(s.undo(), isTrue);
+    expect(s.moves, 1);
+    final spare = free.firstWhere(
+      (int x) => !s.pos.contains(x) && !s.notes.contains(x),
+    );
+    expect(s.startNotes(spare), isTrue);
+    expect(s.moves, 1, reason: 'a stroke counts when it ends');
+    s.endNotes();
+    expect(s.moves, 2);
+    s.clear();
+    expect(s.moves, 3);
+  });
 }

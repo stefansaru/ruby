@@ -172,4 +172,65 @@ void main() {
     expect(bookCodeMinDistance, 3);
     expect(bookCodeLength, 6);
   });
+
+  group('APP-UX-035 bookCodeAsTyped (owner, 2026-12-16, audit F7)', () {
+    ({String text, int cursor}) typed(String before, String after) =>
+        bookCodeAsTyped(before, after, after.length);
+
+    test('the hyphen comes with the fourth digit, digit by digit', () {
+      var box = '';
+      final shown = <String>[];
+      for (final d in '904855'.split('')) {
+        final now = typed(box, box + d);
+        expect(now.cursor, now.text.length);
+        box = now.text;
+        shown.add(box);
+      }
+      expect(shown, <String>['9', '90', '904', '904-8', '904-85', '904-855']);
+      // A seventh digit is shown as a 7-digit code is printed.
+      expect(typed(box, '${box}1').text, '904-8551');
+    });
+
+    test('deleting takes digits away and the hyphen with the fourth', () {
+      expect(typed('904-855', '904-85').text, '904-85');
+      expect(typed('904-8', '904-').text, '904');
+      expect(typed('904', '90').text, '90');
+      expect(typed('9', '').text, '');
+    });
+
+    test('the hyphen alone deleted takes the digit before it, and the '
+        'cursor stays there', () {
+      final now = bookCodeAsTyped('904-855', '904855', 3);
+      expect(now.text, '908-55');
+      expect(now.cursor, 2);
+    });
+
+    test('pasted with or without its hyphen, or with spaces or another '
+        'dash, it shows as printed', () {
+      for (final paste in <String>[
+        '904855',
+        '904-855',
+        ' 904 855 ',
+        '904–855',
+        '9-0-4-8-5-5',
+      ]) {
+        expect(typed('', paste), (text: '904-855', cursor: 7), reason: paste);
+      }
+    });
+
+    test('a digit typed mid-code keeps the cursor after it', () {
+      // "904-55", the cursor after the hyphen, an 8 typed: "904-855".
+      final now = bookCodeAsTyped('904-55', '904-855', 5);
+      expect(now, (text: '904-855', cursor: 5));
+      // Typed before the hyphen: the hyphen moves on.
+      final early = bookCodeAsTyped('904-55', '9041-55', 4);
+      expect(early, (text: '904-155', cursor: 5));
+    });
+
+    test('a letter or any other character is left as typed', () {
+      expect(typed('48', '48x'), (text: '48x', cursor: 3));
+      expect(typed('', '9O4855'), (text: '9O4855', cursor: 6));
+      expect(bookCodeAsTyped('', '904855', 99).cursor, 7);
+    });
+  });
 }

@@ -129,6 +129,16 @@ What is typed: digits of any script by value; spaces, no-break spaces, hyphens, 
 dash, the minus, dots and slashes dropped; O and o read as 0, I, i, L and l as 1; any
 other character says "A book code has only digits."; more than 6 digits is never cut.
 
+What the box shows (owner, 2026-12-16, the player audit's F7, multiple choice: "Dash while
+typing"; until then the digits as typed, "904855", while the hint and every card said
+"904-855"): the code as printed, its hyphen put in with the fourth digit ("904", then
+"904-8") and gone again with it; a code pasted with its hyphen, without it, or with spaces or
+another dash shows as "904-855"; deleting the hyphen alone deletes the digit before it, so
+the hyphen does not come straight back; the cursor stays after the same digits. Text with
+any other character (a letter, a look-alike O) is left as typed, under its message. The
+engine says what the box holds (`bookCodeAsTyped`, `lib/engine/book_code.dart`); the box's
+`BookCodeFormatter` (`lib/screens/book_screen.dart`) only applies it.
+
 ## The book icon on a book case (APP-UX-036, 2026-12-09)
 
 A case whose text is a book case wears a small book icon at the right end of the

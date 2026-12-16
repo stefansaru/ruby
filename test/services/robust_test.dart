@@ -129,7 +129,7 @@ void main() {
         'case opens empty', () {
       final text = casePacks['easy']!.first;
       final c = parseCase(text);
-      final keeper = BoardKeeper.of(c.id, Mode.detective, null, text);
+      final keeper = BoardKeeper.of(c, Mode.detective, null, text);
       for (final junk in <String>[
         '',
         '|||',

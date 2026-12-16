@@ -30,6 +30,7 @@ import 'package:ruby/widgets/case_picture.dart';
 import 'package:ruby/widgets/case_picture_cache.dart';
 
 import '../support/doors.dart';
+import '../support/taps.dart';
 
 void tallPhone(WidgetTester tester) {
   tester.view.physicalSize = const Size(1080, 2340);
@@ -311,7 +312,7 @@ void main() {
           (k) =>
               k.slot.text == pack.first &&
               switch (k.look) {
-                (true, _, _, _, _) => true,
+                (true, _, _, _, _, _) => true,
                 _ => false,
               },
         ),
@@ -472,9 +473,10 @@ void main() {
       expect(find.text(words.recentEmpty), findsOneWidget);
     });
 
-    testWidgets('APP-UX-042 a case counts once it is opened (owner, '
-        '2026-12-13); its row says its name, mode and place, newest first, '
-        'and opens it in its mode; a lesson is not listed', (tester) async {
+    testWidgets('APP-UX-042 a case counts at its first move, not when '
+        'opened (owner, 2026-12-16, audit F1); its row says its name, mode '
+        'and place, newest first, and opens it in its mode; a lesson is not '
+        'listed', (tester) async {
       tallPhone(tester);
       Future<void> playOne(Mode mode, List<String> pack, int index) async {
         Progress.setMode(mode);
@@ -488,7 +490,12 @@ void main() {
         );
         await tester.pumpAndSettle();
         final c = parseCase(pack[index]);
-        // Opened alone, no piece placed: listed, first.
+        // Opened alone, no piece placed: not listed.
+        expect(Recent.cases.value.length, before);
+        final free = c.cells.firstWhere((Cell x) => c.canOccupy(x.index));
+        await tapSquare(tester, c, free.index);
+        await tester.pumpAndSettle();
+        // One piece placed: listed, first.
         expect(Recent.cases.value.length, before + 1);
         expect(Recent.cases.value.first.id, c.id);
         expect(Recent.cases.value.first.mode, mode);
@@ -515,7 +522,10 @@ void main() {
       await tester.pumpAndSettle();
       expect(Recent.cases.value.length, 3);
       await tester.pumpWidget(const MaterialApp(home: RecentScreen()));
-      await tester.pumpAndSettle();
+      // No pumpAndSettle: the case played last, half done, has its
+      // pulsing mark.
+      await tester.pump(const Duration(seconds: 1));
+      await tester.pump(const Duration(seconds: 1));
       final cat = Recent.cases.value[1];
       final keys = recentKeys(tester);
       expect(keys, hasLength(3));
@@ -681,6 +691,11 @@ void main() {
       expect(asked.single.$1, {place});
       expect(asked.single.$2, {'5x5'});
       expect(find.byType(CaseScreen), findsOneWidget);
+      expect(Recent.cases.value, isEmpty, reason: 'no move yet');
+      final made = parseCase(text);
+      final free = made.cells.firstWhere((Cell x) => made.canOccupy(x.index));
+      await tapSquare(tester, made, free.index);
+      await tester.pump(const Duration(seconds: 2));
       expect(Recent.cases.value.first.id, '${randomIdPrefix}easy-77');
       expect(Recent.cases.value.first.text, text);
       expect(Recent.cases.value.first.tier, Tier.easy);
@@ -691,7 +706,9 @@ void main() {
           home: RecentScreen(),
         ),
       );
-      await tester.pumpAndSettle();
+      // The half-done case's mark pulses: no pumpAndSettle.
+      await tester.pump(const Duration(seconds: 1));
+      await tester.pump(const Duration(seconds: 1));
       expect(find.byType(CasePicture), findsOneWidget);
       await tester.tap(find.text(words.caseLine(null, Tier.easy)));
       await tester.pumpAndSettle();

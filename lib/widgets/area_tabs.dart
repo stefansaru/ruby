@@ -8,9 +8,19 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../data/borders.dart' show AreaClass;
 import '../data/settings.dart' show trainNoseKind;
 import '../engine/model.dart';
 import '../engine/wording.dart' show NameKind, words;
+import 'border_paint.dart'
+    show
+        borderArt,
+        innerAboveArt,
+        lipAboveArt,
+        lipArt,
+        outerAboveArt,
+        solidAcrossMaterial;
+import 'border_plan.dart';
 import 'case_grid.dart' show GridGeometry, tabFontOf, tabNameEdge, tabOverHead;
 import 'tab_spot.dart';
 
@@ -20,6 +30,12 @@ export 'tab_spot.dart' show TabPlace, tabPlace;
 /// it, in logical pixels: the tab is about a quarter of a square tall, less
 /// than a fingertip (APP-UX-026).
 const double tabTouchSlack = 4;
+
+/// Half the side of the box round a square's middle where a tap is always
+/// the square's, never a tab's, as a share of the square (2026-12-16: a
+/// tab standing on top of a bottom wall, F6, reaches nearer the middle
+/// than a tab on the wall's line did).
+const double tabFreeMiddle = 0.12;
 
 /// How deep the tabs of grid [g] are, across their wall: in step with the
 /// name's size ([tabFontOf]).
@@ -33,6 +49,58 @@ double tabDepthOf(GridGeometry g) => tabFontOf(g) / 0.17 * 0.2;
 /// APP-UX-008 (the bottom wall, down the column) and is cut with an
 /// ellipsis only when none holds it. From 2026-12-02 until then 60.
 const double tabLeastWidth = 80;
+
+/// How high whatever stands on the bottom side of each square of grid
+/// [gridIndex] of [c] rises above that side, on the square's own side, in
+/// art pixels at [borderArt] a square: a room's bottom wall (its lip, all
+/// of it on the board's edge and against a train car, else the part above
+/// the line), the cap of the wall of a room below, a low edge (a fence, a
+/// hedge) of the square's own area. Nothing there: no entry. A tab standing
+/// on a bottom wall stands on top of it, on its area's floor, never on the
+/// wall (owner, 2026-12-16, the player audit's F6: "Cave" lay over the
+/// board's bottom stone wall on Detective Very easy 3 solved).
+Map<int, int> tabFeetOf(CaseDef c, int gridIndex) =>
+    (_feet[c] ??= <int, Map<int, int>>{})[gridIndex] ??= _footings(
+      c,
+      gridIndex,
+    );
+
+final Expando<Map<int, Map<int, int>>> _feet =
+    Expando<Map<int, Map<int, int>>>();
+
+Map<int, int> _footings(CaseDef c, int gridIndex) {
+  // Made afresh, not `BorderPlan.of`: that keeps the first plan asked for,
+  // and the painter's leaves out a window seat's windows.
+  final plan = BorderPlan.make(c, gridIndex);
+  bool car(int cell) =>
+      cell >= 0 && plan.classes[c.cells[cell].area] == AreaClass.car;
+  final out = <int, int>{};
+  for (final e in plan.edges) {
+    // The square above the line: its south side.
+    if (e.side != Side.south) continue;
+    final above = e.cell;
+    final int art;
+    switch (e.kind) {
+      case BorderKind.wall when e.part == WallPart.lip && e.owner == above:
+        art = e.onOutline || car(e.giver) ? lipArt : lipAboveArt;
+      case BorderKind.wall when e.part == WallPart.face && e.owner != above:
+        // A wall against a train car stands wholly in its room.
+        art = car(above)
+            ? 0
+            : e.material == solidAcrossMaterial
+            ? lipAboveArt
+            : !e.inside
+            ? innerAboveArt
+            : outerAboveArt;
+      case BorderKind.low when e.owner == above:
+        art = lowEdgeMost;
+      default:
+        art = 0;
+    }
+    if (art > 0) out[above] = art;
+  }
+  return out;
+}
 
 /// The tab of one area's name on one grid, where the painter draws it and
 /// where a tap finds it ([areaTabs]; APP-UX-008, APP-UX-026).
@@ -50,6 +118,7 @@ class AreaTab {
     required this.slant,
     required this.narrow,
     this.bottom = false,
+    this.upward = false,
     this.most,
   });
 
@@ -76,6 +145,10 @@ class AreaTab {
   /// Set flat on the bottom of its squares, inside the area (since
   /// 2026-12-07): its flat edge on the wall below, its slant at the top.
   final bool bottom;
+
+  /// [turned] and standing on the area's bottom wall, running up its
+  /// column from there (rule 2 and the corners of rule 6).
+  final bool upward;
 
   /// Along the wall: the name with its padding ([pad] each side), and the
   /// slanted end ([slant]) past it. Across: [height].
@@ -168,6 +241,7 @@ List<AreaTab> areaTabs(
   List<int> pos = const <int>[],
 }) {
   final grid = g.grid;
+  final gridIndex = c.grids.indexOf(grid);
   final cell = g.cell;
   final font = tabFontOf(g);
   // The name sits on a tab that hangs from the wall: as wide as the name
@@ -260,9 +334,82 @@ List<AreaTab> areaTabs(
       place = placeIt() ?? place;
     }
     if (place == null) continue; // The area is on another grid.
-    final squares = place.length;
-    final space = room(squares);
-    var narrow = fitOn(squares);
+    // Standing on the bottom wall: on top of it, on the area's floor (F6).
+    double footUnder(TabPlace p) {
+      if (!p.low) return 0;
+      final feet = tabFeetOf(c, gridIndex);
+      var most = 0.0;
+      // A flat tab's slanted end may reach into the next square of the
+      // area: on top of its wall too.
+      final next = (p.row, p.col + p.length);
+      for (final (r, k)
+          in p.vertical
+              ? <(int, int)>[(p.row, p.col)]
+              : <(int, int)>[...p.squares, if (mine(next.$1, next.$2)) next]) {
+        most = math.max(
+          most,
+          (feet[grid.cellAt[r][k]] ?? 0) * cell / borderArt,
+        );
+      }
+      return most;
+    }
+
+    // Up a column from the bottom wall, the wall takes its height off the
+    // run: the name is set narrower if need be, or runs a square further
+    // up while the area goes on and nobody stands there; else it hangs
+    // from the top of those squares when that is the area's top wall
+    // (over the object, as rule 1 lets it); it is cut only when it cannot.
+    double? fitUp(double space) {
+      final narrow = wide <= space
+          ? 100.0
+          : (100 * space / wide).clamp(tabLeastWidth, 100.0);
+      final set = tabName(name, face, font, narrow);
+      final ok = set.width <= space;
+      set.dispose();
+      return ok ? narrow : null;
+    }
+
+    var foot = footUnder(place);
+    var squares = place.length;
+    var lift = place.vertical ? foot : 0.0;
+    var narrow = lift == 0 ? fitOn(squares) : fitUp(room(squares) - lift);
+    if (narrow == null && lift > 0) {
+      // One square more up the column while the area goes on and nobody
+      // stands there.
+      var run = squares;
+      double? up;
+      while (up == null &&
+          mine(place.row - run, place.col) &&
+          !standing.contains(grid.cellAt[place.row - run][place.col])) {
+        run++;
+        up = fitUp(room(run) - lift);
+      }
+      final top = place.row - run + 1;
+      if (up != null) {
+        squares = run;
+        narrow = up;
+        place = TabPlace(
+          place.row,
+          place.col,
+          run,
+          vertical: true,
+          low: true,
+          right: place.right,
+        );
+      } else if (!mine(top - 1, place.col) && fitOn(run) != null) {
+        squares = run;
+        place = TabPlace(
+          top,
+          place.col,
+          run,
+          vertical: true,
+          right: place.right,
+        );
+        foot = lift = 0;
+        narrow = fitOn(run);
+      }
+    }
+    final space = room(squares) - lift;
     double? most;
     if (narrow == null) {
       // Cut: set as narrow as the rule allows, then cut to the room.
@@ -280,7 +427,9 @@ List<AreaTab> areaTabs(
         ? (place.low ? place.row - squares : place.row + squares, place.col)
         : (place.row, place.col + squares);
     final open = !(place.vertical && place.low) && mine(past.$1, past.$2);
-    final end = open ? slant : (squares * cell - width).clamp(0.0, slant);
+    final end = open
+        ? slant
+        : (squares * cell - lift - width).clamp(0.0, slant);
     final Offset at;
     if (place.vertical) {
       // The top left of the tab down the left of the column (the right at a
@@ -288,7 +437,7 @@ List<AreaTab> areaTabs(
       // there.
       final x = place.right ? square.right - height : square.left;
       at = place.low
-          ? Offset(x, square.bottom - width - end)
+          ? Offset(x, square.bottom - foot - width - end)
           : Offset(x, square.top);
     } else {
       // At a right-hand corner (rule 6) the tab ends at the right of its
@@ -296,7 +445,7 @@ List<AreaTab> areaTabs(
       final x = place.right
           ? square.left + squares * cell - width - end
           : square.left;
-      at = place.low ? Offset(x, square.bottom) : Offset(x, square.top);
+      at = place.low ? Offset(x, square.bottom - foot) : Offset(x, square.top);
     }
     tabs.add(
       AreaTab(
@@ -307,6 +456,7 @@ List<AreaTab> areaTabs(
         at: at,
         turned: place.vertical,
         bottom: place.low && !place.vertical,
+        upward: place.low && place.vertical,
         width: width,
         height: height,
         pad: pad,
@@ -336,6 +486,15 @@ int areaTabAt(
   // (2026-12-09: a tap on a tab no longer falls to the square, R15).
   final slack = math.min(tabTouchSlack, g.cell / 2 - tabDepthOf(g) - 1);
   if (slack < 0) return -1;
+  // A tab standing on top of a bottom wall reaches nearer the middle
+  // (2026-12-16, F6): the middle of a square stays the square's.
+  final col = ((at.dx - g.margin) / g.cell).floor();
+  final row = ((at.dy - g.margin) / g.cell).floor();
+  final middle = g.rectOf(row, col).center;
+  if ((at.dx - middle.dx).abs() < g.cell * tabFreeMiddle &&
+      (at.dy - middle.dy).abs() < g.cell * tabFreeMiddle) {
+    return -1;
+  }
   for (final tab in areaTabs(c, g, face, pos: pos)) {
     final box = tab.box;
     if (!box.inflate(slack).contains(at)) continue;

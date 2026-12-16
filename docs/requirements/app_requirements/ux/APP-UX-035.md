@@ -8,7 +8,7 @@
 ## Requirement
 A fourth door on the main page, **last, under Christmas**, labelled "Book" with the line "Play a case from the printed books.", in the main page's own colours (the Detective look) with pictures from the existing art (a bookshelf and the three stories' first finds) until the owner's art exists. It lands with the last mode's door, without a pop of its own.
 
-Its page, "Cases from the books": "Type the 6-digit code printed under a case in the book.", and a box with the number pad, its grey example `482-913` (reserved, never a code).
+Its page, "Cases from the books": "Type the 6-digit code printed under a case in the book.", and a box with the number pad, its grey example `482-913` (reserved, never a code). The box shows the code as printed while it is typed: its hyphen comes with the fourth digit ("904-8"), and a code pasted with or without its hyphen shows "904-855" (owner, 2026-12-16, the player audit's F7: "Dash while typing"; until then the digits as typed; docs/features/BookCodes.md).
 
 - While fewer than 6 digits are in: nothing (matching a part of a code would list hidden cases).
 - At 6 digits that are a code: a card with the case's **empty map**, its title in the language in use and "Volume 1 · Detective · Case 48" (a tick once solved). A tap plays it.
@@ -27,11 +27,12 @@ Owner, 2026-12-08 night, the approved concept v4 (`output/concepts/book_codes/co
 - [x] The case in its own story, the doors' mode unchanged; only "Back" once solved, back to the box with the card ticked
 - [x] "Book code" in the menu; the question from an unsolved case with someone placed
 - [x] Every word in every language of the menu (ChatGPT's check: `output/translation/ai/book_codes_copy_chatgpt.md`)
+- [x] The hyphen shown while typing, deleting and pasting (2026-12-16; `test/screens/book_screen_test.dart`, `test/engine/book_code_test.dart`)
 - [ ] Seen on a phone
 - [ ] The owner's art for the door and the menu entry
 
 ## Implementation
-`lib/screens/book_screen.dart` (the page and `BookCaseCard`), `lib/services/book_cases.dart` (the lookup), the door in `lib/screens/home_screen.dart`, the entry and `leaveFirst` in `lib/screens/app_menu.dart`, `CaseScreen.book` in `lib/screens/case_screen.dart`, `askLeaveCase` in `lib/screens/ask_dialog.dart`, `Progress.bookSolved` and `Progress.bookRecent` in `lib/services/progress.dart`; the words `book*` and `caseLeaveAsk` of `Wording`.
+`lib/screens/book_screen.dart` (the page, `BookCaseCard` and the box's `BookCodeFormatter`, which applies `bookCodeAsTyped` of `lib/engine/book_code.dart`, 2026-12-16), `lib/services/book_cases.dart` (the lookup), the door in `lib/screens/home_screen.dart`, the entry and `leaveFirst` in `lib/screens/app_menu.dart`, `CaseScreen.book` in `lib/screens/case_screen.dart`, `askLeaveCase` in `lib/screens/ask_dialog.dart`, `Progress.bookSolved` and `Progress.bookRecent` in `lib/services/progress.dart`; the words `book*` and `caseLeaveAsk` of `Wording`.
 
 ## Related Tests
 `test/screens/book_screen_test.dart`; `test/services/book_cases_test.dart`; `test/screens/book_shots_test.dart` (pictures, with RUBY_SHOTS).

@@ -15,13 +15,17 @@ import 'case_picture_cache.dart';
 /// numbers round it, nobody placed, or, when [solved], everyone where the
 /// certified solution puts them (owner, 2026-12-12: "grids shown = a small
 /// board picture beside each case's name, as on the book page (solved ones
-/// solved)"; APP-UX-040). The Book page's cards (APP-UX-035) and the rows
-/// of a list with "Hide grids" off draw it. It takes no tap.
+/// solved)"; APP-UX-040), or, for a case left half done, the [board] kept
+/// for it: the pieces placed so far (owner, 2026-12-16, audit F2; before,
+/// the bare board). The Book page's cards (APP-UX-035), the Recent page
+/// (APP-UX-042) and the rows of a list with "Hide grids" off draw it. It
+/// takes no tap.
 class CasePicture extends StatefulWidget {
   const CasePicture({
     required this.text,
     required this.mode,
     this.solved = false,
+    this.board,
     this.heads = true,
     super.key,
   });
@@ -30,6 +34,10 @@ class CasePicture extends StatefulWidget {
   final String text;
   final Mode mode;
   final bool solved;
+
+  /// The board kept for the case left half done (`SavedBoards`, the
+  /// engine's `CaseSession.toSaved`), or null; not read when [solved].
+  final String? board;
 
   /// Heads or letters, as the menu says.
   final bool heads;
@@ -48,13 +56,22 @@ class CasePicture extends StatefulWidget {
   static CaseHeader headerOf(String text) =>
       _headers.putIfAbsent(text, () => readHeader(text));
 
-  /// A board of [c], solved when [solved].
-  static CaseSession sessionOf(CaseDef c, {required bool solved}) {
+  /// A board of [c] (whose text is [text]), solved when [solved], else as
+  /// [board] left it when it fits the case (`CaseSession.resume`), else
+  /// empty.
+  static CaseSession sessionOf(
+    CaseDef c, {
+    required bool solved,
+    String? board,
+    String? text,
+  }) {
     final session = CaseSession(c);
     if (solved) {
       for (final (person, cell) in c.solution!.indexed) {
         session.place(person, cell);
       }
+    } else if (board != null && text != null) {
+      session.resume(board, caseFingerprint(text));
     }
     return session;
   }
@@ -76,6 +93,7 @@ class CasePicture extends StatefulWidget {
     required Size size,
     required double dpr,
     required Color ink,
+    String? board,
   }) {
     final c = caseOf(text);
     final geometry = GridGeometry(c.grids[0], size, numbers: false);
@@ -87,7 +105,7 @@ class CasePicture extends StatefulWidget {
       ..translate(room.left, room.top);
     paintStillBoard(
       canvas,
-      sessionOf(c, solved: solved),
+      sessionOf(c, solved: solved, board: board, text: text),
       0,
       geometry,
       ink,
@@ -182,6 +200,7 @@ class _CasePictureState extends State<CasePicture> {
         solved: w.solved,
         heads: w.heads,
         size: size,
+        board: w.board,
         dpr: dpr,
         ink: ink,
       ),
@@ -211,6 +230,8 @@ class _CasePictureState extends State<CasePicture> {
           ),
           (
             w.solved,
+            // A move changes the picture of a case left half done.
+            w.solved ? null : w.board,
             w.heads,
             ink.toARGB32(),
             identityHashCode(words),
