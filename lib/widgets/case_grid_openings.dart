@@ -131,7 +131,11 @@ void paintOpenings(
 /// What stands on square [square], drawn again where a window shows it
 /// (owner, 2026-12-14, R26-1: "through which the real rendered pixels
 /// behind it show: floor texture, objects, critters"): the object it is
-/// part of, whole (the window clips it), and the critters on it.
+/// part of, whole (the window clips it), and the critters on it. The
+/// object as the board draws it (owner, 2026-12-16: "fix before bravo"):
+/// [ridden] says whether someone rides it (a seesaw tilts under its
+/// rider), [shift] how far it is moved (a train car's bob, a float's
+/// lift), so the pane never differs from the board by a pixel or a tilt.
 void paintOnSquare(
   Canvas canvas,
   int square,
@@ -139,11 +143,22 @@ void paintOnSquare(
   List<(int, CritterAt, ui.Image)> critters,
   double? t,
   Rect Function(int index) rectOf,
-  double cell,
-) {
+  double cell, {
+  bool Function(List<int> group)? ridden,
+  Offset Function(List<int> group)? shift,
+}) {
   final group = things.groups[square];
-  final layout = group == null ? null : things.layout(group, t: t);
-  if (layout != null) things.paintLayout(canvas, layout);
+  final layout = group == null
+      ? null
+      : things.layout(group, t: t, ridden: ridden?.call(group) ?? false);
+  if (layout != null) {
+    final by = shift?.call(group!) ?? Offset.zero;
+    canvas
+      ..save()
+      ..translate(by.dx, by.dy);
+    things.paintLayout(canvas, layout);
+    canvas.restore();
+  }
   for (final (_, k, image) in critters) {
     if (k.square == square) paintCritter(canvas, k, image, rectOf, cell);
   }
@@ -156,8 +171,19 @@ extension WindowView on CritterQueue {
     BoardObjects things,
     double? t,
     Rect Function(int index) rectOf,
-    double cell,
-  ) =>
-      (Canvas canvas, int square) =>
-          paintOnSquare(canvas, square, things, critters, t, rectOf, cell);
+    double cell, [
+    bool Function(List<int> group)? ridden,
+    Offset Function(List<int> group)? shift,
+  ]) =>
+      (Canvas canvas, int square) => paintOnSquare(
+        canvas,
+        square,
+        things,
+        critters,
+        t,
+        rectOf,
+        cell,
+        ridden: ridden,
+        shift: shift,
+      );
 }

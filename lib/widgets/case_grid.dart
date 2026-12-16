@@ -1261,14 +1261,19 @@ class _GridPainter extends CustomPainter {
         ),
       ),
     );
-    borders?.behind = critters.onSquare(_things, t, _rectAt, cell);
+    // The object behind a window as the loop below draws it: [rides], [at]
+    // (its car's bob, its float's lift; owner, 2026-12-16).
+    bool rides(List<int> group) => group.any(pos.contains);
+    Offset at(List<int> group) =>
+        (carBob[c.cells[group.first].area] ?? Offset.zero) -
+        Offset(0, _bob(group, t) * cell / gridArt);
+    borders?.behind = critters.onSquare(_things, t, _rectAt, cell, rides, at);
     void crittersAbove(int row) => critters.drawAbove(row, (r, k, image) {
       wallsAcross(r);
       paintCritter(canvas, k, image, _rectAt, cell);
     });
 
     for (final group in _things.order(gridIndex)) {
-      final first = c.cells[group.first];
       final bottom = group.map((int i) => c.cells[i].row).reduce(math.max);
       crittersAbove(bottom);
       // The walls across the board above this object's bottom row: behind
@@ -1284,11 +1289,7 @@ class _GridPainter extends CustomPainter {
       final moving = flight < 1;
       if (moving) flownTo(canvas, boxOfSquares(c, g, group), flight, board);
       try {
-        final layout = _things.layout(
-          group,
-          t: t,
-          ridden: group.any(pos.contains),
-        );
+        final layout = _things.layout(group, t: t, ridden: rides(group));
         if (layout == null) {
           for (final i in group) {
             _placeholder(canvas, c.cells[i], group, moving, names);
@@ -1297,12 +1298,11 @@ class _GridPainter extends CustomPainter {
         }
         // A float bobs (docs/ArtStyle.md 11); a train car's things bob
         // with it.
-        final lift = _bob(group, t) * cell / gridArt;
-        final by = carBob[first.area] ?? Offset.zero;
+        final by = at(group);
         void draw() {
           canvas
             ..save()
-            ..translate(by.dx, by.dy - lift);
+            ..translate(by.dx, by.dy);
           _things.paintLayout(canvas, layout);
           canvas.restore();
         }
@@ -1311,7 +1311,7 @@ class _GridPainter extends CustomPainter {
         if (!moving) {
           fronts.add((
             group.map((int i) => c.cells[i].row).reduce(math.max),
-            layout.box.shift(Offset(by.dx, by.dy - lift)),
+            layout.box.shift(by),
             group,
             draw,
           ));
