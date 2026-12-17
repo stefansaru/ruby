@@ -5770,3 +5770,25 @@ low in its square, that melted into the deck planks.
   lowest turn; the board draws every object that way (the wall stands in front).
 - Ten good candidates not used (golden, pale, dark tarred, white) are in
   `output/scratch/more106/to_sapphire/`; five (grey tangle, green, red, orange, thin grey) deleted.
+
+## 26. The stone floor's second style redrawn (2026-12-18; DRAFT)
+
+*Why:* the owner, 2026-12-18, on Platform 1 (`output/scratch/more108/q2_bottom_book-detective-07-61.png`):
+"the platform 1 terrain has z-racing-like effect, lighter yellow patches, the grid of tiles seems
+broken"; his choice: "Regenerate with PixelLab". Not z-fighting: the sandstone of `floors/stone_2`
+(section 22) had a few light-yellow bricks that repeated once per square in rows of bright patches,
+and its brick bond broke at every tile edge. (`floors/stone`, the plain asphalt of 2026-12-13, is the
+first style and stays.)
+
+- **How:** one `create_tiles_pro` sheet (16 candidates, 15 generations), square_topdown, top-down,
+  64, segmentation (no dark rim), an eight-colour warm sandstone palette. Kept: slot 1
+  (`sprites/pixellab/tiles/r12/stone_c1.png` and .md), slabs of 64 x 40 between courses of 32 x 22
+  in a running bond, mean brightness 176, no bright or dark stone; seamless (the wrapped step 0.1
+  across and 0.7 down against the tile's own 2.2), checked tiled 4 x 4 by eye. The old drawing is
+  `sprites/pixellab/replaced/floor_stone_2_2026-12-18.png`; `tool/pixellab/calm_floors.py` now
+  takes the new one.
+- **Seen:** `output/scratch/more109/` (`stone_2_old_vs_new_4x4.png`; before and after of
+  book-detective-07-61, easy-031, christmas-tutorial-125, cat-tutorial-058, cat-easy-129, the four
+  places where a stone area takes the second style). Three other good candidates (spotted slabs,
+  smaller bricks, pale cream) are in `output/scratch/more109/to_sapphire/`; twelve (broken seams,
+  dotted slabs, crazy paving, mottled) deleted.

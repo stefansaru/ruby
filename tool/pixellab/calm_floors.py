@@ -163,7 +163,10 @@ def plan():
         ('carpet_2', redraw('carpet_blue'), 'tiles/r11/carpet_blue.png'),
         ('carpet_3', redraw('carpet_sage'), 'tiles/r11/carpet_sage.png'),
         ('tile_2', redraw('tile_hex'), 'tiles/r11/tile_hex.png'),
-        ('stone_2', redraw('stone_sandstone'), 'tiles/r11/stone_sandstone.png'),
+        # stone_2 is since 2026-12-18 tiles/r12/stone_c1.png (the sandstone
+        # had bright patches and a broken bond; owner, Platform 1).
+        ('stone_2', Image.open(os.path.join(SPRITES, 'r12', 'stone_c1.png')).convert('RGB'),
+         'tiles/r12/stone_c1.png'),
         ('deck_2', redraw('deck_teak'), 'tiles/r11/deck_teak.png'),
         ('straw_2', calm(redraw('straw_hay'), 0.5),
          'tiles/r11/straw_hay.png, calmed (0.5)'),

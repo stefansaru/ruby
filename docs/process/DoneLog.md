@@ -4141,3 +4141,12 @@ The owner's answers to output/audit_2026-12-16/report.md (multiple choice). No p
   sheets in output/scratch/more107/audit_sheets/, before/after of easy-068 in more107/. Two
   questions for the owner (the see-through top wall over a chin; the bottom edge's opaque pane
   over a chin). No pack changes.
+
+## The stone floor's second style redrawn (2026-12-18, agent, more109)
+
+- The owner's "z-racing-like effect, lighter yellow patches" on Platform 1: the sandstone of
+  `floors/stone_2` had bright bricks repeating once per square and a bond broken at each tile
+  edge. Redrawn by PixelLab (one create_tiles_pro sheet, 15 generations): seamless warm
+  sandstone slabs in a running bond (docs/Art.md 26; sizes.json; the old one in
+  sprites/pixellab/replaced/). Before/after of five cases in output/scratch/more109/. No pack
+  changes.

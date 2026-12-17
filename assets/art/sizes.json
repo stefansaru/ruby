@@ -33637,14 +33637,14 @@
   },
   "floors/stone_2.png": {
    "how": "pixellab64",
-   "note": "calm floors and floor styles, tool/pixellab/calm_floors.py, 2026-12-14 (owner, findings 18 to 25): tiles/r11/stone_sandstone.png",
+   "note": "redrawn by PixelLab on 2026-12-18 (owner: the light-yellow patches and broken bond of Platform 1, Regenerate with PixelLab): tiles/r12/stone_c1.png, seamless sandstone slabs",
    "per_square": 64,
    "rise": 0,
    "size": [
     64,
     64
    ],
-   "source": "tiles/r11/stone_sandstone.png",
+   "source": "tiles/r12/stone_c1.png",
    "squares": [
     1,
     1
