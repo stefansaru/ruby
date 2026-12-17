@@ -1535,17 +1535,8 @@ class _GridPainter extends CustomPainter {
         square: square,
       );
       if (covers.isNotEmpty) {
-        canvas
-          ..save()
-          ..clipRect(band!)
-          ..saveLayer(band, Paint()..blendMode = BlendMode.dstOut);
-        for (final draw in covers) {
-          draw();
-        }
-        canvas
-          ..restore()
-          ..restore()
-          ..restore();
+        cutHead(canvas, band!, covers, borders);
+        canvas.restore();
       }
       if (underGlass) canvas.restore();
       if (!onPaper && misplaced[p] && !underGlass) {

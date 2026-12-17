@@ -868,7 +868,12 @@ head. *Why:* "more realistic", and a chin behind a counter reads as standing beh
 keeps every face whole enough to know. *How:* the head is drawn last as before, in a layer, and
 those walls and objects (not the object it is on, a bed two squares long) are drawn again inside
 its lowest quarter only, taking the head out where they are opaque (`headsInDepth`,
-`headCoverBand`, `lib/widgets/head_depth.dart`; the heads' visible boxes measured at load). Inside a
+`headCoverBand`, `cutHead`, `lib/widgets/head_depth.dart`; the heads' visible boxes measured at
+load). A window's pane is a hole there: drawn again, the walls lay nothing in it (no floor, no copy
+of the square behind, no glass; `BorderPainter.cutPanes`), so the head behind shows through, and
+the glass is then laid over what still shows of the head (12.4; owner, 2026-12-18, easy-068: "the
+window shows the floor, where it should show part of her chin and neck"; until then the pane's
+floor and copy took the head out like the wall, docs/History.md). Inside a
 train car a head stays over the car; under the glass, while it drops in and on paper it is whole.
 Looks (hats, glasses, scarves) are part of the head's layer and go with it. A critter never covers
 a head (it is drawn in item 10, and never comes to a square with a head, docs/features/BoardLife.md
@@ -893,7 +898,11 @@ rendered pixels behind it show"; and 2026-12-15, by pictures, output/scratch/mor
 - **a room's front wall** (a lip, the room behind it below) and **a wall down the board**: no
   copy; the hole shows what the board has already drawn under it (the room's floor, the objects
   and critters behind the wall);
-- the heads are not in the window: they are drawn after every wall, on top as everywhere;
+- the heads are not in the window: they are drawn after every wall, on top as everywhere; a head
+  behind the wall (in depth, 12.3) shows through the pane in its lowest quarter, under the glass,
+  the wall round the pane still covering it: every window of a top wall, a room's front wall and a
+  wall down the board, between rooms (owner, 2026-12-18, easy-068; `window_head_test`); a door, open
+  or closed, as before (open a gap, closed the door covering the chin);
 - **on the outline** a top window opens on the page's own colour (section 16), and a window in
   the bottom wall on the board's edge stays an opaque pane with a glint (section 13: the front
   wall whole).
@@ -923,7 +932,9 @@ again, unshifted. Pixel tests of the windows: `front_window_test` (a window in a
 sofa behind it, the whole wall hides it; a window in a wall down the board takes the colour of the
 floor behind it; 2026-12-16), `window_copy_test` (the copy behind a top wall's window is the board's
 own drawing, ridden and moved by its car's bob and its float's lift; owner, 2026-12-16: "fix before
-bravo"). Pixel tests: `border_paint_test` (floor under the shore, back wall under the
+bravo"), `window_head_test` (a head behind a top wall's window and a front wall's shows through
+the pane, tinted, the wall beside it still covering its chin; 2026-12-18). Pixel tests:
+`border_paint_test` (floor under the shore, back wall under the
 sofa, the sofa's foot behind the lip, inner and on the edge, wall under head), `wall_order_test`
 (the lines), `heads_depth_test`, `grid_light_test` (a lamp's light in its own area), `top_spots_test`
 (the tops), `board_order_test` (APP-UX-008: openings under the people, crosses after them, tabs).
@@ -941,6 +952,16 @@ cat-tutorial-003 "Playground", tutorial-007 "Platform 1", christmas-tutorial-010
 tabs over all since 2026-12-03; moved off the heads since, section 13); a counter's front over the
 chin of the head behind it (2026-12-12; the counters lose their standing places with the "beside
 counter" ruling).
+
+*The audit* of 2026-12-18 (owner: "Is there a way to audit analyze and fix z-ordering"; every
+pack case solved, each head sorted by the wall before it, place by place, two of each sort drawn:
+`test/explore/zorder_audit.dart`, `output/scratch/more107/audit_sheets/`): by construction no wall
+or object covers a head beyond its quarter and nothing behind a head is drawn over it (the heads
+come last; only the bands of 12.3 are taken out). Found and fixed: the pane of a window took the
+head out (a top wall's, with its floor and copy; a front wall's and a side wall's, a little, by
+their glass). Left for the owner: the see-through top wall takes the head out whole where it
+stands (the floor behind shows through the face where the chin should), and the bottom edge's
+window stays an opaque pane over a chin (section 13).
 
 ## 13. Round 7, the final walls round (owner, 2026-12-13, as built)
 

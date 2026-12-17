@@ -6,6 +6,7 @@ library;
 import 'dart:ui';
 
 import 'art.dart';
+import 'border_paint.dart';
 
 /// Whether the heads stand in depth order (owner, 2026-12-13, the mockups
 /// of output/scratch/more87, "capped"; docs/Borders.md 12): a head is
@@ -43,4 +44,35 @@ Rect headCoverOf(Art? art, Piece piece, Rect tile) {
           tile.top + share.bottom * tile.height,
         );
   return headCoverBand(figure);
+}
+
+/// Takes out of the head just drawn (in its own layer) what [covers] draw
+/// opaque inside its [band]. A window's pane is a hole in its wall: the
+/// head behind shows through it, under the glass ([BorderPainter.cutPanes];
+/// owner, 2026-12-18, easy-068: "the window shows the floor, where it should
+/// show part of her chin and neck"; docs/Borders.md 12.4).
+void cutHead(
+  Canvas canvas,
+  Rect band,
+  List<void Function()> covers,
+  BorderPainter? borders,
+) {
+  canvas
+    ..save()
+    ..clipRect(band)
+    ..saveLayer(band, Paint()..blendMode = BlendMode.dstOut);
+  final panes = <(Rect, bool)>[];
+  borders?.cutPanes = panes;
+  for (final draw in covers) {
+    draw();
+  }
+  borders?.cutPanes = null;
+  canvas.restore();
+  if (panes.isNotEmpty) {
+    // The glass over the head only, where it still shows.
+    canvas.saveLayer(band, Paint()..blendMode = BlendMode.srcATop);
+    borders!.glassOver(canvas, panes);
+    canvas.restore();
+  }
+  canvas.restore();
 }

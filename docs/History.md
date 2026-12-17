@@ -2493,6 +2493,16 @@ an area's name that hung over a head moved only to the area's bottom wall, else 
 (2104 of them over the solved packs); the corner bench showed its own `_nw1` and `_ne1`, mirrors of
 its downward drawings. docs/Borders.md 13.
 
+## A window's pane took the head behind it out (2026-12-14 to 2026-12-18)
+
+From the heads in depth (docs/Borders.md 12.3, 2026-12-14) the walls in front of a head were
+drawn again in its lowest quarter whole, their windows too: a top wall's pane with the floor of
+the square behind and its copy (12.4) took the head out like the wall, so the pane showed the
+floor where the chin and neck stood; a front wall's or a side wall's glass took a little of it.
+The owner, 2026-12-18, on easy-068 (the Deck's head over the Cabin's window): "the window shows
+the floor, where it should show part of her chin and neck". Since then the pane is a hole there,
+the head under the glass.
+
 ## The side walls under the objects, the critters over them, the window's floor (until 2026-12-15)
 
 The z-order of docs/Borders.md 12 as written on 2026-12-13, superseded on 2026-12-14 and
