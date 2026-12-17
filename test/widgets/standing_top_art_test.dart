@@ -19,26 +19,33 @@ import 'package:flutter_test/flutter_test.dart';
 /// Opaque enough to be seen, as footprint_art_test.
 const seen = 128;
 
-/// The two kinds of the fault of 2026-12-17: none of their standing drawings
-/// may ever be on [stillCut].
-const fixed = <String>['service_desk', 'toy_counter'];
+/// The kinds redrawn for this fault on 2026-12-17 (the service desk first,
+/// then the planter, seesaw, wagon and footbridge, and the toy counter, whole
+/// since 2026-12-12): none of their standing drawings may be on [stillCut].
+const fixed = <String>[
+  'service_desk',
+  'toy_counter',
+  'planter',
+  'seesaw',
+  'wagon',
+  'footbridge',
+];
 
-/// Standing drawings whose raw draft still runs off its canvas's top, found
-/// by this test on 2026-12-17 and left for the owner (TODO.md, "the other
-/// standing drawings cut at the top"). Some may be meant (a bamboo stand, a
-/// footbridge whose planks run on); each is judged by eye before a redraw.
+/// Standing drawings whose raw draft still starts on its canvas's first row,
+/// each judged by eye on 2026-12-17 (docs/Art.md 24; the planter, seesaw,
+/// wagon and footbridge v1, cut by fault, were redrawn whole that day).
 const stillCut = <String>{
+  // Not a fault (2026-12-17): leaf tips and grass blades touch the top; the
+  // drawing ends there, nothing is cut flat.
   'wide/bamboo_v1.png',
   'wide/bamboo_v2.png',
   'wide/beach_grass_v1.png',
   'wide/beach_grass_v2.png',
-  'wide/footbridge_v1.png',
-  'wide/planter_v1.png',
+  // Cut, but never shown (2026-12-17): both kinds are in acrossOnly
+  // (lib/data/settings.dart), so the game never stands them down a column.
   'wide/reception_desk_v1.png',
-  'wide/seesaw_v1.png',
   'wide/shop_counter_v1.png',
   'wide/shop_counter_v2.png',
-  'wide/wagon_v1.png',
 };
 
 /// The first row with a seen pixel, or null when none.

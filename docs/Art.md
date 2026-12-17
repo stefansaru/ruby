@@ -5710,7 +5710,7 @@ and corks drawn; one call at 64 (sixteen candidates), 10 generations. The R26-6 
 `sprites/pixellab/replaced/wine_rack_r26_2026-12-16.png`. Both fill about 95% of the square's
 width (the spec asks 80-90%).
 
-## 24. The service desk's standing blanks redrawn whole (2026-12-17; DRAFTS)
+## 24. The service desk's standing blanks and four other cut standing drawings redrawn whole (2026-12-17; DRAFTS)
 
 *Why:* found 2026-12-17 (output/scratch/more102/cut_tops_raw_vs_installed.png): PixelLab's
 drafts of the service desk standing bare (`raw/service_counter_standing_blank_v1`, `_v2`) ran
@@ -5731,8 +5731,23 @@ choice: "Redraw standing" (no pack change; the desk still stands down a column).
   the toy counter's standing drawings: whole since the audit of 2026-12-12.
 - **Guard:** `test/widgets/standing_top_art_test.dart`: no standing drawing of `wide/` whose
   sizes.json source is a raw draft may show a draft that starts on its canvas's first row; eleven
-  found that day stay listed for the owner (bamboo, beach grass, footbridge v1, planter v1,
-  reception desk v1, seesaw v1, shop counter, wagon v1; TODO).
+  more found that day, judged and redrawn the same evening (next point).
+- **The other eleven (owner, 2026-12-17: "Redraw the 11 cut ones"):** judged by eye
+  (`output/scratch/more105/work/raw_sheet.png`). *Cut by fault, redrawn whole:* `planter_v1`,
+  `seesaw_v1` (a log running off the top that read as a log; now a wooden plank seesaw with
+  handles and tyres, as the lying v1), `wagon_v1` and `footbridge_v1` (planks off both ends, no end
+  posts). Two `create_1_direction_object` calls at 128, each with two lying v1 drawings as style
+  images and two candidates per kind (20 generations); the footbridge drawn two squares long and
+  made three by repeating one span of its own; the seesaw padded to 128 x 140 and its eight tilt
+  frames made by script from the new picture (`output/scratch/more105/work/seesaw_frames.py`, the
+  lifts of `seesaw_ends.json`), since PixelLab's frames were of the old log. Laid by
+  `output/scratch/more105/work/install_cut.py`, then `fill_footprints.py --only` (planter,
+  footbridge stretched). Cut drafts and old frames in `sprites/pixellab/replaced/*_2026-12-17cut`.
+  *Not a fault, kept:* bamboo v1, v2 and beach grass v1, v2 (leaf tips and blades touch the top,
+  nothing is cut flat). *Cut but never shown, kept:* reception desk v1, shop counter v1, v2 (both
+  kinds in `acrossOnly`, so they never stand down a column; no generations spent). These seven stay
+  on the test's `stillCut` with their reasons. Pictures: `output/scratch/more105/`
+  (`old_vs_new_standing_cut.png`, `compare_*` of eight pack cases).
 - **Seen:** five cases before and after (Cats Tutorial 69, Christmas Tutorial 54, Easy 10, Normal
   14, Hard 126): `output/scratch/more104/` (`compare_*.png`,
   `old_vs_new_service_desk_standing_blanks.png`). The unused good candidate (a cream desk with

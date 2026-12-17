@@ -25655,7 +25655,7 @@
   },
   "wide/footbridge_v1.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "PixelLab (create_1_direction_object, 2026-12-17, output/scratch/more105), drawn two squares long and made three by repeating one span of its own, redrawn whole (the first draft ran off the top of its canvas); laid on the grid of 64 a square as install_art.py lays",
    "per_square": 64,
    "rise": 0,
    "size": [
@@ -27711,7 +27711,7 @@
   },
   "wide/planter_v1.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "PixelLab (create_1_direction_object, 2026-12-17, output/scratch/more105), redrawn whole (the first draft ran off the top of its canvas); laid on the grid of 64 a square as install_art.py lays",
    "per_square": 64,
    "rise": 0,
    "size": [
@@ -29864,12 +29864,12 @@
   },
   "wide/seesaw_v1.png": {
    "how": "pixellab64",
-   "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
+   "note": "PixelLab (create_1_direction_object, 2026-12-17, output/scratch/more105), its eight tilt frames made by script (seesaw_frames.py), redrawn whole (the first draft ran off the top of its canvas); laid on the grid of 64 a square as install_art.py lays",
    "per_square": 64,
-   "rise": 0,
+   "rise": 7,
    "size": [
     64,
-    128
+    135
    ],
    "source": "raw/seesaw_standing_v1.png",
    "squares": [
@@ -29880,12 +29880,12 @@
   },
   "wide/seesaw_v1_f1.png": {
    "how": "pixellab64",
-   "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
+   "note": "PixelLab (create_1_direction_object, 2026-12-17, output/scratch/more105), its eight tilt frames made by script (seesaw_frames.py), redrawn whole (the first draft ran off the top of its canvas); laid on the grid of 64 a square as install_art.py lays",
    "per_square": 64,
-   "rise": 0,
+   "rise": 7,
    "size": [
     64,
-    128
+    135
    ],
    "source": "anim/seesaw_standing_v1_f0.png",
    "squares": [
@@ -29896,12 +29896,12 @@
   },
   "wide/seesaw_v1_f2.png": {
    "how": "pixellab64",
-   "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
+   "note": "PixelLab (create_1_direction_object, 2026-12-17, output/scratch/more105), its eight tilt frames made by script (seesaw_frames.py), redrawn whole (the first draft ran off the top of its canvas); laid on the grid of 64 a square as install_art.py lays",
    "per_square": 64,
-   "rise": 0,
+   "rise": 7,
    "size": [
     64,
-    128
+    135
    ],
    "source": "anim/seesaw_standing_v1_f1.png",
    "squares": [
@@ -29912,12 +29912,12 @@
   },
   "wide/seesaw_v1_f3.png": {
    "how": "pixellab64",
-   "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
+   "note": "PixelLab (create_1_direction_object, 2026-12-17, output/scratch/more105), its eight tilt frames made by script (seesaw_frames.py), redrawn whole (the first draft ran off the top of its canvas); laid on the grid of 64 a square as install_art.py lays",
    "per_square": 64,
-   "rise": 0,
+   "rise": 7,
    "size": [
     64,
-    128
+    135
    ],
    "source": "anim/seesaw_standing_v1_f2.png",
    "squares": [
@@ -29928,12 +29928,12 @@
   },
   "wide/seesaw_v1_f4.png": {
    "how": "pixellab64",
-   "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
+   "note": "PixelLab (create_1_direction_object, 2026-12-17, output/scratch/more105), its eight tilt frames made by script (seesaw_frames.py), redrawn whole (the first draft ran off the top of its canvas); laid on the grid of 64 a square as install_art.py lays",
    "per_square": 64,
-   "rise": 0,
+   "rise": 7,
    "size": [
     64,
-    128
+    135
    ],
    "source": "anim/seesaw_standing_v1_f3.png",
    "squares": [
@@ -29944,12 +29944,12 @@
   },
   "wide/seesaw_v1_f5.png": {
    "how": "pixellab64",
-   "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
+   "note": "PixelLab (create_1_direction_object, 2026-12-17, output/scratch/more105), its eight tilt frames made by script (seesaw_frames.py), redrawn whole (the first draft ran off the top of its canvas); laid on the grid of 64 a square as install_art.py lays",
    "per_square": 64,
-   "rise": 0,
+   "rise": 7,
    "size": [
     64,
-    128
+    135
    ],
    "source": "anim/seesaw_standing_v1_f4.png",
    "squares": [
@@ -29960,12 +29960,12 @@
   },
   "wide/seesaw_v1_f6.png": {
    "how": "pixellab64",
-   "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
+   "note": "PixelLab (create_1_direction_object, 2026-12-17, output/scratch/more105), its eight tilt frames made by script (seesaw_frames.py), redrawn whole (the first draft ran off the top of its canvas); laid on the grid of 64 a square as install_art.py lays",
    "per_square": 64,
-   "rise": 0,
+   "rise": 7,
    "size": [
     64,
-    128
+    135
    ],
    "source": "anim/seesaw_standing_v1_f5.png",
    "squares": [
@@ -29976,12 +29976,12 @@
   },
   "wide/seesaw_v1_f7.png": {
    "how": "pixellab64",
-   "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
+   "note": "PixelLab (create_1_direction_object, 2026-12-17, output/scratch/more105), its eight tilt frames made by script (seesaw_frames.py), redrawn whole (the first draft ran off the top of its canvas); laid on the grid of 64 a square as install_art.py lays",
    "per_square": 64,
-   "rise": 0,
+   "rise": 7,
    "size": [
     64,
-    128
+    135
    ],
    "source": "anim/seesaw_standing_v1_f6.png",
    "squares": [
@@ -29992,12 +29992,12 @@
   },
   "wide/seesaw_v1_f8.png": {
    "how": "pixellab64",
-   "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
+   "note": "PixelLab (create_1_direction_object, 2026-12-17, output/scratch/more105), its eight tilt frames made by script (seesaw_frames.py), redrawn whole (the first draft ran off the top of its canvas); laid on the grid of 64 a square as install_art.py lays",
    "per_square": 64,
-   "rise": 0,
+   "rise": 7,
    "size": [
     64,
-    128
+    135
    ],
    "source": "anim/seesaw_standing_v1_f7.png",
    "squares": [
@@ -32084,7 +32084,7 @@
   },
   "wide/wagon_v1.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "PixelLab (create_1_direction_object, 2026-12-17, output/scratch/more105), redrawn whole (the first draft ran off the top of its canvas); laid on the grid of 64 a square as install_art.py lays",
    "per_square": 64,
    "rise": 0,
    "size": [

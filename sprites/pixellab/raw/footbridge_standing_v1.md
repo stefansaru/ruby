@@ -4,10 +4,10 @@ id: footbridge_standing
 variant: v1
 kind: footbridge
 group: object
-shows: "a narrow wooden plank footbridge with rails both sides, running the full height"
+shows: "a wooden plank footbridge with rails both sides and posts at both ends and between, whole"
 matches_name: yes
-canvas: 192x192
-object_box: 52x192
+canvas: 128x192
+object_box: 56x178
 squares: "3"
 orientation: standing
 front_on: yes
@@ -22,10 +22,11 @@ emits_light: no
 animated: no
 casts_shadow: no
 blank_top: no
-contains: ["cross planks", "wooden rails left and right"]
+contains: [cross planks, wooden side rails, posts at both ends, two posts between]
 contains_other_kinds: []
-issues: ["runs the full 192 height: cut at the top and bottom edges of the canvas"]
+issues: []
 status: draft
 review: ""
 ---
-A straight bridge of cross planks between two wooden side rails, seen from above, running from the top of the canvas to the bottom. Flat (no shadow). It touches both ends of the canvas.
+
+A straight bridge of cross planks between two wooden side rails, seen from above, with round-topped posts at both ends and at two points between; both ends show. Drawn two squares long and made three by repeating one span of its own (rows 55 to 106 once more, by script, output/scratch/more105). Redrawn whole on 2026-12-17 (create_1_direction_object at 128, 2026-12-17, with the lying v1 drawing as style image (output/scratch/more105)). The cut draft is replaced/footbridge_standing_v1_2026-12-17cut.png.

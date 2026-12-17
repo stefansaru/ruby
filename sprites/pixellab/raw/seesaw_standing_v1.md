@@ -4,10 +4,10 @@ id: seesaw_standing
 variant: v1
 kind: seesaw
 group: object
-shows: "a rough log seesaw wrapped in vines, with log-stump seats and handles, running up the picture"
+shows: "a wooden plank seesaw on a small pivot, a metal handle and a black tyre at each end, running up the picture, whole"
 matches_name: yes
-canvas: 128x128
-object_box: 51x121
+canvas: 128x140
+object_box: 32x123
 squares: "2"
 orientation: standing
 front_on: yes
@@ -22,10 +22,11 @@ emits_light: no
 animated: "yes: frames in anim/: seesaw_standing_v1_f0.png, seesaw_standing_v1_f1.png, seesaw_standing_v1_f2.png, seesaw_standing_v1_f3.png, seesaw_standing_v1_f4.png, seesaw_standing_v1_f5.png, seesaw_standing_v1_f6.png, seesaw_standing_v1_f7.png"
 casts_shadow: yes
 blank_top: no
-contains: ["long log plank", "log-stump pivot pieces either side", "vine wraps", "handle loop", "cut end at the bottom"]
+contains: [long wooden plank, pivot brackets, two metal handles, two black tyres]
 contains_other_kinds: []
-issues: ["reads as a fallen log or tree trunk more than a seesaw (log is a kind of its own)", "its top touches the top edge of the canvas", "not the coloured plastic style the owner asked for"]
+issues: []
 status: draft
-review: "owner 2026-12-12 (second review, on the earlier set): not OK: v2 (please make the seesaw in the same style as seesaw_lying v2, with colored plastic; should perhaps animate seesaws with a simple animation. persons standing on seesaws should bob up and down together with the seesaw. ask me clarifications)"
+review: ""
 ---
-A long bark-covered log running down the column with a round cut end at the bottom, vine wraps, a rope handle and two stump blocks on either side at the pivot. Without seats or a clear pivot it can be taken for a log. Anim frames of its rocking exist.
+
+One straight wooden plank runs up the picture on a small pivot at its middle, with a curved metal handle and a black tyre under each end, as the lying v1 seesaw; the whole seesaw shows, with empty canvas above and below (padded to 128 x 140 so its tilt frames stay on the canvas). Its eight tilt frames in anim/ were made by script from this picture (output/scratch/more105/work/seesaw_frames.py: the rows spread or close round the pivot by seesaw_ends.json). Redrawn whole on 2026-12-17 (create_1_direction_object at 128, 2026-12-17, with the lying v1 drawing as style image (output/scratch/more105)). The cut draft is replaced/seesaw_standing_v1_2026-12-17cut.png.

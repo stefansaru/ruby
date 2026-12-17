@@ -4,10 +4,10 @@ id: planter_standing
 variant: v1
 kind: planter
 group: object
-shows: "a long wooden planter seen from above full of herbs and orange flowers, cut at the top edge"
+shows: "a long wooden planter box with iron corner brackets, full of herbs, red berries and white flowers, whole"
 matches_name: yes
 canvas: 128x128
-object_box: 66x119
+object_box: 65x118
 squares: 2
 orientation: standing
 front_on: yes
@@ -22,11 +22,10 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: [wooden planter box, green herbs, orange marigolds, planked front end]
+contains: [wooden planter box, iron corner brackets, green herbs, red berries, white flowers]
 contains_other_kinds: []
-issues: 
-  - "cut at the top edge of the canvas"
+issues: []
 status: draft
 ---
 
-A long wooden planter running down the column, seen from above, filled with leafy green herbs and orange flowers, its planked short end at the bottom. The plants run into the top edge of the canvas and are cut there.
+A long brown plank planter with dark iron brackets at its corners runs up the picture, its short end facing the viewer at the bottom, full of leafy herbs with red berries and white flowers; the whole box shows, with empty canvas above. Redrawn whole on 2026-12-17 (create_1_direction_object at 128, 2026-12-17, with the lying v1 drawing as style image (output/scratch/more105)). The cut draft is replaced/planter_standing_v1_2026-12-17cut.png.

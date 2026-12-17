@@ -4094,3 +4094,26 @@ The owner's answers to output/audit_2026-12-16/report.md (multiple choice). No p
   potted plant, not used; one call of four at 128). Pictures: output/scratch/more104/
   (old_vs_new_service_desk_standing_blanks.png, compare_* of five Cats and Christmas cases). No
   pack changes.
+
+## The other standing drawings cut at the top, judged and redrawn (2026-12-17, agent, more105)
+
+- Owner 2026-12-17: "Redraw the 11 cut ones" (where not cut on purpose). Each of the eleven of
+  `standing_top_art_test` judged by eye (output/scratch/more105/work/raw_sheet.png): cut by fault
+  and shown in the game: `planter_v1` (the box and plants cut flat), `seesaw_v1` (a log running
+  off the top; it also read as a log, not a seesaw), `wagon_v1` (the bed cut), `footbridge_v1`
+  (planks off both ends, no end posts). Not a fault: bamboo v1 and v2, beach grass v1 and v2 (leaf
+  tips and blades touch the top; nothing cut flat). Cut but never shown: reception desk v1, shop
+  counter v1 and v2 (`acrossOnly`): not redrawn.
+- The four redrawn whole by PixelLab (create_1_direction_object at 128, the lying v1 drawing as
+  style image, two calls of four candidates, 20 generations): a planter with iron brackets, herbs,
+  red berries and white flowers; a farm wagon with hay, its pole down; a wooden plank seesaw with
+  handles and tyres (as the lying v1); a plank footbridge with posts at both ends, drawn two
+  squares long and made three by repeating one span of its own. The seesaw's eight tilt frames made
+  by script (output/scratch/more105/work/seesaw_frames.py, seesaw_ends.json's lifts). Laid by
+  output/scratch/more105/work/install_cut.py (install_art.lay), stretched by fill_footprints.py
+  (planter, footbridge). Cut drafts and the old seesaw frames in
+  `sprites/pixellab/replaced/*_2026-12-17cut`.
+- `standing_top_art_test`: the four kinds join `fixed`; `stillCut` keeps the seven others, each
+  with its reason. Pictures: output/scratch/more105/ (old_vs_new_standing_cut.png, compare_* of
+  eight pack cases). Eight good candidates (chosen and not) in output/scratch/more105/to_sapphire/;
+  one (a footbridge with gaps between its planks, read as a ladder) deleted. No pack changes.
