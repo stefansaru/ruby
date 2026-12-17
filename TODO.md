@@ -2997,3 +2997,6 @@ in docs/History.md). Every item named here says what is left.
 
 - [x] **Owner 2026-12-17 (phone, the Ship's Deck): "The rope coil looks like shit. Would you please regenerate it?"**
   Done 2026-12-17: redrawn by PixelLab (10 generations), a flat golden hemp coil whole in its square (`objects/rope_coil.png`; docs/Art.md 25). Pictures output/scratch/more106/; good candidates in its to_sapphire/. No pack changes.
+  - The analysis: output/analysis_3d_diorama_2026-12-18.md (recommendation: stay 2D and fix; a 2-day 2.5D depth-buffer spike after bravo; no Godot). Owner 2026-12-18: asked what "3-5 weeks if adopted" and "5-7 months" mean (answered: developer working time for the whole switch; shorter elapsed with agents, the review and risk the same); if 3D ever comes, the camera turns freely ("Free rotation"). The depth buffer and 3D questions asked again after the explanation.
+  - Owner 2026-12-18 after the explanation: the 2.5D depth buffer "Not now"; 3D "No 3D for now".
+
