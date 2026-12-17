@@ -5709,3 +5709,31 @@ The wine rack redrawn (2026-12-16, more100). The owner, on more99/compare_wardro
 and corks drawn; one call at 64 (sixteen candidates), 10 generations. The R26-6 draft is in
 `sprites/pixellab/replaced/wine_rack_r26_2026-12-16.png`. Both fill about 95% of the square's
 width (the spec asks 80-90%).
+
+## 24. The service desk's standing blanks redrawn whole (2026-12-17; DRAFTS)
+
+*Why:* found 2026-12-17 (output/scratch/more102/cut_tops_raw_vs_installed.png): PixelLab's
+drafts of the service desk standing bare (`raw/service_counter_standing_blank_v1`, `_v2`) ran
+off the top of their canvas, so `wide/service_desk_v1_blank` and `_v2_blank` (the blank the
+board lays tops on) showed a counter cut flat at its far end. The owner's choice by multiple
+choice: "Redraw standing" (no pack change; the desk still stands down a column).
+
+- **How:** two `create_object_pro_flash` tries at 64 x 144 with a crop of each lying blank as
+  style image drew a person behind a desk and a potted plant (not used, 12 generations); then one
+  `create_1_direction_object` call at 128 (10 generations, four candidates: two per look) with
+  the two lying blanks as style images. Kept: the honey-wood desk with iron corner brackets and a
+  studded end panel (v1) and the pale cream top over dark red-brown slats between corner posts
+  (v2), each the lying blank's own look, front-on along the column with empty canvas above. Laid
+  by `output/scratch/more104/install_desks.py` (install_art.lay), then
+  `tool/pixellab/fill_footprints.py --only` (1.16x down the column). The cut drafts are in
+  `sprites/pixellab/replaced/*_2026-12-17cut` with their .md.
+- **Not touched:** the desk's standing drawings with things on them (`_v1`, `_v2`, whole), and
+  the toy counter's standing drawings: whole since the audit of 2026-12-12.
+- **Guard:** `test/widgets/standing_top_art_test.dart`: no standing drawing of `wide/` whose
+  sizes.json source is a raw draft may show a draft that starts on its canvas's first row; eleven
+  found that day stay listed for the owner (bamboo, beach grass, footbridge v1, planter v1,
+  reception desk v1, seesaw v1, shop counter, wagon v1; TODO).
+- **Seen:** five cases before and after (Cats Tutorial 69, Christmas Tutorial 54, Easy 10, Normal
+  14, Hard 126): `output/scratch/more104/` (`compare_*.png`,
+  `old_vs_new_service_desk_standing_blanks.png`). The unused good candidate (a cream desk with
+  bracketed corners) is in `output/scratch/more104/to_sapphire/`.
