@@ -21,7 +21,6 @@ import 'package:ruby/services/progress.dart';
 import 'package:ruby/services/store.dart';
 import 'package:ruby/widgets/art.dart';
 import 'package:ruby/widgets/board_life.dart';
-import 'package:ruby/widgets/border_paint.dart';
 import 'package:ruby/widgets/case_grid.dart';
 import 'package:ruby/widgets/grid_headroom.dart';
 
@@ -37,8 +36,6 @@ void main() {
         (Platform.environment['RUBY_CASES'] ??
                 'easy:26,easy:70,easy:108,easy:98,easy:94,normal:138,normal:143')
             .split(',');
-    mockChinThroughFace = Platform.environment['RUBY_MOCK_CHIN'] == '1';
-    mockNoBottomWall = Platform.environment['RUBY_MOCK_NOBOTTOM'] == '1';
     await tester.runAsync(Art.load);
     await loadGameFonts(tester);
     tester.view.physicalSize = const Size(2160, 2160);

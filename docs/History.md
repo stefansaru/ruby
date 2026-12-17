@@ -2503,6 +2503,16 @@ The owner, 2026-12-18, on easy-068 (the Deck's head over the Cabin's window): "t
 the floor, where it should show part of her chin and neck". Since then the pane is a hole there,
 the head under the glass.
 
+## The bottom edge's wall and the chin under a see-through wall (until 2026-12-18)
+
+From 2026-12-13 (round 5) a room on the board's bottom row had its bottom wall on the edge,
+drawn in front of the row's objects; from round 7 its window was an opaque pane with a glint
+(`edgePane`: "the wall simply covers the objects' lowest strip", the car's wheels having shown
+through the hole). It covered the lowest quarter of the heads there. And a top wall against the
+outdoors, drawn again to cut a head standing above it, laid the opaque floor of the area behind
+under its face, so the chin went whole. The owner, 2026-12-18, on the mockups of
+output/scratch/more108/: "B, no bottom wall" and "B, faint chin" (docs/Borders.md 12.4, 13).
+
 ## The side walls under the objects, the critters over them, the window's floor (until 2026-12-15)
 
 The z-order of docs/Borders.md 12 as written on 2026-12-13, superseded on 2026-12-14 and

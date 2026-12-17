@@ -82,7 +82,12 @@ Map<int, int> _footings(CaseDef c, int gridIndex) {
     final int art;
     switch (e.kind) {
       case BorderKind.wall when e.part == WallPart.lip && e.owner == above:
-        art = e.onOutline || car(e.giver) ? lipArt : lipAboveArt;
+        // None on the board's bottom edge (owner, 2026-12-18).
+        art = e.onOutline
+            ? 0
+            : car(e.giver)
+            ? lipArt
+            : lipAboveArt;
       case BorderKind.wall when e.part == WallPart.face && e.owner != above:
         // A wall against a train car stands wholly in its room.
         art = car(above)

@@ -246,7 +246,6 @@ void main() {
       ('grid lines', gridLines),
       ('faces', faces),
       ('caps', caps),
-      ('lips', lips),
       ('objects', objects),
       ('heads', heads),
       ('highlights', highlights),
@@ -276,8 +275,9 @@ void main() {
 
     // By row: the car stands on the bottom row (row 4). The walls down the
     // board on its row and the top faces of the rows above are drawn
-    // before it; the bottom wall on the board's edge, in front of it, after
-    // it (input/zorder_bottom.png). The walls' own rectangles are the
+    // before it; no wall on the board's bottom edge in front of it (owner,
+    // 2026-12-18, "B, no bottom wall"; from 2026-12-13 until then drawn
+    // after it, input/zorder_bottom.png). The walls' own rectangles are the
     // board's (an object's drawing is laid in a frame of its own).
     String? key(int call) => art.keyOf(calls[call].$2.first as Object);
     final car = objects.singleWhere((int o) => key(o)!.contains('car'));
@@ -299,10 +299,7 @@ void main() {
       (int w) =>
           ((calls[w].$2[2] as Rect).bottom - bottomEdge).abs() < g.cell / 4,
     );
-    expect(edgeLips, isNotEmpty);
-    for (final w in edgeLips) {
-      expect(w, greaterThan(car), reason: "the board's bottom wall over it");
-    }
+    expect(edgeLips, isEmpty, reason: "no wall on the board's bottom edge");
     // The sofa on rows 1 and 2: the top faces of row 1 under it; the walls
     // down row 1 under it, those down its bottom row 2 over it (side walls
     // B since 2026-12-15: a wall beside an object stands in front of it).
@@ -407,7 +404,9 @@ void main() {
     expect(found, isTrue, reason: 'a critter came in ten minutes');
     expect(above, greaterThan(0), reason: 'an object of its row or above');
     expect(below, greaterThan(0), reason: 'an object of a lower row');
-    expect(fronts, greaterThan(0), reason: 'a front wall in front of it');
+    // Its front walls were the board's bottom edge's, none since 2026-12-18
+    // (owner, "B, no bottom wall"): a lip of a lower row, if any, after it.
+    expect(fronts, 0, reason: "no wall on the board's bottom edge");
   });
 
   testWidgets('APP-UX-043 the rain over the objects and the heads, under the '

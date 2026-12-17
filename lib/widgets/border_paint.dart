@@ -98,17 +98,6 @@ const Color roomWallLight = Color(0xFFF6E7C6);
 const double faceAlpha = 0.62;
 const double innerFaceAlpha = 0.5;
 
-/// MOCKUP switches (2026-12-18, output/scratch/more108), not for main.
-bool mockChinThroughFace = false;
-bool mockNoBottomWall = false;
-
-/// What a window in the wall on the board's bottom edge shows: a pane of
-/// glass, opaque, so that the wall in front stays whole (owner, 2026-12-13,
-/// on output/scratch/more80/side_walls.png: the car's wheels showed through
-/// holes in the bottom wall; "the wall simply covers the objects' lowest
-/// strip").
-const Color edgePane = Color(0xFFBCD2DA);
-
 /// A door's opening across a square, in art pixels from its left (or top):
 /// as wide as the opening (owner, 2026-12-13, "doors as wide as their
 /// openings", mockup doors B: an open door a plain gap, a closed door a
@@ -1016,7 +1005,12 @@ class BorderPainter {
             case WallPart.face:
               add(faces, line, (Canvas canvas) => _face(canvas, e));
             case WallPart.lip:
-              add(fronts, line, (Canvas canvas) => _lip(canvas, e));
+              // No wall along the board's bottom edge (owner, 2026-12-18,
+              // output/scratch/more108, "B, no bottom wall"): the floors
+              // run to the edge, the bottom row's objects and heads whole.
+              if (!e.onOutline) {
+                add(fronts, line, (Canvas canvas) => _lip(canvas, e));
+              }
             case WallPart.side:
               add(
                 sideWallsInFront ? fronts : sides,
@@ -1142,20 +1136,18 @@ class BorderPainter {
     }
     // Cutting a head ([cutPanes]): the window a hole, nothing in it.
     final hole = window && cutPanes != null;
-    if (!inner && !e.onOutline && !(mockChinThroughFace && cutPanes != null)) {
+    // Cutting a head, the floor behind is left out: only the see-through
+    // face covers the chin, which shows faintly through it as under a wall
+    // between two rooms (owner, 2026-12-18, output/scratch/more108, "B,
+    // faint chin"; until then the floor took the chin out whole).
+    if (!inner && !e.onOutline && cutPanes == null) {
       // R4: the floor of the area behind under the wall (seen whole through
       // a window's opening). On the outline there is none: the room's own
       // floor shows.
       canvas
         ..save()
-        ..clipRect(Rect.fromLTRB(room.left, capTop, room.right, bottom));
-      if (hole) {
-        canvas.clipRect(
-          Rect.fromLTRB(wa, capTop, wb, sillTop),
-          clipOp: ui.ClipOp.difference,
-        );
-      }
-      canvas.translate(0, bottom - room.top);
+        ..clipRect(Rect.fromLTRB(room.left, capTop, room.right, bottom))
+        ..translate(0, bottom - room.top);
       ground.floorOfSquare(canvas, e.giver);
       canvas.restore();
     }
@@ -1312,7 +1304,6 @@ class BorderPainter {
   /// window cut down to its sill with the ground beyond seen through it.
   void _lip(Canvas canvas, EdgeBorder e) {
     final room = _rect(e.owner);
-    if (mockNoBottomWall && e.onOutline) return;
     final top = _standsInside(e)
         ? room.bottom - lipArt * p
         : room.bottom - lipAboveArt * p;
@@ -1352,20 +1343,11 @@ class BorderPainter {
     }
     if (window) {
       // Through the window, the ground beyond (below the line); on the
-      // board's edge, the daylight over a top wall, and in a bottom wall a
-      // pane of glass ([edgePane]): the wall in front is whole, never cut
-      // round what stands against it (owner, 2026-12-13: the car's wheels
-      // showed through it; from that morning the opening was left empty).
+      // board's edge, the daylight over a top wall (the board's bottom edge
+      // has no wall since 2026-12-18).
       final opening = Rect.fromLTRB(wa, into.top, wb, sillTop);
       if (e.onOutline) {
-        canvas.drawRect(opening, Paint()..color = giverBelow ? edgePane : page);
-        if (giverBelow) {
-          // A glint across the glass, from its top left.
-          canvas.drawRect(
-            Rect.fromLTWH(wa + 3 * p, into.top + 2 * p, 2 * p, p),
-            Paint()..color = const Color(0x99FFFFFF),
-          );
-        }
+        canvas.drawRect(opening, Paint()..color = page);
       } else if (giverBelow) {
         // A room's front wall: through its window the room behind it, its
         // own floor (owner, 2026-12-14, input/18.jpeg: the window between
@@ -1468,6 +1450,7 @@ class BorderPainter {
             : room.top - outerAboveArt * p;
         return (capTop, capTop + (inner ? innerWallArt : outerWallArt) * p);
       case WallPart.lip:
+        if (e.onOutline) return null;
         final top = _standsInside(e)
             ? room.bottom - lipArt * p
             : room.bottom - lipAboveArt * p;

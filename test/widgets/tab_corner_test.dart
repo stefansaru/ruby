@@ -213,9 +213,8 @@ void main() {
 
   testWidgets("APP-UX-008 the audit's case, Detective Very easy 3 solved: "
       "the Cave's name, off the heads at its top, stands at its bottom left "
-      "on top of the board's bottom wall (owner, 2026-12-16, F6)", (
-    tester,
-  ) async {
+      "on the board's bottom edge, no wall there since 2026-12-18 (owner, "
+      '2026-12-16, F6; 2026-12-18, "B, no bottom wall")', (tester) async {
     await loadGameFonts(tester);
     setLanguage(Language.enGb);
     final c = parseCase(packsFor(Mode.detective)['tutorial']![2]);
@@ -229,7 +228,7 @@ void main() {
     expect(cave.bottom, isTrue);
     final last = c.grids[0].rows - 1;
     final foot = footAt(c, g, last, 0);
-    expect(foot, greaterThan(0), reason: 'the outer wall at the bottom');
+    expect(foot, 0, reason: "no wall on the board's bottom edge");
     expect(cave.at, standingAt(c, g, cave, last, 0));
     expect(cave.box.bottom, lessThanOrEqualTo(g.rectOf(last, 0).bottom - foot));
     // A tap on the tab's name finds it; the middle of its square stays
