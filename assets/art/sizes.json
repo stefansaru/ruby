@@ -33887,7 +33887,7 @@
   },
   "objects/rope_coil.png": {
    "how": "pixellab64",
-   "note": "PixelLab (owner, 2026-12-15: the Ship's Deck), sprites/pixellab/raw_r26",
+   "note": "PixelLab (owner, 2026-12-15: the Ship's Deck; redrawn 2026-12-17), sprites/pixellab/raw_r27/rope_coil_v14",
    "per_square": 64,
    "rise": 0,
    "size": [
