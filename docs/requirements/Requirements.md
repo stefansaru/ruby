@@ -163,6 +163,39 @@ Criteria* (checkboxes), *Implementation*, *Related Tests*, *Related Requirements
 | [APP-UX-041](app_requirements/ux/APP-UX-041.md) | A Filter on the Book Page: Book, Edition, Difficulty, Location | UX, Books, Lists, Persistence, Copy | 🟡 Built, not judged on a phone |
 | [APP-UX-042](app_requirements/ux/APP-UX-042.md) | A "Recent" Door First on the Main Page: the Last 200 Cases Played in Any Mode | UX, Main page, Navigation, Progression, Persistence, Copy | 🟡 Built, not judged on a phone |
 | [APP-UX-043](app_requirements/ux/APP-UX-043.md) | Borders Without Black Lines: Walls, Low Edges and Soft Blends by the Two Areas' Kinds | UX, Board, Art, Readability | 🟡 Built, not judged on a phone |
+| [APP-UX-044](app_requirements/ux/APP-UX-044.md) | Z-order 1: The Floors and Their Ground Under the Grid Lines | UX, Board, Art, Z-order | 🟡 Built, not judged on a phone |
+| [APP-UX-045](app_requirements/ux/APP-UX-045.md) | Z-order 2: The Grid Lines Under Everything That Stands | UX, Board, Art, Z-order | 🟡 Built, not judged on a phone |
+| [APP-UX-046](app_requirements/ux/APP-UX-046.md) | Z-order 3: A Train Car's Shell Under the Objects and the Heads Inside It | UX, Board, Art, Z-order | 🟡 Built, not judged on a phone |
+| [APP-UX-047](app_requirements/ux/APP-UX-047.md) | Z-order 4: The Shadows in One Layer, Under Every Object | UX, Board, Art, Z-order | 🟡 Built, not judged on a phone |
+| [APP-UX-048](app_requirements/ux/APP-UX-048.md) | Z-order 5: The Objects Row by Row, a Lower One Over a Higher One | UX, Board, Art, Z-order | 🟡 Built, not judged on a phone |
+| [APP-UX-049](app_requirements/ux/APP-UX-049.md) | Z-order 6: A Back Wall Under Every Object and Critter of Its Row | UX, Board, Art, Z-order | 🟡 Built, not judged on a phone |
+| [APP-UX-050](app_requirements/ux/APP-UX-050.md) | Z-order 7: A Front Wall Over Every Object and Critter of Its Row, Under Those of the Next | UX, Board, Art, Z-order | 🟡 Built, not judged on a phone |
+| [APP-UX-051](app_requirements/ux/APP-UX-051.md) | Z-order 8: A Wall Down the Board Over the Objects and Critters of Its Row, Under Those Below | UX, Board, Art, Z-order | 🟡 Built, not judged on a phone |
+| [APP-UX-052](app_requirements/ux/APP-UX-052.md) | Z-order 9: One Line's Walls in One Order | UX, Board, Art, Z-order | 🟡 Built, not judged on a phone |
+| [APP-UX-053](app_requirements/ux/APP-UX-053.md) | Z-order 10: A Critter in Depth Order, Under Every Head | UX, Board, Art, Z-order | 🟡 Built, not judged on a phone |
+| [APP-UX-054](app_requirements/ux/APP-UX-054.md) | Z-order 11: A Table's Tops Drawn With It, Not Cut by a Wall at Its Top | UX, Board, Art, Z-order | 🟡 Built, not judged on a phone |
+| [APP-UX-055](app_requirements/ux/APP-UX-055.md) | Z-order 12: Smoke Right After Its Object | UX, Board, Art, Z-order | 🟡 Built, not judged on a phone |
+| [APP-UX-056](app_requirements/ux/APP-UX-056.md) | Z-order 13: No Wall on the Board's Bottom Edge | UX, Board, Art, Z-order | 🟡 Built, not judged on a phone |
+| [APP-UX-057](app_requirements/ux/APP-UX-057.md) | Z-order 14: The Ski Lift's Cables Over Every Object, Under Every Head | UX, Board, Art, Z-order | 🟡 Built, not judged on a phone |
+| [APP-UX-058](app_requirements/ux/APP-UX-058.md) | Z-order 15: The Shade and the Lamps' Light Over the Room, Under the Heads | UX, Board, Art, Z-order | 🟡 Built, not judged on a phone |
+| [APP-UX-059](app_requirements/ux/APP-UX-059.md) | Z-order 16: A Hint's Lights and a Door Scene's Tinted Lines Over the Objects, Under the People | UX, Board, Art, Z-order | 🟡 Built, not judged on a phone |
+| [APP-UX-060](app_requirements/ux/APP-UX-060.md) | Z-order 17: The Openings the Borders Do Not Draw, Before Every Head | UX, Board, Art, Z-order | 🟡 Built, not judged on a phone |
+| [APP-UX-061](app_requirements/ux/APP-UX-061.md) | Z-order 18: A Head Over Everything Behind It | UX, Board, Art, Z-order | 🟡 Built, not judged on a phone |
+| [APP-UX-062](app_requirements/ux/APP-UX-062.md) | Z-order 19: An Object in Front of a Head Is Drawn Whole Over It | UX, Board, Art, Z-order | 🟡 Built, not judged on a phone |
+| [APP-UX-063](app_requirements/ux/APP-UX-063.md) | Z-order 20: A Wall in Front of a Head Covers at Most Its Lowest Quarter | UX, Board, Art, Z-order | 🟡 Built, not judged on a phone |
+| [APP-UX-064](app_requirements/ux/APP-UX-064.md) | Z-order 21: A Window Shows What Stands Behind It, Heads Included, Under Its Tint | UX, Board, Art, Z-order | 🟡 Built, not judged on a phone |
+| [APP-UX-065](app_requirements/ux/APP-UX-065.md) | Z-order 22: The Copy Behind a Window Is the Board's Own Drawing | UX, Board, Art, Z-order | 🟡 Built, not judged on a phone |
+| [APP-UX-066](app_requirements/ux/APP-UX-066.md) | Z-order 23: A Top Wall's See-through Face Shows the Chin Faintly | UX, Board, Art, Z-order | 🟡 Built, not judged on a phone |
+| [APP-UX-067](app_requirements/ux/APP-UX-067.md) | Z-order 24: Where a Head Is Whole Over Everything | UX, Board, Art, Z-order | 🟡 Built, not judged on a phone |
+| [APP-UX-068](app_requirements/ux/APP-UX-068.md) | Z-order 25: A Swimmer's Ripples Under Its Head, a Placement's Dust Over Its Foot | UX, Board, Art, Z-order | 🟡 Built, not judged on a phone |
+| [APP-UX-069](app_requirements/ux/APP-UX-069.md) | Z-order 26: The Weather Over the Objects and the Heads, Under the Crosses | UX, Board, Art, Z-order | 🟡 Built, not judged on a phone |
+| [APP-UX-070](app_requirements/ux/APP-UX-070.md) | Z-order 27: The Crosses Over the Heads, the Objects and the Walls | UX, Board, Art, Z-order | 🟡 Built, not judged on a phone |
+| [APP-UX-071](app_requirements/ux/APP-UX-071.md) | Z-order 28: A Hint's Marks, the Glass and the Celebration Over the Pieces | UX, Board, Art, Z-order | 🟡 Built, not judged on a phone |
+| [APP-UX-072](app_requirements/ux/APP-UX-072.md) | Z-order 29: The Tabs of the Area Names Over All the Board | UX, Board, Art, Z-order | 🟡 Built, not judged on a phone |
+| [APP-UX-073](app_requirements/ux/APP-UX-073.md) | Z-order 30: The Red X of a Wrong Piece Last | UX, Board, Art, Z-order | 🟡 Built, not judged on a phone |
+| [APP-UX-074](app_requirements/ux/APP-UX-074.md) | Z-order 31: While the Board Is Drawn, and Objects in Flight | UX, Board, Art, Z-order | 🟡 Built, not judged on a phone |
+| [APP-UX-075](app_requirements/ux/APP-UX-075.md) | Z-order 32: Things That Move Carry What They Hold | UX, Board, Art, Z-order | 🟡 Built, not judged on a phone |
+| [APP-UX-076](app_requirements/ux/APP-UX-076.md) | Z-order 33: The Door Scenes and the Book Pictures Keep the Same Order | UX, Board, Art, Z-order | 🟡 Built, not judged on a phone |
 
 ### App — Purchase
 

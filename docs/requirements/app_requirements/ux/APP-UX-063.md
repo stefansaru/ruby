@@ -1,0 +1,23 @@
+# APP-UX-063 — Z-order 20: A Wall in Front of a Head Covers at Most Its Lowest Quarter
+
+**Tags:** UX, Board, Art, Z-order
+**Status:** 🟡 Built, not judged on a phone (written 2026-12-18, the z-order requirements)
+**Checked by tests:** no
+**NORM Sources:** (derived; no normative register exists yet)
+
+## Requirement
+The walls in front of a head (of the two lines below its row's top: its room's lip, a low edge there, the top wall of the room below, the walls down the board of its own row and the next) cover the head only inside its lowest quarter (of its drawing's visible box); above that the head is whole over them. A window's pane in such a wall is a hole (APP-UX-064).
+
+## Why
+Owner, 2026-12-13 night, on the mockups of output/scratch/more87/: "capped" ("more realistic", a chin behind a counter reads as standing behind it; every face whole enough to know). For walls this stays until the owner rules (question of 2026-12-18, output/scratch/more110/).
+
+## Acceptance Criteria
+- [x] `test/widgets/heads_depth_test.dart`: "APP-UX-061 APP-UX-063 a head behind a front wall" and "APP-UX-063 the band a head may lose".
+- [ ] Judged on a phone
+
+## Implementation
+`headsInDepth`, `headCoverBand`, `cutHead` in `lib/widgets/head_depth.dart`.
+
+## Related Requirements
+- [APP-UX-008](APP-UX-008.md) — the order of the board
+- [APP-UX-043](APP-UX-043.md) — the walls; the whole order: docs/Borders.md 12
