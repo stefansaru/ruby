@@ -125,7 +125,7 @@ Future<(int, int, int)> _count(WidgetTester tester, String text) async {
 void main() {
   tearDown(() => headsInDepth = true);
 
-  testWidgets("APP-UX-043 a head above a room's see-through top wall shows "
+  testWidgets("APP-UX-066 APP-UX-043 a head above a room's see-through top wall shows "
       'its chin faintly through the face', (tester) async {
     await tester.runAsync(Art.load);
     addTearDown(() => Art.loaded.value = null);
@@ -136,14 +136,17 @@ void main() {
     expect(faint, greaterThan(gone));
   });
 
-  testWidgets("APP-UX-043 no wall along the board's bottom edge: a head on "
+  testWidgets("APP-UX-056 APP-UX-043 no wall along the board's bottom edge: a head on "
       'the bottom row is whole', (tester) async {
     await tester.runAsync(Art.load);
     addTearDown(() => Art.loaded.value = null);
     final (whole, faint, gone) = await _count(tester, ship(bottom: true));
     expect(whole, greaterThan(100));
-    // A few pixels of the outline differ by the layer's blending (one
-    // column, 2026-12-18); the bottom wall took the whole strip until then.
-    expect(faint + gone, lessThan(whole ~/ 50));
+    // Nothing in front of her: only her drawn edge differs, by a pixel's
+    // column (six pixels on 2026-12-18), for it is grown by a dilate filter
+    // (`_edge`, piece.dart) that works in the layer she is drawn in when a
+    // wall of her line exists at all (the Cabin's outer walls). The bottom
+    // wall took the whole strip until then.
+    expect(faint + gone, lessThan(whole ~/ 100));
   });
 }

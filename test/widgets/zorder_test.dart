@@ -314,99 +314,29 @@ void main() {
     }
   });
 
-  testWidgets('APP-UX-043 the critters among the objects and the walls, in '
-      'depth order, under every head (docs/Borders.md 12, 6; R26-2)', (
-    tester,
-  ) async {
-    await tester.runAsync(Art.load);
-    addTearDown(() => Art.loaded.value = null);
-    final art = Art.loaded.value!;
-    final (mode, c) = _case('cat-tutorial-011');
-    final s = CaseSession(c);
-    s.place(0, c.solution![0]);
-    final life = ValueNotifier<double>(0);
-    var found = false;
-    var above = 0;
-    var below = 0;
-    var fronts = 0;
-    for (var t = 0.0; t < 600 && !found; t += 1.5) {
-      life.value = t;
-      await _pump(tester, s, mode, life: life);
-      final calls = _calls(tester);
-      // A critter's soft shadow, two ovals, just before it.
-      final ovals = _where(calls, (Call k) => k.$1 == #drawOval);
-      if (ovals.isEmpty) continue;
-      found = true;
-      final objects = _objects(calls, art);
-      final heads = _drawing(calls, <ui.Image>{
-        if (pieceOf(art, c.people[0], mode, findOf(c, mode), heads: true).image
-            case final ui.Image i)
-          i,
-      });
-      final plan = BorderPlan.of(c, 0);
-      final walls = _drawing(calls, <ui.Image>{
-        for (final e in plan.edges)
-          if (e.material != null)
-            for (final part in <String>['face', 'cap', 'lip'])
-              if (art.drawing('borders/${e.material}_$part')
-                  case final ui.Image i)
-                i,
-      });
-      expect(objects, isNotEmpty);
-      expect(heads, isNotEmpty);
-      expect(walls, isNotEmpty);
-      // In depth order since 2026-12-14 (R26-2): with the objects and the
-      // walls, between the rows, never after the heads.
-      expect(ovals.first, greaterThan(objects.first), reason: 't $t');
-      expect(ovals.first, greaterThan(walls.first), reason: 't $t');
-      expect(ovals.last, lessThan(heads.first), reason: 't $t');
-      // Row by row (2026-12-16, the pair the audit of 2026-12-15 found
-      // untested): over every object of its own row and the rows above,
-      // under every object of a lower row and every front wall of its row
-      // and below. A critter's row is where its shadow lies, an object's
-      // where its foot stands (its drawing's bottom), a lip's the row whose
-      // bottom line it stands on.
-      final g = GridGeometry(c.grids.first, _box);
-      final top = g.rectOf(0, 0).top;
-      int rowAt(double y) => ((y - top) / g.cell).floor();
-      final shadow = calls[ovals.first].$2.first as Rect;
-      final row = rowAt(shadow.center.dy);
-      String? key(int call) => art.keyOf(calls[call].$2.first as Object);
-      final standing = objects.where(
-        (int o) => !(key(o)?.startsWith('tops/') ?? true),
-      );
-      final board = _onBoard(calls);
-      for (final o in standing) {
-        final foot = rowAt(board[o]!.bottom - g.cell / 4);
-        if (foot <= row) {
-          expect(o, lessThan(ovals.first), reason: 't $t, ${key(o)} above');
-          above++;
-        } else {
-          expect(o, greaterThan(ovals.first), reason: 't $t, ${key(o)} below');
-          below++;
-        }
-      }
-      final lips = _drawing(calls, <ui.Image>{
-        for (final e in plan.edges)
-          if (e.material != null)
-            if (art.drawing('borders/${e.material}_lip') case final ui.Image i)
-              i,
-      });
-      for (final w in lips) {
-        // A lip stands on its room's bottom line, a little above it.
-        final line = (board[w]!.bottom - top) / g.cell;
-        if (line.round() > row) {
-          expect(w, greaterThan(ovals.first), reason: 't $t, a front wall');
-          fronts++;
-        }
-      }
-    }
-    expect(found, isTrue, reason: 'a critter came in ten minutes');
-    expect(above, greaterThan(0), reason: 'an object of its row or above');
-    expect(below, greaterThan(0), reason: 'an object of a lower row');
-    // Its front walls were the board's bottom edge's, none since 2026-12-18
-    // (owner, "B, no bottom wall"): a lip of a lower row, if any, after it.
-    expect(fronts, 0, reason: "no wall on the board's bottom edge");
+  testWidgets(
+    'APP-UX-053 APP-UX-043 the critters among the objects and the '
+    'walls, in depth order, under every head (docs/Borders.md 12, 6; R26-2)',
+    (tester) async {
+      final (above, below, _) = await _critterOrder(tester, 'cat-tutorial-011');
+      expect(above, greaterThan(0), reason: 'an object of its row or above');
+      expect(below, greaterThan(0), reason: 'an object of a lower row');
+    },
+  );
+
+  testWidgets('APP-UX-050 APP-UX-053 a front wall in front of a moving '
+      'critter: the bottom wall of the Nap Room inside the board over a '
+      'ladybird '
+      'of the Garden above it (restored 2026-12-18)', (tester) async {
+    // The check lost when the board's bottom wall went (owner, 2026-12-18,
+    // "B, no bottom wall"): its front wall was that one. Here the Nap Room
+    // stands on row 3 with the Garden round it and below it.
+    final (_, _, fronts) = await _critterOrder(
+      tester,
+      'test-front-critter',
+      front: true,
+    );
+    expect(fronts, greaterThan(0), reason: 'a front wall after the critter');
   });
 
   testWidgets('APP-UX-043 the rain over the objects and the heads, under the '
@@ -481,4 +411,99 @@ void main() {
     // Once in its square, once through the window below it.
     expect(_drawing(_calls(tester), <ui.Image>{ring}), hasLength(2));
   });
+}
+
+/// The calls of a board of case [id] read at the first moment a critter
+/// shows: how many objects of its row and above are drawn before it, of a
+/// lower row after it, and front walls of its row and below after it;
+/// with [front], at the first moment one has a front wall below it.
+Future<(int, int, int)> _critterOrder(
+  WidgetTester tester,
+  String id, {
+  bool front = false,
+}) async {
+  await tester.runAsync(Art.load);
+  addTearDown(() => Art.loaded.value = null);
+  final art = Art.loaded.value!;
+  final (mode, c) = _case(id);
+  final s = CaseSession(c);
+  s.place(0, c.solution![0]);
+  final life = ValueNotifier<double>(0);
+  var found = false;
+  var above = 0;
+  var below = 0;
+  var fronts = 0;
+  for (var t = 0.0; t < 600 && !(found && (!front || fronts > 0)); t += 1.5) {
+    life.value = t;
+    await _pump(tester, s, mode, life: life);
+    final calls = _calls(tester);
+    // A critter's soft shadow, two ovals, just before it.
+    final ovals = _where(calls, (Call k) => k.$1 == #drawOval);
+    if (ovals.isEmpty) continue;
+    found = true;
+    final objects = _objects(calls, art);
+    final heads = _drawing(calls, <ui.Image>{
+      if (pieceOf(art, c.people[0], mode, findOf(c, mode), heads: true).image
+          case final ui.Image i)
+        i,
+    });
+    final plan = BorderPlan.of(c, 0);
+    final walls = _drawing(calls, <ui.Image>{
+      for (final e in plan.edges)
+        if (e.material != null)
+          for (final part in <String>['face', 'cap', 'lip'])
+            if (art.drawing('borders/${e.material}_$part')
+                case final ui.Image i)
+              i,
+    });
+    expect(objects, isNotEmpty);
+    expect(heads, isNotEmpty);
+    expect(walls, isNotEmpty);
+    // In depth order since 2026-12-14 (R26-2): with the objects and the
+    // walls, between the rows, never after the heads.
+    expect(ovals.first, greaterThan(objects.first), reason: 't $t');
+    expect(ovals.first, greaterThan(walls.first), reason: 't $t');
+    expect(ovals.last, lessThan(heads.first), reason: 't $t');
+    // Row by row (2026-12-16, the pair the audit of 2026-12-15 found
+    // untested): over every object of its own row and the rows above,
+    // under every object of a lower row and every front wall of its row
+    // and below. A critter's row is where its shadow lies, an object's
+    // where its foot stands (its drawing's bottom), a lip's the row whose
+    // bottom line it stands on.
+    final g = GridGeometry(c.grids.first, _box);
+    final top = g.rectOf(0, 0).top;
+    int rowAt(double y) => ((y - top) / g.cell).floor();
+    final shadow = calls[ovals.first].$2.first as Rect;
+    final row = rowAt(shadow.center.dy);
+    String? key(int call) => art.keyOf(calls[call].$2.first as Object);
+    final standing = objects.where(
+      (int o) => !(key(o)?.startsWith('tops/') ?? true),
+    );
+    final board = _onBoard(calls);
+    for (final o in standing) {
+      final foot = rowAt(board[o]!.bottom - g.cell / 4);
+      if (foot <= row) {
+        expect(o, lessThan(ovals.first), reason: 't $t, ${key(o)} above');
+        above++;
+      } else {
+        expect(o, greaterThan(ovals.first), reason: 't $t, ${key(o)} below');
+        below++;
+      }
+    }
+    final lips = _drawing(calls, <ui.Image>{
+      for (final e in plan.edges)
+        if (e.material != null)
+          if (art.drawing('borders/${e.material}_lip') case final ui.Image i) i,
+    });
+    for (final w in lips) {
+      // A lip stands on its room's bottom line, a little above it.
+      final line = (board[w]!.bottom - top) / g.cell;
+      if (line.round() > row) {
+        expect(w, greaterThan(ovals.first), reason: 't $t, a front wall');
+        fronts++;
+      }
+    }
+  }
+  expect(found, isTrue, reason: 'a critter came in ten minutes');
+  return (above, below, fronts);
 }

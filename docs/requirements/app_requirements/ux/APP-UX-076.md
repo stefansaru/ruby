@@ -2,7 +2,7 @@
 
 **Tags:** UX, Board, Art, Z-order
 **Status:** 🟡 Built, not judged on a phone (written 2026-12-18, the z-order requirements)
-**Checked by tests:** no
+**Checked by tests:** yes (a test whose name starts with the id; `test/requirements_test.dart`)
 **NORM Sources:** (derived; no normative register exists yet)
 
 ## Requirement

@@ -1490,33 +1490,40 @@ class _GridPainter extends CustomPainter {
             ),
           );
       }
-      // In depth order, capped (docs/Borders.md 12): the front walls below
-      // its row and the objects of the rows below that rise into its
-      // lowest quarter are taken out of the head there; above it the head
-      // is whole. Not inside a car, over which a head stays, nor under the
-      // glass or on paper.
+      // In depth (docs/Borders.md 12.3): the walls in front cover its lowest
+      // quarter (APP-UX-063), the objects in front all of it (APP-UX-062);
+      // not in a car, under the glass, dropping in or on paper (APP-UX-067).
       final tile = Rect.fromCircle(center: centre, radius: radius);
-      final band = headsInDepth && !onPaper && !underGlass && drop == null
-          ? headCoverOf(art, piece, tile)
-          : null;
-      final covers = band == null || (_station?.inCar(pos[p]) ?? false)
+      final depth =
+          headsInDepth &&
+          !onPaper &&
+          !underGlass &&
+          drop == null &&
+          !(_station?.inCar(pos[p]) ?? false);
+      final figure = depth ? headFigureOf(art, piece, tile) : null;
+      final band = figure == null ? null : headCoverBand(figure);
+      final covers = band == null
           ? const <void Function()>[]
           : <void Function()>[
               for (final line in lines)
                 if (line > x.row && line <= x.row + 2) ...across[line]!,
+            ];
+      final whole = tile.inflate(radius);
+      final objects = figure == null
+          ? const <void Function()>[]
+          : <void Function()>[
               // Not the object it is on (a bed two squares long).
               for (final (row, box, group, draw) in fronts)
                 if (row > x.row &&
-                    box.overlaps(band) &&
+                    box.overlaps(figure) &&
                     !group.contains(pos[p]))
                   draw,
             ];
       if (swimmer && drawn) {
         paintRipples(canvas, square, radius, pos[p], t, _water, cell / gridArt);
       }
-      if (covers.isNotEmpty) {
-        canvas.saveLayer(tile.inflate(radius), Paint());
-      }
+      final cut = covers.isNotEmpty || objects.isNotEmpty;
+      if (cut) canvas.saveLayer(whole, Paint());
       paintPiece(
         canvas,
         centre,
@@ -1534,8 +1541,8 @@ class _GridPainter extends CustomPainter {
         face: _letters,
         square: square,
       );
-      if (covers.isNotEmpty) {
-        cutHead(canvas, band!, covers, borders);
+      if (cut) {
+        cutHead(canvas, band!, covers, borders, whole: whole, objects: objects);
         canvas.restore();
       }
       if (underGlass) canvas.restore();
