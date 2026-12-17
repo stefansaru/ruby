@@ -4150,3 +4150,11 @@ The owner's answers to output/audit_2026-12-16/report.md (multiple choice). No p
   sandstone slabs in a running bond (docs/Art.md 26; sizes.json; the old one in
   sprites/pixellab/replaced/). Before/after of five cases in output/scratch/more109/. No pack
   changes.
+
+## The chin through a see-through wall; no wall on the board's bottom edge (2026-12-18, agent, more108)
+
+- Owner, on the mockups of output/scratch/more108/: "B, faint chin" (a head just above a top wall
+  against the outdoors shows its chin faintly through the face: the floor behind is left out when
+  the head is cut, `BorderPainter._face`) and "B, no bottom wall" (no wall along the board's
+  bottom edge; `edgePane` gone; tabs stand on the floor there). `chin_face_test`;
+  docs/Borders.md 12.4, 13; docs/History.md. No pack changes.

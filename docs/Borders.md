@@ -783,7 +783,7 @@ from two squares above the box (owner, 2026-12-13 morning: a tall drawing of row
     - a **back wall** (the face at a room's top, on line r) is under every object and critter of
       row r (owner, 2026-12-12, "7: draw couch on top of wall"; R3 as refined: "draw object over
       the wall. The wall is behind the object");
-    - a **front wall** (a room's lip on line r + 1, the one on the board's bottom edge too) is over
+    - a **front wall** (a room's lip on line r + 1; none on the board's bottom edge since 2026-12-18, section 13) is over
       every object and critter of row r and under those of row r + 1 (owner, 2026-12-13,
       input/zorder_bottom.png);
     - a **wall down the board** of row r is drawn with line r + 1: over the objects and critters of
@@ -808,8 +808,8 @@ from two squares above the box (owner, 2026-12-13 morning: a tall drawing of row
       08:07 ("These should not be cropped") until then they were stepped down below the wall but
       still cut there and at the table's drawing (docs/History.md);
     - a chimney's or fire's **smoke** right after its object, so a lower row covers it.
-11. **The last critters and walls**: the critters of the bottom row, then the front walls on the
-    board's bottom edge in front of them.
+11. **The last critters**: the critters of the bottom row (the board's bottom edge has no wall
+    since 2026-12-18, section 13).
 12. **The ski lift's cables** (GEN-103), over every object, under every head.
 13. The names of objects that have no drawing yet (the placeholder of an object while its art is
     missing).
@@ -903,9 +903,13 @@ rendered pixels behind it show"; and 2026-12-15, by pictures, output/scratch/mor
   the wall round the pane still covering it: every window of a top wall, a room's front wall and a
   wall down the board, between rooms (owner, 2026-12-18, easy-068; `window_head_test`); a door, open
   or closed, as before (open a gap, closed the door covering the chin);
-- **on the outline** a top window opens on the page's own colour (section 16), and a window in
-  the bottom wall on the board's edge stays an opaque pane with a glint (section 13: the front
-  wall whole).
+- **on the outline** a top window opens on the page's own colour (section 16); the board's
+  bottom edge has no wall, so no window (owner, 2026-12-18, below).
+- **a top wall's see-through face** (against the outdoors, over the floor of the area behind):
+  a head standing just above it shows its chin faintly through the face, as under a wall between
+  two rooms; while the head is cut the floor behind is left out and only the face covers it
+  (owner, 2026-12-18, mockups `output/scratch/more108/`, "B, faint chin"; until then the floor
+  took the chin out whole, docs/History.md; `chin_face_test`).
 
 Until 2026-12-15 a window showed floors only (a lip's the room's floor, since 2026-12-14), and in
 the first build of R26-1 that day the window of a top wall showed the square behind shifted down
@@ -959,9 +963,9 @@ pack case solved, each head sorted by the wall before it, place by place, two of
 or object covers a head beyond its quarter and nothing behind a head is drawn over it (the heads
 come last; only the bands of 12.3 are taken out). Found and fixed: the pane of a window took the
 head out (a top wall's, with its floor and copy; a front wall's and a side wall's, a little, by
-their glass). Left for the owner: the see-through top wall takes the head out whole where it
-stands (the floor behind shows through the face where the chin should), and the bottom edge's
-window stays an opaque pane over a chin (section 13).
+their glass). Two questions went to the owner, both answered "B" on 2026-12-18 (mockups
+`output/scratch/more108/`): the chin shows faintly through a see-through top wall (12.4), and the
+board's bottom edge has no wall (section 13).
 
 ## 13. Round 7, the final walls round (owner, 2026-12-13, as built)
 
@@ -985,9 +989,14 @@ three modes).
   closed, never clipped"): a wall down the board runs from the top of a wall across meeting its
   upper end to the foot of one meeting its lower end (`BorderPainter.sideSpan`, `acrossSpan`), so
   an L or a T has no notch.
-- **The front wall whole**: a window in the bottom wall on the board's edge is an opaque pane
-  (`edgePane`, a glint), no longer a hole the car's wheels showed through ("the wall simply covers
-  the objects' lowest strip"; an open door is still a gap).
+- **No wall on the board's bottom edge** (owner, 2026-12-18, on the mockups of
+  `output/scratch/more108/`: "what if we hide the walls on the boards bottom edge?", then "B, no
+  bottom wall"): a room on the bottom row has no bottom wall; its floor runs to the board's edge,
+  its objects and heads whole, every other wall and window unchanged. *Why:* the wall there hid
+  the chins and the objects' lowest strip and its window had to be an opaque pane. The side walls
+  on the outline end at the board's edge; a tab stands on the floor there (`area_tabs.dart`). Until
+  then "the front wall whole": a window there an opaque pane with a glint (`edgePane`,
+  2026-12-13 to 2026-12-18, docs/History.md). `chin_face_test`.
 - **Side walls A** (section 12): kept and tested. *Turned round on 2026-12-15:* B, the wall
   down the board in front of the objects of its row (section 12.1, item 10; docs/History.md).
 - **Tabs off the heads**: rule 6 of APP-UX-008 (`tabPlace`, `lib/widgets/tab_spot.dart`): a tab
@@ -1068,8 +1077,8 @@ are as before. Test: `border_paint_test` (the pale line and the foot on the plan
 - **Windows of every wall are glass** (owner, 2026-12-14, `input/cafe_window_lizard.png`: "Cafe's
   bottom left window is not see through"): over a window seen through (a top face, an inner lip, a
   wall down the board, whose opening was a solid sill in the frame's colour until then) a pale sheen
-  and two slanting streaks; a window in the bottom wall on the board's edge stays an opaque pane, as
-  ruled in section 13. *Since 2026-12-15* (R26-1) the pane is a hole with a light tint showing what
+  and two slanting streaks (the bottom edge's window an opaque pane until 2026-12-18, when that
+  wall went, section 13). *Since 2026-12-15* (R26-1) the pane is a hole with a light tint showing what
   stands behind it (section 12.4); the sheen over a fill read as opaque.
 
 
@@ -1083,7 +1092,7 @@ are as before. Test: `border_paint_test` (the pale line and the foot on the plan
   that room's wall on the same line does too (`_standsInside`, `_insideLines`).
 - **Through a window in a room's front wall, the room** ("snow behind the window between Platform 2
   and the Waiting Room must be the Waiting Room's floor"): a window in a lip shows the room's own
-  floor under the glass, as the bottom edge's windows do (section 12); a window in a top wall still
+  floor under the glass; a window in a top wall still
   shows the ground beyond. *Since 2026-12-15* (R26-1) every window shows what stands behind it,
   objects and critters too, unshifted (section 12.4).
 - **Rain and snow fall behind the walls** (input/20.jpeg: "falling snow drawn behind walls and only
