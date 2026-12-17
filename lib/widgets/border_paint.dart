@@ -98,6 +98,10 @@ const Color roomWallLight = Color(0xFFF6E7C6);
 const double faceAlpha = 0.62;
 const double innerFaceAlpha = 0.5;
 
+/// MOCKUP switches (2026-12-18, output/scratch/more108), not for main.
+bool mockChinThroughFace = false;
+bool mockNoBottomWall = false;
+
 /// What a window in the wall on the board's bottom edge shows: a pane of
 /// glass, opaque, so that the wall in front stays whole (owner, 2026-12-13,
 /// on output/scratch/more80/side_walls.png: the car's wheels showed through
@@ -1138,7 +1142,7 @@ class BorderPainter {
     }
     // Cutting a head ([cutPanes]): the window a hole, nothing in it.
     final hole = window && cutPanes != null;
-    if (!inner && !e.onOutline) {
+    if (!inner && !e.onOutline && !(mockChinThroughFace && cutPanes != null)) {
       // R4: the floor of the area behind under the wall (seen whole through
       // a window's opening). On the outline there is none: the room's own
       // floor shows.
@@ -1308,6 +1312,7 @@ class BorderPainter {
   /// window cut down to its sill with the ground beyond seen through it.
   void _lip(Canvas canvas, EdgeBorder e) {
     final room = _rect(e.owner);
+    if (mockNoBottomWall && e.onOutline) return;
     final top = _standsInside(e)
         ? room.bottom - lipArt * p
         : room.bottom - lipAboveArt * p;
