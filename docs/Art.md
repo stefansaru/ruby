@@ -5752,3 +5752,21 @@ choice: "Redraw standing" (no pack change; the desk still stands down a column).
   14, Hard 126): `output/scratch/more104/` (`compare_*.png`,
   `old_vs_new_service_desk_standing_blanks.png`). The unused good candidate (a cream desk with
   bracketed corners) is in `output/scratch/more104/to_sapphire/`.
+
+## 25. The rope coil redrawn (2026-12-17; DRAFT)
+
+*Why:* the owner on the phone, 2026-12-17 (the Ship's Deck): "The rope coil looks like shit.
+Would you please regenerate it?" The draft of 2026-12-15 was a small grey-brown spiral, squashed
+low in its square, that melted into the deck planks.
+
+- **How:** one `create_1_direction_object` call at 64 (16 candidates, 10 generations), the barrel
+  and the life ring as style images; prompt: a flat coil of thick golden hemp rope, twisted
+  strands, a neat spiral, its loose end trailing a little, low and flat (one can be on it).
+  Kept: slot 14 (`sprites/pixellab/raw_r27/rope_coil_v14.png` and .md), four golden turns, 56 art
+  pixels wide (88% of the square), whole, no shadow baked in. Laid by install_art.lay (flat,
+  centred). The old draft is `sprites/pixellab/replaced/rope_coil_2026-12-17.png`.
+- **Seen:** Easy 68 before and after, `output/scratch/more106/` (`easy-068_before_after.png`,
+  `rope_coil_old_new_2x.png`, `_4x.png`). A front wall across below the coil's row still hides its
+  lowest turn; the board draws every object that way (the wall stands in front).
+- Ten good candidates not used (golden, pale, dark tarred, white) are in
+  `output/scratch/more106/to_sapphire/`; five (grey tangle, green, red, orange, thin grey) deleted.

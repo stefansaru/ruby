@@ -4117,3 +4117,12 @@ The owner's answers to output/audit_2026-12-16/report.md (multiple choice). No p
   with its reason. Pictures: output/scratch/more105/ (old_vs_new_standing_cut.png, compare_* of
   eight pack cases). Eight good candidates (chosen and not) in output/scratch/more105/to_sapphire/;
   one (a footbridge with gaps between its planks, read as a ladder) deleted. No pack changes.
+
+## The rope coil redrawn (2026-12-17, agent, more106)
+
+- Owner on the phone: "The rope coil looks like shit. Would you please regenerate it?" Redrawn by
+  PixelLab (create_1_direction_object at 64, barrel and life ring as style images, 16
+  candidates, 10 generations): a flat golden hemp coil with twisted strands, its end trailing to
+  the lower right, whole in its square (`objects/rope_coil.png`, raw `raw_r27/rope_coil_v14`).
+  Old draft in `sprites/pixellab/replaced/rope_coil_2026-12-17.png`. Pictures and ten unused good
+  candidates (to_sapphire) in output/scratch/more106/; five poor ones deleted. No pack changes.
