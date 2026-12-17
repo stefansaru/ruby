@@ -305,6 +305,47 @@ class BorderPainter {
   /// its walls are drawn. Null: the floor alone.
   void Function(Canvas canvas, int square)? behind;
 
+  /// Set while the walls in front of a head are drawn again to take it out
+  /// (docs/Borders.md 12.3): a window's pane is then a hole, nothing drawn
+  /// in it (no floor, no copy of the square behind, no glass), so the head
+  /// behind shows through; its panes are gathered here, for [glassOver] to
+  /// tint the head with (owner, 2026-12-18, easy-068: "the window shows the
+  /// floor, where it should show part of her chin and neck").
+  List<(Rect, bool)>? cutPanes;
+
+  /// The glass of the panes [cutPanes] gathered, over what is drawn.
+  void glassOver(Canvas canvas, List<(Rect, bool)> panes) {
+    for (final (r, down) in panes) {
+      _paneGlass(canvas, r, down: down);
+    }
+  }
+
+  /// A window's glass over [r]: recorded while a head is cut ([cutPanes]),
+  /// else drawn.
+  void _pane(Canvas canvas, Rect r, {bool down = false}) {
+    final cut = cutPanes;
+    if (cut != null) {
+      cut.add((r, down));
+    } else {
+      _paneGlass(canvas, r, down: down);
+    }
+  }
+
+  void _paneGlass(Canvas canvas, Rect r, {required bool down}) {
+    _glass(canvas, r, down: down);
+    if (!down) return;
+    // Down the board, the pane a line.
+    canvas.drawRect(
+      Rect.fromLTRB(
+        r.center.dx - p / 2,
+        r.top + p,
+        r.center.dx + p / 2,
+        r.bottom - p,
+      ),
+      Paint()..color = const Color(0x8899C8E8),
+    );
+  }
+
   /// [behind] for square [giver] in the window [opening], at its own place,
   /// not moved ([dy] 0): the pane shows what really reaches into it (owner,
   /// 2026-12-15, by pictures: "Nothing shifted ... should appear directly
@@ -1095,14 +1136,22 @@ class BorderPainter {
         clipOp: ui.ClipOp.difference,
       );
     }
+    // Cutting a head ([cutPanes]): the window a hole, nothing in it.
+    final hole = window && cutPanes != null;
     if (!inner && !e.onOutline) {
       // R4: the floor of the area behind under the wall (seen whole through
       // a window's opening). On the outline there is none: the room's own
       // floor shows.
       canvas
         ..save()
-        ..clipRect(Rect.fromLTRB(room.left, capTop, room.right, bottom))
-        ..translate(0, bottom - room.top);
+        ..clipRect(Rect.fromLTRB(room.left, capTop, room.right, bottom));
+      if (hole) {
+        canvas.clipRect(
+          Rect.fromLTRB(wa, capTop, wb, sillTop),
+          clipOp: ui.ClipOp.difference,
+        );
+      }
+      canvas.translate(0, bottom - room.top);
       ground.floorOfSquare(canvas, e.giver);
       canvas.restore();
     }
@@ -1112,7 +1161,9 @@ class BorderPainter {
         Paint()..color = page,
       );
     }
-    if (window && !e.onOutline) {
+    if (hole && !e.onOutline) {
+      _pane(canvas, Rect.fromLTRB(wa, capTop, wb, sillTop));
+    } else if (window && !e.onOutline) {
       final opening = Rect.fromLTRB(wa, capTop, wb, sillTop);
       if (inner) {
         // An inner wall lays no floor of the room behind under it (R4):
@@ -1318,7 +1369,10 @@ class BorderPainter {
         // show the room (section 12).
         // Since 2026-12-15 (R26-1) the room as the board drew it, its
         // objects and critters too: the pane is a hole with a tint.
-        _glass(canvas, opening);
+        _pane(canvas, opening);
+      } else if (cutPanes != null) {
+        // Cutting a head: the hole alone (docs/Borders.md 12.4).
+        _pane(canvas, opening);
       } else {
         canvas
           ..save()
@@ -1525,7 +1579,7 @@ class BorderPainter {
       // 2026-12-14, input/cafe_window_lizard.png: "Cafe's bottom left
       // window is not see through"; a solid sill in the frame's colour
       // until then), its two ends shaded, the pane a line.
-      _glass(canvas, Rect.fromLTRB(left, wa, left + w, wb), down: true);
+      _pane(canvas, Rect.fromLTRB(left, wa, left + w, wb), down: true);
       canvas
         ..drawRect(
           Rect.fromLTRB(left, wa, left + w, wa + p),
@@ -1534,15 +1588,6 @@ class BorderPainter {
         ..drawRect(
           Rect.fromLTRB(left, wb - p, left + w, wb),
           Paint()..color = const Color(0x66000000),
-        )
-        ..drawRect(
-          Rect.fromLTRB(
-            left + w / 2 - p / 2,
-            wa + p,
-            left + w / 2 + p / 2,
-            wb - p,
-          ),
-          Paint()..color = const Color(0x8899C8E8),
         );
     } else if (o.closed) {
       _doorDown(canvas, material, Rect.fromLTRB(left, da, left + w, db));

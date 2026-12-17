@@ -4126,3 +4126,18 @@ The owner's answers to output/audit_2026-12-16/report.md (multiple choice). No p
   the lower right, whole in its square (`objects/rope_coil.png`, raw `raw_r27/rope_coil_v14`).
   Old draft in `sprites/pixellab/replaced/rope_coil_2026-12-17.png`. Pictures and ten unused good
   candidates (to_sapphire) in output/scratch/more106/; five poor ones deleted. No pack changes.
+
+## A head behind a window shows through it; the heads' z-order audit (2026-12-18, agent, more107)
+
+- Owner on easy-068: the head on row 3 column 4 behind the Cabin's window, "the window shows the
+  floor, where it should show part of her chin and neck". Cause: the walls redrawn to take a
+  head's lowest quarter out (docs/Borders.md 12.3) drew their windows' panes too, a top wall's
+  with the floor and the copy of the square behind, which took the head out. Now the pane is a
+  hole in that pass (`BorderPainter.cutPanes`) and its glass is laid over the head after
+  (`cutHead`, `lib/widgets/head_depth.dart`). `window_head_test` (a top wall's window, a front
+  wall's). docs/Borders.md 12.3, 12.4 and its audit; docs/History.md.
+- The audit: `test/explore/zorder_audit.dart` sorts every head of every pack case by the wall
+  before it (place, face or lip or side, plain or window or door) and draws two of each;
+  sheets in output/scratch/more107/audit_sheets/, before/after of easy-068 in more107/. Two
+  questions for the owner (the see-through top wall over a chin; the bottom edge's opaque pane
+  over a chin). No pack changes.
