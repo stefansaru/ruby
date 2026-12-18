@@ -4693,7 +4693,7 @@
   },
   "objects/bookshelf_2.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13); redrawn light 2026-12-18 (owner: like the small lighter one)",
    "per_square": 64,
    "rise": 0,
    "size": [
@@ -21767,12 +21767,12 @@
   },
   "wide/bookcase_h1.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13); redrawn light 2026-12-18 (owner: like the small lighter one)",
    "per_square": 64,
-   "rise": 9,
+   "rise": 16,
    "size": [
     128,
-    73
+    80
    ],
    "source": "raw/bookcase_lying_v1.png",
    "squares": [
@@ -21783,12 +21783,12 @@
   },
   "wide/bookcase_h2.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13); redrawn light 2026-12-18 (owner: like the small lighter one)",
    "per_square": 64,
-   "rise": 1,
+   "rise": 15,
    "size": [
     128,
-    65
+    79
    ],
    "source": "raw/bookcase_lying_v2.png",
    "squares": [
