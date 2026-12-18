@@ -26,6 +26,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ruby/data/books/books.dart';
+import 'package:ruby/data/periods.dart';
 import 'package:ruby/data/settings.dart';
 import 'package:ruby/engine/book_code.dart';
 import 'package:ruby/engine/case_text.dart';
@@ -411,6 +412,7 @@ void main() {
           }
           // Nobody is "selected" on paper.
           final maps = <String>[];
+          final plain = <String>[];
           final answers = <String>[];
           for (var g = 0; g < c.grids.length; g++) {
             final tag = c.grids.length > 1 ? '_$g' : '';
@@ -431,6 +433,23 @@ void main() {
               1100,
               '$out/$code/$book/maps/${c.id}$tag.png',
             );
+            // The same map unlit, for the grey "Try ideas here" grid: no
+            // shade indoors and no light of lamps or windows (APP-UX-037),
+            // which left its floors too bright to read once made grey
+            // (owner, 2026-12-18: "please ensure that the lighting effects
+            // are disabled").
+            await shoot(
+              CaseGrid(
+                session: empty,
+                gridIndex: g,
+                onTapCell: (_) {},
+                mode: mode,
+                solidTabs: true,
+                lit: false,
+              ),
+              1100,
+              '$out/$code/$book/maps_plain/${c.id}$tag.png',
+            );
             await shoot(
               // The solved map without the numbers round it and with the
               // magnifying glass over the find (owner, 2026-12-10, TODO
@@ -449,6 +468,7 @@ void main() {
               '$out/$code/$book/solved/${c.id}$tag.png',
             );
             maps.add('$code/$book/maps/${c.id}$tag.png');
+            plain.add('$code/$book/maps_plain/${c.id}$tag.png');
             answers.add('$code/$book/solved/${c.id}$tag.png');
           }
           final setting = places.firstWhere(
@@ -484,6 +504,8 @@ void main() {
               mode,
             ),
             'maps': maps,
+            // The unlit maps, one per grid, for the practice grids.
+            'plain': plain,
             'solved': answers,
             // The case's rules in the case's own story: the cats' climbing
             // and water lines need the mode (until 2026-12-07 the books asked
@@ -659,12 +681,10 @@ void main() {
                         for (final Shape s in k.shapes) s.squares,
                       }),
                       // The kept board drawing where the old first one
-                      // left the game (owner, 2026-12-13; Art.wideName).
-                      'art': art.wide(k.name) != null
-                          ? art.wideName(k.name)
-                          : art.object(k.name) != null
-                          ? art.objectName(k.name)
-                          : null,
+                      // left the game (owner, 2026-12-13; Art.wideName),
+                      // the place's period's own where it has one: the
+                      // drawing the board lays (APP-AST-007, 2026-12-19).
+                      'art': art.bookArt(k.name, periodOf(setting.id)),
                       // The other drawings a grid may show of a one-square
                       // object (APP-UX-013), beside the first, so that two
                       // rocks drawn apart are read as one "rock" (owner,
@@ -673,11 +693,18 @@ void main() {
                           ? <String>[]
                           : <String>{
                                   for (var v = 1; v <= 2; v++)
-                                    if (art.object(k.name, v) != null)
-                                      art.objectName(k.name, v),
+                                    if (art.bookArt(
+                                          k.name,
+                                          periodOf(setting.id),
+                                          v,
+                                        )
+                                        case final String n)
+                                      n,
                                 }
                                 .where(
-                                  (String n) => n != art.objectName(k.name),
+                                  (String n) =>
+                                      n !=
+                                      art.bookArt(k.name, periodOf(setting.id)),
                                 )
                                 .toList(),
                     },

@@ -740,8 +740,18 @@ does not fit becomes a spread and the plan is made again; a page of words that d
 fit takes four in two columns, then three, and a rules page that does not fit drops its first
 pictures of words; all editions of a book take the fewest any of them needs (`shared_layout`). The cards of each kind then take the smallest size any
 page of the kind needs (ruling 1). Chrome prints the pages with those sizes. The
-practice grid is the case's map with the ink curve of 2026-12-08 (walls, lines and
-numbers keep 0.85 of their ink, floors 0.22), made with Pillow. The pictures are made
+practice grid is made with Pillow from the case's unlit map (`maps_plain/`, drawn by
+`book_test.dart` with `CaseGrid(lit: false)`: no shade indoors, no light of lamps or
+windows, APP-UX-037): grey, stretched to full contrast, sharpened (unsharp mask, radius
+1, 120%, threshold 2, at its printed width), then inked: what is as dark as 90 keeps all
+its ink, a floor of 170 or lighter 45%, linear between (owner, 2026-12-18/19, style "A:
+grey, more contrast": from the lit map with floors at 22% the grid was "too high
+brightness such that the details can no longer be seen" and blurry after the PDF's
+downsizing; the ink curve of 2026-12-08, 0.85 and 0.22, until then). Only the grey grid
+is sharpened (owner's choice); the maps and solved maps are as before. The Etsy files
+hold it in six greys and not eight: sharpened, it packs worse (estimated from the en-GB
+Detective proof, 120 grids 7.0 MB in eight greys against 4.9 before, 20.4 MB a file; 5.9
+MB in six, about 19.3 MB). The pictures are made
 once into `output/book_cache/` (outside any batch) and kept, under a folder named by
 their widths and quality. Every PDF is checked (`tool/book_html_check.py`, PyMuPDF): the
 size of every page, nothing outside the margins, only the game's four faces and every
@@ -1119,7 +1129,8 @@ multiple choice:
    at least 0.34 inches a column (0.3 until then) and may grow to 4.2 inches (3.4) where
    the page has room, its floors lighter and its walls, lines and numbers darker
    (`Pictures.practice`: what is darker than a floor keeps 0.85 of its ink, a floor 0.22;
-   0.53 for all until then). The small type is larger and darker: the explanations of the
+   0.53 for all until then; since 2026-12-19 the unlit map, sharpened, lines at full
+   ink and floors 0.45, "How it is made"). The small type is larger and darker: the explanations of the
    words 9.5 points (9), near black and left-aligned (centred grey until then); "2
    squares" 9 points (8); the line under a grid 9.5 (9); the solution captions 9 (8.5);
    the contents' page numbers and what someone wears darker. The Etsy maps are 1050
@@ -1194,7 +1205,7 @@ cedilla ţ, which the game does not use (it writes the comma-below ț).
 | Page | A4, 21 x 29.7 cm (owner, 2026-12-02) | A4 and Letter in one listing |
 | Margins | mirrored: top 1.5 cm, bottom 1.8, inside 2.4, outside 1.7 (owner, 2026-12-02, after advice) | 0.6 in all round |
 | Bleed | none: nothing reaches the edge of the page | none |
-| Maps | 1600 pixels wide at JPEG quality 92, the practice grid 1300, the solved maps 700, the heads 320 (from the HTML layout of 2026-12-08, 2200 until then; 1300, 1000 and 640 at quality 88 for the evening of 2026-12-09 only, TODO 292, undone on 2026-12-10 by the owner's TODO 299: KDP takes 650 MB a file) | 560 pixels wide at JPEG quality 60, the practice grid 520 in eight greys (PNG), the solved maps 300, the heads 150, the place strips at their own pixels (since the 120-case books of 2026-12-09 evening, TODO 291; 900, 720 in sixteen greys, 400 and strips enlarged three times from 2026-12-08 night; 960 and 560 that morning, 1050 and 74 before, 1150 and 80 at first), to stay under Etsy's 20 MB a file |
+| Maps | 1600 pixels wide at JPEG quality 92, the practice grid 1300, the solved maps 700, the heads 320 (from the HTML layout of 2026-12-08, 2200 until then; 1300, 1000 and 640 at quality 88 for the evening of 2026-12-09 only, TODO 292, undone on 2026-12-10 by the owner's TODO 299: KDP takes 650 MB a file) | 560 pixels wide at JPEG quality 60, the practice grid 520 in six greys (PNG; eight from 2026-12-09 to 2026-12-18: the sharpened grid of 2026-12-19 in eight came to about 20.4 MB a file), the solved maps 300, the heads 150, the place strips at their own pixels (since the 120-case books of 2026-12-09 evening, TODO 291; 900, 720 in sixteen greys, 400 and strips enlarged three times from 2026-12-08 night; 960 and 560 that morning, 1050 and 74 before, 1150 and 80 at first), to stay under Etsy's 20 MB a file |
 
 **No bleed** (decided 2026-12-02 from the design): the pages are white, the cards, maps
 and practice grids sit inside the margins, and nothing is printed to the edge of the

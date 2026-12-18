@@ -848,6 +848,23 @@ class Art {
     return null;
   }
 
+  /// The file under `assets/art` (`wide/bed_h1`, `storybook/wide/
+  /// train_nose`) of the picture of [kind] in a book's list of the objects
+  /// of a place of [period]: [wideName] for a long or cornered kind, else
+  /// [objectName] of [variant], each the period's own where it has one
+  /// ([inPeriod]). Null when none is drawn. *Why:* APP-AST-007 (owner,
+  /// 2026-12-18): a book shows the drawing the board lays; until 2026-12-19
+  /// the books named the shared drawing, and the Snow Train's list showed
+  /// the shared train nose where its board lays the Storybook one.
+  String? bookArt(String kind, Period? period, [int variant = 0]) {
+    final name = wide(kind, period) != null
+        ? wideName(kind, period)
+        : objectName(kind, variant, period);
+    if (name == null || inPeriod(name, period) == null) return null;
+    final own = period == null ? null : '${period.name}/$name';
+    return own != null && _images.containsKey(own) ? own : name;
+  }
+
   /// The drawing of the long or cornered object [kind] lying [way]
   /// (owner, 2026-12-01: "differentiate between horizontal and vertical";
   /// "two variants for each object type, for variety").

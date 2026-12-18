@@ -9,7 +9,8 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  test("wide/<name>.png is the board's first drawing wherever that is drawn "
+  test("APP-AST-007 wide/<name>.png is the board's first drawing wherever "
+      'that is drawn '
       '(owner, 2026-12-18)', () {
     final dir = Directory('assets/art/wide');
     final turned = RegExp(r'_(h|v|ne|nw|se|sw)\d+$|_blank$');

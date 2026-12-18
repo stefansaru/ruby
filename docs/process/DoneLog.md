@@ -4303,3 +4303,17 @@ The owner's answers to output/audit_2026-12-16/report.md (multiple choice). No p
   into the packs verbatim by every regeneration (`slotText`; GEN-108, book_freeze_test);
   docs/features/Books.md "The freeze", BookCodes.md, Releases.md "Freezing the books". The
   books were not renumbered (needs the ten-language pictures).
+
+## The practice grid unlit and sharper; the books' drawings are the app's (2026-12-19, agent, more123)
+
+- "Try ideas here" (owner, 2026-12-18/19, style "A: grey, more contrast"): `book_test.dart`
+  draws each map a second time unlit (`CaseGrid(lit: false)`, new switch: no shade indoors,
+  no lamp or window light) into `maps_plain/` (`plain` in book.json); `Pictures.practice`
+  makes the grid from it: grey, autocontrast, unsharp mask (1.0, 120%, 2), lines at full ink
+  and floors at 45%. The Etsy grid in six greys, not eight (estimated from the en-GB proof:
+  about 20.4 MB a file in eight, 19.3 in six); the maps and solved maps unchanged.
+- APP-AST-007, the books show the drawings the app shows: wide_base_test cites it;
+  book_drawings_test checks, for every kind of every pack place, that the file a book prints
+  is the board's first drawing in the place's period and that the book run draws with the
+  app's widgets. It found the Snow Train's list showing the shared train nose where its
+  board lays the Storybook one: the books name their objects by `Art.bookArt` since.
