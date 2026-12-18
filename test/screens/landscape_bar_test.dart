@@ -11,6 +11,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart' show SystemUiOverlayStyle;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ruby/data/cases.dart';
 import 'package:ruby/engine/case_text.dart';
@@ -265,6 +266,68 @@ void main() {
         _checkSide(tester, size, <Finder>[_back], reason: '$at glossary');
         await _save(tester, dir, '6_glossary');
       }
+    }
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('APP-UX-033 the phone clock and icons are light wherever its '
+      'bar lies over the dark wood: across the top in landscape (the side '
+      'bar, then a strip of wood) and over the bar in portrait', (
+    tester,
+  ) async {
+    addTearDown(tester.view.reset);
+    await tester.runAsync(Art.load);
+    addTearDown(() => Art.loaded.value = null);
+    // The style the phone's bar takes at [x] of its top, as the framework
+    // looks it up (in physical pixels, the view's ratio being 3).
+    SystemUiOverlayStyle? icons(double x) => tester
+        .binding
+        .renderViews
+        .first
+        .debugLayer!
+        .find<SystemUiOverlayStyle>(Offset(x * 3, 3));
+    for (final size in <Size>[_landscapes.first, const Size(360, 780)]) {
+      await _screen(tester, size);
+      final side = size.width > size.height;
+      Future<void> check(String at) async {
+        for (final x in <double>[10, size.width / 2, size.width - 10]) {
+          expect(icons(x), SystemUiOverlayStyle.light, reason: '$at x $x');
+        }
+        if (!side) return;
+        final strips = find.byKey(const ValueKey<String>('side-top'));
+        final under = find.byKey(const ValueKey<String>('side-under'));
+        expect(
+          strips.evaluate().length + under.evaluate().length,
+          1,
+          reason: '$at: wood under the phone bar',
+        );
+        if (strips.evaluate().isNotEmpty) {
+          final r = tester.getRect(strips);
+          expect(r.top, 0, reason: at);
+          expect(r.height, 24, reason: at);
+          expect(r.left, tester.getRect(_side).right, reason: at);
+          expect(r.right, size.width, reason: at);
+        }
+      }
+
+      await _home(tester);
+      await check('$size home');
+      await _push(tester, const ModeListScreen(mode: Mode.cat), Mode.cat);
+      await check('$size list');
+      await _push(
+        tester,
+        CaseScreen(pack: <String>[_oneGrid(Mode.detective)], index: 0),
+        Mode.detective,
+      );
+      await check('$size case');
+      await _push(
+        tester,
+        CaseScreen.lesson(lessons: lessonsFor(Mode.detective), index: 0),
+        Mode.detective,
+      );
+      await check('$size lesson');
+      await _push(tester, const GlossaryScreen(), Mode.detective);
+      await check('$size glossary');
     }
     await tester.pumpWidget(const SizedBox());
   });

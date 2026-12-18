@@ -103,51 +103,94 @@ void main() {
     expect(doorSceneShown.keys, hasLength(3));
   });
 
-  testWidgets('APP-UX-017 APP-UX-076 each door builds its scene at the picture size, '
-      'still and with no grid numbers; with reduced motion it stays still '
-      'even where boards may live', (tester) async {
-    await tester.runAsync(Art.load);
-    addTearDown(() => Art.loaded.value = null);
-    for (final still in <bool>[false, true]) {
-      BoardLife.allowed.value = true;
-      addTearDown(() => BoardLife.allowed.value = false);
-      await tester.pumpWidget(
-        MediaQuery(
-          data: MediaQueryData(disableAnimations: still),
-          child: Directionality(
-            textDirection: TextDirection.ltr,
-            child: Column(
-              key: ValueKey<bool>(still),
-              children: <Widget>[
-                for (final mode in HomeScreen.doors)
-                  SizedBox.fromSize(
-                    size: ModeDoor.pictureSize,
-                    child: DoorScene(mode: mode),
-                  ),
-              ],
+  testWidgets(
+    'APP-UX-017 APP-UX-076 each door builds its scene at the picture size, '
+    'still and with no grid numbers; with reduced motion it stays still '
+    'even where boards may live',
+    (tester) async {
+      await tester.runAsync(Art.load);
+      addTearDown(() => Art.loaded.value = null);
+      for (final still in <bool>[false, true]) {
+        BoardLife.allowed.value = true;
+        addTearDown(() => BoardLife.allowed.value = false);
+        await tester.pumpWidget(
+          MediaQuery(
+            data: MediaQueryData(disableAnimations: still),
+            child: Directionality(
+              textDirection: TextDirection.ltr,
+              child: Column(
+                key: ValueKey<bool>(still),
+                children: <Widget>[
+                  for (final mode in HomeScreen.doors)
+                    SizedBox.fromSize(
+                      size: ModeDoor.pictureSize,
+                      child: DoorScene(mode: mode),
+                    ),
+                ],
+              ),
             ),
           ),
-        ),
-      );
-      for (final mode in HomeScreen.doors) {
-        final grid = tester.widget<CaseGrid>(_scene(mode));
-        expect(grid.scene, isTrue, reason: mode.name);
-        expect(grid.numbers, isFalse, reason: mode.name);
-        final size = tester.getSize(_scene(mode));
-        expect(size.width, lessThanOrEqualTo(ModeDoor.pictureSize.width));
-        expect(size.height, lessThanOrEqualTo(ModeDoor.pictureSize.height));
-        if (still) {
-          expect(grid.life, isNull, reason: '${mode.name}: still');
-        } else {
-          // Every scene has something that lives: ripples, snow, a lamp.
-          expect(grid.life, isNotNull, reason: '${mode.name}: alive');
+        );
+        for (final mode in HomeScreen.doors) {
+          final grid = tester.widget<CaseGrid>(_scene(mode));
+          expect(grid.scene, isTrue, reason: mode.name);
+          expect(grid.numbers, isFalse, reason: mode.name);
+          final size = tester.getSize(_scene(mode));
+          expect(size.width, lessThanOrEqualTo(ModeDoor.pictureSize.width));
+          expect(size.height, lessThanOrEqualTo(ModeDoor.pictureSize.height));
+          if (still) {
+            expect(grid.life, isNull, reason: '${mode.name}: still');
+          } else {
+            // Every scene has something that lives: ripples, snow, a lamp.
+            expect(grid.life, isNotNull, reason: '${mode.name}: alive');
+          }
         }
+        expect(tester.takeException(), isNull);
+        // The clocks stop with the scenes.
+        await tester.pumpWidget(const SizedBox());
+        BoardLife.allowed.value = false;
       }
-      expect(tester.takeException(), isNull);
-      // The clocks stop with the scenes.
-      await tester.pumpWidget(const SizedBox());
-      BoardLife.allowed.value = false;
-    }
+    },
+  );
+
+  testWidgets('APP-UX-021 APP-UX-017 no grey placeholder on a door while its '
+      'art loads: the scene is hidden, its room kept, the door panel '
+      'showing; it shows once the art is in, or once the load has failed', (
+    tester,
+  ) async {
+    addTearDown(() {
+      Art.loading.value = false;
+      Art.loaded.value = null;
+    });
+    Widget page() => Directionality(
+      textDirection: TextDirection.ltr,
+      child: SizedBox.fromSize(
+        size: ModeDoor.pictureSize,
+        child: const DoorScene(mode: Mode.detective),
+      ),
+    );
+    Visibility shown() => tester.widget<Visibility>(
+      find.byKey(const ValueKey<String>('door-scene-shown')),
+    );
+    // A first start: the drawings still loading, none yet.
+    Art.loading.value = true;
+    await tester.pumpWidget(page());
+    expect(shown().visible, isFalse);
+    expect(shown().maintainSize, isTrue);
+    expect(find.byType(CustomPaint).hitTestable(), findsNothing);
+    // The load failed: the drawn-in-code board of before.
+    Art.loading.value = false;
+    await tester.pump();
+    expect(shown().visible, isTrue);
+    // Loading again, then in.
+    Art.loading.value = true;
+    await tester.pump();
+    expect(shown().visible, isFalse);
+    await tester.runAsync(Art.load);
+    await tester.pump();
+    expect(Art.loaded.value, isNotNull);
+    expect(shown().visible, isTrue);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('APP-UX-017 the main page shows a scene on each door; '
