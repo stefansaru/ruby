@@ -1,7 +1,8 @@
 // The z-order audit of the heads (owner, 2026-12-18, easy-068: "Is there a
 // way to audit analyze and fix z-ordering"): every pack case solved, each
 // head sorted by what stands in front of it (its square's south wall: part
-// and opening; a side wall of its row), and the first few of every sort
+// and opening; a side wall of its row; since 2026-12-18 the object of the
+// row below, by kind), and the first few of every sort
 // drawn, its square and the one below, into RUBY_AUDIT/<sort>_<case>.png.
 // Not a gate (no _test suffix). Run alone:
 //   RUBY_AUDIT=<dir> flutter test test/explore/zorder_audit.dart
@@ -41,6 +42,17 @@ List<String> sortsOf(CaseDef c, BorderPlan plan, int at) {
     }
     if (e.part == WallPart.side && (e.cell == at || e.other == at)) {
       if (o != null) out.add('${c.setting}-side-$hole');
+    }
+  }
+  // An object of the row below in front of it, drawn whole over it since
+  // 2026-12-18 (owner, "Object in front wins"; APP-UX-062): one sort per
+  // object kind.
+  final x = c.cells[at];
+  final rows = c.grids[x.grid].cellAt;
+  if (x.row + 1 < rows.length) {
+    final below = rows[x.row + 1][x.col];
+    if (below >= 0 && c.cells[below].kind >= 0) {
+      out.add('object-${c.kinds[c.cells[below].kind].name}');
     }
   }
   return out;

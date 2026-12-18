@@ -16,6 +16,19 @@ import 'border_paint.dart';
 /// then (the tests compare the two).
 bool headsInDepth = true;
 
+/// How much of a head the walls in front of it cover: its lowest quarter
+/// (as ruled on 2026-12-13, [WallCover.quarter]), all of it, or above the
+/// quarter faintly ([wallFaint]). The owner's question of 2026-12-18, the
+/// mockups of output/scratch/more110/ drawn with it; the board keeps the
+/// quarter until he rules (APP-UX-063).
+enum WallCover { quarter, whole, faint }
+
+/// See [WallCover].
+WallCover wallCover = WallCover.quarter;
+
+/// How much of the head a faint wall takes out above its lowest quarter.
+const double wallFaint = 0.5;
+
 /// The most of a head's height (its drawing's visible box) that what stands
 /// in front of it may cover: its lowest quarter (owner, 2026-12-13).
 const double headCoverMost = 0.25;
@@ -81,10 +94,38 @@ void cutHead(
       ..restore();
   }
   if (covers.isEmpty) return;
+  _cutWalls(canvas, band, covers, borders, 1);
+  if (whole == null || wallCover == WallCover.quarter) return;
+  // The owner's question of 2026-12-18 (output/scratch/more110/): above
+  // the quarter too, whole or faint.
+  final above = Rect.fromLTRB(whole.left, whole.top, whole.right, band.top);
+  _cutWalls(
+    canvas,
+    above,
+    covers,
+    borders,
+    wallCover == WallCover.faint ? wallFaint : 1,
+  );
+}
+
+/// Takes out of the head what [covers] draw opaque inside [rect], by
+/// [alpha]; a window's pane a hole, the glass laid after.
+void _cutWalls(
+  Canvas canvas,
+  Rect rect,
+  List<void Function()> covers,
+  BorderPainter? borders,
+  double alpha,
+) {
   canvas
     ..save()
-    ..clipRect(band)
-    ..saveLayer(band, Paint()..blendMode = BlendMode.dstOut);
+    ..clipRect(rect)
+    ..saveLayer(
+      rect,
+      Paint()
+        ..blendMode = BlendMode.dstOut
+        ..color = Color.fromRGBO(0, 0, 0, alpha),
+    );
   final panes = <(Rect, bool)>[];
   borders?.cutPanes = panes;
   for (final draw in covers) {
@@ -94,7 +135,7 @@ void cutHead(
   canvas.restore();
   if (panes.isNotEmpty) {
     // The glass over the head only, where it still shows.
-    canvas.saveLayer(band, Paint()..blendMode = BlendMode.srcATop);
+    canvas.saveLayer(rect, Paint()..blendMode = BlendMode.srcATop);
     borders!.glassOver(canvas, panes);
     canvas.restore();
   }
