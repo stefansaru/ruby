@@ -23420,14 +23420,13 @@
   },
   "wide/corner_bench.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "PixelLab, raw_r26, fitted by tool/pixellab/compose_ells.py",
    "per_square": 64,
    "rise": 0,
    "size": [
     128,
     128
    ],
-   "source": "raw/corner_bench_ne_v1.png",
    "squares": [
     2,
     2
@@ -24176,14 +24175,13 @@
   },
   "wide/corner_sofa.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "PixelLab, raw_r26, fitted by tool/pixellab/compose_ells.py",
    "per_square": 64,
    "rise": 0,
    "size": [
     128,
     128
    ],
-   "source": "raw/corner_sofa_ne_v1.png",
    "squares": [
     2,
     2
@@ -25591,14 +25589,13 @@
   },
   "wide/flower_bed.png": {
    "how": "pixellab64",
-   "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
+   "note": "PixelLab (owner, 2026-12-14, R26-5: true tulips), sprites/pixellab/raw_r26",
    "per_square": 64,
    "rise": 0,
    "size": [
     128,
     128
    ],
-   "source": "raw/flower_bed_ne_v1.png",
    "squares": [
     2,
     2
@@ -25772,12 +25769,12 @@
    "rise": 0,
    "size": [
     128,
-    128
+    64
    ],
-   "source": "raw/hedge_ne_v1.png",
+   "source": "raw/hedge_lying_v1.png",
    "squares": [
     2,
-    2
+    1
    ],
    "status": "draft"
   },
