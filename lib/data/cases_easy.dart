@@ -1443,11 +1443,11 @@ area B Cave
 area C Lake
 area D Pines
 kind k block small rock
-kind h block candle
+kind x block campfire
 kind i sit raft
 kind e block pine tree
 grid Forest 5 5
-D.. D.. D.. Bh. B..
+D.. D.. D.. Bx. B..
 De. De. D.. Bk. B..
 A.. A.. Ak. A.. A..
 C.. C.. C.. Ci1 C..
@@ -1460,7 +1460,7 @@ silent V Victor m
 clue A is in D
 clue B is on i
 clue B is row 4
-clue C is beside h
+clue C is beside x
 clue D is beside k
 extra A is beside e
 extra D is in A
@@ -1888,9 +1888,9 @@ kind l sit log
 kind w block wardrobe
 kind s block reeds
 kind v block big rock
-kind h block candle
+kind x block campfire
 grid Forest 5 5
-Bw1 Bw1 B.. Dh. D..
+Bw1 Bw1 B.. Dx. D..
 B.. B.. B.. Dv3 Dv3
 A.. A.. Al. A.. A..
 C.. C.. C.. Cs2 Cs2
@@ -2291,74 +2291,79 @@ solution A=1:2:1 B=1:1:3 C=1:5:5 D=1:3:4 V=1:4:2
 case book-detective-03-25
 setting forest
 area A Path
-area B Pines
+area B Cave
 area C Clearing
-area D Lake
-area E Cave
-area F Stream
-kind u block bush
-kind e block pine tree
-kind p sit picnic blanket
-kind b sit boat
+area D Cabin
+area E Lake
 kind k block small rock
+kind v block big rock
 kind h block candle
-kind z sit plank bridge
+kind 1 block bamboo
+kind d sit bed
+kind 0 block waterfall
 grid Forest 6 6
-B.. B.. F.. Au. D.. D..
-B.. Be. Fz. A.. Db2 D..
-B.. B.. F.. A.. Db2 D..
-C.. C.. Fz. Au. D.. D..
-Cp1 C.. F.. A.. E.. Eh.
-Cp1 C.. F.. A.. E.. Ek.
-person A Adam m
-person B Bea f
+C.. C.. Ck. E.. E.. E..
+C.. C12 C12 E.. E.. E..
+C.. C.. C.. E.. E.. E0.
+Ak. A.. Ak. A.. A.. A..
+D.. D.. D.. Dd3 Bh. B..
+D.. D.. D.. Dd3 Bv1 Bv1
+open Forest 5 2 N door closed
+open Forest 5 1 N window
+open Forest 5 4 N window
+open Forest 6 2 S window
+person A Anna f
+person B Ben m
 person C Carl m
 person D Dana f
-person E Eva f
-silent V Vicky f
-clue A is on p
-clue A is row 5
-clue B is beside z
-clue C is row 1
-clue C is in B
-clue D is in A
-clue E is beside b
+person E Eli m
+silent V Val m
+clue A is in E
+clue B is corner
+clue C is beside 0
+clue D is beside k
 clue E is col 6
-solution A=1:5:1 B=1:3:3 C=1:1:2 D=1:6:4 E=1:2:6 V=1:4:5
+clue E is in A
+extra A is row 2
+extra B is col 1
+extra D is col 2
+solution A=1:2:4 B=1:6:1 C=1:3:5 D=1:1:2 E=1:4:6 V=1:5:3
 ''',
   '''
 case easy-063
 setting forest
 area A Path
-area B Pines
+area B Cave
 area C Cabin
-area D Lake
-kind k block small rock
-kind e block pine tree
+area D Clearing
+kind l sit log
+kind v block big rock
+kind x block campfire
+kind h block candle
 kind t block small table
 kind c sit stool
-kind b sit boat
+kind u block bush
 grid Forest 5 5
-B.. Be. B.. D.. D..
-Be. B.. B.. Db1 Db1
-Ak. A.. A.. A.. A..
-Cc. Ct. C.. C.. C..
-Ct. Cc. C.. C.. C..
+D.. D.. D.. B.. Bx.
+D.. D.. Du. Bv1 Bv1
+A.. Al. A.. Al. A..
+Ch. C.. C.. Cc. Ct.
+C.. C.. C.. Ch. C..
 open Forest 4 3 N door
+open Forest 4 1 W window
 open Forest 4 5 N window
-open Forest 5 1 W window
-open Forest 5 3 S window
-person A Adam m
+open Forest 5 4 S window
+person A Anna f
 person B Bea f
 person C Carl m
 person D Dan m
-silent V Vlad m
-clue A is beside c
-clue B is beside b
-clue B is col 5
-clue C is row 3
-clue D is beside e
-solution A=1:5:3 B=1:1:5 C=1:3:4 D=1:2:2 V=1:4:1
+silent V Victor m
+clue A is col 3
+clue B is beside t
+clue C is on c
+clue D is corner
+extra D is col 1
+solution A=1:3:3 B=1:5:5 C=1:4:4 D=1:1:1 V=1:2:2
 ''',
   '''
 case easy-064
@@ -2445,9 +2450,9 @@ kind c sit stool
 kind s block reeds
 kind e block pine tree
 kind v block big rock
-kind h block candle
+kind x block campfire
 grid Forest 6 6
-Eh. Ev3 B.. B.. B.. B..
+Ex. Ev3 B.. B.. B.. B..
 E.. Ev3 Bo1 Bo1 Bc. B..
 A.. A.. Au. A.. A.. A..
 C.. C.. Cs2 D.. D.. De.
@@ -3728,14 +3733,14 @@ area C Cabin
 area D Pines
 kind u block bush
 kind k block small rock
-kind h block candle
+kind x block campfire
 kind d sit bed
 kind t block small table
 kind c sit stool
 kind e block pine tree
 grid Forest 5 5
 D.. D.. De. B.. B..
-D.. D.. D.. Bh. Bk.
+D.. D.. D.. Bx. Bk.
 A.. A.. A.. Au. A..
 Cd1 C.. Ct. Cc. C..
 Cd1 C.. C.. C.. C..
@@ -4263,43 +4268,43 @@ solution A=1:2:6 B=1:6:1 C=1:4:4 D=1:1:5 E=1:3:3 V=1:5:2
 case easy-111
 setting forest
 area A Path
-area B Cabin
-area C Cave
-area D Lake
-area E Clearing
-kind l sit log
-kind m sit corner bench
+area B Clearing
+area C Pines
+area D Cabin
+area E Cave
 kind k block small rock
-kind h block candle
-kind q block duck
+kind p sit picnic blanket
+kind e block pine tree
+kind o block long table
+kind c sit stool
+kind v block big rock
+kind x block campfire
 grid Forest 6 6
-E.. E.. El. Dq. D.. D..
-E.. El. E.. D.. D.. D..
-E.. E.. E.. D.. D.. Dq.
-A.. A.. Al. A.. Al. A..
-B.. B.. Bm1 B.. C.. Ck.
-B.. Bm1 Bm1 B.. Ch. C..
-open Forest 5 4 N door
-open Forest 5 2 N window
-open Forest 6 1 S window
-open Forest 6 2 S window
+B.. B.. B.. D.. D.. Do2
+Bp1 Bp1 B.. D.. Dc. Do2
+B.. B.. B.. D.. D.. D..
+A.. Ak. A.. Ak. A.. A..
+Ce. C.. C.. C.. E.. Ev3
+C.. C.. Ce. C.. Ex. Ev3
+open Forest 3 5 S door closed
+open Forest 1 6 N window
+open Forest 2 6 E window
+open Forest 3 4 S window
 person A Adam m
-person B Ben m
+person B Bea f
 person C Carl m
-person D Dana f
+person D Dan m
 person E Eva f
-silent V Vera f
-clue A is col 6
-clue B is beside q
-clue C is on m
-clue D is beside l
-clue D is col 3
-clue E is in A
-clue E is col 4
-extra A is in D
-extra B is col 5
-extra C is row 6
-solution A=1:1:6 B=1:3:5 C=1:6:2 D=1:2:3 E=1:4:4 V=1:5:1
+silent V Vlad m
+clue A is corner
+clue B is beside e
+clue B is col 3
+clue C is in D
+clue D is col 4
+clue D is in C
+clue E is beside k
+extra C is beside o
+solution A=1:1:1 B=1:5:3 C=1:3:6 D=1:6:4 E=1:4:5 V=1:2:2
 ''',
   '''
 case easy-112
@@ -7601,7 +7606,7 @@ kind k block small rock
 kind e block pine tree
 kind l sit log
 kind v block big rock
-kind h block candle
+kind x block campfire
 kind a sit canoe
 kind z sit plank bridge
 grid Forest 6 6
@@ -7610,7 +7615,7 @@ B.. Be. F.. A.. E.. E..
 B.. B.. Fz. Ak. E.. E..
 C.. Cl. F.. A.. Ea2 Ea2
 Cl. C.. Fz. A.. Dv1 Dv1
-C.. C.. F.. A.. D.. Dh.
+C.. C.. F.. A.. D.. Dx.
 person A Adam m
 person B Bea f
 person C Carl m
@@ -7622,7 +7627,7 @@ clue A is in E
 clue B is corner
 clue C is beside z
 clue D is in A
-clue E is beside h
+clue E is beside x
 extra B is col 1
 solution A=1:2:6 B=1:1:1 C=1:4:3 D=1:5:4 E=1:6:5 V=1:3:2
 ''',

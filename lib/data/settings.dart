@@ -563,8 +563,9 @@ WindowWall? windowWall(
 /// The kinds of object that give light, by name: a lamp (the city's lamp
 /// post), a lantern, a fireplace, a stove, and the fir tree, the lit
 /// Christmas tree (owner, 2026-12-10, evening: "The christmas tree should
-/// also emit light"); a campfire is not one (ruled the same evening). The
-/// view lifts the shade round one (APP-UX-037, `lib/widgets/grid_light.dart`)
+/// also emit light"), and the campfire, in every place, since 2026-12-18
+/// (owner, by multiple choice, "Everywhere", before bravo; it was ruled no
+/// light on the evening of 2026-12-10, docs/History.md). The view lifts the shade round one (APP-UX-037, `lib/widgets/grid_light.dart`)
 /// and the generator sets one in a room indoors that gets no window
 /// (GEN-088). The floor lamp, the reading lamp and the candle joined on the
 /// night of 2026-12-10, when their drawings came (docs/Art.md 12.58; owner,
@@ -586,6 +587,7 @@ const Set<String> lightKinds = <String>{
   'floor lamp',
   'reading lamp',
   'candle',
+  'campfire',
 };
 
 /// How many windows a room indoors gets (GEN-087; owner, 2026-12-10,

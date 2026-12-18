@@ -4173,3 +4173,15 @@ The owner's answers to output/audit_2026-12-16/report.md (multiple choice). No p
   filter in its layer) and halved.
 - The walls' question to the owner, drawn three ways by `wallCover` (the board keeps the quarter):
   output/scratch/more110/walls_question.png. Sweep sheets by object kind in more110. No pack changes.
+
+## Every campfire glows (2026-12-18, agent, more111)
+
+- Owner, by multiple choice: every campfire a light, "Everywhere", before bravo (the ruling of
+  2026-12-10 reversed, docs/History.md). `campfire` joins `lightKinds`; it was already a fire
+  kind, so its light flickers. In the open (the Camp's Fire Ring) a small halo, under the
+  Cave's rock a lamp's disc (APP-UX-037). grid_light_test.
+- Packs regenerated: the Forest's Cave (a natural space, GEN-088) now takes its candle or its
+  campfire as its light, so 55 Detective cases changed, all Forest (tutorial 5, easy 8, normal
+  14, hard 6, expert 13, huge 9), 6 of them book cases (book-detective-03-25 to 03-30, Easy 2,
+  Normal 4); none of Camp, Cats or Christmas. A half-done board of a changed case is
+  dropped (APP-GAM-012). Before/after of three cases in output/scratch/more111/.

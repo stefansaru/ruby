@@ -2579,3 +2579,10 @@ street lamp or a longcase clock of the row below rising past that quarter was cu
 head. The owner, 2026-12-18, on output/scratch/more108/q2_bottom_book-detective-07-61.png ("the
 lamp appears trimmed at the top"), by multiple choice: "Object in front wins" (APP-UX-062). The
 walls keep the quarter (APP-UX-063).
+
+## A campfire gave no light (2026-12-10 to 2026-12-18)
+
+On the evening of 2026-12-10 the light kinds were the lamp, the lantern, the fireplace, the
+stove and the fir tree; a campfire was ruled no light, so the Camp's Fire Ring stood unlit and
+the Forest's Cave took only its candle as its light (GEN-088). The owner, 2026-12-18, by
+multiple choice: every campfire glows, "Everywhere", before bravo (docs/Settings.md).

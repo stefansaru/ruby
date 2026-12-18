@@ -135,7 +135,7 @@ kind s block reeds
 kind c sit stool
 kind e block pine tree
 kind k block small rock
-kind h block candle
+kind x block campfire
 kind z sit plank bridge
 grid Forest 7 7
 E.. E.. G.. A.. B.. B.. Bs1
@@ -144,7 +144,7 @@ E.. E.. G.. A.. B.. B.. B..
 E.. Ek. G.. A.. C.. C.. Cc.
 D.. De. Gz. Al. C.. C.. C..
 De. D.. G.. Al. F.. F.. F..
-D.. D.. Gz. A.. Fh. Fk. F..
+D.. D.. Gz. A.. Fx. Fk. F..
 open Forest 4 5 W door
 open Forest 4 6 N window
 open Forest 4 7 N window
@@ -2228,14 +2228,14 @@ kind o block long table
 kind c sit stool
 kind 0 block waterfall
 kind v block big rock
-kind h block candle
+kind x block campfire
 kind e block pine tree
 kind z sit plank bridge
 grid Forest 7 7
 C.. C.. C.. A.. G.. Du. D..
 C.. C.. C.. A.. G.. D.. D..
 C.. C02 C02 A.. G.. D.. D..
-E.. E.. Eh. A.. Gz. F.. Fe.
+E.. E.. Ex. A.. Gz. F.. Fe.
 E.. Ev3 Ev3 Au. G.. F.. F..
 Bc. Bo1 B.. A.. G.. F.. Fe.
 B.. Bo1 B.. Au. Gz. F.. F..
@@ -6083,60 +6083,60 @@ solution A=1:6:4 B=1:4:7 C=1:3:6 D=1:2:1 E=1:1:8 F=1:5:5 G=1:8:2 V=1:7:3
 case hard-099
 setting forest
 area A Path
-area B Cabin
-area C Lake
-area D Pines
-area E Cave
-area F Clearing
-area G Stream
-kind k block small rock
-kind w block wardrobe
-kind c sit stool
+area B Lake
+area C Cave
+area D Clearing
+area E Pines
+area F Cabin
+kind g block log pile
 kind a sit canoe
-kind i sit raft
-kind e block pine tree
+kind 0 block waterfall
 kind v block big rock
 kind h block candle
 kind l sit log
-kind z sit plank bridge
+kind e block pine tree
+kind o block long table
+kind c sit stool
 grid Forest 8 8
-C.. C.. C.. C.. A.. G.. D.. D..
-C.. C.. C.. Ci3 Ak. G.. D.. D..
-Ca2 Ca2 C.. Ci3 A.. G.. De. De.
-E.. E.. Eh. E.. A.. Gz. Fk. F..
-E.. E.. Ev4 Ev4 A.. G.. F.. F..
-Bw1 Bw1 B.. B.. Ak. G.. Fl. F..
-B.. B.. B.. B.. A.. Gz. Fl. F..
-B.. B.. Bc. B.. A.. G.. F.. F..
-open Forest 7 4 E door closed
-open Forest 7 1 W window
-open Forest 8 2 S window
-open Forest 8 4 E window
-person A Adam m scarf
-person B Ben m
+B.. B.. B.. C.. C.. D.. D.. D..
+Ba2 B.. B.. C.. C.. D.. D.. D..
+Ba2 B.. B.. C.. C.. Dl. Dg4 D..
+B.. B.. B0. Ch. C.. D.. Dg4 D..
+B.. B.. B.. Cv3 Cv3 D.. Dg4 D..
+A.. A.. Ag1 Ag1 Ag1 A.. A.. A..
+E.. E.. E.. Ee. E.. F.. F.. F..
+E.. Ee. E.. E.. E.. Fc. Fo5 Fo5
+open Forest 7 7 N door
+open Forest 7 8 N window
+open Forest 8 6 W window
+open Forest 8 8 E window
+person A Adam m hat,glasses
+person B Ben m glasses
 person C Carl m scarf
-person D Dan m
-person E Eva f glasses,scarf
-person F Finn m
-person G Gus m hat
-silent V Val m
-clue A is line col k
-clue A is areacorner
-clue B others f 0
-clue C is line row v
-clue D offset B * -3
-clue E only on a
-clue F offset B -3 -1
-clue F is in E|F
-clue G is beside i
-extra A is line col e
-extra B is col 5
-extra C is in A|G
-extra D is in A|C
-extra D is in B|C
-extra F is not border
-extra G is line col h
-solution A=1:8:7 B=1:7:5 C=1:5:6 D=1:1:2 E=1:3:1 F=1:4:4 G=1:2:3 V=1:6:8
+person D Dana f
+person E Eva f hat,glasses,scarf
+person F Faye f
+person G Gus m
+silent V Vince m
+clue A is line row h
+clue B is line col v
+clue C is not in D
+clue D alonewith F
+clue D is beside l
+clue E offset C -3 -2
+clue F is not beside v
+clue G only beside a
+extra A is in B|F
+extra B is in A|E
+extra B is border
+extra C is line col g
+extra C is in A|C
+extra E is in B|C
+extra E is in C|F
+extra F is line row v
+extra F is in D|F
+extra G is line col a
+solution A=1:4:2 B=1:8:4 C=1:6:7 D=1:2:6 E=1:3:5 F=1:5:8 G=1:1:1 V=1:7:3
 ''',
   '''
 case hard-100
@@ -7562,7 +7562,7 @@ kind 1 block bamboo
 kind u block bush
 kind w block wardrobe
 kind k block small rock
-kind h block candle
+kind x block campfire
 kind a sit canoe
 kind e block pine tree
 grid East_Woods 4 4
@@ -7574,7 +7574,7 @@ grid West_Woods 4 4
 F.. D.. D.. E..
 F.. Dk. E.. E..
 Fe. D.. Ea3 Ea3
-Dh. D.. E.. E..
+Dx. D.. E.. E..
 open East_Woods 3 3 S door closed
 open East_Woods 2 1 S window
 open East_Woods 2 2 S window
@@ -8963,14 +8963,14 @@ kind 0 block waterfall
 kind o block long table
 kind c sit stool
 kind v block big rock
-kind h block candle
+kind x block campfire
 grid Forest 6 8
 C.. C.. C.. Cu. C.. Eo2 Eo2 E..
 C.. C.. C.. C11 C11 E.. Ec. E..
 A.. A.. A.. A.. A.. A.. Al. Al.
 D.. D.. D.. F.. F.. B.. Be. B..
 D0. D.. D.. F.. Fv3 B.. Be. B..
-D.. D.. D.. Fh. Fv3 B.. B.. B..
+D.. D.. D.. Fx. Fv3 B.. B.. B..
 open Forest 2 6 S door
 open Forest 1 6 W window
 open Forest 2 6 W window
@@ -11875,7 +11875,7 @@ area F Cabin
 kind l sit log
 kind e block pine tree
 kind v block big rock
-kind h block candle
+kind x block campfire
 kind s block reeds
 kind q block duck
 kind p sit picnic blanket
@@ -11883,7 +11883,7 @@ kind u block bush
 kind w block wardrobe
 grid Forest 8 8
 --- D.. D.. C.. C.. B.. --- ---
-D.. D.. D.. C.. Ch. B.. B.. ---
+D.. D.. D.. C.. Cx. B.. B.. ---
 Ds2 Ds2 D.. C.. C.. B.. B.. Be.
 D.. Ds2 D.. C.. Cv1 B.. B.. Be.
 D.. Dq. Dq. C.. Cv1 B.. Bl. Bl.

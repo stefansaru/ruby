@@ -430,12 +430,12 @@ area C Cave
 kind e block pine tree
 kind a sit canoe
 kind k block small rock
-kind h block candle
+kind x block campfire
 grid Forest 4 4
 A.. B.. B.. B..
 A.. A.. Ba1 Ba1
 A.. Ae. C.. Ck.
-A.. Ae. Ch. C..
+A.. Ae. Cx. C..
 person A Adam m
 person B Bea f
 person C Cora f
@@ -1133,13 +1133,13 @@ area B Cave
 area C Cabin
 kind q block duck
 kind v block big rock
-kind h block candle
+kind x block campfire
 kind c sit stool
 grid Forest 4 4
 C.. Cc. Aq. A..
 C.. A.. Aq. A..
 C.. A.. Bv1 Bv1
-C.. C.. B.. Bh.
+C.. C.. B.. Bx.
 open Forest 1 2 N window
 open Forest 1 2 E window
 open Forest 4 1 W window
@@ -2157,12 +2157,12 @@ area A Path
 area B Cave
 area C Pines
 kind k block small rock
-kind h block candle
+kind x block campfire
 kind e block pine tree
 grid Forest 4 4
 Ak. A.. C.. Ce.
 A.. A.. C.. Bk.
-A.. B.. B.. Bh.
+A.. B.. B.. Bx.
 B.. B.. B.. B..
 person A Adam m
 person B Ben m
@@ -3892,13 +3892,13 @@ area A Cave
 area B Clearing
 area C Pines
 kind v block big rock
-kind h block candle
+kind x block campfire
 kind k block small rock
 kind e block pine tree
 grid Forest 4 4
 Ce. C.. C.. Ce.
 C.. C.. C.. Av1
-B.. B.. Ah. Av1
+B.. B.. Ax. Av1
 Bk. A.. A.. A..
 person A Adam m
 person B Bea f
@@ -4584,9 +4584,9 @@ area B Clearing
 area C Cave
 kind e block pine tree
 kind k block small rock
-kind h block candle
+kind x block campfire
 grid Forest 4 4
-B.. Ch. C.. C..
+B.. Cx. C.. C..
 Bk. B.. Ck. C..
 B.. B.. A.. Ae.
 B.. Bk. A.. A..
