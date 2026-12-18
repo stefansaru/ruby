@@ -242,7 +242,8 @@ mixin FrStatements on WordingBase, FrCommon {
             'sur exactement **$exactly** $sides$area';
       case FrontOf(:final bool door):
         final n = frOpenings[door ? 'door' : 'window']!;
-        return '$be ${term('front', 'devant')} ${n.un} **${n.word}**';
+        return '$be ${term('front', 'devant')} ${n.un} '
+            '**${term(door ? 'door' : 'window', n.word)}**';
       case InRow(:final row):
         return '$be dans la **${term('rowcol', 'ligne ${row + 1}')}**$ofGrid';
       case InCol(:final col):

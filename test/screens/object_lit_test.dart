@@ -9,6 +9,7 @@ import 'package:ruby/data/cases.dart';
 import 'package:ruby/engine/case_text.dart';
 import 'package:ruby/engine/clue.dart';
 import 'package:ruby/engine/glossary.dart';
+import 'package:ruby/engine/grid_words.dart';
 import 'package:ruby/engine/model.dart';
 import 'package:ruby/screens/case_screen.dart';
 import 'package:ruby/screens/person_card.dart';
@@ -290,5 +291,67 @@ void main() {
     expect(find.byType(TermPictureView), findsNothing);
     // The same card from the Glossary: its picture.
     expect(TermCard(termOf('rowcol')).picture, isTrue);
+  });
+
+  testWidgets('APP-UX-004 the word "window" of "in front of a window" lights '
+      'every window and the squares in front of each, "door" every door and '
+      'its squares; the card gone, nothing (owner, 2026-12-18)', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(411, 914);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    for (final door in <bool>[false, true]) {
+      final id = door ? 'door' : 'window';
+      late String text;
+      late CaseDef c;
+      Clue? clue;
+      for (final t in <String>[
+        ...casePacks['easy']!,
+        ...casePacks['normal']!,
+      ]) {
+        final d = parseCase(t);
+        if (d.grids.length > 1) continue;
+        final k = d.clues.indexWhere(
+          (Clue k) =>
+              k is Is && k.test is FrontOf && (k.test as FrontOf).door == door,
+        );
+        if (k < 0) continue;
+        (text, c, clue) = (t, d, d.clues[k]);
+        break;
+      }
+      expect(clue, isNotNull, reason: id);
+      final want = openingWordLit(c, clue!, id);
+      expect(want.openings, isNotEmpty);
+      expect(want.squares, isNotEmpty);
+      await tester.pumpWidget(
+        MaterialApp(
+          key: ValueKey<String>(id),
+          home: CaseScreen(pack: <String>[text], index: 0),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final card = tester.widget<PersonCard>(
+        find.byWidgetPredicate(
+          (Widget w) => w is PersonCard && w.p == clue!.subject,
+        ),
+      );
+      card.onStatementTerm!(id, clue);
+      await tester.pumpAndSettle();
+      expect(find.byType(BottomSheet), findsOneWidget);
+      final spot = tester.widget<ObjectSpotlight>(_spotlight);
+      expect(spot.lit, want.squares, reason: id);
+      // A hole per square and one along each opening.
+      expect(
+        spot.holes(),
+        hasLength(want.squares.length + want.openings.length),
+        reason: id,
+      );
+      expect(find.text(termOf(id).title), findsWidgets);
+      Navigator.of(tester.element(find.byType(BottomSheet))).pop();
+      await tester.pumpAndSettle();
+      expect(_spotlight, findsNothing);
+    }
+    expect(tester.takeException(), isNull);
   });
 }

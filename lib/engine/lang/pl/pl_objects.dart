@@ -76,13 +76,14 @@ const Map<String, Thing> plObjects = <String, Thing>{
   // bookshelf / wide bookcase, flower bush / berry bush; GEN-069). Agent draft.
   // "Tall" since 2026-12-07 (owner, problem 112: the bookcase is drawn
   // standing up, "Every language"); "wide" until then. Agent draft.
+  // Large since 2026-12-18 (owner: "a person looking at the map could tell that one is small and the other big"); "duża".
   'bookcase': Thing(
     G.f,
-    'wysoka biblioteczka',
-    'wysokiej biblioteczki',
-    'wysoką biblioteczkę',
+    'duża biblioteczka',
+    'dużej biblioteczki',
+    'dużą biblioteczkę',
     'na',
-    'wysokiej biblioteczce',
+    'dużej biblioteczce',
   ),
   // Its own "on" form, not "na tym obiekcie" on its card (ChatGPT + Gemini
   // review, 2026-12-06).

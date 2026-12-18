@@ -248,6 +248,16 @@ esGlossary = <String, (String, String)>{
     'Una ventana está en un lado de una casilla, en una pared. Quien está en '
         'esa casilla está delante de ella. Se puede ver a través de ella.',
   ),
+  // The card the word "door" of "in front of a door" opens (owner,
+  // 2026-12-18: the door and the window of the statement tappable like
+  // "in front of"; every door counts, open or closed, GEN-097).
+  // Proposed copy, agent draft.
+  'door': (
+    'Puerta',
+    'Una puerta está en un lado de una casilla, en una pared. '
+        'Quien está en esa casilla está delante de ella. Abierta o cerrada, '
+        'cuenta.',
+  ),
   // The ways of thinking a hint step can be. Agent draft (2026-12-12),
   // batch 9/10 of 2026-12-11; no native speaker has read it. Said with
   // {un} and {unos}, so no word has to agree with "persona" or "gato".
@@ -321,9 +331,9 @@ esGlossary = <String, (String, String)>{
 /// caja o una cesta" (ChatGPT + Gemini review, 2026-12-06).
 const String esOnCats =
     '**Sobre** un objeto quiere decir en su casilla. Un gato puede estar '
-    // "estantería alta", the tall bookcase's whole name: "una estantería"
+    // "estantería grande", the large bookcase's whole name: "una estantería"
     // could be the small one (ChatGPT review, 2026-12-07).
-    'sobre muchos objetos: un taburete, una estantería alta, un árbol. Estar **en** '
+    'sobre muchos objetos: un taburete, una estantería grande, un árbol. Estar **en** '
     'un árbol, una caja o una cesta cuenta como estar sobre ese objeto. '
     // owner, 2026-12-06 (review walkthrough): a fireplace, not a table.
     'Otros, como una chimenea, ocupan su casilla y ahí no puede estar ningún gato. Los '

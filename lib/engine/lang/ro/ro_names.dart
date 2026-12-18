@@ -126,7 +126,7 @@ const Map<String, RoNoun> roPlurals = <String, RoNoun>{
   'bin': RoNoun('p', 'pubele', 'pubelele'),
   'blackboard': RoNoun('p', 'table', 'tablele'),
   'boat': RoNoun('p', 'bărci', 'bărcile'),
-  'bookcase': RoNoun('p', 'biblioteci înalte', 'bibliotecile înalte'),
+  'bookcase': RoNoun('p', 'biblioteci mari', 'bibliotecile mari'),
   'bookshelf': RoNoun('p', 'etajere mici de cărți', 'etajerele mici de cărți'),
   'bread oven': RoNoun('p', 'cuptoare de pâine', 'cuptoarele de pâine'),
   'bread rack': RoNoun('p', 'rafturi de pâine', 'rafturile de pâine'),
@@ -275,7 +275,8 @@ const Map<String, RoNoun> roObjects = <String, RoNoun>{
   // bookcase is drawn standing up; "bibliotecă lată" from 2026-12-06,
   // review walkthrough), the overlap with the schools' Library
   // "Bibliotecă" allowed (TODO 261).
-  'bookcase': RoNoun('f', 'bibliotecă înaltă', 'biblioteca înaltă'),
+  // Large since 2026-12-18 (owner: "a person looking at the map could tell that one is small and the other big"); "mare".
+  'bookcase': RoNoun('f', 'bibliotecă mare', 'biblioteca mare'),
   'hedge': RoNoun('n', 'gard viu', 'gardul viu'),
   'corner sofa': RoNoun('n', 'colțar', 'colțarul'),
   // agent draft 2026-12-11 (owner: no vague object names)

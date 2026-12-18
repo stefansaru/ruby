@@ -262,6 +262,15 @@ plGlossary = <String, (String, String)>{
     'Okno jest na jednym z boków pola, w ścianie. Kto stoi na tym polu, jest '
         'przed nim. Można przez nie patrzeć.',
   ),
+  // The card the word "door" of "in front of a door" opens (owner,
+  // 2026-12-18: the door and the window of the statement tappable like
+  // "in front of"; every door counts, open or closed, GEN-097).
+  // Proposed copy, agent draft.
+  'door': (
+    'Drzwi',
+    'Drzwi są na jednym z boków pola, w ścianie. Kto stoi na tym '
+        'polu, jest przed nimi. Otwarte czy zamknięte, liczą się.',
+  ),
   // The ways of thinking a hint step can be. Agent draft (2026-12-12),
   // batch 9/10 of 2026-12-11; no native speaker has read it. `{mnogie}`
   // is the plural after `{dwa}` ("dwie osoby", "dwa koty"), `{jego}` the
@@ -338,12 +347,12 @@ const String plOnCats =
     // square (ChatGPT + Gemini (second opinion), 2026-12-06), keeping the
     // owner's fireplace (owner, 2026-12-06 (review walkthrough): a
     // fireplace, not a table) in place of ChatGPT's general sentence.
-    // The tall bookcase by its whole name, and "zajmują całe pole" (ChatGPT
+    // The large bookcase by its whole name, and "zajmują całe pole" (ChatGPT
     // review + agent, 2026-12-07).
     '**Na** obiekcie znaczy: na polu, które ten obiekt zajmuje. Kot może '
     // "liczy się tak, jakby był na tym obiekcie", the English "counts as
     // being on it" (owner, 2026-12-08).
-    'być na stołku, na wysokiej biblioteczce albo na drzewie. Kot **w** '
+    'być na stołku, na dużej biblioteczce albo na drzewie. Kot **w** '
     'kartonie lub **w** koszyku liczy się tak, jakby był na tym obiekcie. Inne, jak '
     'kominek, zajmują całe pole i żaden kot nie może tam być. Koty nie '
     'wchodzą do wody.';

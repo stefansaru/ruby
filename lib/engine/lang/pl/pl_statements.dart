@@ -102,7 +102,7 @@ mixin PlStatements on WordingBase, PlNames {
             '**$exactly** $sides$area';
       case FrontOf(:final bool door):
         return '$be ${term('front', 'przed')} '
-            '**${plOpenings[door ? 'door' : 'window']!.$2}**';
+            '**${term(door ? 'door' : 'window', plOpenings[door ? 'door' : 'window']!.$2)}**';
       case InRow(:final row):
         return '$be w **${term('rowcol', 'rzędzie ${row + 1}')}**$ofGrid';
       case InCol(:final col):
@@ -220,7 +220,7 @@ mixin PlStatements on WordingBase, PlNames {
       case FrontOf(:final bool door):
         said =
             'to pole $is_ ${tm('front', 'przed')} '
-            '**${plOpenings[door ? 'door' : 'window']!.$2}**';
+            '**${tm(door ? 'door' : 'window', plOpenings[door ? 'door' : 'window']!.$2)}**';
       case InRow(:final row):
         said =
             'to pole $is_ w **${tm('rowcol', 'rzędzie ${row + 1}')}**$ofGrid';

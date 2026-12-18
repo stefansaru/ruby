@@ -61,7 +61,7 @@
 /// | (Christmas) one of them | personaggio, personaggi | owner, 2026-12-08: characters; amico, amici until then |
 /// | Santa, Mrs Claus | Babbo Natale, Mamma Natale | owner, 2026-12-03; discs keep S and M |
 /// | potted plant | pianta in vaso | 2026-12-03 (problem 49) |
-/// | tall bookcase, small bookshelf | libreria alta, libreria piccola | owner, 2026-12-07 (problem 112) |
+/// | large bookcase, small bookshelf | libreria grande, libreria piccola | owner, 2026-12-07 (problem 112); "large" 2026-12-18 (owner: one small, the other big) |
 /// | toy rack | rastrelliera dei giocattoli | owner, 2026-12-06 (TODO 261) |
 /// | card | scheda | |
 /// | token | pedina | |

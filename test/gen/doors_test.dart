@@ -121,8 +121,10 @@ void main() {
     expect(openingLinkAt(open, 0), 'opendoor');
     expect(openingLinkAt(open, 3), 'window');
     expect(openingLinkAt(open, 6), isNull);
-    for (final id in <String>['opendoor', 'closeddoor', 'window']) {
-      expect(termOf(id).linked, isFalse);
+    for (final id in <String>['opendoor', 'closeddoor', 'window', 'door']) {
+      // The window's card and the door's are the words "window" and "door"
+      // of "in front of" too (owner, 2026-12-18, APP-UX-004).
+      expect(termOf(id).linked, id == 'window' || id == 'door');
       expect(termOf(id).title, isNotEmpty);
     }
     // A door and a window on two sides of one square: the door.

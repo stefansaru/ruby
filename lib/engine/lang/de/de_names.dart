@@ -7,7 +7,7 @@
 /// the dative where a statement says where someone WAS ("neben einem
 /// **Tisch**", "im **Garten**"), a verb like "hatte" or "sehen" the
 /// accusative ("hatte einen **Tisch** in seiner Zeile"). An adjective
-/// before the noun ("hohes Bücherregal") is declined with it: strong with
+/// before the noun ("großes Bücherregal") is declined with it: strong with
 /// no article, weak after "der", mixed after "ein", "kein", "sein".
 /// "in dem", "an dem", "von dem", "zu dem" are contracted ("im", "am",
 /// "vom", "zum").
@@ -108,7 +108,7 @@ String dePrepArticle(String prep, DeDet d, DeCase k, String g) {
 
 /// A German noun: the noun itself with a capital ("Bücherregal"), its
 /// gender ("m", "f", "n", or "p" for a noun said only in the plural), an
-/// adjective stem before it ("hoh" of "hohes Bücherregal"), words after it
+/// adjective stem before it ("groß" of "großes Bücherregal"), words after it
 /// that never change (" mit Tisch"), and the dative plural when it is not
 /// the noun with an "n" ("Postsäcke", "Postsäcken").
 class DeNoun {
@@ -129,7 +129,7 @@ class DeNoun {
   }
 
   /// The words of the name in case [k] after [d], the article left out:
-  /// "hohen Bücherregal" after "dem", "hohes Bücherregal" after "ein".
+  /// "großen Bücherregal" after "dem", "großes Bücherregal" after "ein".
   String words(DeCase k, DeDet d) {
     final noun = '${nounIn(k)}$tail';
     if (adj.isEmpty) return noun;
@@ -142,10 +142,10 @@ class DeNoun {
     return '$adj${table[k]![g]!} $noun';
   }
 
-  /// The name as it stands alone: "hohes Bücherregal", "Stuhl".
+  /// The name as it stands alone: "großes Bücherregal", "Stuhl".
   String get alone => words(DeCase.nom, DeDet.none);
 
-  /// The article and the words: "einem hohen Bücherregal", "der Küche".
+  /// The article and the words: "einem großen Bücherregal", "der Küche".
   String said(DeCase k, DeDet d) {
     final art = deArticle(d, k, g);
     final w = words(k, d);
@@ -234,7 +234,7 @@ const Map<String, DeNoun> dePlurals = <String, DeNoun>{
   'bin': DeNoun('Mülleimer', _p),
   'blackboard': DeNoun('Tafeln', _p),
   'boat': DeNoun('Boote', _p),
-  'bookcase': DeNoun('Bücherregale', _p, adj: 'hoh'),
+  'bookcase': DeNoun('Bücherregale', _p, adj: 'groß'),
   'bookshelf': DeNoun('Bücherregale', _p, adj: 'klein'),
   'bread oven': DeNoun('Backöfen', _p),
   'bread rack': DeNoun('Brotregale', _p),
@@ -354,7 +354,7 @@ const Map<String, DeNoun> dePlurals = <String, DeNoun>{
 };
 
 /// Objects (`NameKind.object`), keyed by the English (UK) key; the name
-/// says what English shows (`enObjects`): "tall bookcase", "toy rack",
+/// says what English shows (`enObjects`): "large bookcase", "toy rack",
 /// "berry bush". German joins words where it can ("Ecksofa", "Eckbank",
 /// "Esstisch"): one word is one thing, and no name holds another's word
 /// (GEN-069).
@@ -374,8 +374,9 @@ const Map<String, DeNoun> deObjects = <String, DeNoun>{
   'till counter': DeNoun('Verkaufstheke', _f),
   'kitchen corner counter': DeNoun('Ecktheke', _f),
   // "Tall" and "small" as English (owner, problems 73, 77, 112: the
-  // bookcase is drawn standing up, in every language "tall").
-  'bookcase': DeNoun('Bücherregal', _n, adj: 'hoh'),
+  // bookcase is drawn standing up, in every language "tall"; "large",
+  // "groß", since 2026-12-18, owner: "one is small and the other big").
+  'bookcase': DeNoun('Bücherregal', _n, adj: 'groß'),
   'bookshelf': DeNoun('Bücherregal', _n, adj: 'klein'),
   'hedge': DeNoun('Hecke', _f),
   'corner sofa': DeNoun('Ecksofa', _n),

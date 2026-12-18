@@ -420,7 +420,13 @@ clue A samepos B''',
   // open and closed doors, GEN-097). No statement says them.
   Term('opendoor', linked: false),
   Term('closeddoor', linked: false),
-  Term('window', linked: false),
+  // The window's card is also the word "window" of "in front of a window",
+  // and the door's card, every door open or closed, the word "door" of "in
+  // front of a door": tapped, the board lights every window or door of the
+  // case and the squares in front of each (owner, 2026-12-18, APP-UX-004;
+  // `openingWordLit`).
+  Term('window'),
+  Term('door'),
 ];
 
 /// Every card of the glossary: the words, then one card per way of
@@ -693,8 +699,9 @@ List<String> termsOfClue(Clue clue, [CaseDef? c]) {
         add(exactly == null ? 'beside' : 'sides');
         // ", in the same area as the plank bridge" (GEN-106).
         if (c != null && besideCrossesAreas(c, kind)) add('samearea');
-      case FrontOf():
+      case FrontOf(:final bool door):
         add('front');
+        add(door ? 'door' : 'window');
       case InRow() || InCol():
         add('rowcol');
         // "in row 2 of her grid": with two grids a line is the speaker's.

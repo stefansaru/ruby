@@ -282,7 +282,7 @@ on all the languages with ChatGPT only ... make sure that the review prompts are
 with the recent changes ... include the things that we've agreed upon"; the rulings of the
 day settled, ChatGPT only checks their wording). The primer's rule 5 is now a section
 "Settled, not to be fixed": every owner ruling a reviewer could take for a mistake, each
-with its reason (lost and found, "people", the tall bookcase, the toy rack, whole tab names,
+with its reason (lost and found, "people", the large bookcase (tall until 2026-12-18), the toy rack, whole tab names,
 in the bathtub, cats on statues, "pe sanie", "în cafenea", plurals and reachable objects in
 rule lines, the link marks of areas and water, "grid" and "case", the language list, and the
 earlier ones); `test/services/review_prompts_test.dart` holds it. Section 5 of a language
@@ -638,7 +638,13 @@ problems of that day); every language says the same:
   (owner, problem 112: "Every language"; it is drawn standing up, so "wide" told the
   player the wrong shape): en "tall bookcase", ro "bibliotecă înaltă" (the owner's, its
   overlap with the Library "Bibliotecă" still allowed), es "estantería alta", fr
-  "bibliothèque haute", pl "wysoka biblioteczka", pt-BR and pt-PT "estante alta". The
+  "bibliothèque haute", pl "wysoka biblioteczka", pt-BR and pt-PT "estante alta". **Since
+  2026-12-18** it is the "large" one (owner: "there are only two types of bookcase shown.
+  One is small the other is tall. But a person looking at the map could tell that one is
+  small and the other big"): en "large bookcase", de "großes Bücherregal", fr "grande
+  bibliothèque", it "libreria grande", es "estantería grande", pt-BR and pt-PT "estante
+  grande", ro "bibliotecă mare", pl "duża biblioteczka" (the plain everyday word for big).
+  The
   table above is the ruling of 2026-12-04. *Why:* a statement means one kind (`Clue.holds` tests the kind), so
   a name that also reads as another kind gives the player two answers.
   `test/lang/object_names_test.dart` reads every pair of kinds of every place in every
@@ -929,7 +935,7 @@ top of `de.dart`: Feld, Zeile, Spalte, Raster, Bereich, neben, vor, weiter oben,
 Aussage, Tipp, Fall; "benachbart" for the no-touching rule, never "neben"; the player is
 "du". It carries every ruling above from the start: lost and found, never a theft word
 (`test/lang/no_theft_words_test.dart` lists German's: gestohlen, stehlen, Dieb, Diebstahl,
-geklaut ...); the "tall bookcase" ("hohes Bücherregal") and the "small bookshelf"; the toy
+geklaut ...); the "large bookcase" ("großes Bücherregal", "hohes" until 2026-12-18) and the "small bookshelf"; the toy
 rack ("Spielzeugregal"); the links of areas, objects and terms in statements, rule lines
 and the solved line; Santa and Mrs Claus local ("Weihnachtsmann", "Frau Weihnachtsmann").
 
@@ -961,7 +967,7 @@ terminology table is at the top of `it.dart`: casella, riga, colonna, griglia, z
 accanto a, davanti a, più in alto, da solo, dichiarazione, indizio, caso; "adiacente" for
 the no-touching rule, never "accanto"; the player is "tu". It carries every ruling above
 from the start: lost and found, never a theft word (`test/lang/no_theft_words_test.dart`
-lists Italian's: rubato, rubare, ladro, furto ...); the "tall bookcase" ("libreria alta")
+lists Italian's: rubato, rubare, ladro, furto ...); the "large bookcase" ("libreria grande", "alta" until 2026-12-18)
 and the "small bookshelf" ("libreria piccola"); the toy rack ("rastrelliera dei
 giocattoli"); the links of areas, objects and terms in statements, rule lines and the
 solved line; Santa and Mrs Claus local ("Babbo Natale", "Mamma Natale").
@@ -1260,7 +1266,7 @@ that no longer fits or reads twice takes another area's name in the regeneration
    "Cats can be in it." on its card (French and Spanish did already; ro "Pisicile pot fi
    în el/ea", de "Katzen können darin sein", it "I gatti possono starci dentro", pl
    "Koty mogą być w kartonie", pt "Os gatos podem ficar dentro", the tree excepted in
-   Portuguese, `ptInKinds`). The Cats "On" card: "... a chair, a tall bookcase, a tree.
+   Portuguese, `ptInKinds`). The Cats "On" card: "... a chair, a large bookcase (tall until 2026-12-18), a tree.
    Being **in** a tree, a box or a basket counts as being on it." *Why:* "sit on top of"
    a box a cat is in contradicted the statements.
 5. The Christmas rules card of the menu ends with "Each case may add its own rule, shown

@@ -85,7 +85,7 @@ const Map<String, N> brPlurals = <String, N>{
   'bin': ('lixeiras', 'fp'),
   'blackboard': ('lousas', 'fp'),
   'boat': ('barcos', 'mp'),
-  'bookcase': ('estantes altas', 'fp'),
+  'bookcase': ('estantes grandes', 'fp'),
   'bookshelf': ('estantes pequenas', 'fp'),
   'bread oven': ('fornos de pão', 'mp'),
   'bread rack': ('prateleiras de pães', 'fp'),
@@ -221,7 +221,8 @@ const Map<String, N> brObjects = <String, N>{
   // bookshelf / wide bookcase, flower bush / berry bush; GEN-069). Agent draft.
   // "Tall" since 2026-12-07 (owner, problem 112: the bookcase is drawn
   // standing up, "Every language"); "wide" until then. Agent draft.
-  'bookcase': ('estante alta', 'f'),
+  // Large since 2026-12-18 (owner: "a person looking at the map could tell that one is small and the other big"); "grande".
+  'bookcase': ('estante grande', 'f'),
   // AI cross-review 2026-12-12 (TODO 235): both models found the old name alike
   // ("cerca" in "cerca viva"); "sebe", as Portugal already says.
   'hedge': ('sebe', 'f'),

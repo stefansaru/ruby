@@ -115,7 +115,7 @@ const Map<String, EsNoun> esPlurals = <String, EsNoun>{
   'bin': EsNoun.fp('papeleras'),
   'blackboard': EsNoun.fp('pizarras'),
   'boat': EsNoun.fp('barcas'),
-  'bookcase': EsNoun.fp('estanterías altas'),
+  'bookcase': EsNoun.fp('estanterías grandes'),
   'bookshelf': EsNoun.fp('estanterías pequeñas'),
   'bread oven': EsNoun.mp('hornos de pan'),
   'bread rack': EsNoun.mp('estantes de pan'),
@@ -253,7 +253,8 @@ const Map<String, EsNoun> esObjects = <String, EsNoun>{
   // bookshelf / wide bookcase, flower bush / berry bush; GEN-069). Agent draft.
   // "Tall" since 2026-12-07 (owner, problem 112: the bookcase is drawn
   // standing up, "Every language"); "wide" until then. Agent draft.
-  'bookcase': EsNoun.f('estantería alta'),
+  // Large since 2026-12-18 (owner: "a person looking at the map could tell that one is small and the other big"); "grande".
+  'bookcase': EsNoun.f('estantería grande'),
   'bunk': EsNoun.f('litera'),
   'bus': EsNoun.m('autobús'),
   'bush': EsNoun.m('arbusto de bayas'),

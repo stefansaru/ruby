@@ -466,11 +466,12 @@ approvedOverlaps = <String, Map<String, String>>{
     // The owner's own names, the overlap allowed (2026-12-06, TODO 261).
     'city|Bank / bank teller counter':
         'owner, 2026-12-06: "ghișeu de bancă" in the Bancă',
-    // "bibliotecă înaltă" since 2026-12-07 (owner, problem 112: drawn tall).
+    // "bibliotecă înaltă" since 2026-12-07 (owner, problem 112: drawn tall);
+    // "bibliotecă mare" since 2026-12-18 (owner: one small, the other big).
     'school_xmas|Library / bookcase':
-        'owner, 2026-12-07: "bibliotecă înaltă" in the Bibliotecă',
+        'owner, 2026-12-18: "bibliotecă mare" in the Bibliotecă',
     'school|Library / bookcase':
-        'owner, 2026-12-07: "bibliotecă înaltă" in the Bibliotecă',
+        'owner, 2026-12-18: "bibliotecă mare" in the Bibliotecă',
     'wintercity|Coffee House / coffee sacks':
         'owner, 2026-12-06: "saci de cafea" in the Cafenea',
     'workshop|Toy Bench / drying rack': _toyRack,

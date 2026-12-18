@@ -218,6 +218,16 @@ deGlossary = <String, (String, String)>{
     'Ein Fenster liegt an einer Seite eines Feldes, in einer Wand. Wer auf '
         'diesem Feld steht, ist vor ihm. Man kann durch es hindurchsehen.',
   ),
+  // The card the word "door" of "in front of a door" opens (owner,
+  // 2026-12-18: the door and the window of the statement tappable like
+  // "in front of"; every door counts, open or closed, GEN-097).
+  // Proposed copy, agent draft.
+  'door': (
+    'Tür',
+    'Eine Tür liegt an einer Seite eines Feldes, in einer Wand. Wer '
+        'auf diesem Feld steht, ist vor ihr. Ob offen oder geschlossen, sie '
+        'zählt.',
+  ),
   // The ways of thinking a hint step can be. Agent draft (2026-12-12),
   // batch 9/10 of 2026-12-11; no native speaker has read it. "eine der
   // {ones}": Person, Katze and Figur are all feminine, so "sie" and "ihr".
@@ -289,7 +299,7 @@ deGlossary = <String, (String, String)>{
 /// "On" told of the cats (owner, 2026-12-04, "Approve all"; GEN-070).
 const String deOnCats =
     '**Auf** einem Gegenstand heißt: auf seinem Feld. Eine Katze kann auf '
-    'vielen Gegenständen sein, zum Beispiel auf einem Hocker, einem hohen '
+    'vielen Gegenständen sein, zum Beispiel auf einem Hocker, einem großen '
     'Bücherregal oder einem Baum. Ist sie **in** einem Baum, einem Karton '
     'oder einem Korb, zählt das ebenfalls als „auf“. Andere, wie ein Kamin, '
     'füllen ihr Feld, und keine Katze kann '

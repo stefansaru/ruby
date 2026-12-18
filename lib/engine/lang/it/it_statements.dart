@@ -308,7 +308,7 @@ mixin ItStatements on WordingBase, ItNames, ItCommon {
       case FrontOf(:final bool door):
         final o = itOpenings[door ? 'door' : 'window']!;
         return '$was ${term('front', 'davanti a')} '
-            '${neg ? o.nessun : o.un}**${o.word}**';
+            '${neg ? o.nessun : o.un}**${term(door ? 'door' : 'window', o.word)}**';
       case InRow(:final row):
         return '$was nella **${term('rowcol', 'riga ${row + 1}')}**$ofGrid';
       case InCol(:final col):

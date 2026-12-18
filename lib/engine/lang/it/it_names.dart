@@ -172,7 +172,7 @@ const Map<String, ItNoun> itPlurals = <String, ItNoun>{
   'bin': ItNoun.fp('pattumiere'),
   'blackboard': ItNoun.fp('lavagne'),
   'boat': ItNoun.fp('barche'),
-  'bookcase': ItNoun.fp('librerie alte'),
+  'bookcase': ItNoun.fp('librerie grandi'),
   'bookshelf': ItNoun.fp('librerie piccole'),
   'bread oven': ItNoun.mp('forni per il pane'),
   'bread rack': ItNoun.fp('rastrelliere del pane'),
@@ -313,7 +313,8 @@ const Map<String, ItNoun> itObjects = <String, ItNoun>{
   // No name inside another (owner, 2026-12-04, problems 73 and 77). "Tall"
   // (owner, 2026-12-07, problem 112: the bookcase is drawn standing up,
   // "Every language").
-  'bookcase': ItNoun.f('libreria alta'),
+  // Large since 2026-12-18 (owner: "a person looking at the map could tell that one is small and the other big"); "grande".
+  'bookcase': ItNoun.f('libreria grande'),
   'bookshelf': ItNoun.f('libreria piccola'),
   // Not "letto a castello": it would hold the bed's "letto" (GEN-069).
   'bunk': ItNoun.f('branda'),

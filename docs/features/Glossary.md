@@ -177,7 +177,8 @@ sentence; the case `c` tells it when a row or a column is said "of her grid" (tw
     She was [[beside|beside]] a **[[obj:block:table|table]]**.
 
 `[[id|words]]` is a link to the term `id`; a link is drawn bold, so "beside", "on", "in
-front of" and the "in" before "the Kitchen" become bold by being links. A term is linked
+front of", the "door" or "window" after it (since 2026-12-18) and the "in" before "the
+Kitchen" become bold by being links. A term is linked
 once in a sentence, where it is first said. *Why marks and not a search:* until
 2026-12-01 `linkClue` found each term's words by an English regular expression; with
 eight languages every language says which of its own words is the link.
@@ -365,6 +366,24 @@ one side of a square, in a wall. Whoever stands on that square is in front of it
 open: you can see through it." / "... It is closed: it stops the view like the wall." /
 "A window sits on one side of a square, in a wall. Whoever stands on that square is in
 front of it. You can see through it." The other nine languages are agent drafts.
+
+**The door and the window of "in front of" are terms too** (owner, 2026-12-18, after a phone
+look at a statement "in front of a window": "Could we please make the window keyword
+highlighted like 'in front of'? When pressing on the window keyword, the windows should be
+highlighted"; ruled the same day: "For windows please highlight windows and their squares
+in front of each. Similar for doors, highlight them and what is in front of each";
+APP-UX-004). In every language the noun of "in front of a door / window" is a link: the
+window's card (`window`, linked since then) and a new card for any door, `door` (proposed
+copy, English: "A door sits on one side of a square, in a wall. Whoever stands on that
+square is in front of it. Open or closed, it counts."; the nine other languages agent
+drafts). Opened from the statement, the card lights through the grey every window of the
+case (every door, open or closed, for the door statement) and every square in front of
+one: both squares of a door between two squares, one for an opening on an outer wall;
+exactly the squares `FrontOf` counts (`openingWordLit`, `lib/engine/grid_words.dart`). A
+long press on one opening still lights that one only. "In front of" itself is unchanged:
+its card keeps its picture and lights nothing, because it explains the relation, which
+the picture shows, while the noun names what is on this board. *Why:* the owner's words;
+the noun is what the player looks for on the map.
 
 *Why made and not written:* the drawn places have 88 objects in the twelve everyday places and 54 in the four
 Christmas places (counted in `lib/data/settings.dart` and `christmas.dart` on 2026-12-02,
