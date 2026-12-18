@@ -546,13 +546,19 @@ village, the Cats' rooftops, still and alive): `output/scratch/more58/` (`before
   crown, the butterfly and the bee on their flowers, the owl on its crown, the seal in its
   ice hole. A person is kept off at draw time, as before (the board's `blocked`). Test:
   `critters_test.dart`, every case with a hedge and a tree, all modes.
-- **Their shadows** (same report): a walker, the frog and the snail cast a
-  soft shadow under their feet like the objects' (an oval in the shadows' ink, 0.3 at its
-  middle, its outer ring half that, 0.7 of the critter's width; `critterShadow`, painted by
-  `paintLife` before the critter); a flier sitting on the ground a faint one (0.12) that
-  fades as it rises and is gone a third of a square up; the swimmers, the dragonfly, the
-  waders, the bat, the spider and the four first ones but the snail cast none. Each lies on
-  its way's ground line, so a hop leaves it where it is.
+- **Their shadows** (APP-UX-077, since 2026-12-18; owner, the mouse in the Hall: "the mouse
+  shadow is too far under the mouse so the mouse looks like it's floating"): a critter on the
+  ground (a walker, the frog, the snail) stands with the lowest opaque pixels of its current
+  frame on its foot (`critterPlant`, from the table `critter_feet.dart` that
+  `tool/make_critter_feet.py` measures on the drawings; run it again after a redraw), and its
+  soft shadow (an oval in the shadows' ink, 0.3 at its middle, its outer ring half that, 0.7
+  of the drawn body's width; `critterShadow`, painted by `paintCritter` before the critter)
+  has its middle on the bottom of those pixels, touching them, across the middle of the body.
+  A sitting bird (the sparrow, the robin, the parrot, on the ground or a perch) has a faint
+  one (0.12) at its feet the same way; a flyer in the air has none (owner: "no shadow for
+  flyers": the butterfly, the bee, the dragonfly, a bird flying, the ladybird's flight, the
+  frog at the top of its hop); the swimmers (their ripples), the waders, the owl, the bat and
+  the spider none. What was true before: docs/History.md.
 - **How often** (owner: "critters now and then (one every 20-40 s, gone in a few seconds)"):
   one at a time, a new one every 20 to 40 s (start to start), staying 4 to 7 s
   (`critterVisits`), picked by weight (common 3, now and then 1, rare a quarter and at most

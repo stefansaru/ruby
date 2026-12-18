@@ -354,53 +354,6 @@ void main() {
     expect(drawnCount, greaterThan(100));
   });
 
-  test('APP-UX-038 a walking critter has a soft shadow under its feet, a '
-      'sitting flier a faint one that fades as it rises, a swimmer none', () {
-    const square = Rect.fromLTWH(0, 0, 64, 64);
-    final walker = Critter.values.firstWhere(
-      (Critter k) => k.way == CritterWay.walker,
-    );
-    final flier = Critter.values.firstWhere(
-      (Critter k) => k.way == CritterWay.flier,
-    );
-    final swimmer = Critter.values.firstWhere(
-      (Critter k) => k.way == CritterWay.swimmer,
-    );
-    CritterAt at(Critter k, double y) => (
-      kind: k,
-      square: 0,
-      frame: 0,
-      foot: Offset(16, y),
-      flip: false,
-      alpha: 1,
-    );
-    final (oval, dark) = critterShadow(at(walker, 29), square, 64, 32)!;
-    expect(dark, critterShadowAlpha);
-    // Under its feet: on its ground line, the middle of the square a little
-    // low (R26-2, 2026-12-14), centred on its foot.
-    expect(oval.center, const Offset(32, walkerGround * 2));
-    expect(oval.height, lessThan(oval.width));
-    final (_, faint) = critterShadow(at(flier, 28), square, 64, 32)!;
-    expect(faint, lessThan(dark));
-    final (high, higher) = critterShadow(at(flier, 22), square, 64, 32)!;
-    expect(higher, lessThan(faint));
-    // A flier's on its own ground line (28), the walker's at the middle.
-    expect(high.center.dy, 56, reason: 'on the ground');
-    expect(critterShadow(at(flier, 10), square, 64, 32), isNull);
-    expect(critterShadow(at(swimmer, 26), square, 64, 32), isNull);
-    // A crawler seen from above (the lizard): its shadow under the middle
-    // of its body, not under its tail (owner, 2026-12-14).
-    for (final k in seenFromAbove) {
-      final shadow = critterShadow(at(k, 29), square, 64, 32, 32);
-      if (shadow == null) continue; // a hanging spider casts none
-      final (body, _) = shadow;
-      final box = critterBox(at(k, 29), square, 64, 32, 32);
-      expect(body.center.dy, greaterThan(box.top + box.height * 0.4));
-      expect(body.center.dy, lessThan(box.top + box.height * 0.7));
-      expect(box.contains(body.center), isTrue, reason: k.name);
-    }
-  });
-
   test('APP-UX-038 a placed piece makes a critter scurry off; one never seen '
       'there does not come; a tapped critter hops', () {
     const spot = (kind: Critter.mouse, square: 4, area: 0);

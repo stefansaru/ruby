@@ -196,6 +196,7 @@ Criteria* (checkboxes), *Implementation*, *Related Tests*, *Related Requirements
 | [APP-UX-074](app_requirements/ux/APP-UX-074.md) | Z-order 31: While the Board Is Drawn, and Objects in Flight | UX, Board, Art, Z-order | 🟡 Built, not judged on a phone |
 | [APP-UX-075](app_requirements/ux/APP-UX-075.md) | Z-order 32: Things That Move Carry What They Hold | UX, Board, Art, Z-order | 🟡 Built, not judged on a phone |
 | [APP-UX-076](app_requirements/ux/APP-UX-076.md) | Z-order 33: The Door Scenes and the Book Pictures Keep the Same Order | UX, Board, Art, Z-order | 🟡 Built, not judged on a phone |
+| [APP-UX-077](app_requirements/ux/APP-UX-077.md) | A Critter's Shadow Right Under Its Feet; None for a Flyer | UX, Board, Art, Critters | 🟡 Built, not judged on a phone |
 
 ### App — Purchase
 

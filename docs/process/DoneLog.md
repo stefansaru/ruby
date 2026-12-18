@@ -4213,3 +4213,14 @@ The owner's answers to output/audit_2026-12-16/report.md (multiple choice). No p
   image: `objects/bookshelf_2` pale birch, `wide/bookcase_h1` honey, `wide/bookcase_h2` light oak;
   same footprints, lying across only. docs/Art.md 27. Pictures and four candidates for sapphire in
   output/scratch/more115. No pack changes.
+
+## The critters' shadows under their feet (2026-12-18, agent, more117)
+
+- Owner, 2026-12-18 (phone, the mouse in the Hall): "the mouse shadow is too far under the mouse
+  so the mouse looks like it's floating"; walkers' shadows right under their feet, touching; no
+  shadow for flyers. APP-UX-077: every grounded frame planted on its lowest opaque pixels (a
+  table measured on the drawings, `tool/make_critter_feet.py`), its shadow's middle on their
+  bottom edge, centred on the body; flyers in the air, swimmers, waders, stayers and the hanging
+  spider none; a sitting bird a faint one at its feet (the sparrow's new). Tests
+  `test/widgets/critter_feet_test.dart`. Pictures of every kind, before and after, at 4x in
+  output/scratch/more117. No pack changes.
