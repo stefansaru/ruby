@@ -4173,3 +4173,16 @@ The owner's answers to output/audit_2026-12-16/report.md (multiple choice). No p
   filter in its layer) and halved.
 - The walls' question to the owner, drawn three ways by `wallCover` (the board keeps the quarter):
   output/scratch/more110/walls_question.png. Sweep sheets by object kind in more110. No pack changes.
+
+## The other seven area variants (2026-12-18, agent, more112)
+
+- Owner, 2026-12-18 (multiple choice): the other 7 area variants of area_fit.md "Now". Drawn as
+  PixelLab DRAFTS (7 calls, 70 generations) and wired by area in `areaDrawings`: a brass globe
+  floor lamp in the public rooms, shop shelving for the bookcase in the shops and the Store Room,
+  a slatted teak outdoor corner bench, a round metal cafe table outdoors, a plank trestle table at
+  the markets and the Tea Garden, a garden stool outdoors and a station stool in the Waiting Room,
+  a mahogany corner desk in the Bank and on the Bridge. `Art.longBlank` takes the area's style (a
+  long or cornered table's blank). The standing trestle's legs redrawn by script; the corner
+  bench's L fitted to its squares; the corners' nw and sw mirrored. art_test covers the corner
+  ways and the blanks; docs/Art.md 23, ArtPipeline.md L35. Pictures and 35 candidates for
+  sapphire in output/scratch/more112. No pack changes.

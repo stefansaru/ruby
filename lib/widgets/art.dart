@@ -723,7 +723,15 @@ class Art {
   /// else the first way's (`_h1_blank` lying across, `_ne1_blank` with its
   /// empty quarter top right) turned to it, as [long] turns a first
   /// drawing. Null when neither is drawn.
-  LongArt? longBlank(String kind, Lie way, [Period? period]) {
+  ///
+  /// [style] (from [areaStyleOf]): the area's own blank of the way,
+  /// `wide/<name>_<style>_<way>1_blank`, where drawn (the market's trestle
+  /// table, the bank's corner desk; 2026-12-18); elsewhere the kind's.
+  LongArt? longBlank(String kind, Lie way, [Period? period, String? style]) {
+    final styled = 'wide/${artName(kind)}_${style}_${way.name}1$blankSuffix';
+    if (style != null && _drawnIn(styled, period)) {
+      return LongArt(inPeriod(styled, period)!, 0, name: styled);
+    }
     final base = 'wide/${artName(kind)}';
     final own = '${base}_${way.name}1$blankSuffix';
     if (_drawnIn(own, period)) {
@@ -1199,6 +1207,28 @@ const Map<String, int> oneSquareDrawings = <String, int>{'control desk': 3};
 /// - the beach volleyball net in the school Gym: steel posts, no guy ropes
 ///   (lying across only, as its own).
 ///
+/// The owner, 2026-12-18 (TODO, the other seven "Now"), drew the rest of
+/// area_fit.md's misfits, DRAFTS (output/scratch/more112):
+///
+/// - the home floor lamp (a fabric shade) in the public rooms, the Station
+///   Hall, Bakery, Post Office, the shops, the Bank and the hotel Lobby: a
+///   brass lamp with a glass globe;
+/// - the home bookcase in the Shop, Gift Shop, Toy Shop and the workshop's
+///   Store Room: shop shelving stocked with goods (lying across only, as its
+///   own);
+/// - the cushioned corner bench outdoors (Pier, Deck, Tea Garden, Terrace,
+///   Roof Terrace, Porch, Rooftop Garden, Sun Terrace, Jetty): a slatted
+///   teak bench, no cushions;
+/// - the indoor small table outdoors (Garden, Tea Garden, Terrace, Sun
+///   Terrace, Food Court): a round metal cafe table;
+/// - the dining long table at the Market, the Christmas Market and the Tea
+///   Garden: a plank trestle table (its blanks too: [Art.longBlank]);
+/// - the cushioned bar stool outdoors (Garden, Tea Garden, Terrace, Roof
+///   Terrace, Porch, Sun Terrace, Tea Stall): a metal garden stool; in the
+///   station's Waiting Room a wooden stool on an iron foot, a station seat;
+/// - the home desk with an old computer in the Bank and on the ship's
+///   Bridge: a mahogany desk with a green leather top (its blanks too).
+///
 /// Owner, 2026-12-13 evening (input/tall_choices.txt, A49 and A51): the
 /// stone steps are "unfit for an apartment; keep for museum, jungle etc.;
 /// regenerate with apartment stairs": the Apartment Building's Stairwell
@@ -1263,6 +1293,56 @@ const Map<String, Map<String, String>> areaDrawings =
         'Jetty': 'pier',
       },
       'volleyball net': <String, String>{'Gym': 'gym'},
+      'floor lamp': <String, String>{
+        'Station Hall': 'public',
+        'Bakery': 'public',
+        'Post Office': 'public',
+        'Shop': 'public',
+        'Gift Shop': 'public',
+        'Toy Shop': 'public',
+        'Bank': 'public',
+        'Lobby': 'public',
+      },
+      'bookcase': <String, String>{
+        'Shop': 'shop',
+        'Gift Shop': 'shop',
+        'Toy Shop': 'shop',
+        'Store Room': 'shop',
+      },
+      'corner bench': <String, String>{
+        'Pier': 'outdoor',
+        'Deck': 'outdoor',
+        'Tea Garden': 'outdoor',
+        'Terrace': 'outdoor',
+        'Roof Terrace': 'outdoor',
+        'Porch': 'outdoor',
+        'Rooftop Garden': 'outdoor',
+        'Sun Terrace': 'outdoor',
+        'Jetty': 'outdoor',
+      },
+      'small table': <String, String>{
+        'Garden': 'outdoor',
+        'Tea Garden': 'outdoor',
+        'Terrace': 'outdoor',
+        'Sun Terrace': 'outdoor',
+        'Food Court': 'outdoor',
+      },
+      'long table': <String, String>{
+        'Market': 'trestle',
+        'Christmas Market': 'trestle',
+        'Tea Garden': 'trestle',
+      },
+      'stool': <String, String>{
+        'Garden': 'garden',
+        'Tea Garden': 'garden',
+        'Terrace': 'garden',
+        'Roof Terrace': 'garden',
+        'Porch': 'garden',
+        'Sun Terrace': 'garden',
+        'Tea Stall': 'garden',
+        'Waiting Room': 'station',
+      },
+      'corner desk': <String, String>{'Bank': 'office', 'Bridge': 'office'},
     };
 
 /// The style of [kind]'s drawings in the area named [area], or null for

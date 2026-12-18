@@ -849,7 +849,8 @@ class BoardObjects {
     // (GEN-050). Its back to the nearer wall (APP-UX-016).
     // A table with a top of its room: its blank drawing (TODO 332).
     final top = _tops[group.first];
-    final blank = top == null ? null : art.longBlank(name, way, period);
+    final style = areaStyleOf(name, c.areas[cells.first.area].name);
+    final blank = top == null ? null : art.longBlank(name, way, period, style);
     final long =
         blank ??
         art.long(
@@ -859,7 +860,7 @@ class BoardObjects {
           mirror: mirrorAlong(c, group),
           back: (String d) => mirrorBack(c, group, d),
           period: period,
-          style: areaStyleOf(name, c.areas[cells.first.area].name),
+          style: style,
         );
     if (long == null) return null;
     var box = g.rectOf(cells.first.row, cells.first.col);

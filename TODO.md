@@ -2580,7 +2580,7 @@ in docs/History.md). Every item named here says what is left.
     Stall, Food Court), an office desk (office, police, post rooms, arena). Fourteen possible
     misfits for the owner to rule on: output/scratch/more89/area_fit.md, area_fit.png. Lesson L35
     in docs/ArtPipeline.md; docs/ArtSpecPixelLab.md 4.
-  - [ ] Owner: keep or draw an area variant, per row of area_fit.md (clock, barrier, floor lamp,
+  - [x] Owner: keep or draw an area variant, per row of area_fit.md (clock, barrier, floor lamp,
     reading lamp, bookcase, wardrobe, clothes rack, fence, corner bench, volleyball net, small
     table, long table, stool, corner desk). Owner 2026-12-16 (multiple choice): before bravo,
     draw area variants (PixelLab drafts) for the 7 clearest: reading lamp, wardrobe, clothes
@@ -2593,6 +2593,16 @@ in docs/History.md). Every item named here says what is left.
       only; fence: Stalls, Pier, Jetty; volleyball net: Gym); docs/Art.md 23, pictures in
       output/scratch/more99. Open: the owner's look on the phone, and the other 7 (floor lamp,
       bookcase, corner bench, small table, long table, stool, corner desk) after bravo.
+    - Done 2026-12-18 (worktree agent; owner 2026-12-18: the other 7 "Now"): drawn as DRAFTS
+      and wired in `areaDrawings`: floor lamp `public` (Station Hall, Bakery, Post Office, Shop,
+      Gift Shop, Toy Shop, Bank, Lobby: brass globe lamps); bookcase `shop` (Shop, Gift Shop, Toy
+      Shop, Store Room: shop shelving, across only); corner bench `outdoor` (Pier, Deck, Tea
+      Garden, Terrace, Roof Terrace, Porch, Rooftop Garden, Sun Terrace, Jetty: slatted teak);
+      small table `outdoor` (Garden, Tea Garden, Terrace, Sun Terrace, Food Court: round metal
+      cafe tables); long table `trestle` (Market, Christmas Market, Tea Garden); stool `garden`
+      (outdoor areas, Tea Stall) and `station` (Waiting Room); corner desk `office` (Bank,
+      Bridge). All 14 rows of area_fit.md drawn. PixelLab 70 generations; docs/Art.md 23;
+      pictures output/scratch/more112 (to_sapphire 35). Open: the owner's look on the phone.
 - Owner 2026-12-13 13:43 (input/solved_on_counter.png): "The painting is not behind the counter, it is on the counter": the solved line (and story/hint sentences about the found object) says the object is ON a staff counter ("found the painting on the checkout counter"); "behind" is only for a person standing on a staff counter's square (GEN-099); every language.
   - Superseded 2026-12-13 (worktree agent): since GEN-099 was retired nothing, the find
     included, stands on a staff counter's square, so no sentence says "behind" or "on" one.

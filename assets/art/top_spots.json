@@ -97,6 +97,18 @@
     25
    ]
   ],
+  "objects/small_table_outdoor_2_blank": [
+   [
+    32,
+    30
+   ]
+  ],
+  "objects/small_table_outdoor_blank": [
+   [
+    32,
+    32
+   ]
+  ],
   "vintage/objects/dining_table_2_blank": [
    [
     32,
@@ -469,6 +481,54 @@
     45
    ]
   ],
+  "wide/corner_desk_office_ne1_blank": [
+   [
+    34,
+    92
+   ],
+   [
+    20,
+    92
+   ],
+   [
+    49,
+    92
+   ]
+  ],
+  "wide/corner_desk_office_nw1_blank": [
+   [
+    94,
+    92
+   ],
+   [
+    79,
+    92
+   ],
+   [
+    108,
+    92
+   ]
+  ],
+  "wide/corner_desk_office_se1_blank": [
+   [
+    32,
+    45
+   ],
+   [
+    32,
+    26
+   ]
+  ],
+  "wide/corner_desk_office_sw1_blank": [
+   [
+    96,
+    45
+   ],
+   [
+    96,
+    26
+   ]
+  ],
   "wide/corner_desk_se1_blank": [
    [
     34,
@@ -835,6 +895,94 @@
    [
     107,
     27
+   ]
+  ],
+  "wide/long_table_trestle_h1_blank": [
+   [
+    37,
+    27
+   ],
+   [
+    21,
+    27
+   ],
+   [
+    53,
+    27
+   ],
+   [
+    91,
+    27
+   ],
+   [
+    75,
+    27
+   ],
+   [
+    107,
+    27
+   ]
+  ],
+  "wide/long_table_trestle_h2_blank": [
+   [
+    37,
+    27
+   ],
+   [
+    21,
+    27
+   ],
+   [
+    53,
+    27
+   ],
+   [
+    91,
+    27
+   ],
+   [
+    75,
+    27
+   ],
+   [
+    107,
+    27
+   ]
+  ],
+  "wide/long_table_trestle_v1_blank": [
+   [
+    32,
+    31
+   ],
+   [
+    32,
+    17
+   ],
+   [
+    32,
+    73
+   ],
+   [
+    32,
+    59
+   ]
+  ],
+  "wide/long_table_trestle_v2_blank": [
+   [
+    32,
+    31
+   ],
+   [
+    32,
+    17
+   ],
+   [
+    32,
+    73
+   ],
+   [
+    32,
+    59
    ]
   ],
   "wide/long_table_v1_blank": [
