@@ -269,6 +269,16 @@ roGlossary = <String, (String, String)>{
     'O fereastră se află pe o latură a unei căsuțe, într-un perete. Cine stă '
         'pe acea căsuță este în fața ei. Poți vedea prin ea.',
   ),
+  // The card the word "door" of "in front of a door" opens (owner,
+  // 2026-12-18: the door and the window of the statement tappable like
+  // "in front of"; every door counts, open or closed, GEN-097).
+  // Proposed copy, agent draft.
+  'door': (
+    'Ușă',
+    'O ușă se află pe o latură a unei căsuțe, într-un perete. Cine '
+        'stă pe acea căsuță este în fața ei. Deschisă sau închisă, '
+        'contează.',
+  ),
   // The ways of thinking a hint step can be. Agent draft (2026-12-12),
   // batch 9/10 of 2026-12-11; no native speaker has read it. `{oneOf}` is
   // "una dintre persoane", "unul dintre personaje"; `{oneX}` and
@@ -344,7 +354,7 @@ const String roOnCats =
     '**Pe** un obiect înseamnă pe căsuța lui. O pisică poate sta pe multe '
     // "Dacă o pisică este în ..., se socotește că este pe" follows the
     // English "Being in ... counts as being on it" (owner, 2026-12-08).
-    'obiecte: un taburet, o bibliotecă înaltă, un copac. Dacă o pisică este '
+    'obiecte: un taburet, o bibliotecă mare, un copac. Dacă o pisică este '
     // owner, 2026-12-06 (review walkthrough): a fireplace, not a table.
     '**în** copac, în cutie sau în coș, se socotește că este „pe” obiect. '
     'Altele, cum este un '

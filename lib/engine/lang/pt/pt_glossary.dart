@@ -187,6 +187,16 @@ brGlossary = <String, (String, String)>{
     'Janela',
     'Uma janela fica em um dos lados de um quadrado, em uma parede. Quem está nesse quadrado está em frente à janela. Dá para ver através dela.',
   ),
+  // The card the word "door" of "in front of a door" opens (owner,
+  // 2026-12-18: the door and the window of the statement tappable like
+  // "in front of"; every door counts, open or closed, GEN-097).
+  // Proposed copy, agent draft.
+  'door': (
+    'Porta',
+    'Uma porta fica em um dos lados de um quadrado, em uma '
+        'parede. Quem está nesse quadrado está em frente à porta. Aberta ou '
+        'fechada, ela conta.',
+  ),
   // The ways of thinking a hint step can be. Agent draft (2026-12-12),
   // batch 9/10 of 2026-12-11; no native speaker has read it. Said with
   // {um_dos} and {dois}, so no word has to agree with "pessoa" or "gato";
@@ -362,6 +372,16 @@ ptGlossary = <String, (String, String)>{
     'Janela',
     'Uma janela fica num dos lados de um quadrado, numa parede. Quem está nesse quadrado está em frente à janela. Vê-se através dela.',
   ),
+  // The card the word "door" of "in front of a door" opens (owner,
+  // 2026-12-18: the door and the window of the statement tappable like
+  // "in front of"; every door counts, open or closed, GEN-097).
+  // Proposed copy, agent draft.
+  'door': (
+    'Porta',
+    'Uma porta fica num dos lados de um quadrado, numa parede. '
+        'Quem está nesse quadrado está em frente à porta. Aberta ou fechada, '
+        'conta.',
+  ),
   // The hint steps' cards as Portugal reads them ("tu", "num", "tem de",
   // "pista", "etiqueta", "bate certo"). Agent draft (2026-12-12), batch
   // 9/10 of 2026-12-11; no native speaker has read it.
@@ -409,18 +429,18 @@ ptGlossary = <String, (String, String)>{
 /// Portugal: ChatGPT review + agent).
 const String brOnCats =
     'Estar **em** um objeto quer dizer estar no quadrado dele. Um gato pode '
-    // "estante alta", the tall bookcase of the owner's ruling, not either
+    // "estante grande", the large bookcase of the owner's ruling, not either
     // shelf (ChatGPT review, 2026-12-07).
     // "Estar em ... também conta como estar no objeto", the English "Being in
     // ... counts as being on it" (owner, 2026-12-08).
-    'ficar em muitos objetos: um banquinho, uma estante alta, uma árvore. Estar '
+    'ficar em muitos objetos: um banquinho, uma estante grande, uma árvore. Estar '
     '**em** uma árvore, uma caixa ou um cesto também conta como estar no objeto. '
     // owner, 2026-12-06 (review walkthrough): a fireplace, not a table.
     'Outros, como uma lareira, ocupam o quadrado inteiro e nenhum gato pode '
     'ficar ali. Os gatos não entram na água.';
 const String ptOnCats =
     'Estar **num** objeto quer dizer estar no quadrado dele. Um gato pode '
-    'ficar em muitos objetos: um banquinho, uma estante alta, uma árvore. Estar '
+    'ficar em muitos objetos: um banquinho, uma estante grande, uma árvore. Estar '
     '**numa** árvore, numa caixa ou num cesto também conta como estar no objeto. '
     // owner, 2026-12-06 (review walkthrough): a fireplace, not a table.
     'Outros, como uma lareira, ocupam o quadrado inteiro e nenhum gato pode '

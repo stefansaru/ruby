@@ -217,6 +217,16 @@ itGlossary = <String, (String, String)>{
     'Una finestra si trova su un lato di una casella, in un muro. Chi è in '
         'quella casella è davanti alla finestra. Ci si vede attraverso.',
   ),
+  // The card the word "door" of "in front of a door" opens (owner,
+  // 2026-12-18: the door and the window of the statement tappable like
+  // "in front of"; every door counts, open or closed, GEN-097).
+  // Proposed copy, agent draft.
+  'door': (
+    'Porta',
+    'Una porta si trova su un lato di una casella, in un muro. '
+        'Chi è in quella casella è davanti alla porta. Aperta o chiusa, '
+        'conta.',
+  ),
   // The ways of thinking a hint step can be. Agent draft (2026-12-12),
   // batch 9/10 of 2026-12-11; no native speaker has read it. Said with
   // {un} and {unos}, so no word has to agree with "persona" or "gatto".
@@ -290,7 +300,7 @@ itGlossary = <String, (String, String)>{
 /// tree named, "su un albero" (ChatGPT review, 2026-12-07).
 const String itOnCats =
     '**Su** un oggetto vuol dire nella sua casella. Un gatto può stare su '
-    'molti oggetti: uno sgabello, una libreria alta, un albero. Stare **su** un '
+    'molti oggetti: uno sgabello, una libreria grande, un albero. Stare **su** un '
     'albero, **in** una scatola o **in** un cestino conta come stare su '
     "quell'oggetto. Altri oggetti, come un camino, occupano la loro casella "
     "e lì non può stare nessun gatto. I gatti non entrano nell'acqua.";

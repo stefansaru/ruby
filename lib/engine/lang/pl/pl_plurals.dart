@@ -97,11 +97,11 @@ const Map<String, Thing> plPlurals = <String, Thing>{
   'boat': Thing(G.pn, 'łódki', 'łódek', 'łódki', null, 'łódkach'),
   'bookcase': Thing(
     G.pn,
-    'wysokie biblioteczki',
-    'wysokich biblioteczek',
-    'wysokie biblioteczki',
+    'duże biblioteczki',
+    'dużych biblioteczek',
+    'duże biblioteczki',
     null,
-    'wysokich biblioteczkach',
+    'dużych biblioteczkach',
   ),
   'bookshelf': Thing(
     G.pn,

@@ -1502,7 +1502,8 @@ we should generate separately the vertical objects").
   (`long_pairs_1.png` to `long_pairs_5.png`, `long_pairs_40px.png`): does it
   read as the same object the other way? Yes: bed, car, boat, tractor,
   lifeboat, canoe, sofa, sleigh, long table, counter, hedge, long sofa, picnic
-  blanket, log pile; the bookcase too, as a tall bookcase seen from the front.
+  blanket, log pile; the bookcase too, as a tall bookcase seen from the front (named the "large bookcase" since
+  2026-12-18, owner: one small, the other big).
   No: the fence (a railway track or a ladder lying on the ground) and the long
   bench (a slatted crate or a door on two legs). Those four drawings are not
   in the game (`LONG_UNUSABLE`); the second try, `objects_long_25`, gave the

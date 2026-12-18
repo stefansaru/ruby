@@ -633,6 +633,8 @@ Until then, and in the Word books `tool/make_book.py` still makes until phase 2:
   larga"). It is drawn standing up, so since then its name says "tall": en "tall
   bookcase", ro "bibliotecă înaltă", es "estantería alta", fr "bibliothèque haute", pl
   "wysoka biblioteczka", pt "estante alta" (owner, problem 112: "Every language").
+  Replaced on 2026-12-18 by the "large bookcase" in every language (owner: "a person
+  looking at the map could tell that one is small and the other big"; docs/features/Translation.md).
 
 ## 2026-12-04
 

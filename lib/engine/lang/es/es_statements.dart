@@ -267,7 +267,7 @@ mixin EsStatements on WordingBase, EsNames, EsCommon {
       case FrontOf(:final bool door):
         final o = esOpenings[door ? 'door' : 'window']!;
         return '$was ${term('front', 'delante de')} '
-            '${neg ? o.ningun : o.un} **${o.word}**';
+            '${neg ? o.ningun : o.un} **${term(door ? 'door' : 'window', o.word)}**';
       case InRow(:final row):
         return '$was en la **${term('rowcol', 'fila ${row + 1}')}**$ofGrid';
       case InCol(:final col):

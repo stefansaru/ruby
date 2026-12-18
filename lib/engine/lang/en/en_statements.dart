@@ -389,8 +389,10 @@ mixin EnStatements on WordingBase, EnCommon {
                   '$sides$area'
             : '$had ${aObject(c, kind)} on exactly **$exactly** $sides$area';
       case FrontOf(:final bool door):
-        return '$be ${term('front', 'in front of')} '
-            '${a(name(NameKind.opening, door ? 'door' : 'window'))}';
+        // The door or window a term too (owner, 2026-12-18, APP-UX-004).
+        final opening = name(NameKind.opening, door ? 'door' : 'window');
+        return '$be ${term('front', 'in front of')} ${article(opening)} '
+            '**${term(door ? 'door' : 'window', opening)}**';
       case InRow(:final row):
         return '$be in **${term('rowcol', 'row ${row + 1}')}**$ofGrid';
       case InCol(:final col):

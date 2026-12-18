@@ -320,7 +320,7 @@ mixin PtStatements on WordingBase, PtNames, PtCommon {
       case FrontOf(:final bool door):
         final n = nounOf(NameKind.opening, door ? 'door' : 'window');
         return '$nao$estava ${term('front', 'em frente a')} '
-            '${neg ? nenhum(n) : um(n)} **${n.$1}**';
+            '${neg ? nenhum(n) : um(n)} **${term(door ? 'door' : 'window', n.$1)}**';
       case InRow(:final row):
         return '$nao$estava na **${term('rowcol', 'linha ${row + 1}')}**'
             '$ofGrid';

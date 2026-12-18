@@ -96,15 +96,19 @@ class LessonSpots {
     return out;
   }
 
-  /// The holes of `ObjectSpotlight`: the squares [lit] and the door or
-  /// window [opening] on the screen, at any zoom, each cut to the window the
+  /// The holes of `ObjectSpotlight`: the squares [lit] and the doors or
+  /// windows [openings] on the screen, at any zoom, each cut to the window the
   /// grids are seen through ([zoomKey]'s box), so that a square zoomed out
   /// of sight opens no hole over the cards (owner, 2026-12-05, problem 107;
   /// APP-UX-004).
-  List<Rect> objectHoles(Set<int> lit, Opening? opening, GlobalKey zoomKey) {
+  List<Rect> objectHoles(
+    Set<int> lit,
+    List<Opening> openings,
+    GlobalKey zoomKey,
+  ) {
     final all = <Rect>[
       ...cellRects(lit.toList()),
-      if (opening != null) ...openingRects(opening),
+      for (final o in openings) ...openingRects(o),
     ];
     final box = zoomKey.currentContext?.findRenderObject();
     final window = box is RenderBox && box.hasSize

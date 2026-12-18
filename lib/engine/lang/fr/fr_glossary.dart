@@ -251,6 +251,16 @@ frGlossary = <String, (String, String)>{
     "Une fenêtre se trouve sur un côté d'une case, dans un mur. Sur cette "
         'case, on est devant la fenêtre. On voit à travers.',
   ),
+  // The card the word "door" of "in front of a door" opens (owner,
+  // 2026-12-18: the door and the window of the statement tappable like
+  // "in front of"; every door counts, open or closed, GEN-097).
+  // Proposed copy, agent draft.
+  'door': (
+    'Porte',
+    "Une porte se trouve sur un côté d'une case, dans un mur. "
+        'Sur cette case, on est devant la porte. Ouverte ou fermée, elle '
+        'compte.',
+  ),
   // The ways of thinking a hint step can be. Agent draft (2026-12-12),
   // batch 9/10 of 2026-12-11; no native speaker has read it. Said with
   // {one} and {ones}, so no word has to agree with "personne" or "chat".
@@ -324,11 +334,11 @@ frGlossary = <String, (String, String)>{
 /// Agent draft (TODO 142).
 const String frOnCats =
     '**Sur** un objet veut dire sur sa case. Un chat peut être sur beaucoup '
-    // « bibliothèque haute », the tall bookcase's whole name: « une
+    // « grande bibliothèque », the large bookcase's whole name: « une
     // bibliothèque » could be the small one (ChatGPT review, 2026-12-07).
     // « Être dans ..., c'est comme être dessus » follows the English "Being
     // in ... counts as being on it" (owner, 2026-12-08).
-    "d'objets : un tabouret, une bibliothèque haute, un arbre. Être **dans** "
+    "d'objets : un tabouret, une grande bibliothèque, un arbre. Être **dans** "
     'un arbre, un '
     // owner, 2026-12-06 (review walkthrough): a fireplace, not a table.
     "carton ou un panier, c'est comme être dessus. D'autres, comme une "

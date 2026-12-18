@@ -160,7 +160,7 @@ void main() {
         '## Settled, not to be fixed',
         'Nothing is stolen in any mode',
         '"People", never "suspects"',
-        'TALL bookcase',
+        'LARGE bookcase',
         'Toy Workshop',
         "tab is the room's whole name",
         'IN the bathtub',

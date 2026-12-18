@@ -4233,3 +4233,15 @@ The owner's answers to output/audit_2026-12-16/report.md (multiple choice). No p
   landscape: a strip of the bar's wood across the page under the phone's bar (`side-top`), and
   light icons over the wood (`BarScaffold`, APP-UX-033); portrait unchanged. Tests in
   door_scene_test and landscape_bar_test. No pack changes.
+
+## The large bookcase; the door and the window of "in front of" tappable (2026-12-18, agent)
+
+- Owner, 2026-12-18 (before bravo): "large" instead of "tall" for the bookcase, in every
+  language: en "large bookcase", de "großes Bücherregal", fr "grande bibliothèque", it
+  "libreria grande", es "estantería grande", pt "estante grande", ro "bibliotecă mare", pl "duża
+  biblioteczka". The packs store kinds only: no pack changes (dry run identical).
+- The same day: the noun of "in front of a door / window" is a link in all ten languages, to
+  the window's card or a new door card (proposed copy); tapped, every window (every door) of
+  the case and the squares in front of each are lit (`openingWordLit`, `TermLit.openings`;
+  APP-UX-004). "In front of" unchanged. Tests `test/engine/grid_words_test.dart`,
+  `test/lang/front_words_test.dart`, `test/screens/object_lit_test.dart`.

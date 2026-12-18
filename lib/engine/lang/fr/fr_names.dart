@@ -226,7 +226,7 @@ const Map<String, FrNoun> frPlurals = <String, FrNoun>{
   'bin': FrNoun('poubelles', _fp),
   'blackboard': FrNoun('tableaux noirs', _mp),
   'boat': FrNoun('barques', _fp),
-  'bookcase': FrNoun('bibliothèques hautes', _fp),
+  'bookcase': FrNoun('grandes bibliothèques', _fp),
   'bookshelf': FrNoun('petites bibliothèques', _fp),
   'bread oven': FrNoun('fours à pain', _mp),
   'bread rack': FrNoun('étagères à pain', _fp),
@@ -363,7 +363,8 @@ const Map<String, FrNoun> frObjects = <String, FrNoun>{
   // bookshelf / wide bookcase, flower bush / berry bush; GEN-069). Agent draft.
   // "Tall" since 2026-12-07 (owner, problem 112: the bookcase is drawn
   // standing up, "Every language"); "wide" until then. Agent draft.
-  'bookcase': FrNoun('bibliothèque haute', _f),
+  // Large since 2026-12-18 (owner: "a person looking at the map could tell that one is small and the other big"); « grande ».
+  'bookcase': FrNoun('grande bibliothèque', _f),
   'hedge': FrNoun('haie', _f, h: true),
   'corner sofa': FrNoun("canapé d'angle", _m),
   // agent draft 2026-12-11 (owner: no vague object names)

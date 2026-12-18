@@ -813,7 +813,7 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
 
   /// The holes of [ObjectSpotlight] (`LessonSpots.objectHoles`).
   List<Rect> _objectHoles() =>
-      spots.objectHoles(objectLit.squares, objectLit.opening, zoomKey);
+      spots.objectHoles(objectLit.squares, objectLit.openings, zoomKey);
 
   /// Where what a step speaks of is on the screen (`LessonSpots`).
   late final LessonSpots spots = LessonSpots(
@@ -1253,7 +1253,7 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
   /// grid, seen through the grey while the card is open ([ObjectSpotlight]),
   /// with no border; and the door or window whose card is up (owner,
   /// 2026-12-13). Empty when no object's card is.
-  TermLit objectLit = (squares: const <int>{}, opening: null);
+  TermLit objectLit = noTermLit;
 
   /// Start again: the board is cleared at once, with no question, and one
   /// Undo brings it back (owner, 2026-12-02: "No question, Undo is
@@ -1685,7 +1685,7 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
               onMiss: _miss,
             ),
           ),
-        if (objectLit.squares.isNotEmpty || objectLit.opening != null)
+        if (objectLit.squares.isNotEmpty || objectLit.openings.isNotEmpty)
           Positioned.fill(
             child: ObjectSpotlight(
               key: const ValueKey<String>('object-spotlight'),

@@ -330,7 +330,11 @@ mixin RoStatements on WordingBase, RoNames, RoCommon {
             '${term('sides', 'laturile')} $whose$area';
       case FrontOf(:final bool door):
         final o = roOpenings[door ? 'door' : 'window']!;
-        return '$be ${term('front', 'în fața')} ${neg ? o.$3 : o.$2}';
+        // "unei **ferestre**", its noun a term (owner, 2026-12-18).
+        final said = neg ? o.$3 : o.$2;
+        final word = said.split('**')[1];
+        return '$be ${term('front', 'în fața')} '
+            '${said.replaceFirst('**$word**', '**${term(door ? 'door' : 'window', word)}**')}';
       case InRow(:final row):
         return '$be pe **${term('rowcol', 'rândul ${row + 1}')}**'
             '${two ? ' al ${term('twogrids', 'grilei')} ${plural ? 'lor' : 'sale'}' : ''}';

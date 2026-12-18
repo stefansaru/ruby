@@ -232,6 +232,15 @@ enGlossary = <String, (String, String)>{
     'A window sits on one side of a square, in a wall. Whoever stands on '
         'that square is in front of it. You can see through it.',
   ),
+  // The card the word "door" of "in front of a door" opens (owner,
+  // 2026-12-18: the door and the window of the statement tappable like
+  // "in front of"; every door counts, open or closed, GEN-097).
+  // Proposed copy, agent draft.
+  'door': (
+    'Door',
+    'A door sits on one side of a square, in a wall. Whoever stands '
+        'on that square is in front of it. Open or closed, it counts.',
+  ),
   // The ways of thinking a hint step can be, whose label opens these cards
   // (owner, 2026-12-11, batch 9: "a label per hint step", the labels of
   // docs/features/Hints.md as proposed on 2026-12-10). From the examples
@@ -304,10 +313,10 @@ enGlossary = <String, (String, String)>{
 /// tables since 2026-12-05 (GEN-073); "like a table" until then. "a tall
 /// bookcase" and "Being in ... counts as being on it" (owner, 2026-12-08,
 /// the walkthrough of the open decisions: the bookcase a cat climbs is the
-/// tall one, and "In a tree ... counts as on it" lacked its verb).
+/// tall one ("large" since 2026-12-18), and "In a tree ... counts as on it" lacked its verb).
 const String enOnCats =
     '**On** an object means on its square. A cat can be on many objects: a '
-    'stool, a tall bookcase, a tree. Being **in** a tree, a box or a basket '
+    'stool, a large bookcase, a tree. Being **in** a tree, a box or a basket '
     'counts as being on it. Others, like a fireplace, fill their square and no cat can be there. '
     "Cats don't go in the water.";
 

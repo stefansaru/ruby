@@ -274,7 +274,8 @@ mixin DeStatements on WordingBase, DeCommon {
         final art = deArticle(d, DeCase.dat, n.g);
         return DePhrase(
           be,
-          '${term('front', 'vor')} ${neg ? '**$art**' : art} **${n.word}**',
+          '${term('front', 'vor')} ${neg ? '**$art**' : art} '
+          '**${term(door ? 'door' : 'window', n.word)}**',
         );
       case InRow(:final row):
         return DePhrase(
