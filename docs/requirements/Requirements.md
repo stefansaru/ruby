@@ -199,6 +199,7 @@ Criteria* (checkboxes), *Implementation*, *Related Tests*, *Related Requirements
 | [APP-UX-077](app_requirements/ux/APP-UX-077.md) | A Critter's Shadow Right Under Its Feet; None for a Flyer | UX, Board, Art, Critters | 🟡 Built, not judged on a phone |
 | [APP-UX-078](app_requirements/ux/APP-UX-078.md) | Z-order 34: Every Top Wall Stands Wholly Above Its Line | UX, Board, Art, Z-order | 🟡 Built, not judged on a phone |
 | [APP-UX-079](app_requirements/ux/APP-UX-079.md) | Z-order 35: A Table's Tops Rise Over the Board's Top Wall | UX, Board, Art, Z-order | 🟡 Built, not judged on a phone |
+| [APP-UX-080](app_requirements/ux/APP-UX-080.md) | No Critter Drawn Cut at the Edge of Its Frame, No Part That Comes and Goes | UX, Board, Art, Critters | 🟡 Built, not judged on a phone |
 
 ### App — Purchase
 
