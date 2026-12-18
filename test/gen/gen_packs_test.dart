@@ -2,8 +2,9 @@
 // level (owner, 2026-12-09: "We should include all the book levels in the
 // app", ruled "Inside the 200 of their level"), made by the generator with
 // the packs since 2026-12-11 (owner: "no need to freeze anything").
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
-import 'package:ruby/data/books/books.dart';
 import 'package:ruby/gen/gen_book.dart';
 import 'package:ruby/gen/gen_campaign.dart';
 import 'package:ruby/gen/gen_config.dart';
@@ -50,15 +51,59 @@ void main() {
         for (final c in bookCampaign(b)) c.id,
     });
     expect(placed, hasLength(360));
-    // In page order: the numbers the codes give, rising.
-    for (final e in bookEditions) {
-      final number = <String, int>{for (final c in e.cases) c.id: c.number};
-      final order = <int>[
-        for (final c in bookSlotsFor(e.mode == 'detective' ? 'easy' : e.mode))
-          if (number[c.id] case final int n) n,
-      ];
-      expect(order, isNotEmpty, reason: e.mode);
-      expect(order, List<int>.of(order)..sort(), reason: e.mode);
+    // In the book's own fixed order, the plan's (GEN-085 as amended on
+    // 2026-12-18, "Cut the loop"): never the printed numbers.
+    for (final b in books) {
+      final name = b == 'detective' ? null : b;
+      final got = name != null
+          ? bookSlotsFor(name)
+          : <GenConfig>[for (final t in Tier.values) ...bookSlotsFor(t.name)];
+      final plan = <String>[for (final c in bookCampaign(b)) c.id];
+      final at = <int>[for (final c in got) plan.indexOf(c.id)];
+      if (name != null) {
+        expect(at, List<int>.generate(plan.length, (int i) => i), reason: b);
+      }
+      for (final t in Tier.values) {
+        final level = <int>[
+          for (final c in got)
+            if (c.tier == t) plan.indexOf(c.id),
+        ];
+        expect(level, List<int>.of(level)..sort(), reason: '$b ${t.name}');
+      }
+    }
+  });
+
+  test('GEN-085 the packs do not depend on the numbering of the books: the '
+      'generator reads no printed number, so renumbering a book changes no '
+      'pack', () {
+    // Owner, 2026-12-18, "Cut the loop": `tool/number_book.dart` writes
+    // lib/data/books/book_codes.*, which no file of the generator but the
+    // numbering's own (book_codes.dart) may read.
+    for (final f in Directory('lib/gen').listSync().whereType<File>()) {
+      if (f.path.replaceAll(r'\', '/').endsWith('/book_codes.dart')) continue;
+      expect(
+        f.readAsStringSync(),
+        isNot(contains('data/books/book_codes')),
+        reason: f.path,
+      );
+    }
+    final names = <String>[
+      for (final t in Tier.values) t.name,
+      catPack,
+      christmasPack,
+    ];
+    // Shuffling every printed number would leave every pack's slots where
+    // they are: bookSlotsFor is the plan, whatever the codes say.
+    for (final name in names) {
+      final mode = packMode(name);
+      expect(
+        <String>[for (final c in bookSlotsFor(name)) c.id],
+        <String>[
+          for (final c in bookCampaign(mode))
+            if (mode != 'detective' || c.tier.name == name) c.id,
+        ],
+        reason: name,
+      );
     }
   });
 

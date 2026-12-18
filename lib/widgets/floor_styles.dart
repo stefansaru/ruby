@@ -39,7 +39,16 @@ String floorStyleName(String floor, int style) =>
 
 /// The style of every area of [c], by the area's index (0 for an area
 /// whose floor has one drawing).
-List<int> floorStyles(CaseDef c) {
+List<int> floorStyles(CaseDef c) => _styles(c).$1;
+
+/// Whether [floorStyles] keeps every two touching areas of one floor apart
+/// in [c]: false only where the floor has too few drawings for the areas
+/// that touch (three stone areas each touching the other two, with two
+/// stones: cat-tutorial-178 of the packs of 2026-12-18), which first fit
+/// then styles as before.
+bool floorStylesApart(CaseDef c) => _styles(c).$2;
+
+(List<int>, bool) _styles(CaseDef c) {
   final floors = <String?>[for (final a in c.areas) floorOf(a.name, c.setting)];
   final touching = <int, Set<int>>{};
   for (final x in c.cells) {
@@ -52,6 +61,29 @@ List<int> floorStyles(CaseDef c) {
     }
   }
   final out = List<int>.filled(c.areas.length, 0);
+  // Each area in turn takes the lowest style no earlier neighbour holds; a
+  // dead end goes back and tries the next style of an earlier area (since
+  // 2026-12-18: cat-tutorial-178's Courtyard and Stairwell shared a stone,
+  // the first-fit pass having spent both stones). Where first fit
+  // succeeds, the search finds the same styles, so no other board changed.
+  bool place(int a) {
+    if (a == c.areas.length) return true;
+    final count = floorStyleCounts[floors[a]] ?? 1;
+    if (count <= 1) return place(a + 1);
+    final taken = <int>{
+      for (final b in touching[a] ?? const <int>{})
+        if (b < a) out[b],
+    };
+    for (var style = 0; style < count; style++) {
+      if (taken.contains(style)) continue;
+      out[a] = style;
+      if (place(a + 1)) return true;
+    }
+    return false;
+  }
+
+  if (place(0)) return (out, true);
+  // No way to keep every pair apart: first fit, as before.
   for (var a = 0; a < c.areas.length; a++) {
     final count = floorStyleCounts[floors[a]] ?? 1;
     if (count <= 1) continue;
@@ -65,7 +97,7 @@ List<int> floorStyles(CaseDef c) {
     }
     out[a] = style % count;
   }
-  return out;
+  return (out, false);
 }
 
 /// The floors drawn in planks, whose planks run one way.

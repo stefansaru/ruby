@@ -169,6 +169,13 @@ class WordingEnUs extends WordingEnGb {
   @override
   String get licencesSearchHint => 'Search licenses';
 
+  /// "recognize": American spelling of the approved line (owner,
+  /// 2026-12-18, "Take all three").
+  @override
+  String get bookCodeUnknown =>
+      "The game doesn't recognize this book code. Check the code or update "
+      'the game.';
+
   /// "written around the grid": "round" is British (ChatGPT + Gemini review
   /// of en-US, 2026-12-06; the lessons already say "all around").
   @override

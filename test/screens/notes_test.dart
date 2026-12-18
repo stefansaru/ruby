@@ -70,11 +70,19 @@ double _turn(WidgetTester tester) {
 }
 
 /// A square of bare floor nobody is meant to stand on.
+/// A free square that is not in the solution and has no door or window on
+/// any side (a long press there opens the opening's card since 2026-12-18;
+/// the packs made again that day put a window by the first such square).
 int _spare(CaseDef c) => c.cells
     .map((Cell x) => x.index)
     .firstWhere(
       (int x) =>
-          c.canOccupy(x) && c.cells[x].kind < 0 && !c.solution!.contains(x),
+          c.canOccupy(x) &&
+          c.cells[x].kind < 0 &&
+          !c.solution!.contains(x) &&
+          !c.openings.any(
+            (Opening o) => o.cell == x || c.neighbor(o.cell, o.side) == x,
+          ),
     );
 
 void main() {

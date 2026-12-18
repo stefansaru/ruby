@@ -3,12 +3,12 @@
 // its shell's rim, and a street lamp stands with its base about the middle
 // of its square, its post rising into the square above (over the column
 // numbers in row 1).
+
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:ruby/data/cases.dart';
 import 'package:ruby/engine/case_text.dart';
 import 'package:ruby/engine/model.dart';
 import 'package:ruby/engine/session.dart';
@@ -17,15 +17,15 @@ import 'package:ruby/widgets/art.dart';
 import 'package:ruby/widgets/board_objects.dart';
 import 'package:ruby/widgets/case_grid.dart';
 
+import '../support/audited_cases.dart';
 import '../support/fonts.dart';
 
 const Size _box = Size(400, 400);
 final GlobalKey _boundary = GlobalKey();
 
-/// easy-055 as the pack has it.
-String train() =>
-    <String>[for (final p in casePacks.values) ...p]
-        .firstWhere((t) => t.startsWith('case easy-055\n'));
+/// easy-055 as the pack had it before the packs were made again on
+/// 2026-12-18 (kept, as the owner looked at its train).
+String train() => auditedText('easy-055');
 
 Future<(int, ByteData)> shot(WidgetTester tester, CaseDef c) async {
   await tester.pumpWidget(
@@ -72,40 +72,43 @@ bool reddish(int rgba) {
 }
 
 void main() {
-  testWidgets('APP-UX-046 APP-UX-043 the objects inside a car are drawn over its '
-      "shell's rim (owner, 2026-12-13: \"chairs appear behind the train "
-      'outer shell")', (tester) async {
-    await tester.runAsync(Art.load);
-    addTearDown(() => Art.loaded.value = null);
-    // The game's fonts: the area's name in its pixel face, not the test's
-    // solid boxes over the rim.
-    await loadGameFonts(tester);
-    final text = train();
-    final c = parseCase(text);
-    // The same board without the seats and table of the 2nd Class.
-    final bare = parseCase(
-      text
-          .replaceFirst('Cy1 Cy1', 'C.. C..')
-          .replaceFirst('kind y sit seat pair table\n', '')
-          .replaceFirst('clue D is beside y\n', ''),
-    );
-    final g = GridGeometry(c.grids.first, _box);
-    final now = await shot(tester, c);
-    final without = await shot(tester, bare);
-    // Down the right seat (row 2, column 4, past the area's name): where
-    // the empty car shows its red rim, the seat shows instead.
-    final square = g.rectOf(1, 3);
-    final x = square.left + square.width * 0.55;
-    final rim = <double>[
-      for (var y = square.top; y < square.top + square.height * 0.3; y++)
-        if (reddish(at(without, Offset(x, y)))) y,
-    ];
-    expect(rim, isNotEmpty);
-    final covered = rim.where(
-      (y) => at(now, Offset(x, y)) != at(without, Offset(x, y)),
-    );
-    expect(covered.length, greaterThan(rim.length * 0.8));
-  });
+  testWidgets(
+    'APP-UX-046 APP-UX-043 the objects inside a car are drawn over its '
+    "shell's rim (owner, 2026-12-13: \"chairs appear behind the train "
+    'outer shell")',
+    (tester) async {
+      await tester.runAsync(Art.load);
+      addTearDown(() => Art.loaded.value = null);
+      // The game's fonts: the area's name in its pixel face, not the test's
+      // solid boxes over the rim.
+      await loadGameFonts(tester);
+      final text = train();
+      final c = parseCase(text);
+      // The same board without the seats and table of the 2nd Class.
+      final bare = parseCase(
+        text
+            .replaceFirst('Cy1 Cy1', 'C.. C..')
+            .replaceFirst('kind y sit seat pair table\n', '')
+            .replaceFirst('clue D is beside y\n', ''),
+      );
+      final g = GridGeometry(c.grids.first, _box);
+      final now = await shot(tester, c);
+      final without = await shot(tester, bare);
+      // Down the right seat (row 2, column 4, past the area's name): where
+      // the empty car shows its red rim, the seat shows instead.
+      final square = g.rectOf(1, 3);
+      final x = square.left + square.width * 0.55;
+      final rim = <double>[
+        for (var y = square.top; y < square.top + square.height * 0.3; y++)
+          if (reddish(at(without, Offset(x, y)))) y,
+      ];
+      expect(rim, isNotEmpty);
+      final covered = rim.where(
+        (y) => at(now, Offset(x, y)) != at(without, Offset(x, y)),
+      );
+      expect(covered.length, greaterThan(rim.length * 0.8));
+    },
+  );
 
   testWidgets('APP-UX-043 a street lamp stands about the middle of its square '
       'and rises over the column numbers in row 1 (owner, 2026-12-13)', (

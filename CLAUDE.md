@@ -30,7 +30,7 @@ waits for his judgement):
   hundred (the easiest, id `tutorial`, shown as "Very easy"; the last, id `huge`, "Very
   hard", grids of 10 to 12); plus the fifteen lessons. The 120 cases of each mode's
   printed book stand among the 200 of their level, made with the packs since 2026-12-11
-  (GEN-085, no longer frozen), and the case bar shows a book icon on them. Every case is
+  (GEN-085; frozen since 2026-12-18, GEN-108), and the case bar shows a book icon on them. Every case is
   one puzzle with only the statements on its cards (GEN-065); "had X in her column" is
   false on an X (GEN-066); no case has a title since 2026-12-11, only a lesson (GEN-033).
   The Train is a station since 2026-12-12, cars two squares wide (GEN-100); the Vintage

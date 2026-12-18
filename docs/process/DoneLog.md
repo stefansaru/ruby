@@ -4285,3 +4285,21 @@ The owner's answers to output/audit_2026-12-16/report.md (multiple choice). No p
   `test/widgets/opening_light_test.dart` (every place of every pack: the light equals the rect
   the painter drew; fails on main). Sheet in output/scratch/more119/
   opening_light_before_after.png (book-detective-03-25). No pack changes.
+## The books' order, the bottom edge, the code lines and the freeze (2026-12-18, agent)
+
+- Owner, 2026-12-18, by multiple choice before bravo. "Cut the loop": `bookSlotsFor` keeps a
+  pack's book slots in the book's own fixed order (`bookCampaign`), no longer in the printed
+  numbers, so renumbering a book changes no pack (GEN-085 amended; test in gen_packs_test).
+  "No openings there": no window on the board's bottom edge, which has no wall since that day
+  (`bottomEdge`, `bottomOpening` in checkShipped; GEN-107, bottom_edge_test; the doors were
+  never there); a room whose only outer wall is that edge keeps a lamp (GEN-088). All packs
+  made again: 3160 of the 3600 cases changed (330 of the 360 book cases). Tests that read one
+  case's board now read it as the owner saw it (`test/support/audited_cases.txt`); the floor
+  styles search back instead of first fit (cat-tutorial-178's three stone areas touch each
+  other, two stones: counted, not apart); the door clues of GEN-097 held to a fifth a level
+  (Cats Expert 45 of 183). "Take all three": `bookCodePrompt`, `bookCodeTypo`, `bookCodeUnknown` in all ten
+  languages from ChatGPT's corrected lines (en-US "recognize"). "Codes and cases": the 360
+  book cases frozen in `lib/data/books/frozen_cases.dart` (`tool/freeze_books.dart`), carried
+  into the packs verbatim by every regeneration (`slotText`; GEN-108, book_freeze_test);
+  docs/features/Books.md "The freeze", BookCodes.md, Releases.md "Freezing the books". The
+  books were not renumbered (needs the ten-language pictures).

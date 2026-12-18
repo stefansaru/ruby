@@ -4,16 +4,17 @@
 /// mode"). A pack of two hundred holds the book's slots of that level,
 /// spread evenly through it, and the pack's own slots in the places left.
 ///
-/// Since 2026-12-11 a book's slot is made by the generator like any other,
-/// with today's rules, on every regeneration (owner: "We should have an
-/// homogenous set of grids for both the books and the app, so it's ok to
-/// keep working on them, no need to freeze anything. I will tell you when
-/// the release happens"): the book tool takes its cases from the packs, so
-/// the printed books and the app show the same grids. Until then the book
-/// cases were frozen text that the packs carried as it was printed.
+/// Since 2026-12-18 the 360 book cases are frozen (GEN-108; owner, by
+/// multiple choice, "Codes and cases"): a regeneration carries each one
+/// verbatim from `lib/data/books/frozen_cases.dart`, written by
+/// `tool/freeze_books.dart`, and makes only the slots that have no frozen
+/// case, so a printed book always matches the app. From 2026-12-11 until
+/// then a book's slot was made like any other on every regeneration (owner:
+/// "no need to freeze anything. I will tell you when the release happens");
+/// from 2026-12-09 to 2026-12-11 the book cases were frozen text too.
 library;
 
-import '../data/books/book_codes.dart';
+import '../data/books/frozen_cases.dart';
 import 'gen_book.dart' show bookCampaign, books;
 import 'gen_campaign.dart' show catPack, christmasPack;
 import 'gen_config.dart';
@@ -26,35 +27,27 @@ String packMode(String name) => name == christmasPack
     ? catPack
     : 'detective';
 
-/// The printed number of every book slot that has a code, by its id
-/// (`book-cat-03-11` -> 26): the page order the books were numbered in
-/// (GEN-082), read from the codes the app knows.
-final Map<String, int> _printedNumber = () {
-  final number = <String, int>{
-    for (final a in bookAppearances) a.code: a.number,
-  };
-  return <String, int>{
-    for (final e in bookCodeEntries)
-      if (number[e.code] case final int n) e.id: n,
-  };
-}();
-
 /// The book slots that belong in the pack [name]: its story's book, and
-/// for a Detective level only that level's, in the order the book prints
-/// them (a slot with no code yet after those, in the book's own order), so
+/// for a Detective level only that level's, in the book's own fixed order,
+/// the plan order of `bookCampaign` (GEN-085 as amended on 2026-12-18), so
 /// that a slot keeps its place in the pack from one regeneration to the
 /// next.
+///
+/// *Why the plan order and not the printed numbers (owner, 2026-12-18,
+/// by multiple choice: "Cut the loop"):* until then the slots stood in the
+/// order of their printed case numbers (`book_codes.dart`), which the
+/// books' page order decides, which depends on the lengths of the texts in
+/// ten languages: renumbering a book moved its slots in the Cats and
+/// Christmas packs, which changed the packs, which changed the books
+/// again. The generator reads no printed number since.
 List<GenConfig> bookSlotsFor(String name) {
   final mode = packMode(name);
   if (!books.contains(mode)) return const <GenConfig>[];
   final tier = Tier.values.map((Tier t) => t.name).contains(name) ? name : null;
-  final plan = bookCampaign(mode);
-  final mine = <GenConfig>[
-    for (final s in plan)
+  return <GenConfig>[
+    for (final s in bookCampaign(mode))
       if (tier == null || s.tier.name == tier) s,
   ];
-  int at(GenConfig s) => _printedNumber[s.id] ?? 100000 + plan.indexOf(s);
-  return mine..sort((GenConfig a, GenConfig b) => at(a) - at(b));
 }
 
 /// A pack laid out: [slots] (the pack's own, in pack order) with the book
@@ -141,6 +134,69 @@ String renderLaidOutPack(
     );
   for (final e in entries) {
     if (e.id.startsWith('book-')) b.writeln("  '${e.id}': '${e.tier.name}',");
+  }
+  b.writeln('};');
+  return b.toString();
+}
+
+/// The text the pack holds for the slot [cfg] (GEN-108): its frozen book
+/// case verbatim when it has one, else what [make] makes of it (the
+/// generator's case, `writeCase(generateCase(cfg).result!)`). A frozen case
+/// is never made again, whatever today's rules or the slot's seed would
+/// make.
+String slotText(GenConfig cfg, String Function(GenConfig cfg) make) =>
+    frozenBookCases[cfg.id] ?? make(cfg);
+
+/// Whether the slot [cfg] has a frozen book case (GEN-108).
+bool isFrozen(GenConfig cfg) => frozenBookCases.containsKey(cfg.id);
+
+/// The id of a case in the text format (its first line, `case <id>`).
+String caseIdOf(String text) =>
+    text.trimLeft().split('\n').first.substring('case '.length).trim();
+
+/// The frozen books as a Dart source file (GEN-108,
+/// `lib/data/books/frozen_cases.dart`): the case of every slot of every
+/// book (`bookCampaign`, in the book's own order) as [packs] hold it,
+/// verbatim. A slot no pack holds is an error: a freeze is never partial.
+String renderFrozenBooks(Iterable<String> packs, {required String day}) {
+  final byId = <String, String>{for (final t in packs) caseIdOf(t): t};
+  final b = StringBuffer()
+    ..writeln(
+      '// GENERATED by `dart run tool/freeze_books.dart` - do not edit by '
+      'hand.',
+    )
+    ..writeln('//')
+    ..writeln(
+      "// The printed books' cases, frozen on $day (GEN-108; owner, "
+      '2026-12-18,',
+    )
+    ..writeln(
+      '// "Codes and cases"): each text exactly as the packs held it then, '
+      'with its',
+    )
+    ..writeln(
+      '// certified solution. tool/generate_cases.dart carries every one '
+      'into its',
+    )
+    ..writeln(
+      '// pack verbatim and never makes it again, so a printed book always '
+      'matches',
+    )
+    ..writeln('// the app. docs/features/Books.md, "The freeze".')
+    ..writeln()
+    ..writeln('const Map<String, String> frozenBookCases = <String, String>{');
+  for (final book in books) {
+    b.writeln('  // The $book book.');
+    for (final cfg in bookCampaign(book)) {
+      final text = byId[cfg.id];
+      if (text == null) {
+        throw StateError('${cfg.id}: in no pack; regenerate before a freeze');
+      }
+      b
+        ..writeln("  '${cfg.id}': '''")
+        ..write(text)
+        ..writeln("''',");
+    }
   }
   b.writeln('};');
   return b.toString();

@@ -3,6 +3,7 @@
 // grid lines, back walls, objects, front walls, critters, highlights and
 // crosses, heads, and the tabs of the area names. The pixel tests of the
 // walls against the objects are border_paint_test's and wall_order_test's.
+
 import 'dart:io';
 import 'dart:ui' as ui;
 
@@ -24,6 +25,8 @@ import 'package:ruby/widgets/grid_light.dart' show Shade;
 import 'package:ruby/widgets/piece.dart' show standingGreen, standingRed;
 import 'package:ruby/widgets/ski_lift_paint.dart' show LiftLine, cableInk;
 import 'package:ruby/widgets/ui_art.dart' show UiArt;
+
+import '../support/audited_cases.dart';
 
 const Size _box = Size(420, 420);
 
@@ -161,6 +164,20 @@ List<int> _where(List<Call> calls, bool Function(Call call) test) => <int>[
     'test/widgets/zorder_cases.txt',
   ).readAsStringSync().replaceAll('\r\n', '\n').split('\n=====\n')) {
     if (t.startsWith('case $id\n')) return (Mode.cat, parseCase(t));
+  }
+  // The boards the owner looked at before the packs were made again on
+  // 2026-12-18 (test/support/audited_cases.txt).
+  for (final (prefix, mode) in <(String, Mode)>[
+    ('cat-', Mode.cat),
+    ('christmas-', Mode.christmas),
+    ('', Mode.detective),
+  ]) {
+    if (!id.startsWith(prefix)) continue;
+    try {
+      return (mode, auditedCase(id));
+    } on StateError {
+      break;
+    }
   }
   for (final (mode, texts) in <(Mode, List<String>)>[
     (Mode.detective, <String>[for (final p in casePacks.values) ...p]),

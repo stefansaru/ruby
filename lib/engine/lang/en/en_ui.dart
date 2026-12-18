@@ -348,15 +348,16 @@ mixin EnUi on WordingBase, EnCommon {
   String get bookPageTitle => 'Cases from the books';
   @override
   String get bookCodePrompt =>
-      'Type the 6-digit code printed under a case in the book.';
+      'Type the 6-digit code in the case heading in the book.';
   @override
   String get bookRecentHeading => 'Opened before';
   @override
   String get bookCodeTypo =>
-      'That code has a typing mistake. Check each digit.';
+      'There might be a typo in that code. Check each digit.';
   @override
   String get bookCodeUnknown =>
-      'No book case has this code. Check the code, or update the game.';
+      "The game doesn't recognise this book code. Check the code or update "
+      'the game.';
   @override
   String get bookCodeNotDigit => 'A book code has only digits.';
   @override

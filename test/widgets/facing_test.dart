@@ -18,6 +18,8 @@ import 'package:ruby/widgets/art.dart';
 import 'package:ruby/widgets/case_grid.dart';
 import 'package:ruby/widgets/facing.dart';
 
+import '../support/audited_cases.dart';
+
 /// The owner's book page (`input/problem36.png`, 2026-12-02), rebuilt by
 /// hand: the Sleeper down the left with a bed on row 3, First Class across
 /// the top and right with a suitcase and a sofa at column 5, rows 1 and 2,
@@ -555,9 +557,8 @@ silent V Victor m
     // wardrobe in the top right corner is facing the wrong way". It stands
     // down column 6 against the right wall; its doors are drawn at the
     // right, so it is mirrored to show them to the room.
-    final c = parseCase(
-      catPackCases.firstWhere((String t) => t.contains('case cat-easy-178\n')),
-    );
+    // Kept as it was before the packs were made again on 2026-12-18.
+    final c = auditedCase('cat-easy-178');
     final wardrobe = groupOf(c, 'wardrobe');
     expect(c.areas[c.cells[wardrobe.first].area].name, 'Laundry');
     expect(areaStyleOf('wardrobe', 'Laundry'), 'backroom');

@@ -42,6 +42,24 @@ at the time of their release"): the books of a release are made from the same ta
 as its bundle, after it, so their cases are the app's and their copyright page prints its
 version (docs/features/Books.md, "The books match the app"). Not yet a scripted step (TODO).
 
+**Freezing the books** (owner, 2026-12-18, "Codes and cases"; GEN-108, docs/features/
+Books.md, "The freeze"): the 360 book cases are frozen in `lib/data/books/frozen_cases.dart`
+since 2026-12-18, before bravo, and every regeneration carries them verbatim, so the books
+of any later release still match its app. Nothing is to do for bravo beyond the bundle and
+then the books. For a later edition:
+
+1. A new slot (a new case in a book): add it to the plan (`lib/gen/gen_book.dart`), run
+   `dart run tool/generate_cases.dart` (only the new slot is made), then
+   `dart run tool/freeze_books.dart` (the frozen cases kept, the new one added), then the
+   numbering (docs/features/BookCodes.md, "Numbering"): the new slot gets a new code.
+2. A printed case is never made again under its old id: every printed copy shows it with
+   its code. A new edition that wants other grids gives them new slots (new ids, so new
+   codes) and drops the old slots from the plan and the freeze; the owner rules on it.
+3. A new rule that a frozen case breaks: the rule exempts the frozen cases and says so in
+   its requirement, or the owner rules on a new edition as in 2.
+4. Gates: `dart run tool/freeze_books.dart --check` and the test `GEN-108` hold the file to
+   the packs.
+
 **How the phone's APK is made:** `tool/build_release.ps1` since 2026-12-10 (TODO 52): the
 release APK with the release key and `adb install -r` on the one connected device
 ([Building.md](Building.md), "The build scripts").

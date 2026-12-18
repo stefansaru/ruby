@@ -439,9 +439,12 @@ void main() {
       final entries = layOut(slots, bookSlotsFor(christmasPack));
       for (final i in <int>[0, 109, 230, 347, 420, 460, 480, 499, 500, 1199]) {
         final slot = entries[i];
-        final made = generateCase(slot).result;
-        expect(made, isNotNull);
-        expect(writeCase(made!), christmasPackCases[i].trimLeft());
+        // A frozen book case is carried verbatim (GEN-108, 2026-12-18).
+        final made = slotText(
+          slot,
+          (GenConfig c) => writeCase(generateCase(c).result!),
+        );
+        expect(made, christmasPackCases[i].trimLeft());
       }
     });
 

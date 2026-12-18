@@ -356,15 +356,16 @@ mixin EsUi on WordingBase, EsNames, EsCommon {
   String get bookPageTitle => 'Casos de los libros';
   @override
   String get bookCodePrompt =>
-      'Escribe el código de 6 cifras impreso bajo un caso en el libro.';
+      'Escribe el código de 6 cifras que aparece en el encabezado del caso '
+      'en el libro.';
   @override
   String get bookRecentHeading => 'Casos recientes';
   @override
   String get bookCodeTypo =>
-      'Ese código tiene un error de escritura. Revisa cada cifra.';
+      'Puede que hayas escrito mal el código. Revisa cada cifra.';
   @override
   String get bookCodeUnknown =>
-      'Ningún caso de los libros tiene este código. Revisa el código o '
+      'El juego no reconoce este código de libro. Revisa el código o '
       'actualiza el juego.';
   @override
   String get bookCodeNotDigit => 'Un código de libro solo tiene cifras.';

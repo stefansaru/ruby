@@ -133,24 +133,27 @@ void main() {
   test('GEN-052 a counting step about a count of none shows no count on '
       'its tab ("0 of 0" told nothing, the gameplay audit of 2026-12-12, '
       'A-15, Cats Very hard 2)', () {
-    final c = parseCase(
-      catPackCases.firstWhere((String t) => t.contains('case cat-huge-002\n')),
-    );
+    // Until 2026-12-18 cat-huge-002 had such a step; the packs made again
+    // that day moved it, so the first Cats case that has one is taken.
     var none = 0;
-    for (final (_, w) in _walks(c)) {
-      for (final s in w.steps) {
-        final i = s.clue;
-        if (s.technique != Technique.counting || i == null || i < 0) continue;
-        if (s.areas.length != 1) continue;
-        final zero = switch (c.clues[i]) {
-          Others(:final count) => count == 0,
-          AloneWith(:final others) => others.isEmpty,
-          Count(:final count) => count == 0,
-          _ => false,
-        };
-        if (!zero) continue;
-        none++;
-        expect(s.count, isNull, reason: s.text);
+    for (final text in catPackCases) {
+      if (none > 0) break;
+      final c = parseCase(text);
+      for (final (_, w) in _walks(c)) {
+        for (final s in w.steps) {
+          final i = s.clue;
+          if (s.technique != Technique.counting || i == null || i < 0) continue;
+          if (s.areas.length != 1) continue;
+          final zero = switch (c.clues[i]) {
+            Others(:final count) => count == 0,
+            AloneWith(:final others) => others.isEmpty,
+            Count(:final count) => count == 0,
+            _ => false,
+          };
+          if (!zero) continue;
+          none++;
+          expect(s.count, isNull, reason: s.text);
+        }
       }
     }
     expect(none, greaterThan(0));

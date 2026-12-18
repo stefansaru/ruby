@@ -321,16 +321,15 @@ mixin DeUi on WordingBase, DeCommon, DeStatements {
   String get bookPageTitle => 'Fälle aus den Büchern';
   @override
   String get bookCodePrompt =>
-      'Gib den 6-stelligen Code ein, der im Buch unter einem Fall '
-      'steht.';
+      'Gib den 6-stelligen Code ein, der im Buch in der Fallüberschrift steht.';
   @override
   String get bookRecentHeading => 'Zuletzt geöffnet';
   @override
   String get bookCodeTypo =>
-      'Dieser Code hat einen Tippfehler. Prüfe jede Ziffer.';
+      'Der Code enthält vielleicht einen Tippfehler. Prüfe jede Ziffer.';
   @override
   String get bookCodeUnknown =>
-      'Kein Fall aus den Büchern hat diesen Code. Prüfe den Code oder '
+      'Das Spiel erkennt diesen Buchcode nicht. Prüfe den Code oder '
       'aktualisiere das Spiel.';
   @override
   String get bookCodeNotDigit => 'Ein Buchcode besteht nur aus Ziffern.';

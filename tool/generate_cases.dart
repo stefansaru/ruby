@@ -64,11 +64,19 @@ void main(List<String> args) {
     final bookCount = slots
         .where((GenConfig c) => c.id.startsWith('book-'))
         .length;
+    // A frozen book case (GEN-108) is carried verbatim, never made again.
+    final frozen = <GenConfig, String>{};
     final cases = <CaseDef>[];
     final funnel = <Gate, int>{for (final Gate g in Gate.values) g: 0};
     final hardest = <Technique, int>{};
     var draws = 0;
     for (final cfg in slots) {
+      if (isFrozen(cfg)) {
+        final text = slotText(cfg, (GenConfig c) => '');
+        frozen[cfg] = text;
+        cases.add(parseCase(text));
+        continue;
+      }
       final slotWatch = Stopwatch()..start();
       final out = generateCase(cfg);
       draws += out.draws;
@@ -93,7 +101,8 @@ void main(List<String> args) {
     stdout
       ..writeln(
         '$name: ${cases.length}/${slots.length} cases made'
-        "${bookCount > 0 ? ", $bookCount of them the books'" : ''}, "
+        "${bookCount > 0 ? ", $bookCount of them the books'" : ''}"
+        "${frozen.isNotEmpty ? ' (${frozen.length} frozen)' : ''}, "
         '$draws draws, ${watch.elapsed.inSeconds}s',
       )
       ..writeln(
@@ -111,7 +120,8 @@ void main(List<String> args) {
 
     final file = File('lib/data/cases_$name.dart');
     final written = <GenConfig, String>{
-      for (var i = 0; i < slots.length; i++) slots[i]: writeCase(cases[i]),
+      for (var i = 0; i < slots.length; i++)
+        slots[i]: frozen[slots[i]] ?? writeCase(cases[i]),
     };
     final text = renderLaidOutPack(name, slots, written);
     if (dryRun) {
