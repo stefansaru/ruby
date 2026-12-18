@@ -1174,6 +1174,19 @@ Pictures before and after: `output/scratch/more118/`.
   was cut by the board's top frame; "Rise over the top wall, add a requirement and test for it"
   (`bowl_options.png`).
 
+- **Walls that meet join into one corner; no opening cuts a corner** (APP-UX-081): a door or a
+  window in a wall down the board stays 4 art pixels clear of every wall across meeting it at
+  either end of its square (`sideOpening`): moved, as long as it is, if it fits, else shortened.
+  *Why:* the owner, on `side_walls_explained.png` (cat-easy-112, the car below the Bank): "could
+  you please check if the walls can be connected?". That corner already joined on main (the
+  mockup was older; the grey line left of the car is the Street's grid line), but an audit of
+  every pack's joins (`test/explore/walls_join_audit.dart`) found the ones that did not: with the
+  top walls above their line, a top wall covers the lowest 19 or 29 pixels of the square above,
+  where a door down ran to its 60th and a window to its 44th (a lip reaches 9 past its line, a
+  door starts at the 4th); the opening cut the wall down there and the wall across covers only
+  its own side of the line, so half the corner was open. Pictures:
+  `output/scratch/more118/walls_join_before_after.png`.
+
 Tests: `border_paint_test` (APP-UX-078: every face's span ends on its line, the board's top too;
 the pixels of a top wall above its line and the floor under it), `tall_top_row_test` (the headroom
 for the board's top wall), `zorder_test` (APP-UX-051: the sofa of rows 1 and 2 and the car of row 4

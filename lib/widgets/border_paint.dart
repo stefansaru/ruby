@@ -1526,25 +1526,81 @@ class BorderPainter {
   /// ([sideSpan]). An open door a plain gap as wide as the opening, a
   /// closed door the place's door seen from above across it, a window a
   /// low sill with its pane.
-  void _side(Canvas canvas, EdgeBorder e) {
+  /// Where wall [e] down the board is drawn, whole, in board pixels: its
+  /// cap's width on its line ([_sideInside]: inside its room on the board's
+  /// edge and against a car), as long as [sideSpan]. Null without its
+  /// piece. Pure: the tests read it.
+  Rect? sideRect(EdgeBorder e) {
     final material = e.material;
-    if (material == null) return;
+    if (material == null) return null;
     final cap = _piece('${material}_cap');
-    if (cap == null) return;
+    if (cap == null) return null;
     final r = _rect(e.cell);
     // The line: the square's east side, or its west on the outline.
     final x = e.side == Side.west ? r.left : r.right;
     final w = cap.width * p;
     final (top, bottom) = sideSpan(e);
-    final o = e.opening;
-    final (da, db) = _span(r.top, doorFrom, doorTo);
-    final (wa, wb) = _span(r.top, windowFrom, windowTo);
     // Inside the room: to the left of the line when the room is west of it.
     final ownerWest = (e.owner == e.cell) == (e.side == Side.east);
     final left = _sideInside(e) ? (ownerWest ? x - w : x) : x - w / 2;
+    return Rect.fromLTRB(left, top, left + w, bottom);
+  }
+
+  /// Where the opening of wall [e] down the board runs, top and bottom, in
+  /// board pixels (null without one): a door [doorFrom] to [doorTo] of its
+  /// square, a window [windowFrom] to [windowTo], but always clear of a
+  /// wall across meeting it at either end, with as much wall as a door
+  /// leaves at a square's end ([doorFrom]) below or above that wall: moved
+  /// up or down, as long as it is if it fits, else shortened. Since the top
+  /// walls stand above their line (2026-12-18) a top wall covers the lowest
+  /// 19 or 29 art pixels of the square above it, where a door ran to its
+  /// 60th: the opening cut the wall down the board there, and the wall
+  /// across covers only its own side of the line, so the corner was left
+  /// open on the other half (owner, 2026-12-18, on output/scratch/more116/
+  /// side_walls_explained.png: "could you please check if the walls can be
+  /// connected?"; APP-UX-081). Pure: the tests read it.
+  (double, double)? sideOpening(EdgeBorder e) {
+    final o = e.opening;
+    if (o == null) return null;
+    final x = c.cells[e.cell];
+    final r = _rect(e.cell);
+    final col = e.side == Side.west ? x.col : x.col + 1;
+    final stub = doorFrom * p;
+    var lo = r.top + stub;
+    var hi = r.bottom - stub;
+    for (final a in _acrossAt(x.row, col)) {
+      final span = acrossSpan(a);
+      if (span != null && span.$2 + stub > lo) lo = span.$2 + stub;
+    }
+    for (final a in _acrossAt(x.row + 1, col)) {
+      final span = acrossSpan(a);
+      if (span != null && span.$1 - stub < hi) hi = span.$1 - stub;
+    }
+    var (from, to) = o.isDoor
+        ? _span(r.top, doorFrom, doorTo)
+        : _span(r.top, windowFrom, windowTo);
+    if (to - from >= hi - lo) return (lo, hi);
+    if (from < lo) (from, to) = (lo, to + lo - from);
+    if (to > hi) (from, to) = (from - (to - hi), hi);
+    return (from, to);
+  }
+
+  void _side(Canvas canvas, EdgeBorder e) {
+    final material = e.material;
+    if (material == null) return;
+    final cap = _piece('${material}_cap');
+    if (cap == null) return;
+    final whole = sideRect(e)!;
+    final (left, top, w, bottom) = (
+      whole.left,
+      whole.top,
+      whole.width,
+      whole.bottom,
+    );
+    final o = e.opening;
+    final (from, to) = sideOpening(e) ?? (0.0, 0.0);
     canvas.save();
     if (o != null) {
-      final (from, to) = o.isDoor ? (da, db) : (wa, wb);
       canvas.clipRect(
         Rect.fromLTRB(left - 2 * p, from, left + w + 2 * p, to),
         clipOp: ui.ClipOp.difference,
@@ -1574,18 +1630,18 @@ class BorderPainter {
       // 2026-12-14, input/cafe_window_lizard.png: "Cafe's bottom left
       // window is not see through"; a solid sill in the frame's colour
       // until then), its two ends shaded, the pane a line.
-      _pane(canvas, Rect.fromLTRB(left, wa, left + w, wb), down: true);
+      _pane(canvas, Rect.fromLTRB(left, from, left + w, to), down: true);
       canvas
         ..drawRect(
-          Rect.fromLTRB(left, wa, left + w, wa + p),
+          Rect.fromLTRB(left, from, left + w, from + p),
           Paint()..color = const Color(0x66000000),
         )
         ..drawRect(
-          Rect.fromLTRB(left, wb - p, left + w, wb),
+          Rect.fromLTRB(left, to - p, left + w, to),
           Paint()..color = const Color(0x66000000),
         );
     } else if (o.closed) {
-      _doorDown(canvas, material, Rect.fromLTRB(left, da, left + w, db));
+      _doorDown(canvas, material, Rect.fromLTRB(left, from, left + w, to));
     }
   }
 
