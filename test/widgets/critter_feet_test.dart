@@ -145,15 +145,50 @@ void main() {
   });
 
   test('APP-UX-077 the mouse of the Hall: its galloping frame stands on its '
-      'shadow, seven empty rows under its feet no longer between them', () {
+      'shadow, the empty rows under its feet no longer between them', () {
     final frame = Critter.mouse.startOf(0) + 2; // mouse_scurry_f3
-    expect(Critter.mouse.drawing(frame), 'life/mouse_scurry_f3');
+    final name = Critter.mouse.drawing(frame);
+    expect(name, 'life/mouse_scurry_f3');
+    final (w, h) = sizeOf(name);
+    final bottom = critterFeet[name]!.$4;
+    expect(h - bottom, greaterThan(0));
     final c = at(Critter.mouse, frame);
-    expect(critterPlant(c, 32, 32), 7);
-    final (oval, _) = critterShadow(c, square, 64, 32, 32)!;
-    final dest = critterBox(c, square, 64, 32, 32);
-    final feet = dest.top + 25 * Critter.mouse.pixel * 64;
+    expect(critterPlant(c, w, h), h - bottom);
+    final (oval, _) = critterShadow(c, square, 64, w, h)!;
+    final dest = critterBox(c, square, 64, w, h);
+    final feet = dest.top + bottom * Critter.mouse.pixel * 64;
     expect(feet, closeTo(walkerGround * 2, 1e-9));
     expect(oval.center.dy, closeTo(feet, 1e-9));
+  });
+
+  test('APP-UX-080 no critter frame is drawn cut at its left, top or right '
+      'edge', () async {
+    // Frames allowed to touch an edge, each with its reason: none.
+    const exceptions = <String>{};
+    final frames = Directory('assets/art/life')
+        .listSync()
+        .whereType<File>()
+        .where((f) => RegExp(r'_f\d+\.png$').hasMatch(f.path))
+        .toList();
+    expect(frames, isNotEmpty);
+    final cut = <String>[];
+    for (final f in frames) {
+      final name = f.uri.pathSegments.last;
+      if (exceptions.contains(name)) continue;
+      final codec = await ui.instantiateImageCodec(f.readAsBytesSync());
+      final image = (await codec.getNextFrame()).image;
+      final bytes = (await image.toByteData())!;
+      final w = image.width, h = image.height;
+      bool opaque(int x, int y) => bytes.getUint8((y * w + x) * 4 + 3) >= 128;
+      final edges = <String>[
+        for (var y = 0; y < h; y++)
+          if (opaque(0, y)) 'left' else if (opaque(w - 1, y)) 'right',
+        for (var x = 0; x < w; x++)
+          if (opaque(x, 0)) 'top',
+      ];
+      image.dispose();
+      if (edges.isNotEmpty) cut.add('$name: ${edges.toSet().join(', ')}');
+    }
+    expect(cut, isEmpty, reason: 'drawn cut at the frame edge');
   });
 }

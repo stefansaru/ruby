@@ -4233,3 +4233,20 @@ The owner's answers to output/audit_2026-12-16/report.md (multiple choice). No p
   landscape: a strip of the bar's wood across the page under the phone's bar (`side-top`), and
   light icons over the wood (`BarScaffold`, APP-UX-033); portrait unchanged. Tests in
   door_scene_test and landscape_bar_test. No pack changes.
+
+## No critter cut at its frame's edge, no part that comes and goes (2026-12-18, agent, more117)
+
+- Owner, 2026-12-18 (phone): the pigeon's head cut off while pecking; "All cut ones"; then "the
+  mouse whiskers also are not present in every frame". APP-UX-080. Every animation in
+  assets/art/life checked frame by frame at 8x. Redrawn by PixelLab (animate_image_pixminimax, from
+  each motion's first frame on a canvas of 48, first frame unchanged, same scale and feet):
+  pigeon_peck (head ran off the right edge), mouse_sniff and rat_sniff (whiskers in two frames of
+  four, cut), mouse_scurry and rat_scurry (tail cut; rat's ears cut at the top), gecko_dash (head
+  cut, legs coming and going), the sparrow's f3-f5 (wing tip cut), fish_swim f4-f7 (tail fin cut;
+  the koi is the same fish recoloured, colour for colour). Finished by hand: bat_stretch f3-f4
+  (wing tip), robin_hop f4 (tail tip). Only touching the edge, moved onto 48: hedgehog_sniff,
+  snail, the rest of the robin's hop. fox_sniff f4: a lone speck by the nose, in one frame,
+  taken off. Rejected tries deleted (bat x2: the wing ran off the 48 edge; gecko x1: legs lost;
+  gecko x1: stray scribbles; koi x1: curled into a ball). Feet table written again; test in
+  critter_feet_test. Sheets in output/scratch/more117 (critters_before_after.png, ba_*.png,
+  pigeon_peck_on_board.png). No pack changes.
