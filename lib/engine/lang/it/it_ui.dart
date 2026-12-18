@@ -326,15 +326,15 @@ mixin ItUi on WordingBase, ItNames, ItCommon {
   String get bookPageTitle => 'Casi tratti dai libri';
   @override
   String get bookCodePrompt =>
-      'Digita il codice di 6 cifre stampato sotto un caso nel libro.';
+      'Digita il codice di 6 cifre stampato nell’intestazione del caso.';
   @override
   String get bookRecentHeading => 'Aperti di recente';
   @override
   String get bookCodeTypo =>
-      'Quel codice ha un errore di battitura. Controlla ogni cifra.';
+      'Potresti aver digitato male il codice. Controlla ogni cifra.';
   @override
   String get bookCodeUnknown =>
-      'Nessun caso dei libri ha questo codice. Controlla il codice o '
+      'Il gioco non riconosce questo codice del libro. Controlla il codice o '
       'aggiorna il gioco.';
   @override
   String get bookCodeNotDigit => 'Un codice del libro ha solo cifre.';

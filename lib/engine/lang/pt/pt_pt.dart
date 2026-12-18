@@ -291,13 +291,14 @@ class WordingPtPt extends WordingPtBr {
       'Os últimos casos que jogaste, em todos os modos.';
   @override
   String get bookCodePrompt =>
-      'Introduz o código de 6 dígitos impresso por baixo de um caso no '
+      'Introduz o código de 6 dígitos que aparece no cabeçalho do caso no '
       'livro.';
   @override
-  String get bookCodeTypo => 'Esse código tem um erro. Verifica cada dígito.';
+  String get bookCodeTypo =>
+      'Pode haver um erro no código. Verifica cada dígito.';
   @override
   String get bookCodeUnknown =>
-      'Nenhum caso dos livros tem este código. Verifica o código ou '
+      'O jogo não reconhece este código do livro. Verifica o código ou '
       'atualiza o jogo.';
   // Agent draft, 2026-12-11 (APP-UX-039): Portugal's grid is "grelha".
   @override

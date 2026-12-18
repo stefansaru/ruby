@@ -381,16 +381,16 @@ mixin RoUi on WordingBase, RoNames, RoCommon {
   String get bookPageTitle => 'Cazuri din cărți';
   @override
   String get bookCodePrompt =>
-      'Introdu codul de 6 cifre tipărit sub un caz în carte.';
+      'Introdu codul de 6 cifre tipărit lângă titlul cazului din carte.';
   @override
   String get bookRecentHeading => 'Deschise recent';
   @override
   String get bookCodeTypo =>
-      'Codul are o greșeală de tastare. Verifică fiecare cifră.';
+      'E posibil să fi tastat greșit codul. Verifică fiecare cifră.';
   @override
   String get bookCodeUnknown =>
-      'Niciun caz din cărți nu are acest cod. Verifică codul sau '
-          'actualizează jocul.';
+      'Jocul nu recunoaște acest cod de carte. Verifică codul sau '
+      'actualizează jocul.';
   @override
   String get bookCodeNotDigit => 'Un cod de carte are doar cifre.';
   @override

@@ -421,17 +421,16 @@ mixin FrUi on WordingBase, FrCommon {
   String get bookPageTitle => 'Enquêtes tirées des livres';
   @override
   String get bookCodePrompt =>
-      'Saisissez le code à 6 chiffres imprimé sous une enquête du '
-      'livre.';
+      'Saisissez le code à 6 chiffres imprimé dans l’en-tête de l’enquête.';
   @override
   String get bookRecentHeading => 'Ouvertes récemment';
   @override
   String get bookCodeTypo =>
-      'Ce code contient une faute de frappe. Vérifiez chaque chiffre.';
+      'Il y a peut-être une faute de frappe. Vérifiez chaque chiffre.';
   @override
   String get bookCodeUnknown =>
-      'Aucune enquête des livres n’a ce code. Vérifiez le code ou '
-      'mettez le jeu à jour.';
+      'Le jeu ne reconnaît pas ce code du livre. Vérifiez le code ou mettez '
+      'le jeu à jour.';
   @override
   String get bookCodeNotDigit =>
       'Un code du livre ne contient que des chiffres.';

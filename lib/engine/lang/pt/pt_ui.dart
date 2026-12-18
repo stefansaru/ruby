@@ -411,16 +411,15 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
   String get bookPageTitle => 'Casos dos livros';
   @override
   String get bookCodePrompt =>
-      'Digite o código de 6 dígitos impresso abaixo de um caso no '
-      'livro.';
+      'Digite o código de 6 dígitos que aparece no cabeçalho do caso no livro.';
   @override
   String get bookRecentHeading => 'Abertos recentemente';
   @override
   String get bookCodeTypo =>
-      'Esse código tem um erro de digitação. Confira cada dígito.';
+      'Pode haver um erro de digitação no código. Confira cada dígito.';
   @override
   String get bookCodeUnknown =>
-      'Nenhum caso dos livros tem este código. Confira o código ou '
+      'O jogo não reconhece esse código do livro. Confira o código ou '
       'atualize o jogo.';
   @override
   String get bookCodeNotDigit => 'Um código do livro só tem dígitos.';

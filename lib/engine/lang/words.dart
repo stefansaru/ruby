@@ -907,19 +907,20 @@ abstract class Wording {
   /// The bar of the Book door's page: "Cases from the books".
   String get bookPageTitle;
 
-  /// The line above the box: "Type the 6-digit code printed under a case
-  /// in the book."
+  /// The line above the box: "Type the 6-digit code in the case heading
+  /// in the book." (owner, 2026-12-18)
   String get bookCodePrompt;
 
   /// Over the last three book cases opened: "Opened before".
   String get bookRecentHeading;
 
-  /// Six digits within two of a known code: "That code has a typing
-  /// mistake. Check each digit."
+  /// Six digits within two of a known code: "There might be a typo in
+  /// that code. Check each digit." (owner, 2026-12-18)
   String get bookCodeTypo;
 
-  /// Six digits far from every known code, or more than six: "No book case
-  /// has this code. Check the code, or update the game."
+  /// Six digits far from every known code, or more than six: "The game
+  /// doesn't recognise this book code. Check the code or update the game."
+  /// (owner, 2026-12-18)
   String get bookCodeUnknown;
 
   /// A character that is not a digit: "A book code has only digits."

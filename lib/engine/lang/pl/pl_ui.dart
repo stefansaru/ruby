@@ -493,15 +493,15 @@ mixin PlUi on WordingBase, PlNames {
   String get bookPageTitle => 'Sprawy z książek';
   @override
   String get bookCodePrompt =>
-      'Wpisz 6-cyfrowy kod wydrukowany pod sprawą w książce.';
+      'Wpisz 6-cyfrowy kod z nagłówka sprawy w książce.';
   @override
   String get bookRecentHeading => 'Otwarte wcześniej';
   @override
-  String get bookCodeTypo => 'W tym kodzie jest błąd. Sprawdź każdą cyfrę.';
+  String get bookCodeTypo => 'W kodzie może być błąd. Sprawdź każdą cyfrę.';
   @override
   String get bookCodeUnknown =>
-      'Żadna sprawa z książek nie ma tego kodu. Sprawdź kod albo '
-      'zaktualizuj grę.';
+      'Gra nie rozpoznaje tego kodu z książki. Sprawdź kod albo zaktualizuj '
+      'grę.';
   @override
   String get bookCodeNotDigit => 'Kod z książki ma tylko cyfry.';
   @override
