@@ -87,20 +87,6 @@ const double tabOverHead = 0.45;
 /// transparency"; solid from 2026-12-02 until then).
 const double tabPrinted = 0.5;
 
-/// The edge of the white name on a see-through tab: the wall's colour a
-/// little under a pixel out in eight directions, so that every stroke of
-/// a letter has a dark side whatever floor shows through (APP-UX-008).
-const List<Shadow> tabNameEdge = <Shadow>[
-  Shadow(color: _wallColor, offset: Offset(0.8, 0)),
-  Shadow(color: _wallColor, offset: Offset(-0.8, 0)),
-  Shadow(color: _wallColor, offset: Offset(0, 0.8)),
-  Shadow(color: _wallColor, offset: Offset(0, -0.8)),
-  Shadow(color: _wallColor, offset: Offset(0.6, 0.6)),
-  Shadow(color: _wallColor, offset: Offset(-0.6, 0.6)),
-  Shadow(color: _wallColor, offset: Offset(0.6, -0.6)),
-  Shadow(color: _wallColor, offset: Offset(-0.6, -0.6)),
-];
-
 /// The thin lines between the squares, over the floor tiles and under the
 /// walls and the objects: dark grey, so that they show on every floor,
 /// snow and ice too (owner, 2026-12-03, problem 51; APP-UX-008).
@@ -165,6 +151,7 @@ class CaseGrid extends StatelessWidget {
     this.mode = Mode.detective,
     this.onPaper = false,
     this.solidTabs = false,
+    this.lit = true,
     this.heads = true,
     this.numbers = true,
     this.marks,
@@ -303,6 +290,13 @@ class CaseGrid extends StatelessWidget {
   /// the faces.
   final bool solidTabs;
 
+  /// The shade of the rooms indoors and the light of their lamps and
+  /// windows (APP-UX-037) drawn (true), or the board unlit: the books'
+  /// "Try ideas here" grid is drawn without them (owner, 2026-12-18: "please
+  /// ensure that the lighting effects are disabled ... too high brightness
+  /// such that the details can no longer be seen").
+  final bool lit;
+
   /// People as heads (true) or as letters.
   final bool heads;
 
@@ -391,6 +385,7 @@ class CaseGrid extends StatelessWidget {
                   heads: heads && !onPaper,
                   onPaper: onPaper,
                   solidTabs: solidTabs,
+                  lit: lit,
                   marks: onPaper ? null : marks,
                   pulse: pulse,
                   // On paper too: the books' solved maps lay the glass
@@ -479,6 +474,7 @@ class _GridPainter extends CustomPainter {
     this.heads = true,
     this.onPaper = false,
     this.solidTabs = false,
+    this.lit = true,
     this.marks,
     this.pulse,
     this.glass = -1,
@@ -550,6 +546,7 @@ class _GridPainter extends CustomPainter {
   final bool heads;
   final bool onPaper;
   final bool solidTabs;
+  final bool lit;
   final GridMarks? marks;
   final Animation<double>? pulse;
 
@@ -1344,18 +1341,20 @@ class _GridPainter extends CustomPainter {
       for (final (at, square) in _things.topLights(gridIndex))
         (at, c.cells[square].area, flameLightAt(square, t)),
     ];
-    paintShade(
-      canvas,
-      board,
-      _light,
-      c,
-      gridIndex,
-      g.cell,
-      g.rectOf,
-      breath: breathAt(t),
-      flame: flamesOf(c, t),
-      tops: tops,
-    );
+    if (lit) {
+      paintShade(
+        canvas,
+        board,
+        _light,
+        c,
+        gridIndex,
+        g.cell,
+        g.rectOf,
+        breath: breathAt(t),
+        flame: flamesOf(c, t),
+        tops: tops,
+      );
+    }
 
     // What a hint's step speaks of: its rows and columns lit, its objects
     // ringed. Over the objects and the walls, under the crosses, the
@@ -1960,6 +1959,7 @@ class _GridPainter extends CustomPainter {
       old.life != life ||
       old.dpr != dpr ||
       old.solidTabs != solidTabs ||
+      old.lit != lit ||
       old.scene != scene ||
       !listEquals(old.tints, tints) ||
       !listEquals(old.misplaced, misplaced) ||

@@ -60,7 +60,7 @@ List<(Symbol, List<dynamic>)> _calls(WidgetTester tester) {
   return calls;
 }
 
-Future<void> _pump(WidgetTester tester, CaseDef c) async {
+Future<void> _pump(WidgetTester tester, CaseDef c, {bool lit = true}) async {
   await tester.pumpWidget(
     MaterialApp(
       home: Scaffold(
@@ -71,6 +71,7 @@ Future<void> _pump(WidgetTester tester, CaseDef c) async {
             session: CaseSession(c),
             gridIndex: 0,
             onTapCell: (_) {},
+            lit: lit,
           ),
         ),
       ),
@@ -289,6 +290,36 @@ void main() {
       (call) => call.$1 == #drawRect && (call.$2[1] as Paint).shader != null,
     );
     expect(strips, isEmpty);
+  });
+
+  testWidgets('APP-UX-037 a grid drawn unlit (the books\' "Try ideas here" '
+      'grid, owner 2026-12-18) has no shade, no lift and no glow', (
+    tester,
+  ) async {
+    final c = parseCase(_lit);
+    await _pump(tester, c, lit: false);
+    final calls = _calls(tester);
+    final light = GridLight.of(c);
+    expect(light.lights, isNotEmpty);
+    expect(
+      calls.where(
+        (call) =>
+            call.$1 == #drawRect &&
+            (call.$2[1] as Paint).shader == null &&
+            (call.$2[1] as Paint).color.a > Shade.indoor.dim - 0.01 &&
+            (call.$2[1] as Paint).color.a < Shade.indoor.dim + 0.01,
+      ),
+      isEmpty,
+    );
+    expect(
+      calls.where(
+        (call) =>
+            call.$1 == #drawCircle &&
+            ((call.$2[2] as Paint).blendMode == BlendMode.dstOut ||
+                (call.$2[2] as Paint).shader != null),
+      ),
+      isEmpty,
+    );
   });
 
   testWidgets('APP-UX-037 a grid with no room indoors is drawn as before: no '

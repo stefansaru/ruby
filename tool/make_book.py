@@ -59,7 +59,7 @@ import sys
 import time
 import urllib.parse
 
-from PIL import Image
+from PIL import Image, ImageFilter, ImageOps
 
 from book_html_check import (check_codes, check_pdf, code_list, contact_sheet,
                               grid_fraction)
@@ -143,10 +143,16 @@ TARGETS = {
              # were 1.7 MB of a download, and twice no less: Chrome stores
              # the pixels raw). A map is then printed at 114 to 164 dots an
              # inch, the practice grid 111 to 152, a solved map 116; the
-             # KDP files are untouched.
+             # KDP files are untouched. Since 2026-12-19 the practice grid is
+             # the unlit map, sharpened (owner: sharpen the grey grid only;
+             # Pictures.practice), 520 pixels in six greys: the sharper grid
+             # packs worse, and in eight greys its 120 grids came to about
+             # 7.0 MB of a download instead of 4.9 (measured on the en-GB
+             # Detective proof against the A4 file of 2026-12-18, 18.3 MB),
+             # about 20.4 MB a file; in six about 5.9 MB, 19.3 MB a file.
              'px': {'map': 560, 'practice': 520, 'solved': 300, 'term': 420,
                     'face': 150},
-             'practice_png': 8,
+             'practice_png': 6,
              'strip_zoom': 1,
              'q': 60},
 }
@@ -492,32 +498,50 @@ class Pictures:
         return self._jpeg(rel, 'term')
 
     def practice(self, rel):
-        """The practice grid: the case's map in grey, floors pale and walls,
-        lines and numbers dark (owner, 2026-12-02 and 2026-12-08: what is
-        darker than a floor keeps 0.85 of its ink, a floor 0.22)."""
+        """The practice grid ("Try ideas here"): the case's unlit map
+        (`maps_plain/`, drawn by test/book/book_test.dart without the shade
+        indoors and the light of lamps and windows, APP-UX-037) in grey,
+        stretched to full contrast, sharpened, then inked: dark lines,
+        walls and numbers at full ink, a floor at 45%.
+
+        *Why:* owner, 2026-12-18/19, style "A: grey, more contrast": made
+        from the lit colour map, with a floor kept at 22% of its ink (owner,
+        2026-12-02 and 2026-12-08), the grid was "too high brightness such
+        that the details can no longer be seen" and its contours blurry
+        after the PDF's downsizing. Only the grey grid is sharpened (owner's
+        choice); the maps and solved maps are as before."""
         source = os.path.join(SRC, rel)
+        if not self.measure and not os.path.exists(source):
+            sys.exit('no unlit map %s: draw the pictures again (book_test '
+                     'draws maps_plain/ since 2026-12-19)' % source)
 
         def ink(v):
-            keep = 0.85 if v <= 70 else 0.22 if v >= 140 else (
-                0.85 - (v - 70) / 70 * 0.63)
+            keep = 1.0 if v <= 90 else 0.45 if v >= 170 else (
+                1.0 - (v - 90) / 80 * 0.55)
             return round(255 - (255 - v) * keep)
 
         def make(path):
             image = self._flat(source).convert('L')
             image = self._narrow(image, self.spec['px']['practice'])
+            image = ImageOps.autocontrast(image, cutoff=0.5)
+            image = image.filter(
+                ImageFilter.UnsharpMask(radius=1.0, percent=120, threshold=2))
             image = image.point(ink)
             greys = self.spec.get('practice_png')
             if greys:
                 # Few greys: Chrome embeds a PNG as raw pixels packed with
                 # Flate, 14 MB a book at 256 greys and 3.9 MB at 16
-                # (2026-12-08; eight since 2026-12-09, TODO 291); the walls,
-                # lines and numbers stay sharp.
-                step = 256 // greys
-                image.point(lambda v: v // step * (255 // (greys - 1))).save(
-                    path, compress_level=6)
+                # (2026-12-08; eight from 2026-12-09, TODO 291; six since
+                # 2026-12-19, TARGETS); the walls, lines and numbers stay
+                # sharp. Equal bins of 256 / greys, which for six is not a
+                # whole number.
+                image.point(lambda v: v * greys // 256 * 255 // (
+                    greys - 1)).save(path, compress_level=6)
             else:
                 image.save(path, quality=self.spec['q'], optimize=True)
-        return self._cached(source, 'practice/' + rel.replace('/', '_')[:-4]
+        # 'practice2': the unlit, sharpened grid of 2026-12-19, not the
+        # pictures cached before it.
+        return self._cached(source, 'practice2/' + rel.replace('/', '_')[:-4]
                             + ('.png' if self.spec.get('practice_png')
                                else '.jpg'), make)
 
@@ -1246,7 +1270,7 @@ class Book:
         grids = ('<div class="grids"><div></div><div class="practice-label">'
                  '%s</div><img src="%s"><img src="%s"></div>' % (
                      esc(self.lines['practice']), self.pics.map(rel),
-                     self.pics.practice(rel)))
+                     self.pics.practice(case['plain'][0])))
         body = (self.gapped(head, block, self.cards(case), grids)
                 + '<div class="gap-end"></div>' + self.ask(case)
                 + self.foot(case))
@@ -1276,7 +1300,7 @@ class Book:
         body = ('<div class="stack two"><img src="%s">'
                 '<div class="practice-label">%s</div><img src="%s"></div>' % (
                     self.pics.map(rel), esc(self.lines['practice']),
-                    self.pics.practice(rel)))
+                    self.pics.practice(case['plain'][0])))
         return self.section(n, 'stack', body, self.chapter_of(case))
 
     def page_grid(self, n, case):
@@ -1290,7 +1314,7 @@ class Book:
         body = ('<div class="stack labelled"><div class="practice-label">%s'
                 '</div><img src="%s"></div>' % (
                     esc(self.lines['practice']),
-                    self.pics.practice(case['maps'][0])))
+                    self.pics.practice(case['plain'][0])))
         return self.section(n, 'practice', body, self.chapter_of(case))
 
     def page_notes(self, n, i):

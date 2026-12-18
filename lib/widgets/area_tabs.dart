@@ -12,6 +12,7 @@ import '../data/borders.dart' show AreaClass;
 import '../data/settings.dart' show trainNoseKind;
 import '../engine/model.dart';
 import '../engine/wording.dart' show NameKind, words;
+import '../theme/palette.dart' show boardInk;
 import 'border_paint.dart'
     show
         borderArt,
@@ -21,10 +22,24 @@ import 'border_paint.dart'
         outerWallArt,
         solidAcrossMaterial;
 import 'border_plan.dart';
-import 'case_grid.dart' show GridGeometry, tabFontOf, tabNameEdge, tabOverHead;
+import 'case_grid.dart' show GridGeometry, tabFontOf, tabOverHead;
 import 'tab_spot.dart';
 
 export 'tab_spot.dart' show TabPlace, tabPlace;
+
+/// The edge of the white name on a see-through tab: the wall's colour a
+/// little under a pixel out in eight directions, so that every stroke of
+/// a letter has a dark side whatever floor shows through (APP-UX-008).
+const List<Shadow> tabNameEdge = <Shadow>[
+  Shadow(color: boardInk, offset: Offset(0.8, 0)),
+  Shadow(color: boardInk, offset: Offset(-0.8, 0)),
+  Shadow(color: boardInk, offset: Offset(0, 0.8)),
+  Shadow(color: boardInk, offset: Offset(0, -0.8)),
+  Shadow(color: boardInk, offset: Offset(0.6, 0.6)),
+  Shadow(color: boardInk, offset: Offset(-0.6, 0.6)),
+  Shadow(color: boardInk, offset: Offset(0.6, -0.6)),
+  Shadow(color: boardInk, offset: Offset(-0.6, -0.6)),
+];
 
 /// How far round the tab of an area's name a tap still counts as a tap on
 /// it, in logical pixels: the tab is about a quarter of a square tall, less
