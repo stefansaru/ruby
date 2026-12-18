@@ -806,7 +806,9 @@ from two squares above the box (owner, 2026-12-13 morning: a tall drawing of row
     - a **critter** is drawn after the walls and objects of the row its foot stands in (a bird on a
       tree's crown, the row above) and before those of the rows below: a wall or object lower on
       the board hides it (owner, 2026-12-14, R26-2: "a wall or object lower on the board hides
-      it"; over every object and wall from 2026-12-12 until 2026-12-15);
+      it"; over every object and wall from 2026-12-12 until 2026-12-15), its shadow just before
+      it, right under its frame's lowest pixels and touching them, none for a flyer in the air
+      (APP-UX-077, owner, 2026-12-18: the mouse "looks like it's floating");
     - an object's **tops** (the things laid on a table, docs/ArtStyle.md 1.1) are drawn with it,
       stepped down towards the face's front edge, and never cut by a wall between two areas at the
       table's top: what still rises past the table's squares shows over that wall, as a sofa does

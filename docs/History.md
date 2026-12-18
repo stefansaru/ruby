@@ -2586,3 +2586,13 @@ On the evening of 2026-12-10 the light kinds were the lamp, the lantern, the fir
 stove and the fir tree; a campfire was ruled no light, so the Camp's Fire Ring stood unlit and
 the Forest's Cave took only its candle as its light (GEN-088). The owner, 2026-12-18, by
 multiple choice: every campfire glows, "Everywhere", before bravo (docs/Settings.md).
+
+## A critter's shadow on a fixed ground line (2026-12-12 to 2026-12-18)
+
+Until 2026-12-18 a critter's drawing stood on its foot by its canvas's bottom edge, and its
+shadow lay on its way's ground line (a walker's at 22 of 32, the frog's at 28, the snail's at
+31), centred on the canvas, 0.7 of the canvas wide. The PixelLab frames have up to seven empty
+rows under their feet (the mouse's gallop), so a critter could float over its shadow; a flier
+had a faint shadow on the ground that faded as it rose, gone a third of a square up, and the
+sparrow none. The owner, 2026-12-18 (phone, the mouse in the Hall): "the mouse shadow is too far
+under the mouse so the mouse looks like it's floating"; no shadow for flyers (APP-UX-077).

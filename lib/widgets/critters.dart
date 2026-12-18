@@ -23,6 +23,7 @@ import '../data/christmas.dart' show findSetting, floorOf;
 import '../engine/model.dart';
 import '../engine/wording.dart' show Mode;
 import 'board_life.dart';
+import 'critter_feet.dart';
 import 'perches.dart' show landsOn;
 
 /// How a critter moves (docs/drafts/Critters.md 2.1).
@@ -336,6 +337,16 @@ enum Critter {
   int frameOf(int m, int k) {
     final motion = m.clamp(0, motions.length - 1);
     return startOf(motion) + k % motions[motion].$2;
+  }
+
+  /// The motion that frame [n] (from 0, among [frames]) belongs to.
+  int motionOf(int n) {
+    var k = n;
+    for (var m = 0; m < motions.length; m++) {
+      if (k < motions[m].$2) return m;
+      k -= motions[m].$2;
+    }
+    return 0;
   }
 
   /// The drawing of frame [n] (from 0, among [frames]) under `assets/art/`.
@@ -1010,14 +1021,17 @@ class CritterStir {
 
 /// Where a critter is drawn: its drawing's box on the board, for the
 /// critter [c] on the square [square] whose drawing is
-/// [w] by [h] pixels, on squares of [cell] logical pixels.
+/// [w] by [h] pixels, on squares of [cell] logical pixels. A frame on the
+/// ground is lowered by its empty rows ([critterPlant]), so its lowest
+/// pixels stand on its foot (APP-UX-077).
 Rect critterBox(CritterAt c, Rect square, double cell, int w, int h) {
   final p = cell / gridArt;
   final foot = square.topLeft + c.foot * p;
   final unit = c.kind.pixel * cell;
+  final plant = critterPlant(c, w, h);
   return Rect.fromLTWH(
     foot.dx - w * unit / 2,
-    foot.dy - h * unit,
+    foot.dy - (h - plant) * unit,
     w * unit,
     h * unit,
   );
@@ -1038,59 +1052,120 @@ const Set<Critter> seenFromAbove = <Critter>{
   Critter.spider,
 };
 
-/// How dark a walking critter's shadow is at its middle, and a sitting
-/// flier's (a faint one, gone as it rises): owner, 2026-12-12, with the
-/// hovering bird ("Bird seems to hover above that bush"): the critters on
-/// the ground stand on it like the objects, which cast theirs
-/// (`shadowAlpha`, board_objects.dart).
+/// How dark a critter's shadow on the ground is at its middle, and a
+/// sitting bird's (a faint one): owner, 2026-12-12, with the hovering bird
+/// ("Bird seems to hover above that bush"): the critters on the ground
+/// stand on it like the objects, which cast theirs (`shadowAlpha`,
+/// board_objects.dart).
 const double critterShadowAlpha = 0.3;
 const double flierShadowAlpha = 0.12;
 
-/// The soft shadow under the feet of critter [c] on the square [square]
-/// (squares of [cell] logical pixels), its drawing [w] pixels wide: the
-/// oval it lies in and how dark it is at its middle; null for what has
-/// none (swimmers, hovers, waders, the hanging ones, the four first ones
-/// but the snail). Each lies on the ground of its way, so a hop or a
-/// flier's flight leaves it there, a flier's fading as it rises.
+/// The box of the opaque pixels of the frame of [c] ([critterFeet]), its
+/// drawing [w] by [h]: the whole drawing when the table has no such frame.
+(int, int, int, int) critterFeetBox(CritterAt c, int w, int h) =>
+    critterFeet[c.kind.drawing(c.frame)] ?? (0, 0, w, h);
+
+/// Whether the frame of [c] is in the air (APP-UX-077, owner, 2026-12-18:
+/// "no shadow for flyers"): the butterfly, the bee and the dragonfly
+/// always; the sparrow but sitting (its first frame); a robin or a parrot
+/// flying (its second motion); the ladybird's flight; the frog's hop off
+/// the ground (lower than its hop's first frame by more than a pixel).
+bool critterInAir(CritterAt c, int w, int h) {
+  final k = c.kind;
+  return switch (k) {
+    Critter.butterfly || Critter.bee || Critter.dragonfly => true,
+    Critter.sparrow => c.frame != 0,
+    Critter.ladybird => k.motionOf(c.frame) == 1,
+    _ when k.way == CritterWay.flier => k.motionOf(c.frame) == 1,
+    _ when k.way == CritterWay.leaper =>
+      _gap(c, w, h) > _gap(_first(c), w, h) + 1,
+    _ => false,
+  };
+}
+
+/// Whether [c] stands on the ground or on a perch and casts a shadow there
+/// (APP-UX-077): the walkers, the frog, the snail and the sitting birds
+/// (the sparrow, the robin, the parrot), but in the air ([critterInAir]).
+/// The swimmers (their ripples), the waders (in the water), the stayers
+/// (the owl on its crown, the bat hanging) and the hanging spider cast
+/// none.
+bool critterGrounded(CritterAt c, int w, int h) {
+  final k = c.kind;
+  final casts = switch (k.way) {
+    CritterWay.walker || CritterWay.leaper || CritterWay.flier => true,
+    CritterWay.first => k == Critter.snail || k == Critter.sparrow,
+    _ => false,
+  };
+  return casts && !critterInAir(c, w, h);
+}
+
+int _gap(CritterAt c, int w, int h) => h - critterFeetBox(c, w, h).$4;
+
+CritterAt _first(CritterAt c) => (
+  kind: c.kind,
+  square: c.square,
+  frame: c.kind.startOf(c.kind.motionOf(c.frame)),
+  foot: c.foot,
+  flip: c.flip,
+  alpha: c.alpha,
+);
+
+/// How many of its own pixels the frame of [c] is lowered by, so that its
+/// lowest opaque pixels stand on its foot (APP-UX-077; until 2026-12-18 the
+/// drawing's bottom edge stood there, and the empty rows under a frame's
+/// feet, up to seven of the mouse's, left it floating over its shadow): a
+/// frame on the ground by its own empty rows; the frog by its motion's
+/// first frame's, so that its hop rises from the ground; one in the air or
+/// with no shadow not at all.
+int critterPlant(CritterAt c, int w, int h) {
+  if (!critterGrounded(c, w, h)) {
+    return c.kind.way == CritterWay.leaper ? _gap(_first(c), w, h) : 0;
+  }
+  return c.kind.way == CritterWay.leaper
+      ? _gap(_first(c), w, h)
+      : _gap(c, w, h);
+}
+
+/// The soft shadow of critter [c] on the square [square] (squares of
+/// [cell] logical pixels), its drawing [w] by [h] pixels: the oval it lies
+/// in and how dark it is at its middle; null for one with none
+/// ([critterGrounded]). APP-UX-077 (owner, 2026-12-18, the mouse in the
+/// Hall: "the mouse shadow is too far under the mouse so the mouse looks
+/// like it's floating"): its middle on the bottom edge of the frame's
+/// lowest opaque pixels, so its upper half lies under them and touches
+/// them, and across the middle of its drawn body; a sitting bird's faint.
 ///
 /// A crawler drawn from above ([seenFromAbove]: the gecko, the crab, the
-/// ladybird, the spider; [h] its drawing's height) lies on the ground with
-/// its whole body: its shadow under the middle of its drawing, a little
-/// low, as wide as most of it (owner, 2026-12-14, input/cafe_window_lizard
-/// .png: "The lizard critter has its shadow too far apart from it so it
-/// seems as if it's floating"; under its tail until then).
+/// ladybird) lies on the ground with its whole body: its shadow under the
+/// middle of its body, a little low, as wide as most of it (owner,
+/// 2026-12-14, input/cafe_window_lizard.png: "The lizard critter has its
+/// shadow too far apart from it so it seems as if it's floating").
 (Rect, double)? critterShadow(
   CritterAt c,
   Rect square,
   double cell,
-  int w, [
-  int h = 0,
-]) {
+  int w,
+  int h,
+) {
+  if (!critterGrounded(c, w, h)) return null;
   final k = c.kind;
-  final (ground, strength) = switch (k.way) {
-    CritterWay.walker => (walkerGround, critterShadowAlpha),
-    CritterWay.leaper => (28.0, critterShadowAlpha),
-    CritterWay.first when k == Critter.snail => (31.0, critterShadowAlpha),
-    CritterWay.flier => (
-      28.0,
-      flierShadowAlpha * (1 - (28 - c.foot.dy) / 12).clamp(0.0, 1.0),
-    ),
-    _ => (0.0, 0.0),
-  };
-  final alpha = strength * c.alpha;
+  final bird = k.way == CritterWay.flier || k == Critter.sparrow;
+  final alpha = (bird ? flierShadowAlpha : critterShadowAlpha) * c.alpha;
   if (alpha <= 0) return null;
   final p = cell / gridArt;
-  final above = seenFromAbove.contains(k) && h > 0;
-  final width = math.max(w * k.pixel * cell * (above ? 0.8 : 0.7), 4 * p);
+  final unit = k.pixel * cell;
+  final dest = critterBox(c, square, cell, w, h);
+  final (l, t, r, b) = critterFeetBox(c, w, h);
+  final mid = (l + r) / 2;
+  final x = dest.left + (c.flip ? w - mid : mid) * unit;
+  final above = seenFromAbove.contains(k);
+  final width = math.max((r - l) * unit * (above ? 0.8 : 0.7), 4 * p);
   final height = math.max(width * (above ? 0.5 : 0.3), 1.5 * p);
-  // The middle of its drawing, a little low, in art pixels of the square.
-  final body = c.foot.dy - h * k.pixel * gridArt * 0.42;
+  final y = above
+      ? dest.top + (t + (b - t) * 0.58) * unit
+      : dest.top + b * unit;
   return (
-    Rect.fromCenter(
-      center: square.topLeft + Offset(c.foot.dx, above ? body : ground) * p,
-      width: width,
-      height: height,
-    ),
+    Rect.fromCenter(center: Offset(x, y), width: width, height: height),
     alpha,
   );
 }
