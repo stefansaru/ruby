@@ -4261,3 +4261,14 @@ The owner's answers to output/audit_2026-12-16/report.md (multiple choice). No p
   gecko x1: stray scribbles; koi x1: curled into a ball). Feet table written again; test in
   critter_feet_test. Sheets in output/scratch/more117 (critters_before_after.png, ba_*.png,
   pigeon_peck_on_board.png). No pack changes.
+
+## Walls that meet join into one corner (2026-12-18, agent, more118)
+
+- Owner, 2026-12-18, on more116/side_walls_explained.png: "could you please check if the walls
+  can be connected?" (cat-easy-112, beside the car's rear). On main that corner already joined
+  (the mockup predates the top walls rising); the grey line left of the car is a grid line. An
+  audit of the joins of every pack (`test/explore/walls_join_audit.dart`, the walls alone on a
+  clear canvas) found open corners where a door or a window down the board ran into a wall
+  across at its square's end (a top wall above its line, a lip, a top wall against a car).
+  `sideOpening` keeps every such opening 4 art pixels clear of it. APP-UX-081, test in
+  border_paint_test. Sheet in output/scratch/more118/walls_join_before_after.png. No pack changes.

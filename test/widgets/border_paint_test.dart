@@ -6,6 +6,7 @@
 // behind the switch.
 import 'dart:io';
 import 'dart:typed_data';
+import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -774,5 +775,91 @@ solution A=1:1:1 B=1:2:2 V=1:3:3
     final foot = at(px, Offset(r.center.dx + 20 * p, top + lipArt * p - p));
     final planks = at(px, Offset(r.center.dx + 20 * p, top + lipArt * p + p));
     expect(light(foot), lessThan(light(planks) - 60));
+  });
+  testWidgets('APP-UX-081 walls that meet join into one corner; no door or '
+      'window cuts it', (tester) async {
+    await tester.runAsync(Art.load);
+    addTearDown(() => Art.loaded.value = null);
+    final art = Art.loaded.value!;
+    const scale = 4.0;
+    var corners = 0;
+    var openings = 0;
+    for (final t in <String>[
+      for (final p in casePacks.values) ...p.take(25),
+      ...catPackCases.take(40),
+      ...christmasPackCases.take(40),
+    ]) {
+      final c = parseCase(t);
+      final g = GridGeometry(c.grids.first, _box);
+      final paint = BorderPainter(c, 0, g, art, BoardGround(c, 0, g, art));
+      // The walls alone, on a clear canvas, in the board's order, a square
+      // of room round the grid for the walls standing above it.
+      final w = ((g.size.width + 2 * g.cell) * scale).ceil();
+      final h = ((g.size.height + 2 * g.cell) * scale).ceil();
+      final rec = ui.PictureRecorder();
+      final canvas = Canvas(rec)
+        ..scale(scale)
+        ..translate(g.cell, g.cell);
+      final lines = paint.byLine();
+      for (final l in lines.keys.toList()..sort()) {
+        for (final draw in lines[l]!) {
+          draw(canvas);
+        }
+      }
+      final data = (await tester.runAsync(() async {
+        final img = await rec.endRecording().toImage(w, h);
+        return (await img.toByteData())!;
+      }))!;
+      int alpha(double x, double y) {
+        final px = ((x + g.cell) * scale).floor();
+        final py = ((y + g.cell) * scale).floor();
+        return data.getUint8((py * w + px) * 4 + 3);
+      }
+
+      final across = <(int, int), List<EdgeBorder>>{};
+      for (final e in paint.plan.edges) {
+        if (e.kind != BorderKind.wall || !e.across) continue;
+        final x = c.cells[e.cell];
+        final line = e.side == Side.south ? x.row + 1 : x.row;
+        for (final col in <int>[x.col, x.col + 1]) {
+          (across[(line, col)] ??= <EdgeBorder>[]).add(e);
+        }
+      }
+      for (final e in paint.plan.edges) {
+        if (e.kind != BorderKind.wall || e.part != WallPart.side) continue;
+        final side = paint.sideRect(e);
+        if (side == null) continue;
+        final x = c.cells[e.cell];
+        final col = e.side == Side.west ? x.col : x.col + 1;
+        final opening = paint.sideOpening(e);
+        for (final line in <int>[x.row, x.row + 1]) {
+          for (final a in across[(line, col)] ?? const <EdgeBorder>[]) {
+            final span = paint.acrossSpan(a);
+            if (span == null) continue;
+            corners++;
+            final where = '${c.id} r${x.row + 1}c${x.col + 1} ${e.side.name}';
+            if (opening != null) {
+              openings++;
+              expect(
+                opening.$2 <= span.$1 || opening.$1 >= span.$2,
+                isTrue,
+                reason: '$where: its opening runs into the wall across',
+              );
+            }
+            for (var v = span.$1 + 0.3; v < span.$2 - 0.3; v += 0.5) {
+              for (var u = side.left + 0.3; u < side.right - 0.3; u += 0.5) {
+                expect(
+                  alpha(u, v),
+                  greaterThan(249),
+                  reason: '$where: the corner open at ($u, $v)',
+                );
+              }
+            }
+          }
+        }
+      }
+    }
+    expect(corners, greaterThan(500));
+    expect(openings, greaterThan(20));
   });
 }
