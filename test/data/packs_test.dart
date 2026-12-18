@@ -345,14 +345,16 @@ void main() {
   test('GEN-022 regenerating a pack reproduces the file byte for byte', () {
     // The two cheapest packs; `generate_cases.dart --dry-run` covers all.
     // As `tool/generate_cases.dart` does it: the books' slots in their
-    // places (GEN-085), made like the others since 2026-12-11.
+    // places (GEN-085), each frozen one carried verbatim (GEN-108,
+    // 2026-12-18), the others made.
     for (final tier in <Tier>[Tier.tutorial, Tier.easy]) {
       final slots = layOut(campaign(tier), bookSlotsFor(tier.name));
-      final cases = <CaseDef>[
-        for (final cfg in slots) generateCase(cfg).result!,
-      ];
       final written = <GenConfig, String>{
-        for (var i = 0; i < slots.length; i++) slots[i]: writeCase(cases[i]),
+        for (final cfg in slots)
+          cfg: slotText(
+            cfg,
+            (GenConfig c) => writeCase(generateCase(c).result!),
+          ),
       };
       final onDisk = File('lib/data/${packFileName(tier)}')
           .readAsStringSync()

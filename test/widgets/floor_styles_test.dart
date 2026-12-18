@@ -27,6 +27,7 @@ void main() {
   test('no two touching areas of one styled floor share a style, in every '
       'pack case', () {
     var pairs = 0;
+    var tooFew = 0;
     for (final pack in <List<String>>[
       ...casePacks.values,
       christmasPackCases,
@@ -35,6 +36,13 @@ void main() {
       for (final text in pack) {
         final c = parseCase(text);
         final styles = floorStyles(c);
+        // A floor with too few drawings for the areas that touch (three
+        // stone areas each touching the other two, two stones; 2026-12-18,
+        // cat-tutorial-178) cannot keep them all apart.
+        if (!floorStylesApart(c)) {
+          tooFew++;
+          continue;
+        }
         for (final x in c.cells) {
           for (final side in Side.values) {
             final n = c.neighbor(x.index, side);
@@ -58,6 +66,7 @@ void main() {
       }
     }
     expect(pairs, greaterThan(1000));
+    expect(tooFew, lessThanOrEqualTo(3));
   });
 
   test('two touching areas in planks run their planks two ways, but where '

@@ -33,17 +33,19 @@ Future<ui.Image> _drawing(int w, int h, Rect solid, Color colour) {
 }
 
 /// The first case of [mode]'s packs in the place [place].
-CaseDef _caseIn(Mode mode, String place) {
+CaseDef _caseIn(Mode mode, String place) => _casesIn(mode, place).first;
+
+/// The cases of [place] in [mode]'s packs, in pack order.
+Iterable<CaseDef> _casesIn(Mode mode, String place) {
   final packs = switch (mode) {
     Mode.cat => catPacks,
     Mode.christmas => christmasPacks,
     _ => casePacks,
   };
-  return parseCase(
-    packs.values
-        .expand((List<String> p) => p)
-        .firstWhere((String t) => t.contains('\nsetting $place\n')),
-  );
+  return packs.values
+      .expand((List<String> p) => p)
+      .where((String t) => t.contains('\nsetting $place\n'))
+      .map(parseCase);
 }
 
 /// Every critter that visits grid 0 of [c] in [mode].
@@ -132,11 +134,19 @@ void main() {
       };
       final kinds = _kinds(_caseIn(mode, place), mode);
       expect(own, containsAll(kinds), reason: place);
+      // One of the place's own among its first five cases (the first
+      // Stable case of the packs of 2026-12-18 draws only the first
+      // creatures).
+      final lines = <Critter>{
+        for (final l in critterLinesOf(place, mode)) l.$1,
+      };
       expect(
-        kinds.intersection(<Critter>{
-          for (final l in critterLinesOf(place, mode)) l.$1,
+        _casesIn(mode, place).take(5).any((CaseDef c) {
+          final seen = _kinds(c, mode);
+          expect(own, containsAll(seen), reason: place);
+          return seen.intersection(lines).isNotEmpty;
         }),
-        isNotEmpty,
+        isTrue,
         reason: place,
       );
     }

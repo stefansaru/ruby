@@ -10,6 +10,7 @@ import '../data/settings.dart';
 import '../engine/clue.dart';
 import '../engine/model.dart';
 import '../engine/objects.dart' show objectGroups;
+import '../engine/openings.dart' show bottomEdge;
 import 'gen_check.dart' show dryPier, narrowLine;
 import 'gen_config.dart';
 import 'gen_layout.dart';
@@ -1212,6 +1213,9 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
           ]) {
             final rr = r + dr;
             final kk = k + dk;
+            // The board's bottom edge holds no window since 2026-12-18
+            // (GEN-107), so it is no outer wall for the light either.
+            if (dr == 1 && (rr >= rows || areaOf[rr][kk] < 0)) continue;
             if (rr < 0 || kk < 0 || rr >= rows || kk >= cols) return true;
             final b = areaOf[rr][kk];
             if (b < 0 || !areaSpecs[b].indoor) return true;
@@ -1633,9 +1637,14 @@ List<Opening> _drawOpenings(
       final other = c.neighbor(cell.index, side);
       // A natural space (a cave, [naturalRooms]) has no window (GEN-087 as
       // amended on 2026-12-11); no door either, by [doorFits] and the plan.
+      // The board's bottom edge has no wall since 2026-12-18, so
+      // no window there either (GEN-107; owner, 2026-12-18, "No openings
+      // there"): one would be drawn nowhere, yet a statement could stand
+      // a person in front of it.
       if (specs[cell.area].indoor &&
           !naturalRooms.contains(specs[cell.area].name) &&
-          outside(other)) {
+          outside(other) &&
+          !bottomEdge(c, cell.index, side)) {
         walls.putIfAbsent(cell.area, () => <(int, Side)>[]).add((
           cell.index,
           side,

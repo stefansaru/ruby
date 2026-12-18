@@ -50,6 +50,7 @@ String? checkShipped(String text, Tier tier) {
       smallWater(c) ??
       waterBesideWater(c) ??
       naturalOpening(c) ??
+      bottomOpening(c) ??
       crowdedKind(c) ??
       brokenLift(c) ??
       uprightFence(c) ??
@@ -869,6 +870,20 @@ String? naturalOpening(CaseDef c) {
     if (natural(o.cell) || natural(c.neighbor(o.cell, o.side))) {
       return 'a ${o.isDoor ? 'door' : 'window'} at ${c.cellLabel(o.cell)} in '
           'the wall of a natural space';
+    }
+  }
+  return null;
+}
+
+/// Null when no opening of [c] is on the board's bottom edge (GEN-107;
+/// owner, 2026-12-18, "No openings there": the edge has no wall since that
+/// day, so a window or door there would be drawn nowhere, yet "in front of
+/// a window" could use it), otherwise the first that is.
+String? bottomOpening(CaseDef c) {
+  for (final o in c.openings) {
+    if (bottomEdge(c, o.cell, o.side)) {
+      return 'a ${o.isDoor ? 'door' : 'window'} at ${c.cellLabel(o.cell)} on '
+          "the board's bottom edge";
     }
   }
   return null;

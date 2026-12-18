@@ -2,6 +2,7 @@
 // area tab that would cover a head moves to a free corner of its area"):
 // the four boards the audit of the walls build r4 found with a tab over a
 // head (docs/Borders.md 12), and every solved pack case counted.
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ruby/engine/case_text.dart';
@@ -11,6 +12,7 @@ import 'package:ruby/services/packs.dart';
 import 'package:ruby/theme/faces.dart';
 import 'package:ruby/widgets/case_grid.dart';
 
+import '../support/audited_cases.dart';
 import '../support/fonts.dart';
 import 'tab_fixtures.dart';
 
@@ -117,20 +119,11 @@ void main() {
       'tutorial-007': 'Platform 1',
       'christmas-tutorial-010': 'Platform 2',
     };
-    final found = <String>{};
-    for (final mode in Mode.values) {
-      for (final text in packsFor(mode).values.expand((t) => t)) {
-        final id = text.substring(5, text.indexOf('\n'));
-        if (!ids.containsKey(id)) continue;
-        found.add(id);
-        expect(
-          overHeads(parseCase(text)),
-          isNot(contains(ids[id])),
-          reason: id,
-        );
-      }
+    // The boards as the audit saw them, kept since the packs were made
+    // again on 2026-12-18.
+    for (final MapEntry(key: id, value: tab) in ids.entries) {
+      expect(overHeads(auditedCase(id)), isNot(contains(tab)), reason: id);
     }
-    expect(found, ids.keys.toSet());
   });
 
   testWidgets('APP-UX-008 rule 6 over every solved pack case: a tab over a '

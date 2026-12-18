@@ -68,3 +68,11 @@ List<Opening> usedOpenings(
       if (!o.isDoor || sight || doors) o,
   ];
 }
+
+/// Whether the side [side] of the square [cell] of [c] is on the board's
+/// bottom edge: the south side of a square with no square under it, which
+/// the board draws with no wall since 2026-12-18 (owner, "B, no bottom
+/// wall"). No window or door stands there (GEN-107; owner, 2026-12-18,
+/// "No openings there").
+bool bottomEdge(CaseDef c, int cell, Side side) =>
+    side == Side.south && c.neighbor(cell, side) < 0;

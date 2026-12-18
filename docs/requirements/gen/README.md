@@ -124,3 +124,5 @@ Conventions:
 | [GEN-104](GEN-104.md) | A station's engine has no window |
 | [GEN-105](GEN-105.md) | A case made on request follows the filter of the mode's list |
 | [GEN-106](GEN-106.md) | "Beside" says its area where it matters |
+| [GEN-107](GEN-107.md) | No window or door on the board's bottom edge |
+| [GEN-108](GEN-108.md) | The printed books' cases are frozen: each code keeps its case |

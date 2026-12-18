@@ -60,6 +60,32 @@ without its build number (`app_version` in `tool/make_book.py`; 1.1.0 today). Un
 book named the app's version. The step in the release workflow is TODO's (docs/process/
 Releases.md, "Books after the app").
 
+## The freeze (owner, 2026-12-18)
+
+**The book cases are frozen, and each code keeps its case** (GEN-108; owner, by multiple
+choice before bravo, "Codes and cases"). `lib/data/books/frozen_cases.dart` holds the 360
+cases of the three books (120 a volume), each text exactly as the packs held it on the day
+of the freeze, with its certified solution; `tool/generate_cases.dart` carries each one into
+its pack verbatim and makes only the slots that have none. *Why:* a printed book must match
+the app of every later build, not only of the build it was made from; until then (from
+2026-12-11) every regeneration made the 360 cases again and the codes opened new grids.
+
+```
+dart run tool/generate_cases.dart          # the packs; a frozen case is carried, never made
+dart run tool/freeze_books.dart            # the freeze from the packs (a new slot's case added)
+dart run tool/freeze_books.dart --check    # compare only
+```
+
+**The packs keep the book's own order** (GEN-085 as amended; owner, 2026-12-18, "Cut the
+loop"): a pack's book slots stand in the plan order of `bookCampaign`, no longer in the
+printed numbers. *Why:* the printed numbers come from the page order, which depends on the
+lengths of the texts in ten languages; renumbering a book moved its slots in the packs,
+which changed the books again. Renumbering (`tool/number_book.dart`) now changes no pack.
+
+The first freeze was made on 2026-12-18 from the packs regenerated that day (with the rule
+of no opening on the board's bottom edge, GEN-107). A new edition and a rule that a frozen
+case breaks: docs/process/Releases.md, "Freezing the books".
+
 ## Doors and windows beside the objects (owner, 2026-12-11)
 
 "The doors and windows should be explained in the books as objects too" (the second phone
@@ -903,9 +929,10 @@ line and with its solution, that opens it in the game's Book door (owner, the co
 the checks are in [BookCodes.md](BookCodes.md) (GEN-082, GEN-083, GEN-085, APP-UX-035,
 APP-L10N-005). `book.json` gives each case its `code` ("482-913"), the code of the app's
 book case with the same text, and `words.lines` the lines `appCode` ("App code {code}")
-and `stuckApp`. The codes are DRAFTS until the owner's freeze at the release, and since
-2026-12-11 **a code names a book slot**: the slot's case is made again with the packs on
-every regeneration and keeps its code (owner, 2026-12-11: "no need to freeze anything").
+and `stuckApp`. The codes are DRAFTS until the release, and since 2026-12-11 **a code names a book
+slot**; since 2026-12-18 the slot's case is frozen ("The freeze", GEN-108), from
+2026-12-11 until then it was made again with the packs on every regeneration and kept its
+code (owner, 2026-12-11: "no need to freeze anything").
 A case that is not the app's (a book made from older packs) or not numbered has no code
 (`code` null in book.json; `book_test.dart` names such cases), so a code is never printed
 beside a grid the app would not open with it, and a batch of PDFs with a case without a
@@ -956,7 +983,8 @@ full run computes it with the same function on the same inputs and checks every 
 against the file.
 
 1. `tool/make_book_cases.dart` writes the cases as text: since 2026-12-11 it takes them
-   from the packs, the book's slots in the book's own order (GEN-085), and always writes
+   from the packs (frozen there since 2026-12-18, GEN-108), the book's slots in the book's
+   own order (GEN-085), and always writes
    (`--force` changes nothing). Until then it made them itself and kept a file that
    existed (2026-12-01: kept files had stopped parsing). **The same 120 cases in every
    language** (owner, 2026-12-08): the cases are taken once, before any language.

@@ -3,6 +3,7 @@
 // what rises past the numbers' margin (owner, 2026-12-13 morning: "The tall
 // objects on the top row shouldn't be cut at the top of the border"; "draw
 // them as they are overlapping the top part on top of the column numbers").
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ruby/data/cases.dart';
@@ -18,6 +19,8 @@ import 'package:ruby/widgets/board_objects.dart';
 import 'package:ruby/widgets/border_paint.dart' show borderArt, outerWallArt;
 import 'package:ruby/widgets/case_grid.dart';
 import 'package:ruby/widgets/grid_headroom.dart';
+
+import '../support/audited_cases.dart';
 
 /// The first object of [c] whose squares include row 1 and whose kind is
 /// [kind].
@@ -39,8 +42,9 @@ void main() {
     addTearDown(() => Art.loaded.value = null);
     final art = Art.loaded.value!;
     for (final (c, kind) in <(CaseDef, String)>[
-      (parseCase(casePacks['tutorial']![76]), 'tractor'),
-      (parseCase(casePacks['easy']![69]), 'bed'),
+      // Kept as they were before the packs were made again on 2026-12-18.
+      (auditedCase('tutorial-077'), 'tractor'),
+      (auditedCase('easy-070'), 'bed'),
     ]) {
       final g = GridGeometry(c.grids.first, const Size(400, 400));
       final objects = BoardObjects(c, g, art, wallShare: boardWallShare);
@@ -52,7 +56,7 @@ void main() {
       expect(l.clip!.contains(top), isTrue, reason: '${c.id} $kind cut');
     }
     // The bed rises past the numbers' margin: room is needed.
-    final easy70 = parseCase(casePacks['easy']![69]);
+    final easy70 = auditedCase('easy-070');
     expect(headroomOf(easy70, art), greaterThan(0));
     expect(headroomOf(easy70, null), 0);
     // Lesson 1's sofa, low since r9, needs no more than the bed.

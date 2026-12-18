@@ -11,6 +11,7 @@ import 'package:ruby/data/settings.dart';
 import 'package:ruby/engine/case_text.dart';
 import 'package:ruby/engine/model.dart';
 import 'package:ruby/engine/objects.dart';
+import 'package:ruby/engine/openings.dart';
 
 Iterable<CaseDef> generated() sync* {
   for (final pack in <Iterable<String>>[
@@ -32,13 +33,15 @@ List<bool> indoorOf(CaseDef c) {
 }
 
 /// The pieces of outer wall of each area: a square's side on the grid's
-/// outline or against an area outdoors.
+/// outline or against an area outdoors, but not on the board's bottom edge,
+/// which has no wall since 2026-12-18 (GEN-107).
 Map<int, List<(int, Side)>> outerWalls(CaseDef c, List<bool> indoor) {
   final walls = <int, List<(int, Side)>>{};
   for (final x in c.cells) {
     if (!indoor[x.area]) continue;
     for (final side in Side.values) {
       final n = c.neighbor(x.index, side);
+      if (bottomEdge(c, x.index, side)) continue;
       if (n < 0 || !indoor[c.cells[n].area]) {
         walls.putIfAbsent(x.area, () => <(int, Side)>[]).add((x.index, side));
       }
@@ -79,9 +82,9 @@ Set<(int, Side)> seatWalls(CaseDef c, List<bool> indoor) {
 }
 
 void main() {
-  test('GEN-087 every room indoors with an outer wall has one window for '
-      'every four pieces of it, at most three, every one on an outer wall; '
-      'a room with no outer wall has none', () {
+  test('GEN-087 GEN-107 every room indoors with an outer wall has one '
+      'window for every four pieces of it, at most three, every one on an '
+      'outer wall; a room with no outer wall has none', () {
     var rooms = 0;
     var three = 0;
     var glassRoomsSeen = 0;

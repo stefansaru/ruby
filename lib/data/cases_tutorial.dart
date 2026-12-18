@@ -10,35 +10,32 @@ const List<String> tutorialCases = <String>[
   '''
 case tutorial-001
 setting home
-area A Living Room
-area B Bedroom
-area C Hall
-kind f sit corner sofa
-kind r sit round rug
+area A Hall
+area B Bathroom
+area C Bedroom
+kind w block wardrobe
+kind z sit bathtub
 kind b sit bed
-kind q block bookshelf
 grid Home 4 4
-Af1 Af1 A.. A..
-A.. Af1 Ar. A..
-Bb2 B.. C.. C..
-Bb2 B.. C.. Cq.
-open Home 2 4 S door closed
-open Home 4 2 E door
-open Home 1 2 N window
-open Home 1 4 N window
-open Home 4 1 W window
-open Home 4 3 S window
-person A Anna f
-person B Ben m
-person C Cora f
-silent V Vince m
-clue A is in C
-clue B is beside q
-clue B is row 4
-clue C is on f
-clue C is col 1
-extra A is row 3
-solution A=1:3:4 B=1:4:3 C=1:1:1 V=1:2:2
+Aw1 Aw1 C.. C..
+A.. A.. C.. C..
+B.. Bz2 C.. Cb3
+B.. Bz2 C.. Cb3
+open Home 2 3 W door
+open Home 3 1 N door
+open Home 1 1 N window
+open Home 3 1 W window
+open Home 1 4 E window
+open Home 4 4 E window
+person A Adam m
+person B Bea f
+person C Carl m
+silent V Victor m
+clue A is on b
+clue B is on z
+clue B is row 3
+clue C is beside w
+solution A=1:4:4 B=1:3:2 C=1:2:1 V=1:1:3
 ''',
   '''
 case tutorial-002
@@ -69,184 +66,180 @@ solution A=1:3:4 B=1:4:3 C=1:2:1 V=1:1:2
   '''
 case tutorial-003
 setting forest
-area A Pines
+area A Cave
 area B Cabin
-area C Cave
-kind e block pine tree
-kind d sit bed
+area C Clearing
 kind k block small rock
 kind h block candle
+kind w block wardrobe
+kind n sit fallen tree
 grid Forest 4 4
-B.. B.. A.. Ae.
-Bd1 B.. B.. B..
-Bd1 C.. C.. C..
-Ch. Ck. C.. C..
-open Forest 1 2 E door closed
-open Forest 1 1 W window
-open Forest 2 1 W window
-open Forest 3 1 W window
-person A Anna f
-person B Bea f
-person C Cora f
-silent V Vicky f
-clue A is row 4
-clue B is on d
-clue B is row 2
-clue C is beside e
-solution A=1:4:4 B=1:2:1 C=1:1:3 V=1:3:2
+C.. C.. C.. C..
+Cn2 Cn2 Cn2 C..
+Ah. B.. B.. B..
+Ak. Bw1 Bw1 B..
+open Forest 3 4 N door
+open Forest 3 3 N window
+open Forest 4 4 E window
+person A Adam m
+person B Ben m
+person C Carl m
+silent V Val m
+clue A is in B
+clue B is beside n
+clue B is col 2
+clue C is row 4
+extra A is beside w
+extra A is row 3
+solution A=1:3:3 B=1:1:2 C=1:4:4 V=1:2:1
 ''',
   '''
 case tutorial-004
 setting city
-area A Square
-area B Park
+area A Street
+area B Shop
 area C Cafe
-kind i block bin
-kind h block hedge
-kind o block long table
+kind u sit bus
+kind d block clothes rack
+kind t block small table
 kind c sit stool
 grid City 4 4
-B.. B.. A.. Ai.
-C.. Bh1 B.. B..
-C.. Bh1 Bh1 B..
-C.. Cc. Co2 Co2
-open City 2 1 N door
-open City 2 1 E window
+Au1 Au1 Au1 A..
+A.. A.. A.. A..
+C.. Cc. B.. B..
+C.. Ct. Bd2 Bd2
+open City 3 1 N door
+open City 3 4 N door closed
+open City 3 3 N window
 open City 4 1 W window
-open City 4 3 N window
-person A Anna f
+person A Adam m
 person B Ben m
 person C Carl m
-silent V Val m
-clue A is beside i
+silent V Vanda f
+clue A is beside u
+clue A is col 3
 clue B is in C
-clue B is row 3
-clue C is row 2
-extra C is in B
-solution A=1:1:3 B=1:3:1 C=1:2:4 V=1:4:2
+clue C is on c
+extra B is beside t
+solution A=1:2:3 B=1:4:1 C=1:3:2 V=1:1:4
 ''',
   '''
 case tutorial-005
 setting farm
-area A Field
-area B Barn
-area C Pond
-kind o block cow
+area A Barn
+area B Field
+area C Orchard
 kind g block pig
 kind a sit tractor
-kind k block small rock
+kind x block apple tree
 seat a
 grid Farm 4 4
-B.. Ba1 C.. Ck.
-B.. Ba1 C.. C..
+B.. B.. A.. Ag.
 B.. B.. A.. A..
-Bg. B.. A.. Ao.
-open Farm 3 2 E door closed
-open Farm 1 1 N window
-open Farm 2 1 W window
-open Farm 4 2 S window
-person A Anna f
+B.. Ba1 Cx. A..
+B.. Ba1 C.. C..
+open Farm 2 3 W door
+open Farm 1 3 N window
+open Farm 1 4 E window
+open Farm 2 4 E window
+person A Adam m
 person B Bea f
 person C Cora f
-silent V Viola f
-clue A is in C
-clue A is row 1
-clue B is beside o
-clue C is beside a
-extra C is col 1
-solution A=1:1:3 B=1:3:4 C=1:2:1 V=1:4:2
+silent V Vanda f
+clue A is row 4
+clue B is in A
+clue B is row 3
+clue C is beside g
+solution A=1:4:1 B=1:3:4 C=1:1:3 V=1:2:2
 ''',
   '''
 case tutorial-006
 setting school
 area A Canteen
-area B Hall
-area C Gym
+area B Library
+area C Classroom
 kind t block small table
 kind c sit stool
-kind m sit mat
+kind q block bookshelf
+kind k block blackboard
 grid School 4 4
-C.. Cm. C.. A..
-B.. C.. A.. A..
-B.. B.. Ac. A..
-Bc. Bt. At. A..
-open School 2 2 S door
-open School 2 3 N door closed
-open School 2 4 E window
-open School 3 4 E window
+C.. At. A.. Bq.
+C.. Ac. A.. B..
+Ck1 Ck1 A.. B..
+C.. A.. A.. A..
+open School 4 2 W door
+open School 3 4 S door
+open School 1 3 N window
+open School 1 4 E window
+open School 1 1 W window
 open School 3 1 W window
-open School 4 2 S window
-open School 1 1 N window
 person A Adam m
-person B Bea f
+person B Ben m
 person C Carl m
 silent V Vince m
-clue A is beside c
-clue B is col 1
-clue B is beside m
-clue C is in B
-extra A is in A
-extra C is row 3
-solution A=1:2:3 B=1:1:1 C=1:3:2 V=1:4:4
+clue A is in B
+clue B is beside k
+clue C is on c
+solution A=1:3:4 B=1:4:1 C=1:2:2 V=1:1:3
 ''',
   '''
 case tutorial-007
 setting train
-area A Baggage Van
+area A 2nd Class
 area B Engine
 area C Platform 1
 area D Platform 2
-kind n sit mail sacks
+kind c sit train seat
 kind h block train nose
 kind p sit driver seat
 kind j block street lamp
 grid Train 4 4
-Cj. An1 A.. D..
-C.. An1 A.. D..
-C.. Bp. B.. D..
-C.. Bh2 Bh2 Dj.
-open Train 1 2 N window
-open Train 2 2 W window
+Cj. C.. C.. C..
+A.. A.. Bp. Bh1
+Ac. A.. B.. Bh1
+D.. D.. D.. Dj.
+open Train 2 1 N window
+open Train 3 2 S window
 person A Anna f
-person B Bea f
+person B Ben m
 person C Carl m
-silent V Vince m
-clue A is beside j
+silent V Victor m
+clue A is beside c
+clue A is row 3
 clue B is in C
-clue C is beside n
-clue C is row 2
-solution A=1:3:4 B=1:4:1 C=1:2:3 V=1:1:2
+clue C is beside j
+solution A=1:3:2 B=1:1:4 C=1:4:3 V=1:2:1
 ''',
   '''
 case tutorial-008
 setting ship
-area A Bridge
-area B Deck
-area C Hold
-kind x block ship wheel
-kind u block life ring
-kind l block barrel
+area A Cabin
+area B Hold
+area C Galley
+kind b sit bed
+kind k block crate
+kind i block kitchen worktop
 grid Ship 4 4
-Ax. A.. B.. B..
-A.. A.. Bu. B..
-A.. C.. Cl. C..
-A.. A.. C.. Cl.
-open Ship 1 2 E door closed
-open Ship 3 4 N door
-open Ship 1 2 N window
-open Ship 2 1 W window
+Ci2 Ci2 A.. Ab1
+C.. C.. A.. Ab1
+C.. C.. B.. A..
+Bk. Bk. B.. B..
+open Ship 2 3 W door closed
+open Ship 3 3 W door
+open Ship 1 3 N window
+open Ship 2 4 E window
 open Ship 4 1 W window
-open Ship 3 3 N window
-open Ship 4 4 E window
-person A Anna f
+open Ship 1 1 W window
+open Ship 2 1 W window
+person A Adam m
 person B Bea f
 person C Carl m
-silent V Vera f
-clue A is beside u
-clue B is beside l
-clue B is col 3
-clue C is col 1
-solution A=1:2:4 B=1:4:3 C=1:3:1 V=1:1:2
+silent V Val m
+clue A is on b
+clue B is beside i
+clue B is col 1
+clue C is row 4
+solution A=1:1:4 B=1:2:1 C=1:4:3 V=1:3:2
 ''',
   '''
 case tutorial-009
@@ -275,151 +268,146 @@ solution A=1:4:4 B=1:2:3 C=1:1:2 V=1:3:1
   '''
 case tutorial-010
 setting hotel
-area A Pool
-area B Attic
-area C Suite
-kind s sit air mattress
-kind u sit swim ring
-kind b sit bed
+area A Bar
+area B Kitchen
+area C Pool
+kind 4 block bar counter
+kind 0 block kitchen worktop
+kind v sit diving board
 grid Hotel 4 4
-A.. Au. A.. A..
-A.. A.. As1 As1
-Bb2 B.. Cb3 Cb3
-Bb2 B.. C.. C..
-open Hotel 4 3 W door
+A.. A41 A41 C..
+A.. A.. Cv3 C..
+B.. B02 Cv3 C..
+B.. B02 C.. C..
+open Hotel 3 1 N door
+open Hotel 1 3 N window
+open Hotel 1 3 S window
 open Hotel 3 1 W window
-open Hotel 4 2 S window
-open Hotel 3 3 N window
-open Hotel 3 4 N window
 person A Anna f
 person B Ben m
 person C Cora f
-silent V Victor m
-clue A is beside b
-clue B is on s
-clue B is col 3
-clue C is in C
-clue C is row 3
-extra A is in B
-solution A=1:4:2 B=1:2:3 C=1:3:4 V=1:1:1
+silent V Vlad m
+clue A is in A
+clue B is col 2
+clue C is row 4
+clue C is beside v
+extra A is beside 4
+solution A=1:1:1 B=1:2:2 C=1:4:3 V=1:3:4
 ''',
   '''
 case tutorial-011
 setting park
 area A Lawn
-area B Pond
-area C Path
-kind 3 block bamboo
-kind x block small rock
-kind n sit garden bench
+area B Cafe
+area C Playground
+kind e block tree
+kind t block small table
+kind c sit stool
+kind s sit slide
 grid Park 4 4
-B.. C.. C.. C..
-Bx. C.. Cn. Cn.
-B.. B.. C.. A..
-B.. A31 A31 A..
+A.. Ae. C.. Cs1
+A.. C.. C.. Cs1
+B.. Bc. Bt. B..
+B.. B.. B.. B..
+open Park 3 1 N door
+open Park 3 3 N window
+open Park 3 4 E window
 person A Adam m
 person B Ben m
 person C Cora f
 silent V Vanda f
-clue A is on n
-clue A is col 3
-clue B is beside n
-clue C is row 4
-extra B is row 1
-solution A=1:2:3 B=1:1:4 C=1:4:1 V=1:3:2
+clue A is beside c
+clue B is on s
+clue C is in C
+clue C is col 2
+solution A=1:3:1 B=1:1:4 C=1:2:2 V=1:4:3
 ''',
   '''
 case tutorial-012
 setting museum
-area A Garden
-area B Cafe
-area C Gallery
-kind h block hedge
+area A Cafe
+area B Hall
+area C Gift Shop
 kind t block small table
 kind c sit stool
-kind v block vase
+kind m block floor lamp
+kind d block display case
 grid Museum 4 4
-B.. Bc. Bt. A..
-B.. A.. A.. Ah1
-B.. C.. Cv. Ah1
-C.. C.. C.. C..
-open Museum 4 1 N door
-open Museum 2 1 E door closed
-open Museum 1 1 N window
-open Museum 1 2 N window
-open Museum 3 1 W window
-open Museum 3 2 N window
-open Museum 3 3 N window
-open Museum 4 4 N window
-person A Anna f
+C.. C.. Cd1 Cd1
+A.. A.. A.. C..
+B.. B.. A.. C..
+B.. Bm. Ac. At.
+open Museum 2 2 S door closed
+open Museum 2 4 W door
+open Museum 2 1 W window
+open Museum 4 1 W window
+open Museum 1 1 W window
+open Museum 1 3 N window
+person A Adam m
 person B Bea f
 person C Carl m
-silent V Vlad m
-clue A is beside h
-clue B is col 4
+silent V Vera f
+clue A is row 1
+clue B is beside m
 clue C is on c
-solution A=1:2:3 B=1:4:4 C=1:1:2 V=1:3:1
+solution A=1:1:1 B=1:3:2 C=1:4:3 V=1:2:4
 ''',
   '''
 case tutorial-013
 setting home
-area A Bathroom
-area B Hall
-area C Kitchen
-kind z sit bathtub
-kind q block bookshelf
+area A Kitchen
+area B Bedroom
+area C Garage
 kind k block kitchen worktop
+kind b sit bed
+kind a sit car
 grid Home 4 4
-Ck2 C.. C.. A..
-Ck2 B.. B.. A..
-B.. B.. Bq. Az1
-B.. B.. Bq. Az1
-open Home 1 3 S door
-open Home 2 4 W door
-open Home 2 4 E window
-open Home 4 4 S window
-open Home 3 1 W window
-open Home 4 3 S window
-open Home 1 1 N window
+A.. Ak1 C.. Ca3
+B.. Ak1 C.. Ca3
+Bb2 A.. C.. C..
+Bb2 B.. C.. C..
+open Home 3 3 W door
+open Home 4 2 N door
 open Home 1 1 W window
-person A Anna f
-person B Ben m
-person C Cora f
-silent V Vlad m
-clue A is in B
-clue A is row 3
-clue B is row 4
-clue C is beside k
-solution A=1:3:1 B=1:4:4 C=1:1:2 V=1:2:3
+open Home 4 1 W window
+open Home 1 3 N window
+open Home 4 4 E window
+person A Adam m
+person B Bea f
+person C Carl m
+silent V Val m
+clue A is in A
+clue B is row 1
+clue B is beside a
+clue C is beside b
+solution A=1:3:2 B=1:1:3 C=1:2:1 V=1:4:4
 ''',
   '''
 case tutorial-014
 setting beach
-area A Sea
-area B Rocks
-area C Cafe
-kind m sit air mattress
+area A Rocks
+area B Dunes
+area C Sea
+kind k block small rock
 kind x block big rock
-kind t block small table
-kind c sit stool
+kind y block dune
+kind s sit surfboard
 grid Beach 4 4
-A.. Am1 Am1 A..
-Cc. Ct. A.. A..
-C.. C.. B.. B..
-C.. C.. Bx2 Bx2
-open Beach 2 1 N window
-open Beach 2 2 E window
-open Beach 4 2 S window
+A.. Ax1 A.. A..
+Ak. Ax1 A.. A..
+C.. C.. B.. By.
+Cs2 Cs2 C.. C..
 person A Anna f
-person B Bea f
+person B Ben m
 person C Carl m
-silent V Vlad m
-clue A is beside m
-clue A is col 4
+silent V Val m
+clue A is in C
+clue B is on s
 clue B is col 2
-clue C is in B
-extra B is in C
-solution A=1:1:4 B=1:4:2 C=1:3:3 V=1:2:1
+clue C is beside x
+clue C is row 1
+extra A is row 3
+solution A=1:3:1 B=1:4:2 C=1:1:3 V=1:2:4
 ''',
   '''
 case tutorial-015
@@ -450,93 +438,95 @@ solution A=1:3:3 B=1:1:1 C=1:4:4 V=1:2:2
 case tutorial-016
 setting city
 area A Park
-area B Shop
-area C Square
-kind e block tree
-kind s block shelf
-kind n sit garden bench
+area B Street
+area C Bank
+kind h block hedge
+kind m block street lamp
+kind y block bank teller counter
 grid City 4 4
-C.. A.. Ae. A..
-C.. Ae. A.. Bs.
-C.. C.. A.. B..
-C.. C.. Cn. Cn.
-open City 3 4 W door
-open City 2 4 W window
-open City 3 4 S window
-person A Adam m
-person B Bea f
+C.. C.. C.. A..
+Cy2 Cy2 C.. A..
+C.. B.. A.. Ah1
+B.. Bm. A.. Ah1
+open City 3 1 S door
+open City 1 2 N window
+open City 1 3 N window
+open City 2 2 S window
+person A Anna f
+person B Ben m
 person C Carl m
-silent V Vicky f
-clue A is in A
-clue A is row 2
+silent V Viola f
+clue A is beside y
+clue B is in B
 clue B is col 2
-clue B is beside n
-clue C is beside e
-extra C is row 1
-solution A=1:2:3 B=1:4:2 C=1:1:4 V=1:3:1
+clue C is beside h
+clue C is col 4
+extra A is row 1
+solution A=1:1:1 B=1:3:2 C=1:2:4 V=1:4:3
 ''',
   '''
 case book-detective-01-01
 setting home
-area A Garden
-area B Bedroom
-area C Living Room
-kind p block plant
-kind b sit bed
-kind d sit two-seat sofa
+area A Living Room
+area B Garden
+area C Kitchen
+kind f sit corner sofa
 kind r sit round rug
+kind 3 block flower bush
+kind k block kitchen worktop
 grid Home 4 4
-Bb1 B.. Cd2 Cd2
-Bb1 C.. Cr. A..
-B.. B.. C.. A..
-B.. C.. C.. Ap.
-open Home 2 2 S door
-open Home 3 3 E door closed
-open Home 2 1 W window
-open Home 3 1 W window
-open Home 1 3 N window
-open Home 2 3 E window
-open Home 4 3 E window
+Ar. Af1 A.. A..
+Af1 Af1 A.. A..
+B3. Ck2 Ck2 C..
+B.. C.. C.. C..
+open Home 3 4 N door closed
+open Home 4 2 W door closed
+open Home 1 2 N window
+open Home 1 4 N window
+open Home 2 1 S window
+open Home 3 2 W window
 person A Anna f
-person B Ben m
+person B Bea f
 person C Cora f
-silent V Vicky f
-clue A is row 2
-clue A is beside r
-clue B is on b
-clue C is in A
-solution A=1:2:2 B=1:1:1 C=1:3:4 V=1:4:3
+silent V Vlad m
+clue A is in B
+clue B is row 2
+clue B is beside f
+clue C is beside k
+solution A=1:4:1 B=1:2:3 C=1:3:4 V=1:1:2
 ''',
   '''
 case tutorial-018
 setting school
-area A Hall
-area B Yard
-area C Library
-kind a block clothes rack
-kind e block tree
+area A Classroom
+area B Hall
+area C Gym
+kind d block school desk
+kind c sit stool
 kind q block bookshelf
+kind m sit mat
 grid School 4 4
-A.. Cq. C.. Cq.
-A.. Aa1 C.. C..
-A.. Aa1 A.. C..
-B.. B.. Be. C..
-open School 3 4 W door
-open School 3 1 S door closed
+B.. B.. Bq. B..
+B.. B.. B.. Bq.
+C.. Cm. C.. Ac.
+C.. C.. A.. Ad.
+open School 3 3 N door closed
+open School 4 3 W door closed
+open School 4 4 E window
+open School 1 2 N window
 open School 2 1 W window
-open School 3 2 S window
-open School 1 4 N window
-open School 1 4 E window
-open School 2 4 E window
+open School 4 1 W window
 person A Anna f
 person B Bea f
 person C Carl m
-silent V Viola f
-clue A is in A
-clue A is row 2
-clue B is beside e
-clue C is row 1
-solution A=1:2:1 B=1:4:2 C=1:1:3 V=1:3:4
+silent V Vera f
+clue A is in B
+clue A is col 3
+clue B is beside m
+clue B is col 2
+clue C is beside q
+extra C is row 1
+solution A=1:2:3 B=1:4:2 C=1:1:4 V=1:3:1
 ''',
   '''
 case tutorial-019
@@ -550,78 +540,73 @@ kind h block train nose
 kind p sit driver seat
 kind j block street lamp
 grid Train 4 4
-C.. Ay1 A.. D..
-Cj. Ay1 A.. D..
+Cj. Bh2 Bh2 D..
 C.. Bp. B.. D..
-C.. Bh2 Bh2 Dj.
-open Train 1 2 W window
-open Train 2 2 W window
-person A Adam m
+C.. A.. Ay1 D..
+C.. A.. Ay1 Dj.
+open Train 4 3 E window
+person A Anna f
 person B Ben m
 person C Cora f
-silent V Vanda f
+silent V Victor m
+clue A is row 4
 clue A is on y
-clue A is row 2
 clue B is beside j
-clue C is row 4
-extra B is row 3
-solution A=1:2:2 B=1:3:4 C=1:4:1 V=1:1:3
+clue C is row 1
+solution A=1:4:3 B=1:2:1 C=1:1:4 V=1:3:2
 ''',
   '''
 case tutorial-020
 setting ship
 area A Cabin
-area B Hold
-area C Bow
+area B Bow
+area C Deck
 kind b sit bed
+kind p sit deck hatch
 kind k block crate
-kind l block barrel
 grid Ship 4 4
-C.. C.. Cl. A..
-Bk. B.. A.. Ab1
-B.. B.. A.. Ab1
-Bk. B.. A.. A..
-open Ship 4 2 E door
-open Ship 2 2 N door
-open Ship 1 4 W window
-open Ship 3 4 E window
-open Ship 4 4 E window
-open Ship 3 1 W window
-open Ship 4 1 S window
+B.. B.. Bp. B..
+Bp. B.. C.. C..
+A.. Ck. C.. C..
+A.. Ab1 Ab1 A..
+open Ship 4 4 N door
+open Ship 3 1 E window
+open Ship 4 3 N window
 person A Adam m
 person B Bea f
 person C Cora f
-silent V Vicky f
-clue A is beside b
-clue A is row 2
-clue B is beside l
-clue C is in B
-extra C is row 3
-solution A=1:2:3 B=1:1:2 C=1:3:1 V=1:4:4
+silent V Vince m
+clue A is in C
+clue B is beside b
+clue C is on p
+clue C is row 2
+extra A is col 3
+solution A=1:3:3 B=1:4:4 C=1:2:1 V=1:1:2
 ''',
   '''
 case tutorial-021
 setting camp
-area A Fire Ring
-area B Woods
-area C Field
-kind f block campfire
+area A Woods
+area B Fire Ring
+area C Tents
 kind y block pine tree
-kind 0 sit camp chair
+kind f block campfire
+kind n sit tent
 grid Camp 4 4
-B.. By. B.. A..
-B.. C.. C.. A..
-C0. C.. A.. A..
-C.. C0. A.. Af.
+B.. B.. A.. Ay.
+B.. C.. C.. Cn.
+B.. Cn. C.. C..
+Bf. B.. C.. C..
 person A Anna f
-person B Bea f
+person B Ben m
 person C Cora f
-silent V Vicky f
-clue A is on 0
-clue B is col 1
-clue B is beside y
-clue C is beside f
-solution A=1:4:2 B=1:1:1 C=1:3:4 V=1:2:3
+silent V Vera f
+clue A is in B
+clue B is beside n
+clue B is col 2
+clue C is beside y
+extra A is col 1
+solution A=1:3:1 B=1:2:2 C=1:1:3 V=1:4:4
 ''',
   '''
 case tutorial-022
@@ -655,33 +640,31 @@ solution A=1:3:1 B=1:4:4 C=1:1:2 V=1:2:3
   '''
 case tutorial-023
 setting park
-area A Rose Garden
-area B Playground
-area C Cafe
-kind y block flower bush
-kind h block hedge
-kind w sit swing
+area A Cafe
+area B Lawn
+area C Path
 kind t block small table
 kind c sit stool
+kind u block bush
+kind n sit garden bench
 grid Park 4 4
-Ah1 C.. C.. Ct.
-Ah1 C.. C.. Cc.
-A.. Ay. A.. B..
-A.. A.. A.. Bw.
-open Park 2 3 S door
+B.. A.. At. Ac.
+Bu. B.. Bu. A..
+C.. B.. B.. C..
+C.. C.. Cn. C..
+open Park 2 4 S door
 open Park 1 2 N window
-open Park 1 4 E window
-open Park 2 2 S window
+open Park 1 3 S window
+open Park 2 4 W window
 person A Anna f
 person B Ben m
-person C Cora f
-silent V Vanda f
-clue A is beside y
-clue A is col 3
-clue B is in C
-clue C is row 1
+person C Carl m
+silent V Vicky f
+clue A is beside c
+clue B is in A
+clue C is on n
 extra B is beside t
-solution A=1:3:3 B=1:2:4 C=1:1:2 V=1:4:1
+solution A=1:2:4 B=1:1:2 C=1:4:3 V=1:3:1
 ''',
   '''
 case tutorial-024
@@ -693,114 +676,111 @@ kind d block display case
 kind o block skeleton
 kind u block statue
 grid Museum 4 4
-Ad1 A.. B.. B..
-Ad1 A.. B.. Bo.
-A.. A.. B.. B..
-A.. C.. Cu. C..
-open Museum 1 3 W door closed
-open Museum 4 2 N door closed
-open Museum 1 1 N window
-open Museum 2 1 W window
-open Museum 1 3 N window
-open Museum 3 4 E window
+C.. Cu. C.. C..
+A.. A.. A.. A..
+A.. A.. Bo. B..
+Ad1 Ad1 B.. B..
+open Museum 2 4 N door
+open Museum 3 4 N door closed
+open Museum 4 1 W window
 open Museum 4 4 E window
+open Museum 1 2 N window
+open Museum 1 4 E window
 person A Anna f
 person B Ben m
 person C Carl m
-silent V Vicky f
-clue A is beside o
-clue A is row 3
+silent V Vera f
+clue A is in B
+clue B is beside d
 clue B is col 1
-clue C is in B
-clue C is row 2
-solution A=1:3:4 B=1:4:1 C=1:2:3 V=1:1:2
+clue C is beside u
+extra A is row 4
+solution A=1:4:4 B=1:3:1 C=1:1:3 V=1:2:2
 ''',
   '''
 case tutorial-025
 setting home
-area A Bedroom
-area B Bathroom
-area C Hall
-kind b sit bed
-kind z sit bathtub
-kind p block plant
+area A Garden
+area B Kitchen
+area C Garage
+kind 3 block flower bush
+kind k block kitchen worktop
+kind a sit car
 grid Home 4 4
-Bz2 B.. B.. A..
-Bz2 A.. A.. A..
-Ab1 A.. A.. C..
-Ab1 C.. C.. Cp.
-open Home 3 3 E door
-open Home 1 3 S door closed
-open Home 1 4 N window
-open Home 3 1 W window
-open Home 1 1 W window
-open Home 1 2 N window
-open Home 3 4 E window
-open Home 4 3 S window
+B.. B.. C.. C..
+Bk1 B.. Ca2 Ca2
+Bk1 B.. A.. A..
+B.. B.. A.. A3.
+open Home 1 3 W door
+open Home 3 2 E door
+open Home 1 1 N window
+open Home 4 2 E window
+open Home 1 3 N window
+open Home 2 4 E window
 person A Adam m
 person B Ben m
-person C Carl m
+person C Cora f
 silent V Vlad m
-clue A is in B
-clue A is col 2
-clue B is col 4
-clue C is on z
-solution A=1:1:2 B=1:3:4 C=1:2:1 V=1:4:3
+clue A is beside k
+clue A is row 4
+clue B is in A
+clue C is col 4
+clue C is on a
+extra B is row 3
+solution A=1:4:1 B=1:3:3 C=1:2:4 V=1:1:2
 ''',
   '''
 case tutorial-026
 setting beach
-area A Cafe
-area B Rocks
-area C Sand
-kind t block small table
-kind c sit stool
+area A Rocks
+area B Sea
+area C Pier
+kind x block big rock
 kind k block small rock
-kind i sit picnic blanket
-kind s sit surfboard
+kind e sit raft
+kind 3 sit deckchair
 grid Beach 4 4
-Bi1 Bi1 B.. B..
-B.. B.. B.. Bk.
-Ac. Cs2 C.. C..
-At. Cs2 C.. C..
-open Beach 3 1 N window
-open Beach 4 1 E window
+Be2 B.. A.. Ak.
+Be2 B.. A.. Ax1
+C3. C.. C.. Ax1
+C.. A.. A.. A..
 person A Anna f
 person B Ben m
-person C Carl m
-silent V Victor m
-clue A is on i
-clue B is in A
-clue C is col 4
-extra C is in C
-solution A=1:1:2 B=1:3:1 C=1:4:4 V=1:2:3
+person C Cora f
+silent V Vicky f
+clue A is beside k
+clue B is on 3
+clue C is in B
+extra C is beside e
+solution A=1:1:3 B=1:3:1 C=1:2:2 V=1:4:4
 ''',
   '''
 case tutorial-027
 setting forest
 area A Pines
 area B Cabin
-area C Lake
+area C Clearing
 kind e block pine tree
-kind r sit round rug
-kind i sit raft
+kind o block long table
+kind c sit stool
+kind l sit log
 grid Forest 4 4
-A.. A.. Br. B..
-A.. Ae. B.. B..
-A.. Ae. A.. A..
-Ci1 Ci1 C.. C..
-open Forest 2 4 S door closed
-open Forest 1 4 N window
-open Forest 2 3 S window
+A.. C.. C.. Cl.
+Ae. A.. Ae. A..
+B.. Bo1 Bo1 A..
+B.. Bc. B.. B..
+open Forest 4 4 N door closed
+open Forest 3 2 N window
+open Forest 4 4 E window
 person A Anna f
 person B Ben m
 person C Carl m
 silent V Vince m
-clue A is on i
-clue B is on r
-clue C is row 3
-clue C is beside e
-solution A=1:4:2 B=1:1:3 C=1:3:1 V=1:2:4
+clue A is in A
+clue B is on l
+clue C is col 3
+extra A is row 2
+solution A=1:2:2 B=1:1:4 C=1:4:3 V=1:3:1
 ''',
   '''
 case tutorial-028
@@ -809,147 +789,140 @@ area A Park
 area B Shop
 area C Square
 kind e block tree
-kind d block clothes rack
-kind u sit bus
+kind s block shelf
+kind n sit garden bench
 grid City 4 4
-C.. Cu2 B.. B..
-C.. Cu2 Bd1 Bd1
-C.. Cu2 Ae. B..
-C.. C.. A.. A..
-open City 3 4 S door closed
-open City 1 3 N window
-open City 1 4 E window
-open City 2 3 S window
-person A Anna f
-person B Bea f
+A.. A.. A.. A..
+A.. A.. C.. Bs.
+B.. Ae. Cn. B..
+B.. B.. B.. Bs.
+open City 3 1 N door
+open City 2 4 E window
+open City 3 4 W window
+open City 4 3 N window
+person A Adam m
+person B Ben m
 person C Carl m
-silent V Vanda f
-clue A is row 1
-clue A is on u
-clue B is beside e
+silent V Val m
+clue A is in A
+clue A is col 3
+clue B is col 4
+clue C is col 1
 clue C is in B
-extra C is col 4
-solution A=1:1:2 B=1:4:3 C=1:3:4 V=1:2:1
+solution A=1:1:3 B=1:3:4 C=1:4:1 V=1:2:2
 ''',
   '''
 case tutorial-029
 setting farm
-area A House
-area B Yard
+area A Yard
+area B Field
 area C Pond
-kind 1 block reading lamp
-kind z block hedge
+kind h sit hay bale
+kind u block trough
 kind d sit boat
 grid Farm 4 4
-A1. C.. C.. Cd2
-A.. C.. B.. Cd2
-A.. B.. Bz1 Bz1
-B.. B.. Bz1 B..
-open Farm 3 1 S door closed
-open Farm 1 1 N window
-open Farm 1 1 W window
+Cd2 C.. C.. C..
+Cd2 C.. Bu1 C..
+Ah. A.. Bu1 C..
+B.. B.. B.. B..
 person A Anna f
 person B Bea f
 person C Carl m
-silent V Vince m
-clue A is beside z
-clue B is row 2
-clue B is on d
-clue C is in A
-extra A is row 4
-solution A=1:4:2 B=1:2:4 C=1:3:1 V=1:1:3
+silent V Vera f
+clue A is beside h
+clue B is in B
+clue B is col 4
+clue C is col 3
+solution A=1:3:2 B=1:4:4 C=1:1:3 V=1:2:1
 ''',
   '''
 case tutorial-030
 setting school
-area A Gym
-area B Canteen
-area C Classroom
-kind m sit mat
-kind t block small table
+area A Classroom
+area B Yard
+area C Gym
+kind j block corner desk
 kind c sit stool
-kind d block school desk
+kind h block hedge
+kind m sit mat
 grid School 4 4
-A.. Am. C.. C..
-A.. A.. C.. Cc.
-B.. Bt. B.. Cd.
-B.. Bc. B.. B..
-open School 2 3 W door
-open School 3 1 N door
-open School 1 1 N window
-open School 4 2 S window
-open School 4 3 S window
-open School 1 3 N window
+Ac. Aj1 A.. A..
+Aj1 Aj1 A.. B..
+C.. A.. B.. Bh2
+Cm. C.. B.. Bh2
+open School 4 2 N door closed
+open School 1 4 S door closed
+open School 1 1 W window
 open School 1 4 N window
+open School 2 3 E window
+open School 4 1 W window
 person A Anna f
 person B Ben m
-person C Carl m
-silent V Vera f
-clue A is on m
-clue B is in A
-clue C is col 4
-extra B is row 2
-solution A=1:1:2 B=1:2:1 C=1:4:4 V=1:3:3
+person C Cora f
+silent V Val m
+clue A is in A
+clue B is col 4
+clue C is on c
+extra A is beside j
+solution A=1:3:2 B=1:2:4 C=1:1:1 V=1:4:3
 ''',
   '''
 case tutorial-031
 setting train
-area A 1st Class
+area A 2nd Class
 area B Engine
 area C Platform 1
 area D Platform 2
-kind y sit seat pair table
+kind c sit train seat
 kind h block train nose
 kind p sit driver seat
 kind j block street lamp
 grid Train 4 4
-Cj. A.. Ay1 D..
-C.. A.. Ay1 D..
-C.. Bp. B.. Dj.
-C.. Bh2 Bh2 D..
-open Train 1 3 N window
-open Train 2 2 W window
+Cj. C.. C.. C..
+A.. A.. Bp. Bh1
+Ac. A.. B.. Bh1
+D.. D.. D.. Dj.
+open Train 2 1 N window
+open Train 3 1 W window
 person A Anna f
-person B Bea f
-person C Cora f
-silent V Vera f
-clue A is beside j
-clue B is in C
-clue C is beside y
-clue C is row 2
-extra A is in D
-solution A=1:4:4 B=1:3:1 C=1:2:2 V=1:1:3
+person B Ben m
+person C Carl m
+silent V Val m
+clue A is col 4
+clue B is beside j
+clue C is beside c
+clue C is col 2
+solution A=1:1:4 B=1:4:3 C=1:3:2 V=1:2:1
 ''',
   '''
 case tutorial-032
 setting ship
-area A Cabin
-area B Hold
-area C Galley
-kind b sit bed
-kind l block barrel
+area A Bridge
+area B Galley
+area C Hold
+kind x block ship wheel
 kind i block kitchen worktop
+kind k block crate
 grid Ship 4 4
-Ab1 Ab1 A.. A..
-B.. B.. A.. Bl.
-B.. Bl. B.. B..
-C.. C.. Ci2 Ci2
-open Ship 3 3 N door
-open Ship 4 1 N door
-open Ship 1 1 N window
-open Ship 1 4 E window
+A.. A.. A.. A..
+A.. Ax. Ck. C..
+Bi1 Bi1 B.. C..
+B.. B.. B.. B..
+open Ship 2 4 N door closed
+open Ship 4 4 N door closed
+open Ship 1 1 W window
+open Ship 1 3 N window
+open Ship 3 1 W window
 open Ship 3 4 E window
-open Ship 4 2 S window
-open Ship 4 4 S window
-person A Anna f
-person B Bea f
-person C Cora f
-silent V Viola f
-clue A is row 2
-clue A is beside l
-clue B is in C
-clue C is beside b
-solution A=1:2:2 B=1:4:1 C=1:1:3 V=1:3:4
+person A Adam m
+person B Ben m
+person C Carl m
+silent V Vanda f
+clue A is beside i
+clue B is col 2
+clue B is in B
+clue C is beside x
+solution A=1:3:3 B=1:4:2 C=1:2:1 V=1:1:4
 ''',
   '''
 case tutorial-033
@@ -981,122 +954,123 @@ solution A=1:4:1 B=1:3:2 C=1:2:4 V=1:1:3
   '''
 case tutorial-034
 setting hotel
-area A Attic
-area B Kitchen
-area C Pool
+area A Suite
+area B Attic
+area C Garden
 kind b sit bed
-kind 0 block kitchen worktop
-kind v sit diving board
+kind p block plant
 grid Hotel 4 4
-Cv3 Cv3 C.. C..
-A.. B.. B.. B..
-Ab1 A.. B.. B02
-Ab1 A.. A.. B02
-open Hotel 3 3 S door
-open Hotel 2 1 N window
-open Hotel 2 1 W window
-open Hotel 2 4 N window
-open Hotel 4 4 S window
+A.. Ab1 C.. Cp.
+A.. Ab1 C.. C..
+A.. A.. B.. Bb2
+A.. B.. B.. Bb2
+open Hotel 4 2 N door closed
+open Hotel 3 3 N door
+open Hotel 1 1 N window
+open Hotel 4 1 W window
+open Hotel 3 4 N window
 person A Adam m
 person B Ben m
-person C Cora f
-silent V Vicky f
-clue A is col 4
-clue B is on v
-clue C is row 4
-clue C is beside b
-solution A=1:2:4 B=1:1:1 C=1:4:2 V=1:3:3
+person C Carl m
+silent V Vanda f
+clue A is beside b
+clue B is beside p
+clue C is on b
+clue C is row 3
+extra A is col 1
+solution A=1:2:1 B=1:1:3 C=1:3:4 V=1:4:2
 ''',
   '''
 case tutorial-035
 setting park
-area A Path
-area B Rose Garden
-area C Cafe
-kind n sit garden bench
+area A Cafe
+area B Pond
+area C Rose Garden
+kind t block small table
+kind c sit stool
+kind d sit raft
 kind y block flower bush
-kind k block till counter
 grid Park 4 4
-Ck1 Ck1 A.. An.
-C.. C.. A.. An.
-B.. By. A.. A..
-B.. B.. A.. A..
-open Park 2 2 E door
-open Park 1 2 N window
-open Park 2 1 S window
-person A Adam m
+B.. Bd1 At. Ac.
+B.. Bd1 C.. A..
+B.. B.. Cy. C..
+Cy. C.. C.. C..
+open Park 2 4 W door closed
+open Park 1 3 W window
+open Park 1 4 E window
+person A Anna f
 person B Ben m
-person C Cora f
-silent V Viola f
-clue A is on n
-clue B is in C
-clue C is beside y
-clue C is col 1
-solution A=1:1:4 B=1:2:2 C=1:3:1 V=1:4:3
+person C Carl m
+silent V Victor m
+clue A is on d
+clue B is beside t
+clue C is in C
+extra C is row 4
+extra C is beside y
+solution A=1:2:2 B=1:1:4 C=1:4:3 V=1:3:1
 ''',
   '''
 case tutorial-036
 setting museum
 area A Gallery
-area B Garden
-area C Gift Shop
-kind d block display case
-kind h block hedge
+area B Hall
+area C Cafe
+kind u block statue
+kind p block plant
+kind k block till counter
 grid Museum 4 4
-B.. A.. A.. Ad1
-Bh2 A.. A.. Ad1
-Bh2 B.. C.. C..
-B.. B.. Cd3 Cd3
+C.. C.. Bp. B..
+Ck1 Ck1 B.. B..
+C.. C.. A.. Au.
+C.. C.. A.. A..
 open Museum 3 3 N door
-open Museum 2 2 S door
-open Museum 1 3 N window
-open Museum 2 4 E window
-open Museum 3 3 W window
-open Museum 4 3 W window
-person A Adam m
-person B Ben m
-person C Cora f
-silent V Victor m
-clue A is beside d
-clue A is row 2
-clue B is in C
-clue C is beside h
-clue C is row 4
-solution A=1:2:3 B=1:3:4 C=1:4:1 V=1:1:2
+open Museum 3 2 E door
+open Museum 3 4 E window
+open Museum 1 4 E window
+open Museum 1 1 N window
+open Museum 1 1 W window
+person A Anna f
+person B Bea f
+person C Carl m
+silent V Vicky f
+clue A is in B
+clue B is col 3
+clue B is beside p
+clue C is beside k
+clue C is col 2
+extra A is col 4
+solution A=1:1:4 B=1:2:3 C=1:3:2 V=1:4:1
 ''',
   '''
 case tutorial-037
 setting home
-area A Living Room
-area B Bathroom
-area C Garden
+area A Garden
+area B Bedroom
+area C Living Room
+kind p block plant
+kind b sit bed
 kind d sit two-seat sofa
 kind r sit round rug
-kind z sit bathtub
-kind 4 block apple tree
 grid Home 4 4
-A.. C4. C.. C..
-Ad1 C.. Bz2 B..
-Ad1 C.. Bz2 B..
-Ar. A.. A.. A..
-open Home 3 4 S door
-open Home 4 2 N door
-open Home 2 1 E window
-open Home 3 1 E window
-open Home 3 1 W window
-open Home 2 3 W window
-open Home 3 4 E window
+Ap. Bb1 Cd2 Cr.
+A.. Bb1 Cd2 C..
+A.. B.. C.. C..
+B.. B.. C.. C..
+open Home 4 3 W door
+open Home 4 1 N door
+open Home 1 2 W window
+open Home 2 2 W window
+open Home 1 4 N window
+open Home 2 4 E window
 person A Adam m
-person B Ben m
-person C Cora f
-silent V Vera f
-clue A is row 4
+person B Bea f
+person C Carl m
+silent V Val m
+clue A is col 3
 clue A is beside d
-clue B is col 2
-clue C is beside z
-clue C is row 2
-extra B is in C
-solution A=1:4:1 B=1:3:2 C=1:2:4 V=1:1:3
+clue B is on b
+clue C is in A
+solution A=1:3:3 B=1:1:2 C=1:2:1 V=1:4:4
 ''',
   '''
 case tutorial-038
@@ -1115,7 +1089,7 @@ B.. B.. C.. C..
 B.. By. B.. C..
 open Beach 1 3 W window
 open Beach 1 4 E window
-open Beach 3 4 E window
+open Beach 3 3 W window
 person A Anna f
 person B Ben m
 person C Cora f
@@ -1128,552 +1102,551 @@ solution A=1:2:4 B=1:3:2 C=1:1:1 V=1:4:3
   '''
 case tutorial-039
 setting forest
-area A Lake
-area B Cave
-area C Cabin
-kind q block duck
-kind v block big rock
-kind x block campfire
-kind c sit stool
+area A Cabin
+area B Clearing
+area C Lake
+kind w block wardrobe
+kind u block bush
+kind i sit raft
 grid Forest 4 4
-C.. Cc. Aq. A..
-C.. A.. Aq. A..
-C.. A.. Bv1 Bv1
-C.. C.. B.. Bx.
-open Forest 1 2 N window
-open Forest 1 2 E window
-open Forest 4 1 W window
-person A Adam m
+C.. C.. Ci2 C..
+A.. A.. Ci2 C..
+Aw1 Aw1 A.. A..
+Bu. B.. B.. A..
+open Forest 3 3 S door closed
+open Forest 2 1 W window
+open Forest 3 2 S window
+open Forest 4 4 W window
+person A Anna f
 person B Ben m
 person C Cora f
-silent V Vera f
-clue A is on c
-clue B is in A
-clue C is beside v
-extra B is col 4
-solution A=1:1:2 B=1:2:4 C=1:4:3 V=1:3:1
+silent V Vicky f
+clue A is beside u
+clue B is row 3
+clue C is beside i
+clue C is row 1
+solution A=1:4:2 B=1:3:3 C=1:1:4 V=1:2:1
 ''',
   '''
 case tutorial-040
 setting city
-area A Street
-area B Bank
-area C Park
-kind m block street lamp
-kind y block bank teller counter
-kind h block hedge
+area A Square
+area B Park
+area C Shop
+kind n sit garden bench
+kind e block tree
+kind d block clothes rack
 grid City 4 4
-B.. B.. By1 By1
-C.. B.. B.. B..
-C.. C.. A.. Am.
-Ch2 Ch2 C.. C..
-open City 2 3 S door
-open City 1 1 S window
+C.. Cd1 A.. A..
+C.. Cd1 An. B..
+C.. C.. Be. B..
+C.. C.. B.. B..
+open City 4 2 E door
 open City 1 2 N window
-open City 2 4 S window
+open City 2 1 W window
+open City 2 2 E window
 person A Anna f
-person B Ben m
-person C Carl m
-silent V Vera f
-clue A is in C
-clue A is col 4
-clue B is row 1
-clue B is beside y
-clue C is beside h
-extra C is row 3
-solution A=1:4:4 B=1:1:2 C=1:3:1 V=1:2:3
+person B Bea f
+person C Cora f
+silent V Viola f
+clue A is on n
+clue B is in A
+clue C is beside d
+extra B is row 1
+solution A=1:2:3 B=1:1:4 C=1:3:2 V=1:4:1
 ''',
   '''
 case tutorial-041
 setting farm
-area A Barn
-area B Pond
-area C Yard
-kind g block pig
-kind u block trough
-kind k block small rock
+area A Yard
+area B Orchard
+area C Field
+kind a sit tractor
+kind x block apple tree
 kind h sit hay bale
+seat a
 grid Farm 4 4
-Ch. C.. C.. C..
-Ag. A.. A.. A..
-Au1 Au1 A.. A..
-B.. Bk. B.. B..
-open Farm 2 4 N door closed
-open Farm 2 2 N window
-open Farm 3 1 W window
-open Farm 3 4 E window
+C.. C.. C.. Ch.
+A.. Bx. Bx. B..
+A.. A.. B.. B..
+Aa1 Aa1 B.. B..
 person A Anna f
-person B Ben m
+person B Bea f
 person C Carl m
-silent V Vince m
-clue A is in B
-clue B is on h
-clue C is beside u
-clue C is row 3
-solution A=1:4:4 B=1:1:1 C=1:3:3 V=1:2:2
+silent V Vicky f
+clue A is in C
+clue A is col 4
+clue B is on a
+clue C is col 3
+extra C is in B
+solution A=1:1:4 B=1:4:2 C=1:3:3 V=1:2:1
 ''',
   '''
 case tutorial-042
 setting school
-area A Hall
-area B Library
-area C Classroom
+area A Gym
+area B Canteen
+area C Library
+kind m sit mat
+kind l block long table
 kind c sit stool
-kind o block bookcase
-kind d block school desk
+kind q block bookshelf
 grid School 4 4
-A.. Cc. Cd. C..
-A.. A.. A.. B..
-A.. Bo1 Bo1 B..
-Ac. B.. B.. B..
-open School 2 4 W door
-open School 1 4 S door
-open School 2 1 W window
-open School 4 1 S window
-open School 2 4 E window
-open School 4 4 E window
-open School 1 4 N window
-person A Adam m
-person B Ben m
+Am. B.. B.. B..
+A.. Bl1 Bl1 Bc.
+C.. C.. B.. C..
+Cq. C.. C.. Cq.
+open School 3 1 N door closed
+open School 3 3 W door
+open School 1 1 N window
+open School 1 3 N window
+open School 1 4 E window
+open School 4 1 W window
+person A Anna f
+person B Bea f
 person C Cora f
-silent V Val m
-clue A is col 3
-clue B is in C
-clue C is beside o
-clue C is col 2
-solution A=1:2:3 B=1:1:4 C=1:4:2 V=1:3:1
+silent V Viola f
+clue A is in A
+clue B is beside q
+clue B is col 2
+clue C is beside c
+solution A=1:2:1 B=1:4:2 C=1:1:4 V=1:3:3
 ''',
   '''
 case tutorial-043
 setting train
-area A 1st Class
+area A Baggage Van
 area B Engine
 area C Platform 1
 area D Platform 2
-kind c sit train seat
+kind n sit mail sacks
 kind h block train nose
 kind p sit driver seat
 kind j block street lamp
 grid Train 4 4
-C.. Cj. C.. C..
-Bh1 Bp. A.. Ac.
-Bh1 B.. A.. A..
-D.. D.. D.. Dj.
-open Train 2 4 E window
-open Train 3 3 S window
+C.. Bh2 Bh2 D..
+Cj. Bp. B.. D..
+C.. A.. An1 D..
+C.. A.. An1 Dj.
+open Train 3 3 E window
 person A Anna f
 person B Ben m
 person C Carl m
 silent V Val m
-clue A is beside j
-clue B is beside c
-clue B is row 2
-clue C is row 4
-extra A is in C
-solution A=1:1:1 B=1:2:3 C=1:4:2 V=1:3:4
+clue A is beside n
+clue A is row 3
+clue B is in D
+clue C is beside j
+extra C is in C
+solution A=1:3:2 B=1:2:4 C=1:1:1 V=1:4:3
 ''',
   '''
 case tutorial-044
 setting ship
 area A Hold
-area B Cabin
-area C Bow
+area B Galley
+area C Bridge
 kind l block barrel
-kind b sit bed
-kind a block anchor winch
+kind i block kitchen worktop
+kind x block ship wheel
 grid Ship 4 4
-C.. C.. A.. Al.
-Ca. A.. Al. A..
-C.. Ca. Bb1 B..
-C.. C.. Bb1 B..
-open Ship 3 4 N door
+C.. C.. A.. A..
+Cx. C.. Al. A..
+C.. C.. A.. B..
+C.. Bi1 Bi1 B..
 open Ship 1 3 W door
-open Ship 1 4 N window
-open Ship 1 4 E window
-open Ship 4 3 S window
-open Ship 4 3 W window
-person A Anna f
-person B Bea f
-person C Carl m
-silent V Victor m
-clue A is col 4
-clue B is on b
-clue C is beside a
-clue C is row 4
-solution A=1:2:4 B=1:3:3 C=1:4:2 V=1:1:1
-''',
-  '''
-case tutorial-045
-setting camp
-area A Field
-area B Woods
-area C Tents
-kind 0 sit camp chair
-kind y block pine tree
-kind n sit tent
-grid Camp 4 4
-A.. C.. C.. C..
-A.. Cn. C.. Cn.
-A0. A.. B.. By.
-A.. A.. A.. B..
-person A Adam m
-person B Ben m
-person C Carl m
-silent V Vanda f
-clue A is on n
-clue B is in A
-clue C is row 4
-clue C is beside 0
-extra B is col 2
-solution A=1:2:4 B=1:3:2 C=1:4:1 V=1:1:3
-''',
-  '''
-case tutorial-046
-setting hotel
-area A Lobby
-area B Bar
-area C Pool
-kind c sit stool
-kind 4 block bar counter
-kind s sit air mattress
-grid Hotel 4 4
-A.. A.. A.. A..
-A.. Ac. A.. Ac.
-B41 B41 B.. B..
-C.. Cs2 Cs2 C..
-open Hotel 3 3 N door closed
-open Hotel 1 2 N window
-open Hotel 2 4 E window
-open Hotel 3 2 S window
-open Hotel 3 4 E window
-person A Adam m
-person B Bea f
-person C Carl m
-silent V Vanda f
-clue A is beside s
-clue B is row 3
-clue C is col 1
-clue C is beside c
-solution A=1:4:4 B=1:3:3 C=1:2:1 V=1:1:2
-''',
-  '''
-case tutorial-047
-setting park
-area A Lawn
-area B Playground
-area C Path
-kind l sit long bench
-kind w sit swing
-kind n sit garden bench
-grid Park 4 4
-Al1 Bw. B.. C..
-Al1 Cn. C.. Cn.
-Al1 A.. C.. C..
-A.. A.. A.. A..
-person A Anna f
-person B Bea f
-person C Carl m
-silent V Vicky f
-clue A is col 4
-clue A is beside n
-clue B is on w
-clue C is beside l
-solution A=1:3:4 B=1:1:2 C=1:4:1 V=1:2:3
-''',
-  '''
-case tutorial-048
-setting museum
-area A Garden
-area B Gallery
-area C Cafe
-kind h block hedge
-kind v block vase
-kind t block small table
-kind c sit stool
-grid Museum 4 4
-Ct. B.. Bv. B..
-Cc. B.. B.. Bv.
-C.. B.. A.. A..
-A.. A.. Ah1 Ah1
-open Museum 3 2 W door closed
-open Museum 3 2 E door
-open Museum 1 4 N window
-open Museum 2 3 S window
-open Museum 2 4 E window
-open Museum 1 1 N window
-open Museum 1 1 W window
+open Ship 3 4 N door
+open Ship 1 3 N window
+open Ship 4 4 E window
+open Ship 1 1 W window
+open Ship 4 1 W window
 person A Adam m
 person B Ben m
 person C Carl m
 silent V Val m
-clue A is beside v
+clue A is beside l
+clue A is row 3
+clue B is col 1
+clue C is row 1
+clue C is in A
+solution A=1:3:3 B=1:4:1 C=1:1:4 V=1:2:2
+''',
+  '''
+case tutorial-045
+setting camp
+area A Fire Ring
+area B Tents
+area C Lake
+kind f block campfire
+kind n sit tent
+kind x sit swim ring
+kind a sit boat
+grid Camp 4 4
+A.. Ca1 C.. B..
+Af. Ca1 Cx. B..
+C.. C.. B.. B..
+C.. C.. Bn. B..
+person A Anna f
+person B Bea f
+person C Cora f
+silent V Vlad m
+clue A is in A
+clue B is on a
+clue C is col 3
+clue C is beside n
+solution A=1:1:1 B=1:2:2 C=1:3:3 V=1:4:4
+''',
+  '''
+case tutorial-046
+setting hotel
+area A Suite
+area B Garden
+area C Pool
+kind b sit bed
+kind e block tree
+kind s sit air mattress
+grid Hotel 4 4
+C.. A.. A.. Ab1
+C.. Cs2 A.. Ab1
+C.. Cs2 A.. B..
+C.. C.. C.. Be.
+open Hotel 3 3 E door closed
+open Hotel 1 2 N window
+open Hotel 1 2 W window
+open Hotel 3 3 W window
+person A Adam m
+person B Ben m
+person C Carl m
+silent V Vanda f
+clue A is beside s
+clue B is on b
+clue B is row 2
+clue C is row 3
+clue C is in A
+solution A=1:4:2 B=1:2:4 C=1:3:3 V=1:1:1
+''',
+  '''
+case tutorial-047
+setting park
+area A Cafe
+area B Rose Garden
+area C Path
+kind o block long table
+kind c sit stool
+kind y block flower bush
+kind n sit garden bench
+grid Park 4 4
+Ac. A.. C.. Cn.
+Ao1 Ao1 A.. A..
+B.. B.. By. B..
+B.. B.. B.. By.
+open Park 2 3 N door closed
+open Park 1 1 N window
+open Park 1 2 E window
+open Park 2 1 W window
+person A Anna f
+person B Bea f
+person C Carl m
+silent V Vanda f
+clue A is in B
+clue A is col 4
+clue B is col 1
+clue C is beside c
+solution A=1:3:4 B=1:4:1 C=1:1:2 V=1:2:3
+''',
+  '''
+case tutorial-048
+setting museum
+area A Cafe
+area B Gift Shop
+area C Gallery
+kind g block long table
+kind c sit stool
+kind d block display case
+kind u block statue
+grid Museum 4 4
+A.. A.. A.. C..
+Ac. Ag1 B.. Cu.
+A.. Ag1 Bd2 C..
+B.. B.. Bd2 C..
+open Museum 1 4 W door
+open Museum 4 1 N door
+open Museum 1 1 N window
+open Museum 2 1 W window
+open Museum 4 1 W window
+open Museum 1 4 E window
+open Museum 3 4 E window
+person A Anna f
+person B Ben m
+person C Cora f
+silent V Vanda f
+clue A is beside g
 clue A is col 2
-clue B is in B
-clue C is row 4
-extra B is row 2
-solution A=1:1:2 B=1:2:3 C=1:4:1 V=1:3:4
+clue B is beside u
+clue C is col 3
+solution A=1:1:2 B=1:3:4 C=1:2:3 V=1:4:1
 ''',
   '''
 case tutorial-049
 setting home
 area A Garden
-area B Garage
-area C Hall
-kind 4 block apple tree
-kind a sit car
+area B Kitchen
+area C Living Room
+kind e block tree
+kind k block kitchen worktop
+kind d sit two-seat sofa
 kind r sit round rug
 grid Home 4 4
-Cr. A.. A.. A..
-C.. C.. A4. A..
-B.. B.. B.. A..
-B.. B.. Ba1 Ba1
-open Home 3 2 N door closed
-open Home 2 2 N door closed
-open Home 4 1 S window
-open Home 4 3 S window
-open Home 4 4 S window
-open Home 1 1 E window
-open Home 1 1 W window
-person A Anna f
-person B Ben m
-person C Carl m
-silent V Victor m
-clue A is on r
-clue B is row 3
-clue B is beside a
-clue C is beside 4
-solution A=1:1:1 B=1:3:3 C=1:2:4 V=1:4:2
+Cd2 Cr. A.. Ae.
+Cd2 C.. A.. Bk1
+C.. C.. B.. Bk1
+C.. B.. B.. B..
+open Home 3 3 W door
+open Home 2 2 E door closed
+open Home 2 4 W window
+open Home 3 4 E window
+open Home 1 1 N window
+open Home 3 1 W window
+person A Adam m
+person B Bea f
+person C Cora f
+silent V Vince m
+clue A is on d
+clue B is beside e
+clue C is col 4
+solution A=1:2:1 B=1:1:3 C=1:4:4 V=1:3:2
 ''',
   '''
 case tutorial-050
 setting beach
-area A Sand
-area B Dunes
-area C Sea
-kind i sit picnic blanket
+area A Dunes
+area B Cafe
+area C Rocks
 kind y block dune
-kind e sit raft
+kind t block small table
+kind c sit stool
+kind k block small rock
 grid Beach 4 4
-C.. C.. B.. B..
-Ce3 Ce3 B.. Bi2
-A.. Ai1 B.. Bi2
-A.. Ai1 B.. By.
-person A Anna f
-person B Bea f
+A.. Ay. C.. Ck.
+A.. A.. A.. C..
+A.. Ay. B.. B..
+B.. B.. Bc. Bt.
+open Beach 3 4 E window
+open Beach 4 2 N window
+person A Adam m
+person B Ben m
 person C Carl m
 silent V Vince m
-clue A is beside y
-clue B is on i
-clue B is row 4
-clue C is beside e
-solution A=1:3:4 B=1:4:2 C=1:1:1 V=1:2:3
+clue A is beside t
+clue B is on c
+clue C is col 2
+solution A=1:3:4 B=1:4:3 C=1:2:2 V=1:1:1
 ''',
   '''
 case book-detective-01-02
 setting home
-area A Garden
-area B Hall
-area C Garage
-kind p block plant
-kind Z block floor lamp
+area A Garage
+area B Living Room
+area C Garden
 kind a sit car
+kind f sit corner sofa
+kind r sit round rug
+kind e block tree
 grid Home 4 4
-B.. B.. B.. B..
-A.. C.. B.. BZ.
-A.. C.. Ca1 BZ.
-Ap. C.. Ca1 C..
-open Home 2 2 N door
-open Home 1 1 S door
+A.. A.. A.. Aa1
+Br. Bf2 B.. Aa1
+Bf2 Bf2 B.. C..
+B.. B.. Ce. C..
+open Home 2 3 N door closed
+open Home 3 3 E door closed
 open Home 1 2 N window
-open Home 1 4 E window
-open Home 2 4 E window
-open Home 3 2 W window
-open Home 4 4 E window
-person A Adam m
+open Home 1 4 N window
+open Home 3 1 W window
+open Home 3 3 S window
+person A Anna f
 person B Bea f
-person C Cora f
-silent V Vlad m
-clue A is on a
-clue B is beside p
-clue C is col 4
-solution A=1:4:3 B=1:3:1 C=1:1:4 V=1:2:2
+person C Carl m
+silent V Vince m
+clue A is row 4
+clue B is in A
+clue B is col 1
+clue C is on a
+extra A is in B
+solution A=1:4:2 B=1:1:1 C=1:2:4 V=1:3:3
 ''',
   '''
 case tutorial-052
 setting city
 area A Shop
-area B Street
-area C Cafe
+area B Cafe
+area C Park
 kind s block shelf
-kind a sit car
-kind k block till counter
+kind t block small table
+kind c sit stool
+kind h block hedge
 grid City 4 4
-Ck2 Ck2 C.. B..
-A.. C.. C.. Ba1
-A.. A.. B.. Ba1
-A.. As. B.. B..
-open City 1 3 E door closed
-open City 3 2 E door closed
-open City 4 1 S window
-open City 4 2 E window
-open City 1 1 N window
-open City 1 3 N window
-person A Adam m
+C.. C.. Ch1 Ch1
+Bc. A.. C.. C..
+Bt. As. A.. A..
+B.. A.. As. A..
+open City 4 2 W door
+open City 2 2 E door
+open City 2 2 N window
+open City 4 4 E window
+open City 4 1 W window
+person A Anna f
 person B Ben m
-person C Carl m
-silent V Vicky f
-clue A is beside k
-clue B is row 4
-clue C is on a
-clue C is row 2
-solution A=1:1:3 B=1:4:1 C=1:2:4 V=1:3:2
+person C Cora f
+silent V Vanda f
+clue A is row 4
+clue B is on c
+clue C is in C
+extra A is beside s
+extra C is beside h
+solution A=1:4:4 B=1:2:1 C=1:1:2 V=1:3:3
 ''',
   '''
 case tutorial-053
 setting farm
-area A Pond
+area A Yard
 area B Field
 area C House
-kind j sit raft
-kind o block cow
-kind 1 block reading lamp
+kind g block pig
+kind z block hedge
+kind w block wardrobe
 grid Farm 4 4
-C.. B.. Bo. A..
-C.. C.. B.. A..
-C.. C.. C1. Aj1
-A.. A.. A.. Aj1
-open Farm 2 2 E door closed
-open Farm 1 1 E window
-open Farm 1 1 W window
-open Farm 3 2 S window
-person A Adam m
-person B Bea f
+C.. C.. C.. C..
+C.. Cw2 Cw2 B..
+A.. B.. B.. Bz1
+Ag. B.. B.. Bz1
+open Farm 2 1 S door
+open Farm 1 2 N window
+open Farm 1 4 N window
+open Farm 1 4 E window
+person A Anna f
+person B Ben m
 person C Carl m
-silent V Val m
-clue A is beside j
-clue B is beside 1
-clue C is row 1
-clue C is in A
-solution A=1:4:3 B=1:3:2 C=1:1:4 V=1:2:1
+silent V Vlad m
+clue A is in B
+clue A is col 3
+clue B is beside g
+clue C is col 2
+solution A=1:4:3 B=1:3:1 C=1:1:2 V=1:2:4
 ''',
   '''
 case tutorial-054
 setting school
-area A Library
-area B Hall
-area C Gym
+area A Canteen
+area B Classroom
+area C Hall
+kind t block small table
+kind c sit stool
+kind k block blackboard
 kind q block bookshelf
-kind r sit long rug
-kind m sit mat
 grid School 4 4
-B.. B.. B.. B..
-Br1 Br1 Br1 B..
-A.. A.. Cm. C..
-Aq. A.. Aq. A..
-open School 3 4 N door
-open School 4 4 N door
-open School 4 1 S window
+A.. A.. At. Ac.
+Cq. C.. B.. A..
+C.. B.. B.. Bk1
+C.. B.. B.. Bk1
+open School 1 2 S door closed
+open School 3 2 N door closed
+open School 1 2 N window
+open School 1 4 N window
 open School 4 4 E window
-open School 1 1 W window
-open School 1 4 E window
-open School 3 4 E window
-person A Anna f
+open School 2 1 W window
+person A Adam m
 person B Ben m
 person C Carl m
 silent V Val m
-clue A is in C
-clue B is in A
-clue C is beside r
+clue A is beside c
+clue B is in C
+clue B is row 4
 clue C is col 3
-extra B is row 4
-solution A=1:3:4 B=1:4:2 C=1:1:3 V=1:2:1
+extra C is beside k
+solution A=1:2:4 B=1:4:1 C=1:3:3 V=1:1:2
 ''',
   '''
 case tutorial-055
 setting train
-area A Sleeper
+area A Baggage Van
 area B Engine
 area C Platform 1
 area D Platform 2
-kind x sit bunk berth
+kind n sit mail sacks
 kind h block train nose
 kind p sit driver seat
 kind j block street lamp
 grid Train 4 4
-C.. C.. C.. Cj.
-Bh2 Bp. Ax1 Ax1
-Bh2 B.. A.. A..
-Dj. D.. D.. D..
-open Train 2 4 E window
-open Train 3 3 S window
+C.. Bh2 Bh2 D..
+Cj. Bp. B.. D..
+C.. A.. An1 D..
+C.. A.. An1 Dj.
+open Train 4 3 E window
 person A Anna f
-person B Ben m
+person B Bea f
 person C Carl m
-silent V Viola f
+silent V Vicky f
 clue A is beside j
-clue B is beside x
-clue B is col 3
-clue C is in C
-solution A=1:4:2 B=1:3:3 C=1:1:1 V=1:2:4
+clue B is col 4
+clue C is row 3
+clue C is on n
+extra A is in C
+solution A=1:1:1 B=1:2:4 C=1:3:3 V=1:4:2
 ''',
   '''
 case tutorial-056
 setting ship
-area A Deck
-area B Cabin
-area C Bridge
-kind q sit rope coil
+area A Cabin
+area B Bridge
+area C Deck
 kind b sit bed
 kind x block ship wheel
+kind u block life ring
 grid Ship 4 4
-B.. B.. C.. Cx.
-B.. B.. A.. A..
-B.. Bb1 A.. Aq.
-B.. Bb1 Aq. A..
-open Ship 2 2 E door
-open Ship 1 3 S door
-open Ship 1 2 N window
-open Ship 4 1 S window
-open Ship 4 2 E window
-open Ship 1 4 N window
+C.. C.. A.. Ab1
+C.. C.. A.. Ab1
+C.. B.. B.. Bx.
+Cu. B.. B.. B..
+open Ship 2 3 W door
+open Ship 3 2 N door
+open Ship 1 3 N window
 open Ship 1 4 E window
+open Ship 3 2 W window
+open Ship 3 4 E window
 person A Adam m
-person B Bea f
+person B Ben m
 person C Cora f
-silent V Vince m
-clue A is in A
-clue B is on q
-clue C is row 4
-clue C is on b
-extra A is col 3
-solution A=1:2:3 B=1:3:4 C=1:4:2 V=1:1:1
+silent V Vera f
+clue A is col 1
+clue B is in A
+clue B is row 1
+clue C is col 3
+clue C is beside x
+solution A=1:2:1 B=1:1:4 C=1:3:3 V=1:4:2
 ''',
   '''
 case tutorial-057
 setting camp
-area A Kitchen
-area B Field
-area C Woods
-kind r block kitchen worktop
-kind z block hedge
-kind e block tree
+area A Fire Ring
+area B Tents
+area C Field
+kind f block campfire
+kind n sit tent
+kind 0 sit camp chair
 grid Camp 4 4
-A.. A.. B.. Bz2
-Ar1 C.. B.. Bz2
-Ar1 C.. C.. C..
-Ce. C.. Ce. C..
-open Camp 1 2 N window
-open Camp 1 2 E window
-open Camp 3 1 E window
+C.. B.. B.. Bn.
+C.. B.. Bn. B..
+C.. C.. C0. C..
+C.. Af. A.. A..
 person A Anna f
-person B Ben m
-person C Cora f
-silent V Vlad m
-clue A is beside e
-clue A is col 2
-clue B is in B
-clue C is beside r
-solution A=1:4:2 B=1:2:3 C=1:1:1 V=1:3:4
+person B Bea f
+person C Carl m
+silent V Viola f
+clue A is beside 0
+clue B is in A
+clue C is row 2
+clue C is on n
+solution A=1:3:2 B=1:4:4 C=1:2:3 V=1:1:1
 ''',
   '''
 case tutorial-058
@@ -1731,66 +1704,65 @@ solution A=1:4:1 B=1:3:4 C=1:2:2 V=1:1:3
   '''
 case tutorial-060
 setting museum
-area A Cafe
-area B Garden
-area C Hall
+area A Hall
+area B Dino Room
+area C Cafe
+kind p block plant
+kind o block skeleton
 kind t block small table
 kind c sit stool
-kind p block plant
-kind d block display case
 grid Museum 4 4
-C.. C.. Cd1 Cd1
-C.. C.. C.. C..
-A.. Ac. At. Bp.
-A.. A.. A.. B..
+A.. A.. B.. B..
+A.. Ap. B.. B..
+C.. C.. Bo. B..
+Ct. Cc. B.. B..
+open Museum 1 3 W door
 open Museum 3 1 N door
-open Museum 4 3 E door closed
-open Museum 4 1 S window
-open Museum 4 2 S window
-open Museum 1 1 N window
+open Museum 2 1 W window
 open Museum 1 4 N window
-open Museum 2 4 S window
+open Museum 2 4 E window
+open Museum 3 1 W window
 person A Anna f
 person B Ben m
 person C Cora f
-silent V Victor m
-clue A is in B
-clue B is beside t
-clue C is row 1
-solution A=1:4:4 B=1:3:2 C=1:1:1 V=1:2:3
+silent V Vanda f
+clue A is beside o
+clue B is col 1
+clue B is in C
+clue C is beside t
+extra A is col 3
+solution A=1:2:3 B=1:3:1 C=1:4:2 V=1:1:4
 ''',
   '''
 case tutorial-061
 setting home
-area A Garage
-area B Hall
-area C Living Room
-kind a sit car
-kind Z block floor lamp
-kind d sit two-seat sofa
+area A Living Room
+area B Garage
+area C Bathroom
+kind f sit corner sofa
 kind r sit round rug
+kind a sit car
+kind z sit bathtub
 grid Home 4 4
-B.. B.. B.. B..
-BZ. BZ. A.. B..
-Cd2 C.. Aa1 Aa1
-Cd2 Cr. C.. A..
-open Home 2 3 N door
-open Home 4 3 E door
-open Home 4 4 S window
-open Home 1 1 W window
+B.. B.. Ba2 Ba2
+C.. Af1 Af1 Ar.
+Cz3 Af1 A.. A..
+Cz3 C.. A.. A..
+open Home 2 1 N door closed
+open Home 4 3 W door closed
+open Home 2 4 E window
+open Home 1 2 N window
 open Home 1 4 N window
-open Home 4 1 S window
-open Home 4 2 S window
+open Home 3 1 W window
 person A Anna f
-person B Ben m
-person C Cora f
-silent V Val m
-clue A is on d
-clue A is row 4
-clue B is in B
-clue B is col 3
-clue C is row 2
-solution A=1:4:1 B=1:1:3 C=1:2:4 V=1:3:2
+person B Bea f
+person C Carl m
+silent V Vince m
+clue A is on a
+clue B is row 3
+clue B is beside f
+clue C is on z
+solution A=1:1:4 B=1:3:3 C=1:4:1 V=1:2:2
 ''',
   '''
 case tutorial-062
@@ -1820,78 +1792,86 @@ solution A=1:1:2 B=1:4:3 C=1:3:4 V=1:2:1
 case tutorial-063
 setting forest
 area A Lake
-area B Pines
+area B Cave
 area C Path
-kind i sit raft
-kind e block pine tree
+kind b sit boat
 kind k block small rock
+kind x block campfire
+kind u block bush
 grid Forest 4 4
-A.. Be. B.. C..
-A.. A.. C.. Ck.
-A.. A.. C.. C..
-Ai1 Ai1 C.. Ck.
-person A Anna f
-person B Bea f
-person C Carl m
-silent V Vlad m
-clue A is col 1
-clue A is beside i
-clue B is col 4
-clue C is in C
-clue C is row 2
-solution A=1:3:1 B=1:1:4 C=1:2:3 V=1:4:2
+B.. A.. A.. A..
+Bk. B.. A.. A..
+C.. Bx. A.. Ab1
+Cu. C.. C.. Ab1
+person A Adam m
+person B Ben m
+person C Cora f
+silent V Victor m
+clue A is beside b
+clue B is in C
+clue B is col 3
+clue C is col 2
+solution A=1:2:4 B=1:4:3 C=1:1:2 V=1:3:1
 ''',
   '''
 case tutorial-064
 setting city
-area A Square
+area A Cafe
 area B Park
-area C Shop
-kind n sit garden bench
+area C Street
+kind o block long table
+kind c sit stool
 kind e block tree
-kind d block clothes rack
+kind a sit car
 grid City 4 4
-Cd1 An. A.. A..
-Cd1 C.. B.. B..
-C.. C.. B.. Be.
-C.. C.. B.. Be.
-open City 4 2 E door closed
+A.. Ao1 Ao1 A..
+A.. A.. Ac. A..
+C.. C.. Be. B..
+Ca2 Ca2 C.. B..
+open City 2 2 S door
 open City 1 1 N window
-open City 1 1 E window
-open City 1 1 W window
+open City 1 3 N window
+open City 1 4 N window
 person A Anna f
-person B Bea f
+person B Ben m
 person C Cora f
-silent V Viola f
-clue A is on n
-clue B is beside d
-clue C is row 4
-solution A=1:1:2 B=1:3:1 C=1:4:3 V=1:2:4
+silent V Vera f
+clue A is in C
+clue B is row 4
+clue B is beside a
+clue C is beside o
+clue C is col 1
+extra A is col 2
+solution A=1:3:2 B=1:4:3 C=1:1:1 V=1:2:4
 ''',
   '''
 case tutorial-065
 setting farm
-area A Yard
-area B Pond
-area C Orchard
+area A Barn
+area B Orchard
+area C House
 kind h sit hay bale
-kind k block small rock
 kind x block apple tree
+kind b sit bed
 grid Farm 4 4
-B.. B.. B.. Ah.
-B.. Bk. A.. A..
-C.. C.. Cx. C..
-Cx. C.. C.. C..
-person A Anna f
+B.. Bx. B.. B..
+Cb1 Ah. A.. Bx.
+Cb1 A.. C.. C..
+C.. C.. C.. C..
+open Farm 2 3 S door closed
+open Farm 2 3 N door
+open Farm 2 3 E window
+open Farm 2 1 N window
+open Farm 3 4 E window
+person A Adam m
 person B Ben m
 person C Carl m
-silent V Vince m
-clue A is col 1
-clue B is in B
-clue B is col 3
-clue C is in A
-extra C is row 2
-solution A=1:3:1 B=1:1:3 C=1:2:4 V=1:4:2
+silent V Viola f
+clue A is in B
+clue B is row 2
+clue B is beside h
+clue C is beside b
+solution A=1:1:4 B=1:2:3 C=1:4:1 V=1:3:2
 ''',
   '''
 case tutorial-066
@@ -1911,8 +1891,8 @@ open School 1 2 W door
 open School 4 1 E door closed
 open School 1 3 S window
 open School 2 2 S window
-open School 2 1 W window
-open School 3 1 W window
+open School 1 1 W window
+open School 3 1 E window
 person A Adam m
 person B Ben m
 person C Carl m
@@ -1929,55 +1909,58 @@ area A 1st Class
 area B Engine
 area C Platform 1
 area D Platform 2
-kind y sit seat pair table
+kind c sit train seat
 kind h block train nose
 kind p sit driver seat
 kind j block street lamp
 grid Train 4 4
-Cj. Bh2 Bh2 D..
-C.. Bp. B.. D..
-C.. A.. Ay1 D..
-C.. A.. Ay1 Dj.
-open Train 4 2 S window
-open Train 4 3 E window
+C.. C.. C.. Cj.
+A.. A.. Bp. Bh1
+Ac. A.. B.. Bh1
+D.. D.. Dj. D..
+open Train 2 2 N window
+open Train 3 1 S window
 person A Anna f
 person B Bea f
-person C Cora f
+person C Carl m
 silent V Vera f
 clue A is beside j
-clue B is in D
-clue C is beside y
-clue C is row 3
-solution A=1:2:1 B=1:1:4 C=1:3:2 V=1:4:3
+clue B is beside c
+clue B is row 3
+clue C is col 4
+solution A=1:1:3 B=1:3:2 C=1:4:4 V=1:2:1
 ''',
   '''
 case tutorial-068
 setting ship
-area A Bow
-area B Bridge
-area C Deck
-kind a block anchor winch
+area A Hold
+area B Deck
+area C Bridge
+kind k block crate
+kind l block barrel
 kind x block ship wheel
-kind v block ventilator
 grid Ship 4 4
-Bx. B.. B.. B..
-C.. B.. B.. B..
-C.. Cv. A.. A..
-C.. C.. Aa. A..
-open Ship 2 2 W door
-open Ship 1 2 N window
-open Ship 2 2 S window
-open Ship 2 4 E window
+C.. B.. Bl. B..
+C.. C.. C.. B..
+Cx. C.. C.. A..
+C.. A.. Ak. A..
+open Ship 1 1 E door
+open Ship 3 4 N door
+open Ship 3 4 E window
+open Ship 1 1 W window
+open Ship 2 1 W window
+open Ship 4 1 W window
 person A Adam m
-person B Ben m
+person B Bea f
 person C Cora f
-silent V Vince m
-clue A is row 4
-clue A is beside v
+silent V Vanda f
+clue A is col 1
 clue B is in A
-clue B is col 4
-clue C is row 1
-solution A=1:4:2 B=1:3:4 C=1:1:3 V=1:2:1
+clue C is col 4
+clue C is beside l
+extra A is beside x
+extra B is beside k
+solution A=1:2:1 B=1:4:2 C=1:1:4 V=1:3:3
 ''',
   '''
 case tutorial-069
@@ -2007,32 +1990,32 @@ solution A=1:3:1 B=1:2:2 C=1:1:4 V=1:4:3
   '''
 case tutorial-070
 setting hotel
-area A Pool
-area B Attic
-area C Bar
-kind v sit diving board
+area A Suite
+area B Lobby
+area C Pool
 kind b sit bed
-kind 4 block bar counter
+kind o sit two-seat sofa
+kind s sit air mattress
 grid Hotel 4 4
-Bb2 Av1 Av1 A..
-Bb2 A.. A.. A..
-B.. B.. B.. C..
-B.. C43 C43 C..
-open Hotel 3 4 W door
-open Hotel 1 1 N window
-open Hotel 2 1 W window
-open Hotel 4 1 W window
-open Hotel 3 4 E window
-open Hotel 4 4 S window
-person A Anna f
-person B Bea f
+A.. A.. C.. C..
+A.. A.. B.. Cs3
+A.. Ab1 Bo2 Cs3
+A.. Ab1 Bo2 B..
+open Hotel 2 2 E door
+open Hotel 1 2 E window
+open Hotel 3 1 W window
+open Hotel 2 3 E window
+open Hotel 4 4 N window
+person A Adam m
+person B Ben m
 person C Cora f
-silent V Vicky f
-clue A is beside b
-clue B is on v
-clue B is col 2
-clue C is beside 4
-solution A=1:3:1 B=1:1:2 C=1:4:4 V=1:2:3
+silent V Vince m
+clue A is col 3
+clue A is in C
+clue B is in B
+clue C is on b
+extra B is beside o
+solution A=1:1:3 B=1:4:4 C=1:3:2 V=1:2:1
 ''',
   '''
 case tutorial-071
@@ -2050,9 +2033,9 @@ A.. A.. C.. Ch2
 Ac. B.. B.. B..
 Ao1 Ao1 Bx. B..
 open Park 2 2 E door
-open Park 1 2 E window
+open Park 1 2 N window
+open Park 2 1 W window
 open Park 2 2 S window
-open Park 3 1 W window
 person A Adam m
 person B Ben m
 person C Cora f
@@ -2066,65 +2049,65 @@ solution A=1:1:2 B=1:4:4 C=1:2:1 V=1:3:3
   '''
 case tutorial-072
 setting museum
-area A Hall
-area B Garden
-area C Gift Shop
-kind m block floor lamp
-kind i block flower bush
+area A Dino Room
+area B Gift Shop
+area C Cafe
+kind o block skeleton
 kind d block display case
+kind m block floor lamp
+kind g block long table
+kind c sit stool
 grid Museum 4 4
-B.. Bi. Bi. B..
-B.. A.. B.. Cd1
-A.. A.. C.. Cd1
-A.. Am. Am. C..
+Cg2 Bd1 Ao. A..
+Cg2 Bd1 B.. B..
+Cc. C.. B.. B..
+C.. C.. B.. Bm.
 open Museum 3 3 W door
-open Museum 2 2 E door closed
-open Museum 3 1 N window
-open Museum 4 1 S window
+open Museum 1 4 S door
+open Museum 1 3 N window
+open Museum 4 4 E window
+open Museum 2 1 W window
 open Museum 4 1 W window
-open Museum 2 4 W window
-open Museum 3 4 E window
-person A Adam m
-person B Bea f
+person A Anna f
+person B Ben m
 person C Cora f
-silent V Vanda f
-clue A is in B
-clue B is beside m
-clue C is row 3
-clue C is beside d
-extra A is row 1
-solution A=1:1:4 B=1:4:1 C=1:3:3 V=1:2:2
+silent V Val m
+clue A is beside d
+clue B is on c
+clue C is in A
+solution A=1:2:3 B=1:3:1 C=1:1:4 V=1:4:2
 ''',
   '''
 case tutorial-073
 setting home
-area A Bathroom
-area B Garage
-area C Kitchen
-kind z sit bathtub
+area A Garage
+area B Kitchen
+area C Bathroom
 kind a sit car
 kind k block kitchen worktop
+kind z sit bathtub
 grid Home 4 4
-Az1 C.. Ck3 Ck3
-Az1 C.. C.. C..
-A.. B.. C.. C..
-A.. Ba2 Ba2 B..
-open Home 3 2 W door
-open Home 3 3 W door
-open Home 2 1 W window
-open Home 3 1 W window
-open Home 4 2 S window
-open Home 1 2 N window
+B.. B.. A.. A..
+B.. Bk2 Aa1 A..
+B.. Bk2 Aa1 A..
+C.. Cz3 Cz3 C..
+open Home 1 3 W door closed
+open Home 4 1 N door
+open Home 1 4 N window
 open Home 2 4 E window
-person A Anna f
+open Home 1 1 N window
+open Home 2 1 W window
+open Home 4 4 E window
+person A Adam m
 person B Ben m
-person C Cora f
-silent V Vince m
-clue A is on z
-clue B is col 2
-clue B is beside k
-clue C is beside a
-solution A=1:2:1 B=1:1:2 C=1:4:4 V=1:3:3
+person C Carl m
+silent V Vicky f
+clue A is beside k
+clue B is on z
+clue C is on a
+clue C is row 2
+extra A is col 1
+solution A=1:3:1 B=1:4:2 C=1:2:3 V=1:1:4
 ''',
   '''
 case tutorial-074
@@ -2177,157 +2160,149 @@ solution A=1:2:1 B=1:1:3 C=1:4:4 V=1:3:2
   '''
 case tutorial-076
 setting city
-area A Bank
-area B Cafe
-area C Square
+area A Street
+area B Bank
+area C Shop
+kind a sit car
 kind y block bank teller counter
-kind t block small table
-kind c sit stool
-kind i block bin
+kind s block shelf
 grid City 4 4
-Bt. B.. B.. C..
-Bc. B.. B.. C..
-B.. B.. C.. Ci.
-A.. Ay1 Ay1 A..
-open City 4 1 N door
-open City 1 3 E door closed
-open City 4 1 S window
-open City 4 3 S window
+B.. A.. Aa1 Aa1
+By2 By2 A.. A..
+B.. B.. A.. A..
+C.. C.. Cs. C..
+open City 3 2 E door
+open City 4 4 N door closed
+open City 1 1 N window
 open City 1 1 W window
-open City 2 1 W window
-open City 2 3 S window
+open City 4 3 N window
 person A Anna f
-person B Ben m
-person C Carl m
-silent V Vera f
-clue A is beside i
-clue B is on c
-clue C is row 4
-solution A=1:3:3 B=1:2:1 C=1:4:4 V=1:1:2
+person B Bea f
+person C Cora f
+silent V Viola f
+clue A is beside s
+clue B is beside y
+clue C is on a
+clue C is col 4
+extra B is row 3
+solution A=1:4:2 B=1:3:1 C=1:1:4 V=1:2:3
 ''',
   '''
 case tutorial-077
 setting farm
 area A Barn
 area B Yard
-area C Pond
-kind o block cow
-kind a sit tractor
+area C Orchard
+kind g block pig
 kind z block hedge
-kind d sit boat
-seat a
+kind x block apple tree
 grid Farm 4 4
-Ao. A.. Aa1 Aa1
-A.. A.. A.. A..
-B.. Bz2 C.. Cd3
-B.. Bz2 C.. Cd3
-open Farm 2 1 S door closed
-open Farm 1 1 W window
+A.. A.. B.. Bz1
+Ag. A.. B.. Bz1
+A.. A.. B.. Cx.
+A.. B.. B.. C..
+open Farm 2 2 E door
 open Farm 1 2 N window
-open Farm 2 4 E window
-person A Anna f
+open Farm 3 2 E window
+open Farm 3 2 S window
+person A Adam m
 person B Bea f
 person C Carl m
-silent V Vera f
-clue A is in B
+silent V Vicky f
+clue A is beside x
+clue B is in B
 clue B is row 3
-clue B is beside d
-clue C is beside o
-solution A=1:4:1 B=1:3:3 C=1:1:2 V=1:2:4
+clue C is row 2
+solution A=1:4:4 B=1:3:3 C=1:2:2 V=1:1:1
 ''',
   '''
 case tutorial-078
 setting school
-area A Canteen
-area B Hall
-area C Library
-kind l block long table
-kind c sit stool
-kind t block small table
+area A Library
+area B Canteen
+area C Classroom
 kind q block bookshelf
+kind t block small table
+kind c sit stool
+kind k block blackboard
 grid School 4 4
-A.. Ac. Cq. C..
-Al1 Al1 A.. A..
+Aq. A.. Bc. Bt.
 B.. B.. B.. B..
-B.. B.. Bc. Bt.
-open School 2 4 S door
-open School 1 4 S door
+C.. C.. Ck1 B..
+C.. C.. Ck1 C..
+open School 2 2 N door
+open School 4 4 N door closed
 open School 1 1 W window
-open School 1 2 N window
-open School 3 4 E window
-open School 4 3 S window
 open School 1 3 N window
-person A Adam m
+open School 1 4 N window
+open School 3 1 W window
+person A Anna f
 person B Bea f
 person C Carl m
-silent V Vince m
-clue A is in A
-clue A is on c
-clue B is beside c
-clue C is col 4
-extra B is in B
-solution A=1:1:2 B=1:3:3 C=1:2:4 V=1:4:1
+silent V Vera f
+clue A is row 3
+clue A is beside k
+clue B is beside t
+clue C is on c
+solution A=1:3:2 B=1:2:4 C=1:1:3 V=1:4:1
 ''',
   '''
 case tutorial-079
 setting train
-area A Baggage Van
+area A Sleeper
 area B Engine
 area C Platform 1
 area D Platform 2
-kind n sit mail sacks
+kind x sit bunk berth
 kind h block train nose
 kind p sit driver seat
 kind j block street lamp
 grid Train 4 4
-C.. An1 A.. Dj.
-C.. An1 A.. D..
-Cj. Bp. B.. D..
 C.. Bh2 Bh2 D..
-open Train 1 2 W window
-open Train 1 3 N window
+Cj. Bp. B.. D..
+C.. Ax1 A.. D..
+C.. Ax1 A.. Dj.
+open Train 4 2 W window
 person A Anna f
-person B Ben m
+person B Bea f
 person C Carl m
-silent V Val m
+silent V Vanda f
 clue A is in D
-clue B is beside n
-clue B is row 2
-clue C is beside j
-extra C is in C
-solution A=1:3:4 B=1:2:3 C=1:4:1 V=1:1:2
+clue B is beside j
+clue C is on x
+clue C is row 3
+extra B is col 1
+solution A=1:2:4 B=1:1:1 C=1:3:2 V=1:4:3
 ''',
   '''
 case tutorial-080
 setting ship
 area A Bow
-area B Bridge
+area B Hold
 area C Cabin
-kind a block anchor winch
-kind x block ship wheel
+kind p sit deck hatch
+kind l block barrel
 kind b sit bed
 grid Ship 4 4
-B.. Bx. B.. B..
-B.. B.. B.. B..
-Aa. A.. C.. Cb1
-A.. A.. C.. Cb1
-open Ship 3 3 N door closed
-open Ship 3 3 W door
+B.. A.. A.. A..
+B.. B.. A.. Ap.
+C.. Bl. Ap. A..
+C.. C.. Cb1 Cb1
+open Ship 3 1 N door
+open Ship 1 1 E door
 open Ship 1 1 N window
-open Ship 1 3 N window
-open Ship 1 4 N window
-open Ship 3 4 E window
-open Ship 4 4 S window
+open Ship 1 1 W window
+open Ship 4 3 N window
+open Ship 4 4 E window
 person A Adam m
 person B Ben m
-person C Carl m
-silent V Vanda f
-clue A is beside x
-clue A is col 3
-clue B is in C
-clue B is row 4
-clue C is beside a
-solution A=1:1:3 B=1:4:4 C=1:3:2 V=1:2:1
+person C Cora f
+silent V Vince m
+clue A is beside b
+clue B is on p
+clue C is in C
+extra C is col 1
+solution A=1:4:2 B=1:2:4 C=1:3:1 V=1:1:3
 ''',
   '''
 case tutorial-081
@@ -2343,8 +2318,8 @@ B.. B.. B.. B0.
 C.. C.. Cn. C..
 A.. Ar1 C.. C..
 A.. Ar1 C.. Cn.
-open Camp 3 2 N window
-open Camp 4 1 W window
+open Camp 3 1 W window
+open Camp 3 2 E window
 person A Adam m
 person B Bea f
 person C Carl m
@@ -2358,88 +2333,90 @@ solution A=1:4:1 B=1:3:3 C=1:1:4 V=1:2:2
   '''
 case tutorial-082
 setting hotel
-area A Attic
-area B Kitchen
-area C Pool
+area A Suite
+area B Lobby
+area C Garden
 kind b sit bed
-kind 0 block kitchen worktop
-kind v sit diving board
+kind c sit stool
+kind p block plant
 grid Hotel 4 4
-A.. A.. B02 C..
-Ab1 B.. B02 C..
-Ab1 B.. B.. C..
-A.. Cv3 Cv3 C..
-open Hotel 2 2 N door
-open Hotel 1 2 N window
-open Hotel 4 1 W window
-open Hotel 1 3 E window
-open Hotel 3 3 S window
+C.. Cp. B.. Bc.
+A.. A.. B.. B..
+Ab1 A.. B.. B..
+Ab1 A.. Bc. B..
+open Hotel 3 2 E door
+open Hotel 2 1 N door
+open Hotel 2 1 W window
+open Hotel 2 2 N window
+open Hotel 1 3 W window
+open Hotel 2 4 E window
 person A Anna f
-person B Ben m
-person C Carl m
-silent V Victor m
-clue A is on b
+person B Bea f
+person C Cora f
+silent V Vlad m
 clue A is row 3
-clue B is in B
-clue C is row 1
-extra B is beside 0
-solution A=1:3:1 B=1:2:2 C=1:1:4 V=1:4:3
+clue A is on b
+clue B is beside b
+clue C is col 3
+clue C is beside c
+extra B is col 2
+solution A=1:3:1 B=1:4:2 C=1:1:3 V=1:2:4
 ''',
   '''
 case tutorial-083
 setting park
-area A Path
-area B Rose Garden
-area C Pond
-kind u block bush
+area A Rose Garden
+area B Path
+area C Playground
 kind y block flower bush
-kind 2 block waterfall
+kind n sit garden bench
+kind s sit slide
 grid Park 4 4
-C.. C.. C.. C..
-A.. Au. C.. C2.
-A.. Au. C.. By.
-A.. A.. B.. B..
-person A Anna f
+A.. A.. Ay. A..
+A.. Ay. C.. Cs1
+A.. C.. C.. Cs1
+B.. Bn. C.. C..
+person A Adam m
 person B Ben m
 person C Cora f
-silent V Vlad m
+silent V Viola f
 clue A is in A
-clue B is beside 2
-clue C is beside u
-clue C is row 2
-extra A is row 4
-solution A=1:4:2 B=1:1:4 C=1:2:1 V=1:3:3
+clue B is beside s
+clue B is row 3
+clue C is col 2
+clue C is beside y
+extra A is col 1
+solution A=1:2:1 B=1:3:3 C=1:1:2 V=1:4:4
 ''',
   '''
 case book-detective-01-03
 setting home
-area A Bedroom
-area B Bathroom
+area A Garage
+area B Hall
 area C Kitchen
-kind b sit bed
-kind z sit bathtub
+kind a sit car
+kind Z block floor lamp
 kind k block kitchen worktop
 grid Home 4 4
-C.. C.. A.. Ab1
-C.. C.. A.. Ab1
-Ck3 A.. A.. Bz2
-Ck3 B.. B.. Bz2
+B.. B.. C.. Ck2
+BZ. B.. C.. Ck2
+A.. C.. C.. C..
+Aa1 Aa1 A.. A..
 open Home 3 2 N door
-open Home 4 2 N door closed
-open Home 1 3 N window
-open Home 3 4 E window
-open Home 4 4 S window
-open Home 1 1 W window
-open Home 2 1 W window
-person A Adam m
+open Home 3 1 E door
+open Home 4 1 W window
+open Home 1 2 N window
+open Home 1 4 E window
+open Home 2 4 E window
+person A Anna f
 person B Ben m
-person C Cora f
-silent V Vera f
-clue A is beside k
-clue B is beside b
-clue C is row 4
-clue C is on z
-solution A=1:2:1 B=1:1:3 C=1:4:4 V=1:3:2
+person C Carl m
+silent V Vlad m
+clue A is beside Z
+clue B is col 4
+clue C is in A
+clue C is col 2
+solution A=1:1:1 B=1:3:4 C=1:4:2 V=1:2:3
 ''',
   '''
 case tutorial-085
@@ -2457,8 +2434,8 @@ C.. B.. A.. A..
 open Home 4 3 W door closed
 open Home 4 2 W door
 open Home 2 3 W window
-open Home 3 4 E window
-open Home 4 2 S window
+open Home 2 4 E window
+open Home 3 2 W window
 person A Anna f
 person B Ben m
 person C Carl m
@@ -2473,31 +2450,27 @@ solution A=1:1:4 B=1:2:3 C=1:4:2 V=1:3:1
   '''
 case tutorial-086
 setting beach
-area A Cafe
-area B Rocks
-area C Sea
-kind t block small table
-kind c sit stool
+area A Sea
+area B Pier
+area C Dunes
+kind s sit surfboard
 kind k block small rock
-kind m sit air mattress
-kind j block beach ball
+kind 3 sit deckchair
+kind y block dune
 grid Beach 4 4
-C.. A.. Ac. A..
-C.. C.. At. A..
-C.. C.. Cm1 Cm1
-Cj. B.. Bk. B..
-open Beach 1 2 W window
-open Beach 1 4 N window
-open Beach 2 4 E window
+A.. A.. A.. A..
+Ak. A.. As1 As1
+B.. B3. C.. C..
+B.. B.. C.. Cy.
 person A Anna f
 person B Ben m
 person C Carl m
-silent V Vince m
-clue A is col 4
-clue A is beside c
-clue B is beside k
-clue C is on m
-solution A=1:1:4 B=1:4:2 C=1:3:3 V=1:2:1
+silent V Val m
+clue A is on s
+clue B is beside y
+clue C is col 1
+clue C is beside 3
+solution A=1:2:4 B=1:4:3 C=1:3:1 V=1:1:2
 ''',
   '''
 case tutorial-087
@@ -2516,7 +2489,7 @@ Ci2 C.. A.. Bh.
 Ci2 C.. A.. Bk.
 open Forest 1 2 N window
 open Forest 1 4 E window
-open Forest 4 3 S window
+open Forest 3 3 W window
 person A Anna f
 person B Bea f
 person C Cora f
@@ -2531,90 +2504,85 @@ solution A=1:4:2 B=1:2:4 C=1:1:3 V=1:3:1
   '''
 case tutorial-088
 setting city
-area A Cafe
-area B Square
+area A Bank
+area B Street
 area C Park
-kind t block small table
-kind c sit stool
+kind y block bank teller counter
 kind m block street lamp
-kind h block hedge
+kind e block tree
 grid City 4 4
-Ac. At. Bm. B..
+Ce. Bm. Bm. B..
+C.. B.. B.. B..
 A.. A.. B.. B..
-C.. C.. C.. Ch1
-C.. C.. C.. Ch1
-open City 2 2 S door closed
-open City 1 1 N window
-open City 2 1 W window
-person A Adam m
+A.. A.. Ay1 Ay1
+open City 3 2 N door
+open City 3 2 E window
+open City 4 1 W window
+person A Anna f
 person B Bea f
 person C Cora f
-silent V Vlad m
-clue A is beside h
-clue A is row 4
-clue B is beside c
-clue C is row 1
-solution A=1:4:3 B=1:2:1 C=1:1:4 V=1:3:2
+silent V Vince m
+clue A is in C
+clue B is row 1
+clue C is beside y
+solution A=1:2:1 B=1:1:4 C=1:4:2 V=1:3:3
 ''',
   '''
 case tutorial-089
 setting farm
-area A House
+area A Barn
 area B Field
-area C Pond
-kind t block small table
-kind c sit stool
+area C Yard
 kind o block cow
-kind d sit boat
-kind k block small rock
+kind h sit hay bale
+kind g block pig
 grid Farm 4 4
-B.. B.. Bo. C..
-B.. B.. Cd1 C..
-Ac. A.. Cd1 C..
-At. C.. Ck. C..
-open Farm 3 2 N door
-open Farm 3 1 N window
-open Farm 3 2 E window
-person A Adam m
-person B Bea f
-person C Carl m
-silent V Vanda f
-clue A is in A
-clue B is row 4
-clue C is beside o
-solution A=1:3:1 B=1:4:4 C=1:1:2 V=1:2:3
+B.. Bh. C.. C..
+C.. Cg. Cg. C..
+A.. Ao. Ao. C..
+A.. A.. A.. A..
+open Farm 3 1 N door closed
+open Farm 3 3 N window
+open Farm 3 3 E window
+person A Anna f
+person B Ben m
+person C Cora f
+silent V Vlad m
+clue A is beside g
+clue A is col 4
+clue B is col 3
+clue C is on h
+solution A=1:2:4 B=1:4:3 C=1:1:2 V=1:3:1
 ''',
   '''
 case tutorial-090
 setting school
-area A Hall
+area A Gym
 area B Library
-area C Classroom
-kind t block small table
-kind c sit stool
+area C Yard
+kind m sit mat
 kind q block bookshelf
-kind k block blackboard
+kind i block bin
 grid School 4 4
-A.. Ac. At. C..
-C.. Ck1 Ck1 C..
-B.. B.. B.. C..
-Bq. B.. B.. Bq.
-open School 2 1 N door closed
-open School 3 3 E door closed
+A.. B.. Bq. Bq.
+Am. B.. B.. B..
+A.. Ci. C.. Ci.
+C.. C.. C.. C..
+open School 1 2 W door closed
+open School 3 1 S door
+open School 1 1 N window
 open School 1 1 W window
-open School 3 1 W window
-open School 4 4 E window
-open School 2 1 W window
-open School 3 4 E window
+open School 1 4 N window
+open School 1 4 E window
 person A Anna f
-person B Ben m
+person B Bea f
 person C Carl m
-silent V Victor m
-clue A is beside k
-clue B is col 2
-clue B is beside q
-clue C is in A
-solution A=1:2:4 B=1:4:2 C=1:1:1 V=1:3:3
+silent V Val m
+clue A is row 3
+clue B is on m
+clue C is in B
+extra C is beside q
+solution A=1:3:3 B=1:2:1 C=1:1:2 V=1:4:4
 ''',
   '''
 case tutorial-091
@@ -2628,107 +2596,105 @@ kind h block train nose
 kind p sit driver seat
 kind j block street lamp
 grid Train 4 4
-C.. A.. An1 Dj.
-C.. A.. An1 D..
-C.. Bp. B.. D..
-Cj. Bh2 Bh2 D..
-open Train 1 2 N window
-open Train 1 3 E window
+Cj. C.. C.. C..
+An1 An1 Bp. Bh2
+A.. A.. B.. Bh2
+D.. D.. D.. Dj.
+open Train 2 1 W window
+open Train 3 1 W window
 person A Adam m
-person B Bea f
-person C Cora f
-silent V Victor m
-clue A is in D
-clue B is beside j
-clue C is on n
-clue C is row 2
-solution A=1:4:4 B=1:3:1 C=1:2:3 V=1:1:2
+person B Ben m
+person C Carl m
+silent V Vera f
+clue A is beside n
+clue A is col 1
+clue B is col 4
+clue C is beside j
+solution A=1:3:1 B=1:1:4 C=1:4:3 V=1:2:2
 ''',
   '''
 case tutorial-092
 setting ship
-area A Bridge
+area A Deck
 area B Hold
 area C Bow
-kind x block ship wheel
-kind k block crate
-kind p sit deck hatch
+kind a block anchor winch
+kind l block barrel
 grid Ship 4 4
-A.. A.. A.. A..
-C.. A.. Ax. Bk.
-Cp. A.. B.. Bk.
-C.. A.. B.. B..
-open Ship 3 3 W door closed
-open Ship 2 2 W door
-open Ship 1 2 N window
-open Ship 1 4 N window
-open Ship 3 2 W window
-open Ship 3 4 E window
-open Ship 4 4 E window
-person A Anna f
+B.. Cl. C.. C..
+B.. C.. C.. C..
+Bl. B.. A.. A..
+Aa. A.. Aa. A..
+open Ship 3 2 S door
+open Ship 1 1 N window
+open Ship 2 1 E window
+open Ship 3 2 N window
+person A Adam m
 person B Ben m
-person C Cora f
-silent V Viola f
-clue A is in A
-clue A is row 4
-clue B is row 2
-clue C is beside k
-solution A=1:4:2 B=1:2:1 C=1:3:3 V=1:1:4
+person C Carl m
+silent V Val m
+clue A is beside l
+clue A is col 1
+clue B is col 4
+clue B is beside a
+clue C is in C
+extra C is row 1
+solution A=1:2:1 B=1:4:4 C=1:1:3 V=1:3:2
 ''',
   '''
 case tutorial-093
 setting camp
-area A Field
-area B Kitchen
-area C Woods
+area A Lake
+area B Field
+area C Tents
+kind b sit canoe
 kind 0 sit camp chair
-kind r block kitchen worktop
-kind y block pine tree
+kind n sit tent
 grid Camp 4 4
-A.. A0. A.. B..
-A.. A.. B.. Br1
-C.. Cy. C.. Br1
-Cy. C.. C.. C..
-open Camp 1 4 W window
-open Camp 2 4 E window
-open Camp 3 4 W window
+C.. C.. C.. Cn.
+Ab1 A.. Cn. C..
+Ab1 A.. C.. C..
+A.. A.. B0. B..
 person A Adam m
 person B Bea f
 person C Cora f
 silent V Viola f
-clue A is on 0
-clue B is row 4
+clue A is beside b
+clue A is row 3
+clue B is row 1
+clue B is beside n
 clue C is in B
-solution A=1:1:2 B=1:4:4 C=1:2:3 V=1:3:1
+solution A=1:3:2 B=1:1:3 C=1:4:4 V=1:2:1
 ''',
   '''
 case tutorial-094
 setting hotel
-area A Attic
-area B Bar
-area C Pool
-kind b sit bed
+area A Bar
+area B Attic
+area C Kitchen
 kind 4 block bar counter
-kind u sit swim ring
+kind b sit bed
+kind 0 block kitchen worktop
 grid Hotel 4 4
-Ab1 A.. A.. B..
-Ab1 B42 B42 B..
-A.. C.. Cu. C..
-C.. C.. C.. C..
-open Hotel 1 4 W door
-open Hotel 1 1 N window
-open Hotel 2 1 W window
-open Hotel 1 4 N window
-open Hotel 2 3 S window
-person A Adam m
+B.. B.. A41 A41
+B.. B.. Bb2 A..
+C03 C.. Bb2 A..
+C03 C.. C.. C..
+open Hotel 3 2 N door closed
+open Hotel 3 4 S door closed
+open Hotel 1 4 E window
+open Hotel 3 4 E window
+open Hotel 1 2 N window
+open Hotel 4 4 E window
+person A Anna f
 person B Bea f
-person C Carl m
+person C Cora f
 silent V Vince m
-clue A is beside 4
-clue B is col 3
-clue B is beside u
-clue C is on b
-solution A=1:2:4 B=1:4:3 C=1:1:1 V=1:3:2
+clue A is col 1
+clue B is beside 4
+clue C is beside 0
+clue C is row 4
+solution A=1:1:1 B=1:2:4 C=1:4:2 V=1:3:3
 ''',
   '''
 case tutorial-095
@@ -2759,65 +2725,64 @@ solution A=1:3:4 B=1:1:2 C=1:2:3 V=1:4:1
   '''
 case tutorial-096
 setting museum
-area A Gallery
-area B Dino Room
-area C Cafe
-kind d block display case
-kind o block skeleton
-kind g block long table
+area A Cafe
+area B Hall
+area C Dino Room
+kind t block small table
 kind c sit stool
+kind u block statue
+kind o block skeleton
 grid Museum 4 4
-C.. Ad1 Ad1 A..
-C.. C.. A.. A..
-C.. Cc. A.. Bo.
-Cg2 Cg2 B.. B..
-open Museum 2 3 W door
-open Museum 4 3 N door
-open Museum 1 4 N window
-open Museum 1 4 E window
+C.. A.. A.. Bu.
+C.. A.. A.. B..
+C.. Co. At. A..
+C.. C.. Ac. A..
+open Museum 3 4 N door closed
+open Museum 2 1 E door
 open Museum 4 4 E window
-open Museum 1 1 W window
-open Museum 2 1 W window
+open Museum 2 4 E window
+open Museum 1 1 N window
+open Museum 4 1 W window
 person A Anna f
 person B Ben m
-person C Carl m
-silent V Vanda f
-clue A is col 2
-clue A is beside c
-clue B is in B
-clue C is beside d
-solution A=1:2:2 B=1:4:3 C=1:1:4 V=1:3:1
+person C Cora f
+silent V Vince m
+clue A is beside o
+clue B is row 2
+clue B is in C
+clue C is beside t
+solution A=1:4:2 B=1:2:1 C=1:3:4 V=1:1:3
 ''',
   '''
 case tutorial-097
 setting home
-area A Living Room
-area B Hall
-area C Kitchen
+area A Bathroom
+area B Bedroom
+area C Living Room
+kind z sit bathtub
+kind b sit bed
 kind d sit two-seat sofa
 kind r sit round rug
-kind p block plant
-kind k block kitchen worktop
 grid Home 4 4
-A.. C.. Ck2 Ck2
-Ad1 Ar. C.. B..
-Ad1 B.. Bp. B..
-A.. Bp. B.. B..
-open Home 2 3 E door
-open Home 1 1 E door closed
-open Home 1 1 W window
-open Home 3 1 W window
-open Home 3 4 E window
-open Home 4 4 S window
-open Home 1 4 E window
-person A Anna f
-person B Bea f
-person C Carl m
-silent V Vicky f
-clue A is col 3
-clue B is beside r
-clue C is in C
-solution A=1:4:3 B=1:2:1 C=1:1:2 V=1:3:4
+Cd3 Cd3 Cr. C..
+C.. C.. B.. B..
+Az1 Az1 B.. Bb2
+A.. A.. A.. Bb2
+open Home 2 3 W door closed
+open Home 4 3 N door
+open Home 4 1 W window
+open Home 2 4 E window
+open Home 1 1 N window
+open Home 1 3 N window
+person A Adam m
+person B Ben m
+person C Cora f
+silent V Vera f
+clue A is on b
+clue B is beside z
+clue B is col 1
+clue C is on d
+solution A=1:3:4 B=1:4:1 C=1:1:2 V=1:2:3
 ''',
   '''
 case tutorial-098
@@ -2883,9 +2848,9 @@ A.. C.. By2 By2
 Cm. Cm. C.. B..
 C.. C.. C.. B..
 open City 4 4 W door closed
-open City 1 4 W window
-open City 2 3 W window
-open City 3 4 W window
+open City 1 4 E window
+open City 2 3 S window
+open City 3 4 E window
 person A Anna f
 person B Ben m
 person C Carl m
@@ -2899,64 +2864,63 @@ solution A=1:4:4 B=1:3:3 C=1:1:1 V=1:2:2
   '''
 case tutorial-101
 setting farm
-area A Field
+area A Yard
 area B House
 area C Orchard
-kind a sit tractor
-kind t block small table
+kind g block pig
+kind l block long table
 kind c sit stool
 kind x block apple tree
-kind n sit wagon
-seat a
 grid Farm 4 4
-C.. C.. Aa1 Aa1
-C.. C.. A.. A..
-Cn2 Cx. B.. A..
-Cn2 C.. Bt. Bc.
-open Farm 3 3 E door
-open Farm 3 3 W window
-open Farm 4 4 N window
-person A Anna f
-person B Ben m
-person C Carl m
-silent V Vince m
-clue A is on c
+Bl1 B.. C.. Cx.
+Bl1 Bc. B.. C..
+Ag. A.. B.. C..
+A.. A.. B.. B..
+open Farm 4 3 W door
+open Farm 1 1 W window
+open Farm 2 2 S window
+open Farm 2 3 N window
+person A Adam m
+person B Bea f
+person C Cora f
+silent V Vlad m
+clue A is col 1
 clue B is in C
-clue C is beside n
-extra B is col 2
-solution A=1:4:4 B=1:1:2 C=1:2:1 V=1:3:3
+clue C is beside c
+clue C is row 2
+extra B is col 4
+solution A=1:4:1 B=1:3:4 C=1:2:3 V=1:1:2
 ''',
   '''
 case tutorial-102
 setting school
 area A Classroom
 area B Canteen
-area C Hall
-kind d block school desk
-kind c sit stool
+area C Gym
+kind k block blackboard
 kind l block long table
-kind o block bookcase
+kind c sit stool
+kind m sit mat
 grid School 4 4
-Ad. Ac. B.. Bl1
-A.. A.. B.. Bl1
-C.. C.. C.. Bc.
-C.. C.. Co2 Co2
-open School 2 1 S door
-open School 2 3 S door closed
-open School 1 2 N window
+Ak1 Cm. B.. B..
+Ak1 C.. B.. Bl2
+A.. Cm. Bc. Bl2
+A.. C.. C.. B..
+open School 4 2 W door
+open School 2 3 W door
+open School 1 1 W window
+open School 3 1 W window
 open School 1 3 N window
 open School 2 4 E window
-open School 4 1 S window
-open School 4 3 S window
+open School 1 2 N window
 person A Anna f
 person B Bea f
-person C Cora f
-silent V Vera f
-clue A is beside o
-clue B is col 4
-clue C is in A
-extra C is beside d
-solution A=1:4:2 B=1:3:4 C=1:2:1 V=1:1:3
+person C Carl m
+silent V Vicky f
+clue A is on m
+clue B is beside k
+clue C is col 4
+solution A=1:1:2 B=1:3:1 C=1:4:4 V=1:2:3
 ''',
   '''
 case tutorial-103
@@ -2970,49 +2934,52 @@ kind h block train nose
 kind p sit driver seat
 kind j block street lamp
 grid Train 4 4
-C.. A.. Ax1 Dj.
+C.. Bh2 Bh2 Dj.
+C.. Bp. B.. D..
 C.. A.. Ax1 D..
-Cj. Bp. B.. D..
-C.. Bh2 Bh2 D..
-open Train 1 3 N window
-open Train 2 2 W window
-person A Anna f
+Cj. A.. Ax1 D..
+open Train 3 3 E window
+person A Adam m
 person B Bea f
-person C Carl m
-silent V Vicky f
+person C Cora f
+silent V Vera f
+clue A is row 3
 clue A is beside x
-clue A is row 2
-clue B is beside j
-clue C is col 4
-extra B is in C
-solution A=1:2:2 B=1:4:1 C=1:3:4 V=1:1:3
+clue B is in C
+clue C is beside j
+solution A=1:3:2 B=1:1:1 C=1:2:4 V=1:4:3
 ''',
   '''
 case tutorial-104
 setting ship
-area A Deck
+area A Cabin
 area B Bow
-area C Galley
-kind q sit rope coil
+area C Hold
+kind b sit bed
+kind a block anchor winch
 kind l block barrel
-kind i block kitchen worktop
 grid Ship 4 4
-Ci1 Ci1 C.. A..
-C.. A.. A.. Aq.
-B.. Bl. Bl. A..
-B.. B.. B.. B..
+C.. Cl. A.. Ab1
+B.. C.. C.. Ab1
+B.. B.. Ba. A..
+Ba. B.. B.. B..
 open Ship 1 3 S door
+open Ship 2 2 W door closed
+open Ship 1 4 E window
+open Ship 3 4 E window
+open Ship 1 1 W window
 open Ship 1 2 N window
-open Ship 1 3 E window
-open Ship 2 1 E window
-person A Adam m
+person A Anna f
 person B Ben m
-person C Cora f
-silent V Viola f
+person C Carl m
+silent V Victor m
 clue A is in C
-clue B is on q
-clue C is col 2
-solution A=1:1:3 B=1:2:4 C=1:4:2 V=1:3:1
+clue B is beside b
+clue B is row 1
+clue C is beside a
+extra A is beside l
+extra C is row 3
+solution A=1:2:2 B=1:1:3 C=1:3:1 V=1:4:4
 ''',
   '''
 case tutorial-105
@@ -3041,153 +3008,149 @@ solution A=1:4:1 B=1:3:3 C=1:1:4 V=1:2:2
   '''
 case tutorial-106
 setting hotel
-area A Lobby
+area A Attic
 area B Suite
-area C Kitchen
-kind p block plant
+area C Pool
 kind b sit bed
-kind r block kitchen corner counter
+kind v sit diving board
 grid Hotel 4 4
-Ap. A.. C.. Cr2
-B.. C.. Cr2 Cr2
-Bb1 B.. C.. C..
-Bb1 B.. B.. C..
-open Hotel 2 2 N door
-open Hotel 4 3 N door closed
-open Hotel 1 1 W window
-open Hotel 2 1 W window
-open Hotel 4 1 W window
+Bb2 Bb2 B.. A..
+B.. B.. B.. A..
+C.. Ab1 Ab1 A..
+C.. C.. Cv3 Cv3
+open Hotel 1 4 W door closed
+open Hotel 1 4 N window
+open Hotel 3 2 W window
+open Hotel 1 2 N window
 open Hotel 1 3 N window
-open Hotel 4 4 S window
 person A Adam m
-person B Ben m
-person C Cora f
-silent V Vera f
-clue A is beside b
+person B Bea f
+person C Carl m
+silent V Viola f
+clue A is on b
+clue A is col 2
+clue B is col 3
 clue B is in A
-clue C is col 4
-clue C is beside r
-solution A=1:2:1 B=1:1:2 C=1:3:4 V=1:4:3
+clue C is on v
+solution A=1:1:2 B=1:3:3 C=1:4:4 V=1:2:1
 ''',
   '''
 case tutorial-107
 setting park
-area A Pond
-area B Rose Garden
+area A Lawn
+area B Cafe
 area C Playground
-kind b sit boat
-kind x block small rock
-kind y block flower bush
-kind g sit seesaw
+kind u block bush
+kind t block small table
+kind c sit stool
+kind w sit swing
 grid Park 4 4
-Ab1 Ab1 A.. A..
-A.. A.. Ax. A..
-By. C.. C.. C..
-B.. Cg2 Cg2 C..
-person A Adam m
-person B Ben m
+A.. Bt. Bc. Cw.
+A.. B.. C.. C..
+Au. A.. C.. C..
+A.. Au. C.. Cw.
+open Park 2 2 S door
+open Park 1 3 N window
+open Park 2 2 E window
+person A Anna f
+person B Bea f
 person C Carl m
-silent V Viola f
-clue A is col 4
-clue A is beside g
-clue B is in A
-clue B is col 3
-clue C is col 1
-solution A=1:4:4 B=1:1:3 C=1:2:1 V=1:3:2
+silent V Vlad m
+clue A is beside u
+clue B is on w
+clue C is in B
+clue C is row 2
+extra A is col 1
+solution A=1:4:1 B=1:1:4 C=1:2:2 V=1:3:3
 ''',
   '''
 case tutorial-108
 setting museum
-area A Hall
-area B Gallery
-area C Cafe
-kind p block plant
+area A Gallery
+area B Dino Room
+area C Gift Shop
 kind d block display case
-kind t block small table
-kind c sit stool
+kind o block skeleton
 grid Museum 4 4
-B.. C.. Cc. C..
-Bd1 Bd1 Ct. C..
-B.. Ct. Cc. Ap.
-B.. B.. C.. A..
-open Museum 4 3 E door
-open Museum 4 2 E door closed
-open Museum 4 4 S window
-open Museum 2 1 W window
-open Museum 4 1 S window
-open Museum 1 3 N window
-open Museum 4 3 S window
-person A Adam m
-person B Ben m
+Ad1 A.. A.. C..
+Ad1 A.. A.. C..
+C.. C.. C.. C..
+Cd2 Cd2 B.. Bo.
+open Museum 1 4 W door
+open Museum 4 3 N door
+open Museum 1 1 N window
+open Museum 1 2 N window
+open Museum 4 4 E window
+open Museum 2 4 E window
+open Museum 4 1 W window
+person A Anna f
+person B Bea f
 person C Cora f
-silent V Val m
-clue A is col 4
-clue B is row 1
-clue B is beside d
-clue C is in B
-extra A is in C
-extra C is row 4
-solution A=1:2:4 B=1:1:1 C=1:4:2 V=1:3:3
+silent V Vanda f
+clue A is in A
+clue A is row 2
+clue B is in B
+clue C is beside d
+extra C is in C
+solution A=1:2:2 B=1:4:3 C=1:3:1 V=1:1:4
 ''',
   '''
 case tutorial-109
 setting home
 area A Hall
 area B Garden
-area C Bedroom
-kind w block wardrobe
-kind 4 block apple tree
-kind b sit bed
+area C Living Room
+kind Z block floor lamp
+kind 3 block flower bush
+kind d sit two-seat sofa
+kind r sit round rug
 grid Home 4 4
-B.. B.. A.. Aw1
-B.. B.. A.. Aw1
-B4. C.. C.. Cb2
-C.. C.. C.. Cb2
-open Home 3 3 N door closed
-open Home 2 3 W door
-open Home 1 3 W window
+AZ. C.. Cd1 Cd1
+A.. A.. C.. Cr.
+B.. B.. B3. C..
+B.. B.. B.. B..
+open Home 1 2 S door
+open Home 2 1 S door closed
+open Home 1 1 W window
+open Home 2 1 W window
 open Home 1 4 N window
-open Home 3 2 W window
-open Home 4 1 S window
-open Home 4 4 E window
-person A Anna f
-person B Bea f
+open Home 2 3 S window
+open Home 2 4 E window
+person A Adam m
+person B Ben m
 person C Cora f
-silent V Viola f
-clue A is beside 4
-clue B is beside b
-clue B is row 3
-clue C is in B
-extra C is row 1
-solution A=1:2:1 B=1:3:3 C=1:1:2 V=1:4:4
+silent V Vince m
+clue A is row 4
+clue A is beside 3
+clue B is on d
+clue C is beside Z
+solution A=1:4:3 B=1:1:4 C=1:2:1 V=1:3:2
 ''',
   '''
 case tutorial-110
 setting beach
-area A Rocks
-area B Cafe
-area C Dunes
-kind x block big rock
-kind t block small table
-kind c sit stool
+area A Sand
+area B Dunes
+area C Sea
+kind i sit picnic blanket
 kind y block dune
+kind a sit canoe
 grid Beach 4 4
-A.. A.. B.. B..
-Ax1 Ax1 B.. Bc.
-C.. C.. C.. Bt.
-Cy. C.. C.. Cy.
-open Beach 1 3 N window
-open Beach 1 3 W window
-open Beach 2 3 S window
-person A Anna f
-person B Bea f
-person C Carl m
-silent V Vicky f
+C.. Ca2 B.. B..
+A.. Ca2 C.. B..
+A.. A.. C.. B..
+Ai1 Ai1 A.. By.
+person A Adam m
+person B Ben m
+person C Cora f
+silent V Viola f
 clue A is in B
-clue B is col 1
-clue C is beside t
-extra A is row 1
-solution A=1:1:3 B=1:3:1 C=1:2:4 V=1:4:2
+clue B is in C
+clue B is row 1
+clue C is col 2
+clue C is beside i
+extra A is col 4
+solution A=1:2:4 B=1:1:1 C=1:3:2 V=1:4:3
 ''',
   '''
 case tutorial-111
@@ -3217,299 +3180,302 @@ solution A=1:3:2 B=1:4:3 C=1:2:1 V=1:1:4
 case tutorial-112
 setting city
 area A Square
-area B Cafe
-area C Shop
-kind n sit garden bench
+area B Park
+area C Cafe
+kind m block street lamp
+kind e block tree
 kind t block small table
 kind c sit stool
-kind s block shelf
 grid City 4 4
-B.. Cs. A.. A..
-B.. C.. A.. An.
-B.. B.. A.. An.
-Bt. Bc. A.. A..
-open City 2 2 S door
-open City 3 2 E door closed
-open City 2 1 W window
-open City 4 1 S window
-open City 4 2 E window
+Am. C.. Be. B..
+A.. C.. B.. Be.
+Cc. C.. B.. B..
+Ct. C.. B.. B..
+open City 4 2 E door
+open City 1 2 W window
 open City 2 2 E window
+open City 3 1 W window
 person A Anna f
-person B Bea f
-person C Carl m
-silent V Vera f
-clue A is in B
-clue B is beside c
-clue C is beside n
-clue C is row 1
-extra A is col 1
-solution A=1:2:1 B=1:3:2 C=1:1:4 V=1:4:3
+person B Ben m
+person C Cora f
+silent V Viola f
+clue A is beside t
+clue B is in C
+clue B is row 1
+clue C is row 2
+solution A=1:3:1 B=1:1:2 C=1:2:3 V=1:4:4
 ''',
   '''
 case tutorial-113
 setting farm
-area A Pond
+area A Orchard
 area B Field
-area C Orchard
-kind d sit boat
-kind u block trough
+area C House
 kind x block apple tree
+kind h sit hay bale
+kind b sit bed
 grid Farm 4 4
-A.. Ad1 C.. Cx.
-A.. Ad1 C.. C..
-B.. B.. Bu2 B..
-B.. B.. Bu2 B..
-person A Adam m
-person B Ben m
+B.. B.. C.. C..
+B.. B.. C.. Cb1
+B.. Bh. C.. Cb1
+A.. Ax. C.. C..
+open Farm 2 3 W door
+open Farm 1 4 N window
+open Farm 2 4 E window
+open Farm 3 3 W window
+person A Anna f
+person B Bea f
 person C Carl m
-silent V Viola f
-clue A is in C
-clue B is row 1
-clue B is on d
-clue C is beside u
-clue C is row 4
-extra A is row 2
-solution A=1:2:3 B=1:1:2 C=1:4:4 V=1:3:1
+silent V Val m
+clue A is on b
+clue B is row 3
+clue B is beside h
+clue C is in B
+extra C is row 1
+solution A=1:2:4 B=1:3:1 C=1:1:2 V=1:4:3
 ''',
   '''
 case tutorial-114
 setting school
-area A Gym
-area B Canteen
-area C Library
-kind m sit mat
-kind x block canteen counter
-kind o block bookcase
+area A Yard
+area B Library
+area C Canteen
+kind n sit garden bench
+kind h block hedge
+kind q block bookshelf
+kind l block long table
+kind c sit stool
 grid School 4 4
-A.. Am. B.. Bx1
-A.. Am. B.. Bx1
-A.. A.. C.. C..
-A.. Co2 Co2 C..
-open School 3 3 W door closed
-open School 2 3 S door
-open School 1 2 N window
-open School 2 1 W window
-open School 1 4 N window
-open School 4 2 S window
-open School 4 4 E window
+Cc. B.. A.. A..
+Cl2 B.. A.. A..
+Cl2 Bq. Ah1 A..
+C.. B.. Ah1 An.
+open School 4 2 W door
+open School 2 2 E door
+open School 1 2 E window
+open School 4 2 E window
+open School 1 1 N window
+open School 4 1 W window
 person A Anna f
 person B Ben m
-person C Carl m
-silent V Vlad m
-clue A is col 1
-clue A is beside m
+person C Cora f
+silent V Vanda f
+clue A is row 4
 clue B is in B
 clue B is row 1
-clue C is beside o
-solution A=1:2:1 B=1:1:3 C=1:4:4 V=1:3:2
+clue C is beside n
+solution A=1:4:1 B=1:1:2 C=1:3:4 V=1:2:3
 ''',
   '''
 case tutorial-115
 setting train
-area A Sleeper
+area A 2nd Class
 area B Engine
 area C Platform 1
 area D Platform 2
-kind x sit bunk berth
+kind c sit train seat
 kind h block train nose
 kind p sit driver seat
 kind j block street lamp
 grid Train 4 4
-C.. Bh2 Bh2 Dj.
-C.. Bp. B.. D..
-C.. Ax1 A.. D..
-Cj. Ax1 A.. D..
-open Train 3 3 E window
-open Train 4 2 W window
-person A Anna f
+C.. C.. C.. Cj.
+A.. A.. Bp. Bh1
+Ac. A.. B.. Bh1
+D.. D.. Dj. D..
+open Train 2 1 W window
+open Train 2 2 N window
+person A Adam m
 person B Ben m
-person C Carl m
-silent V Victor m
+person C Cora f
+silent V Viola f
 clue A is beside j
-clue B is on x
-clue B is row 3
-clue C is in C
-solution A=1:2:4 B=1:3:2 C=1:1:1 V=1:4:3
+clue B is col 1
+clue B is beside c
+clue C is col 4
+solution A=1:1:3 B=1:2:1 C=1:4:4 V=1:3:2
 ''',
   '''
 case tutorial-116
 setting ship
-area A Cabin
-area B Bow
+area A Galley
+area B Cabin
 area C Hold
+kind i block kitchen worktop
 kind b sit bed
-kind l block barrel
 kind k block crate
 grid Ship 4 4
-Ck. B.. B.. Bl.
-C.. C.. B.. B..
-A.. Ab1 Ab1 A..
-A.. A.. A.. A..
-open Ship 3 1 N door closed
-open Ship 2 2 E door
-open Ship 3 3 N window
-open Ship 3 4 N window
-open Ship 4 2 S window
-open Ship 1 1 N window
-open Ship 2 2 N window
-person A Anna f
+A.. A.. Ai1 Ck.
+A.. A.. Ai1 C..
+B.. B.. A.. C..
+B.. B.. Bb2 Bb2
+open Ship 3 4 W door
+open Ship 3 2 N door
+open Ship 1 1 W window
+open Ship 2 1 W window
+open Ship 4 4 E window
+open Ship 1 4 E window
+person A Adam m
 person B Bea f
 person C Carl m
-silent V Viola f
-clue A is col 1
+silent V Victor m
 clue A is beside b
 clue B is in C
-clue C is in B
-extra C is beside l
-solution A=1:3:1 B=1:2:2 C=1:1:3 V=1:4:4
+clue C is col 3
+solution A=1:4:2 B=1:2:4 C=1:3:3 V=1:1:1
 ''',
   '''
 case book-detective-01-04
 setting home
-area A Garage
-area B Hall
-area C Bedroom
-kind a sit car
-kind q block bookshelf
+area A Bathroom
+area B Bedroom
+area C Hall
+kind z sit bathtub
 kind b sit bed
+kind r sit round rug
 grid Home 4 4
-A.. A.. A.. B..
-A.. B.. B.. Bq.
-A.. Bq. C.. Cb2
-Aa1 Aa1 C.. Cb2
-open Home 1 3 E door
-open Home 3 3 N door closed
-open Home 1 1 W window
-open Home 2 1 W window
-open Home 4 1 W window
-open Home 2 4 E window
-open Home 4 4 E window
-person A Anna f
+Bb2 B.. A.. Az1
+Bb2 B.. A.. Az1
+B.. C.. C.. C..
+B.. Cr. C.. C..
+open Home 3 1 E door
+open Home 2 3 S door
+open Home 1 4 E window
+open Home 1 2 N window
+open Home 3 1 W window
+open Home 3 4 E window
+person A Adam m
 person B Ben m
-person C Cora f
-silent V Vera f
-clue A is on b
-clue A is row 4
-clue B is col 2
-clue C is in A
+person C Carl m
+silent V Vanda f
+clue A is beside r
+clue B is in C
+clue C is beside b
 clue C is row 2
-solution A=1:4:4 B=1:1:2 C=1:2:1 V=1:3:3
+extra B is col 4
+solution A=1:4:3 B=1:3:4 C=1:2:2 V=1:1:1
 ''',
   '''
 case tutorial-118
 setting hotel
 area A Pool
-area B Garden
+area B Lobby
 area C Attic
-kind u sit swim ring
-kind e block tree
+kind s sit air mattress
+kind c sit stool
 kind b sit bed
 grid Hotel 4 4
-B.. A.. Au. A..
-B.. B.. A.. A..
-Cb1 B.. Be. A..
-Cb1 C.. C.. C..
-open Hotel 4 2 N door
-open Hotel 3 1 N window
-open Hotel 4 1 S window
-open Hotel 4 2 S window
-person A Anna f
+B.. B.. Bc. B..
+B.. B.. B.. C..
+A.. A.. C.. Cb2
+As1 As1 A.. Cb2
+open Hotel 2 4 W door
+open Hotel 1 1 N window
+open Hotel 1 1 W window
+open Hotel 2 1 W window
+open Hotel 3 3 W window
+open Hotel 4 4 E window
+person A Adam m
 person B Ben m
-person C Cora f
+person C Carl m
 silent V Vera f
-clue A is beside b
-clue B is on u
-clue C is in C
-extra C is on b
-solution A=1:4:2 B=1:1:3 C=1:3:1 V=1:2:4
+clue A is on s
+clue B is beside c
+clue B is col 2
+clue C is on b
+solution A=1:4:1 B=1:1:2 C=1:3:4 V=1:2:3
 ''',
   '''
 case tutorial-119
 setting park
-area A Rose Garden
-area B Pond
-area C Playground
+area A Cafe
+area B Rose Garden
+area C Lawn
+kind k block till counter
 kind y block flower bush
-kind q block reeds
-kind w sit swing
+kind n sit garden bench
 grid Park 4 4
-Cw. C.. Ay. A..
-B.. B.. A.. A..
-B.. Bq1 A.. Ay.
-Bq1 Bq1 B.. B..
+B.. Ak1 Ak1 A..
+B.. By. A.. A..
+By. B.. A.. A..
+B.. B.. C.. Cn.
+open Park 3 3 W door closed
+open Park 1 2 W window
+open Park 1 3 N window
+open Park 3 3 S window
 person A Adam m
 person B Bea f
-person C Carl m
-silent V Vanda f
+person C Cora f
+silent V Victor m
 clue A is in C
-clue B is beside y
-clue C is row 2
-clue C is beside q
-extra B is col 3
-solution A=1:1:1 B=1:3:3 C=1:2:2 V=1:4:4
+clue A is col 3
+clue B is row 2
+clue C is in B
+clue C is row 1
+extra B is in A
+solution A=1:4:3 B=1:2:4 C=1:1:1 V=1:3:2
 ''',
   '''
 case tutorial-120
 setting museum
-area A Cafe
-area B Dino Room
-area C Gallery
-kind g block long table
+area A Gallery
+area B Cafe
+area C Dino Room
+kind v block vase
+kind t block small table
 kind c sit stool
 kind o block skeleton
-kind d block display case
 grid Museum 4 4
-Ag1 Ag1 Ac. A..
-C.. C.. B.. B..
-C.. C.. Bo. B..
-C.. Cd2 Cd2 B..
-open Museum 2 4 N door closed
-open Museum 2 2 E door closed
+Co. C.. C.. B..
+C.. C.. C.. Bt.
+A.. A.. C.. Bc.
+A.. Av. C.. B..
+open Museum 1 4 W door
+open Museum 3 2 E door closed
+open Museum 3 1 W window
+open Museum 2 4 E window
+open Museum 4 4 E window
 open Museum 1 1 N window
 open Museum 1 3 N window
-open Museum 4 4 S window
-open Museum 4 1 S window
-open Museum 4 1 W window
 person A Adam m
-person B Bea f
+person B Ben m
 person C Cora f
-silent V Vlad m
-clue A is row 4
-clue B is beside g
-clue C is in B
-clue C is row 2
-solution A=1:4:1 B=1:1:3 C=1:2:4 V=1:3:2
+silent V Vicky f
+clue A is row 1
+clue A is beside o
+clue B is in A
+clue C is beside c
+extra B is col 1
+solution A=1:1:2 B=1:3:1 C=1:4:4 V=1:2:3
 ''',
   '''
 case tutorial-121
 setting home
-area A Kitchen
+area A Bathroom
 area B Hall
-area C Bathroom
-kind n block kitchen corner counter
-kind p block plant
+area C Garden
 kind z sit bathtub
+kind o block bookcase
+kind 3 block flower bush
+kind m sit picnic blanket
 grid Home 4 4
-C.. Cz2 Cz2 A..
-C.. C.. A.. An1
-B.. B.. An1 An1
-Bp. A.. A.. A..
-open Home 2 2 S door
-open Home 4 2 N door
-open Home 2 4 E window
-open Home 4 4 S window
-open Home 4 1 S window
-open Home 1 1 N window
-open Home 1 1 W window
-person A Anna f
-person B Ben m
+C.. C3. Bo2 Bo2
+C.. C.. B.. B..
+C.. Cm3 Az1 A..
+C.. Cm3 Az1 A..
+open Home 3 4 N door closed
+open Home 2 3 W door closed
+open Home 4 4 E window
+open Home 1 3 W window
+open Home 1 4 E window
+person A Adam m
+person B Bea f
 person C Carl m
-silent V Vince m
-clue A is col 4
-clue B is beside z
-clue B is col 1
-clue C is in B
-solution A=1:4:4 B=1:1:1 C=1:3:2 V=1:2:3
+silent V Vlad m
+clue A is in B
+clue B is beside 3
+clue C is on z
+clue C is row 4
+solution A=1:2:4 B=1:1:1 C=1:4:3 V=1:3:2
 ''',
   '''
 case tutorial-122
@@ -3582,9 +3548,9 @@ Am. A.. B.. Bc.
 C.. Ci. B.. Bt.
 B.. Bt. Bc. B..
 open City 2 3 N door closed
+open City 2 4 N window
 open City 2 4 E window
-open City 3 4 E window
-open City 4 3 S window
+open City 4 2 N window
 person A Anna f
 person B Bea f
 person C Carl m
@@ -3598,121 +3564,126 @@ solution A=1:2:2 B=1:4:4 C=1:3:3 V=1:1:1
   '''
 case tutorial-125
 setting farm
-area A Pond
-area B House
-area C Yard
-kind j sit raft
-kind b sit bed
-kind f block fence
+area A Field
+area B Barn
+area C House
+kind h sit hay bale
+kind o block cow
+kind t block small table
+kind c sit stool
 grid Farm 4 4
-Cf3 Cf3 Cf3 C..
-C.. C.. C.. B..
-C.. A.. A.. Bb2
-Aj1 Aj1 B.. Bb2
-open Farm 2 4 N door
-open Farm 2 4 W window
+A.. Ah. B.. B..
+Ah. A.. B.. Bo.
+A.. C.. B.. B..
+A.. C.. Cc. Ct.
+open Farm 3 2 E door
+open Farm 3 2 N door
+open Farm 1 3 N window
 open Farm 3 4 E window
-open Farm 4 3 W window
+open Farm 3 2 W window
 person A Anna f
 person B Ben m
 person C Carl m
-silent V Victor m
-clue A is col 3
-clue B is in A
-clue C is beside j
-extra B is row 4
-solution A=1:2:3 B=1:4:1 C=1:3:2 V=1:1:4
+silent V Val m
+clue A is row 1
+clue A is on h
+clue B is in B
+clue C is beside t
+extra B is col 4
+solution A=1:1:2 B=1:3:4 C=1:4:3 V=1:2:1
 ''',
   '''
 case tutorial-126
 setting school
 area A Gym
-area B Hall
+area B Library
 area C Classroom
 kind m sit mat
-kind u block floor lamp
+kind q block bookshelf
 kind d block school desk
 kind c sit stool
 grid School 4 4
-Am. A.. A.. A..
-C.. C.. Bu. Am.
-C.. C.. B.. A..
-C.. Cc. Cd. A..
-open School 3 4 W door
-open School 3 2 E door closed
-open School 1 2 N window
-open School 1 3 N window
+B.. Bq. Bq. B..
+C.. C.. B.. B..
+Cc. Cd. A.. A..
+C.. C.. Am. A..
+open School 2 2 E door
+open School 3 3 N door
+open School 3 4 E window
+open School 1 1 W window
 open School 2 4 E window
-open School 4 1 S window
-open School 4 3 S window
-person A Adam m
-person B Bea f
-person C Cora f
-silent V Vicky f
-clue A is in C
-clue A is row 3
-clue B is col 3
-clue C is beside d
-solution A=1:3:1 B=1:1:3 C=1:4:2 V=1:2:4
+open School 2 1 W window
+person A Anna f
+person B Ben m
+person C Carl m
+silent V Vlad m
+clue A is beside q
+clue B is row 3
+clue C is beside c
+clue C is row 2
+extra A is row 1
+extra B is in A
+solution A=1:1:4 B=1:3:3 C=1:2:1 V=1:4:2
 ''',
   '''
 case tutorial-127
 setting train
-area A 1st Class
+area A 2nd Class
 area B Engine
 area C Platform 1
 area D Platform 2
-kind c sit train seat
+kind y sit seat pair table
 kind h block train nose
 kind p sit driver seat
 kind j block street lamp
 grid Train 4 4
-C.. Cj. C.. C..
-Bh1 Bp. Ac. A..
-Bh1 B.. A.. A..
-D.. D.. D.. Dj.
+C.. C.. C.. Cj.
+Bh2 Bp. Ay1 Ay1
+Bh2 B.. A.. A..
+D.. Dj. D.. D..
 open Train 2 4 N window
-open Train 3 4 E window
-person A Anna f
-person B Bea f
-person C Carl m
-silent V Viola f
-clue A is in D
-clue B is on c
-clue C is beside j
-extra C is in C
-solution A=1:4:2 B=1:2:3 C=1:1:1 V=1:3:4
-''',
-  '''
-case tutorial-128
-setting ship
-area A Bow
-area B Hold
-area C Galley
-kind p sit deck hatch
-kind k block crate
-kind i block kitchen worktop
-grid Ship 4 4
-Bk. B.. B.. B..
-A.. Ap. C.. Ci1
-A.. A.. C.. Ci1
-A.. A.. C.. C..
-open Ship 2 3 N door
-open Ship 3 3 W door closed
-open Ship 1 1 N window
-open Ship 1 2 S window
-open Ship 4 3 S window
-open Ship 4 3 W window
+open Train 2 4 E window
 person A Adam m
 person B Ben m
 person C Cora f
 silent V Vera f
-clue A is in B
-clue A is col 3
-clue B is col 4
-clue C is beside p
-clue C is col 1
-solution A=1:1:3 B=1:4:4 C=1:2:1 V=1:3:2
+clue A is in C
+clue B is col 3
+clue B is on y
+clue C is beside j
+extra C is row 4
+solution A=1:1:2 B=1:2:3 C=1:4:1 V=1:3:4
+''',
+  '''
+case tutorial-128
+setting ship
+area A Galley
+area B Hold
+area C Cabin
+kind i block kitchen worktop
+kind k block crate
+kind b sit bed
+grid Ship 4 4
+A.. A.. Ai1 Ai1
+C.. C.. A.. A..
+Cb2 C.. B.. B..
+Cb2 Bk. B.. Bk.
+open Ship 2 1 N door closed
+open Ship 3 4 N door closed
+open Ship 1 1 W window
+open Ship 2 4 E window
+open Ship 4 4 E window
+open Ship 4 1 W window
+person A Adam m
+person B Ben m
+person C Cora f
+silent V Vince m
+clue A is col 1
+clue A is beside b
+clue B is in A
+clue C is row 4
+extra B is beside i
+solution A=1:2:1 B=1:1:2 C=1:4:3 V=1:3:4
 ''',
   '''
 case tutorial-129
@@ -3743,34 +3714,32 @@ solution A=1:4:1 B=1:3:3 C=1:1:4 V=1:2:2
   '''
 case tutorial-130
 setting hotel
-area A Lobby
-area B Bar
-area C Attic
-kind o sit two-seat sofa
+area A Bar
+area B Attic
+area C Garden
 kind 4 block bar counter
 kind b sit bed
+kind e block tree
 grid Hotel 4 4
-C.. Cb3 Cb3 C..
-Ao1 A.. C.. C..
-Ao1 A.. B42 B42
-A.. A.. B.. B..
-open Hotel 2 3 W door closed
-open Hotel 4 3 W door
-open Hotel 2 1 W window
-open Hotel 4 1 W window
-open Hotel 4 3 S window
-open Hotel 1 2 N window
-open Hotel 2 4 E window
+C.. C.. B.. Bb2
+C.. Ce. B.. Bb2
+A41 A41 B.. B..
+A.. A.. A.. A..
+open Hotel 4 3 N door
+open Hotel 1 3 W door closed
+open Hotel 3 1 N window
+open Hotel 3 1 W window
+open Hotel 1 3 N window
+open Hotel 1 4 E window
 person A Anna f
-person B Bea f
+person B Ben m
 person C Cora f
-silent V Vanda f
-clue A is in B
-clue B is beside b
-clue B is col 4
-clue C is beside o
-clue C is row 3
-solution A=1:4:3 B=1:1:4 C=1:3:2 V=1:2:1
+silent V Viola f
+clue A is beside e
+clue B is beside 4
+clue C is row 1
+clue C is on b
+solution A=1:2:1 B=1:4:2 C=1:1:4 V=1:3:3
 ''',
   '''
 case tutorial-131
@@ -3800,65 +3769,63 @@ solution A=1:2:4 B=1:4:1 C=1:3:2 V=1:1:3
   '''
 case tutorial-132
 setting museum
-area A Dino Room
-area B Cafe
-area C Hall
+area A Hall
+area B Dino Room
+area C Garden
+kind d block display case
 kind o block skeleton
-kind k block till counter
-kind u block statue
+kind h block hedge
 grid Museum 4 4
-B.. B.. Cu. C..
-B.. B.. C.. C..
-Bk1 Bk1 C.. C..
-B.. A.. Ao. C..
-open Museum 2 2 E door
-open Museum 4 2 W door
-open Museum 4 3 S window
+A.. C.. Ch2 Ch2
+Ad1 A.. C.. C..
+Ad1 A.. B.. Bo.
+A.. B.. B.. B..
+open Museum 4 2 N door
+open Museum 1 1 E door
+open Museum 1 1 W window
 open Museum 2 1 W window
-open Museum 4 1 S window
-open Museum 1 4 E window
-open Museum 4 4 S window
+open Museum 3 4 N window
 person A Adam m
 person B Ben m
 person C Carl m
-silent V Val m
-clue A is beside o
-clue B is in B
-clue C is col 4
-clue C is beside u
-extra B is row 2
-solution A=1:4:2 B=1:2:1 C=1:1:4 V=1:3:3
+silent V Vlad m
+clue A is in A
+clue B is beside h
+clue B is col 2
+clue C is beside o
+extra A is col 1
+solution A=1:4:1 B=1:1:2 C=1:3:3 V=1:2:4
 ''',
   '''
 case tutorial-133
 setting home
-area A Garage
-area B Hall
-area C Bedroom
-kind a sit car
-kind q block bookshelf
-kind b sit bed
+area A Kitchen
+area B Bathroom
+area C Hall
+kind k block kitchen worktop
+kind z sit bathtub
+kind r sit round rug
 grid Home 4 4
-C.. A.. Aa1 A..
-Cb2 A.. Aa1 B..
-Cb2 A.. B.. Bq.
-C.. C.. C.. B..
-open Home 4 3 N door
-open Home 3 2 E door
-open Home 1 4 E window
+A.. Ak1 Ak1 A..
+A.. Bz2 B.. Cr.
+A.. Bz2 C.. C..
+B.. B.. C.. Cr.
+open Home 2 3 S door
+open Home 3 1 S door closed
+open Home 1 2 N window
+open Home 3 1 W window
+open Home 4 1 W window
 open Home 3 4 E window
-open Home 2 1 W window
-open Home 4 3 S window
-person A Anna f
+person A Adam m
 person B Bea f
 person C Cora f
-silent V Val m
-clue A is on b
-clue B is beside a
-clue B is row 2
-clue C is in B
-extra C is col 4
-solution A=1:3:1 B=1:2:2 C=1:4:4 V=1:1:3
+silent V Vera f
+clue A is on z
+clue B is in A
+clue C is beside r
+clue C is row 3
+extra B is beside k
+solution A=1:2:2 B=1:1:1 C=1:3:4 V=1:4:3
 ''',
   '''
 case tutorial-134
@@ -3913,31 +3880,27 @@ solution A=1:1:3 B=1:3:1 C=1:4:4 V=1:2:2
   '''
 case tutorial-136
 setting city
-area A Park
+area A Square
 area B Street
-area C Cafe
-kind h block hedge
+area C Park
+kind e block tree
 kind m block street lamp
-kind k block till counter
-kind v block reading lamp
+kind w block flower bed
 grid City 4 4
-B.. Bm. Ah1 A..
-B.. B.. Ah1 A..
-C.. C.. Ck2 Ck2
-Cv. C.. C.. C..
-open City 3 2 N door
-open City 3 3 N window
-open City 4 1 W window
-open City 4 3 S window
+C.. Cw1 Cw1 C..
+C.. Cw1 C.. C..
+Bm. B.. Ae. A..
+B.. B.. B.. A..
 person A Anna f
-person B Bea f
-person C Carl m
-silent V Vlad m
-clue A is row 2
-clue A is beside m
-clue B is beside h
-clue C is col 3
-solution A=1:2:2 B=1:1:4 C=1:4:3 V=1:3:1
+person B Ben m
+person C Cora f
+silent V Vicky f
+clue A is in B
+clue B is col 1
+clue B is beside m
+clue C is row 1
+extra A is col 2
+solution A=1:3:2 B=1:4:1 C=1:1:4 V=1:2:3
 ''',
   '''
 case tutorial-137
@@ -3955,8 +3918,8 @@ Co. C.. B.. B..
 C.. Co. B.. B..
 open Farm 3 2 E door closed
 open Farm 1 1 N window
+open Farm 2 1 W window
 open Farm 3 1 W window
-open Farm 3 2 N window
 person A Adam m
 person B Ben m
 person C Cora f
@@ -3971,236 +3934,238 @@ solution A=1:2:4 B=1:4:1 C=1:1:3 V=1:3:2
 case tutorial-138
 setting school
 area A Gym
-area B Classroom
-area C Yard
+area B Library
+area C Hall
 kind m sit mat
-kind k block blackboard
-kind n sit garden bench
+kind q block bookshelf
+kind t block small table
+kind c sit stool
 grid School 4 4
-Cn. C.. C.. B..
-Am. A.. A.. B..
-Am. A.. B.. B..
-A.. B.. Bk1 Bk1
-open School 4 1 E door
-open School 2 3 N door
-open School 2 1 N window
-open School 4 1 W window
-open School 1 4 E window
-open School 1 4 W window
+C.. C.. C.. A..
+C.. C.. C.. Am.
+B.. Cc. Ct. A..
+Bq. B.. B.. B..
+open School 1 4 W door
+open School 3 1 N door
 open School 3 4 E window
-person A Anna f
-person B Bea f
-person C Cora f
-silent V Vanda f
-clue A is col 3
-clue B is on m
-clue C is col 4
-clue C is beside k
-solution A=1:1:3 B=1:2:1 C=1:3:4 V=1:4:2
+open School 4 4 E window
+open School 1 1 W window
+open School 2 1 W window
+person A Adam m
+person B Ben m
+person C Carl m
+silent V Victor m
+clue A is row 4
+clue B is beside c
+clue C is beside m
+clue C is row 3
+solution A=1:4:3 B=1:2:2 C=1:3:4 V=1:1:1
 ''',
   '''
 case tutorial-139
 setting train
-area A 2nd Class
+area A Baggage Van
 area B Engine
 area C Platform 1
 area D Platform 2
-kind c sit train seat
+kind n sit mail sacks
 kind h block train nose
 kind p sit driver seat
 kind j block street lamp
 grid Train 4 4
-C.. Ac. A.. D..
-C.. A.. A.. Dj.
-C.. Bp. B.. D..
-Cj. Bh1 Bh1 D..
-open Train 1 2 N window
-open Train 1 3 E window
-person A Adam m
+C.. Bh2 Bh2 D..
+Cj. Bp. B.. D..
+C.. A.. An1 D..
+C.. A.. An1 Dj.
+open Train 3 3 E window
+person A Anna f
 person B Ben m
-person C Cora f
-silent V Viola f
-clue A is row 4
-clue B is beside j
-clue C is beside c
-clue C is col 2
-extra B is row 3
-solution A=1:4:4 B=1:3:1 C=1:2:2 V=1:1:3
+person C Carl m
+silent V Vince m
+clue A is in D
+clue B is on n
+clue B is row 3
+clue C is beside j
+extra C is in C
+solution A=1:2:4 B=1:3:3 C=1:1:1 V=1:4:2
 ''',
   '''
 case tutorial-140
 setting ship
-area A Deck
-area B Hold
-area C Bow
-kind k block crate
-kind l block barrel
-kind p sit deck hatch
+area A Cabin
+area B Deck
+area C Bridge
+kind b sit bed
+kind y sit deckchair
+kind x block ship wheel
 grid Ship 4 4
-Bl. B.. C.. Cp.
-B.. A.. Cp. C..
-A.. Ak. C.. C..
-Ak. A.. A.. A..
-open Ship 1 2 S door
+A.. A.. A.. By.
+Ab1 A.. A.. B..
+Ab1 Cx. C.. B..
+C.. C.. B.. B..
+open Ship 2 3 E door
+open Ship 3 3 S door closed
 open Ship 1 1 N window
-open Ship 1 2 N window
+open Ship 1 3 E window
+open Ship 4 2 E window
 person A Adam m
-person B Ben m
+person B Bea f
 person C Cora f
 silent V Vera f
-clue A is beside l
-clue B is row 4
-clue C is row 2
-clue C is on p
-solution A=1:1:2 B=1:4:4 C=1:2:3 V=1:3:1
+clue A is on y
+clue B is col 2
+clue C is in B
+extra B is in A
+extra C is row 4
+solution A=1:1:4 B=1:2:2 C=1:4:3 V=1:3:1
 ''',
   '''
 case tutorial-141
 setting camp
 area A Kitchen
-area B Tents
-area C Lake
-kind r block kitchen worktop
+area B Woods
+area C Tents
+kind g block kitchen corner counter
+kind e block tree
 kind n sit tent
-kind x sit swim ring
 grid Camp 4 4
-Ar1 B.. Bn. B..
-Ar1 A.. A.. A..
-A.. A.. C.. C..
-A.. C.. Cx. C..
-open Camp 1 1 E window
-open Camp 2 3 N window
-open Camp 2 4 N window
-person A Adam m
-person B Bea f
-person C Carl m
-silent V Vera f
-clue A is beside x
-clue B is beside r
-clue B is row 2
-clue C is on n
-extra A is row 4
-solution A=1:4:4 B=1:2:2 C=1:1:3 V=1:3:1
+Cn. C.. B.. B..
+C.. C.. B.. Be.
+A.. Ag1 Ag1 A..
+A.. A.. Ag1 A..
+open Camp 3 1 W window
+open Camp 4 1 W window
+person A Anna f
+person B Ben m
+person C Cora f
+silent V Val m
+clue A is on n
+clue B is col 2
+clue C is in B
+extra C is beside e
+solution A=1:1:1 B=1:4:2 C=1:2:3 V=1:3:4
 ''',
   '''
 case tutorial-142
 setting hotel
-area A Attic
-area B Lobby
-area C Suite
+area A Suite
+area B Attic
+area C Lobby
 kind b sit bed
 kind d block floor lamp
 grid Hotel 4 4
-B.. Bd. A.. A..
-B.. Bd. A.. A..
-Cb2 B.. A.. Ab1
-Cb2 C.. C.. Ab1
-open Hotel 3 3 W door closed
-open Hotel 4 2 N door closed
-open Hotel 1 4 N window
-open Hotel 2 4 E window
-open Hotel 1 2 N window
-open Hotel 4 1 S window
-open Hotel 4 2 S window
+Bb2 B.. C.. C..
+Bb2 B.. C.. Cd.
+A.. A.. Cd. Ab1
+A.. A.. A.. Ab1
+open Hotel 2 2 E door
+open Hotel 3 2 N door closed
+open Hotel 3 4 E window
+open Hotel 1 1 N window
+open Hotel 1 4 E window
 person A Adam m
 person B Ben m
 person C Cora f
 silent V Vicky f
 clue A is on b
+clue A is row 3
 clue B is beside d
-clue C is in B
-clue C is row 2
-extra A is in A
-solution A=1:4:4 B=1:3:2 C=1:2:1 V=1:1:3
+clue C is beside b
+extra C is in B
+solution A=1:3:4 B=1:2:3 C=1:1:2 V=1:4:1
 ''',
   '''
 case tutorial-143
 setting park
-area A Lawn
+area A Cafe
 area B Playground
-area C Pond
-kind p sit picnic blanket
-kind w sit swing
-kind d sit raft
+area C Rose Garden
+kind t block small table
+kind c sit stool
+kind s sit slide
+kind y block flower bush
 grid Park 4 4
-B.. Bw. C.. C..
-A.. B.. C.. C..
-A.. Ap1 Cd2 C..
-A.. Ap1 Cd2 C..
+B.. B.. Cy. A..
+B.. B.. C.. Ac.
+B.. B.. C.. At.
+Bs1 Bs1 C.. A..
+open Park 4 4 W door
+open Park 1 4 E window
+open Park 2 4 W window
+open Park 4 4 E window
 person A Anna f
-person B Ben m
-person C Carl m
-silent V Val m
-clue A is beside w
-clue B is row 4
-clue B is beside p
-clue C is on d
-solution A=1:2:2 B=1:4:1 C=1:3:3 V=1:1:4
+person B Bea f
+person C Cora f
+silent V Vlad m
+clue A is col 1
+clue A is on s
+clue B is in C
+clue C is on c
+solution A=1:4:1 B=1:3:3 C=1:2:4 V=1:1:2
 ''',
   '''
 case tutorial-144
 setting museum
-area A Hall
-area B Dino Room
-area C Garden
-kind l sit long bench
+area A Dino Room
+area B Garden
+area C Gift Shop
 kind o block skeleton
-kind p block plant
+kind h block hedge
+kind d block display case
 grid Museum 4 4
-Al1 A.. B.. B..
-Al1 A.. B.. Bo.
-Al1 A.. C.. Cp.
-A.. A.. C.. C..
-open Museum 2 3 W door
-open Museum 4 2 E door
+Cd2 Cd2 C.. C..
+A.. C.. B.. C..
+Ao. A.. Bh1 Bh1
+A.. A.. B.. B..
+open Museum 3 2 N door closed
+open Museum 1 3 S door closed
+open Museum 3 1 W window
+open Museum 4 2 E window
 open Museum 1 1 N window
-open Museum 1 1 W window
-open Museum 2 1 W window
+open Museum 1 4 N window
 open Museum 1 4 E window
-open Museum 2 3 S window
 person A Adam m
-person B Ben m
-person C Cora f
+person B Bea f
+person C Carl m
 silent V Victor m
-clue A is row 3
-clue A is on l
-clue B is col 4
-clue B is in C
-clue C is beside o
-solution A=1:3:1 B=1:4:4 C=1:2:3 V=1:1:2
+clue A is in C
+clue B is row 3
+clue C is row 2
+clue C is in B
+extra A is col 4
+solution A=1:1:4 B=1:3:2 C=1:2:3 V=1:4:1
 ''',
   '''
 case tutorial-145
 setting home
-area A Hall
-area B Bedroom
-area C Living Room
-kind q block bookshelf
-kind b sit bed
+area A Garage
+area B Living Room
+area C Garden
+kind a sit car
 kind d sit two-seat sofa
 kind r sit round rug
+kind 4 block apple tree
 grid Home 4 4
-C.. C.. Cr. Cd2
-B.. C.. C.. Cd2
-Bb1 A.. A.. Aq.
-Bb1 B.. B.. B..
-open Home 2 3 S door
-open Home 4 2 N door
+Aa1 Aa1 B.. B..
+A.. A.. B.. Br.
+C.. A.. B.. Bd2
+C4. C.. B.. Bd2
+open Home 2 3 W door
+open Home 3 2 S door closed
+open Home 1 1 N window
+open Home 3 2 W window
+open Home 1 3 N window
 open Home 3 4 E window
-open Home 2 1 W window
-open Home 3 1 W window
-open Home 1 1 W window
-open Home 1 2 N window
-person A Anna f
+person A Adam m
 person B Ben m
 person C Cora f
-silent V Vince m
-clue A is on d
-clue A is row 2
-clue B is in A
+silent V Viola f
+clue A is in C
+clue B is beside a
 clue B is col 2
-clue C is on b
-solution A=1:2:4 B=1:3:2 C=1:4:1 V=1:1:3
+clue C is beside r
+extra C is col 4
+solution A=1:3:1 B=1:2:2 C=1:1:4 V=1:4:3
 ''',
   '''
 case tutorial-146
@@ -4244,8 +4209,8 @@ C.. Cc. A.. Au.
 Co2 Co2 A.. A..
 open Forest 2 3 S door
 open Forest 1 1 E window
-open Forest 2 3 N window
-open Forest 3 1 W window
+open Forest 2 2 N window
+open Forest 2 3 E window
 person A Anna f
 person B Bea f
 person C Cora f
@@ -4260,86 +4225,93 @@ solution A=1:1:3 B=1:4:4 C=1:3:1 V=1:2:2
   '''
 case tutorial-148
 setting city
-area A Square
-area B Street
-area C Park
-kind n sit garden bench
-kind a sit car
+area A Park
+area B Square
+area C Cafe
+kind h block hedge
 kind e block tree
+kind o block long table
+kind c sit stool
 grid City 4 4
-A.. A.. Ba1 B..
-A.. An. Ba1 B..
-C.. A.. B.. B..
-C.. C.. Ce. B..
-person A Anna f
+Co2 B.. B.. B..
+Co2 Be. B.. Be.
+Cc. C.. A.. Ah1
+C.. C.. A.. Ah1
+open City 4 2 E door
+open City 1 1 E window
+open City 2 1 E window
+open City 2 1 W window
+person A Adam m
 person B Bea f
 person C Cora f
 silent V Victor m
-clue A is in A
-clue B is row 4
-clue C is on n
-extra A is col 1
-solution A=1:1:1 B=1:4:4 C=1:2:2 V=1:3:3
+clue A is col 4
+clue B is on c
+clue C is in C
+extra C is col 2
+solution A=1:1:4 B=1:3:1 C=1:4:2 V=1:2:3
 ''',
   '''
 case tutorial-149
 setting farm
-area A House
-area B Field
-area C Yard
-kind t block small table
-kind c sit stool
-kind h sit hay bale
+area A Yard
+area B House
+area C Barn
+kind z block hedge
+kind b sit bed
+kind u block trough
 grid Farm 4 4
-Bh. B.. B.. B..
-Ac. At. Bh. B..
-A.. C.. C.. C..
-C.. Ch. C.. Ch.
-open Farm 3 1 E door closed
-open Farm 2 1 N window
+Cu3 C.. Bb2 Bb2
+Cu3 C.. B.. B..
+C.. C.. A.. A..
+Az1 Az1 A.. A..
+open Farm 3 2 E door
+open Farm 2 4 S door closed
+open Farm 1 3 N window
+open Farm 1 4 E window
+open Farm 1 2 N window
 open Farm 3 1 S window
 person A Adam m
 person B Ben m
 person C Carl m
 silent V Vince m
-clue A is beside h
-clue A is col 3
-clue B is in B
-clue B is col 4
-clue C is on c
-solution A=1:4:3 B=1:1:4 C=1:2:1 V=1:3:2
+clue A is in A
+clue B is beside b
+clue B is col 3
+clue C is col 1
+extra A is row 4
+solution A=1:4:4 B=1:2:3 C=1:3:1 V=1:1:2
 ''',
   '''
 case tutorial-150
 setting school
 area A Classroom
-area B Gym
+area B Yard
 area C Canteen
 kind k block blackboard
-kind m sit mat
+kind h block hedge
 kind x block canteen counter
 grid School 4 4
-B.. B.. C.. C..
-B.. Bm. Cx2 A..
-Ak1 A.. Cx2 A..
-Ak1 A.. A.. A..
-open School 1 3 W door
-open School 2 4 N door
-open School 3 1 W window
-open School 4 1 S window
-open School 4 3 S window
-open School 1 1 W window
-open School 1 4 N window
+Cx3 C.. C.. B..
+Cx3 B.. B.. Bh2
+C.. B.. B.. Bh2
+A.. A.. Ak1 Ak1
+open School 4 1 N door
+open School 3 1 E door
+open School 4 2 N window
+open School 4 4 N window
+open School 1 1 N window
+open School 1 3 N window
+open School 1 3 E window
 person A Anna f
 person B Bea f
 person C Carl m
-silent V Vlad m
-clue A is row 3
-clue B is beside m
-clue B is col 1
-clue C is in B
-extra C is row 1
-solution A=1:3:4 B=1:2:1 C=1:1:2 V=1:4:3
+silent V Vicky f
+clue A is in C
+clue B is beside k
+clue C is row 2
+extra A is beside x
+solution A=1:3:1 B=1:4:2 C=1:2:3 V=1:1:4
 ''',
   '''
 case book-detective-02-11
@@ -4370,211 +4342,204 @@ solution A=1:4:2 B=1:1:3 C=1:3:1 V=1:2:4
   '''
 case tutorial-152
 setting ship
-area A Galley
-area B Hold
-area C Cabin
-kind i block kitchen worktop
-kind k block crate
+area A Bow
+area B Cabin
+area C Hold
+kind a block anchor winch
 kind b sit bed
+kind l block barrel
 grid Ship 4 4
-B.. C.. Cb2 Cb2
-B.. C.. C.. C..
-B.. C.. C.. A..
-Bk. Ai1 Ai1 A..
-open Ship 3 2 W door closed
-open Ship 3 4 W door closed
-open Ship 4 2 S window
-open Ship 4 3 S window
-open Ship 1 1 N window
-open Ship 2 1 W window
+Cl. C.. B.. B..
+Aa. A.. B.. B..
+Aa. A.. Bb1 B..
+A.. A.. Bb1 B..
+open Ship 1 3 W door closed
+open Ship 1 2 S door closed
 open Ship 1 3 N window
-open Ship 1 4 N window
+open Ship 2 3 W window
+open Ship 3 4 E window
+open Ship 1 1 S window
+open Ship 1 1 W window
 person A Adam m
-person B Bea f
+person B Ben m
 person C Cora f
-silent V Val m
-clue A is beside k
+silent V Victor m
+clue A is beside l
 clue B is in A
-clue C is on b
-solution A=1:3:1 B=1:4:4 C=1:1:3 V=1:2:2
+clue C is row 3
+clue C is beside b
+extra B is beside a
+solution A=1:1:2 B=1:4:1 C=1:3:4 V=1:2:3
 ''',
   '''
 case tutorial-153
 setting camp
-area A Kitchen
-area B Tents
-area C Fire Ring
-kind r block kitchen worktop
+area A Tents
+area B Lake
+area C Field
 kind n sit tent
-kind f block campfire
+kind x sit swim ring
+kind 0 sit camp chair
 grid Camp 4 4
-A.. A.. Ar1 B..
-A.. A.. Ar1 Bn.
-Cf. A.. B.. B..
-C.. C.. B.. Bn.
-open Camp 1 3 N window
-open Camp 2 3 E window
-open Camp 3 2 E window
-person A Anna f
-person B Ben m
-person C Cora f
-silent V Vanda f
-clue A is in B
-clue A is row 1
-clue B is col 1
-clue C is beside n
-extra B is in A
-solution A=1:1:4 B=1:2:1 C=1:4:3 V=1:3:2
-''',
-  '''
-case tutorial-154
-setting hotel
-area A Garden
-area B Lobby
-area C Attic
-kind p block plant
-kind f sit corner sofa
-kind b sit bed
-grid Hotel 4 4
-B.. Ap. A.. C..
-Bf1 Bf1 Cb2 C..
-B.. Bf1 Cb2 C..
-B.. B.. B.. C..
-open Hotel 4 4 W door
-open Hotel 1 4 W door
-open Hotel 1 1 W window
-open Hotel 3 1 W window
-open Hotel 4 3 S window
-open Hotel 1 4 E window
-open Hotel 4 4 S window
+Bx. B.. C.. A..
+B.. B.. C0. An.
+Bx. B.. A.. A..
+B.. An. A.. A..
 person A Anna f
 person B Bea f
 person C Carl m
 silent V Vince m
+clue A is beside x
+clue A is row 3
+clue B is in A
+clue C is beside n
+clue C is row 1
+extra B is row 4
+solution A=1:3:2 B=1:4:3 C=1:1:4 V=1:2:1
+''',
+  '''
+case tutorial-154
+setting hotel
+area A Bar
+area B Kitchen
+area C Lobby
+kind 4 block bar counter
+kind 0 block kitchen worktop
+kind d block floor lamp
+grid Hotel 4 4
+A.. B.. B.. B02
+A.. B.. B.. B02
+A.. C.. Cd. B..
+A.. A41 A41 A..
+open Hotel 3 1 E door
+open Hotel 2 2 S door
+open Hotel 2 1 W window
+open Hotel 4 1 W window
+open Hotel 1 3 N window
+open Hotel 1 4 N window
+person A Adam m
+person B Ben m
+person C Cora f
+silent V Vanda f
 clue A is row 2
-clue A is on b
-clue B is in C
+clue B is in A
 clue B is row 1
-clue C is beside f
-clue C is row 4
-solution A=1:2:3 B=1:1:4 C=1:4:2 V=1:3:1
+clue C is beside d
+extra A is in B
+solution A=1:2:3 B=1:1:1 C=1:3:2 V=1:4:4
 ''',
   '''
 case tutorial-155
 setting park
-area A Cafe
-area B Lawn
-area C Pond
-kind o block long table
-kind c sit stool
-kind p sit picnic blanket
-kind u block bush
-kind x block small rock
+area A Playground
+area B Rose Garden
+area C Lawn
+kind g sit seesaw
+kind y block flower bush
+kind n sit garden bench
 grid Park 4 4
-Bp2 Bp2 B.. B..
-B.. B.. B.. Bu.
-A.. C.. C.. C..
-Ac. Ao1 Ao1 Cx.
-open Park 3 1 N door closed
-open Park 3 1 E window
-open Park 4 1 W window
-open Park 4 3 N window
+A.. Ag1 A.. C..
+B.. Ag1 A.. C..
+By. B.. B.. C..
+B.. By. B.. Cn.
 person A Anna f
-person B Ben m
+person B Bea f
 person C Carl m
-silent V Vera f
-clue A is row 4
-clue B is beside p
-clue B is col 2
-clue C is beside x
-solution A=1:4:1 B=1:2:2 C=1:3:4 V=1:1:3
+silent V Vanda f
+clue A is in C
+clue A is row 2
+clue B is row 3
+clue C is on g
+extra B is in B
+solution A=1:2:4 B=1:3:3 C=1:1:2 V=1:4:1
 ''',
   '''
 case tutorial-156
 setting museum
-area A Cafe
-area B Dino Room
-area C Hall
-kind t block small table
-kind c sit stool
+area A Gallery
+area B Hall
+area C Dino Room
+kind v block vase
+kind l sit long bench
 kind o block skeleton
-kind p block plant
 grid Museum 4 4
-Cp. B.. B.. B..
-C.. B.. B.. A..
-At. A.. Bo. A..
-Ac. A.. Ac. At.
-open Museum 2 2 W door
-open Museum 2 4 N door
-open Museum 2 4 E window
-open Museum 4 1 W window
-open Museum 4 4 S window
-open Museum 1 4 E window
+B.. Bl1 Bl1 Bl1
+A.. Av. B.. B..
+C.. C.. B.. B..
+C.. Co. C.. C..
+open Museum 2 1 N door
+open Museum 4 4 N door
+open Museum 2 1 W window
 open Museum 1 1 N window
+open Museum 1 3 N window
+open Museum 4 1 W window
 person A Adam m
 person B Bea f
-person C Cora f
-silent V Victor m
-clue A is beside o
-clue B is on c
+person C Carl m
+silent V Vera f
+clue A is in B
+clue B is on l
+clue B is col 3
 clue C is col 2
-clue C is in B
-solution A=1:2:3 B=1:4:1 C=1:1:2 V=1:3:4
+extra A is row 2
+solution A=1:2:4 B=1:1:3 C=1:3:2 V=1:4:1
 ''',
   '''
 case tutorial-157
 setting home
-area A Hall
-area B Bathroom
-area C Garage
-kind o block bookcase
-kind z sit bathtub
+area A Garden
+area B Garage
+area C Bedroom
+kind h block hedge
 kind a sit car
+kind b sit bed
 grid Home 4 4
-Ca3 Ca3 B.. B..
-C.. C.. B.. Bz2
-Ao1 Ao1 B.. Bz2
-A.. A.. B.. B..
-open Home 4 3 W door closed
-open Home 2 2 E door
-open Home 4 2 S window
-open Home 2 4 E window
-open Home 3 4 E window
-open Home 1 1 W window
-person A Adam m
-person B Bea f
+B.. B.. A.. A..
+Ba2 Ba2 A.. Ah1
+B.. A.. A.. Ah1
+C.. C.. Cb3 Cb3
+open Home 4 1 N door closed
+open Home 1 2 E door closed
+open Home 1 2 N window
+open Home 2 2 S window
+open Home 3 1 E window
+open Home 4 1 W window
+open Home 4 2 N window
+person A Anna f
+person B Ben m
 person C Cora f
-silent V Viola f
-clue A is beside z
-clue A is row 3
-clue B is on a
-clue B is col 1
-clue C is in A
-solution A=1:3:3 B=1:1:1 C=1:4:2 V=1:2:4
+silent V Victor m
+clue A is on a
+clue B is beside b
+clue C is row 3
+extra C is in A
+solution A=1:2:1 B=1:4:2 C=1:3:3 V=1:1:4
 ''',
   '''
 case tutorial-158
 setting beach
-area A Rocks
-area B Pier
+area A Sand
+area B Dunes
 area C Sea
-kind x block big rock
-kind 3 sit deckchair
-kind s sit surfboard
+kind i sit picnic blanket
+kind y block dune
+kind q sit swim ring
 grid Beach 4 4
-C.. Cs2 Cs2 C..
-C.. C.. B.. B..
-C.. C.. B3. B..
-A.. A.. Ax1 Ax1
+A.. A.. Ai1 A..
+C.. A.. Ai1 A..
+C.. C.. C.. C..
+B.. By. Cq. Cq.
 person A Adam m
 person B Bea f
 person C Carl m
-silent V Vanda f
-clue A is row 2
-clue A is beside s
-clue B is on 3
+silent V Vicky f
+clue A is row 4
+clue B is beside i
+clue B is col 4
 clue C is in A
-solution A=1:2:2 B=1:3:3 C=1:4:1 V=1:1:4
+clue C is col 1
+extra A is in C
+solution A=1:4:3 B=1:2:4 C=1:1:1 V=1:3:2
 ''',
   '''
 case tutorial-159
@@ -4605,34 +4570,32 @@ solution A=1:4:4 B=1:3:3 C=1:1:1 V=1:2:2
   '''
 case tutorial-160
 setting city
-area A Park
-area B Cafe
-area C Bank
-kind e block tree
-kind t block small table
+area A Cafe
+area B Shop
+area C Park
+kind o block long table
 kind c sit stool
-kind y block bank teller counter
+kind s block shelf
+kind h block hedge
 grid City 4 4
-Ae. A.. A.. Bt.
-A.. A.. A.. Bc.
-C.. A.. Ae. B..
-C.. Cy1 Cy1 C..
-open City 4 4 N door closed
-open City 3 1 N door
-open City 2 4 E window
+Bs. B.. A.. A..
+Bs. B.. Ac. A..
+B.. Ao1 Ao1 A..
+Ch2 Ch2 C.. C..
+open City 1 3 W door
+open City 3 4 S door closed
+open City 1 4 E window
 open City 3 4 E window
-open City 3 1 E window
-open City 4 2 N window
-open City 4 4 E window
+open City 1 2 N window
+open City 3 1 W window
 person A Adam m
-person B Ben m
-person C Carl m
+person B Bea f
+person C Cora f
 silent V Vlad m
-clue A is col 3
-clue A is beside e
-clue B is in B
-clue C is beside y
-solution A=1:2:3 B=1:3:4 C=1:4:1 V=1:1:2
+clue A is on c
+clue B is row 3
+clue C is in C
+solution A=1:2:3 B=1:3:1 C=1:4:4 V=1:1:2
 ''',
   '''
 case tutorial-161
@@ -4663,94 +4626,90 @@ solution A=1:1:4 B=1:3:2 C=1:4:1 V=1:2:3
   '''
 case tutorial-162
 setting school
-area A Library
-area B Canteen
+area A Hall
+area B Library
 area C Gym
-kind o block bookcase
-kind t block small table
-kind c sit stool
+kind a block clothes rack
+kind q block bookshelf
 kind m sit mat
 grid School 4 4
+Aa1 Aa1 A.. A..
+A.. C.. C.. C..
+Bq. Cm. C.. C..
 B.. B.. B.. C..
-Bc. B.. B.. Cm.
-Bt. A.. A.. A..
-A.. A.. Ao1 Ao1
-open School 1 4 W door closed
-open School 3 3 N door
-open School 4 1 S window
-open School 4 4 E window
-open School 1 1 W window
-open School 2 1 W window
-open School 2 4 E window
-person A Anna f
-person B Ben m
-person C Cora f
-silent V Vlad m
-clue A is col 1
-clue B is on m
-clue C is col 2
+open School 2 2 W door
+open School 4 3 N door closed
+open School 1 2 N window
+open School 1 4 N window
+open School 4 1 W window
+open School 3 4 E window
+person A Adam m
+person B Bea f
+person C Carl m
+silent V Victor m
+clue A is beside a
+clue B is beside m
+clue B is row 2
 clue C is in B
-solution A=1:4:1 B=1:2:4 C=1:1:2 V=1:3:3
+solution A=1:1:3 B=1:2:2 C=1:4:1 V=1:3:4
 ''',
   '''
 case tutorial-163
 setting train
-area A 2nd Class
+area A Baggage Van
 area B Engine
 area C Platform 1
 area D Platform 2
-kind c sit train seat
+kind n sit mail sacks
 kind h block train nose
 kind p sit driver seat
 kind j block street lamp
 grid Train 4 4
 C.. C.. C.. Cj.
-Bh1 Bp. Ac. A..
-Bh1 B.. A.. A..
+Bh2 Bp. A.. A..
+Bh2 B.. An1 An1
 Dj. D.. D.. D..
+open Train 2 3 N window
 open Train 2 4 E window
-open Train 3 4 E window
-person A Anna f
-person B Bea f
-person C Carl m
-silent V Vanda f
-clue A is in C
-clue B is on c
+person A Adam m
+person B Ben m
+person C Cora f
+silent V Victor m
+clue A is on n
+clue A is col 3
+clue B is in C
 clue C is beside j
-solution A=1:1:1 B=1:2:3 C=1:4:2 V=1:3:4
+solution A=1:3:3 B=1:1:1 C=1:4:2 V=1:2:4
 ''',
   '''
 case tutorial-164
 setting ship
-area A Cabin
-area B Bow
-area C Bridge
-kind b sit bed
-kind l block barrel
+area A Bow
+area B Bridge
+area C Cabin
+kind p sit deck hatch
 kind x block ship wheel
+kind b sit bed
 grid Ship 4 4
-Bl. B.. A.. Ab1
-A.. A.. A.. Ab1
-Cx. C.. C.. A..
-C.. C.. C.. C..
-open Ship 3 3 N door
-open Ship 2 2 N door
-open Ship 1 3 W window
+C.. C.. B.. B..
+C.. C.. Bx. B..
+A.. Cb1 C.. B..
+Ap. Cb1 C.. B..
+open Ship 4 4 W door closed
+open Ship 2 1 S door closed
 open Ship 1 4 N window
-open Ship 2 1 N window
-open Ship 4 2 S window
-open Ship 4 4 E window
-person A Adam m
-person B Ben m
+open Ship 2 4 E window
+open Ship 1 2 N window
+open Ship 2 1 W window
+person A Anna f
+person B Bea f
 person C Cora f
-silent V Viola f
+silent V Val m
 clue A is beside x
-clue A is row 4
-clue B is in C
-clue C is beside b
-clue C is row 1
-extra B is col 2
-solution A=1:4:1 B=1:3:2 C=1:1:3 V=1:2:4
+clue B is beside b
+clue B is row 3
+clue C is in A
+solution A=1:2:4 B=1:3:3 C=1:4:1 V=1:1:2
 ''',
   '''
 case tutorial-165
@@ -4780,34 +4739,32 @@ solution A=1:3:3 B=1:2:4 C=1:4:1 V=1:1:2
   '''
 case tutorial-166
 setting hotel
-area A Kitchen
-area B Suite
-area C Lobby
-kind 0 block kitchen worktop
+area A Attic
+area B Garden
+area C Pool
 kind b sit bed
-kind j block piano
+kind p block plant
+kind u sit swim ring
 grid Hotel 4 4
-A.. A.. C.. C..
-A01 A.. A.. Cj3
-A01 A.. A.. Cj3
-B.. B.. Bb2 Bb2
-open Hotel 2 3 N door closed
-open Hotel 4 2 N door closed
-open Hotel 1 1 W window
-open Hotel 1 2 N window
-open Hotel 4 2 S window
-open Hotel 4 4 E window
-open Hotel 1 4 E window
+C.. C.. C.. A..
+Cu. C.. Cu. A..
+Bp. B.. A.. Ab1
+B.. B.. A.. Ab1
+open Hotel 3 3 W door closed
+open Hotel 1 4 W window
 open Hotel 2 4 E window
-person A Anna f
-person B Ben m
-person C Carl m
-silent V Vera f
-clue A is col 1
-clue B is beside j
-clue C is row 3
-clue C is beside 0
-solution A=1:4:1 B=1:1:4 C=1:3:2 V=1:2:3
+open Hotel 4 3 W window
+person A Adam m
+person B Bea f
+person C Cora f
+silent V Vicky f
+clue A is in B
+clue B is beside u
+clue B is col 1
+clue C is row 4
+clue C is on b
+extra A is col 2
+solution A=1:3:2 B=1:1:1 C=1:4:4 V=1:2:3
 ''',
   '''
 case tutorial-167
@@ -4837,153 +4794,152 @@ solution A=1:3:3 B=1:4:2 C=1:2:1 V=1:1:4
   '''
 case tutorial-168
 setting museum
-area A Cafe
-area B Garden
+area A Dino Room
+area B Gallery
 area C Gift Shop
-kind t block small table
-kind c sit stool
-kind i block flower bush
+kind o block skeleton
 kind d block display case
+kind u block statue
 grid Museum 4 4
-C.. C.. Cd1 Cd1
-C.. C.. C.. C..
-At. A.. Bi. B..
-Ac. B.. B.. B..
-open Museum 3 2 N door closed
-open Museum 2 4 S door
-open Museum 3 1 W window
-open Museum 3 2 S window
-open Museum 1 2 N window
+Bu. A.. A.. Ao.
+B.. A.. A.. Ad1
+C.. C.. A.. Ad1
+Cd2 Cd2 C.. C..
+open Museum 2 2 W door
+open Museum 3 1 N door closed
 open Museum 1 3 N window
-open Museum 1 4 E window
-person A Anna f
+open Museum 1 4 N window
+open Museum 2 1 W window
+open Museum 3 1 W window
+person A Adam m
 person B Ben m
 person C Carl m
-silent V Vince m
-clue A is in B
-clue B is col 3
-clue C is on c
-extra A is beside i
-solution A=1:3:4 B=1:2:3 C=1:4:1 V=1:1:2
+silent V Viola f
+clue A is row 4
+clue B is beside d
+clue B is row 2
+clue C is in A
+extra C is row 1
+solution A=1:4:4 B=1:2:3 C=1:1:2 V=1:3:1
 ''',
   '''
 case tutorial-169
 setting home
-area A Living Room
+area A Hall
 area B Bedroom
-area C Hall
+area C Living Room
+kind p block plant
+kind b sit bed
 kind d sit two-seat sofa
 kind r sit round rug
-kind b sit bed
-kind q block bookshelf
 grid Home 4 4
-Bb2 Bb2 B.. Cq.
-B.. B.. C.. C..
-A.. Ad1 Ad1 A..
-A.. A.. Ar. A..
-open Home 1 3 S door closed
-open Home 3 4 N door
-open Home 4 1 W window
-open Home 4 2 S window
-open Home 1 1 W window
+B.. Ap. A.. B..
+Bb1 B.. B.. B..
+Bb1 C.. Cr. Cd2
+C.. C.. C.. Cd2
+open Home 2 3 N door closed
+open Home 3 2 N door closed
 open Home 1 2 N window
 open Home 1 4 N window
+open Home 2 1 W window
+open Home 4 4 E window
 person A Adam m
 person B Bea f
 person C Carl m
-silent V Vanda f
-clue A is in B
-clue A is col 3
+silent V Vicky f
+clue A is in C
+clue A is col 2
 clue B is beside b
-clue B is col 1
-clue C is col 4
+clue C is on d
 clue C is beside r
-solution A=1:1:3 B=1:2:1 C=1:4:4 V=1:3:2
+solution A=1:4:2 B=1:1:1 C=1:3:4 V=1:2:3
 ''',
   '''
 case tutorial-170
 setting beach
-area A Dunes
-area B Rocks
-area C Sea
+area A Sand
+area B Dunes
+area C Rocks
+kind i sit picnic blanket
 kind y block dune
 kind x block big rock
-kind q sit swim ring
 grid Beach 4 4
-A.. Ay. A.. Ay.
-C.. A.. A.. B..
-C.. A.. Bx1 Bx1
-C.. Cq. B.. B..
+B.. B.. A.. A..
+B.. By. By. A..
+B.. C.. C.. Ai1
+C.. Cx2 Cx2 Ai1
 person A Adam m
-person B Ben m
+person B Bea f
 person C Carl m
-silent V Victor m
-clue A is in B
-clue B is row 2
-clue B is beside x
-clue C is beside y
-extra A is row 4
-extra C is row 1
-solution A=1:4:3 B=1:2:4 C=1:1:1 V=1:3:2
+silent V Vanda f
+clue A is in A
+clue B is row 4
+clue C is beside i
+extra A is row 1
+solution A=1:1:3 B=1:4:1 C=1:2:4 V=1:3:2
 ''',
   '''
 case tutorial-171
 setting forest
-area A Pines
-area B Clearing
+area A Lake
+area B Cave
 area C Cabin
-kind e block pine tree
+kind i sit raft
 kind k block small rock
-kind h block candle
+kind x block campfire
+kind t block small table
+kind c sit stool
 grid Forest 4 4
-B.. Ae. A.. Ae.
-B.. A.. A.. A..
-Bk. C.. C.. Ch.
-C.. C.. C.. C..
-open Forest 3 3 N door
-open Forest 3 4 E window
-open Forest 4 1 S window
-open Forest 4 4 E window
+C.. C.. Cc. A..
+Ct. Cc. Ct. Ai1
+C.. C.. A.. Ai1
+Bx. Bk. A.. A..
+open Forest 1 2 N window
+open Forest 1 3 N window
+open Forest 3 1 W window
 person A Anna f
-person B Bea f
-person C Cora f
-silent V Vanda f
-clue A is row 4
-clue A is beside h
-clue B is col 1
-clue C is beside e
-clue C is row 2
-extra B is in B
-solution A=1:4:4 B=1:1:1 C=1:2:2 V=1:3:3
+person B Ben m
+person C Carl m
+silent V Val m
+clue A is beside c
+clue A is row 1
+clue B is col 3
+clue C is in C
+extra B is in A
+extra C is col 1
+solution A=1:1:2 B=1:4:3 C=1:3:1 V=1:2:4
 ''',
   '''
 case tutorial-172
 setting city
-area A Park
-area B Street
-area C Bank
-kind w block flower bed
+area A Street
+area B Shop
+area C Cafe
 kind a sit car
-kind y block bank teller counter
+kind s block shelf
+kind t block small table
+kind c sit stool
 grid City 4 4
-Cy3 Cy3 A.. A..
-C.. B.. A.. A..
-C.. B.. A.. Aw1
-Ba2 Ba2 Aw1 Aw1
-open City 3 1 E door closed
+C.. B.. B.. Aa1
+C.. Bs. Bs. Aa1
+Ct. C.. B.. A..
+Cc. C.. C.. A..
+open City 4 3 E door
+open City 3 3 E door closed
+open City 1 3 N window
+open City 2 3 E window
 open City 1 1 N window
-open City 1 1 W window
-open City 3 1 S window
+open City 2 1 W window
 person A Adam m
-person B Ben m
+person B Bea f
 person C Carl m
-silent V Vera f
-clue A is in B
-clue B is col 4
-clue B is beside w
-clue C is in C
-extra A is on a
-solution A=1:4:2 B=1:2:4 C=1:3:1 V=1:1:3
+silent V Viola f
+clue A is beside s
+clue B is on a
+clue C is beside t
+clue C is col 2
+extra A is row 1
+solution A=1:1:3 B=1:2:4 C=1:3:2 V=1:4:1
 ''',
   '''
 case tutorial-173
@@ -5016,32 +4972,33 @@ solution A=1:2:4 B=1:4:2 C=1:1:3 V=1:3:1
   '''
 case tutorial-174
 setting school
-area A Library
-area B Gym
-area C Canteen
-kind q block bookshelf
+area A Canteen
+area B Hall
+area C Gym
+kind t block small table
+kind c sit stool
+kind u block floor lamp
 kind m sit mat
-kind x block canteen counter
 grid School 4 4
-Bm. B.. C.. Cx1
-B.. C.. C.. Cx1
-Aq. A.. A.. A..
-Aq. A.. A.. A..
-open School 1 3 W door
-open School 3 3 N door
-open School 3 1 W window
-open School 4 2 S window
-open School 1 1 N window
-open School 1 3 N window
-person A Anna f
+C.. At. Ac. A..
+Cm. B.. B.. B..
+Cm. C.. B.. B..
+C.. C.. Bu. Bu.
+open School 3 2 E door closed
+open School 1 4 S door
+open School 1 4 N window
+open School 3 4 E window
+open School 1 1 W window
+open School 4 1 W window
+person A Adam m
 person B Ben m
-person C Carl m
-silent V Vera f
-clue A is beside m
-clue B is beside q
-clue B is row 4
-clue C is row 1
-solution A=1:2:1 B=1:4:2 C=1:1:3 V=1:3:4
+person C Cora f
+silent V Vince m
+clue A is in A
+clue B is on m
+clue C is beside u
+clue C is col 3
+solution A=1:1:4 B=1:2:1 C=1:3:3 V=1:4:2
 ''',
   '''
 case tutorial-175
@@ -5075,89 +5032,89 @@ solution A=1:4:4 B=1:2:2 C=1:1:3 V=1:3:1
 case tutorial-176
 setting ship
 area A Cabin
-area B Hold
+area B Deck
 area C Galley
 kind b sit bed
-kind l block barrel
+kind a block anchor winch
 kind i block kitchen worktop
 grid Ship 4 4
-C.. C.. Ci2 Ci2
-A.. C.. C.. C..
-A.. Ab1 B.. B..
-A.. Ab1 Bl. B..
-open Ship 2 1 N door
-open Ship 3 3 N door
-open Ship 2 1 W window
-open Ship 4 1 W window
-open Ship 4 4 E window
-open Ship 1 1 W window
+C.. C.. A.. A..
+Ci2 C.. A.. A..
+Ci2 B.. A.. Ab1
+C.. Ba. A.. Ab1
+open Ship 2 2 S door
+open Ship 3 3 W door
 open Ship 1 4 N window
+open Ship 4 3 W window
+open Ship 1 2 N window
+open Ship 2 1 W window
+open Ship 4 1 E window
 person A Adam m
 person B Ben m
-person C Carl m
-silent V Vanda f
-clue A is row 3
-clue A is beside l
-clue B is on b
-clue C is row 1
-solution A=1:3:3 B=1:4:2 C=1:1:1 V=1:2:4
+person C Cora f
+silent V Vera f
+clue A is in C
+clue A is row 1
+clue B is row 4
+clue B is beside i
+clue C is on b
+solution A=1:1:2 B=1:4:1 C=1:3:4 V=1:2:3
 ''',
   '''
 case tutorial-177
 setting camp
-area A Field
-area B Kitchen
-area C Lake
-kind 0 sit camp chair
-kind g block kitchen corner counter
-kind x sit swim ring
+area A Lake
+area B Fire Ring
+area C Tents
+kind b sit canoe
+kind f block campfire
+kind n sit tent
 grid Camp 4 4
-B.. Bg1 Bg1 B..
-B.. B.. Bg1 B..
-Cx. C.. A.. A..
-C.. C.. A0. A..
-open Camp 1 1 N window
-open Camp 1 3 N window
-open Camp 2 3 S window
+C.. C.. C.. C..
+A.. C.. Cn. Cn.
+Ab1 Ab1 B.. Bf.
+A.. A.. B.. B..
 person A Adam m
 person B Ben m
 person C Carl m
-silent V Vince m
-clue A is in A
-clue B is beside 0
-clue B is col 3
-clue C is row 1
-extra A is row 4
-solution A=1:4:4 B=1:3:3 C=1:1:1 V=1:2:2
+silent V Vera f
+clue A is beside n
+clue A is row 1
+clue B is on b
+clue B is col 1
+clue C is col 3
+clue C is in B
+solution A=1:1:4 B=1:3:1 C=1:4:3 V=1:2:2
 ''',
   '''
 case tutorial-178
 setting hotel
-area A Bar
-area B Attic
+area A Kitchen
+area B Lobby
 area C Pool
-kind 4 block bar counter
-kind b sit bed
+kind 0 block kitchen worktop
+kind p block plant
 kind v sit diving board
 grid Hotel 4 4
-B.. B.. Bb2 Bb2
-A.. A41 A41 B..
-A.. A.. C.. C..
-A.. C.. Cv3 Cv3
-open Hotel 2 1 N door closed
-open Hotel 3 2 E window
-open Hotel 4 1 S window
-open Hotel 1 1 N window
-open Hotel 2 4 S window
-person A Adam m
+B.. A.. A01 A01
+B.. Bp. A.. A..
+C.. C.. C.. A..
+Cv2 Cv2 C.. C..
+open Hotel 1 2 W door
+open Hotel 1 4 N window
+open Hotel 2 3 S window
+open Hotel 2 4 E window
+open Hotel 1 1 W window
+open Hotel 2 1 S window
+person A Anna f
 person B Bea f
 person C Cora f
-silent V Vanda f
-clue A is beside 4
-clue B is col 3
-clue B is beside v
-clue C is on b
-solution A=1:2:1 B=1:3:3 C=1:1:4 V=1:4:2
+silent V Vera f
+clue A is in B
+clue B is col 4
+clue B is beside 0
+clue C is on v
+solution A=1:1:1 B=1:2:4 C=1:4:2 V=1:3:3
 ''',
   '''
 case tutorial-179
@@ -5192,67 +5149,65 @@ solution A=1:1:2 B=1:4:1 C=1:3:4 V=1:2:3
   '''
 case tutorial-180
 setting museum
-area A Dino Room
-area B Gift Shop
-area C Hall
-kind o block skeleton
+area A Cafe
+area B Gallery
+area C Dino Room
+kind y block corner cafe counter
 kind d block display case
-kind u block statue
+kind o block skeleton
 grid Museum 4 4
-A.. A.. C.. Cu.
-A.. A.. C.. Bd1
-A.. Ao. B.. Bd1
-A.. B.. B.. B..
-open Museum 1 2 E door closed
-open Museum 3 3 N door
+B.. Bd2 Bd2 B..
+C.. Co. C.. A..
+A.. C.. A.. Ay1
+A.. A.. Ay1 Ay1
+open Museum 2 1 N door closed
+open Museum 2 4 N door
+open Museum 3 1 W window
+open Museum 3 4 E window
 open Museum 1 1 N window
-open Museum 4 1 W window
-open Museum 2 4 E window
-open Museum 4 3 S window
-open Museum 1 4 N window
-person A Adam m
-person B Ben m
+open Museum 1 1 W window
+open Museum 2 1 W window
+person A Anna f
+person B Bea f
 person C Carl m
-silent V Victor m
+silent V Vlad m
 clue A is beside o
 clue B is in B
-clue C is col 4
-extra B is beside d
-solution A=1:2:2 B=1:3:3 C=1:4:4 V=1:1:1
+clue C is row 3
+clue C is beside y
+extra A is row 2
+solution A=1:2:1 B=1:1:4 C=1:3:3 V=1:4:2
 ''',
   '''
 case tutorial-181
 setting home
-area A Living Room
-area B Kitchen
-area C Bathroom
+area A Garage
+area B Hall
+area C Living Room
+kind a sit car
+kind p block plant
 kind d sit two-seat sofa
 kind r sit round rug
-kind k block kitchen worktop
-kind z sit bathtub
 grid Home 4 4
-A.. C.. Cz3 Cz3
-Ar. A.. A.. C..
-Ad1 A.. B.. Bk2
-Ad1 B.. B.. Bk2
-open Home 1 2 S door
-open Home 4 2 N door closed
+A.. A.. A.. A..
+Aa1 Aa1 B.. Bp.
+A.. Cd2 Cd2 C..
+C.. Cr. C.. C..
+open Home 1 3 S door
+open Home 4 1 N door closed
 open Home 1 1 N window
-open Home 4 1 S window
-open Home 3 4 E window
-open Home 4 4 S window
-open Home 1 3 N window
-open Home 1 4 N window
-person A Anna f
+open Home 1 4 E window
+open Home 2 4 E window
+open Home 4 4 E window
+person A Adam m
 person B Bea f
 person C Cora f
-silent V Vlad m
-clue A is beside d
-clue A is col 2
-clue B is in B
-clue C is on z
-extra B is row 4
-solution A=1:3:2 B=1:4:3 C=1:1:4 V=1:2:1
+silent V Val m
+clue A is in A
+clue A is col 3
+clue B is on a
+clue C is on r
+solution A=1:1:3 B=1:2:1 C=1:4:2 V=1:3:4
 ''',
   '''
 case tutorial-182
@@ -5269,8 +5224,8 @@ B.. B.. A.. C..
 Bk. B.. A21 A21
 Bk. A.. A21 A..
 open Beach 1 2 N window
-open Beach 1 3 N window
-open Beach 3 3 W window
+open Beach 1 2 W window
+open Beach 2 3 W window
 person A Anna f
 person B Bea f
 person C Cora f
@@ -5285,61 +5240,56 @@ solution A=1:1:3 B=1:3:2 C=1:4:4 V=1:2:1
   '''
 case tutorial-183
 setting forest
-area A Path
-area B Clearing
-area C Cabin
+area A Lake
+area B Pines
+area C Clearing
+kind b sit boat
+kind k block small rock
+kind e block pine tree
 kind u block bush
-kind l sit log
-kind w block wardrobe
 grid Forest 4 4
-B.. Bl. C.. C..
-A.. A.. C.. C..
-Au. A.. C.. Cw1
-Au. A.. C.. Cw1
-open Forest 3 3 W door
-open Forest 1 4 E window
-open Forest 2 3 W window
-open Forest 2 4 E window
-person A Adam m
-person B Bea f
+C.. Cu. Cu. A..
+C.. C.. A.. A..
+B.. C.. Ak. A..
+Be. Ab1 Ab1 A..
+person A Anna f
+person B Ben m
 person C Carl m
-silent V Val m
-clue A is in A
-clue B is col 4
+silent V Vanda f
+clue A is on b
+clue B is in C
 clue C is beside u
-clue C is row 3
-extra A is row 2
-solution A=1:2:1 B=1:1:4 C=1:3:2 V=1:4:3
+clue C is row 2
+extra B is col 1
+solution A=1:4:3 B=1:1:1 C=1:2:2 V=1:3:4
 ''',
   '''
 case book-detective-02-12
 setting beach
-area A Cafe
-area B Dunes
-area C Rocks
-kind t block small table
-kind c sit stool
-kind y block dune
-kind i sit picnic blanket
+area A Rocks
+area B Cafe
+area C Sand
 kind k block small rock
+kind n block till counter
+kind j block beach ball
 grid Beach 4 4
-By. Bi1 B.. B..
-At. Bi1 B.. B..
-Ac. A.. B.. Ck.
-A.. A.. A.. C..
-open Beach 2 1 W window
-open Beach 3 2 N window
-open Beach 4 1 W window
+C.. Cj. A.. B..
+C.. C.. Ak. B..
+C.. C.. Bn1 Bn1
+C.. Cj. B.. B..
+open Beach 1 4 N window
+open Beach 1 4 W window
+open Beach 4 4 E window
 person A Adam m
 person B Bea f
 person C Carl m
-silent V Victor m
-clue A is beside t
-clue B is in A
-clue C is on i
-clue C is row 1
-extra B is row 4
-solution A=1:3:1 B=1:4:3 C=1:1:2 V=1:2:4
+silent V Vera f
+clue A is col 3
+clue B is in B
+clue B is row 1
+clue C is beside j
+clue C is row 3
+solution A=1:4:3 B=1:1:4 C=1:3:2 V=1:2:1
 ''',
   '''
 case tutorial-185
@@ -5369,35 +5319,33 @@ solution A=1:4:1 B=1:1:4 C=1:3:2 V=1:2:3
   '''
 case tutorial-186
 setting school
-area A Gym
+area A Yard
 area B Library
-area C Classroom
-kind m sit mat
+area C Canteen
+kind e block tree
 kind q block bookshelf
-kind d block school desk
+kind l block long table
 kind c sit stool
 grid School 4 4
-C.. C.. A.. A..
-Cd. Cc. A.. Am.
-C.. C.. B.. B..
-B.. B.. B.. Bq.
-open School 1 3 W door
-open School 4 2 N door
-open School 1 4 E window
-open School 3 4 E window
-open School 4 3 S window
-open School 1 1 W window
-open School 2 1 W window
-person A Anna f
+Cl1 C.. A.. A..
+Cl1 Cc. A.. A..
+C.. C.. A.. Ae.
+B.. Bq. A.. Ae.
+open School 4 1 N door
+open School 1 2 E door
+open School 4 1 W window
+open School 1 2 N window
+open School 2 2 E window
+person A Adam m
 person B Bea f
-person C Carl m
-silent V Vicky f
-clue A is on c
-clue B is in A
-clue C is row 4
-clue C is beside q
-extra B is beside m
-solution A=1:2:2 B=1:1:4 C=1:4:3 V=1:3:1
+person C Cora f
+silent V Val m
+clue A is beside l
+clue B is in B
+clue C is beside e
+clue C is col 4
+extra A is col 2
+solution A=1:1:2 B=1:4:1 C=1:2:4 V=1:3:3
 ''',
   '''
 case tutorial-187
@@ -5406,58 +5354,57 @@ area A 1st Class
 area B Engine
 area C Platform 1
 area D Platform 2
-kind c sit train seat
+kind y sit seat pair table
 kind h block train nose
 kind p sit driver seat
 kind j block street lamp
 grid Train 4 4
-Cj. Bh1 Bh1 D..
+Cj. Bh2 Bh2 D..
 C.. Bp. B.. D..
-C.. Ac. A.. D..
-C.. A.. A.. Dj.
-open Train 3 2 W window
+C.. A.. Ay1 D..
+C.. A.. Ay1 Dj.
 open Train 3 3 E window
 person A Anna f
-person B Ben m
-person C Carl m
-silent V Viola f
+person B Bea f
+person C Cora f
+silent V Vince m
 clue A is in D
-clue B is on c
-clue C is beside j
-solution A=1:1:4 B=1:3:2 C=1:2:1 V=1:4:3
+clue B is beside j
+clue C is on y
+clue C is row 3
+solution A=1:1:4 B=1:2:1 C=1:3:3 V=1:4:2
 ''',
   '''
 case tutorial-188
 setting ship
-area A Hold
-area B Bridge
-area C Galley
-kind l block barrel
-kind x block ship wheel
-kind i block kitchen worktop
+area A Bow
+area B Cabin
+area C Hold
+kind p sit deck hatch
+kind b sit bed
+kind k block crate
 grid Ship 4 4
-B.. Ci1 Ci1 C..
-B.. C.. C.. C..
-Bx. B.. C.. C..
-B.. B.. A.. Al.
-open Ship 3 3 W door
-open Ship 4 3 W door
-open Ship 4 4 E window
-open Ship 1 1 N window
-open Ship 1 1 W window
-open Ship 1 3 N window
-open Ship 3 4 E window
+B.. Bb1 Bb1 C..
+B.. B.. C.. Ck.
+A.. A.. A.. A..
+Ap. A.. A.. Ap.
+open Ship 2 3 W door closed
+open Ship 2 2 S door
+open Ship 1 2 N window
+open Ship 2 1 W window
+open Ship 2 3 S window
+open Ship 2 4 E window
 person A Anna f
-person B Ben m
-person C Carl m
-silent V Vicky f
-clue A is beside x
+person B Bea f
+person C Cora f
+silent V Viola f
+clue A is beside p
 clue A is row 4
 clue B is in B
-clue C is col 3
-extra B is col 2
-extra C is in C
-solution A=1:4:1 B=1:3:2 C=1:2:3 V=1:1:4
+clue C is beside b
+clue C is col 1
+extra B is row 2
+solution A=1:4:3 B=1:2:2 C=1:1:1 V=1:3:4
 ''',
   '''
 case tutorial-189
@@ -5490,119 +5437,123 @@ solution A=1:2:1 B=1:3:3 C=1:1:2 V=1:4:4
   '''
 case tutorial-190
 setting hotel
-area A Pool
+area A Garden
 area B Bar
-area C Suite
-kind s sit air mattress
+area C Lobby
+kind p block plant
 kind 4 block bar counter
-kind b sit bed
+kind 6 block long desk
+kind c sit stool
 grid Hotel 4 4
-A.. A.. B42 B42
-A.. A.. B.. B..
-A.. As1 C.. Cb3
-A.. As1 C.. Cb3
-open Hotel 3 3 N door
-open Hotel 1 3 W window
-open Hotel 2 4 E window
-open Hotel 3 4 E window
-open Hotel 4 3 W window
-person A Anna f
-person B Ben m
+B41 B41 B.. A..
+C.. B.. B.. A..
+Cc. B.. B.. Ap.
+C62 C62 B.. A..
+open Hotel 2 2 W door closed
+open Hotel 2 3 E door
+open Hotel 1 3 N window
+open Hotel 4 3 E window
+open Hotel 3 1 W window
+person A Adam m
+person B Bea f
 person C Cora f
-silent V Vicky f
-clue A is beside s
-clue B is on b
+silent V Vince m
+clue A is row 1
+clue B is in B
 clue B is row 4
-clue C is in B
-extra A is col 1
-solution A=1:3:1 B=1:4:4 C=1:2:3 V=1:1:2
+clue C is beside c
+solution A=1:1:4 B=1:4:3 C=1:2:1 V=1:3:2
 ''',
   '''
 case tutorial-191
 setting park
-area A Pond
-area B Playground
-area C Rose Garden
-kind b sit boat
+area A Playground
+area B Rose Garden
+area C Cafe
 kind w sit swing
+kind g sit seesaw
 kind y block flower bush
+kind t block small table
+kind c sit stool
 grid Park 4 4
-C.. Ab1 Ab1 A..
-Cy. A.. A.. A..
-C.. C.. B.. B..
-C.. C.. B.. Bw.
+B.. By. Ag1 Aw.
+B.. C.. Ag1 A..
+C.. Ct. A.. A..
+C.. Cc. A.. A..
+open Park 2 2 W door closed
+open Park 2 2 N window
+open Park 4 1 W window
 person A Anna f
-person B Ben m
-person C Cora f
-silent V Vince m
-clue A is beside y
-clue B is on b
-clue B is col 2
-clue C is on w
-solution A=1:3:1 B=1:1:2 C=1:4:4 V=1:2:3
+person B Bea f
+person C Carl m
+silent V Vlad m
+clue A is in B
+clue B is beside g
+clue B is row 1
+clue C is col 2
+solution A=1:2:1 B=1:1:4 C=1:4:2 V=1:3:3
 ''',
   '''
 case tutorial-192
 setting museum
-area A Gallery
+area A Dino Room
 area B Gift Shop
-area C Garden
+area C Hall
+kind o block skeleton
 kind d block display case
-kind i block flower bush
+kind l sit long bench
 grid Museum 4 4
-A.. Bd2 B.. B..
-A.. Bd2 B.. B..
-Ad1 A.. A.. C..
-Ad1 A.. A.. Ci.
-open Museum 2 3 S door closed
-open Museum 3 3 E door
-open Museum 2 1 W window
-open Museum 4 1 S window
-open Museum 4 2 S window
-open Museum 1 3 N window
-open Museum 2 4 E window
+C.. Cl2 Cl2 Cl2
+C.. C.. B.. Bd1
+A.. C.. B.. Bd1
+Ao. C.. B.. B..
+open Museum 4 3 W door
+open Museum 3 1 E door
+open Museum 4 1 W window
+open Museum 4 4 E window
+open Museum 1 1 N window
+open Museum 1 2 N window
 person A Adam m
 person B Ben m
-person C Carl m
-silent V Viola f
+person C Cora f
+silent V Vlad m
 clue A is in C
-clue B is beside d
-clue B is col 1
-clue C is in B
-extra C is row 1
-solution A=1:3:4 B=1:2:1 C=1:1:3 V=1:4:2
+clue A is row 3
+clue B is beside l
+clue C is col 4
+solution A=1:3:2 B=1:1:1 C=1:4:4 V=1:2:3
 ''',
   '''
 case tutorial-193
 setting home
-area A Kitchen
-area B Bedroom
-area C Hall
-kind k block kitchen worktop
+area A Living Room
+area B Garden
+area C Bedroom
+kind g sit long sofa
+kind r sit round rug
+kind 3 block flower bush
 kind b sit bed
-kind o block bookcase
 grid Home 4 4
-C.. C.. C.. Ak1
-Co3 Co3 C.. Ak1
-Bb2 B.. B.. A..
-Bb2 B.. B.. A..
-open Home 3 3 N door
-open Home 3 4 W door closed
-open Home 1 4 E window
-open Home 4 4 S window
-open Home 4 1 W window
-open Home 4 3 S window
-open Home 1 1 N window
-open Home 1 3 N window
+A.. Ag1 Ag1 Ag1
+A.. Ar. A.. A..
+B.. B.. Cb2 C..
+B3. B.. Cb2 C..
+open Home 3 4 N door closed
+open Home 2 1 S door
+open Home 1 2 N window
+open Home 1 4 N window
+open Home 2 4 E window
+open Home 3 3 W window
 person A Anna f
 person B Ben m
-person C Carl m
-silent V Val m
-clue A is beside b
-clue A is row 3
-clue B is row 2
-clue C is in A
-solution A=1:3:2 B=1:2:3 C=1:4:4 V=1:1:1
+person C Cora f
+silent V Viola f
+clue A is beside r
+clue A is col 1
+clue B is in B
+clue B is row 4
+clue C is beside b
+solution A=1:2:1 B=1:4:2 C=1:3:4 V=1:1:3
 ''',
   '''
 case tutorial-194
@@ -5620,8 +5571,8 @@ A.. A.. B.. Bo1
 C.. C.. B.. Bc.
 Cx2 Cx2 B.. B..
 open Beach 2 3 N window
+open Beach 2 4 E window
 open Beach 3 3 W window
-open Beach 3 4 E window
 person A Anna f
 person B Bea f
 person C Carl m
@@ -5651,7 +5602,7 @@ Cl. C.. C.. B..
 open Forest 4 4 W door
 open Forest 1 3 S window
 open Forest 1 3 W window
-open Forest 2 4 W window
+open Forest 2 4 E window
 person A Anna f
 person B Bea f
 person C Cora f
@@ -5665,147 +5616,152 @@ solution A=1:1:3 B=1:3:1 C=1:2:4 V=1:4:2
   '''
 case tutorial-196
 setting city
-area A Square
-area B Cafe
-area C Street
+area A Shop
+area B Bank
+area C Square
+kind d block clothes rack
+kind y block bank teller counter
 kind i block bin
-kind t block small table
-kind c sit stool
-kind m block street lamp
 grid City 4 4
-C.. C.. A.. Ai.
-Cm. C.. A.. A..
-C.. B.. Bc. Bt.
-C.. B.. B.. B..
-open City 3 2 W door
-open City 3 4 N window
-open City 4 2 S window
-open City 4 4 E window
-person A Anna f
-person B Bea f
-person C Carl m
+B.. B.. By2 By2
+B.. B.. C.. C..
+A.. A.. C.. C..
+Ad1 Ad1 C.. Ci.
+open City 3 1 N door
+open City 2 2 E door
+open City 3 1 W window
+open City 1 1 W window
+open City 1 3 N window
+open City 1 3 S window
+person A Adam m
+person B Ben m
+person C Cora f
 silent V Victor m
-clue A is beside c
-clue B is col 3
-clue B is beside i
-clue C is in C
+clue A is col 4
+clue B is beside y
+clue C is in B
 extra C is col 1
-solution A=1:3:2 B=1:1:3 C=1:4:1 V=1:2:4
+solution A=1:3:4 B=1:1:2 C=1:2:1 V=1:4:3
 ''',
   '''
 case tutorial-197
 setting farm
-area A House
-area B Orchard
-area C Field
-kind c sit stool
-kind x block apple tree
-kind h sit hay bale
+area A Pond
+area B Barn
+area C House
+kind e block duck
+kind o block cow
+kind w block wardrobe
 grid Farm 4 4
-B.. Bx. B.. B..
-B.. B.. Bx. C..
-A.. Ac. C.. C..
-Ac. A.. A.. Ch.
-open Farm 3 1 N door
-open Farm 3 2 N window
-open Farm 4 1 S window
-open Farm 4 1 W window
-person A Anna f
-person B Ben m
+B.. B.. C.. Cw1
+B.. Bo. C.. Cw1
+A.. Ae. A.. A..
+A.. A.. Ae. A..
+open Farm 1 3 W door
+open Farm 1 2 N window
+open Farm 2 1 W window
+open Farm 1 4 N window
+open Farm 2 4 S window
+person A Adam m
+person B Bea f
 person C Carl m
-silent V Val m
-clue A is on c
-clue B is beside h
-clue C is row 1
-extra C is beside x
-solution A=1:4:1 B=1:3:4 C=1:1:3 V=1:2:2
+silent V Vera f
+clue A is beside w
+clue A is row 1
+clue B is row 3
+clue C is in B
+extra C is beside o
+solution A=1:1:3 B=1:3:4 C=1:2:1 V=1:4:2
 ''',
   '''
 case tutorial-198
 setting school
-area A Canteen
-area B Gym
-area C Library
-kind l block long table
+area A Gym
+area B Classroom
+area C Canteen
+kind v block volleyball net
+kind d block school desk
 kind c sit stool
-kind m sit mat
-kind q block bookshelf
+kind x block canteen counter
 grid School 4 4
-A.. C.. Cq. C..
-Ac. Al1 B.. C..
-A.. Al1 Bm. C..
-A.. B.. B.. B..
-open School 1 2 W door closed
-open School 4 2 W door closed
-open School 2 1 W window
-open School 4 1 W window
-open School 4 2 S window
-open School 1 2 N window
+Cx2 Cx2 A.. A..
+C.. C.. A.. A..
+C.. Av1 Av1 Av1
+Bd. Bc. B.. A..
+open School 2 3 W door
+open School 4 3 E door closed
+open School 1 3 N window
 open School 1 4 E window
-person A Adam m
-person B Bea f
+open School 4 1 W window
+open School 1 1 W window
+open School 2 1 W window
+person A Anna f
+person B Ben m
 person C Carl m
-silent V Vince m
-clue A is beside m
-clue B is col 2
-clue C is on c
-solution A=1:4:3 B=1:1:2 C=1:2:1 V=1:3:4
+silent V Vanda f
+clue A is beside d
+clue B is col 3
+clue B is beside v
+clue C is in C
+extra C is col 1
+solution A=1:4:2 B=1:2:3 C=1:3:1 V=1:1:4
 ''',
   '''
 case tutorial-199
 setting train
-area A 2nd Class
+area A Baggage Van
 area B Engine
 area C Platform 1
 area D Platform 2
-kind y sit seat pair table
+kind n sit mail sacks
 kind h block train nose
 kind p sit driver seat
 kind j block street lamp
 grid Train 4 4
-C.. Bh2 Bh2 Dj.
-C.. Bp. B.. D..
-C.. Ay1 A.. D..
-Cj. Ay1 A.. D..
-open Train 3 3 E window
-open Train 4 2 W window
+C.. C.. C.. Cj.
+An1 An1 Bp. Bh2
+A.. A.. B.. Bh2
+Dj. D.. D.. D..
+open Train 2 1 W window
+open Train 2 2 N window
 person A Anna f
 person B Bea f
 person C Cora f
-silent V Vera f
-clue A is beside j
-clue B is row 1
-clue C is on y
-clue C is row 3
-solution A=1:2:4 B=1:1:1 C=1:3:2 V=1:4:3
+silent V Vanda f
+clue A is in D
+clue B is col 2
+clue B is on n
+clue C is beside j
+solution A=1:4:4 B=1:2:2 C=1:1:3 V=1:3:1
 ''',
   '''
 case tutorial-200
 setting ship
-area A Bow
-area B Deck
+area A Cabin
+area B Bow
 area C Bridge
-kind a block anchor winch
-kind q sit rope coil
+kind b sit bed
+kind p sit deck hatch
 kind x block ship wheel
 grid Ship 4 4
-C.. Cx. C.. C..
-B.. B.. C.. C..
-B.. Bq. C.. C..
-A.. Aa. A.. A..
-open Ship 1 1 S door
-open Ship 1 2 N window
-open Ship 2 3 W window
+Bp. C.. C.. C..
+B.. B.. Cx. C..
+Bp. B.. Ab1 A..
+B.. B.. Ab1 A..
+open Ship 3 4 N door closed
+open Ship 1 2 S door
 open Ship 3 3 W window
+open Ship 1 2 W window
+open Ship 1 4 N window
 person A Anna f
-person B Bea f
-person C Carl m
-silent V Viola f
-clue A is beside a
+person B Ben m
+person C Cora f
+silent V Vanda f
+clue A is beside p
 clue B is beside x
-clue B is col 3
-clue C is on q
-solution A=1:4:1 B=1:1:3 C=1:3:2 V=1:2:4
+clue C is row 4
+clue C is on b
+solution A=1:3:2 B=1:2:4 C=1:4:3 V=1:1:1
 ''',
 ];
 

@@ -4,26 +4,26 @@
 // wins"; APP-UX-062, docs/Borders.md 12.3). From 2026-12-14 until then it
 // covered only the head's lowest quarter. On paper a head is whole
 // (APP-UX-067).
+
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:ruby/data/cases.dart';
-import 'package:ruby/engine/case_text.dart';
 import 'package:ruby/engine/model.dart';
 import 'package:ruby/engine/session.dart';
 import 'package:ruby/engine/story.dart';
 import 'package:ruby/widgets/art.dart';
 import 'package:ruby/widgets/case_grid.dart';
 
+import '../support/audited_cases.dart';
+
 const Size _box = Size(480, 480);
 final GlobalKey _boundary = GlobalKey();
 
-CaseDef _pack(String id) => parseCase(
-  <String>[for (final p in casePacks.values) ...p]
-      .firstWhere((String t) => t.startsWith('case $id\n')),
-);
+/// The board as the owner looked at it (kept since the packs were made
+/// again on 2026-12-18).
+CaseDef _pack(String id) => auditedCase(id);
 
 /// The board with every person placed but [without], drawn.
 Future<(int, ByteData)> _shot(
