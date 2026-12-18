@@ -119,10 +119,12 @@ const Set<String> awaitedHeads = <String>{};
 /// standing down a column they show the kind's own drawings (owner,
 /// 2026-12-16, output/scratch/more99: the hall coat rack, whose own standing
 /// drawings already read as coat trees; the gym net, whose own is drawn
-/// across only).
+/// across only; the shop shelving of 2026-12-18, output/scratch/more112, as
+/// the bookcase's own, never standing: docs/Settings.md).
 const Set<String> acrossOnly = <String>{
   'clothes rack hall',
   'volleyball net gym',
+  'bookcase shop',
 };
 
 /// The four of the cast who have no drawing of any kind yet.
@@ -260,11 +262,30 @@ void main() {
         }
         continue;
       }
+      // A cornered kind (the outdoor corner bench, the bank's corner desk,
+      // 2026-12-18) is drawn once each way round its corner.
+      final ell = cornerFirst(kind);
       for (final style in styles.values) {
-        for (final way in <Lie>[Lie.h, Lie.v]) {
+        for (final way
+            in ell
+                ? <Lie>[Lie.ne, Lie.se, Lie.sw, Lie.nw]
+                : <Lie>[Lie.h, Lie.v]) {
           // Drawn lying across only (the hall coat rack, the gym net, owner
-          // 2026-12-16): standing, the kind's own drawings show.
+          // 2026-12-16; the shop shelving, 2026-12-18): standing, the kind's
+          // own drawings show.
           final across = acrossOnly.contains('$kind $style');
+          if (tableKinds.contains(kind) && !(across && way == Lie.v)) {
+            // The area's own blank of the way, where tops are laid.
+            expect(
+              art.longBlank(kind, way, null, style)?.name,
+              'wide/${artName(kind)}_${style}_${way.name}1_blank',
+              reason: '$kind $style ${way.name}',
+            );
+            expect(
+              art.longBlank(kind, way)?.name,
+              isNot(contains('_${style}_')),
+            );
+          }
           for (final pick in <int>[0, 1]) {
             final styled = art.long(kind, way, pick, style: style);
             final own = art.long(kind, way, pick);
@@ -272,7 +293,8 @@ void main() {
               styled?.name,
               across && way == Lie.v
                   ? own?.name
-                  : 'wide/${artName(kind)}_${style}_${way.name}${pick + 1}',
+                  : 'wide/${artName(kind)}_${style}_${way.name}'
+                        '${ell ? 1 : pick + 1}',
               reason: '$kind $style ${way.name}',
             );
             if (across && way == Lie.v) continue;

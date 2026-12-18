@@ -5646,7 +5646,7 @@ instead of the new generated ones?").** `tool/pixellab/install_first_critters.py
 2026-12-12), each set moved down to the canvas's foot; drawn at half a 32nd a pixel, so they
 keep the old size on the board ("Small, like now"). Drafts.
 
-## 23. Area variants: a kind drawn for the area it stands in (2026-12-14 and 2026-12-16; DRAFTS)
+## 23. Area variants: a kind drawn for the area it stands in (2026-12-14, 2026-12-16 and 2026-12-18; DRAFTS)
 
 The standing rule (owner, 2026-12-13 13:39, after the station chair: "In principle, the objects
 design must be representative of the design specific in their compatible destined areas";
@@ -5672,6 +5672,14 @@ the kind's own.
 | fence | stable | Stalls | stall boards; a barred stall front |
 | fence | pier | Pier, Jetty | a wooden rail on posts; a rope swag on posts |
 | volleyball net | gym | Gym | the net on blue steel posts without guy ropes; on grey steel posts; lying across only, as its own |
+| floor lamp | public | Station Hall, Bakery, Post Office, Shop, Gift Shop, Toy Shop, Bank, Lobby | a polished brass lamp with a white frosted globe; a slim brass lamp with a cream globe (2026-12-18) |
+| bookcase | shop | Shop, Gift Shop, Toy Shop, Store Room | low pine shop shelving stocked with boxes and jars; white metal shelving with boxes and folded goods; lying across only, as its own |
+| corner bench | outdoor | Pier, Deck, Tea Garden, Terrace, Roof Terrace, Porch, Rooftop Garden, Sun Terrace, Jetty | a slatted teak bench, no cushions, one drawing each way round its corner (`_nw1`, `_sw1` the `_ne1`, `_se1` mirrored) |
+| small table | outdoor | Garden, Tea Garden, Terrace, Sun Terrace, Food Court | a round green wrought iron cafe table; a round white metal garden table; drawn bare, so the blanks are the same pictures |
+| long table | trestle | Market, Christmas Market, Tea Garden | a plank table on A-frame trestles, two looks each way, with their blanks (`Art.longBlank` takes the area's style since 2026-12-18) |
+| stool | garden | Garden, Tea Garden, Terrace, Roof Terrace, Porch, Sun Terrace, Tea Stall | a green metal and a white wrought iron garden stool |
+| stool | station | Waiting Room | a round wooden stool on a cast iron foot; a slatted station seat for one on green iron legs |
+| corner desk | office | Bank, Bridge | a mahogany desk with brass handles and a green leather top, one drawing each way (`_nw1`, `_sw1` mirrored), with its blanks |
 
 The round of 2026-12-16 (owner: the seven clearest of the fourteen misfits of
 output/scratch/more89/area_fit.md now, the other seven after bravo; output/scratch/more99): 3
@@ -5684,6 +5692,24 @@ the owner wants. The four standing candidates (cupboards, coat racks) came out t
 were not used. Every long one was then stretched over its squares by `tool/pixellab/fill_footprints.py --only` (footprint_art_test: no free-looking floor on a blocked square). The coat racks rise 35 and 47 art pixels over their row (taller than the
 shop rail they replace). Raw drafts and their .md in `sprites/pixellab/raw/`
 (`*_station_*`, `*_cafe_*`, `*_backroom_*`, `*_hall_*`, `*_stable_*`, `*_pier_*`, `*_gym_*`).
+
+The round of 2026-12-18 (owner, TODO: "the other 7 area variants", "Now"; output/scratch/more112):
+the last seven rows of area_fit.md, so all fourteen are drawn. 7 PixelLab calls of
+create_1_direction_object, 70 generations: one at 64 (sixteen candidates: the lamps, outdoor
+tables, garden and station stools), and six at 128 (four each: the shop shelving and trestle
+tables lying, the corner desks, the corner benches, two for the trestle table standing). The first
+standing try drew the table a square and a half wide and was refused; the second, with the old
+`long_table_v1_blank` as its style image, drew it one column wide but on straight legs, so its
+near legs were redrawn by script as the A-frame trestle the lying ones show
+(`output/scratch/more112/trestle.py`). The corners' `_nw1` and `_sw1` are the `_ne1` and `_se1`
+mirrored left to right (their light then falls from the right). The benches drew their inner
+corner off the squares' line (by 13 art pixels), so their L was fitted by remapping columns and
+rows (`output/scratch/more112/fit_ells.py`; ell_footprint_art_test); the shop shelving was
+stretched over its two squares by fill_footprints.py (footprint_art_test). The Toy Shop takes the brass lamp
+too (a shop, as the Gift Shop). Every good candidate, chosen or not, went to
+`output/scratch/more112/to_sapphire/` (35, list.txt); the refused ones were deleted. Raw drafts
+and their .md in `sprites/pixellab/raw/` (`*_public_*`, `*_shop_*`, `*_outdoor_*`, `*_trestle_*`,
+`*_garden_*`, `stool_station_*`, `*_office_*`); `output/scratch/more112/make_install.py` lays them.
 
 The station barrier redrawn as a ticket gate (2026-12-16, output/scratch/more100). The owner, on
 more99/compare_barrier_christmas-hard-094.png: "what happened to the barrier ... why is it

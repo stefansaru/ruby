@@ -34329,6 +34329,518 @@
     1
    ],
    "status": "draft"
+  },
+  "objects/floor_lamp_public.png": {
+   "how": "pixellab64",
+   "note": "an area variant (docs/ArtPipeline.md L35, areaDrawings): PixelLab (create_1_direction_object, 2026-12-18, output/scratch/more112); laid on the grid of 64 a square as install_art.py lays",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    64,
+    64
+   ],
+   "source": "raw/floor_lamp_public_v1.png",
+   "squares": [
+    1,
+    1
+   ],
+   "status": "draft"
+  },
+  "objects/floor_lamp_public_2.png": {
+   "how": "pixellab64",
+   "note": "an area variant (docs/ArtPipeline.md L35, areaDrawings): PixelLab (create_1_direction_object, 2026-12-18, output/scratch/more112); laid on the grid of 64 a square as install_art.py lays",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    64,
+    64
+   ],
+   "source": "raw/floor_lamp_public_v2.png",
+   "squares": [
+    1,
+    1
+   ],
+   "status": "draft"
+  },
+  "objects/small_table_outdoor.png": {
+   "how": "pixellab64",
+   "note": "an area variant (docs/ArtPipeline.md L35, areaDrawings): PixelLab (create_1_direction_object, 2026-12-18, output/scratch/more112); laid on the grid of 64 a square as install_art.py lays",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    64,
+    64
+   ],
+   "source": "raw/small_table_outdoor_v1.png",
+   "squares": [
+    1,
+    1
+   ],
+   "status": "draft"
+  },
+  "objects/small_table_outdoor_2.png": {
+   "how": "pixellab64",
+   "note": "an area variant (docs/ArtPipeline.md L35, areaDrawings): PixelLab (create_1_direction_object, 2026-12-18, output/scratch/more112); laid on the grid of 64 a square as install_art.py lays",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    64,
+    64
+   ],
+   "source": "raw/small_table_outdoor_v2.png",
+   "squares": [
+    1,
+    1
+   ],
+   "status": "draft"
+  },
+  "objects/small_table_outdoor_blank.png": {
+   "how": "pixellab64",
+   "note": "an area variant (docs/ArtPipeline.md L35, areaDrawings): PixelLab (create_1_direction_object, 2026-12-18, output/scratch/more112); laid on the grid of 64 a square as install_art.py lays",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    64,
+    64
+   ],
+   "source": "raw/small_table_outdoor_v1.png",
+   "squares": [
+    1,
+    1
+   ],
+   "status": "draft"
+  },
+  "objects/small_table_outdoor_2_blank.png": {
+   "how": "pixellab64",
+   "note": "an area variant (docs/ArtPipeline.md L35, areaDrawings): PixelLab (create_1_direction_object, 2026-12-18, output/scratch/more112); laid on the grid of 64 a square as install_art.py lays",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    64,
+    64
+   ],
+   "source": "raw/small_table_outdoor_v2.png",
+   "squares": [
+    1,
+    1
+   ],
+   "status": "draft"
+  },
+  "objects/stool_garden.png": {
+   "how": "pixellab64",
+   "note": "an area variant (docs/ArtPipeline.md L35, areaDrawings): PixelLab (create_1_direction_object, 2026-12-18, output/scratch/more112); laid on the grid of 64 a square as install_art.py lays",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    64,
+    64
+   ],
+   "source": "raw/stool_garden_v1.png",
+   "squares": [
+    1,
+    1
+   ],
+   "status": "draft"
+  },
+  "objects/stool_garden_2.png": {
+   "how": "pixellab64",
+   "note": "an area variant (docs/ArtPipeline.md L35, areaDrawings): PixelLab (create_1_direction_object, 2026-12-18, output/scratch/more112); laid on the grid of 64 a square as install_art.py lays",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    64,
+    64
+   ],
+   "source": "raw/stool_garden_v2.png",
+   "squares": [
+    1,
+    1
+   ],
+   "status": "draft"
+  },
+  "objects/stool_station.png": {
+   "how": "pixellab64",
+   "note": "an area variant (docs/ArtPipeline.md L35, areaDrawings): PixelLab (create_1_direction_object, 2026-12-18, output/scratch/more112); laid on the grid of 64 a square as install_art.py lays",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    64,
+    64
+   ],
+   "source": "raw/stool_station_v1.png",
+   "squares": [
+    1,
+    1
+   ],
+   "status": "draft"
+  },
+  "objects/stool_station_2.png": {
+   "how": "pixellab64",
+   "note": "an area variant (docs/ArtPipeline.md L35, areaDrawings): PixelLab (create_1_direction_object, 2026-12-18, output/scratch/more112); laid on the grid of 64 a square as install_art.py lays",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    64,
+    64
+   ],
+   "source": "raw/stool_station_v2.png",
+   "squares": [
+    1,
+    1
+   ],
+   "status": "draft"
+  },
+  "wide/bookcase_shop_h1.png": {
+   "how": "pixellab64",
+   "note": "an area variant (docs/ArtPipeline.md L35, areaDrawings): PixelLab (create_1_direction_object, 2026-12-18, output/scratch/more112); laid on the grid of 64 a square as install_art.py lays; stretched over its squares by tool/pixellab/fill_footprints.py --only",
+   "per_square": 64,
+   "rise": 11,
+   "size": [
+    128,
+    75
+   ],
+   "source": "raw/bookcase_shop_lying_v1.png",
+   "squares": [
+    2,
+    1
+   ],
+   "status": "draft"
+  },
+  "wide/bookcase_shop_h2.png": {
+   "how": "pixellab64",
+   "note": "an area variant (docs/ArtPipeline.md L35, areaDrawings): PixelLab (create_1_direction_object, 2026-12-18, output/scratch/more112); laid on the grid of 64 a square as install_art.py lays; stretched over its squares by tool/pixellab/fill_footprints.py --only",
+   "per_square": 64,
+   "rise": 11,
+   "size": [
+    128,
+    75
+   ],
+   "source": "raw/bookcase_shop_lying_v2.png",
+   "squares": [
+    2,
+    1
+   ],
+   "status": "draft"
+  },
+  "wide/long_table_trestle_h1.png": {
+   "how": "pixellab64",
+   "note": "an area variant (docs/ArtPipeline.md L35, areaDrawings): PixelLab (create_1_direction_object, 2026-12-18, output/scratch/more112); laid on the grid of 64 a square as install_art.py lays",
+   "per_square": 64,
+   "rise": 6,
+   "size": [
+    128,
+    70
+   ],
+   "source": "raw/long_table_trestle_lying_v1.png",
+   "squares": [
+    2,
+    1
+   ],
+   "status": "draft"
+  },
+  "wide/long_table_trestle_h1_blank.png": {
+   "how": "pixellab64",
+   "note": "an area variant (docs/ArtPipeline.md L35, areaDrawings): PixelLab (create_1_direction_object, 2026-12-18, output/scratch/more112); laid on the grid of 64 a square as install_art.py lays",
+   "per_square": 64,
+   "rise": 6,
+   "size": [
+    128,
+    70
+   ],
+   "source": "raw/long_table_trestle_lying_v1.png",
+   "squares": [
+    2,
+    1
+   ],
+   "status": "draft"
+  },
+  "wide/long_table_trestle_v1.png": {
+   "how": "pixellab64",
+   "note": "an area variant (docs/ArtPipeline.md L35, areaDrawings): PixelLab (create_1_direction_object, 2026-12-18, output/scratch/more112), its end legs redrawn as a trestle by script; laid on the grid of 64 a square as install_art.py lays",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    64,
+    128
+   ],
+   "source": "raw/long_table_trestle_standing_v1.png",
+   "squares": [
+    1,
+    2
+   ],
+   "status": "draft"
+  },
+  "wide/long_table_trestle_v1_blank.png": {
+   "how": "pixellab64",
+   "note": "an area variant (docs/ArtPipeline.md L35, areaDrawings): PixelLab (create_1_direction_object, 2026-12-18, output/scratch/more112), its end legs redrawn as a trestle by script; laid on the grid of 64 a square as install_art.py lays",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    64,
+    128
+   ],
+   "source": "raw/long_table_trestle_standing_v1.png",
+   "squares": [
+    1,
+    2
+   ],
+   "status": "draft"
+  },
+  "wide/long_table_trestle_h2.png": {
+   "how": "pixellab64",
+   "note": "an area variant (docs/ArtPipeline.md L35, areaDrawings): PixelLab (create_1_direction_object, 2026-12-18, output/scratch/more112); laid on the grid of 64 a square as install_art.py lays",
+   "per_square": 64,
+   "rise": 5,
+   "size": [
+    128,
+    69
+   ],
+   "source": "raw/long_table_trestle_lying_v2.png",
+   "squares": [
+    2,
+    1
+   ],
+   "status": "draft"
+  },
+  "wide/long_table_trestle_h2_blank.png": {
+   "how": "pixellab64",
+   "note": "an area variant (docs/ArtPipeline.md L35, areaDrawings): PixelLab (create_1_direction_object, 2026-12-18, output/scratch/more112); laid on the grid of 64 a square as install_art.py lays",
+   "per_square": 64,
+   "rise": 5,
+   "size": [
+    128,
+    69
+   ],
+   "source": "raw/long_table_trestle_lying_v2.png",
+   "squares": [
+    2,
+    1
+   ],
+   "status": "draft"
+  },
+  "wide/long_table_trestle_v2.png": {
+   "how": "pixellab64",
+   "note": "an area variant (docs/ArtPipeline.md L35, areaDrawings): PixelLab (create_1_direction_object, 2026-12-18, output/scratch/more112), its end legs redrawn as a trestle by script; laid on the grid of 64 a square as install_art.py lays",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    64,
+    128
+   ],
+   "source": "raw/long_table_trestle_standing_v2.png",
+   "squares": [
+    1,
+    2
+   ],
+   "status": "draft"
+  },
+  "wide/long_table_trestle_v2_blank.png": {
+   "how": "pixellab64",
+   "note": "an area variant (docs/ArtPipeline.md L35, areaDrawings): PixelLab (create_1_direction_object, 2026-12-18, output/scratch/more112), its end legs redrawn as a trestle by script; laid on the grid of 64 a square as install_art.py lays",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    64,
+    128
+   ],
+   "source": "raw/long_table_trestle_standing_v2.png",
+   "squares": [
+    1,
+    2
+   ],
+   "status": "draft"
+  },
+  "wide/corner_desk_office_ne1.png": {
+   "how": "pixellab64",
+   "note": "an area variant (docs/ArtPipeline.md L35, areaDrawings): PixelLab (create_1_direction_object, 2026-12-18, output/scratch/more112); laid on the grid of 64 a square as install_art.py lays",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    128,
+    128
+   ],
+   "source": "raw/corner_desk_office_ne_v1.png",
+   "squares": [
+    2,
+    2
+   ],
+   "status": "draft"
+  },
+  "wide/corner_desk_office_ne1_blank.png": {
+   "how": "pixellab64",
+   "note": "an area variant (docs/ArtPipeline.md L35, areaDrawings): PixelLab (create_1_direction_object, 2026-12-18, output/scratch/more112); laid on the grid of 64 a square as install_art.py lays",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    128,
+    128
+   ],
+   "source": "raw/corner_desk_office_ne_v1.png",
+   "squares": [
+    2,
+    2
+   ],
+   "status": "draft"
+  },
+  "wide/corner_bench_outdoor_ne1.png": {
+   "how": "pixellab64",
+   "note": "an area variant (docs/ArtPipeline.md L35, areaDrawings): PixelLab (create_1_direction_object, 2026-12-18, output/scratch/more112); laid on the grid of 64 a square as install_art.py lays; its L then fitted to its three squares by output/scratch/more112/fit_ells.py (columns and rows remapped, nearest pixel)",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    128,
+    128
+   ],
+   "source": "raw/corner_bench_outdoor_ne_v1.png",
+   "squares": [
+    2,
+    2
+   ],
+   "status": "draft"
+  },
+  "wide/corner_desk_office_nw1.png": {
+   "how": "pixellab64",
+   "note": "an area variant (docs/ArtPipeline.md L35, areaDrawings): PixelLab (create_1_direction_object, 2026-12-18, output/scratch/more112), mirrored left to right for the other corner; laid on the grid of 64 a square as install_art.py lays",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    128,
+    128
+   ],
+   "source": "raw/corner_desk_office_nw_v1.png",
+   "squares": [
+    2,
+    2
+   ],
+   "status": "draft"
+  },
+  "wide/corner_desk_office_nw1_blank.png": {
+   "how": "pixellab64",
+   "note": "an area variant (docs/ArtPipeline.md L35, areaDrawings): PixelLab (create_1_direction_object, 2026-12-18, output/scratch/more112), mirrored left to right for the other corner; laid on the grid of 64 a square as install_art.py lays",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    128,
+    128
+   ],
+   "source": "raw/corner_desk_office_nw_v1.png",
+   "squares": [
+    2,
+    2
+   ],
+   "status": "draft"
+  },
+  "wide/corner_bench_outdoor_nw1.png": {
+   "how": "pixellab64",
+   "note": "an area variant (docs/ArtPipeline.md L35, areaDrawings): PixelLab (create_1_direction_object, 2026-12-18, output/scratch/more112), mirrored left to right for the other corner; laid on the grid of 64 a square as install_art.py lays; its L then fitted to its three squares by output/scratch/more112/fit_ells.py (columns and rows remapped, nearest pixel)",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    128,
+    128
+   ],
+   "source": "raw/corner_bench_outdoor_nw_v1.png",
+   "squares": [
+    2,
+    2
+   ],
+   "status": "draft"
+  },
+  "wide/corner_desk_office_se1.png": {
+   "how": "pixellab64",
+   "note": "an area variant (docs/ArtPipeline.md L35, areaDrawings): PixelLab (create_1_direction_object, 2026-12-18, output/scratch/more112); laid on the grid of 64 a square as install_art.py lays",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    128,
+    128
+   ],
+   "source": "raw/corner_desk_office_se_v1.png",
+   "squares": [
+    2,
+    2
+   ],
+   "status": "draft"
+  },
+  "wide/corner_desk_office_se1_blank.png": {
+   "how": "pixellab64",
+   "note": "an area variant (docs/ArtPipeline.md L35, areaDrawings): PixelLab (create_1_direction_object, 2026-12-18, output/scratch/more112); laid on the grid of 64 a square as install_art.py lays",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    128,
+    128
+   ],
+   "source": "raw/corner_desk_office_se_v1.png",
+   "squares": [
+    2,
+    2
+   ],
+   "status": "draft"
+  },
+  "wide/corner_bench_outdoor_se1.png": {
+   "how": "pixellab64",
+   "note": "an area variant (docs/ArtPipeline.md L35, areaDrawings): PixelLab (create_1_direction_object, 2026-12-18, output/scratch/more112); laid on the grid of 64 a square as install_art.py lays; its L then fitted to its three squares by output/scratch/more112/fit_ells.py (columns and rows remapped, nearest pixel)",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    128,
+    128
+   ],
+   "source": "raw/corner_bench_outdoor_se_v1.png",
+   "squares": [
+    2,
+    2
+   ],
+   "status": "draft"
+  },
+  "wide/corner_desk_office_sw1.png": {
+   "how": "pixellab64",
+   "note": "an area variant (docs/ArtPipeline.md L35, areaDrawings): PixelLab (create_1_direction_object, 2026-12-18, output/scratch/more112), mirrored left to right for the other corner; laid on the grid of 64 a square as install_art.py lays",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    128,
+    128
+   ],
+   "source": "raw/corner_desk_office_sw_v1.png",
+   "squares": [
+    2,
+    2
+   ],
+   "status": "draft"
+  },
+  "wide/corner_desk_office_sw1_blank.png": {
+   "how": "pixellab64",
+   "note": "an area variant (docs/ArtPipeline.md L35, areaDrawings): PixelLab (create_1_direction_object, 2026-12-18, output/scratch/more112), mirrored left to right for the other corner; laid on the grid of 64 a square as install_art.py lays",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    128,
+    128
+   ],
+   "source": "raw/corner_desk_office_sw_v1.png",
+   "squares": [
+    2,
+    2
+   ],
+   "status": "draft"
+  },
+  "wide/corner_bench_outdoor_sw1.png": {
+   "how": "pixellab64",
+   "note": "an area variant (docs/ArtPipeline.md L35, areaDrawings): PixelLab (create_1_direction_object, 2026-12-18, output/scratch/more112), mirrored left to right for the other corner; laid on the grid of 64 a square as install_art.py lays; its L then fitted to its three squares by output/scratch/more112/fit_ells.py (columns and rows remapped, nearest pixel)",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    128,
+    128
+   ],
+   "source": "raw/corner_bench_outdoor_sw_v1.png",
+   "squares": [
+    2,
+    2
+   ],
+   "status": "draft"
   }
  },
  "keep_up_to": 84,
