@@ -121,6 +121,10 @@ Future<(int, int, int, int, int)> _count(
     if (y < cap) continue;
     final hidden = _at(depth, x, y) == _at(empty, x, y);
     if (x >= a + 2 * p && x < b - 2 * p) {
+      // The window's sill, solid: since 2026-12-18 the wall stands wholly
+      // above its line, the foot of Anna's square (APP-UX-078), and its
+      // sill in her lowest quarter covers her as the wall does.
+      if (y >= square.bottom - (sillArt + 1) * p) continue;
       hidden ? paneHidden++ : paneShown++;
       if (!hidden && _at(depth, x, y) != _at(top, x, y)) tinted++;
     } else if (x < a - 2 * p || x >= b + 2 * p) {
@@ -144,29 +148,35 @@ void _expectThrough((int, int, int, int, int) n) {
 void main() {
   tearDown(() => headsInDepth = true);
 
-  testWidgets('APP-UX-064 APP-UX-043 a head behind a top wall shows through its window, '
-      'the wall beside it still covers its chin', (tester) async {
-    await tester.runAsync(Art.load);
-    addTearDown(() => Art.loaded.value = null);
-    final n = await _count(
-      tester,
-      ship(opening: 'open Ship 3 2 N window'),
-      paneCols: (square, p) =>
-          (square.left + windowFrom * p, square.left + windowTo * p),
-    );
-    _expectThrough(n);
-  });
+  testWidgets(
+    'APP-UX-064 APP-UX-043 a head behind a top wall shows through its window, '
+    'the wall beside it still covers its chin',
+    (tester) async {
+      await tester.runAsync(Art.load);
+      addTearDown(() => Art.loaded.value = null);
+      final n = await _count(
+        tester,
+        ship(opening: 'open Ship 3 2 N window'),
+        paneCols: (square, p) =>
+            (square.left + windowFrom * p, square.left + windowTo * p),
+      );
+      _expectThrough(n);
+    },
+  );
 
-  testWidgets("APP-UX-064 APP-UX-043 a head behind its room's front wall shows through "
-      'its window, under the glass', (tester) async {
-    await tester.runAsync(Art.load);
-    addTearDown(() => Art.loaded.value = null);
-    final n = await _count(
-      tester,
-      ship(opening: 'open Ship 2 2 S window', lip: true),
-      paneCols: (square, p) =>
-          (square.left + windowFrom * p, square.left + windowTo * p),
-    );
-    _expectThrough(n);
-  });
+  testWidgets(
+    "APP-UX-064 APP-UX-043 a head behind its room's front wall shows through "
+    'its window, under the glass',
+    (tester) async {
+      await tester.runAsync(Art.load);
+      addTearDown(() => Art.loaded.value = null);
+      final n = await _count(
+        tester,
+        ship(opening: 'open Ship 2 2 S window', lip: true),
+        paneCols: (square, p) =>
+            (square.left + windowFrom * p, square.left + windowTo * p),
+      );
+      _expectThrough(n);
+    },
+  );
 }

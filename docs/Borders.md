@@ -754,7 +754,8 @@ from top to bottom"); the heads come last because they are what the player reads
 must never be hidden (tutorial audit A3, 2026-12-03).
 
 **The requirements (2026-12-18).** Each rule of this order is one requirement of the app register,
-with its statement, reason and tests: APP-UX-044 to APP-UX-076 ("Z-order 1" to "Z-order 33",
+with its statement, reason and tests: APP-UX-044 to APP-UX-076 ("Z-order 1" to "Z-order 33"),
+APP-UX-078 and APP-UX-079 ("Z-order 34" and "35", 2026-12-18, section 17;
 docs/requirements/Requirements.md). They are the rule; this section keeps the explanations and the
 history of each. *Why:* the owner, 2026-12-18, after the street lamp of book-detective-07-61 was
 "trimmed at the top": "Please ensure z-ordering is completely clear, specified and documented into
@@ -790,16 +791,18 @@ from two squares above the box (owner, 2026-12-13 morning: a tall drawing of row
     So:
     - a **back wall** (the face at a room's top, on line r) is under every object and critter of
       row r (owner, 2026-12-12, "7: draw couch on top of wall"; R3 as refined: "draw object over
-      the wall. The wall is behind the object");
+      the wall. The wall is behind the object"); since 2026-12-18 it stands wholly above its line,
+      the board's top wall above the grid, so it is over the objects and critters of row r - 1
+      whose foot it reaches (owner, "C", section 17; APP-UX-078);
     - a **front wall** (a room's lip on line r + 1; none on the board's bottom edge since 2026-12-18, section 13) is over
       every object and critter of row r and under those of row r + 1 (owner, 2026-12-13,
       input/zorder_bottom.png);
-    - a **wall down the board** of row r is drawn with line r + 1: over the objects and critters of
-      its row (an object two rows tall is under the side walls of its bottom row and over those of
-      its upper row), under those of the rows below (owner, 2026-12-15 01:43, a town's Square:
-      "The garden bench appears to be overlaping the wall. It should be displayed behind the
-      wall": option B of `output/scratch/more80/side_walls.png`, `sideWallsInFront`; under every
-      object from 2026-12-12 until then, docs/History.md);
+    - a **wall down the board** of row r is drawn with line r: under every object and critter of
+      its row and the rows below, an object two rows tall in front of the side walls of both its
+      rows, over those of the rows above (owner, 2026-12-18, "G, everywhere", section 17;
+      APP-UX-051). From 2026-12-15 (the garden bench, "It should be displayed behind the wall",
+      `sideWallsInFront`) until then it went with line r + 1, over the objects of its row, and
+      before that under every object (docs/History.md);
     - a **low edge** across (a fence, a hedge, a kerb on line r) goes with that line, after the
       faces and side walls of the line; a low edge down the board of row r goes with line r, under
       the objects of its row (as built since 2026-12-13; not ruled by the owner either way);
@@ -813,8 +816,9 @@ from two squares above the box (owner, 2026-12-13 morning: a tall drawing of row
       stepped down towards the face's front edge, and never cut by a wall between two areas at the
       table's top: what still rises past the table's squares shows over that wall, as a sofa does
       at a room's top (owner, 2026-12-16, a card reader and a till cut on a Cafe's counter: "Let it
-      rise over the wall"; `_topCut`, `paintLayout` in `board_objects.dart`). Only the board's top
-      frame cuts them, half a wall down (the gameplay audit of 2026-12-12, A-18). From 2026-12-15
+      rise over the wall"; `_topCut`, `paintLayout` in `board_objects.dart`), nor by the board's top
+      wall: a row-1 table's tops rise whole over it (owner, 2026-12-18, "Rise over the top wall";
+      APP-UX-079; cut half a wall down there from A-18 of 2026-12-12 until then). From 2026-12-15
       08:07 ("These should not be cropped") until then they were stepped down below the wall but
       still cut there and at the table's drawing (docs/History.md);
     - a chimney's or fire's **smoke** right after its object, so a lower row covers it.
@@ -860,9 +864,9 @@ from two squares above the box (owner, 2026-12-13 morning: a tall drawing of row
 Every wall and low edge goes with one line across the board (0 the grid's top edge;
 `BorderPainter.byLine`), and the board draws a line's pieces when the first object or critter of
 the row below it comes, or at the end (`wallsAcross`). On one line, in this order: the **faces**
-(a room's top wall on line r), the **low edges down the board** of row r, then the **fronts**: the
-lips (a room's bottom wall of row r - 1), the walls down the board of row r - 1 (since 2026-12-15),
-the low edges across and their rounded corners. *Why faces first:* the face is the farthest back
+(a room's top wall on line r), the **walls and low edges down the board** of row r (the walls since
+2026-12-18; with line r + 1, among the fronts, from 2026-12-15), then the **fronts**: the lips (a
+room's bottom wall of row r - 1), the low edges across and their rounded corners. *Why faces first:* the face is the farthest back
 of the line; a side wall and a lip meeting it close the corner over it (section 13, "Corners
 closed"). With the old dark line (`drawnBorders` off, the fallback) a wall across goes with its line
 the same way and a wall down the board is drawn before every object (`wallLineOf` is null for it).
@@ -885,7 +889,8 @@ may hide most of a face ("OK as built"). The paragraph below is the rule as buil
 Owner, 2026-12-13 night, on the mockups of `output/scratch/more87/`, the "capped" one chosen; built
 2026-12-14: a head is drawn behind the walls and objects in front of it, the walls of the two lines
 below its row's top (its room's lip, a low edge there, the top wall of the room below, and since
-2026-12-15 the walls down the board of its own row and the next) and the objects of the rows below
+2026-12-18 the walls down the board of the two rows below; of its own row and the next from
+2026-12-15) and the objects of the rows below
 whose drawing rises into its square (a street lamp under a person), and over everything behind
 it, but it never loses more than its lowest quarter: beyond that the covering part goes under the
 head. *Why:* "more realistic", and a chin behind a counter reads as standing behind it; the cap
@@ -1137,3 +1142,41 @@ are as before. Test: `border_paint_test` (the pale line and the foot on the plan
   it now that the Summit has its rope line"); the Summit's rope (section 15) stays.
 
 Pictures: `output/scratch/more93/` (before/after of the eight cases of the findings).
+
+## 17. Top walls above their line, objects in front of side walls, tops over the top wall (owner, 2026-12-18, as built)
+
+The owner's phone screenshot of book-detective-01-09 (the Bedroom's bed on row 1 rose over the
+board's top wall, which hung into row 1; the Living Room's corner sofa on rows 2 and 3 in front of
+the left wall on one row and behind it on the other) and the mockups of `output/scratch/more116/`.
+Pictures before and after: `output/scratch/more118/`.
+
+- **Every top wall stands wholly above its line** ("C"; APP-UX-078): its foot on the line, its cap
+  19 art pixels above between two rooms, 29 against the outdoors, 18 for the stations' stone. The
+  board's top wall stands on the grid's top line, above the grid (the screen leaves room for it,
+  `headroomOf`). Only a wall against a train car still hangs from its line (section 10, 16).
+  *Why:* "the top wall on the top row should be at the top row line, and slightly overflowing above
+  the whole grid. This way, the bed on the first row won't look as if it were climbing the wall."
+  He chose every top wall, not the board's edge alone, having seen the side effect: a wall now
+  covers the foot of an object and the chin of a head in the row above it (the chin at most in its
+  lowest quarter, APP-UX-063; on normal-106 the Bar's head on row 2). No floor of the area behind
+  is laid under such a wall (it stands over that square itself); its window still shows what stands
+  behind, unshifted (12.4). A tab standing on a top wall stands on its cap, but never with its middle
+  in the middle of a square (`tabFootMost`), so on a 29-pixel wall it overlaps the wall's top a
+  little. The column numbers are under the grid: nothing of them is covered.
+- **Every object in front of the walls down the board of its rows** ("G, everywhere"; APP-UX-051):
+  a wall down the board of row r goes with line r, before the objects and critters of its row. *Why:*
+  the corner sofa "appears behind the wall on row 3, but in front of the wall in row 2"; shown
+  F (walls in front of every object), G for tall objects only and G everywhere
+  (`side_walls_explained.png`), he chose G everywhere, reversing his garden bench ruling of
+  2026-12-15 ("It should be displayed behind the wall"; docs/History.md).
+- **A table's tops rise over the board's top wall** (APP-UX-079): no top is cut at a wall; each still
+  stays on its table's squares across. *Why:* a blue bowl on normal-106's worktop (row 1, column 6)
+  was cut by the board's top frame; "Rise over the top wall, add a requirement and test for it"
+  (`bowl_options.png`).
+
+Tests: `border_paint_test` (APP-UX-078: every face's span ends on its line, the board's top too;
+the pixels of a top wall above its line and the floor under it), `tall_top_row_test` (the headroom
+for the board's top wall), `zorder_test` (APP-UX-051: the sofa of rows 1 and 2 and the car of row 4
+over the walls down their rows; cat-easy-112's one-row garden bench over the wall beside it),
+`board_audit_test` (APP-UX-079: a row-1 table's top clipped a square above the board's top line),
+`window_head_test` (the sill now in the lowest quarter of the head behind).

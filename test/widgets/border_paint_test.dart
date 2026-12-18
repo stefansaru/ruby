@@ -10,6 +10,7 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ruby/data/cases.dart';
 import 'package:ruby/engine/case_text.dart';
 import 'package:ruby/engine/model.dart';
 import 'package:ruby/engine/session.dart';
@@ -124,10 +125,62 @@ int light(int rgba) =>
     (rgba >> 24 & 0xFF) + (rgba >> 16 & 0xFF) + (rgba >> 8 & 0xFF);
 
 void main() {
+  test('APP-UX-078 every top wall stands wholly above its line, the '
+      "board's top wall too; against a train car it hangs from its line", () {
+    var edge = 0;
+    var inner = 0;
+    var car = 0;
+    for (final t in <String>[
+      for (final p in casePacks.values) ...p.take(40),
+      ...catPackCases.take(60),
+      ...christmasPackCases.take(60),
+    ]) {
+      final c = parseCase(t);
+      for (var gi = 0; gi < c.grids.length; gi++) {
+        final g = GridGeometry(c.grids[gi], _box);
+        final paint = BorderPainter(
+          c,
+          gi,
+          g,
+          null,
+          BoardGround(c, gi, g, null),
+        );
+        final p = g.cell / borderArt;
+        for (final e in paint.plan.edges) {
+          if (e.kind != BorderKind.wall || e.part != WallPart.face) continue;
+          final span = paint.acrossSpan(e);
+          if (span == null) continue;
+          final line = g.rectOf(c.cells[e.owner].row, 0).top;
+          final rows = e.material == solidAcrossMaterial
+              ? lipArt
+              : e.inside
+              ? outerWallArt
+              : innerWallArt;
+          expect(span.$2 - span.$1, closeTo(rows * p, 0.01));
+          if ((span.$1 - line).abs() < 0.01) {
+            // Hanging from its line: only a room's wall against a car's.
+            expect(e.onOutline, isFalse, reason: '${c.id} ${e.cell}');
+            car++;
+            continue;
+          }
+          expect(span.$2, closeTo(line, 0.01), reason: '${c.id} ${e.cell}');
+          if (e.onOutline) {
+            edge++;
+          } else {
+            inner++;
+          }
+        }
+      }
+    }
+    expect(edge, greaterThan(0), reason: "the board's top wall");
+    expect(inner, greaterThan(0), reason: 'a top wall inside the board');
+    expect(car, greaterThanOrEqualTo(0));
+  });
+
   setUp(() => drawnBorders = true);
   tearDown(() => drawnBorders = true);
 
-  testWidgets('APP-UX-043 a top wall hangs its face into the room below; an '
+  testWidgets('APP-UX-043 APP-UX-078 a top wall stands above its line; an '
       'open door is a gap; the sofa at the top of its room is drawn over the '
       'wall at its back; a room walled on the outline, the outdoors open; '
       'the old look behind the switch', (tester) async {
@@ -141,23 +194,24 @@ void main() {
     final bare = await shot(tester, parseCase(house(sofa: false)));
 
     // In the face of the wall between the Hall and the Living Room, in the
-    // sixth column (nothing there): the wall, not the old floor. It is
-    // centred on the line, 30% of a square (owner, 2026-12-13, walls_height
-    // A): its cap above the line, in the Hall, and its foot 9 art pixels
-    // below it; further down, the Living Room's floor.
-    final face = Offset(g.rectOf(1, 5).center.dx, g.rectOf(1, 5).top + 4 * p);
+    // sixth column (nothing there): the wall, not the old floor. It stands
+    // wholly above its line, 30% of a square (owner, 2026-12-13,
+    // walls_height A; above the line since 2026-12-18, "C"): its cap and
+    // face in the Hall; under the line, the Living Room's floor.
+    final line1 = g.rectOf(1, 5).top;
+    final face = Offset(g.rectOf(1, 5).center.dx, line1 - 4 * p);
     expect(at(now, face), isNot(at(old, face)));
-    final cap = Offset(g.rectOf(0, 5).center.dx, g.rectOf(0, 5).bottom - 7 * p);
+    final cap = Offset(g.rectOf(0, 5).center.dx, line1 - 17 * p);
     expect(at(now, cap), isNot(at(old, cap)));
-    final below = Offset(g.rectOf(1, 5).center.dx, g.rectOf(1, 5).top + 16 * p);
+    final below = Offset(g.rectOf(1, 5).center.dx, line1 + 4 * p);
     expect(at(now, below), at(old, below));
     // The open door at column 2: a plain gap as wide as the opening
     // (doors B), the Living Room's own floor; beside it, the face.
-    final gap = Offset(g.rectOf(1, 1).center.dx, g.rectOf(1, 1).top + 4 * p);
+    final gap = Offset(g.rectOf(1, 1).center.dx, g.rectOf(1, 1).top - 4 * p);
     expect(at(now, gap), isNot(at(now, face)));
     final gapEdge = Offset(
       g.rectOf(1, 1).left + 6 * p,
-      g.rectOf(1, 1).top + 4 * p,
+      g.rectOf(1, 1).top - 4 * p,
     );
     // Near the opening's end the floor too: what the board without
     // borders shows there.
@@ -166,7 +220,7 @@ void main() {
     // opening, not the face.
     final door = Offset(
       g.rectOf(1, 4).left + 8 * p,
-      g.rectOf(1, 4).top + 6 * p,
+      g.rectOf(1, 4).top - 6 * p,
     );
     expect(at(now, door), isNot(at(now, face)));
     // The sofa (columns 3 and 4) is drawn over the face behind it.
@@ -194,10 +248,12 @@ void main() {
     final garden = Offset(g.rectOf(3, 0).left + p, g.rectOf(3, 0).center.dy);
     expect(light(at(old, garden)), lessThan(150));
     expect(at(now, garden), isNot(at(old, garden)));
-    // The Hall's top wall on the grid's top edge: the face hangs into the
-    // Hall (45%), its cap on the edge.
-    final top = Offset(g.rectOf(0, 5).center.dx, g.rectOf(0, 5).top + 2 * p);
+    // The Hall's top wall on the grid's top edge: standing on it, above the
+    // grid (45%; owner, 2026-12-18, "C"), the Hall's floor just under it.
+    final top = Offset(g.rectOf(0, 5).center.dx, g.rectOf(0, 5).top - 2 * p);
     expect(at(now, top), isNot(at(old, top)));
+    final under = Offset(g.rectOf(0, 5).center.dx, g.rectOf(0, 5).top + 4 * p);
+    expect(at(now, under), at(old, under));
     // The Garden's lip: inside the Living Room's bottom row, the wall.
     final lip = Offset(
       g.rectOf(2, 4).center.dx + 10 * p,
@@ -206,12 +262,10 @@ void main() {
     expect(at(now, lip), isNot(at(old, lip)));
   });
 
-  testWidgets('APP-UX-043 every wall across sits centred on its line: the '
-      'outer face rises into the square above, the lip reaches into the '
-      'square below (owner, 2026-12-13: "the wall at row 4 belongs on the '
-      'line between rows 3 and 4, overlapping row 3 a little")', (
-    tester,
-  ) async {
+  testWidgets('APP-UX-043 APP-UX-078 a lip sits centred on its line (owner, '
+      '2026-12-13: "the wall at row 4 belongs on the line between rows 3 and '
+      '4, overlapping row 3 a little"); an outer top wall stands wholly in '
+      'the square above its line (2026-12-18, "C")', (tester) async {
     await tester.runAsync(Art.load);
     addTearDown(() => Art.loaded.value = null);
     // The Garden round the Hall: over it (an outer face) and under it (a
@@ -239,21 +293,20 @@ solution A=1:1:1 B=1:2:2 V=1:3:3
     final old = await shot(tester, c, borders: false);
     for (final col in <int>[2, 3]) {
       final x = g.rectOf(0, col).center.dx;
-      // The Hall's top wall: its pixels in the Garden's square, just over
-      // the line (its cap and face, 15 of its 29 art pixels), and in the
-      // Hall's, just under it; well under it, the Hall's floor.
+      // The Hall's top wall: all of its 29 art pixels in the Garden's
+      // square, over the line; under it, the Hall's floor.
       final line = g.rectOf(1, col).top;
       expect(
         at(now, Offset(x, line - 12 * p)),
         isNot(at(old, Offset(x, line - 12 * p))),
       );
       expect(
-        at(now, Offset(x, line + 8 * p)),
-        isNot(at(old, Offset(x, line + 8 * p))),
+        at(now, Offset(x, line - 24 * p)),
+        isNot(at(old, Offset(x, line - 24 * p))),
       );
       expect(
-        at(now, Offset(x, line - 20 * p)),
-        at(old, Offset(x, line - 20 * p)),
+        at(now, Offset(x, line + 8 * p)),
+        at(old, Offset(x, line + 8 * p)),
       );
       expect(
         at(now, Offset(x, line + 24 * p)),
@@ -281,18 +334,20 @@ solution A=1:1:1 B=1:2:2 V=1:3:3
     }
   });
 
-  testWidgets("APP-UX-050 APP-UX-043 the z-order: a room's bottom wall is drawn in "
-      'front of the objects standing against it (owner, 2026-12-13, '
-      "input/zorder_bottom.png); the board's bottom edge has no wall, the "
-      "objects' foot shows (owner, 2026-12-18)", (tester) async {
-    await tester.runAsync(Art.load);
-    addTearDown(() => Art.loaded.value = null);
-    // [edge]: the sofa on the grid's last row (the edge's lip); else on the
-    // Living Room's last row over the Garden (an inner lip). [sofa] false:
-    // the same board without it.
-    String board({required bool edge, required bool sofa}) {
-      final last = sofa ? 'E.. Ed1 Ed1 E..' : 'E.. E.. E.. E..';
-      return '''
+  testWidgets(
+    "APP-UX-050 APP-UX-043 the z-order: a room's bottom wall is drawn in "
+    'front of the objects standing against it (owner, 2026-12-13, '
+    "input/zorder_bottom.png); the board's bottom edge has no wall, the "
+    "objects' foot shows (owner, 2026-12-18)",
+    (tester) async {
+      await tester.runAsync(Art.load);
+      addTearDown(() => Art.loaded.value = null);
+      // [edge]: the sofa on the grid's last row (the edge's lip); else on the
+      // Living Room's last row over the Garden (an inner lip). [sofa] false:
+      // the same board without it.
+      String board({required bool edge, required bool sofa}) {
+        final last = sofa ? 'E.. Ed1 Ed1 E..' : 'E.. E.. E.. E..';
+        return '''
 case test-border-front
 setting home_cat
 ${edge ? '' : 'area A Garden\n'}area B Hall
@@ -308,48 +363,49 @@ clue A is in B
 clue B is in E
 solution A=1:1:1 B=1:2:2 V=1:3:4
 ''';
-    }
-
-    for (final edge in <bool>[true, false]) {
-      final c = parseCase(board(edge: edge, sofa: true));
-      final g = GridGeometry(c.grids.first, _box);
-      final p = g.cell / borderArt;
-      final now = await shot(tester, c);
-      final bare = await shot(
-        tester,
-        parseCase(board(edge: edge, sofa: false)),
-      );
-      for (final col in <int>[1, 2]) {
-        final r = g.rectOf(2, col);
-        if (edge) {
-          // No wall on the board's bottom edge: the sofa's foot shows.
-          var shows = 0;
-          for (var y = 2; y < 17; y++) {
-            final foot = Offset(r.center.dx, r.bottom - y * p);
-            if (at(now, foot) != at(bare, foot)) shows++;
-          }
-          expect(shows, greaterThan(8), reason: 'col $col');
-          continue;
-        }
-        // Low in the sofa's square, inside the lip: the wall, the same
-        // with the sofa as without it (the wall hides the sofa's foot).
-        // Every pixel of the lip's own rows down the sofa's middle.
-        for (var y = 2; y < 9; y++) {
-          for (final dx in <double>[-16, -8, 0, 8, 16]) {
-            final foot = Offset(r.center.dx + dx * p, r.bottom - y * p);
-            expect(
-              at(now, foot),
-              at(bare, foot),
-              reason: 'edge $edge col $col, $y art px up',
-            );
-          }
-        }
-        // Higher up, the sofa shows.
-        final seat = Offset(r.center.dx, r.bottom - 28 * p);
-        expect(at(now, seat), isNot(at(bare, seat)), reason: 'edge $edge');
       }
-    }
-  });
+
+      for (final edge in <bool>[true, false]) {
+        final c = parseCase(board(edge: edge, sofa: true));
+        final g = GridGeometry(c.grids.first, _box);
+        final p = g.cell / borderArt;
+        final now = await shot(tester, c);
+        final bare = await shot(
+          tester,
+          parseCase(board(edge: edge, sofa: false)),
+        );
+        for (final col in <int>[1, 2]) {
+          final r = g.rectOf(2, col);
+          if (edge) {
+            // No wall on the board's bottom edge: the sofa's foot shows.
+            var shows = 0;
+            for (var y = 2; y < 17; y++) {
+              final foot = Offset(r.center.dx, r.bottom - y * p);
+              if (at(now, foot) != at(bare, foot)) shows++;
+            }
+            expect(shows, greaterThan(8), reason: 'col $col');
+            continue;
+          }
+          // Low in the sofa's square, inside the lip: the wall, the same
+          // with the sofa as without it (the wall hides the sofa's foot).
+          // Every pixel of the lip's own rows down the sofa's middle.
+          for (var y = 2; y < 9; y++) {
+            for (final dx in <double>[-16, -8, 0, 8, 16]) {
+              final foot = Offset(r.center.dx + dx * p, r.bottom - y * p);
+              expect(
+                at(now, foot),
+                at(bare, foot),
+                reason: 'edge $edge col $col, $y art px up',
+              );
+            }
+          }
+          // Higher up, the sofa shows.
+          final seat = Offset(r.center.dx, r.bottom - 28 * p);
+          expect(at(now, seat), isNot(at(bare, seat)), reason: 'edge $edge');
+        }
+      }
+    },
+  );
 
   testWidgets('APP-UX-043 a head is drawn over the walls, on the edge too', (
     tester,
@@ -419,7 +475,6 @@ solution A=1:1:1 B=1:2:2 V=1:3:4
     expect(innerWallArt / borderArt, closeTo(0.30, 0.01));
     expect(outerWallArt / borderArt, closeTo(0.45, 0.01));
     expect(innerFaceAlpha, 0.5);
-    expect(innerAboveArt * 2, closeTo(innerWallArt, 1));
     for (final m in <String>[
       'house',
       'brick',
@@ -707,7 +762,8 @@ solution A=1:1:1 B=1:2:2 V=1:3:3
     final p = g.cell / borderArt;
     final px = await shot(tester, c);
     final r = g.rectOf(1, 2);
-    final top = r.top - lipAboveArt * p;
+    // Wholly above its line since 2026-12-18 (APP-UX-078).
+    final top = r.top - lipArt * p;
     // The pale line (2 art px under the cap's top), right of the clock's
     // column and of the tab.
     // (The room's shade lies over it, so it is read against the cap.)

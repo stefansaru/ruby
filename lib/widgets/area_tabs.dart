@@ -15,10 +15,10 @@ import '../engine/wording.dart' show NameKind, words;
 import 'border_paint.dart'
     show
         borderArt,
-        innerAboveArt,
+        innerWallArt,
         lipAboveArt,
         lipArt,
-        outerAboveArt,
+        outerWallArt,
         solidAcrossMaterial;
 import 'border_plan.dart';
 import 'case_grid.dart' show GridGeometry, tabFontOf, tabNameEdge, tabOverHead;
@@ -37,6 +37,14 @@ const double tabTouchSlack = 4;
 /// than a tab on the wall's line did).
 const double tabFreeMiddle = 0.12;
 
+/// The highest a tab standing on a bottom wall stands, in pixels of [g]:
+/// never with its middle in the middle of the square, which stays the
+/// square's ([tabFreeMiddle]). On a top wall standing wholly above its line
+/// (owner, 2026-12-18, "C"; up to 29 art pixels) the tab overlaps the
+/// wall's top a little rather than take the taps of the square.
+double tabFootMost(GridGeometry g) =>
+    g.cell * (0.5 - tabFreeMiddle) - tabDepthOf(g) / 2 - 1;
+
 /// How deep the tabs of grid [g] are, across their wall: in step with the
 /// name's size ([tabFontOf]).
 double tabDepthOf(GridGeometry g) => tabFontOf(g) / 0.17 * 0.2;
@@ -54,7 +62,7 @@ const double tabLeastWidth = 80;
 /// [gridIndex] of [c] rises above that side, on the square's own side, in
 /// art pixels at [borderArt] a square: a room's bottom wall (its lip, all
 /// of it on the board's edge and against a train car, else the part above
-/// the line), the cap of the wall of a room below, a low edge (a fence, a
+/// the line), the wall of a room below (all of it since 2026-12-18), a low edge (a fence, a
 /// hedge) of the square's own area. Nothing there: no entry. A tab standing
 /// on a bottom wall stands on top of it, on its area's floor, never on the
 /// wall (owner, 2026-12-16, the player audit's F6: "Cave" lay over the
@@ -90,13 +98,15 @@ Map<int, int> _footings(CaseDef c, int gridIndex) {
             : lipAboveArt;
       case BorderKind.wall when e.part == WallPart.face && e.owner != above:
         // A wall against a train car stands wholly in its room.
+        // Every other top wall stands wholly in the square above its line
+        // (owner, 2026-12-18, "C").
         art = car(above)
             ? 0
             : e.material == solidAcrossMaterial
-            ? lipAboveArt
+            ? lipArt
             : !e.inside
-            ? innerAboveArt
-            : outerAboveArt;
+            ? innerWallArt
+            : outerWallArt;
       case BorderKind.low when e.owner == above:
         art = lowEdgeMost;
       default:
@@ -356,7 +366,7 @@ List<AreaTab> areaTabs(
           (feet[grid.cellAt[r][k]] ?? 0) * cell / borderArt,
         );
       }
-      return most;
+      return math.min(most, tabFootMost(g));
     }
 
     // Up a column from the bottom wall, the wall takes its height off the

@@ -4,6 +4,8 @@
 // on the rooftops: the Balcony, the Roofs on two squares and one above,
 // the Attic), and input/5 of 2026-12-08. Read by the tab tests and the
 // pictures of the tabs.
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:ruby/engine/case_text.dart';
 import 'package:ruby/engine/model.dart';
@@ -186,7 +188,10 @@ Map<String, int> sweepTabs(Language language) {
 /// grid [gi] rises into it, in pixels of [g]: a tab standing on that wall
 /// stands on top of it (owner, 2026-12-16, audit F6).
 double footAt(CaseDef c, GridGeometry g, int r, int k, {int gi = 0}) =>
-    (tabFeetOf(c, gi)[c.grids[gi].cellAt[r][k]] ?? 0) * g.cell / borderArt;
+    math.min(
+      (tabFeetOf(c, gi)[c.grids[gi].cellAt[r][k]] ?? 0) * g.cell / borderArt,
+      tabFootMost(g),
+    );
 
 /// Where flat tab [t], standing on the bottom wall from square ([r], [k]),
 /// has its bottom left: on top of the highest wall under its name.
