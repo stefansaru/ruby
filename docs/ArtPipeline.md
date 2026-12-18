@@ -261,6 +261,14 @@ free and edit lists are done; check_art.py passes again on the fixed files.
 **Gate 8:** the owner's OK on the page, or comments: each comment becomes a prompt change (stage
 2) and, when it is a rule, a new lesson below with its date.
 
+**Every candidate is sorted** (owner, 2026-12-16, widened 2026-12-17: "Send every good-looking (and
+factually accurate) image to sapphire basically. Don't send the rejected images that are either
+bad-looking or factually inaccurate (e.g. flying submarine or whatever)"): a candidate that looks
+good and is factually right goes to the Sapphire sprite pack (github/sapphire), chosen for the game
+or not, with a plain description (its `prompt.md`, never saying how it was made); one that looks
+bad or is wrong for its place or period is deleted. Each run puts its Sapphire candidates in
+`output/scratch/moreNN/to_sapphire/` with a `list.txt` line each, for the next Sapphire version.
+
 ## 9. Install
 
 `py -3 tool/pixellab/install_art.py [--dry-run]` lays the approved drawings into `assets/art/`
