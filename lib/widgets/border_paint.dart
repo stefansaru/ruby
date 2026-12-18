@@ -444,6 +444,51 @@ class BorderPainter {
     );
   }
 
+  /// Where each door and window was drawn in its wall at the last paint,
+  /// in board pixels, when set (null: nothing kept): the tests read it
+  /// against [openingRect] (APP-UX-082).
+  Map<Opening, Rect>? drawnOpenings;
+
+  /// Keeps where door or window [o] of a wall across was drawn ([drawnOpenings]):
+  /// as wide as its opening from [left] (the room's side), [top] to [bottom].
+  void _drew(Opening? o, double left, double top, double bottom) {
+    final kept = drawnOpenings;
+    if (o == null || kept == null) return;
+    final (a, b) = o.isDoor
+        ? _span(left, doorFrom, doorTo)
+        : _span(left, windowFrom, windowTo);
+    kept[o] = Rect.fromLTRB(a, top, b, bottom);
+  }
+
+  /// Where door or window [o] stands in its wall, in board pixels: as wide
+  /// as its opening, as deep as the wall it cuts (a wall across from its cap
+  /// to its foot, [acrossSpan]; a wall down the board its cap's width,
+  /// [sideRect], along [sideOpening]). What its light covers (owner,
+  /// 2026-12-18, build 689: the light of a Cabin's door and window was
+  /// "slightly offset lower than the door/window": it lay centred on the
+  /// line while the top wall stands above it; APP-UX-082). Null when this
+  /// painter does not draw it ([draws]).
+  Rect? openingRect(Opening o) {
+    for (final e in plan.edges) {
+      if (!identical(e.opening, o)) continue;
+      if (e.kind != BorderKind.wall) return null;
+      if (!e.across) {
+        final whole = sideRect(e);
+        final span = sideOpening(e);
+        if (whole == null || span == null) return null;
+        return Rect.fromLTRB(whole.left, span.$1, whole.right, span.$2);
+      }
+      final span = acrossSpan(e);
+      if (span == null) return null;
+      final left = _rect(e.owner < 0 ? e.cell : e.owner).left;
+      final (a, b) = o.isDoor
+          ? _span(left, doorFrom, doorTo)
+          : _span(left, windowFrom, windowTo);
+      return Rect.fromLTRB(a, span.$1, b, span.$2);
+    }
+    return null;
+  }
+
   /// Whether the painter draws [o] in its wall: a door or window in a wall
   /// it lays (a room's, on the outline too since 2026-12-13). The rest (on
   /// the outline of the outdoors, on a low edge or a blend, in a car) the
@@ -1137,6 +1182,7 @@ class BorderPainter {
     final window = o != null && !o.isDoor;
     final (wa, wb) = _span(room.left, windowFrom, windowTo);
     final sillTop = bottom - sillArt * p;
+    _drew(o, room.left, capTop, bottom);
     canvas.save();
     if (e.isGap) {
       final (a, b) = _span(room.left, doorFrom, doorTo);
@@ -1343,6 +1389,7 @@ class BorderPainter {
     final (da, db) = _span(room.left, doorFrom, doorTo);
     final (wa, wb) = _span(room.left, windowFrom, windowTo);
     final sillTop = into.bottom - sillArt * p;
+    _drew(o, room.left, into.top, into.bottom);
     // The giver lies past the line from the room: below a lip, above a top.
     final giverBelow = line > room.center.dy;
     canvas.save();
@@ -1599,6 +1646,7 @@ class BorderPainter {
     );
     final o = e.opening;
     final (from, to) = sideOpening(e) ?? (0.0, 0.0);
+    if (o != null) drawnOpenings?[o] = Rect.fromLTRB(left, from, left + w, to);
     canvas.save();
     if (o != null) {
       canvas.clipRect(

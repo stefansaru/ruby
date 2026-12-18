@@ -4272,3 +4272,16 @@ The owner's answers to output/audit_2026-12-16/report.md (multiple choice). No p
   across at its square's end (a top wall above its line, a lip, a top wall against a car).
   `sideOpening` keeps every such opening 4 art pixels clear of it. APP-UX-081, test in
   border_paint_test. Sheet in output/scratch/more118/walls_join_before_after.png. No pack changes.
+
+## The light of a door or window over the opening as drawn (2026-12-18, agent, more119)
+
+- Owner, 2026-12-18, build 689 (a Forest Cabin, a closed door and a window in its top wall): the
+  lit door or window "appears to be slightly offset lower than the door/window". The light was a
+  band centred on the line (`openingSpot`) while every top wall stands above it since that day
+  (APP-UX-078) and a side opening may move or shorten (APP-UX-081). Now the light is
+  `openingLight` (`lib/widgets/opening_light.dart`): `BorderPainter.openingRect` (the opening's
+  span by the wall's whole depth, `acrossSpan`, `sideRect`, `sideOpening`) or a car window's pane
+  (`StationPlan.windowRect`); the band only where neither draws it. APP-UX-082, test
+  `test/widgets/opening_light_test.dart` (every place of every pack: the light equals the rect
+  the painter drew; fails on main). Sheet in output/scratch/more119/
+  opening_light_before_after.png (book-detective-03-25). No pack changes.

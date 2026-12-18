@@ -201,6 +201,7 @@ Criteria* (checkboxes), *Implementation*, *Related Tests*, *Related Requirements
 | [APP-UX-079](app_requirements/ux/APP-UX-079.md) | Z-order 35: A Table's Tops Rise Over the Board's Top Wall | UX, Board, Art, Z-order | 🟡 Built, not judged on a phone |
 | [APP-UX-080](app_requirements/ux/APP-UX-080.md) | No Critter Drawn Cut at the Edge of Its Frame, No Part That Comes and Goes | UX, Board, Art, Critters | 🟡 Built, not judged on a phone |
 | [APP-UX-081](app_requirements/ux/APP-UX-081.md) | Walls That Meet Join Into One Corner: No Opening Cuts a Corner | UX, Board, Art, Walls | 🟡 Built, not judged on a phone |
+| [APP-UX-082](app_requirements/ux/APP-UX-082.md) | The Light of a Door or Window Covers Exactly the Opening as Drawn | UX, Board, Walls, Help | 🟡 Built, not judged on a phone |
 
 ### App — Purchase
 

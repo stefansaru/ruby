@@ -4,8 +4,9 @@ import '../engine/lesson.dart';
 import '../engine/model.dart';
 import '../engine/wording.dart';
 import '../theme/faces.dart';
-import '../widgets/border_paint.dart' show openingSpot;
+import '../widgets/art.dart';
 import '../widgets/case_grid.dart';
+import '../widgets/opening_light.dart';
 import 'lesson_focus.dart';
 
 /// Where what a lesson's step speaks of is on the screen (APP-GAM-008):
@@ -117,19 +118,16 @@ class LessonSpots {
     return clipRects(all, window);
   }
 
-  /// Where door or window [o] is on the screen: a band along its side of its
-  /// square, as wide as its opening ([openingSpot]).
+  /// Where door or window [o] is on the screen: over the opening as the
+  /// board draws it ([openingLight], APP-UX-082).
   List<Rect> openingRects(Opening o) {
     final c = caseOf();
     final at = c.cells[o.cell];
     final box = gridKeys[at.grid].currentContext?.findRenderObject();
     if (box is! RenderBox || !box.hasSize) return const <Rect>[];
-    final square = GridGeometry(
-      c.grids[at.grid],
-      box.size,
-      numbers: numbers(),
-    ).rectOf(at.row, at.col);
-    final rect = onScreen(box, openingSpot(square, o.side, door: o.isDoor));
+    final g = GridGeometry(c.grids[at.grid], box.size, numbers: numbers());
+    final lit = openingLight(c, at.grid, g, o, art: Art.loaded.value);
+    final rect = onScreen(box, lit);
     return rect == null ? const <Rect>[] : <Rect>[rect];
   }
 

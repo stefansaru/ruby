@@ -496,19 +496,72 @@ class StationPlan {
     _ends(canvas, rectOf, p, shift);
   }
 
-  /// One car's shell, rim, windows.
-  void _shell(
-    Canvas canvas,
+  /// Where each car window was drawn at the last paint, unmoved by its
+  /// car's bob, when set (null: nothing kept): the tests read it against
+  /// [windowRect] (APP-UX-082).
+  Map<Opening, Rect>? drawnWindows;
+
+  /// Where car window [o] is drawn on its car's rim, unmoved by its bob
+  /// (its light: APP-UX-082); null when no car draws it.
+  Rect? windowRect(Opening o, Rect Function(int, int) rectOf, double cell) {
+    if (o.isDoor || !carCells.contains(o.cell)) return null;
+    final squares = _byArea[c.cells[o.cell].area];
+    final shape = squares == null
+        ? null
+        : _shellOf(rectOf, cell / _px, squares);
+    if (shape == null) return null;
+    final x = c.cells[o.cell];
+    if (!shape.body.contains(x)) return null;
+    return _paneOf(o, rectOf(x.row, x.col), shape.shell, cell / _px);
+  }
+
+  /// The pane of car window [o] on square [rect] of a car of [shell]; null
+  /// when it is not on the car's long sides.
+  Rect? _paneOf(Opening o, Rect rect, Rect shell, double p) {
+    final along = down
+        ? (o.side == Side.west || o.side == Side.east)
+        : (o.side == Side.north || o.side == Side.south);
+    if (!along) return null;
+    return switch (o.side) {
+      Side.west => Rect.fromLTRB(
+        shell.left + p,
+        rect.top + 8 * p,
+        shell.left + 3 * p,
+        rect.bottom - 8 * p,
+      ),
+      Side.east => Rect.fromLTRB(
+        shell.right - 3 * p,
+        rect.top + 8 * p,
+        shell.right - p,
+        rect.bottom - 8 * p,
+      ),
+      Side.north => Rect.fromLTRB(
+        rect.left + 8 * p,
+        shell.top + p,
+        rect.right - 8 * p,
+        shell.top + 3 * p,
+      ),
+      Side.south => Rect.fromLTRB(
+        rect.left + 8 * p,
+        shell.bottom - 3 * p,
+        rect.right - 8 * p,
+        shell.bottom - p,
+      ),
+    };
+  }
+
+  /// One car's shell over [squares] (its nose left out of its body), the
+  /// box of its body and the side its nose opens on; null without a body.
+  ({List<Cell> body, Rect box, Rect shell, Side? open})? _shellOf(
     Rect Function(int, int) rectOf,
     double p,
-    ShellColours colours,
     List<Cell> squares,
   ) {
     final nose = squares.where(
       (Cell x) => x.kind >= 0 && c.kinds[x.kind].name == trainNoseKind,
     );
     final body = squares.where((Cell x) => !nose.contains(x)).toList();
-    if (body.isEmpty) return;
+    if (body.isEmpty) return null;
     var box = rectOf(body.first.row, body.first.col);
     for (final x in body) {
       box = box.expandToInclude(rectOf(x.row, x.col));
@@ -562,6 +615,20 @@ class StationPlan {
         ),
       };
     }
+    return (body: body, box: box, shell: shell, open: open);
+  }
+
+  /// One car's shell, rim, windows.
+  void _shell(
+    Canvas canvas,
+    Rect Function(int, int) rectOf,
+    double p,
+    ShellColours colours,
+    List<Cell> squares,
+  ) {
+    final shape = _shellOf(rectOf, p, squares);
+    if (shape == null) return;
+    final (:body, :box, :shell, :open) = shape;
     final round = Radius.circular(5 * p);
     final rrect = RRect.fromRectAndCorners(
       shell,
@@ -622,36 +689,9 @@ class StationPlan {
       final rect = rectOf(x.row, x.col);
       for (final o in c.openings) {
         if (o.cell != x.index || o.isDoor) continue;
-        final along = down
-            ? (o.side == Side.west || o.side == Side.east)
-            : (o.side == Side.north || o.side == Side.south);
-        if (!along) continue;
-        final pane = switch (o.side) {
-          Side.west => Rect.fromLTRB(
-            shell.left + p,
-            rect.top + 8 * p,
-            shell.left + 3 * p,
-            rect.bottom - 8 * p,
-          ),
-          Side.east => Rect.fromLTRB(
-            shell.right - 3 * p,
-            rect.top + 8 * p,
-            shell.right - p,
-            rect.bottom - 8 * p,
-          ),
-          Side.north => Rect.fromLTRB(
-            rect.left + 8 * p,
-            shell.top + p,
-            rect.right - 8 * p,
-            shell.top + 3 * p,
-          ),
-          Side.south => Rect.fromLTRB(
-            rect.left + 8 * p,
-            shell.bottom - 3 * p,
-            rect.right - 8 * p,
-            shell.bottom - p,
-          ),
-        };
+        final pane = _paneOf(o, rect, shell, p);
+        if (pane == null) continue;
+        drawnWindows?[o] = pane;
         canvas.drawRect(pane, Paint()..color = _window);
       }
     }
