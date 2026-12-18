@@ -14,6 +14,7 @@ import '../engine/case_text.dart';
 import '../engine/model.dart' show CaseDef;
 import '../engine/session.dart';
 import '../engine/wording.dart' show Mode;
+import 'art.dart';
 import 'board_life.dart';
 import 'case_grid.dart';
 import 'motion.dart';
@@ -70,6 +71,13 @@ class DoorScene extends StatefulWidget {
         ],
     ];
   }
+
+  /// Whether the scene may show: its drawings are in, or their load has
+  /// ended without them (the drawn-in-code board of before). While they
+  /// load the door's own panel shows in the scene's place, nothing on it
+  /// (smoke test 2026-12-18: grey boxes with labels for 5 s on a first
+  /// start; APP-UX-021).
+  static bool get artReady => Art.loaded.value != null || !Art.loading.value;
 
   @override
   State<DoorScene> createState() => _DoorSceneState();
@@ -131,17 +139,26 @@ class _DoorSceneState extends State<DoorScene>
     child: ExcludeSemantics(
       child: ClipRect(
         child: Center(
-          child: CaseGrid(
-            key: ValueKey<String>('door-scene-${widget.mode.name}'),
-            session: session,
-            gridIndex: 0,
-            onTapCell: (_) {},
-            mode: widget.mode,
-            heads: widget.heads,
-            numbers: false,
-            scene: true,
-            tints: DoorScene.tintsOf(widget.mode, session),
-            life: _life,
+          child: ListenableBuilder(
+            listenable: Listenable.merge(<Listenable>[Art.loading, Art.loaded]),
+            // Laid out all along, so that the door keeps its height.
+            builder: (context, grid) => Visibility.maintain(
+              key: const ValueKey<String>('door-scene-shown'),
+              visible: DoorScene.artReady,
+              child: grid!,
+            ),
+            child: CaseGrid(
+              key: ValueKey<String>('door-scene-${widget.mode.name}'),
+              session: session,
+              gridIndex: 0,
+              onTapCell: (_) {},
+              mode: widget.mode,
+              heads: widget.heads,
+              numbers: false,
+              scene: true,
+              tints: DoorScene.tintsOf(widget.mode, session),
+              life: _life,
+            ),
           ),
         ),
       ),

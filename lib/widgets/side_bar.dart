@@ -93,12 +93,16 @@ class _BarScaffoldState extends State<BarScaffold> {
     }
     final source = bar as SideBarSource;
     final under = source.under;
+    final wood =
+        Art.loaded.value?.panelOf(UiArt.panelBar, ModeLook.of(context).name) !=
+        null;
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      // The phone's own bar lies over the paper, or over the wood of the
-      // tabs' strip.
-      value: under == null
-          ? SystemUiOverlayStyle.dark
-          : SystemUiOverlayStyle.light,
+      // The phone's own bar lies wholly over the wood: the side bar's at its
+      // left, the tabs' strip or the top strip across the page. Light icons
+      // there (smoke test 2026-12-18: the clock was black on the dark rail,
+      // the page's paper having asked for dark ones; APP-UX-033); dark over
+      // Material's plain bar when the wood is not drawn.
+      value: wood ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark,
       // Not a Scaffold round the two: the page's own Scaffold must be the
       // outermost, so that a snack bar shows over the page, above its
       // bottom bar, as in portrait.
@@ -116,14 +120,11 @@ class _BarScaffoldState extends State<BarScaffold> {
                 removeLeft: true,
                 child: Scaffold(
                   backgroundColor: Colors.transparent,
-                  appBar: under == null ? null : _UnderStrip(under),
-                  // Clear of the phone's bar above (when nothing is) and of
-                  // a notch on the right.
-                  body: SafeArea(
-                    top: under == null,
-                    bottom: false,
-                    child: body,
-                  ),
+                  appBar: under == null
+                      ? const _TopStrip()
+                      : _UnderStrip(under),
+                  // Clear of a notch on the right.
+                  body: SafeArea(top: false, bottom: false, child: body),
                   bottomNavigationBar: bottom,
                 ),
               ),
@@ -339,6 +340,26 @@ class _UnderStrip extends StatelessWidget implements PreferredSizeWidget {
         padding: EdgeInsets.only(top: pad.top, right: pad.right),
         child: SizedBox(height: child.preferredSize.height, child: child),
       ),
+    );
+  }
+}
+
+/// The wood across the top of the page under the phone's own bar, as tall
+/// as that bar, when nothing lies under the side bar: the phone's clock and
+/// icons then stand on wood from end to end, light (smoke test 2026-12-18).
+/// Nothing when the phone has no bar there.
+class _TopStrip extends StatelessWidget implements PreferredSizeWidget {
+  const _TopStrip();
+
+  @override
+  Size get preferredSize => Size.zero;
+
+  @override
+  Widget build(BuildContext context) {
+    final top = MediaQuery.paddingOf(context).top;
+    if (top <= 0) return const SizedBox.shrink();
+    return _Wood(
+      child: SizedBox(key: const ValueKey<String>('side-top'), height: top),
     );
   }
 }

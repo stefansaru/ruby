@@ -4224,3 +4224,12 @@ The owner's answers to output/audit_2026-12-16/report.md (multiple choice). No p
   spider none; a sitting bird a faint one at its feet (the sparrow's new). Tests
   `test/widgets/critter_feet_test.dart`. Pictures of every kind, before and after, at 4x in
   output/scratch/more117. No pack changes.
+
+## The two small things of the smoke test (2026-12-18, agent)
+
+- Owner, 2026-12-18: fix both before bravo. The doors' grey placeholders on a first start: a door's
+  scene is laid out but hidden while the drawings load, its panel showing; it shows once they are
+  in or have failed (`DoorScene.artReady`, APP-UX-021). The black clock on the dark rail in
+  landscape: a strip of the bar's wood across the page under the phone's bar (`side-top`), and
+  light icons over the wood (`BarScaffold`, APP-UX-033); portrait unchanged. Tests in
+  door_scene_test and landscape_bar_test. No pack changes.
