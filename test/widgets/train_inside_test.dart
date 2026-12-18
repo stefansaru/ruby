@@ -72,7 +72,7 @@ bool reddish(int rgba) {
 }
 
 void main() {
-  testWidgets('APP-UX-043 the objects inside a car are drawn over its '
+  testWidgets('APP-UX-046 APP-UX-043 the objects inside a car are drawn over its '
       "shell's rim (owner, 2026-12-13: \"chairs appear behind the train "
       'outer shell")', (tester) async {
     await tester.runAsync(Art.load);

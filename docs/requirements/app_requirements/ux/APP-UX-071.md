@@ -12,7 +12,7 @@ A hint's marks (ticks, rings, the green pulse), then the magnifying glass, then 
 The player must see a hint's mark and the glass over what they point at (docs/features/Hints.md; APP-GAM-016; docs/Borders.md 12.1, items 20 to 22).
 
 ## Acceptance Criteria
-- [x] NONE yet: read on the pictures of output/scratch/more110/ (not pinned by a test, 2026-12-18).
+- [ ] Not yet pinned by a test: read on the pictures of output/scratch/more110/ (not pinned by a test, 2026-12-18).
 - [ ] Judged on a phone
 
 ## Implementation

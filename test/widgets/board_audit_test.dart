@@ -191,7 +191,7 @@ void main() {
     ], isEmpty);
   });
 
-  testWidgets('APP-UX-038 a table takes the first top that fits its face and '
+  testWidgets('APP-UX-054 APP-UX-038 a table takes the first top that fits its face and '
       'stands clear of its squares and of a name; tops are cut at the '
       "table's own squares", (tester) async {
     final c = parseCase(_kitchen);

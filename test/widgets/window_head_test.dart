@@ -144,7 +144,7 @@ void _expectThrough((int, int, int, int, int) n) {
 void main() {
   tearDown(() => headsInDepth = true);
 
-  testWidgets('APP-UX-043 a head behind a top wall shows through its window, '
+  testWidgets('APP-UX-064 APP-UX-043 a head behind a top wall shows through its window, '
       'the wall beside it still covers its chin', (tester) async {
     await tester.runAsync(Art.load);
     addTearDown(() => Art.loaded.value = null);
@@ -157,7 +157,7 @@ void main() {
     _expectThrough(n);
   });
 
-  testWidgets("APP-UX-043 a head behind its room's front wall shows through "
+  testWidgets("APP-UX-064 APP-UX-043 a head behind its room's front wall shows through "
       'its window, under the glass', (tester) async {
     await tester.runAsync(Art.load);
     addTearDown(() => Art.loaded.value = null);

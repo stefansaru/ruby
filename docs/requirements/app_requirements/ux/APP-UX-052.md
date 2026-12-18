@@ -2,7 +2,7 @@
 
 **Tags:** UX, Board, Art, Z-order
 **Status:** 🟡 Built, not judged on a phone (written 2026-12-18, the z-order requirements)
-**Checked by tests:** no
+**Checked by tests:** yes (a test whose name starts with the id; `test/requirements_test.dart`)
 **NORM Sources:** (derived; no normative register exists yet)
 
 ## Requirement
@@ -12,7 +12,7 @@ Every wall and low edge belongs to one line across the board and is drawn when t
 The face is the farthest back of the line; a side wall and a lip meeting it close the corner over it (owner, 2026-12-13, round 7, "Corners closed"; docs/Borders.md 12.2). A low edge down the board under the objects of its row is as built since 2026-12-13, not ruled by the owner either way.
 
 ## Acceptance Criteria
-- [x] `test/widgets/wall_order_test.dart`: the tests starting "APP-UX-052".
+- [x] `test/widgets/wall_order_test.dart`: "APP-UX-052 APP-UX-038 each wall across is drawn after the objects of the rows above".
 - [ ] Judged on a phone
 
 ## Implementation

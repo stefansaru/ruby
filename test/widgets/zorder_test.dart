@@ -21,6 +21,7 @@ import 'package:ruby/widgets/border_plan.dart';
 import 'package:ruby/widgets/case_grid.dart';
 import 'package:ruby/widgets/floor_paint.dart';
 import 'package:ruby/widgets/grid_light.dart' show Shade;
+import 'package:ruby/widgets/ski_lift_paint.dart' show LiftLine, cableInk;
 
 const Size _box = Size(420, 420);
 
@@ -133,6 +134,21 @@ List<int> _where(List<Call> calls, bool Function(Call call) test) => <int>[
     if (test(calls[i])) i,
 ];
 
+/// The first case of the three modes' packs that [test] accepts.
+(Mode, CaseDef) _firstCase(bool Function(CaseDef c) test) {
+  for (final (mode, texts) in <(Mode, List<String>)>[
+    (Mode.detective, <String>[for (final p in casePacks.values) ...p]),
+    (Mode.cat, catPackCases),
+    (Mode.christmas, christmasPackCases),
+  ]) {
+    for (final t in texts) {
+      final c = parseCase(t);
+      if (test(c)) return (mode, c);
+    }
+  }
+  throw StateError('no case');
+}
+
 (Mode, CaseDef) _case(String id) {
   // The two cases as they were made on 2026-12-14, before the packs were
   // made again that night (R26): the test reads their boards, not the packs'.
@@ -165,153 +181,97 @@ void main() {
   });
   tearDown(() => headsInDepth = true);
 
-  testWidgets('APP-UX-043 the z-order pair by pair (docs/Borders.md 12): '
-      'floors under grid lines under walls; the back walls under the '
-      'objects of their row, the walls down the board over them (2026-12-15); '
-      'the front walls over the objects of '
-      'their row; highlights and crosses over every object and wall; heads '
-      'over all of them; the tabs last', (tester) async {
-    await tester.runAsync(Art.load);
-    addTearDown(() => Art.loaded.value = null);
-    final art = Art.loaded.value!;
-    // The house and garage of output/scratch/more80/side_walls.png: the
-    // Living Room's sofa against the Bedroom's side wall.
-    final (mode, c) = _case('cat-tutorial-001');
-    final s = CaseSession(c);
-    for (var p = 0; p < c.people.length - 1; p++) {
-      s.place(p, c.solution![p]);
-    }
-    final lit = c.cells.firstWhere((Cell x) => x.kind >= 0).index;
-    await _pump(
-      tester,
-      s,
-      mode,
-      marks: GridMarks(letter: 'A', squares: <int>{lit}),
-    );
-    final calls = _calls(tester);
-    final g = GridGeometry(c.grids.first, _box);
-    final plan = BorderPlan.of(c, 0);
-    Set<ui.Image> pieces(String part) => <ui.Image>{
-      for (final e in plan.edges)
-        if (e.material != null)
-          if (art.drawing('borders/${e.material}_$part') case final ui.Image i)
-            i,
-    };
+  // The pairs of docs/Borders.md 12.1, one test per requirement (2026-12-18,
+  // owner: "One requirement per rule"), all read off cat-tutorial-001.
+  void under(Map<String, List<int>> k, String a, String b) =>
+      expect(k[a]!.last, lessThan(k[b]!.first), reason: '$a under $b');
 
-    final floors = _drawing(calls, <ui.Image>{
-      for (final a in c.areas)
-        if (art.floor(a.name, c.setting) case final ui.Image i) i,
-      if (PaintedFloors.of(c, 0).image case final ui.Image painted) painted,
-    });
-    final gridLines = _where(
-      calls,
-      (Call k) =>
-          k.$1 == #drawRect &&
-          (k.$2[1] as Paint).color.toARGB32() == gridDark.toARGB32(),
-    );
-    final faces = _drawing(calls, pieces('face'));
-    final caps = _drawing(calls, pieces('cap'));
-    final lips = _drawing(calls, pieces('lip'));
-    final walls = <int>[...faces, ...caps, ...lips]..sort();
-    final objects = _objects(calls, art);
-    final heads = _drawing(calls, <ui.Image>{
-      for (var p = 0; p < c.people.length - 1; p++)
-        if (pieceOf(art, c.people[p], mode, findOf(c, mode), heads: true).image
-            case final ui.Image i)
-          i,
-    });
-    final highlights = _where(
-      calls,
-      (Call k) =>
-          k.$1 == #drawRect &&
-          (k.$2[1] as Paint).color.toARGB32() == 0x55FFD54F,
-    );
-    final crosses = _where(
-      calls,
-      (Call k) =>
-          k.$1 == #drawLine &&
-          (k.$2[2] as Paint).color.toARGB32() == 0x99FFFFFF,
-    );
-    final tabs = _where(calls, (Call k) => k.$1 == #drawPath);
-    // The shade of the rooms (APP-UX-037): a square's black at its room's
-    // level (2026-12-16, the pair the audit of 2026-12-15 found untested).
-    final dims = <int>{for (final d in Shade.values) (d.dim * 255).round()};
-    final shade = _where(calls, (Call k) {
-      if (k.$1 != #drawRect) return false;
-      final colour = (k.$2[1] as Paint).color.toARGB32();
-      return colour & 0xFFFFFF == 0 && dims.contains(colour >> 24 & 0xFF);
-    });
-    for (final (name, group) in <(String, List<int>)>[
-      ('floors', floors),
-      ('grid lines', gridLines),
-      ('faces', faces),
-      ('caps', caps),
-      ('objects', objects),
-      ('heads', heads),
-      ('highlights', highlights),
-      ('crosses', crosses),
-      ('tabs', tabs),
-      ('shade', shade),
-    ]) {
-      expect(group, isNotEmpty, reason: name);
-    }
-    void under(String a, List<int> x, String b, List<int> y) =>
-        expect(x.last, lessThan(y.first), reason: '$a under $b');
-    under('floors', floors, 'grid lines', gridLines);
-    under('grid lines', gridLines, 'walls', walls);
-    under('objects', objects, 'highlights', highlights);
-    under('walls', walls, 'highlights', highlights);
-    under('highlights', highlights, 'heads', heads);
-    under('objects', objects, 'crosses', crosses);
-    under('walls', walls, 'crosses', crosses);
-    under('objects', objects, 'heads', heads);
-    under('walls', walls, 'heads', heads);
-    under('heads', heads, 'tabs', tabs);
-    // The shade over the floors, the walls and the objects, under the
-    // heads (docs/Borders.md 12.1, item 14).
-    under('objects', objects, 'shade', shade);
-    under('walls', walls, 'shade', shade);
-    under('shade', shade, 'heads', heads);
+  testWidgets('APP-UX-044 the floors under the grid lines', (tester) async {
+    final k = await _pairs(tester);
+    under(k, 'floors', 'grid lines');
+  });
 
-    // By row: the car stands on the bottom row (row 4). The walls down the
-    // board on its row and the top faces of the rows above are drawn
-    // before it; no wall on the board's bottom edge in front of it (owner,
-    // 2026-12-18, "B, no bottom wall"; from 2026-12-13 until then drawn
-    // after it, input/zorder_bottom.png). The walls' own rectangles are the
-    // board's (an object's drawing is laid in a frame of its own).
-    String? key(int call) => art.keyOf(calls[call].$2.first as Object);
-    final car = objects.singleWhere((int o) => key(o)!.contains('car'));
-    final sofa = objects.singleWhere((int o) => key(o)!.contains('sofa'));
-    final top = g.rectOf(0, 0).top;
-    int rowOf(int call) =>
-        (((calls[call].$2[2] as Rect).center.dy - top) / g.cell).floor();
-    final bottomEdge = g.rectOf(3, 0).bottom;
-    // The walls down the board in front of the objects of their row since
-    // 2026-12-15 (owner: "the garden bench ... should be displayed behind
-    // the wall"; `sideWallsInFront`).
-    for (final w in caps.where((int w) => rowOf(w) == 3)) {
-      expect(w, greaterThan(car), reason: 'a wall down row 4 over the car');
-    }
-    for (final w in faces) {
+  testWidgets('APP-UX-045 the grid lines under the walls and the objects', (
+    tester,
+  ) async {
+    final k = await _pairs(tester);
+    under(k, 'grid lines', 'walls');
+    under(k, 'grid lines', 'objects');
+  });
+
+  testWidgets('APP-UX-049 a back wall under the objects of its row: the top '
+      'faces under the car of row 4, the walls of row 1 under the sofa', (
+    tester,
+  ) async {
+    final k = await _pairs(tester);
+    final car = k['car']!.single;
+    final sofa = k['sofa']!.single;
+    for (final w in k['faces']!) {
       expect(w, lessThan(car), reason: 'a top wall under the car');
     }
-    final edgeLips = lips.where(
-      (int w) =>
-          ((calls[w].$2[2] as Rect).bottom - bottomEdge).abs() < g.cell / 4,
-    );
-    expect(edgeLips, isEmpty, reason: "no wall on the board's bottom edge");
-    // The sofa on rows 1 and 2: the top faces of row 1 under it; the walls
-    // down row 1 under it, those down its bottom row 2 over it (side walls
-    // B since 2026-12-15: a wall beside an object stands in front of it).
-    for (final w in <int>[
-      ...faces.where((int w) => rowOf(w) == 0),
-      ...caps.where((int w) => rowOf(w) == 0),
-    ]) {
+    for (final w in <int>[...k['faces 0']!, ...k['caps 0']!]) {
       expect(w, lessThan(sofa), reason: 'a wall of row 1 under it');
     }
-    for (final w in caps.where((int w) => rowOf(w) == 1)) {
-      expect(w, greaterThan(sofa), reason: 'a wall down row 2 over it');
+  });
+
+  testWidgets('APP-UX-051 a wall down the board over the objects of its row: '
+      'the walls down row 4 over the car, down row 2 over the sofa of rows 1 '
+      'and 2 (side walls B, 2026-12-15)', (tester) async {
+    final k = await _pairs(tester);
+    expect(k['caps 3'], isNotEmpty);
+    expect(k['caps 1'], isNotEmpty);
+    for (final w in k['caps 3']!) {
+      expect(w, greaterThan(k['car']!.single), reason: 'down row 4');
     }
+    for (final w in k['caps 1']!) {
+      expect(w, greaterThan(k['sofa']!.single), reason: 'down row 2');
+    }
+  });
+
+  testWidgets('APP-UX-056 no wall on the bottom edge', (tester) async {
+    final k = await _pairs(tester);
+    expect(k['edge lips'], isEmpty, reason: "no wall on the board's bottom");
+  });
+
+  testWidgets('APP-UX-058 the shade over the objects and walls, under the '
+      'heads', (tester) async {
+    final k = await _pairs(tester);
+    under(k, 'objects', 'shade');
+    under(k, 'walls', 'shade');
+    under(k, 'shade', 'heads');
+  });
+
+  testWidgets("APP-UX-059 a hint's lights over the objects and walls, under "
+      'the heads', (tester) async {
+    final k = await _pairs(tester);
+    under(k, 'objects', 'highlights');
+    under(k, 'walls', 'highlights');
+    under(k, 'shade', 'highlights');
+    under(k, 'highlights', 'heads');
+  });
+
+  testWidgets('APP-UX-061 the heads over every object and wall', (
+    tester,
+  ) async {
+    final k = await _pairs(tester);
+    under(k, 'objects', 'heads');
+    under(k, 'walls', 'heads');
+  });
+
+  testWidgets('APP-UX-070 the crosses over the heads, the objects and the '
+      'walls', (tester) async {
+    final k = await _pairs(tester);
+    under(k, 'objects', 'crosses');
+    under(k, 'walls', 'crosses');
+    under(k, 'heads', 'crosses');
+  });
+
+  testWidgets('APP-UX-072 the tabs over the heads and the crosses', (
+    tester,
+  ) async {
+    final k = await _pairs(tester);
+    under(k, 'heads', 'tabs');
+    under(k, 'crosses', 'tabs');
   });
 
   testWidgets(
@@ -339,77 +299,286 @@ void main() {
     expect(fronts, greaterThan(0), reason: 'a front wall after the critter');
   });
 
-  testWidgets('APP-UX-043 the rain over the objects and the heads, under the '
-      'crosses (docs/Borders.md 12.1, items 18 and 19; 2026-12-16)', (
-    tester,
-  ) async {
+  testWidgets(
+    'APP-UX-069 APP-UX-043 the rain over the objects and the heads, under the '
+    'crosses (docs/Borders.md 12.1, items 18 and 19; 2026-12-16)',
+    (tester) async {
+      await tester.runAsync(Art.load);
+      addTearDown(() => Art.loaded.value = null);
+      final art = Art.loaded.value!;
+      // The first Detective case of the packs with rain and an area in the
+      // open, read in the middle of its first shower.
+      late CaseDef c;
+      late WeatherPlan plan;
+      for (final t in <String>[for (final p in casePacks.values) ...p]) {
+        final x = parseCase(t);
+        final w = WeatherPlan.of(x, Mode.detective);
+        if (w.kind != Weather.rain) continue;
+        if (x.grids.length != 1) continue;
+        c = x;
+        plan = w;
+        break;
+      }
+      final (from, to) = plan.spells.first;
+      final life = ValueNotifier<double>((from + to) / 2);
+      expect(plan.fallingAt(life.value), isTrue);
+      final s = CaseSession(c);
+      s.place(0, c.solution![0]);
+      await _pump(tester, s, Mode.detective, life: life);
+      final calls = _calls(tester);
+      final rain = _where(
+        calls,
+        (Call k) =>
+            k.$1 == #drawRawPoints &&
+            (k.$2[2] as Paint).color.toARGB32() == 0xB3AEE6F5,
+      );
+      final heads = _drawing(calls, <ui.Image>{
+        if (pieceOf(
+              art,
+              c.people[0],
+              Mode.detective,
+              findOf(c, Mode.detective),
+              heads: true,
+            ).image
+            case final ui.Image i)
+          i,
+      });
+      final crosses = _where(
+        calls,
+        (Call k) =>
+            k.$1 == #drawLine &&
+            (k.$2[2] as Paint).color.toARGB32() == 0x99FFFFFF,
+      );
+      final objects = _objects(calls, art);
+      expect(rain, isNotEmpty, reason: c.id);
+      expect(heads, isNotEmpty);
+      expect(crosses, isNotEmpty);
+      expect(objects, isNotEmpty);
+      expect(objects.last, lessThan(rain.first), reason: 'objects under rain');
+      expect(heads.last, lessThan(rain.first), reason: 'heads under rain');
+      expect(rain.last, lessThan(crosses.first), reason: 'rain under crosses');
+    },
+  );
+
+  testWidgets(
+    'APP-UX-064 APP-UX-043 a window shows what stands behind it: the life ring '
+    "on the Deck drawn again, unshifted, in the pane of the Hold's wall (owner, "
+    '2026-12-14, R26-1)',
+    (tester) async {
+      await tester.runAsync(Art.load);
+      addTearDown(() => Art.loaded.value = null);
+      final art = Art.loaded.value!;
+      final (mode, c) = _case('tutorial-008');
+      await _pump(tester, CaseSession(c), mode);
+      final ring = art.drawing('objects/life_ring')!;
+      // Once in its square, once through the window below it.
+      expect(_drawing(_calls(tester), <ui.Image>{ring}), hasLength(2));
+    },
+  );
+
+  testWidgets('APP-UX-047 the shadows under every object', (tester) async {
     await tester.runAsync(Art.load);
     addTearDown(() => Art.loaded.value = null);
     final art = Art.loaded.value!;
-    // The first Detective case of the packs with rain and an area in the
-    // open, read in the middle of its first shower.
-    late CaseDef c;
-    late WeatherPlan plan;
-    for (final t in <String>[for (final p in casePacks.values) ...p]) {
-      final x = parseCase(t);
-      final w = WeatherPlan.of(x, Mode.detective);
-      if (w.kind != Weather.rain) continue;
-      if (x.grids.length != 1) continue;
-      c = x;
-      plan = w;
-      break;
-    }
-    final (from, to) = plan.spells.first;
-    final life = ValueNotifier<double>((from + to) / 2);
-    expect(plan.fallingAt(life.value), isTrue);
-    final s = CaseSession(c);
-    s.place(0, c.solution![0]);
-    await _pump(tester, s, Mode.detective, life: life);
+    final (mode, c) = _case('cat-tutorial-001');
+    await _pump(tester, CaseSession(c), mode);
     final calls = _calls(tester);
-    final rain = _where(
+    // The one layer of shadows: an image of no drawing, in black.
+    final shadows = _where(
       calls,
       (Call k) =>
-          k.$1 == #drawRawPoints &&
-          (k.$2[2] as Paint).color.toARGB32() == 0xB3AEE6F5,
+          k.$1 == #drawImageRect &&
+          art.keyOf(k.$2.first as Object) == null &&
+          (k.$2[3] as Paint).color.toARGB32() & 0xFFFFFF == 0 &&
+          (k.$2[3] as Paint).color.a > 0,
     );
+    final objects = _objects(calls, art);
+    expect(shadows, hasLength(1));
+    expect(objects, isNotEmpty);
+    expect(shadows.single, lessThan(objects.first));
+  });
+
+  testWidgets('APP-UX-048 the objects row by row: a lower one after a higher '
+      'one, every pack case of a sample', (tester) async {
+    await tester.runAsync(Art.load);
+    addTearDown(() => Art.loaded.value = null);
+    final art = Art.loaded.value!;
+    var pairs = 0;
+    for (final id in <String>[
+      'cat-tutorial-001',
+      'cat-tutorial-011',
+      'tutorial-008',
+      'book-detective-07-61',
+    ]) {
+      final (mode, c) = _case(id);
+      await _pump(tester, CaseSession(c), mode);
+      final calls = _calls(tester);
+      final board = _onBoard(calls);
+      final g = GridGeometry(c.grids.first, _box);
+      final top = g.rectOf(0, 0).top;
+      // An object's row: where its foot stands (its drawing's bottom).
+      final feet = <int>[
+        for (final o in _objects(calls, art))
+          if (!art.keyOf(calls[o].$2.first as Object)!.startsWith('tops/'))
+            ((board[o]!.bottom - g.cell / 4 - top) / g.cell).floor(),
+      ];
+      for (var i = 1; i < feet.length; i++) {
+        expect(feet[i], greaterThanOrEqualTo(feet[i - 1]), reason: '$id $i');
+        pairs++;
+      }
+    }
+    expect(pairs, greaterThan(10));
+  });
+
+  testWidgets('APP-UX-055 the smoke right after its object, under the objects '
+      'of the rows below and every head', (tester) async {
+    await tester.runAsync(Art.load);
+    addTearDown(() => Art.loaded.value = null);
+    final art = Art.loaded.value!;
+    // The first Cats case with a chimney, solved.
+    final c = catPackCases
+        .map(parseCase)
+        .firstWhere(
+          (CaseDef x) =>
+              x.grids.length == 1 && x.kinds.any((k) => k.name == 'chimney'),
+        );
+    final s = CaseSession(c);
+    for (var p = 0; p < c.people.length; p++) {
+      s.place(p, c.solution![p]);
+    }
+    final life = ValueNotifier<double>(0.5);
+    await _pump(tester, s, Mode.cat, life: life);
+    final calls = _calls(tester);
+    final smoke = _where(
+      calls,
+      (Call k) =>
+          k.$1 == #drawRect &&
+          (k.$2[1] as Paint).color.toARGB32() & 0xFFFFFF == 0xC2BCBF,
+    );
+    expect(smoke, isNotEmpty, reason: c.id);
+    final chimney = art.drawing('objects/chimney');
+    final objects = _objects(calls, art);
     final heads = _drawing(calls, <ui.Image>{
-      if (pieceOf(
-            art,
-            c.people[0],
-            Mode.detective,
-            findOf(c, Mode.detective),
-            heads: true,
-          ).image
-          case final ui.Image i)
-        i,
+      for (final p in c.people)
+        if (pieceOf(art, p, Mode.cat, findOf(c, Mode.cat), heads: true).image
+            case final ui.Image i)
+          i,
     });
-    final crosses = _where(
+    // Right after its object: no other object between the chimney and it.
+    final before = objects.where((int o) => o < smoke.first).last;
+    if (chimney != null) {
+      expect(identical(calls[before].$2.first, chimney), isTrue);
+    }
+    expect(smoke.last, lessThan(heads.first), reason: 'under every head');
+  });
+
+  testWidgets("APP-UX-057 the ski lift's cables over the objects, under the "
+      'heads', (tester) async {
+    await tester.runAsync(Art.load);
+    addTearDown(() => Art.loaded.value = null);
+    final art = Art.loaded.value!;
+    final (mode, c) = _firstCase(
+      (CaseDef x) => x.grids.length == 1 && LiftLine.of(x, 0) != null,
+    );
+    final s = CaseSession(c);
+    for (var p = 0; p < c.people.length; p++) {
+      s.place(p, c.solution![p]);
+    }
+    await _pump(tester, s, mode);
+    final calls = _calls(tester);
+    final cables = _where(
       calls,
       (Call k) =>
           k.$1 == #drawLine &&
-          (k.$2[2] as Paint).color.toARGB32() == 0x99FFFFFF,
+          (k.$2[2] as Paint).color.toARGB32() == cableInk.toARGB32(),
     );
     final objects = _objects(calls, art);
-    expect(rain, isNotEmpty, reason: c.id);
-    expect(heads, isNotEmpty);
-    expect(crosses, isNotEmpty);
-    expect(objects, isNotEmpty);
-    expect(objects.last, lessThan(rain.first), reason: 'objects under rain');
-    expect(heads.last, lessThan(rain.first), reason: 'heads under rain');
-    expect(rain.last, lessThan(crosses.first), reason: 'rain under crosses');
+    final heads = _drawing(calls, <ui.Image>{
+      for (final p in c.people)
+        if (pieceOf(art, p, mode, findOf(c, mode), heads: true).image
+            case final ui.Image i)
+          i,
+    });
+    expect(cables, isNotEmpty, reason: c.id);
+    expect(objects.last, lessThan(cables.first), reason: 'over the objects');
+    expect(cables.last, lessThan(heads.first), reason: 'under the heads');
   });
 
-  testWidgets('APP-UX-043 a window shows what stands behind it: the life ring '
-      "on the Deck drawn again, unshifted, in the pane of the Hold's wall (owner, "
-      '2026-12-14, R26-1)', (tester) async {
+  testWidgets("APP-UX-068 a placement's dust over its head", (tester) async {
     await tester.runAsync(Art.load);
     addTearDown(() => Art.loaded.value = null);
     final art = Art.loaded.value!;
-    final (mode, c) = _case('tutorial-008');
-    await _pump(tester, CaseSession(c), mode);
-    final ring = art.drawing('objects/life_ring')!;
-    // Once in its square, once through the window below it.
-    expect(_drawing(_calls(tester), <ui.Image>{ring}), hasLength(2));
+    final (mode, c) = _case('cat-tutorial-001');
+    final s = CaseSession(c)..place(0, c.solution![0]);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: SizedBox.fromSize(
+            size: _box,
+            child: Align(
+              alignment: Alignment.topLeft,
+              child: CaseGrid(
+                key: const ValueKey<String>('grid'),
+                session: s,
+                gridIndex: 0,
+                mode: mode,
+                placed: 0,
+                placedPulse: const AlwaysStoppedAnimation<double>(0.3),
+                onTapCell: (_) {},
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    final calls = _calls(tester);
+    final dust = _where(
+      calls,
+      (Call k) =>
+          k.$1 == #drawRect &&
+          (k.$2[1] as Paint).color.toARGB32() & 0xFFFFFF == 0xE9DCC4,
+    );
+    final head = _drawing(calls, <ui.Image>{
+      if (pieceOf(art, c.people[0], mode, findOf(c, mode), heads: true).image
+          case final ui.Image i)
+        i,
+    });
+    expect(dust, isNotEmpty);
+    expect(head, isNotEmpty);
+    expect(head.last, lessThan(dust.first));
+  });
+
+  testWidgets('APP-UX-074 while the board is drawn all of it is clipped to '
+      'the part the sweep has reached', (tester) async {
+    await tester.runAsync(Art.load);
+    addTearDown(() => Art.loaded.value = null);
+    final (mode, c) = _case('cat-tutorial-001');
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: SizedBox.fromSize(
+            size: _box,
+            child: Align(
+              alignment: Alignment.topLeft,
+              child: CaseGrid(
+                key: const ValueKey<String>('grid'),
+                session: CaseSession(c),
+                gridIndex: 0,
+                mode: mode,
+                boardIn: const AlwaysStoppedAnimation<double>(0.02),
+                onTapCell: (_) {},
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    final calls = _calls(tester);
+    final clip = _where(calls, (Call k) => k.$1 == #clipPath);
+    final drawn = _where(calls, (Call k) => k.$1 == #drawImageRect);
+    expect(clip, isNotEmpty);
+    expect(drawn, isNotEmpty);
+    expect(clip.first, lessThan(drawn.first));
   });
 }
 
@@ -506,4 +675,123 @@ Future<(int, int, int)> _critterOrder(
   }
   expect(found, isTrue, reason: 'a critter came in ten minutes');
   return (above, below, fronts);
+}
+
+/// The calls of cat-tutorial-001 (the house and garage of
+/// output/scratch/more80/side_walls.png: the Living Room's sofa against the
+/// Bedroom's side wall), solved but one, a square lit, by what they draw:
+/// floors, grid lines, faces, caps, lips, walls, objects, heads, highlights,
+/// crosses, tabs, shade; the car and the sofa; the faces and caps of a row
+/// ('faces 0', 'caps 3'); the lips on the board's bottom edge.
+Future<Map<String, List<int>>> _pairs(WidgetTester tester) async {
+  await tester.runAsync(Art.load);
+  addTearDown(() => Art.loaded.value = null);
+  final art = Art.loaded.value!;
+  final (mode, c) = _case('cat-tutorial-001');
+  final s = CaseSession(c);
+  for (var p = 0; p < c.people.length - 1; p++) {
+    s.place(p, c.solution![p]);
+  }
+  final lit = c.cells.firstWhere((Cell x) => x.kind >= 0).index;
+  await _pump(
+    tester,
+    s,
+    mode,
+    marks: GridMarks(letter: 'A', squares: <int>{lit}),
+  );
+  final calls = _calls(tester);
+  final g = GridGeometry(c.grids.first, _box);
+  final plan = BorderPlan.of(c, 0);
+  Set<ui.Image> pieces(String part) => <ui.Image>{
+    for (final e in plan.edges)
+      if (e.material != null)
+        if (art.drawing('borders/${e.material}_$part') case final ui.Image i) i,
+  };
+
+  final floors = _drawing(calls, <ui.Image>{
+    for (final a in c.areas)
+      if (art.floor(a.name, c.setting) case final ui.Image i) i,
+    if (PaintedFloors.of(c, 0).image case final ui.Image painted) painted,
+  });
+  final gridLines = _where(
+    calls,
+    (Call k) =>
+        k.$1 == #drawRect &&
+        (k.$2[1] as Paint).color.toARGB32() == gridDark.toARGB32(),
+  );
+  final faces = _drawing(calls, pieces('face'));
+  final caps = _drawing(calls, pieces('cap'));
+  final lips = _drawing(calls, pieces('lip'));
+  final walls = <int>[...faces, ...caps, ...lips]..sort();
+  final objects = _objects(calls, art);
+  final heads = _drawing(calls, <ui.Image>{
+    for (var p = 0; p < c.people.length - 1; p++)
+      if (pieceOf(art, c.people[p], mode, findOf(c, mode), heads: true).image
+          case final ui.Image i)
+        i,
+  });
+  final highlights = _where(
+    calls,
+    (Call k) =>
+        k.$1 == #drawRect && (k.$2[1] as Paint).color.toARGB32() == 0x55FFD54F,
+  );
+  final crosses = _where(
+    calls,
+    (Call k) =>
+        k.$1 == #drawLine && (k.$2[2] as Paint).color.toARGB32() == 0x99FFFFFF,
+  );
+  final tabs = _where(calls, (Call k) => k.$1 == #drawPath);
+  // The shade of the rooms (APP-UX-037): a square's black at its room's
+  // level (2026-12-16, the pair the audit of 2026-12-15 found untested).
+  final dims = <int>{for (final d in Shade.values) (d.dim * 255).round()};
+  final shade = _where(calls, (Call k) {
+    if (k.$1 != #drawRect) return false;
+    final colour = (k.$2[1] as Paint).color.toARGB32();
+    return colour & 0xFFFFFF == 0 && dims.contains(colour >> 24 & 0xFF);
+  });
+  for (final (name, group) in <(String, List<int>)>[
+    ('floors', floors),
+    ('grid lines', gridLines),
+    ('faces', faces),
+    ('caps', caps),
+    ('objects', objects),
+    ('heads', heads),
+    ('highlights', highlights),
+    ('crosses', crosses),
+    ('tabs', tabs),
+    ('shade', shade),
+  ]) {
+    expect(group, isNotEmpty, reason: name);
+  }
+  String? key(int call) => art.keyOf(calls[call].$2.first as Object);
+  final top = g.rectOf(0, 0).top;
+  int rowOf(int call) =>
+      (((calls[call].$2[2] as Rect).center.dy - top) / g.cell).floor();
+  final bottomEdge = g.rectOf(3, 0).bottom;
+  return <String, List<int>>{
+    'floors': floors,
+    'grid lines': gridLines,
+    'faces': faces,
+    'caps': caps,
+    'lips': lips,
+    'walls': walls,
+    'objects': objects,
+    'heads': heads,
+    'highlights': highlights,
+    'crosses': crosses,
+    'tabs': tabs,
+    'shade': shade,
+    'car': <int>[...objects.where((int o) => key(o)!.contains('car'))],
+    'sofa': <int>[...objects.where((int o) => key(o)!.contains('sofa'))],
+    for (var r = 0; r < 4; r++) ...<String, List<int>>{
+      'faces $r': <int>[...faces.where((int w) => rowOf(w) == r)],
+      'caps $r': <int>[...caps.where((int w) => rowOf(w) == r)],
+    },
+    'edge lips': <int>[
+      ...lips.where(
+        (int w) =>
+            ((calls[w].$2[2] as Rect).bottom - bottomEdge).abs() < g.cell / 4,
+      ),
+    ],
+  };
 }

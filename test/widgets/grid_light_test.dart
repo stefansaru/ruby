@@ -162,7 +162,7 @@ void main() {
     expect(seen(lines), seen(c));
   });
 
-  test('APP-UX-037 a light stops at the walls of its room and goes on '
+  test('APP-UX-058 APP-UX-037 a light stops at the walls of its room and goes on '
       'through a door: the Kitchen and the Hall share a door, the Garden '
       'has only a window onto the Kitchen', () {
     final c = parseCase(_lit);

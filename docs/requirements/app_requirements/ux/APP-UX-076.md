@@ -12,7 +12,7 @@ The three door scenes of the main page and the books' board pictures are drawn b
 Owner, 2026-12-14: "each door shows a tiny board scene in the game's own art" (APP-UX-017); the books from the same engine (docs/features/Books.md); owner, 2026-12-18: the check covers "the three door scenes" and "the book pictures".
 
 ## Acceptance Criteria
-- [x] `test/widgets/zorder_test.dart`: "APP-UX-076 a door scene is drawn by the grid's painter".
+- [x] `test/widgets/door_scene_test.dart` ("APP-UX-017 APP-UX-076 each door builds its scene": a `CaseGrid` with `scene`), `test/widgets/object_front_test.dart` ("APP-UX-067 APP-UX-076 a head on paper (a book picture) is whole").
 - [ ] Judged on a phone
 
 ## Implementation

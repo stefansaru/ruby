@@ -281,7 +281,7 @@ solution A=1:1:1 B=1:2:2 V=1:3:3
     }
   });
 
-  testWidgets("APP-UX-043 the z-order: a room's bottom wall is drawn in "
+  testWidgets("APP-UX-050 APP-UX-043 the z-order: a room's bottom wall is drawn in "
       'front of the objects standing against it (owner, 2026-12-13, '
       "input/zorder_bottom.png); the board's bottom edge has no wall, the "
       "objects' foot shows (owner, 2026-12-18)", (tester) async {

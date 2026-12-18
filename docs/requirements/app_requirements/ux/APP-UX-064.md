@@ -2,7 +2,7 @@
 
 **Tags:** UX, Board, Art, Z-order
 **Status:** 🟡 Built, not judged on a phone (written 2026-12-18, the z-order requirements)
-**Checked by tests:** no
+**Checked by tests:** yes (a test whose name starts with the id; `test/requirements_test.dart`)
 **NORM Sources:** (derived; no normative register exists yet)
 
 ## Requirement
@@ -12,7 +12,7 @@ A window's pane is a hole in its wall with a light glass tint, showing what real
 Owner, 2026-12-14, R26-1: "the real rendered pixels behind it show"; 2026-12-15: "Nothing shifted ... should appear directly behind"; 2026-12-18, easy-068: "the window shows the floor, where it should show part of her chin and neck" (docs/Borders.md 12.4).
 
 ## Acceptance Criteria
-- [x] `test/widgets/window_head_test.dart` (the tests starting "APP-UX-064"), `test/widgets/front_window_test.dart` (the tests starting "APP-UX-064"), `test/widgets/zorder_test.dart` ("APP-UX-064 a window shows what stands behind it").
+- [x] `test/widgets/window_head_test.dart` (the two tests starting "APP-UX-064"), `test/widgets/front_window_test.dart` (the two tests starting "APP-UX-064"), `test/widgets/zorder_test.dart` ("APP-UX-064 a window shows what stands behind it").
 - [ ] Judged on a phone
 
 ## Implementation

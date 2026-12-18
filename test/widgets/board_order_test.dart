@@ -80,7 +80,7 @@ void main() {
   // read (the borders of docs/Borders.md are border_paint_test's).
   setUp(() => drawnBorders = false);
   tearDown(() => drawnBorders = true);
-  testWidgets('APP-UX-008 the board is drawn in order: floor tiles, thin '
+  testWidgets('APP-UX-008 APP-UX-060 the board is drawn in order: floor tiles, thin '
       'dark grey grid lines, walls, objects, doors and windows, people, '
       'crosses, tabs (the tabs over the openings since 2026-12-10, the '
       'crosses over the people since 2026-12-11, the openings under the '
@@ -241,7 +241,7 @@ void main() {
     );
   });
 
-  testWidgets('APP-GAM-015 APP-UX-014 every head is 90% of its square, on a '
+  testWidgets('APP-GAM-015 APP-UX-014 APP-UX-073 every head is 90% of its square, on a '
       'bare floor and on an object', (tester) async {
     await tester.runAsync(Art.load);
     addTearDown(() => Art.loaded.value = null);

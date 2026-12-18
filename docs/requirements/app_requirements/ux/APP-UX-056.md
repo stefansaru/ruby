@@ -12,7 +12,7 @@ No wall, lip, window or door is drawn along the board's bottom edge: a head, obj
 Owner, 2026-12-18, mockups output/scratch/more108/: "B, no bottom wall" (from 2026-12-13 until then a lip there in front of the row's objects; docs/History.md).
 
 ## Acceptance Criteria
-- [x] `test/widgets/chin_face_test.dart` ("APP-UX-056 no wall along the board's bottom edge"), `test/widgets/zorder_test.dart` ("APP-UX-056 no wall on the bottom edge").
+- [x] `test/widgets/chin_face_test.dart` ("APP-UX-056 no wall along the board's bottom edge"), `test/widgets/zorder_test.dart` ("APP-UX-056 no wall on the bottom edge"); the critter of the bottom row last: "APP-UX-053 APP-UX-043 the critters among the objects".
 - [ ] Judged on a phone
 
 ## Implementation

@@ -31,7 +31,7 @@ Future<Uint8List> _pixels(void Function(Canvas canvas) paint) async {
 }
 
 void main() {
-  testWidgets('APP-UX-043 the window copy draws the object behind as the '
+  testWidgets('APP-UX-065 APP-UX-075 APP-UX-043 the window copy draws the object behind as the '
       'board does: ridden, with its bob and lift', (tester) async {
     await tester.runAsync(Art.load);
     addTearDown(() => Art.loaded.value = null);

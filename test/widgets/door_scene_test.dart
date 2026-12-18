@@ -103,7 +103,7 @@ void main() {
     expect(doorSceneShown.keys, hasLength(3));
   });
 
-  testWidgets('APP-UX-017 each door builds its scene at the picture size, '
+  testWidgets('APP-UX-017 APP-UX-076 each door builds its scene at the picture size, '
       'still and with no grid numbers; with reduced motion it stays still '
       'even where boards may live', (tester) async {
     await tester.runAsync(Art.load);

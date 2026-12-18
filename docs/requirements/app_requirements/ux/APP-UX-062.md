@@ -12,7 +12,7 @@ An object whose bottom row is below the head's row and whose drawing rises into 
 Owner, 2026-12-18, on output/scratch/more108/q2_bottom_book-detective-07-61.png (a street lamp of row 5 "trimmed at the top" behind the man of row 4), by multiple choice: "Object in front wins". From 2026-12-14 until then an object covered only the head's lowest quarter ("capped", docs/History.md).
 
 ## Acceptance Criteria
-- [x] `test/widgets/heads_depth_test.dart`: "APP-UX-062 an object in front of a head is drawn whole over it".
+- [x] `test/widgets/object_front_test.dart`: "APP-UX-062 an object in front of a head is drawn whole over it" (the street lamp over Carl, the clock over Dan, book-detective-07-61).
 - [ ] Judged on a phone
 
 ## Implementation

@@ -283,7 +283,7 @@ solution A=1:1:1 B=1:3:3 C=1:4:2 V=1:2:4
   );
 
   testWidgets(
-    'APP-UX-038 each wall across is drawn after the objects of the rows above '
+    'APP-UX-052 APP-UX-038 each wall across is drawn after the objects of the rows above '
     'it and before those of the rows below it',
     (tester) async {
       await tester.runAsync(Art.load);

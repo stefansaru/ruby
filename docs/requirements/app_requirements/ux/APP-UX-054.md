@@ -2,7 +2,7 @@
 
 **Tags:** UX, Board, Art, Z-order
 **Status:** 🟡 Built, not judged on a phone (written 2026-12-18, the z-order requirements)
-**Checked by tests:** no
+**Checked by tests:** yes (a test whose name starts with the id; `test/requirements_test.dart`)
 **NORM Sources:** (derived; no normative register exists yet)
 
 ## Requirement
@@ -12,7 +12,7 @@ The things laid on a table (its tops) are drawn right after the table, stepped d
 Owner, 2026-12-16, a card reader and a till cut on a Cafe's counter: "Let it rise over the wall" (docs/Borders.md 12.1, item 10; docs/ArtStyle.md 1.1).
 
 ## Acceptance Criteria
-- [x] `test/widgets/top_spots_test.dart`: the tests starting "APP-UX-054".
+- [x] `test/widgets/board_audit_test.dart`: "APP-UX-054 APP-UX-038 a table takes the first top that fits its face" (the tops rise over the wall).
 - [ ] Judged on a phone
 
 ## Implementation

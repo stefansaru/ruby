@@ -12,7 +12,7 @@ A head is drawn whole, with nothing in front of it taken into account, inside a 
 Inside a car the car is behind it (owner, 2026-12-13, input/train_inside.png); under the glass the ring holds it (APP-GAM-016); on paper the printed map must read every face (docs/Borders.md 12.3, 2026-12-14).
 
 ## Acceptance Criteria
-- [x] `test/widgets/heads_depth_test.dart`: "APP-UX-067 a head on paper is whole".
+- [x] `test/widgets/object_front_test.dart`: "APP-UX-067 APP-UX-076 a head on paper (a book picture) is whole".
 - [ ] Judged on a phone
 
 ## Implementation

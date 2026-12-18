@@ -108,7 +108,7 @@ int _differ((int, ByteData) a, (int, ByteData) b, Rect band) {
 void main() {
   setUp(() => drawnBorders = true);
 
-  testWidgets('APP-UX-043 a window in a front wall shows the object behind '
+  testWidgets('APP-UX-064 APP-UX-043 a window in a front wall shows the object behind '
       'it; the same wall without the window hides it', (tester) async {
     await tester.runAsync(Art.load);
     addTearDown(() => Art.loaded.value = null);
@@ -146,7 +146,7 @@ void main() {
     );
   });
 
-  testWidgets('APP-UX-043 a window in a wall down the board is a hole: its '
+  testWidgets('APP-UX-064 APP-UX-043 a window in a wall down the board is a hole: its '
       'pane takes the colour of what lies behind it, the whole wall does not', (
     tester,
   ) async {

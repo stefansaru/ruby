@@ -87,7 +87,7 @@ int _at((int, ByteData) px, int x, int y) =>
 void main() {
   tearDown(() => headsInDepth = true);
 
-  testWidgets('APP-UX-043 a head behind a front wall is covered, at most its '
+  testWidgets('APP-UX-061 APP-UX-063 APP-UX-043 a head behind a front wall is covered, at most its '
       'lowest quarter; above that it is whole', (tester) async {
     await tester.runAsync(Art.load);
     addTearDown(() => Art.loaded.value = null);
@@ -127,7 +127,7 @@ void main() {
     expect(hidden / head.length, lessThanOrEqualTo(headCoverMost));
   });
 
-  test('APP-UX-043 the band a head may lose is its lowest quarter', () {
+  test('APP-UX-063 APP-UX-043 the band a head may lose is its lowest quarter', () {
     final band = headCoverBand(const Rect.fromLTWH(10, 20, 40, 80));
     expect(band, const Rect.fromLTRB(10, 80, 50, 100));
   });

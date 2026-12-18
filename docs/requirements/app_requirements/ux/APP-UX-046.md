@@ -2,7 +2,7 @@
 
 **Tags:** UX, Board, Art, Z-order
 **Status:** 🟡 Built, not judged on a phone (written 2026-12-18, the z-order requirements)
-**Checked by tests:** no
+**Checked by tests:** yes (a test whose name starts with the id; `test/requirements_test.dart`)
 **NORM Sources:** (derived; no normative register exists yet)
 
 ## Requirement
@@ -12,7 +12,7 @@ A train car's shell and couplers are drawn after the floors and grid lines and b
 Owner, 2026-12-13, input/train_inside.png: "The objects inside of the train should be drawn on top of the train" (docs/Borders.md 12.1, item 8).
 
 ## Acceptance Criteria
-- [x] `test/widgets/train_inside_test.dart`: the tests starting "APP-UX-046".
+- [x] `test/widgets/train_inside_test.dart`: "APP-UX-046 APP-UX-043 the objects inside a car are drawn over its shell's rim".
 - [ ] Judged on a phone
 
 ## Implementation
