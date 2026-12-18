@@ -4,10 +4,10 @@ id: bookcase_lying
 variant: v1
 kind: bookcase
 group: object
-shows: "a wide low dark wooden bookcase with three shelves of coloured book spines"
+shows: "a wide low honey wood bookcase with three shelves of coloured book spines in neat rows"
 matches_name: yes
 canvas: 128x128
-object_box: 128x71
+object_box: 120x78
 squares: 2
 orientation: lying
 front_on: yes
@@ -26,7 +26,7 @@ contains: [bookcase, three shelves, book spines]
 contains_other_kinds: []
 issues: []
 status: draft
-review: "owner 2026-12-13 (input/tall_choices.txt): Regenerate, rising at most about a quarter square; redrawn in round r9"
+review: 'owner 2026-12-18 (phone, a school case): "The two dark bookcases small and wide should be redone. The new ones should be like the small lighter one"; redrawn with bookshelf_v1 as the style image, old draft in replaced/bookcase_lying_v1_2026-12-18.png'
 ---
 
-A dark brown bookcase across two squares, three shelves packed with muted red, green, blue and brown spines. Six single columns of books were taken out inside the shelves to fit its 128 px (free fix).
+A honey wood bookcase across two squares, three neat shelves of red, green, blue and orange spines, in the style of bookshelf_v1.

@@ -4205,3 +4205,11 @@ The owner's answers to output/audit_2026-12-16/report.md (multiple choice). No p
   bench's L fitted to its squares; the corners' nw and sw mirrored. art_test covers the corner
   ways and the blanks; docs/Art.md 23, ArtPipeline.md L35. Pictures and 35 candidates for
   sapphire in output/scratch/more112. No pack changes.
+
+## The dark bookcases redrawn light (2026-12-18, agent, more115)
+
+- Owner, 2026-12-18 07:54 (phone, normal-006): the two dark bookcases, small and wide, redone like
+  the small lighter one. PixelLab DRAFTS (3 calls, 30 generations) with bookshelf v1 as the style
+  image: `objects/bookshelf_2` pale birch, `wide/bookcase_h1` honey, `wide/bookcase_h2` light oak;
+  same footprints, lying across only. docs/Art.md 27. Pictures and four candidates for sapphire in
+  output/scratch/more115. No pack changes.

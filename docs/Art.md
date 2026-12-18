@@ -5818,3 +5818,26 @@ first style and stays.)
   places where a stone area takes the second style). Three other good candidates (spotted slabs,
   smaller bricks, pale cream) are in `output/scratch/more109/to_sapphire/`; twelve (broken seams,
   dotted slabs, crazy paving, mottled) deleted.
+
+## 27. The dark bookcase and bookshelf redrawn light (2026-12-18; DRAFTS)
+
+*Why:* the owner, 2026-12-18 07:54, on a phone screenshot of normal-006 (a school: Gym, Classroom,
+Hall, Library, Yard): "The two dark bookcases small and wide should be redone. The new ones should
+be like the small lighter one". The light one is `objects/bookshelf.png` (bookshelf v1, honey oak,
+kept); the dark ones were `objects/bookshelf_2.png` (v2, walnut) and the bookcase lying across,
+`wide/bookcase_h1.png` (mahogany) and `wide/bookcase_h2.png` (grey-brown), both dark.
+
+- **How:** three `create_1_direction_object` calls (30 generations) with bookshelf v1 as the style
+  image (for the bookcase, two copies side by side on 128 x 128). Kept: a pale birch bookshelf
+  (56 x 58, the old footprint) as v2, a second light look beside v1; a honey bookcase of three neat
+  shelves (120 x 78) as h1 and a light oak one with a few books leaning (124 x 77) as h2, each
+  rising a quarter square at most (rise 16 and 15; owner, 2026-12-13). Laid by
+  `install_art.py --only`; `fill_footprints.py` found nothing short. The old drafts are in
+  `sprites/pixellab/replaced/` (`bookshelf_v2`, `bookcase_lying_v1`, `bookcase_lying_v2`, suffix
+  `_2026-12-18`, with their .md).
+- **Where:** every room with a bookcase or bookshelf outside the shops (the Shop, Gift Shop, Toy
+  Shop and Store Room draw the shop shelving, section 23): home, school, museum, home_cat, paris,
+  flats, catcafe, rooftops, cabin, wintertown, grandma, school_xmas, and London (in no pack).
+- **Seen:** `output/scratch/more115/` (`old_vs_new_sheet.png`; before and after of normal-006 and
+  cat-normal-029). Four other good candidates are in `output/scratch/more115/to_sapphire/` with
+  list.txt; the rest (four too tall for a quarter square, one untidy) deleted.

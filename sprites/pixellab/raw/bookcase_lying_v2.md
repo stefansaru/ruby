@@ -4,10 +4,10 @@ id: bookcase_lying
 variant: v2
 kind: bookcase
 group: object
-shows: "a wide low weathered grey-brown bookcase, three shelves of books with a few small flat stacks"
+shows: "a wide low light oak bookcase with three shelves of coloured book spines, a few leaning"
 matches_name: yes
 canvas: 128x128
-object_box: 110x63
+object_box: 124x77
 squares: 2
 orientation: lying
 front_on: yes
@@ -22,11 +22,11 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: [bookcase, three shelves, book spines, flat stacks of books]
+contains: [bookcase, three shelves, book spines]
 contains_other_kinds: []
 issues: []
 status: draft
-review: "owner 2026-12-13 (input/tall_choices.txt): Regenerate, rising at most about a quarter square; redrawn in round r9"
+review: 'owner 2026-12-18 (phone, a school case): "The two dark bookcases small and wide should be redone. The new ones should be like the small lighter one"; redrawn with bookshelf_v1 as the style image, old draft in replaced/bookcase_lying_v2_2026-12-18.png'
 ---
 
-A weathered grey-brown bookcase, three shelves of upright books in muted colours with a few small stacks lying flat. Front-on, top seen from above.
+A light oak bookcase across two squares with a broad plank top, three shelves of coloured spines with a few tilted, in the style of bookshelf_v1.
