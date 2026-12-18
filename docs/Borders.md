@@ -1096,6 +1096,12 @@ are as before. Test: `border_paint_test` (the pale line and the foot on the plan
   rounded). Tests: `border_paint_test` (a stepped pier: the corners planned, the sea in the outer
   corner, the strip mirrored with its owner). Pictures: `output/scratch/more88/` (`beach_pier_*`,
   `pier_neck_*`).
+- **No piles anywhere** (owner, 2026-12-19, `output/scratch/more122/pier_options.png`: "B: no
+  piles anywhere", "no piles nowhere"; on a draft book page the piles showed only along the water
+  and seemed to stand on the rail): every deck edge, against water and ice too (the Pier, the
+  frozen lake's Jetty), is the plain plank, `deck_land_edge`. The rows DECK/WATER and DECK/ICE of
+  section 3 read "deck edge plank" since then; `deck_edge` (with piles) is no longer drawn. What
+  follows was true from 2026-12-13 to 2026-12-19.
 - **A deck's piles only over water** ("it should only edge the pier against water"): by the table
   of section 3 (DECK/WATER and DECK/ICE "deck edge plank + piles", every other DECK/land pair "deck
   edge plank"), against land a deck now has its plank alone, `deck_land_edge` (the deck edge's

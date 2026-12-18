@@ -290,7 +290,10 @@ void main() {
     final fence = of(AreaClass.street, AreaClass.grass, 'cobble', 'grass');
     expect((fence.strip, fence.owner), ('picket_fence', 1));
     final deck = of(AreaClass.deck, AreaClass.water, 'deck', 'water');
-    expect((deck.strip, deck.owner), ('deck_edge', 0));
+    // No piles anywhere (owner, 2026-12-19): the plain plank, water too.
+    expect((deck.strip, deck.owner), ('deck_land_edge', 0));
+    final jetty = of(AreaClass.deck, AreaClass.ice, 'deck', 'ice');
+    expect((jetty.strip, jetty.owner), ('deck_land_edge', 0));
     expect(
       of(AreaClass.sand, AreaClass.sand, 'sand', 'sand').kind,
       BorderKind.shade,

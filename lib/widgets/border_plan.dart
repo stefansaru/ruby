@@ -473,12 +473,11 @@ OutdoorRule outdoorRule(AreaClass a, AreaClass b, String? fa, String? fb) {
     if (other == AreaClass.roof || other == AreaClass.street) {
       return strip('iron_railing', AreaClass.deck);
     }
-    // The piles only over water or ice; against land the plank alone
-    // (docs/Borders.md 3; owner, 2026-12-13, input/pier_edges_2.png: the
-    // pier's rail "should only edge the pier against water").
-    if (other == AreaClass.water || other == AreaClass.ice) {
-      return strip('deck_edge', AreaClass.deck);
-    }
+    // The plank alone on every side, water and ice too: no piles anywhere
+    // (owner, 2026-12-19, output/scratch/more122/pier_options.png: "B: no
+    // piles anywhere", "no piles nowhere"; the piles showed only along the
+    // water and stood on the rail). From 2026-12-13 to 2026-12-19 the piles
+    // edged a deck against water or ice (`deck_edge`).
     return strip('deck_land_edge', AreaClass.deck);
   }
   if (has(AreaClass.yard)) {
