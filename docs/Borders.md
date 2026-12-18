@@ -873,10 +873,11 @@ height, not only in its lowest quarter. Owner, 2026-12-18, on
 `output/scratch/more108/q2_bottom_book-detective-07-61.png` (the lamp of row 5 "trimmed at the top"
 behind the man of row 4), by multiple choice: "Object in front wins". *How:* the objects are drawn
 again in the head's layer over its whole box, taking the head out where they are opaque (`cutHead`,
-`headFigureOf`). The walls keep the cap below (APP-UX-063) until the owner rules on them: the
-question of 2026-12-18 with its mockups, `output/scratch/more110/walls_question.png` (A the wall
-wins fully, B the quarter, C faint above the quarter; `wallCover` draws the three, the board keeps
-B). The paragraph below is the rule as built on 2026-12-14; for objects it holds no more.
+`headFigureOf`). The walls keep the cap below (APP-UX-063), as the owner ruled on 2026-12-18 by
+multiple choice ("B, lowest quarter", on the mockups `output/scratch/more110/walls_question.png`:
+A the wall wins fully, B the quarter, C faint above the quarter; `wallCover` stays at B). He also
+accepted, the same day, that a tall object of the row below (a tree, a wardrobe, a longcase clock)
+may hide most of a face ("OK as built"). The paragraph below is the rule as built on 2026-12-14; for objects it holds no more.
 
 
 Owner, 2026-12-13 night, on the mockups of `output/scratch/more87/`, the "capped" one chosen; built

@@ -6,7 +6,7 @@
 **NORM Sources:** (derived; no normative register exists yet)
 
 ## Requirement
-The walls in front of a head (of the two lines below its row's top: its room's lip, a low edge there, the top wall of the room below, the walls down the board of its own row and the next) cover the head only inside its lowest quarter (of its drawing's visible box); above that the head is whole over them. A window's pane in such a wall is a hole (APP-UX-064).
+The walls in front of a head (of the two lines below its row's top: its room's lip, a low edge there, the top wall of the room below, the walls down the board of its own row and the next) cover the head only inside its lowest quarter (of its drawing's visible box); above that the head is whole over them. A window's pane in such a wall is a hole (APP-UX-064). Confirmed by the owner on 2026-12-18 (multiple choice on output/scratch/more110/walls_question.png: "B, lowest quarter"; the alternatives were the wall winning fully or a faint wall over the face).
 
 ## Why
 Owner, 2026-12-13 night, on the mockups of output/scratch/more87/: "capped" ("more realistic", a chin behind a counter reads as standing behind it; every face whole enough to know). For walls this stays until the owner rules (question of 2026-12-18, output/scratch/more110/).
