@@ -15,15 +15,15 @@ between two rooms, split in two materials between two buildings), a train car's 
 a low edge at most 16 px tall on its owner's side, a soft blend of the two grounds on the lower or
 wetter side, or, on one ground, the second area a shade apart. On the grid's outline and beside a
 missing square a room has its outer wall, as its other outer walls (its windows and doors in it, a
-window there opening on the page; the lip on the bottom edge in front of its row's objects since
-2026-12-13, under them before); nothing is
+window there opening on the page; no wall on the board's bottom edge since 2026-12-18, APP-UX-056); nothing is
 drawn there for the outdoors (owner, 2026-12-13). An open door is a gap in its wall; a closed door is
 drawn in it; a window is an opening with a sill, with no sunlight on the floor (owner, 2026-12-13). The
 grid lines are a light line between two dark ones, on the floor only. The walls across the board are
 drawn with the objects (a face behind the objects of its room's top row, a lip in front of those at
 its bottom); since 2026-12-15 a wall down the board after the objects of its row, the critters
 among them in depth order, a window a tinted hole showing what stands behind it; the heads after
-every border, in depth order capped at a quarter. The whole order: docs/Borders.md 12. Off, the
+every border, in depth order (the walls capped at a quarter, an object in front whole, APP-UX-062,
+APP-UX-063). The whole order: APP-UX-044 to APP-UX-076 and docs/Borders.md 12. Off, the
 board is as before.
 
 ## Why

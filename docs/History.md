@@ -2571,3 +2571,11 @@ The z-order of docs/Borders.md 12 as written on 2026-12-13, superseded on 2026-1
   every card printed "904-855". The owner, 2026-12-16 (audit F7): "Dash while typing"
   (APP-UX-035, docs/features/BookCodes.md).
 
+## An object in front of a head covered only its lowest quarter (2026-12-14 to 2026-12-18)
+
+From the heads in depth (docs/Borders.md 12.3, owner 2026-12-13, "capped") every wall and object in
+front of a head was drawn again in its lowest quarter only: above it the head went over them, so a
+street lamp or a longcase clock of the row below rising past that quarter was cut at its top by the
+head. The owner, 2026-12-18, on output/scratch/more108/q2_bottom_book-detective-07-61.png ("the
+lamp appears trimmed at the top"), by multiple choice: "Object in front wins" (APP-UX-062). The
+walls keep the quarter (APP-UX-063).

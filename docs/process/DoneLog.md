@@ -4158,3 +4158,18 @@ The owner's answers to output/audit_2026-12-16/report.md (multiple choice). No p
   the head is cut, `BorderPainter._face`) and "B, no bottom wall" (no wall along the board's
   bottom edge; `edgePane` gone; tabs stand on the floor there). `chin_face_test`;
   docs/Borders.md 12.4, 13; docs/History.md. No pack changes.
+
+## The z-order as requirements; an object in front of a head whole (2026-12-18, agent, more110)
+
+- The owner's "please audit the z-ordering again ... documented into requirements, that are
+  unambiguous": 33 requirements, one per rule, APP-UX-044 to APP-UX-076 (floors to the red X,
+  windows, the faint chin, no bottom wall, tops, smoke, cables, dust, the sweep, moving things,
+  door scenes and book pictures), each with its tests; docs/Borders.md 12 points to them.
+- "Object in front wins" (APP-UX-062): `cutHead` draws the objects in front over the whole head;
+  object_front_test (the lamp and the clock of book-detective-07-61); on paper whole (APP-UX-067).
+- Tests: the pair test of zorder_test split one per requirement; new ones for the shadows, the
+  objects by row, the smoke, the cables, the dust, the sweep's clip; a front wall over a moving
+  critter again (test-front-critter); the bottom-row test's tolerance explained (the head's edge
+  filter in its layer) and halved.
+- The walls' question to the owner, drawn three ways by `wallCover` (the board keeps the quarter):
+  output/scratch/more110/walls_question.png. Sweep sheets by object kind in more110. No pack changes.

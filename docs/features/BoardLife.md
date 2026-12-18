@@ -52,7 +52,7 @@ layer with its reason and date, since the audit of 2026-12-15):
    own area since 2026-12-14, R26-13);
 6. what a hint lights; **the doors and windows** (before the heads since 2026-12-12, section
    12); **every head** (after every object: a rise never hides a person; since 2026-12-14 what
-   stands in front of a head may cover its lowest quarter, no more, docs/Borders.md 12.3);
+   stands in front of a head may cover its lowest quarter, no more; an object in front all of it since 2026-12-18, docs/Borders.md 12.3, APP-UX-062);
 7. **the weather** (over the heads), then **the crosses** (since 2026-12-11 after the people: a
    cross is on an empty square, so only the weather sees the change), a hint's marks, the glass,
    the tabs of the area names (faint over a head they cannot leave), **the X of every wrong piece

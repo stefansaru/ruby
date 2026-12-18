@@ -753,6 +753,14 @@ from top to bottom"); the heads come last because they are what the player reads
 2026-12-11, round 2: "heads drawn last"); the player's marks and the names over them because they
 must never be hidden (tutorial audit A3, 2026-12-03).
 
+**The requirements (2026-12-18).** Each rule of this order is one requirement of the app register,
+with its statement, reason and tests: APP-UX-044 to APP-UX-076 ("Z-order 1" to "Z-order 33",
+docs/requirements/Requirements.md). They are the rule; this section keeps the explanations and the
+history of each. *Why:* the owner, 2026-12-18, after the street lamp of book-detective-07-61 was
+"trimmed at the top": "Please ensure z-ordering is completely clear, specified and documented into
+requirements, that are unambiguous, then check the implementation, and then test the implementation
+against the different specified requirements"; by multiple choice, "One requirement per rule".
+
 ### 12.1 The order, bottom to top
 
 While the board is being drawn (APP-UX-020) all of it is clipped to the part the sweep has reached,
@@ -827,8 +835,9 @@ from two squares above the box (owner, 2026-12-13 morning: a tall drawing of row
     door's plank over Ginger's head, a window over Ben's chin; over the people from 2026-12-02 until
     then). A door or window in a wall the borders lay is part of that wall, item 10.
 17. **The heads** (and their looks, and the thing to find), each with its swimmer's ripples under
-    it and the dust of a placement over its foot: over everything above, in depth order capped at
-    a quarter (12.3). Inside a car a little smaller and over the car's shell.
+    it and the dust of a placement over its foot: over everything above, in depth order (12.3): the
+    walls in front of it cover at most its lowest quarter, an object in front of it all of it
+    (2026-12-18). Inside a car a little smaller and over the car's shell.
 18. **The weather** (rain, snow) over the squares in the open, over the objects and the heads, not
     over the walls' bands (docs/ArtStyle.md 11, 2026-12-11; behind the walls since 2026-12-14,
     section 16).
@@ -856,7 +865,19 @@ of the line; a side wall and a lip meeting it close the corner over it (section 
 closed"). With the old dark line (`drawnBorders` off, the fallback) a wall across goes with its line
 the same way and a wall down the board is drawn before every object (`wallLineOf` is null for it).
 
-### 12.3 The heads in depth order, capped
+### 12.3 The heads in depth order: the walls capped, the objects whole
+
+**Objects whole since 2026-12-18** (APP-UX-062): an object of a lower row whose drawing rises into a
+head's drawing (a street lamp, a longcase clock, a tree) is drawn whole over the head, at every
+height, not only in its lowest quarter. Owner, 2026-12-18, on
+`output/scratch/more108/q2_bottom_book-detective-07-61.png` (the lamp of row 5 "trimmed at the top"
+behind the man of row 4), by multiple choice: "Object in front wins". *How:* the objects are drawn
+again in the head's layer over its whole box, taking the head out where they are opaque (`cutHead`,
+`headFigureOf`). The walls keep the cap below (APP-UX-063) until the owner rules on them: the
+question of 2026-12-18 with its mockups, `output/scratch/more110/walls_question.png` (A the wall
+wins fully, B the quarter, C faint above the quarter; `wallCover` draws the three, the board keeps
+B). The paragraph below is the rule as built on 2026-12-14; for objects it holds no more.
+
 
 Owner, 2026-12-13 night, on the mockups of `output/scratch/more87/`, the "capped" one chosen; built
 2026-12-14: a head is drawn behind the walls and objects in front of it, the walls of the two lines
@@ -943,7 +964,12 @@ sofa, the sofa's foot behind the lip, inner and on the edge, wall under head), `
 (the lines), `heads_depth_test`, `grid_light_test` (a lamp's light in its own area), `top_spots_test`
 (the tops), `board_order_test` (APP-UX-008: openings under the people, crosses after them, tabs).
 
-*Not pinned by a test*: the ski lift's cables. The other pairs the audit of 2026-12-15 found
+*Since 2026-12-18* every requirement APP-UX-044 to APP-UX-076 names its tests (one per rule; the pair
+test split, and new ones for the shadows, the objects by row, the smoke, the cables, the dust, the
+sweep's clip, an object whole over a head, a head whole on paper, a front wall over a moving critter
+on an inner wall, `test-front-critter` in `zorder_cases.txt`). *Not pinned by a test*: a hint's
+marks, the glass and the celebration over the pieces (APP-UX-071); an object in flight covering no
+head (APP-UX-074, read in the code). *Until 2026-12-18 not pinned*: the ski lift's cables. The other pairs the audit of 2026-12-15 found
 untested have their tests since 2026-12-16 (owner: "now, before bravo"). A window of a front or
 side wall showing a critter is pinned in two halves: the critter is drawn before the front wall of
 its row (zorder_test) and the window is a hole showing what was drawn before it (front_window_test).
