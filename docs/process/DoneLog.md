@@ -4173,3 +4173,8 @@ The owner's answers to output/audit_2026-12-16/report.md (multiple choice). No p
   filter in its layer) and halved.
 - The walls' question to the owner, drawn three ways by `wallCover` (the board keeps the quarter):
   output/scratch/more110/walls_question.png. Sweep sheets by object kind in more110. No pack changes.
+- The last two z-order rules pinned (zorder_test): APP-UX-071 (a hint's mark, then the glass, then
+  the celebration, over the heads and crosses, under the tabs and the red X; a wrong piece under the
+  glass keeps its X under the ring, now written in the requirement) and APP-UX-074's flight (the
+  street lamp of book-detective-07-61 drawn once, under Carl's head, half way down; twice, over it,
+  once landed). The code already did both; no code change, no pack changes.

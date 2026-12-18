@@ -21,7 +21,9 @@ import 'package:ruby/widgets/border_plan.dart';
 import 'package:ruby/widgets/case_grid.dart';
 import 'package:ruby/widgets/floor_paint.dart';
 import 'package:ruby/widgets/grid_light.dart' show Shade;
+import 'package:ruby/widgets/piece.dart' show standingGreen, standingRed;
 import 'package:ruby/widgets/ski_lift_paint.dart' show LiftLine, cableInk;
+import 'package:ruby/widgets/ui_art.dart' show UiArt;
 
 const Size _box = Size(420, 420);
 
@@ -579,6 +581,188 @@ void main() {
     expect(clip, isNotEmpty);
     expect(drawn, isNotEmpty);
     expect(clip.first, lessThan(drawn.first));
+  });
+
+  testWidgets("APP-UX-071 a hint's marks, then the glass, then the "
+      'celebration over the heads and crosses, under the tabs and the red X '
+      '(2026-12-18)', (tester) async {
+    await tester.runAsync(Art.load);
+    addTearDown(() => Art.loaded.value = null);
+    final art = Art.loaded.value!;
+    final (mode, c) = _case('cat-tutorial-001');
+    final glass = art.ui_(UiArt.magnifier)!;
+    // One mark left: green.
+    bool mark(Call k) =>
+        k.$1 == #drawCircle &&
+        (k.$2[2] as Paint).color.toARGB32() == standingGreen.toARGB32();
+    bool cross(Call k) =>
+        k.$1 == #drawLine && (k.$2[2] as Paint).color.toARGB32() == 0x99FFFFFF;
+    Future<List<Call>> board(CaseSession s, {int idle = -1}) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: SizedBox.fromSize(
+              size: _box,
+              child: Align(
+                alignment: Alignment.topLeft,
+                child: CaseGrid(
+                  key: const ValueKey<String>('grid'),
+                  session: s,
+                  gridIndex: 0,
+                  mode: mode,
+                  marks: GridMarks(letter: 'A', left: <int>{c.solution![0]}),
+                  glass: idle,
+                  // The burst just begun (Celebration.burst 0.15).
+                  celebrate: const AlwaysStoppedAnimation<double>(0.6),
+                  onTapCell: (_) {},
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      return _calls(tester);
+    }
+
+    // Solved: the glass over the find, the paw prints round it.
+    final solved = CaseSession(c);
+    for (var p = 0; p < c.people.length; p++) {
+      solved.place(p, c.solution![p]);
+    }
+    var calls = await board(solved);
+    final heads = _drawing(calls, <ui.Image>{
+      for (final p in c.people)
+        if (pieceOf(art, p, mode, findOf(c, mode), heads: true).image
+            case final ui.Image i)
+          i,
+    });
+    final crosses = _where(calls, cross);
+    final marks = _where(calls, mark);
+    final lens = _drawing(calls, <ui.Image>{glass});
+    final paws = _where(
+      calls,
+      (Call k) =>
+          k.$1 == #drawOval &&
+          (k.$2[1] as Paint).color.toARGB32() & 0xFFFFFF == 0x7A4A2A,
+    );
+    final tabs = _where(calls, (Call k) => k.$1 == #drawPath);
+    for (final (name, group) in <(String, List<int>)>[
+      ('heads', heads),
+      ('crosses', crosses),
+      ('marks', marks),
+      ('glass', lens),
+      ('celebration', paws),
+      ('tabs', tabs),
+    ]) {
+      expect(group, isNotEmpty, reason: name);
+    }
+    expect(heads.last, lessThan(marks.first), reason: 'heads under marks');
+    expect(crosses.last, lessThan(marks.first), reason: 'crosses under marks');
+    expect(marks.last, lessThan(lens.first), reason: 'marks under the glass');
+    expect(lens.last, lessThan(paws.first), reason: 'glass under the burst');
+    expect(paws.last, lessThan(tabs.first), reason: 'burst under the tabs');
+
+    // Two pieces on wrong squares, the idle glass on an empty square (a
+    // wrong piece under the glass keeps its X under the ring): the red X
+    // last.
+    final wrong = CaseSession(c)
+      ..place(0, c.solution![1])
+      ..place(1, c.solution![0]);
+    calls = await board(wrong, idle: c.solution![2]);
+    final marks2 = _where(calls, mark);
+    final lens2 = _drawing(calls, <ui.Image>{glass});
+    final tabs2 = _where(calls, (Call k) => k.$1 == #drawPath);
+    final x = _where(
+      calls,
+      (Call k) =>
+          k.$1 == #drawLine &&
+          (k.$2[2] as Paint).color.toARGB32() == standingRed.toARGB32(),
+    );
+    expect(marks2, isNotEmpty);
+    expect(lens2, isNotEmpty);
+    expect(x, isNotEmpty);
+    expect(marks2.last, lessThan(lens2.first));
+    expect(lens2.last, lessThan(x.first), reason: 'glass under the red X');
+    expect(tabs2.last, lessThan(x.first), reason: 'tabs under the red X');
+  });
+
+  testWidgets('APP-UX-074 an object in flight covers no head until it has '
+      'landed: the street lamp in front of Carl (book-detective-07-61)', (
+    tester,
+  ) async {
+    headsInDepth = true;
+    await tester.runAsync(Art.load);
+    addTearDown(() => Art.loaded.value = null);
+    final art = Art.loaded.value!;
+    final (mode, c) = _case('book-detective-07-61');
+    final s = CaseSession(c);
+    for (var p = 0; p < c.people.length; p++) {
+      s.place(p, c.solution![p]);
+    }
+    // Carl on row 4 col 3, the lamp in front of him on row 5 col 3.
+    final carl = c.cells[c.solution![2]];
+    expect((carl.row, carl.col), (3, 2));
+    final lampAt = c.grids.first.cellAt[4][2];
+    final entrance = BoardEntrance.of(c);
+    final turn = entrance.order[lampAt]!;
+    final carlHead = pieceOf(
+      art,
+      c.people[2],
+      mode,
+      findOf(c, mode),
+      heads: true,
+    ).image!;
+    // The lamp's drawing: what is drawn in its square.
+    final g = GridGeometry(c.grids.first, _box);
+    final square = g.rectOf(4, 2);
+    Future<(List<int>, int)> read(double? boardIn) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: SizedBox.fromSize(
+              size: _box,
+              child: Align(
+                alignment: Alignment.topLeft,
+                child: CaseGrid(
+                  key: const ValueKey<String>('grid'),
+                  session: s,
+                  gridIndex: 0,
+                  mode: mode,
+                  boardIn: boardIn == null
+                      ? null
+                      : AlwaysStoppedAnimation<double>(boardIn),
+                  onTapCell: (_) {},
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      final calls = _calls(tester);
+      final rects = _onBoard(calls);
+      final lamp = <int>[
+        for (final o in _objects(calls, art))
+          if (art.keyOf(calls[o].$2.first as Object)!.contains('lamp') &&
+              rects[o]!.center.dx > square.left &&
+              rects[o]!.center.dx < square.right)
+            o,
+      ];
+      return (lamp, _drawing(calls, <ui.Image>{carlHead}).last);
+    }
+
+    // Landed: drawn in its row's turn and again over Carl's head.
+    final (landed, head) = await read(null);
+    expect(landed.length, greaterThanOrEqualTo(2));
+    expect(landed.last, greaterThan(head));
+    // Half way down: drawn once, before Carl's head.
+    final ms =
+        BoardEntrance.sweepMs +
+        turn * entrance.stagger +
+        BoardEntrance.flightMs / 2;
+    expect(entrance.flight(turn, ms), inExclusiveRange(0, 1));
+    final (flying, head2) = await read(ms / entrance.totalMs);
+    expect(flying, hasLength(1));
+    expect(flying.single, lessThan(head2));
   });
 }
 

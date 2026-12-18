@@ -2,17 +2,17 @@
 
 **Tags:** UX, Board, Art, Z-order
 **Status:** 🟡 Built, not judged on a phone (written 2026-12-18, the z-order requirements)
-**Checked by tests:** no
+**Checked by tests:** yes (a test whose name starts with the id; `test/requirements_test.dart`)
 **NORM Sources:** (derived; no normative register exists yet)
 
 ## Requirement
-A hint's marks (ticks, rings, the green pulse), then the magnifying glass, then the solved celebration are drawn after (over) every piece and cross, and before the tabs of the area names and the red X.
+A hint's marks (ticks, rings, the green pulse), then the magnifying glass, then the solved celebration are drawn after (over) every piece and cross, and before the tabs of the area names and the red X. A wrong piece under the glass keeps its X with it, under the ring (APP-GAM-015).
 
 ## Why
 The player must see a hint's mark and the glass over what they point at (docs/features/Hints.md; APP-GAM-016; docs/Borders.md 12.1, items 20 to 22).
 
 ## Acceptance Criteria
-- [ ] Not yet pinned by a test: read on the pictures of output/scratch/more110/ (not pinned by a test, 2026-12-18).
+- [x] `test/widgets/zorder_test.dart`: "APP-UX-071 a hint's marks, then the glass, then the celebration ..." (2026-12-18).
 - [ ] Judged on a phone
 
 ## Implementation

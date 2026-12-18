@@ -6,13 +6,13 @@
 **NORM Sources:** (derived; no normative register exists yet)
 
 ## Requirement
-While the board is being drawn (APP-UX-020) all of it is clipped to the part the sweep has reached, from two squares above the box. An object in flight is drawn in its own row's turn at its place on the way, and covers no head until it has landed (it is kept among the objects that may cover a head only once landed; read in the code, not pinned by a test).
+While the board is being drawn (APP-UX-020) all of it is clipped to the part the sweep has reached, from two squares above the box. An object in flight is drawn in its own row's turn at its place on the way, and covers no head until it has landed.
 
 ## Why
 Owner, 2026-12-13 morning: a tall drawing of row 1 rises over the box; a head is never cut by something not yet in its place (docs/Borders.md 12.1).
 
 ## Acceptance Criteria
-- [x] `test/widgets/zorder_test.dart`: "APP-UX-074 an object in flight in its row's turn".
+- [x] `test/widgets/zorder_test.dart`: "APP-UX-074 while the board is drawn all of it is clipped ..." and "APP-UX-074 an object in flight covers no head until it has landed ..." (2026-12-18).
 - [ ] Judged on a phone
 
 ## Implementation

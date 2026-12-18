@@ -968,9 +968,9 @@ sofa, the sofa's foot behind the lip, inner and on the edge, wall under head), `
 *Since 2026-12-18* every requirement APP-UX-044 to APP-UX-076 names its tests (one per rule; the pair
 test split, and new ones for the shadows, the objects by row, the smoke, the cables, the dust, the
 sweep's clip, an object whole over a head, a head whole on paper, a front wall over a moving critter
-on an inner wall, `test-front-critter` in `zorder_cases.txt`). *Not pinned by a test*: a hint's
-marks, the glass and the celebration over the pieces (APP-UX-071); an object in flight covering no
-head (APP-UX-074, read in the code). *Until 2026-12-18 not pinned*: the ski lift's cables. The other pairs the audit of 2026-12-15 found
+on an inner wall, `test-front-critter` in `zorder_cases.txt`; later that day a hint's marks, the
+glass and the celebration over the pieces, APP-UX-071, and an object in flight covering no head,
+APP-UX-074). *Until 2026-12-18 not pinned*: those two and the ski lift's cables. The other pairs the audit of 2026-12-15 found
 untested have their tests since 2026-12-16 (owner: "now, before bravo"). A window of a front or
 side wall showing a critter is pinned in two halves: the critter is drawn before the front wall of
 its row (zorder_test) and the window is a hole showing what was drawn before it (front_window_test).
