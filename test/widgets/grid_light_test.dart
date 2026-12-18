@@ -8,6 +8,7 @@ import 'package:ruby/data/settings.dart' show lightKinds;
 import 'package:ruby/engine/case_text.dart';
 import 'package:ruby/engine/model.dart';
 import 'package:ruby/engine/session.dart';
+import 'package:ruby/widgets/board_life.dart' show fireKinds;
 import 'package:ruby/widgets/case_grid.dart';
 import 'package:ruby/widgets/grid_light.dart';
 
@@ -78,6 +79,25 @@ Future<void> _pump(WidgetTester tester, CaseDef c) async {
   await tester.pump();
 }
 
+/// The Forest with a campfire in the Cave and one in the open Clearing.
+const String _fires = '''
+case test-fires
+title The Fires
+setting forest
+area V Cave
+area C Clearing
+kind x block campfire
+kind l sit log
+grid Forest 3 3
+Vx. V.. Cx.
+V.. Vl. C..
+V.. C.. C..
+person A Anna f
+person B Ben m
+silent D Dan m
+solution A=1:1:2 B=1:2:3 D=1:3:1
+''';
+
 void main() {
   test('APP-UX-037 the rooms of the home lie indoors, the Garden and a room '
       'the place does not know do not', () {
@@ -124,6 +144,20 @@ void main() {
     expect(lightKinds, isNot(contains('stool')));
   });
 
+  test('APP-UX-037 a campfire is a light everywhere, in the Cave and in the '
+      'open, and its light flickers (owner, 2026-12-18, "Everywhere")', () {
+    final c = parseCase(_fires);
+    final light = GridLight.of(c);
+    expect(lightKinds, contains('campfire'));
+    expect(fireKinds, contains('campfire'));
+    expect(light.lights.map((g) => g.join(' ')), <String>[
+      '${at(c, 1, 1)}',
+      '${at(c, 1, 3)}',
+    ]);
+    expect(light.levels[c.cells[at(c, 1, 1)].area], Shade.indoor);
+    expect(light.levels[c.cells[at(c, 1, 3)].area], Shade.open);
+  });
+
   test('APP-UX-037 a window lets the day in from the wall between a room and '
       'the outdoors, whichever side names it; not between two rooms, not a '
       'door; the window seat from its outer wall', () {
@@ -162,19 +196,23 @@ void main() {
     expect(seen(lines), seen(c));
   });
 
-  test('APP-UX-058 APP-UX-037 a light stops at the walls of its room and goes on '
-      'through a door: the Kitchen and the Hall share a door, the Garden '
-      'has only a window onto the Kitchen', () {
-    final c = parseCase(_lit);
-    final light = GridLight.of(c);
-    int area(String name) => c.areas.indexWhere((AreaDef a) => a.name == name);
-    expect(light.through[area('Kitchen')], <int>{
-      area('Kitchen'),
-      area('Hall'),
-    });
-    expect(light.through[area('Hall')], <int>{area('Hall'), area('Kitchen')});
-    expect(light.through[area('Garden')], <int>{area('Garden')});
-  });
+  test(
+    'APP-UX-058 APP-UX-037 a light stops at the walls of its room and goes on '
+    'through a door: the Kitchen and the Hall share a door, the Garden '
+    'has only a window onto the Kitchen',
+    () {
+      final c = parseCase(_lit);
+      final light = GridLight.of(c);
+      int area(String name) =>
+          c.areas.indexWhere((AreaDef a) => a.name == name);
+      expect(light.through[area('Kitchen')], <int>{
+        area('Kitchen'),
+        area('Hall'),
+      });
+      expect(light.through[area('Hall')], <int>{area('Hall'), area('Kitchen')});
+      expect(light.through[area('Garden')], <int>{area('Garden')});
+    },
+  );
 
   test('APP-UX-037 a place the data does not know is all outdoors: nothing '
       'is drawn', () {

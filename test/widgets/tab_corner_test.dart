@@ -160,7 +160,9 @@ void main() {
     // 2026-12-14 night: 278, the packs made again (R26-3, R26-4, R26-6).
     // 2026-12-16: 266, a tab standing on a wall now on top of it (F6), a
     // name up a column taking a square more rather than reach past it.
-    expect(over.length, lessThanOrEqualTo(266), reason: '$over');
+    // 2026-12-18: 267, 55 Forest cases made again (the campfire a light,
+    // GEN-088).
+    expect(over.length, lessThanOrEqualTo(267), reason: '$over');
   });
 
   testWidgets('APP-UX-008 over every solved pack case, in English and '

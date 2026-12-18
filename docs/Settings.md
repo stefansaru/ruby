@@ -360,10 +360,18 @@ outer wall, the grid's outline or a wall to a room outdoors, at most three a roo
 window seat's counted; kept whether or not a clue uses them (GEN-034 as amended). A room
 with no outer wall gets none and keeps a lamp instead where its place lists a light kind
 (GEN-088; `lightKinds` in `lib/data/settings.dart`: lamp, lantern, fireplace, stove, fir
-tree). *Why:* the rooms indoors are drawn in shade (APP-UX-037) and the owner asked that
+tree, the indoor lamps below, and the campfire since 2026-12-18). *Why:* the rooms indoors are drawn in shade (APP-UX-037) and the owner asked that
 evening for daylight in every room and lamps in the dark ones. The rooms half open to the
 sky, shaded between the two (`halfOpenRooms`: balconies, terraces, porches, decks, yards,
 squares, markets, the greenhouse), are a list of names read by the view only.
+
+**Every campfire is a light** (owner, 2026-12-18, by multiple choice: "Everywhere", before
+bravo; it had been ruled no light on the evening of 2026-12-10, docs/History.md). It lifts
+the shade round it like the other flames, in the Forest's Cave as a lamp under a roof and at
+the Camp's Fire Ring as a small halo in the open (APP-UX-037), and its light flickers
+(`fireKinds`). The Cave, a natural space, keeps one light (GEN-088): its candle or its
+campfire, whichever comes first in its shuffled kinds. *Why:* a fire gives light; the
+History mode's hearths (docs/drafts/History.md) need it too.
 
 **The lamps indoors: floor lamp, reading lamp, candle** (night of 2026-12-10, TODO 328; the
 owner that evening: "let's add some indoor lamps objects too, Especially to dark areas";
