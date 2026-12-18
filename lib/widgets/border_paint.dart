@@ -37,15 +37,6 @@ import 'grid_geometry.dart';
 /// the old look, and as a fallback; owner, bravo plan, 2026-12-12).
 bool drawnBorders = true;
 
-/// Whether a wall down the board is drawn after the objects of its row,
-/// cutting one whose drawing reaches over the column line (option B of
-/// `output/scratch/more80/side_walls.png`), instead of under them (A).
-/// B since 2026-12-15 (docs/Borders.md 12); A until then.
-///
-/// On since 2026-12-15 (owner, a town's Square: "The garden bench appears
-/// to be overlaping the wall. It should be displayed behind the wall"): B.
-bool sideWallsInFront = true;
-
 /// The art pixels of a square the border pieces are drawn at.
 const int borderArt = 64;
 
@@ -65,20 +56,17 @@ const int lipArt = 18;
 /// 30% of a square, centred on the line, 50% opaque, as low as the hedge
 /// and the cave's edge he liked in 15.jpeg ("that height for interior walls
 /// between rooms"); a wall between a room and the outdoors 45% ("walls
-/// between inside and outside a bit taller"), hanging into its room. The
-/// cap is part of each; the face is the piece's lowest rows.
+/// between inside and outside a bit taller"). The cap is part of each; the
+/// face is the piece's lowest rows.
 const int innerWallArt = 19;
-const int innerAboveArt = 10;
 const int outerWallArt = 29;
 
-/// How much of a wall across the board stands above its line: every wall
-/// across sits centred on the line between its two rows (owner, 2026-12-13,
-/// on walls round 3, the farm: "the wall at row 4 belongs on the line
-/// between rows 3 and 4, overlapping row 3 a little", not hanging inside
-/// the lower room). Only a wall on the board's edge stands inside its room,
-/// there being no row beyond (R6 as amended). Until then an outer face hung
-/// 29 px into its room and the lip stood 18 px inside it.
-const int outerAboveArt = 15;
+/// How much of a lip (a room's bottom wall) stands above its line: it sits
+/// centred on the line between its two rows (owner, 2026-12-13, on walls
+/// round 3, the farm: "the wall at row 4 belongs on the line between rows 3
+/// and 4, overlapping row 3 a little"). A top wall stands wholly above its
+/// line since 2026-12-18 (`BorderPainter._faceTop`; centred on it until
+/// then, 10 and 15 art pixels above, docs/History.md).
 const int lipAboveArt = 9;
 
 /// The material whose walls across are drawn solid, as the lip at a room's
@@ -409,7 +397,7 @@ class BorderPainter {
         out.addRect(
           Rect.fromLTRB(
             r.left - 5 * p,
-            line - (capArt + 14) * p,
+            line - (outerWallArt + 1) * p,
             r.right + 5 * p,
             line + (lipArt - lipAboveArt + 1) * p,
           ),
@@ -972,11 +960,10 @@ class BorderPainter {
 
   /// Every wall and low edge of the grid with the line across the board it
   /// is drawn with (0 the grid's top edge): a wall across with its own
-  /// line; one down the board with the line below its row, so after its
-  /// row's objects ([sideWallsInFront], 2026-12-15); a low edge down the
-  /// board with the top line of its row. On each line the faces first, the
-  /// low edges down, then the fronts: the lips, the walls down the board of
-  /// the row above, the low edges across and their rounded corners
+  /// line; a wall or low edge down the board with the top line of its row,
+  /// so under its row's objects (owner, 2026-12-18, "G, everywhere"). On
+  /// each line the faces first, the walls and low edges down, then the
+  /// fronts: the lips, the low edges across and their rounded corners
   /// (docs/Borders.md 12.2). The board
   /// calls them in the order of their lines, between the objects
   /// (`CaseGrid`'s `wallsAcross`).
@@ -1012,11 +999,12 @@ class BorderPainter {
                 add(fronts, line, (Canvas canvas) => _lip(canvas, e));
               }
             case WallPart.side:
-              add(
-                sideWallsInFront ? fronts : sides,
-                sideWallsInFront ? line + 1 : line,
-                (Canvas canvas) => _side(canvas, e),
-              );
+              // Under every object and critter of its row, an object two
+              // rows tall in front of it on both (owner, 2026-12-18, "G,
+              // everywhere", output/scratch/more116/side_walls_explained.png;
+              // over the objects of its row from 2026-12-15 until then,
+              // docs/History.md).
+              add(sides, line, (Canvas canvas) => _side(canvas, e));
           }
         case BorderKind.low:
           add(
@@ -1048,8 +1036,8 @@ class BorderPainter {
   /// Whether wall [e] across the board stands wholly inside its room: on
   /// the board's edge (no row beyond), and against a train car, whose shell
   /// stays as it is (owner, 2026-12-13, on walls round 3: "keep the car
-  /// shells as they are"). Every other wall across sits centred on its line
-  /// ([outerAboveArt], [lipAboveArt]).
+  /// shells as they are"). Every other lip sits centred on its line
+  /// ([lipAboveArt]); a top wall stands above it ([_faceInside]).
   ///
   /// A room's wall on one line keeps one level: where part of it stands
   /// inside (against a car), the rest of that wall on the same line does
@@ -1059,6 +1047,29 @@ class BorderPainter {
   /// level").
   bool _standsInside(EdgeBorder e) =>
       e.onOutline || _againstCar(e) || _insideLines.contains(_lineOf(e));
+
+  /// Whether top wall [e] hangs inside its room, from its line down: only
+  /// against a train car (one level along its line, [_standsInside]).
+  /// Every other top wall, the board's top edge too, stands wholly above
+  /// its line, its foot on it, so that what stands in the row below it is
+  /// in front of it and what stands in the row above is behind it (owner,
+  /// 2026-12-18, on output/scratch/more116/top_walls_*.png, "C": "the top
+  /// wall on the top row should be at the top row line, and slightly
+  /// overflowing above the whole grid"; until then a wall between two rooms
+  /// was centred on its line and the board's top wall hung into row 1,
+  /// docs/History.md).
+  bool _faceInside(EdgeBorder e) => !e.onOutline && _standsInside(e);
+
+  /// Where top wall [e]'s cap starts, in board pixels ([_faceInside]).
+  double _faceTop(EdgeBorder e) {
+    final room = _rect(e.owner);
+    final rows = e.material == solidAcrossMaterial
+        ? lipArt
+        : !e.inside
+        ? innerWallArt
+        : outerWallArt;
+    return _faceInside(e) ? room.top : room.top - rows * p;
+  }
 
   bool _againstCar(EdgeBorder e) =>
       plan.classes[c.cells[e.giver].area] == AreaClass.car;
@@ -1100,7 +1111,7 @@ class BorderPainter {
     if (material == null) return;
     if (material == solidAcrossMaterial) {
       final room = _rect(e.owner);
-      final top = _standsInside(e) ? room.top : room.top - lipAboveArt * p;
+      final top = _faceTop(e);
       _solid(
         canvas,
         e,
@@ -1113,11 +1124,11 @@ class BorderPainter {
     if (face == null) return;
     final room = _rect(e.owner);
     final inner = !e.inside;
-    final capTop = inner
-        ? room.top - innerAboveArt * p
-        : _standsInside(e)
-        ? room.top
-        : room.top - outerAboveArt * p;
+    final capTop = _faceTop(e);
+    // Above its line the wall stands over the square behind it, already
+    // drawn: no floor of it is laid under the whole wall (its window still
+    // lays the square behind again, unshifted, 12.4).
+    final above = !_faceInside(e);
     final bottom = capTop + (inner ? innerWallArt : outerWallArt) * p;
     final faceTop = capTop + capArt * p;
     final rows = (inner ? innerWallArt : outerWallArt) - capArt;
@@ -1140,7 +1151,7 @@ class BorderPainter {
     // face covers the chin, which shows faintly through it as under a wall
     // between two rooms (owner, 2026-12-18, output/scratch/more108, "B,
     // faint chin"; until then the floor took the chin out whole).
-    if (!inner && !e.onOutline && cutPanes == null) {
+    if (!inner && !above && cutPanes == null) {
       // R4: the floor of the area behind under the wall (seen whole through
       // a window's opening). On the outline there is none: the room's own
       // floor shows.
@@ -1438,17 +1449,13 @@ class BorderPainter {
     final room = _rect(e.owner < 0 ? e.cell : e.owner);
     switch (e.part!) {
       case WallPart.face:
-        if (e.material == solidAcrossMaterial) {
-          final top = _standsInside(e) ? room.top : room.top - lipAboveArt * p;
-          return (top, top + lipArt * p);
-        }
-        final inner = !e.inside;
-        final capTop = inner
-            ? room.top - innerAboveArt * p
-            : _standsInside(e)
-            ? room.top
-            : room.top - outerAboveArt * p;
-        return (capTop, capTop + (inner ? innerWallArt : outerWallArt) * p);
+        final top = _faceTop(e);
+        final rows = e.material == solidAcrossMaterial
+            ? lipArt
+            : !e.inside
+            ? innerWallArt
+            : outerWallArt;
+        return (top, top + rows * p);
       case WallPart.lip:
         if (e.onOutline) return null;
         final top = _standsInside(e)

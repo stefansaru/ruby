@@ -152,8 +152,9 @@ List<int> _where(List<Call> calls, bool Function(Call call) test) => <int>[
 }
 
 (Mode, CaseDef) _case(String id) {
-  // The two cases as they were made on 2026-12-14, before the packs were
-  // made again that night (R26): the test reads their boards, not the packs'.
+  // The cases as they were made on 2026-12-14, before the packs were made
+  // again that night (R26), and cat-easy-112 as of 2026-12-18: the test
+  // reads their boards, not the packs'.
   // A Windows checkout may give the file CRLF line ends (2026-12-16: the
   // two tests failed in a fresh worktree, falling back to the packs').
   for (final t in File(
@@ -211,22 +212,69 @@ void main() {
     for (final w in k['faces']!) {
       expect(w, lessThan(car), reason: 'a top wall under the car');
     }
-    for (final w in <int>[...k['faces 0']!, ...k['caps 0']!]) {
+    // The board's top wall stands above the grid since 2026-12-18
+    // (APP-UX-078): its pieces lie in "row 0" no more.
+    expect(k['faces -1'], isNotEmpty);
+    for (final w in <int>[
+      ...k['faces -1']!,
+      ...k['faces 0']!,
+      ...k['caps 0']!,
+    ]) {
       expect(w, lessThan(sofa), reason: 'a wall of row 1 under it');
     }
   });
 
-  testWidgets('APP-UX-051 a wall down the board over the objects of its row: '
-      'the walls down row 4 over the car, down row 2 over the sofa of rows 1 '
-      'and 2 (side walls B, 2026-12-15)', (tester) async {
+  testWidgets('APP-UX-051 every object in front of the walls down the board '
+      'of its rows: the sofa of rows 1 and 2 over the walls down both rows, '
+      'the car of row 4 over those of row 4 (owner, 2026-12-18, "G, '
+      'everywhere")', (tester) async {
     final k = await _pairs(tester);
     expect(k['caps 3'], isNotEmpty);
+    expect(k['caps 0'], isNotEmpty);
     expect(k['caps 1'], isNotEmpty);
     for (final w in k['caps 3']!) {
-      expect(w, greaterThan(k['car']!.single), reason: 'down row 4');
+      expect(w, lessThan(k['car']!.single), reason: 'down row 4');
     }
-    for (final w in k['caps 1']!) {
-      expect(w, greaterThan(k['sofa']!.single), reason: 'down row 2');
+    for (final w in <int>[...k['caps 0']!, ...k['caps 1']!]) {
+      expect(w, lessThan(k['sofa']!.single), reason: 'down rows 1 and 2');
+    }
+  });
+
+  testWidgets('APP-UX-051 a one-row garden bench in front of the side wall '
+      "beside it (cat-easy-112, the Square's bench at row 3 column 3 against "
+      "the Bank's wall)", (tester) async {
+    await tester.runAsync(Art.load);
+    addTearDown(() => Art.loaded.value = null);
+    final art = Art.loaded.value!;
+    final (mode, c) = _case('cat-easy-112');
+    await _pump(tester, CaseSession(c), mode);
+    final calls = _calls(tester);
+    final g = GridGeometry(c.grids.first, _box);
+    final caps = _drawing(calls, <ui.Image>{
+      for (final e in BorderPlan.of(c, 0).edges)
+        if (e.material != null)
+          if (art.drawing('borders/${e.material}_cap') case final ui.Image i) i,
+    });
+    final square = g.rectOf(2, 2);
+    final rects = _onBoard(calls);
+    // The wall down the board on the bench's east side, row 3.
+    final beside = <int>[
+      for (final w in caps)
+        if ((rects[w]!.center.dx - square.right).abs() < g.cell / 4 &&
+            rects[w]!.center.dy > square.top &&
+            rects[w]!.center.dy < square.bottom)
+          w,
+    ];
+    final bench = _objects(calls, art).where((int o) {
+      final r = rects[o]!;
+      return art.keyOf(calls[o].$2.first as Object)!.contains('bench') &&
+          r.center.dx > square.left &&
+          r.center.dx < square.right;
+    }).toList();
+    expect(beside, isNotEmpty, reason: 'the wall beside the bench');
+    expect(bench, hasLength(1));
+    for (final w in beside) {
+      expect(w, lessThan(bench.single), reason: 'the bench over the wall');
     }
   });
 
@@ -967,7 +1015,7 @@ Future<Map<String, List<int>>> _pairs(WidgetTester tester) async {
     'shade': shade,
     'car': <int>[...objects.where((int o) => key(o)!.contains('car'))],
     'sofa': <int>[...objects.where((int o) => key(o)!.contains('sofa'))],
-    for (var r = 0; r < 4; r++) ...<String, List<int>>{
+    for (var r = -1; r < 4; r++) ...<String, List<int>>{
       'faces $r': <int>[...faces.where((int w) => rowOf(w) == r)],
       'caps $r': <int>[...caps.where((int w) => rowOf(w) == r)],
     },

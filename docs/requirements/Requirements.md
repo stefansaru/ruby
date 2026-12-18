@@ -170,7 +170,7 @@ Criteria* (checkboxes), *Implementation*, *Related Tests*, *Related Requirements
 | [APP-UX-048](app_requirements/ux/APP-UX-048.md) | Z-order 5: The Objects Row by Row, a Lower One Over a Higher One | UX, Board, Art, Z-order | 🟡 Built, not judged on a phone |
 | [APP-UX-049](app_requirements/ux/APP-UX-049.md) | Z-order 6: A Back Wall Under Every Object and Critter of Its Row | UX, Board, Art, Z-order | 🟡 Built, not judged on a phone |
 | [APP-UX-050](app_requirements/ux/APP-UX-050.md) | Z-order 7: A Front Wall Over Every Object and Critter of Its Row, Under Those of the Next | UX, Board, Art, Z-order | 🟡 Built, not judged on a phone |
-| [APP-UX-051](app_requirements/ux/APP-UX-051.md) | Z-order 8: A Wall Down the Board Over the Objects and Critters of Its Row, Under Those Below | UX, Board, Art, Z-order | 🟡 Built, not judged on a phone |
+| [APP-UX-051](app_requirements/ux/APP-UX-051.md) | Z-order 8: Every Object and Critter in Front of the Walls Down the Board of Its Rows | UX, Board, Art, Z-order | 🟡 Built, not judged on a phone |
 | [APP-UX-052](app_requirements/ux/APP-UX-052.md) | Z-order 9: One Line's Walls in One Order | UX, Board, Art, Z-order | 🟡 Built, not judged on a phone |
 | [APP-UX-053](app_requirements/ux/APP-UX-053.md) | Z-order 10: A Critter in Depth Order, Under Every Head | UX, Board, Art, Z-order | 🟡 Built, not judged on a phone |
 | [APP-UX-054](app_requirements/ux/APP-UX-054.md) | Z-order 11: A Table's Tops Drawn With It, Not Cut by a Wall at Its Top | UX, Board, Art, Z-order | 🟡 Built, not judged on a phone |
@@ -197,6 +197,8 @@ Criteria* (checkboxes), *Implementation*, *Related Tests*, *Related Requirements
 | [APP-UX-075](app_requirements/ux/APP-UX-075.md) | Z-order 32: Things That Move Carry What They Hold | UX, Board, Art, Z-order | 🟡 Built, not judged on a phone |
 | [APP-UX-076](app_requirements/ux/APP-UX-076.md) | Z-order 33: The Door Scenes and the Book Pictures Keep the Same Order | UX, Board, Art, Z-order | 🟡 Built, not judged on a phone |
 | [APP-UX-077](app_requirements/ux/APP-UX-077.md) | A Critter's Shadow Right Under Its Feet; None for a Flyer | UX, Board, Art, Critters | 🟡 Built, not judged on a phone |
+| [APP-UX-078](app_requirements/ux/APP-UX-078.md) | Z-order 34: Every Top Wall Stands Wholly Above Its Line | UX, Board, Art, Z-order | 🟡 Built, not judged on a phone |
+| [APP-UX-079](app_requirements/ux/APP-UX-079.md) | Z-order 35: A Table's Tops Rise Over the Board's Top Wall | UX, Board, Art, Z-order | 🟡 Built, not judged on a phone |
 
 ### App — Purchase
 

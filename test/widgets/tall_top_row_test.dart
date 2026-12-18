@@ -15,6 +15,7 @@ import 'package:ruby/lessons/lessons.dart';
 import 'package:ruby/lessons/telling.dart';
 import 'package:ruby/widgets/art.dart';
 import 'package:ruby/widgets/board_objects.dart';
+import 'package:ruby/widgets/border_paint.dart' show borderArt, outerWallArt;
 import 'package:ruby/widgets/case_grid.dart';
 import 'package:ruby/widgets/grid_headroom.dart';
 
@@ -54,9 +55,21 @@ void main() {
     final easy70 = parseCase(casePacks['easy']![69]);
     expect(headroomOf(easy70, art), greaterThan(0));
     expect(headroomOf(easy70, null), 0);
-    // Lesson 1's sofa, low since r9, needs less than the bed.
+    // Lesson 1's sofa, low since r9, needs no more than the bed.
     final sofa = headroomOf(lessonCase(lessons.first, Mode.detective), art);
-    expect(sofa, lessThan(headroomOf(easy70, art)));
+    expect(sofa, lessThanOrEqualTo(headroomOf(easy70, art)));
+  });
+
+  testWidgets('APP-UX-078 the screen leaves room above the grid for the '
+      "board's top wall, which stands wholly above the grid", (tester) async {
+    await tester.runAsync(Art.load);
+    addTearDown(() => Art.loaded.value = null);
+    final art = Art.loaded.value!;
+    // Lesson 1: a room along the grid's top edge.
+    final c = lessonCase(lessons.first, Mode.detective);
+    final rise = outerWallArt / borderArt - GridGeometry.edgeOf(c.grids.first);
+    expect(rise, greaterThan(0));
+    expect(headroomOf(c, art), greaterThanOrEqualTo(rise - 1e-9));
   });
 
   testWidgets('the screen leaves room above the grid for the rise, so that '

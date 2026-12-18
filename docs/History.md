@@ -2596,3 +2596,30 @@ rows under their feet (the mouse's gallop), so a critter could float over its sh
 had a faint shadow on the ground that faded as it rose, gone a third of a square up, and the
 sparrow none. The owner, 2026-12-18 (phone, the mouse in the Hall): "the mouse shadow is too far
 under the mouse so the mouse looks like it's floating"; no shadow for flyers (APP-UX-077).
+
+## The walls round of 2026-12-13 to 2026-12-18: top walls on their line, side walls over their row, tops cut at the board's top frame (until 2026-12-18)
+
+- **Top walls.** From 2026-12-13 (walls round 3, the farm: "the wall at row 4 belongs on the
+  line between rows 3 and 4, overlapping row 3 a little") a room's top wall stood centred on
+  its line, 10 art pixels of 19 above it between two rooms and 15 of 29 against the outdoors,
+  and the board's top wall hung its whole 29 pixels into row 1 (R6 as amended), over the floor
+  of the area behind (R4). A bed on row 1 rose over that wall and seemed to climb it. The
+  owner, 2026-12-18 (phone, book-detective-01-09): "the top wall on the top row should be at
+  the top row line, and slightly overflowing above the whole grid"; on the mockups
+  output/scratch/more116/top_walls_*.png, "C": every top wall wholly above its line
+  (APP-UX-078).
+- **Side walls.** From 2026-12-15 01:43 (a town's Square: "The garden bench appears to be
+  overlaping the wall. It should be displayed behind the wall"; option B of
+  output/scratch/more80/side_walls.png, `sideWallsInFront`) a wall down the board was drawn
+  after the objects of its own row, so an object two rows tall was under the side walls of its
+  bottom row and over those of its upper row. The owner, 2026-12-18, on a corner sofa that
+  "appears behind the wall on row 3, but in front of the wall in row 2", by multiple choice on
+  output/scratch/more116/side_walls_explained.png: "G, everywhere": every object in front of
+  the side walls of every row it covers, the one-row bench too (APP-UX-051). This reverses the
+  ruling of 2026-12-15.
+- **Tops at the board's top frame.** From the gameplay audit of 2026-12-12 (A-18: the worktop's
+  bowls drawn over the board's top frame on Easy 1) a table's tops on row 1 were cut half a
+  wall down under the board's top frame (over a wall between two areas they rose since
+  2026-12-16). The owner, 2026-12-18, on a blue bowl cut on normal-106's worktop
+  (output/scratch/more116/bowl_options.png): "Rise over the top wall, add a requirement and
+  test for it" (APP-UX-079).

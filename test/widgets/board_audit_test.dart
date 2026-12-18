@@ -191,10 +191,21 @@ void main() {
     ], isEmpty);
   });
 
-  testWidgets('APP-UX-054 APP-UX-038 a table takes the first top that fits its face and '
-      'stands clear of its squares and of a name; tops are cut at the '
-      "table's own squares", (tester) async {
-    final c = parseCase(_kitchen);
+  testWidgets('APP-UX-054 APP-UX-079 APP-UX-038 a table takes the first top '
+      'that fits its face and stands clear of its squares and of a name; tops '
+      "are cut at the table's own squares across, and a row-1 table's top "
+      "rises whole over the board's top wall", (tester) async {
+    // The table on row 2 of its own room, no wall at its top: there a top
+    // rising past its squares counts as hidden.
+    final c = parseCase(
+      _kitchen
+          .replaceAll('\r\n', '\n')
+          .replaceFirst(
+            'Kt. K.. K..\nH.. H.. H..\nH.. H.. H..',
+            'K.. K.. K..\nKt. K.. K..\nH.. H.. H..',
+          )
+          .replaceFirst('A=1:1:2 B=1:2:1 D=1:3:3', 'A=1:1:2 B=1:3:1 D=1:2:3'),
+    );
     final images = <String, ui.Image>{};
     await tester.runAsync(() async {
       // A small table rising 10 above its square, its face rows 16 to 24
@@ -239,7 +250,7 @@ void main() {
       },
     );
     final g = GridGeometry(c.grids.first, _box, numbers: false);
-    final square = g.rectOf(0, 0);
+    final square = g.rectOf(1, 0);
     Rect seen((ui.Image, Rect) top, String name) {
       final b = box(name);
       final r = top.$2;
@@ -260,7 +271,7 @@ void main() {
     // A name's box over the top of the square, 7 art pixels deep: the bowl
     // (6 tall, its foot laid at 12.4) steps down out of it, its foot still
     // on the face (rows 6 to 14 of the square).
-    const label = Rect.fromLTRB(0, 0, 1, 7 / 32);
+    const label = Rect.fromLTRB(0, 1, 1, 1 + 7 / 32);
     objects = BoardObjects(
       c,
       g,
@@ -274,13 +285,14 @@ void main() {
     expect(bowl.top, greaterThanOrEqualTo(square.top + 7 * p - 0.5));
     expect(bowl.bottom, lessThanOrEqualTo(square.top + 14 * p + 0.5));
 
-    // Only the tall basket: drawn, but cut at the table's own square.
+    // Only the tall basket, on a table of row 1 under the board's top wall:
+    // drawn, cut at the table's own square across only.
     images
       ..remove('tops/teapot')
       ..remove('tops/fruit_bowl');
     Art.loaded.value = art();
     addTearDown(() => Art.loaded.value = null);
-    await _pump(tester, CaseSession(c));
+    await _pump(tester, CaseSession(parseCase(_kitchen)));
     final calls = _calls(tester);
     final basket = <int>[
       for (var i = 0; i < calls.length; i++)
@@ -293,10 +305,12 @@ void main() {
       for (var i = basket.single - 1; i >= 0; i--)
         if (calls[i].$1 == #clipPath) (calls[i].$2.first as Path).getBounds(),
     ].first;
-    // From under the wall at the table's top (the gameplay audit of
-    // 2026-12-12, A-18: bowls over the board's top frame).
-    expect(clip.top, closeTo(square.top + g.cell * 0.09 / 2, 0.01));
-    expect(clip.bottom, closeTo(square.bottom, 0.01));
+    // Over the board's top wall, a square up (owner, 2026-12-18: "Rise
+    // over the top wall"; from under it, A-18 of 2026-12-12, until then).
+    final first = g.rectOf(0, 0);
+    expect(clip.top, closeTo(first.top - g.cell, 0.01));
+    expect(clip.bottom, closeTo(first.bottom, 0.01));
+    expect(clip.left, closeTo(first.left, 0.01));
 
     // Under a wall between two areas (the Kitchen's table under the
     // Hall's wall): uncut over it, a square up (owner, 2026-12-16, a card

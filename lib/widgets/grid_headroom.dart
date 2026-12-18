@@ -15,6 +15,9 @@ import 'package:flutter/widgets.dart';
 import '../engine/model.dart';
 import 'art.dart';
 import 'board_objects.dart';
+import 'border_paint.dart'
+    show borderArt, lipArt, outerWallArt, solidAcrossMaterial;
+import 'border_plan.dart';
 import 'case_grid.dart' show GridGeometry, boardWallShare;
 
 /// How far, as a share of a square, the tallest drawing standing in the
@@ -44,6 +47,24 @@ double headroomOf(CaseDef c, Art? art, {bool numbers = true}) {
       final l = objects.layout(group);
       if (l == null) continue;
       need = math.max(need, -l.box.top / g.cell);
+      // A table's tops rise over the board's top wall (owner, 2026-12-18).
+      for (final (top, at) in l.tops) {
+        final seen = art.figureBox(top);
+        final y = at.top + (seen?.top ?? 0) * at.height;
+        need = math.max(need, -y / g.cell);
+      }
+    }
+    // The board's top wall stands wholly above the grid (owner, 2026-12-18,
+    // "C": "slightly overflowing above the whole grid").
+    for (final e in BorderPlan.make(c, gi).edges) {
+      if (e.kind != BorderKind.wall ||
+          !e.onOutline ||
+          e.side != Side.north ||
+          e.material == null) {
+        continue;
+      }
+      final rows = e.material == solidAcrossMaterial ? lipArt : outerWallArt;
+      need = math.max(need, rows / borderArt - g.margin / g.cell);
     }
   }
   _kept[c] = (art, numbers, need);
