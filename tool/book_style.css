@@ -200,6 +200,10 @@ h2.examples { margin-top: calc(6mm * var(--fit)); }
 .term-row .pic { width: 100%; aspect-ratio: 1; object-fit: contain; }
 .term-row h3 { font-size: 1.25em; color: var(--brand); margin-bottom: 1.5mm; }
 .term-row .ex { margin-bottom: 1.5mm; }
+/* A word's example (owner, 2026-12-19, look A): "Example:", the lightbulb,
+   the quoted sentence. */
+.ex .lab { margin-right: .3em; font-family: var(--f-bold); font-size: calc(var(--bold-scale) * 1em); }
+.ex img.bulb { display: inline-block; height: 1em; width: 1em; vertical-align: -.12em; margin-right: .3em; image-rendering: pixelated; }
 .term-row .tx { font-size: var(--t-prose); line-height: var(--prose-leading); }
 /* The three first words on the rules page keep their columns. */
 .term { font-size: calc(var(--t-term) * var(--fit)); line-height: 1.08; }

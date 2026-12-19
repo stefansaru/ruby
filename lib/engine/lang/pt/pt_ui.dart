@@ -259,6 +259,9 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
   @override
   String get aboutSprites => 'Todos os sprites usados pelo app estão à venda.';
 
+  @override
+  String get exampleLabel => 'Exemplo:';
+
   /// Rating, feedback and sharing (2026-12-19, agent drafts read by
   /// nobody fluent; APP-UX-083, APP-UX-084); Portugal's in pt_pt.dart.
   @override

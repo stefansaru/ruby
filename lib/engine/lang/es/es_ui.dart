@@ -218,6 +218,12 @@ mixin EsUi on WordingBase, EsNames, EsCommon {
   String get aboutSprites =>
       'Todos los sprites que usa la app están a la venta.';
 
+  @override
+  String get exampleLabel => 'Ejemplo:';
+
+  @override
+  String quoteExample(String sentence) => '«$sentence»';
+
   /// Rating, feedback and sharing (2026-12-19, agent drafts read by
   /// nobody fluent; APP-UX-083, APP-UX-084).
   @override

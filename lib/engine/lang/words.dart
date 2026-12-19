@@ -788,6 +788,19 @@ abstract class Wording {
   /// pack", is the pack's name and reads the same in every language.
   String get aboutSprites;
 
+  /// The word before an example sentence of a glossary word, in the app's
+  /// glossary and in the books' words (owner, 2026-12-19: "Example:
+  /// (lightbulb) "She was on the stool"" in place of the bare sentence;
+  /// the ten label words approved the same day). The lightbulb and the
+  /// quoted sentence follow it.
+  String get exampleLabel;
+
+  /// [sentence] in the quote marks of the language, as its books print
+  /// them (owner, 2026-12-19, "Each language's own"): “…” in English and
+  /// Brazilian Portuguese, „…“ in German, „…” in Polish and Romanian,
+  /// « … » in French, «…» in Spanish, Italian and European Portuguese.
+  String quoteExample(String sentence);
+
   /// The menu entry that opens the page of ratings and feedback, and the
   /// page's heading (owner, 2026-12-19, on the testers' report:
   /// "Rating and feedback"; APP-UX-083).

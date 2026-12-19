@@ -206,6 +206,7 @@ Criteria* (checkboxes), *Implementation*, *Related Tests*, *Related Requirements
 | [APP-UX-084](app_requirements/ux/APP-UX-084.md) | Share the Game: the Phone's Share Sheet With One Sentence and the Store's Link | UX, Menu, Copy | 🟡 Built, not judged on a phone |
 | [APP-UX-085](app_requirements/ux/APP-UX-085.md) | The Store's Review Card Once, After the Tenth Solved Case | UX, Store, Progression, Persistence | 🟡 Built, not judged on a phone |
 | [APP-UX-086](app_requirements/ux/APP-UX-086.md) | The Tutorial First for a Player New to a Mode | UX, Lists, Modes, Tutorial, Persistence | 🟡 Built, not judged on a phone |
+| [APP-UX-087](app_requirements/ux/APP-UX-087.md) | A Glossary Word's Example: "Example:", the Lightbulb, the Sentence in Quotes | UX, Glossary, Books, Wording | 🟡 Built, not judged on a phone |
 
 ### App — Purchase
 

@@ -205,6 +205,11 @@ List<int> catsNoSitKinds(CaseDef c) => <int>[
 abstract class WordingBase extends Wording {
   const WordingBase();
 
+  /// English quote marks, “…”; a language with its own overrides it
+  /// (owner, 2026-12-19, [Wording.quoteExample]).
+  @override
+  String quoteExample(String sentence) => '“$sentence”';
+
   /// "Area: House", «Zonă: Casă» (owner, 2026-12-08, input/6). French
   /// spaces its colon (fr_glossary.dart).
   @override

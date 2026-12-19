@@ -113,6 +113,15 @@ From 2026-12-11 ("The doors and windows should be explained in the books as obje
 until 2026-12-19 three tiles stood among the objects nobody can be on, in the board's
 fallback drawings `objects/door_open`, `door` and `window` (docs/History.md).
 
+## A word's example: "Example:", the lightbulb, the quotes (owner, 2026-12-19)
+
+Every example sentence of a glossary word reads **Example:**, the game's lightbulb, then
+the sentence in the language's own quote marks: Example: 💡 “She was on the **stool**.”
+The owner asked for it on the books' "What the words mean" on 2026-12-19 ("Example:
+[lightbulb] "She was on the stool" instead of She was on the stool"), chose look A of three
+in a mockup, approved the label words and asked for it on the books' small word cards and
+in the app's glossary too. APP-UX-087 owns it.
+
 ## The pencil over the practice grid (owner, 2026-12-19)
 
 "Instead of 'Try ideas here' could we please use a pencil image, e.g. a horizontal image of

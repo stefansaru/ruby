@@ -184,6 +184,14 @@ const Map<String, Where> screenWordWhere = <String, Where>{
   ),
   'aboutStudio': Where('About card', 'the line on the studio that made it'),
   'aboutSprites': Where('About card', 'the line on the sprite pack for sale'),
+  'exampleLabel': Where(
+    'Glossary and books',
+    'the word before an example sentence',
+  ),
+  'quoteExample': Where(
+    'Glossary and books',
+    'an example sentence in quote marks',
+  ),
   'feedbackLabel': Where(
     'Three-dots menu',
     'item, and the heading of the Rating and feedback page',

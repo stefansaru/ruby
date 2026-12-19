@@ -44,6 +44,7 @@ const List<String> markedGetters = <String>[
   'aboutLabel',
   'aboutStudio',
   'aboutSprites',
+  'exampleLabel',
   'feedbackLabel',
   'feedbackAsk',
   'feedbackInclude',
@@ -189,6 +190,11 @@ class MarkedWording extends WordingEnGb {
   String get aboutStudio => _m(super.aboutStudio);
   @override
   String get aboutSprites => _m(super.aboutSprites);
+  @override
+  String get exampleLabel => _m(super.exampleLabel);
+
+  @override
+  String quoteExample(String sentence) => _m(super.quoteExample(sentence));
   @override
   String get feedbackLabel => _m(super.feedbackLabel);
   @override

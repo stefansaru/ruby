@@ -505,7 +505,7 @@ class TermCard extends StatelessWidget {
               child: Center(
                 // Not slanted: the pixel face has no italic, and a slant
                 // laid on it by the engine is hard to read.
-                child: ClueText(picture.example(mode)),
+                child: ExampleLine(picture.example(mode)),
               ),
             ),
         ],
@@ -1206,4 +1206,38 @@ class GlossaryScreenState extends State<GlossaryScreen> {
       mode: mode,
     ),
   };
+}
+
+/// An example sentence of a glossary word as the owner asked for it on
+/// 2026-12-19 ("Example: (lightbulb) "She was on the stool"", look A):
+/// the language's label, the game's lightbulb, the sentence in the
+/// language's quote marks. The books print it the same way.
+class ExampleLine extends StatelessWidget {
+  const ExampleLine(this.sentence, {super.key});
+
+  /// The sentence, marked as the engine gives it (`**` round its words).
+  final String sentence;
+
+  /// The key of the lightbulb, so a test can find it.
+  static const Key bulbKey = ValueKey<String>('example-bulb');
+
+  @override
+  Widget build(BuildContext context) => Row(
+    mainAxisSize: MainAxisSize.min,
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: <Widget>[
+      Text(words.exampleLabel),
+      const Padding(
+        padding: EdgeInsets.symmetric(horizontal: 4),
+        child: UiIcon(
+          UiArt.hint,
+          imageKey: bulbKey,
+          size: 20,
+          fallbackSize: 18,
+          fallback: Icons.lightbulb_outline,
+        ),
+      ),
+      Flexible(child: ClueText(words.quoteExample(sentence))),
+    ],
+  );
 }

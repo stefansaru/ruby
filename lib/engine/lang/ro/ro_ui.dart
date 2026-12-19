@@ -245,6 +245,12 @@ mixin RoUi on WordingBase, RoNames, RoCommon {
   String get aboutSprites =>
       'Toate sprite-urile folosite de aplicație sunt de vânzare.';
 
+  @override
+  String get exampleLabel => 'Exemplu:';
+
+  @override
+  String quoteExample(String sentence) => '„$sentence”';
+
   /// Rating, feedback and sharing (2026-12-19, agent drafts; APP-UX-083,
   /// APP-UX-084).
   @override

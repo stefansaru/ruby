@@ -1033,6 +1033,16 @@ class Book:
             esc(self.lines['contents']), ''.join(rows))
         return self.section(n, 'contents', body)
 
+    def example_line(self, term):
+        """A word's example as the owner asked on 2026-12-19, look A:
+        "Example:", the app's lightbulb, the sentence in the language's
+        quote marks (the quotes come with the sentence)."""
+        return ('<p class="ex"><span class="lab">%s</span><img class="bulb" '
+                'src="%s">%s</p>' % (
+                    esc(self.lines['exampleLabel']),
+                    self.pics.asset('ui/icon_hint.png'),
+                    marked(term['example'])))
+
     def term_card(self, term, linked=True):
         ident = ' id="%s"' % anchor('t-' + term['id']) if linked else ''
         out = ['<div class="term%s"%s><h3>%s</h3>' % (
@@ -1041,7 +1051,7 @@ class Book:
             out.append('<img class="pic" src="%s">'
                        % self.pics.term(term['picture']))
             if term.get('example'):
-                out.append('<p class="ex">%s</p>' % marked(term['example']))
+                out.append(self.example_line(term))
         out.append('<p class="tx">%s</p></div>' % marked(term['text']))
         return ''.join(out)
 
@@ -1090,7 +1100,7 @@ class Book:
         explanation on the right."""
         pic = ('<img class="pic" src="%s">' % self.pics.term(term['picture'])
                if term['picture'] else '')
-        ex = ('<p class="ex">%s</p>' % marked(term['example'])
+        ex = (self.example_line(term)
               if term['picture'] and term.get('example') else '')
         return ('<div class="term-row" id="%s"><div class="side">%s</div>'
                 '<div class="words"><h3>%s</h3>%s<p class="tx">%s</p></div>'

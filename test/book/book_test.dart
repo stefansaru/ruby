@@ -683,11 +683,16 @@ void main() {
                       : '$code/terms/$book/${term.id}.png',
                   'wide': (picture?.c.grids.length ?? 1) > 1,
                   // A picture of the whole board has no statement.
-                  'example': picture == null
+                  // In the language's quote marks (owner, 2026-12-19);
+                  // the book puts the label and the lightbulb before it.
+                  'example': switch (picture == null
                       ? mine?.example
                       : picture.whole
                       ? null
-                      : picture.example(mode),
+                      : picture.example(mode)) {
+                    final String e => words.quoteExample(e),
+                    null => null,
+                  },
                 };
               }(),
           ],
@@ -1001,6 +1006,7 @@ Map<String, Object?> bookWords(
       for (final line in BookLine.values) line.name: words.bookLine(line),
       for (final line in BookModeLine.values)
         line.name: words.bookModeLine(line, mode),
+      'exampleLabel': words.exampleLabel,
     },
     'caseHeads': <String>[
       for (var n = 1; n <= cases.length; n++) words.bookCase(n),

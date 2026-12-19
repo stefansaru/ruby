@@ -4357,3 +4357,11 @@ From the owner's rulings on the testers' report (`input/ruby_feedback.pdf`); doc
 - The menu's dense rows 30 high (34 before) so twelve rows end inside 412; the tablet menu
   test reads the game's fonts. Fourteen new strings in all ten languages (agent drafts but
   the share sentence; the English proposed, for the owner).
+
+## Sapphire on the About card; a word's example labelled (2026-12-19)
+
+- About: "All the sprites used by the app are available for sale." and the link "Sapphire
+  sprite pack" to its itch.io page, in ten languages (owner's copy; APP-UX-023).
+- A glossary word's example reads "Example:", the lightbulb, the sentence in the language's
+  quote marks, in the app's glossary and in the books (owner's look A; APP-UX-087;
+  `exampleLabel`, `quoteExample`, `ExampleLine`, `Book.example_line`).

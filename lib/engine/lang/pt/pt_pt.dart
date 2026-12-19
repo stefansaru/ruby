@@ -83,6 +83,9 @@ class WordingPtPt extends WordingPtBr {
 
   @override
   String get aboutSprites => 'Todos os sprites usados pela app estão à venda.';
+
+  @override
+  String quoteExample(String sentence) => '«$sentence»';
   // ChatGPT + Gemini (second opinion), 2026-12-06: "nos ombros do
   // software" read as a calque.
   @override

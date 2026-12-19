@@ -204,6 +204,9 @@ mixin EnUi on WordingBase, EnCommon {
   String get aboutSprites =>
       'All the sprites used by the app are available for sale.';
 
+  @override
+  String get exampleLabel => 'Example:';
+
   /// Rating, feedback and sharing (owner, 2026-12-19, on the testers'
   /// report; APP-UX-083, APP-UX-084). The share sentence is the owner's,
   /// approved 2026-12-19; the rest proposed.

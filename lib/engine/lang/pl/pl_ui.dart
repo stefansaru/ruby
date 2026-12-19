@@ -341,6 +341,12 @@ mixin PlUi on WordingBase, PlNames {
   String get aboutSprites =>
       'Wszystkie sprite’y użyte w aplikacji można kupić.';
 
+  @override
+  String get exampleLabel => 'Przykład:';
+
+  @override
+  String quoteExample(String sentence) => '„$sentence”';
+
   /// Rating, feedback and sharing (2026-12-19, agent drafts read by
   /// nobody fluent; APP-UX-083, APP-UX-084). "Coś nie działa?" rather
   /// than "Znalazłeś", which would take the player for a man.

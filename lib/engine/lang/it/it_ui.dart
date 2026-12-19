@@ -192,6 +192,12 @@ mixin ItUi on WordingBase, ItNames, ItCommon {
   @override
   String get aboutSprites => 'Tutti gli sprite usati dall’app sono in vendita.';
 
+  @override
+  String get exampleLabel => 'Esempio:';
+
+  @override
+  String quoteExample(String sentence) => '«$sentence»';
+
   /// Rating, feedback and sharing (2026-12-19, agent drafts read by
   /// nobody fluent; APP-UX-083, APP-UX-084).
   @override

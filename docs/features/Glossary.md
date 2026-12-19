@@ -401,6 +401,15 @@ and an object named in a statement is one tap away. Not built: a list of the obj
 the open case* or of its place. The page shows the objects of all places together, and an
 object of the case that no statement names is found only by scrolling that list.
 
+## A word's example: "Example:", the lightbulb, the quotes (owner, 2026-12-19)
+
+Every example sentence of a glossary word reads **Example:**, the game's lightbulb, then
+the sentence in the language's own quote marks: Example: 💡 “She was on the **stool**.”
+The owner asked for it on the books' "What the words mean" on 2026-12-19 ("Example:
+[lightbulb] "She was on the stool" instead of She was on the stool"), chose look A of three
+in a mockup, approved the label words and asked for it on the books' small word cards and
+in the app's glossary too. APP-UX-087 owns it.
+
 ## Search (2026-12-09)
 
 Owner, 2026-12-09 (N4): "Glossary should have search function"; ruled: the list filters as

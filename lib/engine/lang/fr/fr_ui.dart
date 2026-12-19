@@ -276,6 +276,12 @@ mixin FrUi on WordingBase, FrCommon {
   String get aboutSprites =>
       frTypo('Tous les sprites utilisés par l’application sont en vente.');
 
+  @override
+  String get exampleLabel => 'Exemple\u00A0:';
+
+  @override
+  String quoteExample(String sentence) => '«\u00A0$sentence\u00A0»';
+
   /// Rating, feedback and sharing (2026-12-19, agent drafts read by
   /// nobody fluent; APP-UX-083, APP-UX-084).
   @override
