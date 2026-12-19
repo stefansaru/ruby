@@ -22,12 +22,23 @@ build in Play can be checked out.
 |---|---|---|---|---|---|
 | alpha | 1.0.0 | 1 | `df3c604` (`alpha`) | Play Console, internal testing first | bundle built 2026-12-07: `output/play/ruby-1.0.0+1.aab`, store screenshots in `output/play/screenshots/` |
 | bravo | 1.1.0 | 717 | `31c2eb53` (`bravo`) | Play Console, closed testing (alpha still in its testers' fourteen days) | bundle built 2026-12-19 from a clean worktree: `output/play/ruby-1.1.0+717.aab`, signed with the release key as alpha (same SHA-256); store screenshots in `output/play/screenshots_bravo/`, description draft 5. Everything since alpha: the 3600 cases, the tutorial and the lessons, the book door and codes, Rating and feedback, Share, the review card, the example line, the art of 2026-12-12 on. Cut on the owner's word of 2026-12-19 ("the play console, new release \"bravo\"") |
-| charlie | | | not yet | | the fifteen more languages of TODO 242 (owner, 2026-12-08: "These could go in charlie") |
+| charlie | 1.1.1 | (at the tag) | not yet | Play Console, closed testing, over bravo | the patch after bravo (owner, 2026-12-19: "The bravo app is already uploaded, so we will provide a patch v1.1.1"; codename by multiple choice, "charlie"): the red app icon, a head behind a wall seen through it (APP-UX-088), the fireplace's stockings; one version for the app, Sapphire and the books |
+| delta | | | not yet | | the fifteen more languages of TODO 242 (owner, 2026-12-08: "These could go in charlie"; moved to delta on 2026-12-19 when charlie became the 1.1.1 patch) |
 
 *Why 1.1.0 for bravo* (agent's choice, 2026-12-07, open to the owner): bravo adds
 features since alpha (the review's wording, the mixed door sounds and what the
 exploratory tests fix), so the minor number moves; Play itself only needs the build to
 grow.
+
+**One version across the app, Sapphire and the books, written in few places** (owner,
+2026-12-19: "1 version \"release\" across all digital media", "let's limit the number of places
+where we state the version number"; by multiple choice, "Text only, few places"). *Why:* a small,
+local fix (the fireplace's stockings) meant regenerating every picture that printed the version.
+So: each repository holds the number in one file its tools read (ruby: `pubspec.yaml`; Sapphire:
+`VERSION`), and it is written only in: the app's About (read from the app), the books' copyright
+line (`tool/make_book.py`, `app_version`), and in Sapphire the zip and folder names, README.md,
+CHANGELOG.md, index.html and one line of the itch.io text. No picture carries a version (sheets,
+GIFs, covers, screenshots), and no file name of a picture either.
 
 **How a release bundle is made:** from a clean worktree of the tagged commit, never from a
 tree other work is changing: `git worktree add <dir> <commit>`, copy `android/key.properties`
