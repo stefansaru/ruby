@@ -188,6 +188,10 @@ mixin DeUi on WordingBase, DeCommon, DeStatements {
       'Jini Solutions ist ein kleines unabhängiges App-Studio in Bukarest, '
       'Rumänien.';
 
+  @override
+  String get aboutSprites =>
+      'Alle Sprites, die die App verwendet, sind käuflich erhältlich.';
+
   /// Rating, feedback and sharing (2026-12-19, agent drafts read by
   /// nobody fluent; APP-UX-083, APP-UX-084).
   @override

@@ -337,6 +337,10 @@ mixin PlUi on WordingBase, PlNames {
       'Jini Solutions to małe, niezależne studio z Bukaresztu w Rumunii, '
       'które tworzy aplikacje.';
 
+  @override
+  String get aboutSprites =>
+      'Wszystkie sprite’y użyte w aplikacji można kupić.';
+
   /// Rating, feedback and sharing (2026-12-19, agent drafts read by
   /// nobody fluent; APP-UX-083, APP-UX-084). "Coś nie działa?" rather
   /// than "Znalazłeś", which would take the player for a man.

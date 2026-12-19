@@ -189,6 +189,9 @@ mixin ItUi on WordingBase, ItNames, ItCommon {
       'Jini Solutions è un piccolo studio indipendente che sviluppa app a '
       'Bucarest, in Romania.';
 
+  @override
+  String get aboutSprites => 'Tutti gli sprite usati dall’app sono in vendita.';
+
   /// Rating, feedback and sharing (2026-12-19, agent drafts read by
   /// nobody fluent; APP-UX-083, APP-UX-084).
   @override

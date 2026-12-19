@@ -517,6 +517,7 @@ Map<String, String Function(Wording)> get screenWords =>
       'aboutLabel': (Wording w) => w.aboutLabel,
       'aboutVersion': (Wording w) => w.aboutVersion('1.0.0', '12'),
       'aboutStudio': (Wording w) => w.aboutStudio,
+      'aboutSprites': (Wording w) => w.aboutSprites,
       'feedbackLabel': (Wording w) => w.feedbackLabel,
       'feedbackAsk': (Wording w) => w.feedbackAsk,
       'feedbackInclude': (Wording w) => w.feedbackInclude,

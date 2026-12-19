@@ -214,6 +214,10 @@ mixin EsUi on WordingBase, EsNames, EsCommon {
       'Jini Solutions es un pequeño estudio independiente de aplicaciones '
       'en Bucarest, Rumanía.';
 
+  @override
+  String get aboutSprites =>
+      'Todos los sprites que usa la app están a la venta.';
+
   /// Rating, feedback and sharing (2026-12-19, agent drafts read by
   /// nobody fluent; APP-UX-083, APP-UX-084).
   @override

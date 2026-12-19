@@ -782,6 +782,12 @@ abstract class Wording {
   /// Romania." The company and the place names stay as they are.
   String get aboutStudio;
 
+  /// The About card's line on the Sapphire sprite pack (owner, 2026-12-19,
+  /// "All the sprites used by the app are available for sale."; approved
+  /// in ten languages the same day). The link under it, "Sapphire sprite
+  /// pack", is the pack's name and reads the same in every language.
+  String get aboutSprites;
+
   /// The menu entry that opens the page of ratings and feedback, and the
   /// page's heading (owner, 2026-12-19, on the testers' report:
   /// "Rating and feedback"; APP-UX-083).

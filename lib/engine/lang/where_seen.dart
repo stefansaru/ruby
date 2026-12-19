@@ -183,6 +183,7 @@ const Map<String, Where> screenWordWhere = <String, Where>{
     fit: _wraps,
   ),
   'aboutStudio': Where('About card', 'the line on the studio that made it'),
+  'aboutSprites': Where('About card', 'the line on the sprite pack for sale'),
   'feedbackLabel': Where(
     'Three-dots menu',
     'item, and the heading of the Rating and feedback page',

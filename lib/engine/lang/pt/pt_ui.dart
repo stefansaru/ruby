@@ -256,6 +256,9 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
       'A Jini Solutions é um pequeno estúdio independente de aplicativos em '
       'Bucareste, Romênia.';
 
+  @override
+  String get aboutSprites => 'Todos os sprites usados pelo app estão à venda.';
+
   /// Rating, feedback and sharing (2026-12-19, agent drafts read by
   /// nobody fluent; APP-UX-083, APP-UX-084); Portugal's in pt_pt.dart.
   @override

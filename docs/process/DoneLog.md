@@ -4318,7 +4318,6 @@ The owner's answers to output/audit_2026-12-16/report.md (multiple choice). No p
   app's widgets. It found the Snow Train's list showing the shared train nose where its
   board lays the Storybook one: the books name their objects by `Art.bookArt` since.
 
-<<<<<<< HEAD
 ## The waterfall on the stream only, one square; eight book cases remade (2026-12-19, agent)
 
 - Owner, 2026-12-19, of a waterfall in the corner of the Forest's Lake in the draft book
@@ -4335,7 +4334,7 @@ The owner's answers to output/audit_2026-12-16/report.md (multiple choice). No p
   byte as before, no code drawn or withdrawn. Packs made again: 274 cases changed (all in
   the Forest or the Park, Detective and Cats); 112 waterfalls now, all on a stream (88 in
   the Park, 24 in the Forest). `test/gen/waterfall_test.dart`.
-=======
+
 ## Rating and feedback, Share the game, the review card, the Tutorial first (2026-12-19, agent)
 
 From the owner's rulings on the testers' report (`input/ruby_feedback.pdf`); docs/features/Feedback.md.
@@ -4358,4 +4357,3 @@ From the owner's rulings on the testers' report (`input/ruby_feedback.pdf`); doc
 - The menu's dense rows 30 high (34 before) so twelve rows end inside 412; the tablet menu
   test reads the game's fonts. Fourteen new strings in all ten languages (agent drafts but
   the share sentence; the English proposed, for the owner).
->>>>>>> worktree-agent-aa51976b663c6c8e5

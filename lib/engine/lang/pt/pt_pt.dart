@@ -80,6 +80,9 @@ class WordingPtPt extends WordingPtBr {
   String get aboutStudio =>
       'A Jini Solutions é um pequeno estúdio independente de aplicações em '
       'Bucareste, Roménia.';
+
+  @override
+  String get aboutSprites => 'Todos os sprites usados pela app estão à venda.';
   // ChatGPT + Gemini (second opinion), 2026-12-06: "nos ombros do
   // software" read as a calque.
   @override

@@ -16,7 +16,8 @@ void main() {
 
   testWidgets('APP-UX-023 "About" is the last entry of the menu and opens a '
       'card with the name, the version and build read from the app, the '
-      'studio and its link, which opens the browser', (tester) async {
+      'studio and its link, which opens the browser, and the Sapphire sprite '
+      'pack and its link', (tester) async {
     final opened = <Uri>[];
     final readBefore = readVersion;
     final openBefore = openLink;
@@ -61,6 +62,27 @@ void main() {
     await tester.tap(find.byKey(const ValueKey<String>('about-link')));
     await tester.pump();
     expect(opened, <Uri>[Uri.parse('https://jini.solutions')]);
+    // The Sapphire sprite pack (owner, 2026-12-19): its line and its link.
+    expect(
+      inCard('All the sprites used by the app are available for sale.'),
+      findsOneWidget,
+    );
+    expect(inCard('Sapphire sprite pack'), findsOneWidget);
+    await tester.ensureVisible(
+      find.byKey(const ValueKey<String>('about-sprites')),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey<String>('about-sprites')));
+    await tester.pump();
+    expect(opened.last, spritePack);
+    expect(
+      spritePack.toString(),
+      'https://everythinglowercase.itch.io/sapphire-sprite-pack',
+    );
+    await tester.ensureVisible(
+      find.byKey(const ValueKey<String>('about-close')),
+    );
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey<String>('about-close')));
     await tester.pumpAndSettle();
     expect(card, findsNothing);

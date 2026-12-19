@@ -241,6 +241,10 @@ mixin RoUi on WordingBase, RoNames, RoCommon {
       'Jini Solutions este un mic studio independent de aplicații din '
       'București, România.';
 
+  @override
+  String get aboutSprites =>
+      'Toate sprite-urile folosite de aplicație sunt de vânzare.';
+
   /// Rating, feedback and sharing (2026-12-19, agent drafts; APP-UX-083,
   /// APP-UX-084).
   @override

@@ -7,7 +7,8 @@
 /// Ruled "Card + link + version": a paper card in the game's style with
 /// the game's name, its version and build as the app reports them, the
 /// line on the studio and the studio's address, which opens in the
-/// browser.
+/// browser. Since 2026-12-19 (owner) also the line on the Sapphire sprite
+/// pack and its itch.io link.
 library;
 
 import 'package:flutter/material.dart';
@@ -22,6 +23,14 @@ import '../widgets/ui_art.dart';
 /// The studio's site. An address, not a word: it reads the same in every
 /// language.
 final Uri studioSite = Uri.parse('https://jini.solutions');
+
+/// The Sapphire sprite pack on itch.io, where the game's sprites are sold
+/// (owner, 2026-12-19). Its name, [spritePackName], is the link's text: a
+/// name, not a word, the same in every language.
+final Uri spritePack = Uri.parse(
+  'https://everythinglowercase.itch.io/sapphire-sprite-pack',
+);
+const String spritePackName = 'Sapphire sprite pack';
 
 /// The version and the build of the app ("1.0.0", "12"), as the phone's
 /// package manager reports them (pubspec.yaml `version: 1.0.0+12`). Tests
@@ -61,6 +70,27 @@ class _AboutCardState extends State<AboutCard> {
     });
   }
 
+  /// An underlined address that opens [uri] in the browser.
+  Widget _link(ThemeData theme, String key, String text, Uri uri) => InkWell(
+    key: ValueKey<String>(key),
+    onTap: () {
+      Sounds.play(Sfx.tap);
+      openLink(uri);
+    },
+    child: Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      child: Text(
+        text,
+        textAlign: TextAlign.center,
+        style: theme.textTheme.titleLarge?.copyWith(
+          color: const Color(0xFF1F5FA8),
+          decoration: TextDecoration.underline,
+          decorationColor: const Color(0xFF1F5FA8),
+        ),
+      ),
+    ),
+  );
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -96,24 +126,15 @@ class _AboutCardState extends State<AboutCard> {
           style: theme.textTheme.bodyLarge?.copyWith(color: ink),
         ),
         const SizedBox(height: 10),
-        InkWell(
-          key: const ValueKey<String>('about-link'),
-          onTap: () {
-            Sounds.play(Sfx.tap);
-            openLink(studioSite);
-          },
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-            child: Text(
-              studioSite.host,
-              style: theme.textTheme.titleLarge?.copyWith(
-                color: const Color(0xFF1F5FA8),
-                decoration: TextDecoration.underline,
-                decorationColor: const Color(0xFF1F5FA8),
-              ),
-            ),
-          ),
+        _link(theme, 'about-link', studioSite.host, studioSite),
+        const SizedBox(height: 10),
+        Text(
+          words.aboutSprites,
+          textAlign: TextAlign.center,
+          style: theme.textTheme.bodyLarge?.copyWith(color: ink),
         ),
+        const SizedBox(height: 4),
+        _link(theme, 'about-sprites', spritePackName, spritePack),
         const SizedBox(height: 10),
         PixelButton(
           key: const ValueKey<String>('about-close'),
@@ -124,7 +145,10 @@ class _AboutCardState extends State<AboutCard> {
     );
     if (!hasPanel(UiArt.panelCard)) {
       return Dialog(
-        child: Padding(padding: const EdgeInsets.all(20), child: body),
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(20),
+          child: body,
+        ),
       );
     }
     return Dialog(
