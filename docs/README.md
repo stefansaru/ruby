@@ -85,4 +85,6 @@ projects' docs true):
 | [process/DoneLog.md](process/DoneLog.md) | Finished work, by date. |
 | [process/ArchitectureReview_2026-12-13.md](process/ArchitectureReview_2026-12-13.md) | The architecture review and robustness pass of stage 5: layering, sizes, duplicates, dead code, start-up, memory and the APK, what was done, the ranked proposals. |
 | [process/Building.md](process/Building.md) | Building on another computer (the Mac mini): what git holds, the release key. |
+| [process/ReleaseProcedure.md](process/ReleaseProcedure.md) | How a release goes out: one version for the app, Sapphire and the books, the pictures and texts, the release folder, publishing on Play, itch.io, KDP, Etsy and the website. |
+| [process/Releases.md](process/Releases.md) | The codenames, versions and builds of every Play upload. |
 | [History.md](History.md) | Decisions reversed and things no longer true. |
