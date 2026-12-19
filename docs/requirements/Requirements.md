@@ -207,6 +207,7 @@ Criteria* (checkboxes), *Implementation*, *Related Tests*, *Related Requirements
 | [APP-UX-085](app_requirements/ux/APP-UX-085.md) | The Store's Review Card Once, After the Tenth Solved Case | UX, Store, Progression, Persistence | 🟡 Built, not judged on a phone |
 | [APP-UX-086](app_requirements/ux/APP-UX-086.md) | The Tutorial First for a Player New to a Mode | UX, Lists, Modes, Tutorial, Persistence | 🟡 Built, not judged on a phone |
 | [APP-UX-087](app_requirements/ux/APP-UX-087.md) | A Glossary Word's Example: "Example:", the Lightbulb, the Sentence in Quotes | UX, Glossary, Books, Wording | 🟡 Built, not judged on a phone |
+| [APP-UX-088](app_requirements/ux/APP-UX-088.md) | Z-order 36: A Head Behind a Wall Shows Through It | UX, Board, Art, Z-order | 🟡 Built, not judged on a phone |
 
 ### App — Purchase
 

@@ -85,10 +85,16 @@ int _at((int, ByteData) px, int x, int y) =>
     px.$2.getUint32((y * px.$1 + x) * 4);
 
 void main() {
-  tearDown(() => headsInDepth = true);
+  tearDown(() {
+    headsInDepth = true;
+    wallCover = WallCover.through;
+  });
 
   testWidgets('APP-UX-061 APP-UX-063 APP-UX-043 a head behind a front wall is covered, at most its '
       'lowest quarter; above that it is whole', (tester) async {
+    // The quarter of 2026-12-13 to 2026-12-19, kept as WallCover.quarter
+    // (the board draws WallCover.through since, APP-UX-088).
+    wallCover = WallCover.quarter;
     await tester.runAsync(Art.load);
     addTearDown(() => Art.loaded.value = null);
     final c = parseCase(_house);
@@ -127,8 +133,11 @@ void main() {
     expect(hidden / head.length, lessThanOrEqualTo(headCoverMost));
   });
 
-  test('APP-UX-063 APP-UX-043 the band a head may lose is its lowest quarter', () {
-    final band = headCoverBand(const Rect.fromLTWH(10, 20, 40, 80));
-    expect(band, const Rect.fromLTRB(10, 80, 50, 100));
-  });
+  test(
+    'APP-UX-063 APP-UX-043 the band a head may lose is its lowest quarter',
+    () {
+      final band = headCoverBand(const Rect.fromLTWH(10, 20, 40, 80));
+      expect(band, const Rect.fromLTRB(10, 80, 50, 100));
+    },
+  );
 }

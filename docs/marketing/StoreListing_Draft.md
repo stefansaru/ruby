@@ -235,7 +235,7 @@ All from the real build. Caption text is a draft.
 Feature graphic and icon: both are drawn. The icon since 2026-12-04 is the question mark
 over a ruby (`sprites/icon_question.png`; owner: "easier to see if it's small"); the
 store's 512 x 512 icon is `sprites/store_icon.png`, made by `tool/cut_icon.py` with the
-launcher icons (APP-AST-005). The banner is `sprites/feature_graphic.png` (1024 x 500).
+launcher icons (APP-AST-005). The banner is `sprites/feature_graphic.png` (1024 x 500); since 2026-12-19 (owner: "show exactly an in-game map. Pick a nice one") the game's own drawing of the Park board of hard-011 (waterfall, café, the ruby under the glass; `test/explore/feature_shots.dart`, scene mode: no crosses, no area tags), with the name and "Who found the lost ruby?" on the Detective red, drawn after the man in front of the café door was put behind it (APP-UX-088).
 The earlier icons (`sprites/icon.png` of 2026-11-25, `sprites/icon_ruby.png` of
 2026-12-03) are history. Whether these are the final store art is TODO 40. See
 `docs/Art.md` 12.33.

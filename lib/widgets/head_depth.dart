@@ -17,16 +17,20 @@ import 'border_paint.dart';
 bool headsInDepth = true;
 
 /// How much of a head the walls in front of it cover: its lowest quarter
-/// (as ruled on 2026-12-13, [WallCover.quarter]), all of it, or above the
-/// quarter faintly ([wallFaint]). The owner's question of 2026-12-18, the
-/// mockups of output/scratch/more110/ drawn with it; the board keeps the
-/// quarter until he rules (APP-UX-063).
-enum WallCover { quarter, whole, faint }
+/// ([WallCover.quarter], as ruled on 2026-12-13 and confirmed on
+/// 2026-12-18), all of it, above the quarter faintly ([WallCover.faint]), or
+/// all of it faintly, the quarter too ([WallCover.through]): the wall laid
+/// over the head at [wallFaint], so the person stands behind it and shows
+/// through it, chin, neck and shoulders included (owner, 2026-12-19, on the
+/// man in front of the Park café's door, hard-011: "C, but also the part
+/// from the chin down to the neck and shoulders should be shown
+/// transparently"; every wall in front; APP-UX-088).
+enum WallCover { quarter, whole, faint, through }
 
-/// See [WallCover].
-WallCover wallCover = WallCover.quarter;
+/// See [WallCover]. [WallCover.through] since 2026-12-19 (APP-UX-088).
+WallCover wallCover = WallCover.through;
 
-/// How much of the head a faint wall takes out above its lowest quarter.
+/// How much of the head a faint wall takes out: half.
 const double wallFaint = 0.5;
 
 /// The most of a head's height (its drawing's visible box) that what stands
@@ -94,6 +98,11 @@ void cutHead(
       ..restore();
   }
   if (covers.isEmpty) return;
+  if (wallCover == WallCover.through) {
+    // The whole head behind the wall, seen through it at half (APP-UX-088).
+    _cutWalls(canvas, whole ?? band, covers, borders, wallFaint);
+    return;
+  }
   _cutWalls(canvas, band, covers, borders, 1);
   if (whole == null || wallCover == WallCover.quarter) return;
   // The owner's question of 2026-12-18 (output/scratch/more110/): above

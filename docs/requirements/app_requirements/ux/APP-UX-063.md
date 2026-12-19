@@ -6,6 +6,8 @@
 **NORM Sources:** (derived; no normative register exists yet)
 
 ## Requirement
+**Replaced on 2026-12-19 by [APP-UX-088](APP-UX-088.md)** (owner, on the man in front of the Park café's door, hard-011): the walls in front are now laid over the whole head at half strength, the person seen through them; the quarter below is kept as `WallCover.quarter` and as the rule of 2026-12-13 to 2026-12-19. The walls in front of a head are still the ones listed here.
+
 The walls in front of a head (of the two lines below its row's top: its room's lip, a low edge there, the top wall of the room below, the walls down the board of its own row and the next) cover the head only inside its lowest quarter (of its drawing's visible box); above that the head is whole over them. A window's pane in such a wall is a hole (APP-UX-064). Confirmed by the owner on 2026-12-18 (multiple choice on output/scratch/more110/walls_question.png: "B, lowest quarter"; the alternatives were the wall winning fully or a faint wall over the face).
 
 ## Why

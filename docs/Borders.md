@@ -842,8 +842,9 @@ from two squares above the box (owner, 2026-12-13 morning: a tall drawing of row
     then). A door or window in a wall the borders lay is part of that wall, item 10.
 17. **The heads** (and their looks, and the thing to find), each with its swimmer's ripples under
     it and the dust of a placement over its foot: over everything above, in depth order (12.3): the
-    walls in front of it cover at most its lowest quarter, an object in front of it all of it
-    (2026-12-18). Inside a car a little smaller and over the car's shell.
+    walls in front of it laid over all of it at half strength, the person seen through them
+    (owner, 2026-12-19, APP-UX-088; at most its lowest quarter, wholly, from 2026-12-13 until
+    then), an object in front of it all of it (2026-12-18). Inside a car a little smaller and over the car's shell.
 18. **The weather** (rain, snow) over the squares in the open, over the objects and the heads, not
     over the walls' bands (docs/ArtStyle.md 11, 2026-12-11; behind the walls since 2026-12-14,
     section 16).

@@ -4365,3 +4365,10 @@ From the owner's rulings on the testers' report (`input/ruby_feedback.pdf`); doc
 - A glossary word's example reads "Example:", the lightbulb, the sentence in the language's
   quote marks, in the app's glossary and in the books (owner's look A; APP-UX-087;
   `exampleLabel`, `quoteExample`, `ExampleLine`, `Book.example_line`).
+
+## A head behind a wall shows through it; the feature graphic from the game (2026-12-19)
+
+- The walls in front of a head are laid over the whole head at half strength, the person seen
+  through them, chin and shoulders included (owner, on the man in front of the Park café's door,
+  hard-011; APP-UX-088, `WallCover.through`). Until then they hid its lowest quarter (APP-UX-063).
+- The Play feature graphic redrawn from the game's own Park board (hard-011), no crosses or tags.
