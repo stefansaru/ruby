@@ -46,7 +46,7 @@ release (TODO 49). Every title above is a placeholder until then.
   a theft; GEN-059.)
 - B: *Place the suspects, read the clues, find who was alone with the ruby.* (69)
 
-## Full description, draft 5 (proposed 2026-12-19, waits for the owner's approval)
+## Full description, draft 5 (approved 2026-12-19; the book block left out until the books are on sale)
 
 Written after the testers' report of 2026-12-19 (input/ruby_feedback.pdf, "ASO Optimization
 Needs": "Integrate these keywords naturally into the app description ... Consider listing
@@ -58,6 +58,8 @@ codes); every block must still be true at release (PROC-REL-002). The language l
 names all ten because the owner ruled on 2026-12-18 to publish "All ten as they are"
 (the books' ruling; to confirm for the store). Under 4,000 characters (Play's limit):
 about 2,300.
+
+Owner, 2026-12-19, shown the draft and the choice (as written without the book block for bravo, with a "coming soon" book block, or changes): "ok please go ahead!", taken as the first choice. The book block goes back in, as written, when the books are on sale.
 
 > **A cosy detective logic puzzle. Who found the lost ruby?**
 >
