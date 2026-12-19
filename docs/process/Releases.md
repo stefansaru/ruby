@@ -21,7 +21,7 @@ build in Play can be checked out.
 | Codename | Version | Build | Commit (tag) | Where | State |
 |---|---|---|---|---|---|
 | alpha | 1.0.0 | 1 | `df3c604` (`alpha`) | Play Console, internal testing first | bundle built 2026-12-07: `output/play/ruby-1.0.0+1.aab`, store screenshots in `output/play/screenshots/` |
-| bravo | 1.1.0 | 2 | not yet | | everything after alpha: the ChatGPT review of 2026-12-07, the door sounds, exploratory testing fixes; the same ten languages as alpha (owner, 2026-12-08: "For bravo second release, I would not add the extra languages yet"); not cut yet (owner, 2026-12-08: "Not yet") |
+| bravo | 1.1.0 | 717 | `31c2eb53` (`bravo`) | Play Console, closed testing (alpha still in its testers' fourteen days) | bundle built 2026-12-19 from a clean worktree: `output/play/ruby-1.1.0+717.aab`, signed with the release key as alpha (same SHA-256); store screenshots in `output/play/screenshots_bravo/`, description draft 5. Everything since alpha: the 3600 cases, the tutorial and the lessons, the book door and codes, Rating and feedback, Share, the review card, the example line, the art of 2026-12-12 on. Cut on the owner's word of 2026-12-19 ("the play console, new release \"bravo\"") |
 | charlie | | | not yet | | the fifteen more languages of TODO 242 (owner, 2026-12-08: "These could go in charlie") |
 
 *Why 1.1.0 for bravo* (agent's choice, 2026-12-07, open to the owner): bravo adds
