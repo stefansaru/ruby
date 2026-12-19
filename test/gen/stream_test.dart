@@ -56,7 +56,11 @@ String? streamFault(CaseDef c) {
       )
       .toList();
   if (bridges.length != kindsPerRoom) return '${bridges.length} bridges';
-  if (mine.any((Cell x) => x.kind >= 0 && !bridges.contains(x))) {
+  // Nothing else on the water but a waterfall, one at most (GEN-109,
+  // owner, 2026-12-19: "Anywhere on the stream").
+  final others = mine.where((Cell x) => x.kind >= 0 && !bridges.contains(x));
+  if (others.any((Cell x) => c.kinds[x.kind].name != 'waterfall') ||
+      others.length > 1) {
     return 'something else on the water';
   }
   final setting = findSetting(c.setting)!;
@@ -84,7 +88,8 @@ String? streamFault(CaseDef c) {
 void main() {
   test('GEN-094 every pack case with a stream: one line from edge to edge, '
       'off the outline, two plank bridges across with land on both banks, '
-      'nothing else on the water, every room indoors on one side', () {
+      'nothing else on the water but a waterfall (GEN-109), every room '
+      'indoors on one side', () {
     var streams = 0;
     final places = <String>{};
     for (final c in generated()) {

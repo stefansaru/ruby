@@ -3,6 +3,28 @@
 What is no longer true, and decisions that were reversed, newest first. The other
 docs describe the present; this one keeps the reasons from being lost.
 
+## 2026-12-19
+
+### 2026-12-19: the waterfall in the Lake and the Pond (2026-12-11 to 2026-12-19), and two squares lying across (2026-12-12 to 2026-12-19)
+
+From 2026-12-11 the waterfall stood in the Forest's Lake (`AreaSpec('Lake', 'bkaijsq0')`)
+and the Park's Pond (`'bdiqvx2'`), one to a room (a landmark, GEN-045), anywhere in it.
+*Why it came:* the owner, 2026-12-11, by multiple choice: "the waterfall in the Forest and
+the Park"; the plan of the waiting objects (docs/Art.md 12.11) made it one to a pond or a
+lake. From 2026-12-12 it had a second shape, two squares in a line lying only across
+(`KindSpec('0', 'waterfall', sit: false, also: Shape.two)`, in `acrossOnly`, GEN-046 as
+amended that day). *Why it came:* the owner, 2026-12-12: "Make a wider waterfall too if
+possible"; a wide fall reads as a waterfall seen from the front. Its two-square drawings
+never reached `assets/`: the grid laid the one-square drawing over both squares
+(`awaitedLong` in `test/widgets/art_test.dart`).
+
+The owner, 2026-12-19, of a waterfall in the corner of the Forest's Lake in the draft book:
+it "doesn't make any sense"; "A waterfall would make more sense to be ... in the 1-square
+wide 'Stream' column". Ruled by multiple choice: "Anywhere on the stream", "No, one square
+only", "No, stream only". Since then the waterfall is one square on a stream (GEN-109), the
+Lake and the Pond hold none, and the eight frozen book cases that held one were made again
+with their codes (GEN-108).
+
 ## 2026-12-13
 
 ### 2026-12-13: people behind the counters where staff stand (2026-12-11 to 2026-12-13)

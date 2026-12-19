@@ -497,46 +497,42 @@ solution A=1:6:4 B=1:5:5 C=1:2:3 D=1:3:6 E=1:4:1 V=1:1:2
 case normal-011
 setting park
 area A Path
-area B Pond
-area C Cafe
-area D Lawn
-area E Rose Garden
+area B Lawn
+area C Pond
+area D Playground
+area E Cafe
 area F Stream
 kind u block bush
-kind d sit raft
-kind o block long table
+kind q block reeds
+kind w sit swing
+kind t block small table
 kind c sit stool
-kind 3 block bamboo
-kind y block flower bush
 kind 0 sit plank bridge
 grid Park 6 6
-Ey. E.. F.. Au. B.. Bd1
-E.. E.. F0. Au. B.. Bd1
-D33 D.. F.. A.. B.. B..
-D33 D.. F.. A.. B.. B..
-D.. D.. F0. A.. C.. Co2
-D.. D.. F.. A.. Cc. Co2
-open Park 5 5 W door
-open Park 5 6 E window
-open Park 6 6 E window
+B.. B.. F.. A.. Cq1 Cq1
+B.. B.. F.. A.. Cq1 C..
+B.. B.. F0. A.. C.. C..
+Bu. Bu. F.. Au. C.. C..
+D.. Dw. F.. Au. Ec. Et.
+D.. D.. F0. A.. E.. E..
+open Park 6 5 W door
+open Park 5 5 N window
+open Park 5 6 N window
 person A Adam m
 person B Ben m
-person C Cora f
+person C Carl m
 person D Dan m
 person E Eli m
-silent V Val m
-clue A only beside d
-clue A is line row 0
-clue B with D
-clue C is row 3
-clue D dir B -1 0
-clue E is front door
-extra B is line row o
-extra B is in D
-extra C is not border
-extra D is line row 3
-extra D is beside 3
-solution A=1:2:5 B=1:6:1 C=1:3:3 D=1:4:2 E=1:5:4 V=1:1:6
+silent V Viola f
+clue A is corner
+clue B is on 0
+clue C only beside q
+clue D is on w
+clue E is row 3
+extra A is col 1
+extra E is line col u
+extra E is not border
+solution A=1:1:1 B=1:6:3 C=1:2:6 D=1:5:2 E=1:3:4 V=1:4:5
 ''',
   '''
 case book-detective-02-19
@@ -682,41 +678,44 @@ solution A=1:6:1 B=1:1:5 C=1:3:4 D=1:4:6 E=1:2:2 V=1:5:3
 case normal-015
 setting forest
 area A Path
-area B Pines
+area B Cave
 area C Clearing
-area D Cave
+area D Pines
 area E Lake
 area F Stream
-kind u block bush
-kind e block pine tree
+kind l sit log
 kind v block big rock
 kind h block candle
-kind s block reeds
+kind p sit picnic blanket
+kind e block pine tree
+kind q block duck
 kind z sit plank bridge
 grid Forest 6 6
-B.. B.. Be. C.. Cu. C..
-B.. B.. Be. C.. Cu. C..
-F.. F.. F.. Fz. F.. Fz.
-A.. A.. Au. A.. A.. A..
-Es2 E.. E.. E.. Dv1 D..
-Es2 Es2 E.. E.. Dv1 Dh.
-person A Anna f
-person B Bea f
+De. D.. D.. C.. C.. Cp2
+D.. De. D.. C.. C.. Cp2
+F.. Fz. F.. F.. Fz. F..
+A.. A.. A.. A.. A.. Al.
+E.. E.. E.. E.. Bv1 Bv1
+E.. Eq. E.. Eq. B.. Bh.
+person A Adam m
+person B Ben m
 person C Cora f
-person D Dana f
-person E Eli m
-silent V Viola f
-clue A is corner
-clue B dir D -1 1
-clue C is line col z
-clue C is row 4
-clue D is areacorner
-clue E offset D 1 *
-extra B only beside z
-extra D is row 5
-extra E is in E
-extra E is border
-solution A=1:1:1 B=1:3:5 C=1:4:6 D=1:5:4 E=1:6:3 V=1:2:2
+person D Dan m
+person E Eva f
+silent V Vlad m
+clue A offset B 3 *
+clue A is line col q
+clue B is not border
+clue C dir E -1 0
+clue C is line col e
+clue D is on z
+clue E is col 6
+extra A is beside q
+extra B is line row e
+extra B is areacorner
+extra C is line row p
+extra E is line col p
+solution A=1:5:4 B=1:2:3 C=1:1:2 D=1:3:5 E=1:4:6 V=1:6:1
 ''',
   '''
 case book-detective-02-20
@@ -1054,43 +1053,43 @@ solution A=1:1:3 B=1:4:5 C=1:3:6 D=1:2:1 E=1:6:2 V=1:5:4
 case normal-023
 setting park
 area A Path
-area B Lawn
-area C Pond
-area D Playground
-area E Rose Garden
+area B Rose Garden
+area C Playground
+area D Lawn
+area E Pond
 area F Stream
 kind n sit garden bench
-kind u block bush
-kind d sit raft
-kind g sit seesaw
 kind y block flower bush
+kind s sit slide
+kind 3 block bamboo
+kind b sit boat
 kind 0 sit plank bridge
 grid Park 6 6
-B.. B.. F.. An. C.. Cd1
-Bu. B.. F.. A.. C.. Cd1
-B.. B.. F.. A.. C.. C..
-B.. Bu. F0. A.. Ey. E..
-D.. D.. F.. A.. E.. Ey.
-Dg2 Dg2 F0. A.. E.. E..
-person A Anna f
-person B Bea f
-person C Carl m
+Cs1 C.. F0. A.. E.. E..
+Cs1 C.. F.. An. Eb3 E..
+D.. D32 F.. A.. Eb3 E..
+D.. D32 F.. A.. By. B..
+D.. D.. F.. A.. B.. B..
+D.. D.. F0. A.. B.. By.
+person A Adam m
+person B Ben m
+person C Cora f
 person D Dan m
 person E Eva f
-silent V Victor m
-clue A is in D
-clue B offset D * 1
-clue B is line row n
-clue C offset D -2 *
-clue C is in B
-clue D is line row 0
-clue E is line row y
-extra A is row 6
-extra B is line row d
-extra C only beside u
-extra D is in A
-extra E is col 3
-solution A=1:6:1 B=1:1:5 C=1:2:2 D=1:4:4 E=1:5:3 V=1:3:6
+silent V Vlad m
+clue A offset B -3 *
+clue A is beside b
+clue B only beside 0
+clue C is not beside 3
+clue D only beside n
+clue D is line row 3
+clue E is in E
+extra A is line row s
+extra C is line col 3
+extra C is line row 0
+extra E is col 5
+extra E is areacorner
+solution A=1:2:6 B=1:5:3 C=1:6:2 D=1:3:4 E=1:1:5 V=1:4:1
 ''',
   '''
 case normal-024
@@ -1193,90 +1192,90 @@ solution A=1:2:4 B=1:5:6 C=1:6:5 D=1:4:3 E=1:3:1 V=1:1:2
 case book-detective-03-28
 setting forest
 area A Path
-area B Cave
-area C Lake
+area B Lake
+area C Cave
 area D Cabin
 area E Clearing
-kind u block bush
+kind l sit log
+kind k block small rock
 kind v block big rock
-kind h block candle
-kind 0 block waterfall
-kind i sit raft
-kind o block long table
+kind x block campfire
+kind d sit bed
 kind c sit stool
-kind n sit fallen tree
+kind p sit picnic blanket
 grid Forest 6 6
-C.. C.. C.. C.. Bh. B..
-Ci2 Ci2 C.. C0. Bv1 Bv1
-A.. Au. A.. A.. Au. A..
-E.. E.. E.. D.. D.. D..
-E.. E.. E.. D.. Do3 Do3
-En4 En4 En4 D.. D.. Dc.
+Bk. Bk. B.. B.. C.. Cx.
+B.. B.. B.. B.. Cv1 Cv1
+A.. A.. Al. A.. Al. A..
+E.. E.. E.. Dd2 D.. D..
+E.. E.. Ep3 Dd2 Dc. D..
+E.. E.. Ep3 D.. D.. D..
 open Forest 4 6 N door
-open Forest 4 4 W window
+open Forest 4 4 N window
 open Forest 4 5 N window
-open Forest 6 6 E window
-person A Adam m
-person B Ben m
-person C Carl m
+open Forest 4 6 E window
+person A Anna f
+person B Bea f
+person C Cora f
 person D Dan m
-person E Eli m
-silent V Victor m
-clue A is in D
-clue B is front window
-clue C is areacorner
-clue C is row 2
-clue D only beside c
-clue E is beside u
-extra A is line col 0
-extra A is not border
-extra B is row 4
-extra E is border
-solution A=1:5:4 B=1:4:3 C=1:2:1 D=1:6:5 E=1:3:6 V=1:1:2
+person E Eva f
+silent V Vicky f
+clue A is on d
+clue B offset E * 1
+clue C is not border
+clue D is row 4
+clue E is on l
+extra B is row 6
+extra B is line row p
+extra C is in B
+extra D is border
+solution A=1:5:4 B=1:6:6 C=1:2:2 D=1:4:1 E=1:3:5 V=1:1:3
 ''',
   '''
 case normal-027
 setting forest
 area A Path
 area B Cave
-area C Lake
-area D Clearing
-area E Cabin
-kind k block small rock
-kind h block candle
-kind a sit canoe
-kind 0 block waterfall
+area C Cabin
+area D Pines
+area E Lake
 kind l sit log
-kind d sit bed
-kind t block small table
+kind k block small rock
+kind x block campfire
+kind w block wardrobe
 kind c sit stool
+kind e block pine tree
+kind q block duck
 grid Forest 6 6
-C.. Ca1 C.. C0. Bk. Bh.
-C.. Ca1 C.. C.. B.. B..
-Ak. A.. A.. Ak. A.. A..
-D.. Dl. Dl. Et. Ec. E..
-D.. D.. D.. Ed2 E.. E..
-D.. D.. D.. Ed2 E.. E..
-open Forest 4 6 N door
-open Forest 4 4 W window
-open Forest 4 6 E window
-open Forest 6 6 E window
+De. D.. D.. E.. E.. E..
+D.. De. D.. Eq. E.. E..
+D.. D.. D.. E.. Eq. E..
+Al. A.. Al. A.. A.. A..
+C.. C.. Cc. Cw1 Bk. B..
+C.. C.. C.. Cw1 Bx. B..
+open Forest 5 2 N door
+open Forest 5 1 W window
+open Forest 6 1 W window
 person A Adam m
 person B Bea f
 person C Cora f
-person D Dan m
+person D Dana f
 person E Eva f
 silent V Vlad m
-clue A is line col t
-clue B dir E 1 1
-clue C offset D 1 *
-clue C is line col l
-clue D is beside d
-clue E is beside 0
-extra A is not border
-extra B is in A
-extra C is border
-solution A=1:2:4 B=1:3:6 C=1:6:2 D=1:5:5 E=1:1:3 V=1:4:1
+clue A dir B -1 1
+clue A only on l
+clue B offset C 2 *
+clue B is line col l
+clue C is not on c
+clue D is col 6
+clue E with C
+clue E is border
+extra B is line row w
+extra C is beside q
+extra C is row 3
+extra D is line row q
+extra E is line row e
+solution A=1:4:3 B=1:5:1 C=1:3:4 D=1:2:6 E=1:1:5 V=1:6:2
 ''',
   '''
 case normal-028
@@ -1376,54 +1375,51 @@ solution A=1:6:6 B=1:4:1 C=1:3:3 D=1:2:4 E=1:1:2 V=1:5:5
 case book-detective-03-29
 setting forest
 area A Path
-area B Lake
-area C Cabin
-area D Clearing
-area E Cave
+area B Clearing
+area C Cave
+area D Lake
+area E Cabin
 area F Pines
-area G Stream
+kind u block bush
+kind p sit picnic blanket
+kind l sit log
 kind k block small rock
-kind b sit boat
-kind 0 block waterfall
-kind r sit round rug
-kind v block big rock
-kind h block candle
+kind x block campfire
+kind i sit raft
+kind m sit corner bench
 kind e block pine tree
-kind z sit plank bridge
 grid Forest 7 7
-F.. F.. G.. A.. B0. B.. Bb1
-F.. F.. G.. Ak. B.. B.. Bb1
-Fe. F.. G.. A.. B.. B.. B..
-F.. Fe. Gz. Ak. Cr. C.. Cr.
-Dk. D.. G.. A.. C.. C.. C..
-D.. D.. G.. A.. E.. Eh. E..
-D.. Dk. Gz. A.. E.. Ev2 Ev2
-open Forest 5 5 W door
-open Forest 4 6 N window
-open Forest 5 7 E window
+B.. B.. Bl. C.. Ck. D.. D..
+B.. B.. B.. C.. Cx. D.. Di2
+Bp1 Bp1 B.. C.. C.. D.. Di2
+A.. A.. A.. A.. A.. Au. Au.
+Fk. F.. F.. F.. E.. E.. E..
+F.. F.. Fe. F.. E.. E.. Em3
+Fk. Fe. F.. F.. E.. Em3 Em3
+open Forest 5 5 N door
+open Forest 5 5 W window
+open Forest 5 6 N window
+open Forest 7 5 W window
 person A Anna f
 person B Bea f
 person C Cora f
 person D Dana f
-person E Eli m
+person E Eva f
 person F Faye f
 silent V Vanda f
-clue A is on z
-clue B offset A -3 *
-clue B is line col 0
-clue C is row 2
-clue C only beside b
-clue D offset E 1 *
-clue E with D
+clue A dir C 1 -1
+clue A is row 5
+clue B only beside u
+clue C is border
+clue D is on m
+clue E is beside x
+clue F dir D -1 1
 clue F alone
-extra B is in C
-extra D is row 6
-extra D is in D
-extra E is line col e
-extra E is not border
-extra F is beside k
-extra F is in A
-solution A=1:7:3 B=1:4:5 C=1:2:6 D=1:6:1 E=1:5:2 F=1:3:4 V=1:1:7
+extra A is line col e
+extra C is col 3
+extra D is row 7
+extra F is in D
+solution A=1:5:2 B=1:4:5 C=1:1:3 D=1:7:6 E=1:2:4 F=1:3:7 V=1:6:1
 ''',
   '''
 case normal-031
@@ -2206,44 +2202,45 @@ solution A=1:1:3 B=1:3:2 C=1:6:6 D=1:5:1 E=1:2:5 V=1:4:4
 case normal-047
 setting park
 area A Path
-area B Rose Garden
+area B Playground
 area C Pond
-area D Playground
+area D Rose Garden
 area E Lawn
 area F Stream
 kind n sit garden bench
-kind y block flower bush
-kind x block small rock
 kind w sit swing
-kind p sit picnic blanket
+kind x block small rock
+kind y block flower bush
+kind m block flower bed
 kind 0 sit plank bridge
+kind 2 block waterfall
 grid Park 6 6
-E.. E.. E.. E.. Cx. C..
-E.. Ep1 Ep1 En. C.. C..
-A.. A.. A.. An. An. A..
-F0. F.. F.. F.. F.. F0.
-B.. B.. B.. Dw. D.. D..
-By. By. B.. D.. D.. D..
-person A Adam m
-person B Ben m
-person C Carl m
+E.. E.. E.. Em1 C.. C..
+E.. E.. Em1 Em1 C.. Cx.
+A.. A.. An. A.. A.. An.
+F2. F0. F.. F.. F.. F0.
+B.. Bw. Bw. D.. D.. Dy.
+B.. B.. B.. Dy. D.. D..
+person A Anna f
+person B Bea f
+person C Cora f
 person D Dana f
 person E Eli m
-silent V Vlad m
-clue A is line row w
-clue A is col 2
-clue B alone
-clue C dir A 0 1
-clue C is border
-clue D offset C -2 *
-clue D is beside n
-clue E is line row 0
-extra B is in D
-extra B is line col x
-extra C is line row n
-extra D is in E
-extra E is line col p
-solution A=1:5:2 B=1:6:5 C=1:3:6 D=1:1:4 E=1:4:3 V=1:2:1
+silent V Vince m
+clue A dir B 0 -1
+clue A is in D
+clue B dir E 1 1
+clue C is beside 0
+clue D is line col w
+clue E is line col 0
+clue E is not in E
+extra A is row 5
+extra B is row 6
+extra B is beside y
+extra D is col 3
+extra D is border
+extra E is not border
+solution A=1:5:4 B=1:6:6 C=1:4:5 D=1:1:3 E=1:3:2 V=1:2:1
 ''',
   '''
 case book-detective-04-39
@@ -2404,43 +2401,46 @@ case normal-051
 setting forest
 area A Path
 area B Lake
-area C Cave
-area D Pines
-area E Cabin
+area C Clearing
+area D Cabin
+area E Pines
+area F Stream
 kind u block bush
-kind 0 block waterfall
-kind b sit boat
-kind k block small rock
-kind x block campfire
+kind q block duck
+kind p sit picnic blanket
+kind o block long table
+kind c sit stool
 kind e block pine tree
-kind h block candle
+kind z sit plank bridge
 grid Forest 6 6
-B.. Bb1 Bb1 B.. C.. C..
-B.. B.. B.. B0. Ck. Cx.
-A.. A.. A.. Au. A.. Au.
-D.. D.. D.. E.. E.. Eh.
-De. D.. D.. E.. E.. E..
-D.. D.. De. Eh. E.. E..
-open Forest 4 5 N door closed
-open Forest 4 4 N window
-open Forest 4 6 N window
-open Forest 6 6 E window
-person A Anna f
-person B Ben m
-person C Cora f
+B.. Bq. A.. F.. E.. E..
+B.. B.. Au. Fz. Ee. E..
+B.. B.. A.. F.. Ee. E..
+D.. D.. Au. F.. Cp1 Cp1
+Dc. D.. A.. Fz. C.. C..
+Do2 Do2 A.. F.. C.. C..
+open Forest 5 2 E door
+open Forest 4 2 N window
+open Forest 6 1 W window
+person A Adam m
+person B Bea f
+person C Carl m
 person D Dan m
-person E Eva f
-silent V Vera f
-clue A is line row k
-clue A is not border
-clue B is col 4
-clue C is front window
-clue D is col 3
-clue E offset D -1 *
-clue E only beside u
-extra B is in E
-extra D is in D
-solution A=1:2:2 B=1:5:4 C=1:6:6 D=1:4:3 E=1:3:5 V=1:1:1
+person E Eli m
+silent V Victor m
+clue A is not on p
+clue B is row 3
+clue C offset A * 3
+clue D only on p
+clue E offset C 3 *
+clue E is col 4
+extra A is in A
+extra A is border
+extra B is in B
+extra C is line row e
+extra C is in E
+extra E only on z
+solution A=1:6:3 B=1:3:2 C=1:2:6 D=1:4:5 E=1:5:4 V=1:1:1
 ''',
   '''
 case normal-052
@@ -2807,40 +2807,42 @@ solution A=1:4:2 B=1:5:5 C=1:1:4 D=1:2:6 E=1:3:1 V=1:6:3
 case normal-059
 setting park
 area A Path
-area B Lawn
-area C Playground
-area D Pond
-area E Rose Garden
+area B Pond
+area C Rose Garden
+area D Lawn
+area E Playground
 area F Stream
-kind h block hedge
-kind m block flower bed
-kind s sit slide
-kind v block duck
+kind u block bush
+kind b sit boat
 kind y block flower bush
+kind h block hedge
+kind g sit seesaw
 kind 0 sit plank bridge
+kind 2 block waterfall
 grid Park 6 6
-D.. Dv. A.. F.. E.. E..
-D.. D.. A.. F.. E.. Ey.
-B.. B.. A.. F0. E.. Ey.
-Bm2 Bm2 Ah1 F.. C.. Cs3
-B.. Bm2 Ah1 F0. C.. Cs3
-B.. B.. A.. F.. C.. C..
-person A Adam m
-person B Bea f
+C.. C.. F0. Au. Eg3 E..
+C.. Cy. F2. A.. Eg3 E..
+D.. Dh2 F.. A.. E.. E..
+D.. Dh2 F.. Au. Bb1 Bb1
+D.. D.. F0. A.. B.. B..
+D.. D.. F.. A.. B.. B..
+person A Anna f
+person B Ben m
 person C Cora f
 person D Dana f
 person E Eli m
-silent V Vera f
-clue A only on 0
-clue B is col 2
-clue C offset D * -3
-clue C is row 2
-clue D is beside s
-clue E is corner
-extra B is not border
-extra D is areacorner
-extra E is col 1
-solution A=1:5:4 B=1:3:2 C=1:2:3 D=1:6:6 E=1:1:1 V=1:4:5
+silent V Vlad m
+clue A is line row b
+clue B is in D
+clue C is in F
+clue D only beside g
+clue D offset B -3 *
+clue E offset C 3 *
+extra B is row 5
+extra C is beside 2
+extra D is line row g
+extra E is col 4
+solution A=1:4:1 B=1:5:2 C=1:3:3 D=1:2:6 E=1:6:4 V=1:1:5
 ''',
   '''
 case normal-060
@@ -2999,45 +3001,40 @@ solution A=1:6:5 B=1:1:4 C=1:4:7 D=1:5:6 E=1:7:1 F=1:2:3 V=1:3:2
 case normal-063
 setting forest
 area A Path
-area B Pines
+area B Cave
 area C Clearing
 area D Lake
-area E Cabin
+area E Pines
 area F Stream
-kind l sit log
+kind k block small rock
+kind v block big rock
+kind x block campfire
+kind 1 block bamboo
+kind i sit raft
 kind e block pine tree
-kind u block bush
-kind a sit canoe
-kind o block long table
-kind c sit stool
 kind z sit plank bridge
+kind 0 block waterfall
 grid Forest 6 6
-Cu. C.. Cu. B.. B.. B..
-C.. C.. C.. B.. B.. Be.
-F.. F.. Fz. F.. F.. Fz.
-Al. A.. A.. A.. A.. Al.
-D.. D.. Da1 E.. Ec. Eo2
-D.. D.. Da1 E.. E.. Eo2
-open Forest 5 4 N door closed
-open Forest 5 4 W window
-open Forest 5 6 E window
-person A Adam m
-person B Bea f
-person C Carl m
+C12 C.. C.. E.. E.. Ee.
+C12 C.. C.. E.. E.. E..
+Fz. F.. Fz. F.. F0. F..
+Ak. A.. A.. Ak. A.. A..
+D.. D.. Di3 Di3 Bv1 Bv1
+D.. D.. D.. D.. Bx. B..
+person A Anna f
+person B Ben m
+person C Cora f
 person D Dan m
 person E Eva f
-silent V Vera f
-clue A dir C -1 0
-clue A is col 4
-clue B is line col e
-clue C offset D 1 *
-clue C is beside z
-clue D is line col z
-clue E only beside a
-clue E is border
-extra A is areacorner
-extra D is line col a
-solution A=1:1:4 B=1:4:6 C=1:3:5 D=1:2:3 E=1:6:2 V=1:5:1
+silent V Vicky f
+clue A is beside k
+clue B is beside e
+clue C only beside z
+clue D is line col i
+clue E is in C
+clue E is not beside 1
+extra D is beside i
+solution A=1:4:5 B=1:2:6 C=1:3:2 D=1:6:4 E=1:1:3 V=1:5:1
 ''',
   '''
 case normal-064
@@ -3592,45 +3589,47 @@ solution A=1:1:5 B=1:3:2 C=1:6:4 D=1:2:1 E=1:5:3 V=1:4:6
 case normal-075
 setting forest
 area A Path
-area B Cabin
-area C Lake
-area D Pines
-area E Clearing
-area F Stream
-kind u block bush
-kind h block candle
-kind i sit raft
-kind e block pine tree
-kind p sit picnic blanket
-kind z sit plank bridge
+area B Cave
+area C Clearing
+area D Cabin
+area E Lake
+kind l sit log
+kind k block small rock
+kind x block campfire
+kind n sit fallen tree
+kind w block wardrobe
+kind t block small table
+kind c sit stool
+kind s block reeds
 grid Forest 6 6
-C.. C.. A.. F.. De. D..
-Ci1 Ci1 Au. Fz. D.. D..
-C.. C.. A.. F.. D.. De.
-Bh. B.. A.. F.. E.. E..
-B.. B.. A.. Fz. E.. Ep2
-Bh. B.. A.. F.. E.. Ep2
-open Forest 6 2 E door
-open Forest 4 1 W window
-open Forest 4 2 N window
-person A Adam m
+Cn1 C.. C.. Es3 E.. E..
+Cn1 C.. C.. Es3 Es3 E..
+Cn1 C.. C.. E.. E.. E..
+A.. A.. Al. A.. Al. A..
+Dw2 Dw2 D.. D.. Bk. Bx.
+D.. Dt. Dc. D.. B.. B..
+open Forest 5 4 N door
+open Forest 5 1 N window
+open Forest 5 2 N window
+person A Anna f
 person B Bea f
-person C Cora f
+person C Carl m
 person D Dan m
 person E Eva f
-silent V Victor m
-clue A is in E
-clue B only beside z
-clue C offset A -1 *
-clue C is on p
-clue D is line col h
-clue D is row 3
-clue E is line row h
-extra A is col 5
-extra A is beside p
-extra B is border
-extra E is line col u
-solution A=1:6:5 B=1:1:4 C=1:5:6 D=1:3:1 E=1:4:3 V=1:2:2
+silent V Val m
+clue A dir D 1 -1
+clue B offset C 2 *
+clue B is beside s
+clue C is on n
+clue D is areacorner
+clue E is front window
+extra A is line col l
+extra A is in D
+extra B is col 5
+extra C is line row s
+extra D is col 4
+extra D is not border
+solution A=1:6:3 B=1:3:5 C=1:1:1 D=1:5:4 E=1:4:2 V=1:2:6
 ''',
   '''
 case book-detective-06-56
@@ -3990,42 +3989,46 @@ setting park
 area A Path
 area B Cafe
 area C Lawn
-area D Pond
+area D Rose Garden
 area E Playground
 area F Stream
-kind u block bush
-kind t block small table
+kind n sit garden bench
+kind o block long table
 kind c sit stool
+kind l sit long bench
+kind y block flower bush
 kind h block hedge
-kind x block small rock
-kind w sit swing
+kind s sit slide
 kind 0 sit plank bridge
+kind 2 block waterfall
 grid Park 6 6
-C.. Ch1 F0. A.. D.. D..
-C.. Ch1 F.. Au. D.. D..
-C.. C.. F.. A.. Dx. D..
-C.. C.. F0. A.. Dx. D..
-E.. E.. F.. A.. Bc. Bt.
-E.. Ew. F.. A.. B.. B..
-open Park 6 5 W door
-open Park 5 5 W window
-open Park 5 6 E window
-person A Adam m
-person B Bea f
+E.. E.. F.. An. D.. Dh3
+Es4 Es4 F0. A.. Dy. Dh3
+C.. C.. F.. An. D.. D..
+Cl2 C.. F.. A.. D.. D..
+Cl2 C.. F0. A.. B.. Bc.
+Cl2 C.. F2. A.. Bo1 Bo1
+open Park 5 5 W door
+open Park 5 6 N window
+open Park 6 5 W window
+person A Anna f
+person B Ben m
 person C Carl m
-person D Dana f
+person D Dan m
 person E Eli m
 silent V Vera f
-clue A dir E 1 1
-clue B only beside t
-clue C is line col u
-clue D only on 0
-clue E is not border
-extra A is col 6
+clue A offset C * 2
+clue B dir A 1 1
+clue B is beside h
+clue C is not beside 0
+clue D is line row 0
+clue D is in E
+clue E only on 0
+extra A is in A
 extra A is areacorner
-extra C is border
-extra E is in C
-solution A=1:4:6 B=1:5:5 C=1:6:4 D=1:1:3 E=1:3:2 V=1:2:1
+extra C is beside l
+extra C is line row l
+solution A=1:1:4 B=1:3:6 C=1:6:2 D=1:2:1 E=1:5:3 V=1:4:5
 ''',
   '''
 case normal-084
@@ -4185,43 +4188,45 @@ setting forest
 area A Path
 area B Lake
 area C Cave
-area D Pines
+area D Clearing
 area E Cabin
 kind u block bush
+kind q block duck
 kind k block small rock
-kind v block big rock
-kind h block candle
-kind e block pine tree
-kind d sit bed
+kind x block campfire
+kind g block log pile
+kind o block long table
+kind c sit stool
 grid Forest 6 6
-D.. D.. De. E.. Ed2 Ed2
-D.. D.. De. E.. E.. E..
-D.. D.. D.. E.. E.. E..
-Au. Au. A.. A.. A.. A..
-B.. B.. B.. B.. Ch. C..
-Bk. B.. B.. Bk. Cv1 Cv1
-open Forest 3 5 S door
-open Forest 1 4 N window
-open Forest 1 5 N window
+Dg1 D.. D.. Eo2 Eo2 E..
+Dg1 D.. D.. Ec. E.. E..
+Dg1 D.. D.. E.. E.. E..
+A.. A.. A.. A.. Au. A..
+B.. Bq. B.. B.. C.. Ck.
+B.. B.. Bq. B.. C.. Cx.
+open Forest 3 6 S door
+open Forest 1 4 W window
 open Forest 1 6 N window
+open Forest 2 4 W window
 person A Anna f
 person B Bea f
-person C Cora f
+person C Carl m
 person D Dana f
 person E Eli m
-silent V Vlad m
-clue A is front door
-clue B dir E 0 1
-clue B is in A
-clue C dir D 1 -1
-clue D is beside e
-clue E is beside d
-extra B is line col v
-extra C is line col k
-extra C is areacorner
-extra D is col 2
-extra E is border
-solution A=1:3:5 B=1:4:6 C=1:5:1 D=1:2:2 E=1:1:4 V=1:6:3
+silent V Vanda f
+clue A is beside q
+clue B offset D 2 *
+clue B is line col o
+clue C offset E -1 *
+clue D is line col q
+clue E is in B
+clue E is col 3
+extra A is line row x
+extra B is line row g
+extra C is row 4
+extra C is border
+extra D is line row o
+solution A=1:6:4 B=1:3:5 C=1:4:1 D=1:1:2 E=1:5:3 V=1:2:6
 ''',
   '''
 case normal-088
@@ -4593,42 +4598,47 @@ solution A=1:2:5 B=1:6:6 C=1:1:1 D=1:3:4 E=1:5:2 V=1:4:3
 case normal-095
 setting park
 area A Path
-area B Lawn
-area C Cafe
-area D Rose Garden
+area B Rose Garden
+area C Lawn
+area D Cafe
 area E Playground
 area F Stream
-kind u block bush
 kind n sit garden bench
-kind k block till counter
 kind y block flower bush
+kind 1 sit park bench
+kind o block long table
+kind c sit stool
 kind s sit slide
 kind 0 sit plank bridge
 grid Park 6 6
-E.. E.. F.. A.. Dy. D..
-Es2 Es2 F.. A.. D.. D..
-B.. B.. F0. A.. D.. D..
-B.. B.. F.. Au. D.. Dy.
-B.. Bn. F0. A.. Ck1 Ck1
-B.. Bn. F.. A.. C.. C..
-open Park 6 5 W door
-open Park 5 5 W window
+C.. C11 F0. A.. By. By.
+C.. C11 F.. An. B.. B..
+C.. C11 F.. A.. B.. B..
+C.. C.. F0. A.. B.. B..
+E.. E.. F.. A.. D.. Do2
+Es3 Es3 F.. An. Dc. Do2
+open Park 5 5 W door
 open Park 5 6 E window
-person A Anna f
+open Park 6 5 W window
+person A Adam m
 person B Bea f
 person C Carl m
-person D Dana f
+person D Dan m
 person E Eli m
-silent V Vanda f
-clue A is on n
-clue B only on 0
-clue C is col 4
-clue D offset C 1 *
-clue D is beside y
-clue E only beside k
-extra C is areacorner
-extra D is not border
-solution A=1:5:2 B=1:3:3 C=1:1:4 D=1:2:5 E=1:6:6 V=1:4:1
+silent V Vince m
+clue A offset E -1 *
+clue B is in C
+clue B is not border
+clue C is line col y
+clue D is front window
+clue E offset A * 3
+clue E is row 4
+extra A only beside 0
+extra A is line row 1
+extra B is on 1
+extra C is in D
+extra E is line row 0
+solution A=1:3:3 B=1:2:2 C=1:5:5 D=1:6:4 E=1:4:6 V=1:1:1
 ''',
   '''
 case normal-096
@@ -4797,44 +4807,45 @@ solution A=1:3:4 B=1:5:6 C=1:1:5 D=1:2:7 E=1:6:2 F=1:4:3 V=1:7:1
 case normal-099
 setting forest
 area A Path
-area B Cabin
-area C Lake
-area D Pines
-area E Cave
+area B Clearing
+area C Pines
+area D Cave
+area E Cabin
 kind l sit log
-kind w block wardrobe
-kind i sit raft
-kind q block duck
+kind p sit picnic blanket
 kind e block pine tree
 kind v block big rock
-kind h block candle
+kind x block campfire
+kind o block long table
+kind c sit stool
 grid Forest 6 6
-D.. D.. D.. C.. C.. Cq.
-De. D.. D.. Ci2 C.. C..
-De. D.. D.. Ci2 C.. C..
-A.. A.. A.. A.. Al. Al.
-B.. B.. B.. B.. Eh. Ev3
-B.. B.. Bw1 Bw1 E.. Ev3
-open Forest 5 3 N door closed
-open Forest 5 1 N window
-open Forest 6 1 W window
-person A Adam m
-person B Bea f
+B.. B.. B.. Eo3 E.. E..
+Bp1 Bp1 B.. Eo3 Ec. E..
+B.. B.. B.. E.. E.. E..
+A.. A.. A.. A.. A.. Al.
+Ce. C.. C.. C.. Dv2 Dv2
+C.. C.. C.. Ce. Dx. D..
+open Forest 3 5 S door
+open Forest 1 4 N window
+open Forest 2 4 W window
+open Forest 3 6 S window
+person A Anna f
+person B Ben m
 person C Cora f
 person D Dan m
-person E Eli m
-silent V Victor m
-clue A is line col l
-clue B is in E
-clue C offset A -1 *
-clue C only beside e
-clue D dir E -1 1
-clue D is front door
-clue E is line col e
-extra A is row 3
-extra C is line row e
-extra E is line row v
-solution A=1:3:6 B=1:6:5 C=1:2:2 D=1:4:3 E=1:5:1 V=1:1:4
+person E Eva f
+silent V Vanda f
+clue A offset D * -1
+clue A is beside e
+clue B is line row o
+clue C is on p
+clue D is in E
+clue E is front door
+extra A is border
+extra B is line col l
+extra D only beside o
+extra D is not border
+solution A=1:6:3 B=1:1:6 C=1:2:1 D=1:3:4 E=1:4:5 V=1:5:2
 ''',
   '''
 case normal-100
@@ -5456,54 +5467,53 @@ solution A=1:2:2 B=1:1:4 C=1:4:7 D=1:7:1 E=1:6:5 F=1:5:3 V=1:3:6
 case normal-111
 setting forest
 area A Path
-area B Cabin
-area C Pines
-area D Lake
-area E Clearing
-area F Cave
-area G Stream
-kind l sit log
-kind w block wardrobe
-kind e block pine tree
-kind a sit canoe
-kind q block duck
-kind n sit fallen tree
-kind k block small rock
+area B Cave
+area C Clearing
+area D Pines
+area E Lake
+area F Cabin
+kind u block bush
+kind v block big rock
 kind x block campfire
-kind z sit plank bridge
+kind g block log pile
+kind e block pine tree
+kind k block small rock
+kind o block long table
+kind c sit stool
 grid Forest 7 7
-D.. D.. D.. B.. Bw1 Fx. F..
-Dq. Da2 Da2 B.. Bw1 F.. F..
-D.. D.. D.. B.. B.. Fk. F..
-Al. A.. A.. A.. Al. A.. A..
-G.. G.. G.. G.. Gz. G.. Gz.
-E.. E.. E.. E.. C.. C.. Ce.
-En3 En3 En3 E.. Ce. C.. C..
-open Forest 3 4 S door
-open Forest 1 4 N window
-open Forest 3 5 S window
+D.. De. De. D.. Fo3 Fo3 F..
+D.. D.. D.. D.. Fc. F.. F..
+Au. Au. A.. A.. A.. A.. A..
+E.. Ek. B.. B.. C.. Cu. Cg2
+E.. E.. B.. Bv1 C.. C.. Cg2
+E.. E.. B.. Bv1 C.. C.. Cg2
+E.. Ek. B.. Bx. C.. C.. C..
+open Forest 2 7 S door
+open Forest 1 5 N window
+open Forest 1 7 N window
+open Forest 2 6 S window
 person A Anna f
-person B Bea f
+person B Ben m
 person C Carl m
-person D Dan m
+person D Dana f
 person E Eva f
-person F Finn m
-silent V Vince m
-clue A is line col e
-clue A is beside e
-clue B is not beside q
-clue C is col 5
-clue C is not beside w
-clue D is front door
-clue E dir C 1 0
-clue E is not border
-clue F is in C
-extra B is line col n
-extra B is line row w
-extra C is line col z
-extra E is in G
-extra F is line col x
-solution A=1:7:7 B=1:2:3 C=1:4:5 D=1:3:4 E=1:5:2 F=1:6:6 V=1:1:1
+person F Faye f
+silent V Victor m
+clue A only beside u
+clue B dir E -1 -1
+clue B is line row u
+clue C is areacorner
+clue D with A
+clue D is col 5
+clue E is col 7
+clue F is line row g
+extra A is in C
+extra B is in A
+extra C is beside e
+extra D is line col c
+extra E is corner
+extra F is col 3
+solution A=1:5:6 B=1:3:4 C=1:1:1 D=1:6:5 E=1:7:7 F=1:4:3 V=1:2:2
 ''',
   '''
 case book-detective-08-75
@@ -5916,53 +5926,51 @@ solution A=1:7:5 B=1:5:3 C=1:3:6 D=1:6:4 E=1:2:7 F=1:1:2 V=1:4:1
 case normal-119
 setting park
 area A Path
-area B Cafe
-area C Playground
-area D Pond
-area E Rose Garden
-area F Lawn
+area B Lawn
+area C Pond
+area D Rose Garden
+area E Playground
+area F Cafe
 area G Stream
 kind h block hedge
-kind o block long table
-kind c sit stool
-kind s sit slide
-kind 2 block waterfall
+kind n sit garden bench
+kind v block duck
 kind y block flower bush
-kind e block tree
+kind s sit slide
+kind k block till counter
 kind 0 sit plank bridge
 grid Park 7 7
-E.. E.. Bo2 B.. D.. D.. D..
-Ey. E.. Bo2 Bc. D.. D.. D..
-E.. E.. B.. B.. D2. D.. D..
-Ah1 Ah1 A.. A.. A.. A.. A..
-G.. G0. G.. G.. G.. G.. G0.
-F.. Fe. F.. F.. Cs3 Cs3 C..
-F.. Fh4 Fh4 F.. C.. C.. C..
-open Park 3 4 S door
-open Park 1 3 W window
-open Park 1 4 N window
-open Park 3 3 W window
-person A Adam m
-person B Bea f
-person C Cora f
+B.. Bn. Bn. B.. E.. E.. Es2
+B.. B.. B.. B.. E.. E.. Es2
+G.. G0. G.. G.. G0. G.. G..
+A.. A.. A.. A.. A.. Ah1 Ah1
+C.. Cv. C.. F.. F.. D.. Dy.
+C.. C.. C.. Fk3 Fk3 Dy. D..
+C.. C.. Cv. F.. F.. D.. D..
+open Park 5 4 N door
+open Park 5 5 N window
+open Park 5 5 E window
+person A Anna f
+person B Ben m
+person C Carl m
 person D Dan m
-person E Eli m
+person E Eva f
 person F Finn m
-silent V Victor m
-clue A offset C -3 *
-clue A is col 5
-clue B dir C -1 -1
-clue B with A
-clue C alone
-clue D only beside c
-clue E is col 1
-clue F is in G
-extra A is in D
-extra B is line row o
-extra C is in A
-extra E is corner
-extra F is on 0
-solution A=1:1:5 B=1:2:6 C=1:4:7 D=1:3:4 E=1:7:1 F=1:5:2 V=1:6:3
+silent V Viola f
+clue A offset C * -3
+clue A only beside 0
+clue B is col 4
+clue C is not in A
+clue D only on n
+clue E is beside v
+clue F is in E
+extra A is not border
+extra B is front door
+extra C is in D
+extra C is line row v
+extra E is areacorner
+extra F is col 5
+solution A=1:3:3 B=1:4:4 C=1:7:6 D=1:1:2 E=1:5:1 F=1:2:5 V=1:6:7
 ''',
   '''
 case normal-120
@@ -6144,43 +6152,44 @@ area F Clearing
 area G Stream
 kind l sit log
 kind k block small rock
-kind h block candle
-kind i sit raft
-kind q block duck
-kind c sit stool
+kind x block campfire
+kind s block reeds
+kind d sit bed
 kind e block pine tree
+kind u block bush
 kind z sit plank bridge
+kind 0 block waterfall
 grid Forest 7 7
-Ee. E.. E.. Fk. F.. F.. Fk.
-Ee. E.. E.. F.. F.. F.. F..
-G.. Gz. G.. G.. G.. G.. Gz.
-A.. A.. A.. Al. A.. Al. A..
-C.. C.. C.. B.. Bk. Dc. D..
-Cq. C.. C.. B.. Bh. D.. D..
-Ci1 Ci1 C.. B.. B.. D.. Dc.
-open Forest 5 7 N door
-open Forest 5 7 E window
-open Forest 7 7 E window
-person A Adam m
+C.. C.. Cs1 A.. G.. Ee. E..
+C.. Cs1 Cs1 Al. Gz. E.. Ee.
+C.. C.. C.. A.. G.. E.. E..
+Bx. B.. B.. A.. G.. F.. Fu.
+B.. Bk. B.. Al. G0. F.. F..
+D.. Dd2 Dd2 A.. Gz. Fu. F..
+D.. D.. D.. A.. G.. F.. F..
+open Forest 7 3 E door closed
+open Forest 7 1 W window
+person A Anna f
 person B Bea f
 person C Carl m
 person D Dana f
-person E Eva f
+person E Eli m
 person F Faye f
-silent V Vince m
-clue A dir B -1 1
-clue B only on l
-clue C is line row k
-clue C is col 3
-clue D is line col q
-clue E is beside k
-clue E is col 6
-clue F is in B
-extra A is row 2
-extra A is line col z
-extra D is line col i
-extra F is beside h
-solution A=1:2:7 B=1:4:4 C=1:5:3 D=1:3:1 E=1:1:6 F=1:7:5 V=1:6:2
+silent V Vlad m
+clue A dir E -1 0
+clue A is in A
+clue B only on z
+clue C with F
+clue D is line row x
+clue E is on d
+clue E is col 2
+clue F is line col s
+extra A only on l
+extra C is in C
+extra C is row 1
+extra D is areacorner
+extra F is beside s
+solution A=1:5:4 B=1:2:5 C=1:1:1 D=1:4:6 E=1:6:2 F=1:3:3 V=1:7:7
 ''',
   '''
 case normal-124
@@ -6558,53 +6567,52 @@ solution A=1:4:5 B=1:3:3 C=1:6:1 D=1:7:2 E=1:5:7 F=1:2:6 V=1:1:4
 case normal-131
 setting park
 area A Path
-area B Pond
-area C Lawn
-area D Cafe
-area E Rose Garden
-area F Playground
+area B Rose Garden
+area C Pond
+area D Lawn
+area E Playground
+area F Cafe
 area G Stream
-kind u block bush
-kind v block duck
 kind n sit garden bench
+kind y block flower bush
+kind d sit raft
+kind a block fence
+kind s sit slide
 kind o block long table
 kind c sit stool
-kind y block flower bush
-kind s sit slide
 kind 0 sit plank bridge
 grid Park 7 7
-Ey. Ey. E.. A.. G.. F.. F..
-E.. E.. E.. A.. G0. Fs2 Fs2
-Do1 D.. D.. A.. G.. F.. F..
-Do1 Dc. D.. A.. G.. F.. Fn.
-B.. Bv. B.. Au. G0. C.. Cn.
-B.. B.. B.. Au. G.. C.. C..
-Bv. B.. B.. A.. G.. C.. Cn.
-open Park 4 3 E door closed
-open Park 3 2 N window
-open Park 4 1 S window
-open Park 4 2 S window
+D.. D.. D.. F.. F.. C.. C..
+Da2 Da2 Da2 Fc. Fo4 C.. Cd1
+D.. D.. D.. F.. Fo4 C.. Cd1
+A.. A.. A.. A.. An. A.. An.
+G0. G.. G0. G.. G.. G.. G..
+B.. B.. B.. B.. E.. Es3 Es3
+B.. By. B.. By. E.. E.. E..
+open Park 3 4 S door closed
+open Park 1 4 N window
+open Park 1 5 E window
+open Park 3 4 W window
 person A Anna f
-person B Bea f
+person B Ben m
 person C Cora f
-person D Dana f
+person D Dan m
 person E Eli m
 person F Faye f
-silent V Viola f
-clue A is on n
-clue B is line col 0
-clue C dir A -1 -1
-clue D is on s
-clue E is beside y
-clue F offset C -3 *
-extra A is in C
-extra B is not border
-extra C is line row u
-extra C is beside v
-extra E is areacorner
-extra F is col 4
-extra F is line row o
-solution A=1:7:7 B=1:4:5 C=1:6:2 D=1:2:6 E=1:1:3 F=1:3:4 V=1:5:1
+silent V Val m
+clue A only beside s
+clue B is line row y
+clue C is on c
+clue D is border
+clue E is beside 0
+clue F offset D -1 *
+clue F is col 7
+extra A is areacorner
+extra B is line col a
+extra D is line col 0
+extra D is col 1
+extra F is line col n
+solution A=1:6:5 B=1:7:3 C=1:2:4 D=1:4:1 E=1:5:2 F=1:3:7 V=1:1:6
 ''',
   '''
 case normal-132
@@ -7216,52 +7224,51 @@ solution A=1:4:2 B=1:6:4 C=1:1:3 D=1:3:6 E=1:2:5 F=1:5:1 V=1:7:7
 case normal-143
 setting park
 area A Path
-area B Lawn
-area C Playground
-area D Cafe
-area E Pond
-area F Rose Garden
+area B Rose Garden
+area C Pond
+area D Playground
+area E Cafe
+area F Lawn
 area G Stream
-kind n sit garden bench
-kind m block flower bed
-kind g sit seesaw
-kind o block long table
-kind c sit stool
-kind 2 block waterfall
+kind u block bush
 kind y block flower bush
+kind q block reeds
+kind s sit slide
+kind t block small table
+kind c sit stool
+kind e block tree
 kind 0 sit plank bridge
 grid Park 7 7
-E.. E.. E.. A.. G.. F.. F..
-E.. E.. E2. A.. G.. F.. F..
-D.. D.. D.. A.. G0. Fy. F..
-Do3 Do3 Dc. An. G.. F.. Fy.
-B.. Bm1 Bm1 A.. G.. C.. C..
-B.. Bm1 B.. An. G0. C.. C..
-B.. B.. B.. A.. G.. Cg2 Cg2
-open Park 3 3 E door
-open Park 3 1 N window
-open Park 3 1 W window
-open Park 4 2 S window
-person A Adam m
+B.. B.. G.. A.. C.. C.. C..
+By. By. G0. Au. C.. Cq1 Cq1
+B.. B.. G.. A.. C.. Cq1 C..
+B.. B.. G.. A.. E.. E.. E..
+F.. F.. G0. A.. E.. Ec. Et.
+F.. F.. G.. A.. D.. D.. D..
+Fe. Fe. G.. Au. D.. Ds2 Ds2
+open Park 4 5 W door
+open Park 4 6 N window
+open Park 4 7 N window
+open Park 5 5 S window
+person A Anna f
 person B Ben m
 person C Carl m
 person D Dan m
-person E Eli m
-person F Faye f
-silent V Vince m
-clue A is on 0
-clue B dir E 0 1
-clue B only on c
-clue C is beside n
-clue C is areacorner
-clue D is in B
-clue E is not beside 2
-clue F is row 3
-extra D is line row m
-extra E is row 1
-extra E is line col o
-extra F is border
-solution A=1:6:5 B=1:4:3 C=1:7:4 D=1:5:1 E=1:1:2 F=1:3:7 V=1:2:6
+person E Eva f
+person F Finn m
+silent V Val m
+clue A is beside c
+clue B dir E 1 0
+clue B is col 2
+clue C is front door
+clue D is border
+clue D is in D
+clue E dir B 0 1
+clue F is on s
+extra B is beside y
+extra D is line col t
+extra E is row 2
+solution A=1:5:5 B=1:3:2 C=1:4:4 D=1:6:7 E=1:2:3 F=1:7:6 V=1:1:1
 ''',
   '''
 case book-detective-10-93
@@ -7441,49 +7448,52 @@ case normal-147
 setting forest
 area A Path
 area B Cave
-area C Lake
-area D Cabin
-area E Clearing
-area F Pines
-kind k block small rock
-kind v block big rock
-kind h block candle
-kind a sit canoe
-kind r sit round rug
-kind p sit picnic blanket
+area C Pines
+area D Clearing
+area E Lake
+area F Cabin
 kind l sit log
+kind k block small rock
+kind x block campfire
 kind e block pine tree
+kind n sit fallen tree
+kind 1 block bamboo
+kind b sit boat
+kind q block duck
+kind w block wardrobe
 grid Forest 7 7
-F.. F.. Fe. F.. D.. D.. Dr.
-Fe. F.. F.. F.. D.. D.. Dr.
-A.. A.. A.. A.. Ak. A.. A..
-C.. C.. B.. B.. E.. E.. E..
-C.. Ca2 B.. B.. E.. E.. E..
-C.. Ca2 Bv1 B.. E.. Ep3 E..
-C.. C.. Bv1 Bh. El. Ep3 E..
-open Forest 2 6 S door
-open Forest 1 5 W window
-open Forest 1 6 N window
-open Forest 2 5 S window
+E.. E.. B.. B.. Cn1 C.. C..
+Eb3 E.. Bx. B.. Cn1 C.. C..
+Eb3 E.. B.. Bk. Cn1 Ce. C..
+E.. Eq. B.. B.. C.. C.. C..
+A.. Al. A.. A.. A.. A.. Al.
+Dk. D.. D.. D.. F.. Fw4 Fw4
+D.. D.. D12 D12 F.. F.. F..
+open Forest 6 5 N door
+open Forest 6 6 N window
+open Forest 7 7 E window
 person A Anna f
-person B Ben m
-person C Carl m
-person D Dan m
+person B Bea f
+person C Cora f
+person D Dana f
 person E Eva f
-person F Finn m
-silent V Vera f
-clue A is beside v
-clue B dir F 0 1
-clue B is corner
-clue C is on a
-clue D is in F
-clue E offset C -3 *
+person F Faye f
+silent V Vicky f
+clue A is line col e
+clue B is row 6
+clue C offset D * -3
+clue C is areacorner
+clue D is not border
+clue D is not beside e
+clue E is line row q
+clue F dir E 1 1
 clue F only beside l
-extra B is line row e
-extra D is line col h
-extra E is in A
-extra E is line col e
-solution A=1:5:3 B=1:1:7 C=1:6:2 D=1:2:4 E=1:3:1 F=1:7:6 V=1:4:5
+extra A is border
+extra B is beside 1
+extra C is row 1
+extra D is in C
+extra E is line col k
+solution A=1:7:6 B=1:6:4 C=1:1:2 D=1:2:5 E=1:4:1 F=1:5:3 V=1:3:7
 ''',
   '''
 case book-detective-10-94
@@ -7894,54 +7904,51 @@ solution A=1:7:6 B=1:5:7 C=1:2:2 D=1:4:4 E=1:1:1 F=1:3:3 V=1:6:5
 case normal-155
 setting park
 area A Path
-area B Cafe
-area C Rose Garden
-area D Pond
+area B Lawn
+area C Pond
+area D Rose Garden
 area E Playground
-area F Lawn
+area F Cafe
 area G Stream
-kind n sit garden bench
-kind o block long table
-kind c sit stool
+kind u block bush
+kind q block reeds
 kind y block flower bush
-kind x block small rock
 kind g sit seesaw
-kind 3 block bamboo
-kind e block tree
+kind k block till counter
 kind 0 sit plank bridge
+kind 2 block waterfall
 grid Park 7 7
-F.. F.. F33 Bc. B.. D.. Dx.
-F.. F.. F33 Bo1 B.. D.. D..
-Fe. F.. F.. Bo1 B.. Dx. D..
-A.. An. A.. An. A.. A.. A..
-G.. G.. G.. G0. G.. G.. G0.
-C.. Cy. C.. Cy. E.. E.. E..
-C.. C.. C.. C.. E.. Eg2 Eg2
-open Park 3 5 S door closed
-open Park 1 4 W window
-open Park 1 5 N window
-open Park 2 4 W window
-person A Anna f
+E.. Eg2 G0. A.. Dy. D.. D..
+E.. Eg2 G2. Au. D.. D.. Dy.
+E.. E.. G.. A.. F.. Fk3 Fk3
+E.. E.. G0. Au. F.. F.. F..
+B.. Bu. G.. A.. C.. C.. C..
+Bu. B.. G.. A.. C.. Cq1 C..
+B.. B.. G.. A.. Cq1 Cq1 C..
+open Park 3 5 W door closed
+open Park 3 7 N window
+open Park 4 5 S window
+open Park 4 7 S window
+person A Adam m
 person B Bea f
-person C Carl m
-person D Dan m
-person E Eli m
-person F Finn m
+person C Cora f
+person D Dana f
+person E Eva f
+person F Faye f
 silent V Viola f
-clue A is on n
-clue A is line col o
-clue B offset F 2 *
-clue B is line col 0
-clue C is row 1
-clue D is in B
-clue E is in E
-clue F is border
-extra B is line col x
-extra C is in F
-extra D is line row o
-extra E is line col g
-extra F is in G
-solution A=1:4:4 B=1:7:7 C=1:1:2 D=1:2:5 E=1:6:6 F=1:5:1 V=1:3:3
+clue A dir E -1 0
+clue A only beside q
+clue B is in F
+clue C dir B -1 1
+clue D only on 0
+clue E is not beside g
+clue F is front door
+extra A is line col y
+extra B is front window
+extra C is line row 2
+extra C is line row g
+extra E is in B
+solution A=1:6:7 B=1:4:5 C=1:2:6 D=1:1:3 E=1:7:2 F=1:3:4 V=1:5:1
 ''',
   '''
 case normal-156
@@ -8115,53 +8122,49 @@ solution A=1:4:1 B=1:3:2 C=1:2:6 D=1:5:4 E=1:6:7 F=1:1:5 V=1:7:3
 case normal-159
 setting forest
 area A Path
-area B Lake
+area B Cave
 area C Cabin
-area D Cave
+area D Lake
 area E Clearing
 area F Pines
 area G Stream
+kind l sit log
 kind k block small rock
-kind a sit canoe
-kind h block candle
 kind x block campfire
-kind p sit picnic blanket
+kind w block wardrobe
+kind s block reeds
 kind e block pine tree
 kind z sit plank bridge
 grid Forest 7 7
-E.. E.. E.. F.. F.. Fe. F..
-E.. Ep2 Ep2 Fe. F.. F.. F..
-G.. G.. Gz. G.. G.. Gz. G..
-Ak. A.. Ak. A.. A.. A.. A..
-B.. Ba1 Ba1 Dx. D.. C.. Ch.
-B.. B.. B.. D.. D.. C.. C..
-B.. B.. B.. D.. Dk. C.. Ch.
-open Forest 5 6 N door
-open Forest 5 7 N window
-open Forest 6 7 E window
+Fe. F.. G.. Al. D.. D.. D..
+F.. F.. G.. A.. Ds2 Ds2 D..
+F.. F.. Gz. A.. D.. Ds2 D..
+F.. Fe. G.. A.. C.. C.. C..
+Ek. Ek. G.. A.. C.. Cw1 Cw1
+E.. E.. Gz. A.. B.. B.. Bx.
+E.. E.. G.. Al. B.. B.. Bk.
+open Forest 4 5 W door closed
+open Forest 4 6 N window
+open Forest 4 7 E window
 person A Adam m
 person B Ben m
-person C Carl m
-person D Dan m
-person E Eva f
-person F Faye f
-silent V Vanda f
-clue A offset D * 2
-clue B is not in F
-clue B is line col h
-clue C dir E 0 -1
-clue C with E
-clue D is beside a
-clue E is row 5
-clue F only beside k
-extra A is row 1
-extra A is beside e
-extra B is areacorner
-extra C is line row h
-extra D is line col k
-extra E is on a
-extra F is in A
-solution A=1:1:5 B=1:3:7 C=1:7:1 D=1:6:3 E=1:5:2 F=1:4:4 V=1:2:6
+person C Cora f
+person D Dana f
+person E Eli m
+person F Finn m
+silent V Vicky f
+clue A only beside w
+clue B offset A 1 *
+clue C is in B
+clue C is not border
+clue D is on z
+clue E is line row e
+clue F is col 6
+extra A is front window
+extra B is line col l
+extra E is in F
+extra F is line row l
+solution A=1:4:7 B=1:5:4 C=1:6:5 D=1:3:3 E=1:1:2 F=1:7:6 V=1:2:1
 ''',
   '''
 case normal-160
@@ -8502,106 +8505,104 @@ solution A=1:2:5 B=1:7:1 C=1:1:6 D=1:5:2 E=1:3:3 F=1:6:4 V=1:4:7
 case book-detective-11-103
 setting park
 area A Path
-area B Lawn
-area C Playground
-area D Cafe
-area E Pond
-area F Rose Garden
+area B Cafe
+area C Rose Garden
+area D Pond
+area E Lawn
+area F Playground
 area G Stream
-kind n sit garden bench
-kind a block fence
-kind g sit seesaw
-kind o block long table
-kind c sit stool
-kind 2 block waterfall
+kind u block bush
+kind k block till counter
 kind y block flower bush
-kind 3 block bamboo
+kind h block hedge
+kind v block duck
+kind e block tree
+kind s sit slide
 kind 0 sit plank bridge
+kind 2 block waterfall
 grid Park 7 7
-F.. Fy. F.. F.. C.. Cg2 C..
-F.. F.. F35 F35 C.. Cg2 C..
-G.. G.. G0. G.. G.. G.. G0.
-A.. An. An. A.. A.. A.. A..
-E.. E.. D.. D.. B.. B.. B..
-E24 E24 Do3 Dc. Ba1 Ba1 Ba1
-E.. E.. Do3 D.. B.. B.. B..
-open Park 5 4 N door
-open Park 6 3 W window
-open Park 7 4 E window
-person A Anna f
-person B Bea f
+Ee. E.. E.. B.. B.. D.. Dv.
+E.. E.. E.. Bk1 Bk1 D.. D..
+E.. E.. Ee. B.. B.. Dv. D..
+A.. A.. A.. A.. A.. Au. Au.
+G.. G0. G.. G.. G0. G.. G2.
+C.. C.. Ch2 Cy. F.. F.. Fs3
+C.. C.. Ch2 C.. F.. F.. Fs3
+open Park 3 5 S door
+open Park 1 4 N window
+open Park 1 5 E window
+open Park 3 4 W window
+person A Adam m
+person B Ben m
 person C Cora f
-person D Dana f
+person D Dan m
 person E Eli m
 person F Faye f
-silent V Val m
-clue A dir D -1 0
-clue B offset A * 2
-clue B is row 1
-clue C is line col o
-clue D is in G
-clue E is beside 2
-clue F only on n
-extra A is line row 3
-extra A is in C
-extra B is line col 0
-extra C is not border
-extra C is line col n
-extra D is beside 0
-extra E is row 7
-solution A=1:2:5 B=1:1:7 C=1:5:3 D=1:3:6 E=1:7:1 F=1:4:2 V=1:6:4
+silent V Vicky f
+clue A offset E 2 *
+clue A is beside 2
+clue B is col 5
+clue C is row 7
+clue D is line col e
+clue E only beside k
+clue F is in A
+clue F is line col h
+extra B is in F
+extra C is line col v
+extra D is beside e
+extra E is line col y
+solution A=1:5:6 B=1:6:5 C=1:7:7 D=1:2:1 E=1:3:4 F=1:4:3 V=1:1:2
 ''',
   '''
 case normal-167
 setting park
 area A Path
-area B Lawn
+area B Playground
 area C Pond
-area D Cafe
-area E Rose Garden
-area F Playground
+area D Lawn
+area E Cafe
+area F Rose Garden
 area G Stream
-kind h block hedge
 kind n sit garden bench
-kind d sit raft
-kind 2 block waterfall
+kind w sit swing
+kind v block duck
 kind k block till counter
 kind y block flower bush
-kind w sit swing
 kind 0 sit plank bridge
 grid Park 7 7
-Ey. E.. Dk3 Dk3 C.. C.. C2.
-Ey. E.. D.. D.. C.. Cd2 C..
-E.. E.. D.. D.. C.. Cd2 C..
-Ah1 Ah1 A.. A.. A.. A.. A..
-G0. G.. G.. G.. G0. G.. G..
-F.. Fw. F.. F.. B.. B.. Bn.
-Fw. F.. F.. F.. Bn. B.. B..
-open Park 3 4 S door closed
-open Park 1 3 N window
+Cv. C.. Ek1 Ek1 D.. D.. D..
+C.. Cv. E.. E.. D.. D.. D..
+C.. C.. E.. E.. Dn. D.. Dn.
+A.. A.. A.. An. A.. An. A..
+G.. G.. G.. G0. G.. G.. G0.
+F.. F.. F.. F.. B.. B.. B..
+Fy. Fy. F.. F.. B.. Bw. Bw.
+open Park 3 3 S door
+open Park 1 3 W window
 open Park 1 4 E window
-open Park 3 4 E window
-person A Adam m
+open Park 3 3 W window
+person A Anna f
 person B Bea f
-person C Carl m
-person D Dana f
-person E Eva f
+person C Cora f
+person D Dan m
+person E Eli m
 person F Finn m
-silent V Viola f
-clue A dir F -1 -1
-clue A is col 3
-clue B is beside n
-clue C is on 0
-clue D is beside y
-clue D is line col 0
-clue E alone
-clue F is in A
-clue F is line col d
-extra A is in D
-extra B is border
-extra E is line row w
-extra E is line col k
-solution A=1:2:3 B=1:7:7 C=1:5:5 D=1:3:1 E=1:6:4 F=1:4:6 V=1:1:2
+silent V Vera f
+clue A is col 1
+clue B dir A 1 0
+clue C offset E * 1
+clue C is beside 0
+clue D with E
+clue E is beside w
+clue F is on n
+extra A is in C
+extra B is front door
+extra C is line col n
+extra D is in B
+extra D is areacorner
+extra E is line row y
+extra F is in A
+solution A=1:2:1 B=1:3:3 C=1:5:6 D=1:6:7 E=1:7:5 F=1:4:4 V=1:1:2
 ''',
   '''
 case normal-168
@@ -9225,53 +9226,54 @@ solution A=1:6:3 B=1:1:6 C=1:4:7 D=1:7:4 E=1:3:5 F=1:2:2 V=1:5:1
 case normal-179
 setting park
 area A Path
-area B Playground
-area C Pond
-area D Cafe
-area E Lawn
-area F Rose Garden
+area B Cafe
+area C Rose Garden
+area D Pond
+area E Playground
+area F Lawn
 area G Stream
-kind u block bush
-kind w sit swing
-kind v block duck
+kind n sit garden bench
 kind t block small table
 kind c sit stool
-kind p sit picnic blanket
-kind n sit garden bench
 kind y block flower bush
+kind v block duck
+kind g sit seesaw
+kind u block bush
 kind 0 sit plank bridge
+kind 2 block waterfall
 grid Park 7 7
-F.. Fy. G.. A.. C.. Cv. C..
-F.. Fy. G.. A.. C.. Cv. C..
-F.. F.. G.. A.. D.. D.. D..
-F.. F.. G0. Au. Dc. Dt. D..
-B.. B.. G.. A.. E.. E.. Ep1
-B.. Bw. G.. A.. E.. E.. Ep1
-Bw. B.. G0. Au. En. E.. E..
-open Park 3 5 W door
-open Park 3 5 N window
-open Park 3 6 N window
-open Park 3 7 N window
-person A Anna f
-person B Bea f
+C.. C.. Cy. C.. E.. Eg1 E..
+C.. Cy. C.. C.. E.. Eg1 E..
+G.. G0. G2. G.. G0. G.. G..
+An. A.. A.. A.. A.. An. A..
+F.. Fu. F.. Bc. B.. D.. D..
+F.. F.. Fu. Bt. B.. Dv. D..
+F.. F.. F.. B.. B.. Dv. D..
+open Park 5 5 N door closed
+open Park 5 4 N window
+open Park 5 5 E window
+person A Adam m
+person B Ben m
 person C Cora f
-person D Dana f
+person D Dan m
 person E Eva f
 person F Finn m
-silent V Viola f
-clue A with E
-clue B is beside 0
-clue C only beside y
-clue D is border
-clue E offset F -2 *
-clue E is on p
-clue F dir A 1 1
-extra A is beside n
-extra C is line row v
-extra D is line row y
-extra D is areacorner
-extra F is line row 0
-solution A=1:6:5 B=1:3:3 C=1:2:1 D=1:1:4 E=1:5:7 F=1:7:6 V=1:4:2
+silent V Vanda f
+clue A dir D 1 0
+clue A with B
+clue B is corner
+clue C is not border
+clue C is line row 0
+clue D is col 3
+clue D is line row n
+clue E dir C 1 1
+clue F is line col y
+extra A is line col g
+extra B is col 7
+extra E is in B
+extra E is line row v
+extra F is in C
+solution A=1:5:6 B=1:7:7 C=1:3:4 D=1:4:3 E=1:6:5 F=1:1:2 V=1:2:1
 ''',
   '''
 case book-detective-11-106
@@ -9438,51 +9440,53 @@ solution A=1:4:7 B=1:1:4 C=1:2:2 D=1:7:5 E=1:3:1 F=1:5:6 V=1:6:3
 case normal-183
 setting forest
 area A Path
-area B Lake
-area C Pines
-area D Cave
+area B Pines
+area C Cave
+area D Lake
 area E Clearing
 area F Cabin
 kind l sit log
-kind i sit raft
 kind e block pine tree
-kind k block small rock
+kind v block big rock
 kind h block candle
-kind w block wardrobe
+kind a sit canoe
+kind k block small rock
+kind u block bush
+kind m sit corner bench
 grid Forest 7 7
-E.. El. El. E.. Fw2 Fw2 F..
-E.. E.. E.. E.. F.. F.. F..
-A.. A.. Al. A.. A.. A.. Al.
-Bi1 Bi1 D.. D.. C.. Ce. C..
-B.. B.. Dk. Dk. C.. C.. C..
-B.. B.. D.. D.. C.. C.. C..
-B.. B.. D.. Dh. Ce. C.. C..
-open Forest 2 5 S door
-open Forest 1 5 W window
-open Forest 1 7 N window
-open Forest 2 5 W window
-person A Adam m
-person B Bea f
+Be. B.. B.. Cv1 Cv1 D.. D..
+B.. Be. B.. C.. C.. Da2 D..
+B.. B.. B.. Ch. C.. Da2 D..
+A.. Al. A.. Al. A.. A.. A..
+E.. Eu. E.. Ek. F.. F.. F..
+E.. E.. E.. E.. Fm3 Fm3 F..
+E.. E.. E.. Eu. Fm3 F.. F..
+open Forest 5 5 N door
+open Forest 5 6 N window
+open Forest 5 7 E window
+open Forest 6 7 E window
+person A Anna f
+person B Ben m
 person C Cora f
 person D Dana f
 person E Eli m
-person F Finn m
-silent V Val m
-clue A is on l
-clue B offset D 3 *
-clue B is col 3
-clue C is front door
-clue D dir A 0 1
-clue E is beside k
-clue F is in E
-extra A is line row w
-extra B is line col l
-extra D is row 4
-extra D is beside e
-extra E is col 4
-extra F is row 2
-extra F is line col i
-solution A=1:1:2 B=1:7:3 C=1:3:5 D=1:4:7 E=1:6:4 F=1:2:1 V=1:5:6
+person F Faye f
+silent V Victor m
+clue A dir C -1 0
+clue A is line col e
+clue B dir A -1 0
+clue C is not in E
+clue D is beside v
+clue D is line col m
+clue E is in A
+clue E is areacorner
+clue F only beside e
+clue F is border
+extra A is in E
+extra B is row 3
+extra B is line row a
+extra C is beside m
+solution A=1:5:1 B=1:3:3 C=1:7:6 D=1:2:5 E=1:4:7 F=1:1:2 V=1:6:4
 ''',
   '''
 case normal-184
@@ -9903,50 +9907,54 @@ solution A=1:1:3 B=1:7:5 C=1:3:6 D=1:6:1 E=1:4:4 F=1:5:2 V=1:2:7
 case normal-191
 setting park
 area A Path
-area B Lawn
-area C Pond
-area D Rose Garden
-area E Cafe
-area F Playground
+area B Pond
+area C Playground
+area D Cafe
+area E Rose Garden
+area F Lawn
 area G Stream
-kind n sit garden bench
-kind u block bush
+kind h block hedge
+kind b sit boat
 kind x block small rock
-kind y block flower bush
-kind k block till counter
+kind w sit swing
 kind g sit seesaw
+kind o block long table
+kind c sit stool
+kind y block flower bush
+kind n sit garden bench
 kind 0 sit plank bridge
 grid Park 7 7
-F.. Fg2 G.. An. Dy. D.. D..
-F.. Fg2 G0. An. D.. D.. D..
-F.. F.. G.. A.. Ek1 Ek1 E..
-Fn. F.. G.. A.. E.. E.. E..
-Bu. B.. G0. A.. C.. C.. Cx.
-B.. B.. G.. A.. Cx. C.. C..
-Bu. B.. G.. A.. C.. C.. C..
-open Park 4 5 W door
-open Park 3 5 W window
-open Park 3 6 N window
-open Park 4 7 E window
-person A Anna f
+Cw. C.. C.. C.. F.. F.. Fn.
+Cg3 Cg3 C.. C.. F.. F.. Fn.
+G0. G.. G.. G0. G.. G.. G..
+A.. Ah1 Ah1 A.. A.. A.. A..
+B.. B.. B.. D.. D.. E.. E..
+Bx. B.. Bb2 Dc. Do4 Ey. E..
+B.. B.. Bb2 D.. Do4 E.. E..
+open Park 5 5 N door
+open Park 5 5 E window
+open Park 6 4 W window
+person A Adam m
 person B Bea f
-person C Cora f
-person D Dana f
-person E Eli m
-person F Finn m
+person C Carl m
+person D Dan m
+person E Eva f
+person F Faye f
 silent V Vicky f
-clue A is front window
-clue B is line row x
-clue B is col 4
-clue C is beside x
-clue C is col 7
-clue D is in F
-clue E is line row k
-clue F is beside g
-extra A is not border
-extra D only beside n
-extra F is line col n
-solution A=1:2:6 B=1:5:4 C=1:6:7 D=1:4:2 E=1:3:3 F=1:1:1 V=1:7:5
+clue A is beside o
+clue B is line col b
+clue B is row 1
+clue C dir D 1 -1
+clue C offset A * 2
+clue D is in G
+clue E is in A
+clue F is corner
+extra A is col 4
+extra C is in E
+extra D is line row 0
+extra E is not border
+extra F is line row o
+solution A=1:6:4 B=1:1:3 C=1:5:6 D=1:3:7 E=1:4:5 F=1:7:1 V=1:2:2
 ''',
   '''
 case normal-192
@@ -10133,49 +10141,51 @@ solution A=1:7:2 B=1:6:1 C=1:2:4 D=1:4:5 E=1:1:6 F=1:3:3 V=1:5:7
 case normal-195
 setting forest
 area A Path
-area B Clearing
-area C Cave
-area D Pines
-area E Lake
-area F Cabin
-kind k block small rock
-kind g block log pile
-kind v block big rock
-kind x block campfire
+area B Lake
+area C Pines
+area D Cabin
+area E Cave
+area F Clearing
+kind u block bush
+kind s block reeds
 kind e block pine tree
+kind l sit log
 kind w block wardrobe
+kind k block small rock
+kind h block candle
 grid Forest 7 7
-B.. B.. B.. C.. C.. E.. Ek.
-B.. Bg1 B.. C.. C.. E.. E..
-B.. Bg1 B.. Cv2 C.. E.. E..
-B.. Bg1 B.. Cv2 Cx. Ek. E..
-A.. A.. A.. A.. Ak. A.. Ak.
-D.. De. D.. D.. F.. F.. Fw3
-De. D.. D.. D.. F.. F.. Fw3
-open Forest 6 6 N door closed
-open Forest 6 5 W window
+Bs1 B.. E.. E.. C.. C.. C..
+Bs1 Bs1 E.. E.. Ce. Cl. Ce.
+B.. B.. Eh. Ek. C.. C.. C..
+B.. B.. E.. E.. C.. C.. C..
+A.. A.. A.. Au. A.. Au. A..
+F.. F.. Fk. F.. Dw2 D.. D..
+F.. F.. Fk. F.. Dw2 D.. D..
+open Forest 6 7 N door
+open Forest 6 6 N window
 open Forest 6 7 E window
 person A Anna f
-person B Bea f
-person C Cora f
+person B Ben m
+person C Carl m
 person D Dana f
-person E Eli m
-person F Finn m
-silent V Victor m
-clue A dir E -1 -1
-clue A is col 3
-clue B is beside k
-clue C is row 2
-clue D is front window
-clue E dir B -1 -1
-clue F only beside g
-extra A is line row k
-extra B is in A
-extra C is in E
-extra E is line col x
-extra E is in C
-extra F is areacorner
-solution A=1:1:3 B=1:5:6 C=1:2:7 D=1:6:4 E=1:3:5 F=1:4:1 V=1:7:2
+person E Eva f
+person F Faye f
+silent V Vicky f
+clue A is front door
+clue B dir E 1 1
+clue B is row 7
+clue C is line col s
+clue D is areacorner
+clue E is border
+clue F with B
+clue F is beside k
+extra B is in F
+extra C is line row h
+extra D is not border
+extra D is row 4
+extra E is in E
+extra F is line row w
+solution A=1:5:7 B=1:7:4 C=1:3:1 D=1:4:5 E=1:1:3 F=1:6:2 V=1:2:6
 ''',
   '''
 case normal-196

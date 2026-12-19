@@ -120,20 +120,21 @@ class KindSpec {
   /// 2026-12-01; owner: "Same name, several shapes"): a fence runs straight
   /// over three squares or turns a corner, a hedge covers two in a line or
   /// three round a corner. The generator chooses per object. The name still
-  /// has one meaning ([sit]) and the same shapes in every place. Since
-  /// 2026-12-12 a one-square name may have a long second shape: the
-  /// waterfall, one square or two lying across ([acrossOnly]).
+  /// has one meaning ([sit]) and the same shapes in every place. A
+  /// one-square name may have a long second shape ([stretches]); none has
+  /// since 2026-12-19, when the waterfall's two squares lying across left
+  /// the game (GEN-109; 2026-12-12 to 2026-12-19, docs/History.md).
   final Shape? also;
 
   /// Every shape an object of this name can have, [shape] first.
   List<Shape> get shapes => <Shape>[shape, ?also];
 
   /// Covers more than one square in its first shape: its drawing is under
-  /// `wide/`. A waterfall (one square first) is not wide, but may stretch.
+  /// `wide/`.
   bool get wide => shape != Shape.one;
 
   /// One of its shapes covers more than one square: the generator lays it
-  /// whole by one of its shapes (GEN-046). The waterfall since 2026-12-12.
+  /// whole by one of its shapes (GEN-046).
   bool get stretches => shapes.any((Shape s) => s != Shape.one);
 
   /// A landmark stands at most once in an area (GEN-045).
@@ -187,7 +188,8 @@ const Set<String> waterKinds = <String>{
   'trough',
   'well',
   'ice hole',
-  // Placed in the Park's Pond and the Forest's Lake on 2026-12-11.
+  // On the stream of the Park and the Forest only since 2026-12-19
+  // (GEN-109); in their Pond and Lake from 2026-12-11.
   'waterfall',
 };
 
@@ -337,12 +339,6 @@ const Set<String> facingPairKinds = <String>{'train seat'};
 /// instead"): it lies across only, its standing drawings are gone, and a
 /// court whose room has no row for it takes another of its objects.
 ///
-/// The waterfall's second shape since 2026-12-12 (owner: "Make a wider
-/// waterfall too if possible"; of the drafts, the two-square ones lying
-/// across kept beside the one-square ones): two squares lying across only,
-/// a wide fall seen from the front; one running down a column would read
-/// as a stream. Its first shape stays one square.
-///
 /// The six straight counters where staff stand ([staffCounterKinds])
 /// since 2026-12-12 (owner, on a mockup): whoever stood behind a counter
 /// (GEN-099, retired 2026-12-13, docs/History.md) showed over its top only
@@ -352,7 +348,6 @@ const Set<String> acrossOnly = <String>{
   'fence',
   'bookcase',
   'volleyball net',
-  'waterfall',
   'shop counter',
   'till counter',
   'bar counter',
@@ -820,7 +815,7 @@ const Set<String> landmarks = <String>{
   // two: "there shouldnt be 2 timone in the same room on the boat. The boats
   // could have 'timone' though"). The waterfall, placed the same day, is
   // what the plan of the waiting objects made it (docs/Art.md 12.11): one
-  // to a pond or a lake.
+  // to a stream since 2026-12-19 (GEN-109).
   'ship wheel', 'waterfall', //
 };
 
@@ -1093,20 +1088,21 @@ const List<SettingDef> todaySettings = <SettingDef>[
     'Forest',
     <String>['East Woods', 'West Woods'],
     <AreaSpec>[
-      // The bamboo in the Clearing and the waterfall in the Lake (owner,
-      // 2026-12-11, by multiple choice: "the waterfall in the Forest and the
-      // Park; the bamboo in the Park and the Forest").
+      // The bamboo in the Clearing (owner, 2026-12-11, by multiple choice:
+      // "the bamboo in the Park and the Forest").
       AreaSpec('Clearing', 'lkufgpn1', indoor: false),
       AreaSpec('Pines', 'lkgnfe', must: 'e', indoor: false),
-      AreaSpec('Lake', 'bkaijsq0', indoor: false),
+      AreaSpec('Lake', 'bkaijsq', indoor: false),
       // A candle in the Cabin and the Cave (TODO 328, night of 2026-12-10):
       // their light when they have no window (GEN-088).
       AreaSpec('Cabin', 'ctrdomwh'),
       AreaSpec('Path', 'lkufng', indoor: false),
       AreaSpec('Cave', 'klgvxyh', must: 'kv'),
       // The stream, one square wide, laid by the plan (GEN-094; owner,
-      // 2026-12-11).
-      AreaSpec('Stream', 'z', must: 'z', indoor: false),
+      // 2026-12-11), its two plank bridges and, on a square of its own, at
+      // most one waterfall (GEN-109; owner, 2026-12-19: "Anywhere on the
+      // stream", "No, stream only").
+      AreaSpec('Stream', 'z0', must: 'z', indoor: false),
     ],
     <KindSpec>[
       // On a free code: the plank bridge over the stream
@@ -1142,10 +1138,10 @@ const List<SettingDef> todaySettings = <SettingDef>[
       KindSpec('h', 'candle', sit: false),
       // Drawn and placed nowhere until 2026-12-11 (owner, by multiple
       // choice; docs/Art.md 12.64): digits, the letters being all in use.
-      // The waterfall a rock cliff with its pool, one square, or two lying
-      // across (GEN-046 as amended on 2026-12-12; [acrossOnly]); the bamboo
-      // a clump of canes, two. Both block.
-      KindSpec('0', 'waterfall', sit: false, also: Shape.two),
+      // The waterfall a rock cliff with its pool, one square, on the stream
+      // only (GEN-109, 2026-12-19); the bamboo a clump of canes, two. Both
+      // block.
+      KindSpec('0', 'waterfall', sit: false),
       KindSpec('1', 'bamboo', sit: false, shape: Shape.two),
     ],
     // A forest along its path (GEN-090 as amended on 2026-12-11; the audit,
@@ -1654,20 +1650,20 @@ const List<SettingDef> todaySettings = <SettingDef>[
     'Park',
     <String>['North Park', 'South Park'],
     <AreaSpec>[
-      // The park bench on the Lawn and the Path, the waterfall in the Pond,
-      // the bamboo on the Lawn and in the Rose Garden (owner, 2026-12-11, by
-      // multiple choice).
+      // The park bench on the Lawn and the Path, the bamboo on the Lawn and
+      // in the Rose Garden (owner, 2026-12-11, by multiple choice).
       AreaSpec('Lawn', 'enuhlpma13', indoor: false),
       AreaSpec('Playground', 'wnsglah', must: 'wsg', indoor: false),
-      AreaSpec('Pond', 'bdiqvx2', indoor: false),
+      AreaSpec('Pond', 'bdiqvx', indoor: false),
       AreaSpec('Path', 'nuhlam1', indoor: false),
       AreaSpec('Rose Garden', 'fnhmly3', must: 'y', indoor: false),
       // A reading lamp in the Cafe (TODO 328, night of 2026-12-10): its light
       // when it has no window (GEN-088).
       AreaSpec('Cafe', 'tckzojr', must: 'tokz'),
       // The stream, one square wide, laid by the plan (GEN-094; owner,
-      // 2026-12-11).
-      AreaSpec('Stream', '0', must: '0', indoor: false),
+      // 2026-12-11), its two plank bridges and at most one waterfall
+      // (GEN-109, 2026-12-19).
+      AreaSpec('Stream', '02', must: '0', indoor: false),
     ],
     <KindSpec>[
       KindSpec('n', 'garden bench', sit: true),
@@ -1707,10 +1703,10 @@ const List<SettingDef> todaySettings = <SettingDef>[
       // Drawn and placed nowhere until 2026-12-11 (owner, by multiple
       // choice; docs/Art.md 12.64): digits, the letters being all in use.
       // The park bench of green slats, three squares, one sits on it; the
-      // waterfall one square or two lying across (GEN-046 as amended on
-      // 2026-12-12) and the bamboo two, both block.
+      // waterfall one square, on the stream only (GEN-109, 2026-12-19), and
+      // the bamboo two, both block.
       KindSpec('1', 'park bench', sit: true, shape: Shape.three),
-      KindSpec('2', 'waterfall', sit: false, also: Shape.two),
+      KindSpec('2', 'waterfall', sit: false),
       KindSpec('3', 'bamboo', sit: false, shape: Shape.two),
     ],
     // A park along its path (GEN-090 as amended on 2026-12-11; the audit of

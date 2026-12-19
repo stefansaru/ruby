@@ -776,70 +776,64 @@ solution A=1:4:4 B=1:6:1 C=1:1:3 D=1:2:2 E=1:5:6 V=1:3:5
 case book-detective-03-21
 setting forest
 area A Path
-area B Lake
-area C Cabin
+area B Pines
+area C Cave
 area D Clearing
-kind u block bush
-kind k block small rock
-kind 0 block waterfall
-kind c sit stool
 kind l sit log
+kind e block pine tree
+kind k block small rock
+kind h block candle
+kind n sit fallen tree
 grid Forest 5 5
-D.. Dl. D.. C.. C..
-D.. D.. Dl. Cc. C..
-A.. A.. A.. Au. A..
-B.. Bk. B0. B.. B..
-B.. Bk. B.. B.. B..
-open Forest 2 5 S door closed
-open Forest 1 4 N window
-open Forest 2 5 E window
+B.. Be. B.. C.. Ck.
+Be. B.. B.. C.. Ch.
+A.. Al. A.. A.. Al.
+D.. D.. D.. D.. D..
+Dn1 Dn1 Dn1 D.. D..
 person A Adam m
 person B Bea f
-person C Carl m
-person D Dana f
-silent V Val m
-clue A is in A
-clue B is on l
-clue C is beside c
-clue D is beside 0
-clue D is row 5
-solution A=1:3:1 B=1:1:2 C=1:2:5 D=1:5:3 V=1:4:4
+person C Cora f
+person D Dan m
+silent V Victor m
+clue A is corner
+clue B is beside e
+clue C is beside k
+clue D is on l
+extra A is row 5
+solution A=1:5:1 B=1:2:2 C=1:1:4 D=1:3:5 V=1:4:3
 ''',
   'book-detective-03-22': '''
 case book-detective-03-22
 setting forest
 area A Path
-area B Clearing
+area B Lake
 area C Cabin
-area D Lake
-kind l sit log
-kind r sit round rug
-kind o block long table
+area D Clearing
+kind k block small rock
+kind a sit canoe
+kind q block duck
 kind c sit stool
-kind 0 block waterfall
 grid Forest 5 5
-D.. D0. B.. B.. B..
-D.. D.. B.. Bl. Bl.
-A.. A.. A.. Al. A..
-C.. C.. C.. C.. C..
-C.. Cr. Cc. Co1 Co1
-open Forest 4 1 N door
-open Forest 4 1 W window
-open Forest 4 4 N window
-open Forest 5 1 W window
+D.. Dk. D.. C.. C..
+D.. D.. D.. C.. Cc.
+A.. A.. A.. A.. Ak.
+B.. B.. B.. B.. B..
+Bq. Ba1 Ba1 B.. B..
+open Forest 2 4 S door closed
+open Forest 1 4 N window
+open Forest 2 4 W window
 person A Anna f
-person B Ben m
-person C Cora f
-person D Dana f
-silent V Victor m
-clue A is in D
-clue B is on r
-clue C is in A
+person B Bea f
+person C Carl m
+person D Dan m
+silent V Vince m
+clue A is corner
+clue B is beside k
+clue C is beside a
 clue C is col 3
-clue D is on l
-clue D is col 4
-extra A is col 1
-solution A=1:1:1 B=1:5:2 C=1:3:3 D=1:2:4 V=1:4:5
+clue D is on c
+extra A is row 1
+solution A=1:1:1 B=1:3:4 C=1:4:3 D=1:2:5 V=1:5:2
 ''',
   'book-detective-03-23': '''
 case book-detective-03-23
@@ -1049,99 +1043,94 @@ solution A=1:5:5 B=1:1:6 C=1:6:3 D=1:2:1 E=1:3:2 V=1:4:4
 case book-detective-03-28
 setting forest
 area A Path
-area B Cave
-area C Lake
+area B Lake
+area C Cave
 area D Cabin
 area E Clearing
-kind u block bush
+kind l sit log
+kind k block small rock
 kind v block big rock
-kind h block candle
-kind 0 block waterfall
-kind i sit raft
-kind o block long table
+kind x block campfire
+kind d sit bed
 kind c sit stool
-kind n sit fallen tree
+kind p sit picnic blanket
 grid Forest 6 6
-C.. C.. C.. C.. Bh. B..
-Ci2 Ci2 C.. C0. Bv1 Bv1
-A.. Au. A.. A.. Au. A..
-E.. E.. E.. D.. D.. D..
-E.. E.. E.. D.. Do3 Do3
-En4 En4 En4 D.. D.. Dc.
+Bk. Bk. B.. B.. C.. Cx.
+B.. B.. B.. B.. Cv1 Cv1
+A.. A.. Al. A.. Al. A..
+E.. E.. E.. Dd2 D.. D..
+E.. E.. Ep3 Dd2 Dc. D..
+E.. E.. Ep3 D.. D.. D..
 open Forest 4 6 N door
-open Forest 4 4 W window
+open Forest 4 4 N window
 open Forest 4 5 N window
-open Forest 6 6 E window
-person A Adam m
-person B Ben m
-person C Carl m
+open Forest 4 6 E window
+person A Anna f
+person B Bea f
+person C Cora f
 person D Dan m
-person E Eli m
-silent V Victor m
-clue A is in D
-clue B is front window
-clue C is areacorner
-clue C is row 2
-clue D only beside c
-clue E is beside u
-extra A is line col 0
-extra A is not border
-extra B is row 4
-extra E is border
-solution A=1:5:4 B=1:4:3 C=1:2:1 D=1:6:5 E=1:3:6 V=1:1:2
+person E Eva f
+silent V Vicky f
+clue A is on d
+clue B offset E * 1
+clue C is not border
+clue D is row 4
+clue E is on l
+extra B is row 6
+extra B is line row p
+extra C is in B
+extra D is border
+solution A=1:5:4 B=1:6:6 C=1:2:2 D=1:4:1 E=1:3:5 V=1:1:3
 ''',
   'book-detective-03-29': '''
 case book-detective-03-29
 setting forest
 area A Path
-area B Lake
-area C Cabin
-area D Clearing
-area E Cave
+area B Clearing
+area C Cave
+area D Lake
+area E Cabin
 area F Pines
-area G Stream
+kind u block bush
+kind p sit picnic blanket
+kind l sit log
 kind k block small rock
-kind b sit boat
-kind 0 block waterfall
-kind r sit round rug
-kind v block big rock
-kind h block candle
+kind x block campfire
+kind i sit raft
+kind m sit corner bench
 kind e block pine tree
-kind z sit plank bridge
 grid Forest 7 7
-F.. F.. G.. A.. B0. B.. Bb1
-F.. F.. G.. Ak. B.. B.. Bb1
-Fe. F.. G.. A.. B.. B.. B..
-F.. Fe. Gz. Ak. Cr. C.. Cr.
-Dk. D.. G.. A.. C.. C.. C..
-D.. D.. G.. A.. E.. Eh. E..
-D.. Dk. Gz. A.. E.. Ev2 Ev2
-open Forest 5 5 W door
-open Forest 4 6 N window
-open Forest 5 7 E window
+B.. B.. Bl. C.. Ck. D.. D..
+B.. B.. B.. C.. Cx. D.. Di2
+Bp1 Bp1 B.. C.. C.. D.. Di2
+A.. A.. A.. A.. A.. Au. Au.
+Fk. F.. F.. F.. E.. E.. E..
+F.. F.. Fe. F.. E.. E.. Em3
+Fk. Fe. F.. F.. E.. Em3 Em3
+open Forest 5 5 N door
+open Forest 5 5 W window
+open Forest 5 6 N window
+open Forest 7 5 W window
 person A Anna f
 person B Bea f
 person C Cora f
 person D Dana f
-person E Eli m
+person E Eva f
 person F Faye f
 silent V Vanda f
-clue A is on z
-clue B offset A -3 *
-clue B is line col 0
-clue C is row 2
-clue C only beside b
-clue D offset E 1 *
-clue E with D
+clue A dir C 1 -1
+clue A is row 5
+clue B only beside u
+clue C is border
+clue D is on m
+clue E is beside x
+clue F dir D -1 1
 clue F alone
-extra B is in C
-extra D is row 6
-extra D is in D
-extra E is line col e
-extra E is not border
-extra F is beside k
-extra F is in A
-solution A=1:7:3 B=1:4:5 C=1:2:6 D=1:6:1 E=1:5:2 F=1:3:4 V=1:1:7
+extra A is line col e
+extra C is col 3
+extra D is row 7
+extra F is in D
+solution A=1:5:2 B=1:4:5 C=1:1:3 D=1:7:6 E=1:2:4 F=1:3:7 V=1:6:1
 ''',
   'book-detective-03-30': '''
 case book-detective-03-30
@@ -4962,92 +4951,92 @@ solution A=1:5:5 B=1:6:4 C=1:2:1 D=1:3:3 E=1:4:6 V=1:1:2
 case book-detective-11-102
 setting park
 area A Path
-area B Playground
-area C Lawn
-area D Pond
+area B Pond
+area C Playground
+area D Lawn
 area E Rose Garden
 area F Stream
-kind n sit garden bench
-kind g sit seesaw
+kind h block hedge
+kind b sit boat
+kind s sit slide
 kind e block tree
-kind 2 block waterfall
 kind y block flower bush
 kind 0 sit plank bridge
+kind 2 block waterfall
 grid Park 6 6
-Ce. C.. A.. F.. Bg1 B..
-C.. C.. A.. F0. Bg1 B..
-C.. C.. A.. F.. B.. B..
-C.. Ce. An. F0. E.. E..
-D.. D.. An. F.. E.. E..
-D22 D22 A.. F.. Ey. Ey.
+Cs3 C.. F0. A.. E.. E..
+Cs3 C.. F.. A.. E.. E..
+D.. De. F0. A.. Ey. E..
+D.. D.. F.. A.. Bb2 Bb2
+D.. D.. F2. Ah1 B.. B..
+D.. De. F.. Ah1 B.. B..
 person A Anna f
 person B Bea f
 person C Cora f
-person D Dana f
-person E Eva f
+person D Dan m
+person E Eli m
 silent V Victor m
-clue A is in E
-clue B is on g
-clue B is row 2
-clue C is col 1
-clue D is beside n
-clue E is on 0
-extra A is beside y
-extra C is in C
-solution A=1:5:6 B=1:2:5 C=1:3:1 D=1:6:3 E=1:4:4 V=1:1:2
+clue A is beside s
+clue A is row 2
+clue B is beside 2
+clue C is col 4
+clue D is beside e
+clue E is on b
+clue E is col 5
+extra D is col 1
+solution A=1:2:2 B=1:6:3 C=1:1:4 D=1:3:1 E=1:4:5 V=1:5:6
 ''',
   'book-detective-11-103': '''
 case book-detective-11-103
 setting park
 area A Path
-area B Lawn
-area C Playground
-area D Cafe
-area E Pond
-area F Rose Garden
+area B Cafe
+area C Rose Garden
+area D Pond
+area E Lawn
+area F Playground
 area G Stream
-kind n sit garden bench
-kind a block fence
-kind g sit seesaw
-kind o block long table
-kind c sit stool
-kind 2 block waterfall
+kind u block bush
+kind k block till counter
 kind y block flower bush
-kind 3 block bamboo
+kind h block hedge
+kind v block duck
+kind e block tree
+kind s sit slide
 kind 0 sit plank bridge
+kind 2 block waterfall
 grid Park 7 7
-F.. Fy. F.. F.. C.. Cg2 C..
-F.. F.. F35 F35 C.. Cg2 C..
-G.. G.. G0. G.. G.. G.. G0.
-A.. An. An. A.. A.. A.. A..
-E.. E.. D.. D.. B.. B.. B..
-E24 E24 Do3 Dc. Ba1 Ba1 Ba1
-E.. E.. Do3 D.. B.. B.. B..
-open Park 5 4 N door
-open Park 6 3 W window
-open Park 7 4 E window
-person A Anna f
-person B Bea f
+Ee. E.. E.. B.. B.. D.. Dv.
+E.. E.. E.. Bk1 Bk1 D.. D..
+E.. E.. Ee. B.. B.. Dv. D..
+A.. A.. A.. A.. A.. Au. Au.
+G.. G0. G.. G.. G0. G.. G2.
+C.. C.. Ch2 Cy. F.. F.. Fs3
+C.. C.. Ch2 C.. F.. F.. Fs3
+open Park 3 5 S door
+open Park 1 4 N window
+open Park 1 5 E window
+open Park 3 4 W window
+person A Adam m
+person B Ben m
 person C Cora f
-person D Dana f
+person D Dan m
 person E Eli m
 person F Faye f
-silent V Val m
-clue A dir D -1 0
-clue B offset A * 2
-clue B is row 1
-clue C is line col o
-clue D is in G
-clue E is beside 2
-clue F only on n
-extra A is line row 3
-extra A is in C
-extra B is line col 0
-extra C is not border
-extra C is line col n
-extra D is beside 0
-extra E is row 7
-solution A=1:2:5 B=1:1:7 C=1:5:3 D=1:3:6 E=1:7:1 F=1:4:2 V=1:6:4
+silent V Vicky f
+clue A offset E 2 *
+clue A is beside 2
+clue B is col 5
+clue C is row 7
+clue D is line col e
+clue E only beside k
+clue F is in A
+clue F is line col h
+extra B is in F
+extra C is line col v
+extra D is beside e
+extra E is line col y
+solution A=1:5:6 B=1:6:5 C=1:7:7 D=1:2:1 E=1:3:4 F=1:4:3 V=1:1:2
 ''',
   'book-detective-11-104': '''
 case book-detective-11-104
@@ -5207,54 +5196,55 @@ solution A=1:2:1 B=1:5:4 C=1:7:6 D=1:6:3 E=1:3:5 F=1:4:7 V=1:1:2
 case book-detective-11-107
 setting park
 area A Path
-area B Lawn
-area C Rose Garden
-area D Cafe
-area E Pond
-area F Playground
+area B Pond
+area C Cafe
+area D Rose Garden
+area E Playground
+area F Lawn
 area G Stream
 kind n sit garden bench
-kind y block flower bush
+kind x block small rock
 kind k block till counter
-kind 2 block waterfall
-kind g sit seesaw
+kind y block flower bush
+kind s sit slide
+kind 3 block bamboo
 kind 0 sit plank bridge
+kind 2 block waterfall
 grid Park 7 7
-B.. B.. B.. Dk1 Dk1 E.. E..
-B.. Bn. Bn. D.. D.. E.. E..
-B.. B.. B.. D.. D.. E22 E22
-A.. A.. A.. A.. A.. An. An.
-G.. G0. G.. G.. G.. G.. G0.
-Cy. C.. C.. C.. F.. F.. F..
-C.. Cy. C.. C.. F.. Fg3 Fg3
-open Park 3 5 S door closed
-open Park 1 5 N window
-open Park 2 5 E window
-open Park 3 4 W window
-person A Adam m hat
-person B Ben m glasses
-person C Carl m glasses
-person D Dana f hat,glasses,scarf
-person E Eva f glasses,scarf
-person F Finn m hat
-silent V Vlad m
-clue A dir E -1 -1
-clue B is in E|G
-clue B is col 3
-clue C offset A 2 *
-clue C is front window
-clue D is corner
-clue E is line col 2
-clue F only on n
-clue * group scarf border
-extra A is in B|F
-extra A is in B|G
-extra C is in D|F
-extra D is in B|C
-extra E is line col 0
-extra E is in F|G
-extra F is in A
-solution A=1:1:2 B=1:5:3 C=1:3:4 D=1:7:1 E=1:6:7 F=1:4:6 V=1:2:5
+D.. D.. G.. A.. B.. B.. Bx.
+D.. D.. G.. An. B.. B.. B..
+D.. Dy. G.. A.. Bx. B.. B..
+D.. Dy. G2. A.. C.. Ck1 Ck1
+F33 F33 G0. An. C.. C.. C..
+F.. F.. G.. A.. E.. E.. E..
+F.. F.. G0. A.. Es2 Es2 E..
+open Park 4 5 W door
+open Park 4 5 N window
+open Park 4 7 N window
+open Park 5 7 E window
+person A Anna f
+person B Bea f hat
+person C Cora f hat,scarf
+person D Dan m
+person E Eli m scarf
+person F Finn m
+silent V Vera f
+clue A is line col 0
+clue B is corner
+clue C only beside s
+clue C with E
+clue D is not beside 0
+clue E is col 5
+clue F is in C|E
+extra A is line row x
+extra B is in D|E
+extra C is line col k
+extra D is in A|B
+extra D is in A|F
+extra E is in E|F
+extra F is line row n
+extra F only beside k
+solution A=1:3:3 B=1:1:1 C=1:6:6 D=1:4:4 E=1:7:5 F=1:5:7 V=1:2:2
 ''',
   'book-detective-11-108': '''
 case book-detective-11-108
@@ -5317,61 +5307,58 @@ solution A=1:2:1 B=1:5:4 C=1:4:3 D=1:6:6 E=1:7:5 F=1:3:7 V=1:1:2
 case book-detective-11-109
 setting park
 area A Path
-area B Lawn
+area B Playground
 area C Pond
-area D Playground
-area E Rose Garden
-area F Cafe
+area D Cafe
+area E Lawn
+area F Rose Garden
 area G Stream
-kind n sit garden bench
-kind h block hedge
-kind b sit boat
-kind 2 block waterfall
-kind w sit swing
-kind y block flower bush
+kind 1 sit park bench
+kind s sit slide
+kind q block reeds
 kind t block small table
 kind c sit stool
+kind p sit picnic blanket
+kind y block flower bush
+kind 3 block bamboo
 kind 0 sit plank bridge
 grid Park 8 8
-C.. C.. C.. C.. A.. G.. B.. B..
-C.. C2. C.. Cb2 A.. G.. Bh1 B..
-C.. C.. C.. Cb2 A.. G0. Bh1 B..
-C.. C.. C.. C.. A.. G.. B.. B..
-Ft. F.. F.. F.. An. G.. E.. Ey.
-Fc. F.. F.. F.. A.. G.. E.. Ey.
-Dw. D.. Dw. D.. An. G0. E.. E..
-D.. D.. D.. D.. A.. G.. E.. E..
-open Park 6 4 E door
-open Park 5 3 N window
-open Park 6 1 W window
-open Park 6 2 S window
-person A Adam m scarf
-person B Bea f hat,scarf
-person C Carl m
-person D Dan m glasses
-person E Eli m hat
-person F Faye f hat
-person G Gus m hat
-silent V Vince m
-clue A is line col 0
-clue B is line col n
-clue B is line row 2
-clue C dir E 0 1
-clue C is in A|C
-clue D is in E|F
-clue E is beside b
-clue F only on c
-clue F others m 1
-clue G is line col y
-clue G is not areacorner
-clue * group scarf not border
-extra A is beside 0
-extra A is not border
-extra C is in C|D
-extra D is col 2
-extra E is line col w
-extra G is line row 0
-solution A=1:4:6 B=1:2:5 C=1:1:4 D=1:5:2 E=1:3:3 F=1:6:1 G=1:7:8 V=1:8:7
+F.. F.. G0. A.. C.. Cq3 Cq3 C..
+Fy. F.. G.. A.. C.. C.. Cq3 C..
+F.. F36 G.. A.. D.. D.. D.. D..
+F.. F36 G0. A.. D.. D.. Dt. Dc.
+B.. B.. G.. A11 E.. E.. Ep4 E..
+Bs2 B.. G.. A11 E.. E.. Ep4 E..
+Bs2 B.. G.. A11 E.. E.. E.. E..
+B.. B.. G.. A.. E.. Ep5 Ep5 E..
+open Park 4 5 W door
+open Park 3 7 N window
+open Park 3 8 E window
+open Park 4 5 S window
+person A Anna f hat,scarf
+person B Bea f hat,glasses,scarf
+person C Cora f hat
+person D Dana f hat
+person E Eli m
+person F Faye f
+person G Gina f
+silent V Viola f
+clue A dir F 0 -1
+clue B others any 2
+clue B is beside p x2
+clue C others scarf 2
+clue C is on p
+clue D is beside 0
+clue E is line row 0
+clue F is in D|E
+clue G is beside 1
+extra A is in E
+extra C is border
+extra E is in F|G
+extra E is line row q
+extra F is in D|G
+extra F is front window
+solution A=1:6:5 B=1:7:7 C=1:8:6 D=1:5:3 E=1:1:1 F=1:3:8 G=1:4:4 V=1:2:2
 ''',
   'book-detective-11-110': '''
 case book-detective-11-110

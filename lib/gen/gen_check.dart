@@ -480,9 +480,9 @@ String? christmasRuleFault(CaseDef c) {
 }
 
 /// Null when every object of a kind that lies only across ([acrossOnly]:
-/// the fence, the bookcase since 2026-12-11, the volleyball net, the
-/// two-square waterfall and the six straight staff counters since
-/// 2026-12-12) lies across in [c], otherwise the
+/// the fence, the bookcase since 2026-12-11, the volleyball net and the
+/// six straight staff counters since 2026-12-12; the two-square waterfall
+/// from 2026-12-12 to 2026-12-19, GEN-109) lies across in [c], otherwise the
 /// first that does not
 /// (GEN-046 as amended on 2026-12-03; owner, of the upright fence: "Hedge
 /// instead"). An object stands up or turns a corner when one of its

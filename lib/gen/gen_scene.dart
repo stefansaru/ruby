@@ -40,8 +40,8 @@ const List<(String, String)> _silentNames = <(String, String)>[
 /// its first one, as (rows down, columns right).
 const Map<Shape, List<List<(int, int)>>> _lies =
     <Shape, List<List<(int, int)>>>{
-      // One square: the first shape of a name that may stretch (the
-      // waterfall, GEN-046 as amended on 2026-12-12).
+      // One square: the first shape of a name that may stretch (none since
+      // 2026-12-19: the waterfall was one, GEN-109).
       Shape.one: <List<(int, int)>>[<(int, int)>[]],
       Shape.two: <List<(int, int)>>[
         <(int, int)>[(0, 1)],
@@ -914,8 +914,7 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
         if (kind.stretches) {
           // A long or cornered object lies whole inside its area
           // (GEN-046), whichever way it fits; a name with two shapes (a
-          // hedge in a line or round a corner, a waterfall on one square or
-          // two) takes one of those that fit.
+          // hedge in a line or round a corner) takes one of those that fit.
           final shapes = kind.shapes.toList()..shuffle(rnd);
           var found = false;
           for (final shape in shapes) {
@@ -924,8 +923,7 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
               for (final w in _lies[shape]!)
                 // A kind of [acrossOnly] lies only across (GEN-046 as
                 // amended: the fence, the bookcase since 2026-12-11, the
-                // net, the waterfall and the staff counters since
-                // 2026-12-12).
+                // net and the staff counters since 2026-12-12).
                 if (!acrossOnly.contains(kind.name) ||
                     w.every(((int, int) d) => d.$1 == 0))
                   w,

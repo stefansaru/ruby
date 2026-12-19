@@ -67,31 +67,26 @@ solution A=1:3:4 B=1:4:3 C=1:2:1 V=1:1:2
 case tutorial-003
 setting forest
 area A Cave
-area B Cabin
-area C Clearing
-kind k block small rock
-kind h block candle
-kind w block wardrobe
-kind n sit fallen tree
+area B Clearing
+area C Pines
+kind v block big rock
+kind x block campfire
+kind 1 block bamboo
+kind e block pine tree
 grid Forest 4 4
-C.. C.. C.. C..
-Cn2 Cn2 Cn2 C..
-Ah. B.. B.. B..
-Ak. Bw1 Bw1 B..
-open Forest 3 4 N door
-open Forest 3 3 N window
-open Forest 4 4 E window
-person A Adam m
-person B Ben m
+A.. A.. B.. B..
+A.. Ax. B12 B12
+A.. Av1 Av1 C..
+C.. Ce. C.. C..
+person A Anna f
+person B Bea f
 person C Carl m
-silent V Val m
-clue A is in B
-clue B is beside n
-clue B is col 2
-clue C is row 4
-extra A is beside w
-extra A is row 3
-solution A=1:3:3 B=1:1:2 C=1:4:4 V=1:2:1
+silent V Vince m
+clue A is in A
+clue B is beside e
+clue C is row 2
+extra A is beside x
+solution A=1:1:2 B=1:4:3 C=1:2:1 V=1:3:4
 ''',
   '''
 case tutorial-004
@@ -297,30 +292,26 @@ solution A=1:1:1 B=1:2:2 C=1:4:3 V=1:3:4
   '''
 case tutorial-011
 setting park
-area A Lawn
-area B Cafe
+area A Pond
+area B Path
 area C Playground
-kind e block tree
-kind t block small table
-kind c sit stool
-kind s sit slide
+kind d sit raft
+kind n sit garden bench
+kind w sit swing
 grid Park 4 4
-A.. Ae. C.. Cs1
-A.. C.. C.. Cs1
-B.. Bc. Bt. B..
-B.. B.. B.. B..
-open Park 3 1 N door
-open Park 3 3 N window
-open Park 3 4 E window
-person A Adam m
+A.. C.. Cw. C..
+A.. Ad1 B.. Bn.
+A.. Ad1 B.. Bn.
+A.. A.. A.. B..
+person A Anna f
 person B Ben m
 person C Cora f
-silent V Vanda f
-clue A is beside c
-clue B is on s
-clue C is in C
-clue C is col 2
-solution A=1:3:1 B=1:1:4 C=1:2:2 V=1:4:3
+silent V Vince m
+clue A is row 3
+clue A is beside d
+clue B is on n
+clue C is on w
+solution A=1:3:1 B=1:2:4 C=1:1:3 V=1:4:2
 ''',
   '''
 case tutorial-012
@@ -412,27 +403,26 @@ solution A=1:3:1 B=1:4:2 C=1:1:3 V=1:2:4
   '''
 case tutorial-015
 setting forest
-area A Pines
-area B Lake
-area C Cave
-kind e block pine tree
-kind a sit canoe
+area A Clearing
+area B Cave
+area C Path
 kind k block small rock
 kind x block campfire
+kind n sit fallen tree
 grid Forest 4 4
-A.. B.. B.. B..
-A.. A.. Ba1 Ba1
-A.. Ae. C.. Ck.
-A.. Ae. Cx. C..
+B.. Bk. C.. Ak.
+B.. Bx. C.. A..
+B.. C.. C.. C..
+B.. Cn1 Cn1 Cn1
 person A Adam m
-person B Bea f
-person C Cora f
-silent V Vicky f
-clue A is row 3
-clue B is row 1
-clue B is in A
-clue C is beside k
-solution A=1:3:3 B=1:1:1 C=1:4:4 V=1:2:2
+person B Ben m
+person C Carl m
+silent V Victor m
+clue A is in A
+clue B is beside k
+clue C is col 2
+clue C is beside n
+solution A=1:2:4 B=1:1:1 C=1:3:2 V=1:4:3
 ''',
   '''
 case tutorial-016
@@ -640,31 +630,26 @@ solution A=1:3:1 B=1:4:4 C=1:1:2 V=1:2:3
   '''
 case tutorial-023
 setting park
-area A Cafe
-area B Lawn
+area A Pond
+area B Rose Garden
 area C Path
-kind t block small table
-kind c sit stool
+kind x block small rock
+kind y block flower bush
 kind u block bush
-kind n sit garden bench
 grid Park 4 4
-B.. A.. At. Ac.
-Bu. B.. Bu. A..
-C.. B.. B.. C..
-C.. C.. Cn. C..
-open Park 2 4 S door
-open Park 1 2 N window
-open Park 1 3 S window
-open Park 2 4 W window
-person A Anna f
-person B Ben m
-person C Carl m
-silent V Vicky f
-clue A is beside c
-clue B is in A
-clue C is on n
-extra B is beside t
-solution A=1:2:4 B=1:1:2 C=1:4:3 V=1:3:1
+C.. C.. B.. By.
+Cu. B.. B.. B..
+Cu. C.. A.. A..
+C.. C.. A.. Ax.
+person A Adam m
+person B Bea f
+person C Cora f
+silent V Vanda f
+clue A is col 1
+clue B is beside y
+clue C is col 3
+clue C is beside x
+solution A=1:1:1 B=1:2:4 C=1:4:3 V=1:3:2
 ''',
   '''
 case tutorial-024
@@ -757,30 +742,28 @@ solution A=1:1:3 B=1:3:1 C=1:2:2 V=1:4:4
   '''
 case tutorial-027
 setting forest
-area A Pines
-area B Cabin
+area A Lake
+area B Cave
 area C Clearing
-kind e block pine tree
-kind o block long table
-kind c sit stool
-kind l sit log
+kind a sit canoe
+kind v block big rock
+kind x block campfire
+kind u block bush
 grid Forest 4 4
-A.. C.. C.. Cl.
-Ae. A.. Ae. A..
-B.. Bo1 Bo1 A..
-B.. Bc. B.. B..
-open Forest 4 4 N door closed
-open Forest 3 2 N window
-open Forest 4 4 E window
-person A Anna f
+A.. A.. A.. A..
+A.. Aa1 Aa1 Bx.
+Cu. Bv2 A.. B..
+C.. Bv2 B.. B..
+person A Adam m
 person B Ben m
 person C Carl m
-silent V Vince m
-clue A is in A
-clue B is on l
-clue C is col 3
-extra A is row 2
-solution A=1:2:2 B=1:1:4 C=1:4:3 V=1:3:1
+silent V Val m
+clue A is in B
+clue B is beside x
+clue C is col 2
+clue C is beside a
+extra A is row 4
+solution A=1:4:3 B=1:3:4 C=1:1:2 V=1:2:1
 ''',
   '''
 case tutorial-028
@@ -983,31 +966,32 @@ solution A=1:2:1 B=1:1:3 C=1:3:4 V=1:4:2
   '''
 case tutorial-035
 setting park
-area A Cafe
-area B Pond
-area C Rose Garden
+area A Playground
+area B Rose Garden
+area C Cafe
+kind g sit seesaw
+kind y block flower bush
 kind t block small table
 kind c sit stool
-kind d sit raft
-kind y block flower bush
 grid Park 4 4
-B.. Bd1 At. Ac.
-B.. Bd1 C.. A..
-B.. B.. Cy. C..
-Cy. C.. C.. C..
-open Park 2 4 W door closed
-open Park 1 3 W window
-open Park 1 4 E window
+A.. A.. Cc. Ct.
+A.. Ag1 C.. B..
+A.. Ag1 C.. By.
+A.. B.. B.. By.
+open Park 3 3 S door
+open Park 1 3 N window
+open Park 1 4 S window
+open Park 2 3 W window
 person A Anna f
-person B Ben m
+person B Bea f
 person C Carl m
-silent V Victor m
-clue A is on d
-clue B is beside t
-clue C is in C
-extra C is row 4
-extra C is beside y
-solution A=1:2:2 B=1:1:4 C=1:4:3 V=1:3:1
+silent V Viola f
+clue A is beside g
+clue A is row 1
+clue B is in B
+clue C is col 4
+extra B is beside y
+solution A=1:1:2 B=1:4:3 C=1:2:4 V=1:3:1
 ''',
   '''
 case tutorial-036
@@ -1102,30 +1086,29 @@ solution A=1:2:4 B=1:3:2 C=1:1:1 V=1:4:3
   '''
 case tutorial-039
 setting forest
-area A Cabin
-area B Clearing
-area C Lake
-kind w block wardrobe
-kind u block bush
-kind i sit raft
+area A Cave
+area B Cabin
+area C Pines
+kind v block big rock
+kind h block candle
+kind r sit round rug
+kind e block pine tree
 grid Forest 4 4
-C.. C.. Ci2 C..
-A.. A.. Ci2 C..
-Aw1 Aw1 A.. A..
-Bu. B.. B.. A..
-open Forest 3 3 S door closed
-open Forest 2 1 W window
-open Forest 3 2 S window
-open Forest 4 4 W window
-person A Anna f
-person B Ben m
-person C Cora f
-silent V Vicky f
-clue A is beside u
-clue B is row 3
-clue C is beside i
-clue C is row 1
-solution A=1:4:2 B=1:3:3 C=1:1:4 V=1:2:1
+C.. C.. Ce. C..
+Ah. Av1 C.. C..
+A.. Av1 Ce. B..
+A.. A.. B.. Br.
+open Forest 3 4 N door
+open Forest 3 4 E window
+open Forest 3 4 W window
+person A Adam m
+person B Bea f
+person C Carl m
+silent V Viola f
+clue A is on r
+clue B is beside v
+clue C is row 2
+solution A=1:4:4 B=1:3:1 C=1:2:3 V=1:1:2
 ''',
   '''
 case tutorial-040
@@ -1334,25 +1317,24 @@ area C Path
 kind o block long table
 kind c sit stool
 kind y block flower bush
-kind n sit garden bench
+kind u block bush
 grid Park 4 4
-Ac. A.. C.. Cn.
-Ao1 Ao1 A.. A..
-B.. B.. By. B..
-B.. B.. B.. By.
+C.. C.. C.. Cu.
+C.. C.. A.. A..
+By. A.. A.. Ac.
+B.. A.. Ao1 Ao1
 open Park 2 3 N door closed
-open Park 1 1 N window
-open Park 1 2 E window
-open Park 2 1 W window
-person A Anna f
-person B Bea f
+open Park 2 3 W window
+open Park 2 4 E window
+open Park 4 2 W window
+person A Adam m
+person B Ben m
 person C Carl m
 silent V Vanda f
 clue A is in B
-clue A is col 4
-clue B is col 1
-clue C is beside c
-solution A=1:3:4 B=1:4:1 C=1:1:2 V=1:2:3
+clue B is on c
+clue C is beside u
+solution A=1:4:1 B=1:3:4 C=1:1:3 V=1:2:2
 ''',
   '''
 case tutorial-048
@@ -1681,25 +1663,26 @@ solution A=1:4:1 B=1:2:2 C=1:1:4 V=1:3:3
 case tutorial-059
 setting park
 area A Rose Garden
-area B Lawn
-area C Playground
+area B Playground
+area C Path
 kind y block flower bush
-kind p sit picnic blanket
-kind w sit swing
+kind s sit slide
+kind h block hedge
 grid Park 4 4
-C.. C.. C.. B..
-Cw. C.. C.. B..
-Ay. A.. A.. Bp1
-A.. A.. A.. Bp1
-person A Anna f
-person B Bea f
+A.. C.. C.. Ch2
+A.. C.. C.. Ch2
+Ay. B.. B.. B..
+Bs1 Bs1 B.. B..
+person A Adam m
+person B Ben m
 person C Carl m
-silent V Vince m
-clue A is beside y
-clue A is row 4
-clue B is on p
-clue C is beside w
-solution A=1:4:1 B=1:3:4 C=1:2:2 V=1:1:3
+silent V Vera f
+clue A is on s
+clue B is in C
+clue C is row 2
+clue C is beside h
+extra B is row 1
+solution A=1:4:1 B=1:1:2 C=1:2:3 V=1:3:4
 ''',
   '''
 case tutorial-060
@@ -1791,27 +1774,26 @@ solution A=1:1:2 B=1:4:3 C=1:3:4 V=1:2:1
   '''
 case tutorial-063
 setting forest
-area A Lake
+area A Pines
 area B Cave
-area C Path
-kind b sit boat
+area C Clearing
+kind e block pine tree
 kind k block small rock
 kind x block campfire
-kind u block bush
 grid Forest 4 4
-B.. A.. A.. A..
-Bk. B.. A.. A..
-C.. Bx. A.. Ab1
-Cu. C.. C.. Ab1
+A.. B.. Bk. C..
+A.. B.. Bx. Ck.
+Ae. B.. C.. C..
+Ae. A.. C.. Ck.
 person A Adam m
-person B Ben m
-person C Cora f
+person B Bea f
+person C Carl m
 silent V Victor m
-clue A is beside b
-clue B is in C
-clue B is col 3
-clue C is col 2
-solution A=1:2:4 B=1:4:3 C=1:1:2 V=1:3:1
+clue A is beside x
+clue B is row 4
+clue C is in A
+extra C is col 1
+solution A=1:2:2 B=1:4:3 C=1:1:1 V=1:3:4
 ''',
   '''
 case tutorial-064
@@ -2020,31 +2002,26 @@ solution A=1:1:3 B=1:4:4 C=1:3:2 V=1:2:1
   '''
 case tutorial-071
 setting park
-area A Cafe
-area B Pond
-area C Lawn
-kind o block long table
-kind c sit stool
-kind x block small rock
-kind h block hedge
+area A Lawn
+area B Playground
+area C Pond
+kind u block bush
+kind w sit swing
+kind q block reeds
 grid Park 4 4
-A.. A.. C.. Ch2
-A.. A.. C.. Ch2
-Ac. B.. B.. B..
-Ao1 Ao1 Bx. B..
-open Park 2 2 E door
-open Park 1 2 N window
-open Park 2 1 W window
-open Park 2 2 S window
-person A Adam m
+C.. C.. B.. B..
+C.. C.. A.. Bw.
+C.. Cq1 Au. A..
+Cq1 Cq1 A.. Au.
+person A Anna f
 person B Ben m
 person C Cora f
-silent V Vera f
-clue A is in A
-clue B is row 4
-clue C is beside c
-extra A is row 1
-solution A=1:1:2 B=1:4:4 C=1:2:1 V=1:3:3
+silent V Vince m
+clue A is beside w
+clue B is in A
+clue C is col 2
+extra B is col 3
+solution A=1:1:4 B=1:4:3 C=1:2:2 V=1:3:1
 ''',
   '''
 case tutorial-072
@@ -2136,26 +2113,28 @@ solution A=1:1:4 B=1:4:2 C=1:2:1 V=1:3:3
   '''
 case tutorial-075
 setting forest
-area A Path
-area B Cave
-area C Pines
-kind k block small rock
-kind x block campfire
+area A Pines
+area B Lake
+area C Clearing
 kind e block pine tree
+kind k block small rock
+kind 1 block bamboo
 grid Forest 4 4
-Ak. A.. C.. Ce.
-A.. A.. C.. Bk.
-A.. B.. B.. Bx.
-B.. B.. B.. B..
+B.. B.. Bk. B..
+Ae. A.. B.. B..
+C.. A.. A.. Bk.
+C.. C.. C11 C11
 person A Adam m
 person B Ben m
-person C Carl m
-silent V Vince m
-clue A is row 2
-clue A is beside k
-clue B is in C
-clue C is col 4
-solution A=1:2:1 B=1:1:3 C=1:4:4 V=1:3:2
+person C Cora f
+silent V Victor m
+clue A is in B
+clue A is col 2
+clue B is in A
+clue C is col 1
+extra B is row 3
+extra C is in C
+solution A=1:1:2 B=1:3:3 C=1:4:1 V=1:2:4
 ''',
   '''
 case tutorial-076
@@ -2365,28 +2344,32 @@ solution A=1:3:1 B=1:4:2 C=1:1:3 V=1:2:4
   '''
 case tutorial-083
 setting park
-area A Rose Garden
+area A Cafe
 area B Path
 area C Playground
-kind y block flower bush
-kind n sit garden bench
+kind o block long table
+kind c sit stool
+kind l sit long bench
 kind s sit slide
 grid Park 4 4
-A.. A.. Ay. A..
-A.. Ay. C.. Cs1
-A.. C.. C.. Cs1
-B.. Bn. C.. C..
-person A Adam m
-person B Ben m
+C.. C.. Ac. A..
+Cs3 Ao1 Ao1 B..
+Cs3 Bl2 Bl2 Bl2
+B.. B.. B.. B..
+open Park 1 4 S door
+open Park 1 4 N window
+open Park 1 4 E window
+open Park 2 2 S window
+person A Anna f
+person B Bea f
 person C Cora f
-silent V Viola f
-clue A is in A
-clue B is beside s
-clue B is row 3
-clue C is col 2
-clue C is beside y
-extra A is col 1
-solution A=1:2:1 B=1:3:3 C=1:1:2 V=1:4:4
+silent V Vanda f
+clue A is beside c
+clue B is in C
+clue C is on l
+clue C is col 3
+extra B is on s
+solution A=1:1:4 B=1:2:1 C=1:3:3 V=1:4:2
 ''',
   '''
 case book-detective-01-03
@@ -2476,30 +2459,30 @@ solution A=1:2:4 B=1:4:3 C=1:3:1 V=1:1:2
 case tutorial-087
 setting forest
 area A Cabin
-area B Cave
-area C Lake
-kind m sit corner bench
+area B Lake
+area C Cave
+kind o block long table
+kind c sit stool
+kind a sit canoe
 kind k block small rock
-kind h block candle
-kind i sit raft
+kind x block campfire
 grid Forest 4 4
-C.. Am1 Am1 A..
-C.. Am1 A.. A..
-Ci2 C.. A.. Bh.
-Ci2 C.. A.. Bk.
+A.. Ao1 B.. Ba2
+Ac. Ao1 B.. Ba2
+C.. C.. C.. Ck.
+C.. C.. Cx. C..
 open Forest 1 2 N window
-open Forest 1 4 E window
-open Forest 3 3 W window
-person A Anna f
+open Forest 2 2 E window
+person A Adam m
 person B Bea f
 person C Cora f
-silent V Vera f
+silent V Victor m
 clue A is row 4
-clue A is beside i
-clue B is col 4
-clue C is on m
-extra C is row 1
-solution A=1:4:2 B=1:2:4 C=1:1:3 V=1:3:1
+clue B is beside o
+clue C is row 1
+clue C is on a
+extra A is beside x
+solution A=1:4:2 B=1:2:1 C=1:1:4 V=1:3:3
 ''',
   '''
 case tutorial-088
@@ -2699,28 +2682,25 @@ solution A=1:1:1 B=1:2:4 C=1:4:2 V=1:3:3
   '''
 case tutorial-095
 setting park
-area A Lawn
-area B Playground
+area A Path
+area B Rose Garden
 area C Pond
-kind u block bush
-kind w sit swing
+kind h block hedge
+kind y block flower bush
 kind x block small rock
 grid Park 4 4
-A.. A.. A.. Cx.
-A.. Au. A.. C..
-B.. Bw. B.. C..
-C.. C.. C.. Cx.
+C.. C.. B.. By.
+Cx. C.. B.. A..
+Cx. C.. A.. Ah1
+C.. C.. A.. Ah1
 person A Adam m
-person B Bea f
-person C Cora f
-silent V Vlad m
-clue A is beside x
-clue B is in A
-clue B is col 2
-clue C is beside u
-clue C is col 3
-extra A is col 4
-solution A=1:3:4 B=1:1:2 C=1:2:3 V=1:4:1
+person B Ben m
+person C Carl m
+silent V Vince m
+clue A is in A
+clue B is beside y
+clue C is row 3
+solution A=1:2:4 B=1:1:3 C=1:3:2 V=1:4:1
 ''',
   '''
 case tutorial-096
@@ -2811,27 +2791,30 @@ solution A=1:4:3 B=1:2:4 C=1:1:2 V=1:3:1
   '''
 case tutorial-099
 setting forest
-area A Lake
-area B Pines
-area C Clearing
-kind i sit raft
-kind e block pine tree
-kind 1 block bamboo
+area A Cabin
+area B Lake
+area C Cave
+kind o block long table
+kind c sit stool
+kind q block duck
+kind k block small rock
+kind h block candle
 grid Forest 4 4
-B.. Be. C.. C..
-B.. B.. C12 C..
-A.. Ai1 C12 C..
-A.. Ai1 C.. C..
-person A Anna f
+Bq. A.. A.. A..
+B.. A.. A.. Ao1
+B.. C.. C.. Ao1
+B.. Ch. Ck. Ac.
+open Forest 1 2 N window
+open Forest 1 2 W window
+open Forest 1 4 E window
+person A Adam m
 person B Bea f
-person C Carl m
-silent V Vlad m
-clue A is col 3
-clue B is beside i
-clue B is row 3
-clue C is in A
-extra C is col 2
-solution A=1:1:3 B=1:3:1 C=1:4:2 V=1:2:4
+person C Cora f
+silent V Val m
+clue A is beside k
+clue B is in B
+clue C is on c
+solution A=1:3:3 B=1:2:1 C=1:4:4 V=1:1:2
 ''',
   '''
 case tutorial-100
@@ -3037,31 +3020,30 @@ solution A=1:1:2 B=1:3:3 C=1:4:4 V=1:2:1
   '''
 case tutorial-107
 setting park
-area A Lawn
+area A Rose Garden
 area B Cafe
-area C Playground
-kind u block bush
-kind t block small table
+area C Pond
+kind y block flower bush
+kind o block long table
 kind c sit stool
-kind w sit swing
+kind d sit raft
 grid Park 4 4
-A.. Bt. Bc. Cw.
-A.. B.. C.. C..
-Au. A.. C.. C..
-A.. Au. C.. Cw.
-open Park 2 2 S door
-open Park 1 3 N window
-open Park 2 2 E window
-person A Anna f
-person B Bea f
+Cd2 Cd2 C.. C..
+C.. C.. C.. C..
+Ay. A.. Bc. Bo1
+A.. B.. B.. Bo1
+open Park 4 2 N door closed
+open Park 3 3 W window
+open Park 3 4 E window
+person A Adam m
+person B Ben m
 person C Carl m
-silent V Vlad m
-clue A is beside u
-clue B is on w
-clue C is in B
-clue C is row 2
-extra A is col 1
-solution A=1:4:1 B=1:1:4 C=1:2:2 V=1:3:3
+silent V Vera f
+clue A is beside y
+clue B is row 4
+clue B is in A
+clue C is beside d
+solution A=1:3:2 B=1:4:1 C=1:1:3 V=1:2:4
 ''',
   '''
 case tutorial-108
@@ -3155,26 +3137,31 @@ solution A=1:2:4 B=1:1:1 C=1:3:2 V=1:4:3
   '''
 case tutorial-111
 setting forest
-area A Lake
+area A Cabin
 area B Pines
-area C Clearing
-kind q block duck
+area C Cave
+kind d sit bed
 kind e block pine tree
-kind u block bush
+kind k block small rock
+kind x block campfire
 grid Forest 4 4
-Aq. B.. Be. C..
-A.. B.. Cu. C..
-Aq. A.. C.. Cu.
-A.. A.. C.. C..
-person A Anna f
-person B Bea f
-person C Carl m
-silent V Vanda f
-clue A is beside q
-clue B is col 3
-clue C is row 2
-clue C is in A
-solution A=1:3:2 B=1:4:3 C=1:2:1 V=1:1:4
+B.. Be. B.. B..
+Ck. Cx. C.. B..
+A.. Ad1 Ad1 A..
+A.. A.. A.. A..
+open Forest 3 4 N door
+open Forest 3 4 E window
+open Forest 4 4 E window
+person A Adam m
+person B Ben m
+person C Cora f
+silent V Viola f
+clue A is beside d
+clue A is col 1
+clue B is beside e
+clue C is in B
+extra C is col 4
+solution A=1:3:1 B=1:1:3 C=1:2:4 V=1:4:2
 ''',
   '''
 case tutorial-112
@@ -3387,32 +3374,32 @@ solution A=1:4:1 B=1:1:2 C=1:3:4 V=1:2:3
   '''
 case tutorial-119
 setting park
-area A Cafe
-area B Rose Garden
-area C Lawn
-kind k block till counter
+area A Pond
+area B Cafe
+area C Rose Garden
+kind x block small rock
+kind o block long table
+kind c sit stool
 kind y block flower bush
-kind n sit garden bench
 grid Park 4 4
-B.. Ak1 Ak1 A..
-B.. By. A.. A..
-By. B.. A.. A..
-B.. B.. C.. Cn.
-open Park 3 3 W door closed
-open Park 1 2 W window
-open Park 1 3 N window
-open Park 3 3 S window
+B.. Bc. Bo1 Bo1
+C.. A.. A.. Ax.
+C.. C.. A.. Ax.
+C.. Cy. A.. A..
+open Park 1 1 S door closed
+open Park 1 1 W window
+open Park 1 2 N window
+open Park 1 3 S window
 person A Adam m
-person B Bea f
-person C Cora f
-silent V Victor m
-clue A is in C
-clue A is col 3
-clue B is row 2
-clue C is in B
-clue C is row 1
-extra B is in A
-solution A=1:4:3 B=1:2:4 C=1:1:1 V=1:3:2
+person B Ben m
+person C Carl m
+silent V Vince m
+clue A is beside c
+clue B is in C
+clue C is row 2
+extra B is beside y
+extra C is in A
+solution A=1:1:1 B=1:3:2 C=1:2:3 V=1:4:4
 ''',
   '''
 case tutorial-120
@@ -3506,31 +3493,26 @@ solution A=1:1:3 B=1:2:4 C=1:3:1 V=1:4:2
   '''
 case tutorial-123
 setting forest
-area A Cabin
-area B Path
-area C Clearing
-kind o block long table
-kind c sit stool
-kind u block bush
+area A Lake
+area B Clearing
+area C Path
+kind k block small rock
 kind l sit log
 grid Forest 4 4
-A.. A.. Cl. C..
-A.. Ao1 A.. C..
-B.. Ao1 Ac. A..
-B.. B.. B.. Bu.
-open Forest 2 1 S door
-open Forest 1 1 N window
-open Forest 2 3 E window
-open Forest 3 4 E window
-person A Anna f
+Bl. C.. Cl. C..
+B.. C.. Ak. A..
+B.. B.. A.. A..
+B.. B.. A.. A..
+person A Adam m
 person B Bea f
 person C Cora f
-silent V Vanda f
-clue A is in C
+silent V Vicky f
+clue A is in B
 clue B is on l
+clue C is beside k
 clue C is row 3
-extra A is col 4
-solution A=1:2:4 B=1:1:3 C=1:3:1 V=1:4:2
+extra A is row 4
+solution A=1:4:2 B=1:1:1 C=1:3:3 V=1:2:4
 ''',
   '''
 case tutorial-124
@@ -3744,27 +3726,31 @@ solution A=1:2:1 B=1:4:2 C=1:1:4 V=1:3:3
   '''
 case tutorial-131
 setting park
-area A Pond
-area B Lawn
-area C Path
-kind b sit boat
+area A Cafe
+area B Path
+area C Rose Garden
+kind o block long table
+kind c sit stool
 kind n sit garden bench
-kind u block bush
+kind y block flower bush
 grid Park 4 4
-A.. A.. Ab1 Ab1
-Cu. B.. A.. A..
-C.. Bn. B.. B..
-C.. B.. Bn. B..
-person A Adam m
-person B Bea f
+B.. B.. Bn. Bn.
+B.. B.. B.. B..
+A.. A.. Cy. C..
+Ao1 Ao1 Ac. C..
+open Park 3 2 N door closed
+open Park 3 1 N window
+open Park 4 1 W window
+person A Anna f
+person B Ben m
 person C Carl m
 silent V Vlad m
-clue A is beside b
-clue A is col 4
-clue B is in C
-clue C is on n
-clue C is col 2
-solution A=1:2:4 B=1:4:1 C=1:3:2 V=1:1:3
+clue A is on c
+clue B is beside n
+clue B is col 2
+clue C is beside o
+extra C is row 3
+solution A=1:4:3 B=1:1:2 C=1:3:1 V=1:2:4
 ''',
   '''
 case tutorial-132
@@ -3855,27 +3841,28 @@ solution A=1:2:2 B=1:1:1 C=1:4:3 V=1:3:4
   '''
 case tutorial-135
 setting forest
-area A Cave
-area B Clearing
-area C Pines
+area A Path
+area B Cave
+area C Cabin
+kind u block bush
 kind v block big rock
-kind x block campfire
-kind k block small rock
-kind e block pine tree
+kind h block candle
 grid Forest 4 4
-Ce. C.. C.. Ce.
-C.. C.. C.. Av1
-B.. B.. Ax. Av1
-Bk. A.. A.. A..
-person A Adam m
+Bh. Bv1 Bv1 B..
+A.. C.. B.. B..
+A.. C.. B.. B..
+Au. Ch. C.. Ch.
+open Forest 3 2 W door closed
+open Forest 2 2 W window
+person A Anna f
 person B Bea f
-person C Carl m
-silent V Vanda f
-clue A is beside e
-clue A is col 3
-clue B is beside k
-clue C is col 4
-solution A=1:1:3 B=1:3:1 C=1:4:4 V=1:2:2
+person C Cora f
+silent V Val m
+clue A is beside u
+clue B is in B
+clue C is col 2
+extra B is beside v
+solution A=1:3:1 B=1:1:4 C=1:2:2 V=1:4:3
 ''',
   '''
 case tutorial-136
@@ -4077,31 +4064,31 @@ solution A=1:3:4 B=1:2:3 C=1:1:2 V=1:4:1
   '''
 case tutorial-143
 setting park
-area A Cafe
-area B Playground
-area C Rose Garden
-kind t block small table
-kind c sit stool
-kind s sit slide
-kind y block flower bush
+area A Lawn
+area B Cafe
+area C Playground
+kind u block bush
+kind k block till counter
+kind g sit seesaw
 grid Park 4 4
-B.. B.. Cy. A..
-B.. B.. C.. Ac.
-B.. B.. C.. At.
-Bs1 Bs1 C.. A..
-open Park 4 4 W door
-open Park 1 4 E window
-open Park 2 4 W window
-open Park 4 4 E window
-person A Anna f
-person B Bea f
-person C Cora f
-silent V Vlad m
-clue A is col 1
-clue A is on s
-clue B is in C
-clue C is on c
-solution A=1:4:1 B=1:3:3 C=1:2:4 V=1:1:2
+C.. B.. Bk1 Bk1
+Cg2 B.. B.. B..
+Cg2 C.. C.. A..
+C.. C.. C.. Au.
+open Park 1 2 W door
+open Park 1 2 N window
+open Park 1 4 N window
+open Park 2 2 W window
+person A Adam m
+person B Ben m
+person C Carl m
+silent V Vince m
+clue A is in A
+clue B is beside g
+clue C is beside k
+clue C is col 2
+extra B is col 1
+solution A=1:3:4 B=1:4:1 C=1:1:2 V=1:2:3
 ''',
   '''
 case tutorial-144
@@ -4196,31 +4183,28 @@ solution A=1:3:4 B=1:1:3 C=1:4:2 V=1:2:1
 case tutorial-147
 setting forest
 area A Clearing
-area B Lake
+area B Path
 area C Cabin
-kind u block bush
-kind b sit boat
+kind l sit log
 kind o block long table
 kind c sit stool
 grid Forest 4 4
-C.. B.. B.. Bb1
-C.. C.. C.. Bb1
-C.. Cc. A.. Au.
-Co2 Co2 A.. A..
-open Forest 2 3 S door
-open Forest 1 1 E window
-open Forest 2 2 N window
-open Forest 2 3 E window
-person A Anna f
+B.. B.. Bl. Bl.
+B.. B.. C.. Cc.
+A.. Al. C.. Co1
+A.. A.. C.. Co1
+open Forest 2 3 W door
+open Forest 2 4 E window
+open Forest 4 4 E window
+person A Adam m
 person B Bea f
 person C Cora f
-silent V Val m
-clue A is beside b
-clue B is in A
-clue C is row 3
-clue C is beside c
-extra B is beside u
-solution A=1:1:3 B=1:4:4 C=1:3:1 V=1:2:2
+silent V Vera f
+clue A is on l
+clue B is in B
+clue B is col 1
+clue C is on c
+solution A=1:3:2 B=1:1:1 C=1:2:4 V=1:4:3
 ''',
   '''
 case tutorial-148
@@ -4431,27 +4415,30 @@ solution A=1:2:3 B=1:1:1 C=1:3:2 V=1:4:4
   '''
 case tutorial-155
 setting park
-area A Playground
-area B Rose Garden
-area C Lawn
-kind g sit seesaw
-kind y block flower bush
+area A Lawn
+area B Pond
+area C Cafe
 kind n sit garden bench
+kind d sit raft
+kind t block small table
+kind c sit stool
 grid Park 4 4
-A.. Ag1 A.. C..
-B.. Ag1 A.. C..
-By. B.. B.. C..
-B.. By. B.. Cn.
-person A Anna f
+A.. An. A.. An.
+C.. A.. A.. A..
+Cc. B.. B.. Bd1
+Ct. B.. B.. Bd1
+open Park 2 1 E door closed
+open Park 2 1 W window
+open Park 4 1 W window
+person A Adam m
 person B Bea f
 person C Carl m
-silent V Vanda f
-clue A is in C
-clue A is row 2
-clue B is row 3
-clue C is on g
-extra B is in B
-solution A=1:2:4 B=1:3:3 C=1:1:2 V=1:4:1
+silent V Vlad m
+clue A is beside d
+clue B is beside n
+clue B is col 4
+clue C is in C
+solution A=1:4:3 B=1:2:4 C=1:3:1 V=1:1:2
 ''',
   '''
 case tutorial-156
@@ -4544,28 +4531,29 @@ solution A=1:4:3 B=1:2:4 C=1:1:1 V=1:3:2
   '''
 case tutorial-159
 setting forest
-area A Pines
-area B Clearing
-area C Cave
-kind e block pine tree
-kind k block small rock
+area A Cave
+area B Lake
+area C Pines
+kind v block big rock
 kind x block campfire
+kind i sit raft
+kind e block pine tree
 grid Forest 4 4
-B.. Cx. C.. C..
-Bk. B.. Ck. C..
-B.. B.. A.. Ae.
-B.. Bk. A.. A..
+B.. B.. B.. B..
+A.. Av1 B.. B..
+A.. Av1 Bi2 Bi2
+Ax. A.. Ce. C..
 person A Adam m
-person B Bea f
-person C Carl m
+person B Ben m
+person C Cora f
 silent V Vicky f
-clue A is beside e
-clue A is col 4
+clue A is beside i
+clue A is col 3
 clue B is in A
-clue C is row 1
-extra B is col 3
-extra C is beside k
-solution A=1:4:4 B=1:3:3 C=1:1:1 V=1:2:2
+clue C is row 4
+clue C is beside v
+extra B is beside x
+solution A=1:2:3 B=1:3:1 C=1:4:2 V=1:1:4
 ''',
   '''
 case tutorial-160
@@ -4770,26 +4758,30 @@ solution A=1:3:2 B=1:1:1 C=1:4:4 V=1:2:3
 case tutorial-167
 setting park
 area A Rose Garden
-area B Path
-area C Pond
+area B Playground
+area C Cafe
 kind y block flower bush
-kind n sit garden bench
-kind v block duck
+kind 3 block bamboo
+kind s sit slide
+kind o block long table
+kind c sit stool
 grid Park 4 4
-C.. B.. A.. A..
-C.. B.. Bn. A..
-Cv. Cv. A.. Ay.
-C.. C.. C.. Ay.
+Ay. A.. Bs2 Bs2
+A31 A.. B.. B..
+A31 A.. Cc. C..
+A.. A.. Co3 Co3
+open Park 3 4 N door
+open Park 3 3 N window
+open Park 3 3 W window
 person A Anna f
 person B Ben m
-person C Carl m
-silent V Vlad m
-clue A is beside y
-clue B is beside v
-clue C is row 2
-clue C is in C
-extra B is row 4
-solution A=1:3:3 B=1:4:2 C=1:2:1 V=1:1:4
+person C Cora f
+silent V Vanda f
+clue A is on s
+clue B is in C
+clue B is col 3
+clue C is col 1
+solution A=1:1:4 B=1:3:3 C=1:4:1 V=1:2:2
 ''',
   '''
 case tutorial-168
@@ -4881,33 +4873,27 @@ solution A=1:1:3 B=1:4:1 C=1:2:4 V=1:3:2
   '''
 case tutorial-171
 setting forest
-area A Lake
-area B Cave
-area C Cabin
-kind i sit raft
+area A Pines
+area B Path
+area C Cave
+kind e block pine tree
+kind l sit log
 kind k block small rock
-kind x block campfire
-kind t block small table
-kind c sit stool
+kind h block candle
 grid Forest 4 4
-C.. C.. Cc. A..
-Ct. Cc. Ct. Ai1
-C.. C.. A.. Ai1
-Bx. Bk. A.. A..
-open Forest 1 2 N window
-open Forest 1 3 N window
-open Forest 3 1 W window
+C.. C.. B.. B..
+C.. Ck. Bl. Ae.
+Ch. C.. A.. A..
+Ck. C.. A.. A..
 person A Anna f
-person B Ben m
-person C Carl m
-silent V Val m
-clue A is beside c
-clue A is row 1
-clue B is col 3
-clue C is in C
-extra B is in A
-extra C is col 1
-solution A=1:1:2 B=1:4:3 C=1:3:1 V=1:2:4
+person B Bea f
+person C Cora f
+silent V Vlad m
+clue A is beside h
+clue B is on l
+clue C is in A
+extra C is col 4
+solution A=1:3:2 B=1:2:3 C=1:4:4 V=1:1:1
 ''',
   '''
 case tutorial-172
@@ -5119,32 +5105,32 @@ solution A=1:1:1 B=1:2:4 C=1:4:2 V=1:3:3
   '''
 case tutorial-179
 setting park
-area A Pond
-area B Rose Garden
+area A Rose Garden
+area B Playground
 area C Cafe
-kind 2 block waterfall
 kind y block flower bush
+kind s sit slide
 kind t block small table
 kind c sit stool
 grid Park 4 4
-Ct. C.. C.. B..
-Cc. C.. C.. B..
-A.. A.. C.. B..
-A.. A.. A2. By.
-open Park 3 3 E door
-open Park 1 3 N window
-open Park 1 3 E window
-open Park 2 2 S window
+C.. Cc. A.. Ay.
+C.. Ct. C.. A..
+Bs1 B.. B.. A..
+Bs1 B.. B.. A..
+open Park 2 3 E door
+open Park 1 1 N window
+open Park 1 2 E window
+open Park 2 1 W window
 person A Adam m
-person B Ben m
+person B Bea f
 person C Cora f
-silent V Viola f
-clue A is beside t
-clue A is col 2
-clue B is in A
+silent V Vicky f
+clue A is in A
+clue A is row 2
+clue B is row 3
+clue B is beside s
 clue C is beside y
-extra B is row 4
-solution A=1:1:2 B=1:4:1 C=1:3:4 V=1:2:3
+solution A=1:2:4 B=1:3:2 C=1:1:3 V=1:4:1
 ''',
   '''
 case tutorial-180
@@ -5241,27 +5227,29 @@ solution A=1:1:3 B=1:3:2 C=1:4:4 V=1:2:1
 case tutorial-183
 setting forest
 area A Lake
-area B Pines
-area C Clearing
-kind b sit boat
-kind k block small rock
-kind e block pine tree
-kind u block bush
+area B Clearing
+area C Cabin
+kind q block duck
+kind n sit fallen tree
+kind c sit stool
 grid Forest 4 4
-C.. Cu. Cu. A..
-C.. C.. A.. A..
-B.. C.. Ak. A..
-Be. Ab1 Ab1 A..
+Bn1 B.. C.. C..
+Bn1 B.. C.. Cc.
+Bn1 B.. A.. Aq.
+B.. B.. A.. A..
+open Forest 1 3 W door
+open Forest 2 3 S window
+open Forest 2 4 E window
 person A Anna f
 person B Ben m
-person C Carl m
-silent V Vanda f
-clue A is on b
-clue B is in C
-clue C is beside u
-clue C is row 2
-extra B is col 1
-solution A=1:4:3 B=1:1:1 C=1:2:2 V=1:3:4
+person C Cora f
+silent V Vicky f
+clue A is in A
+clue B is on c
+clue C is on n
+clue C is row 3
+extra A is col 3
+solution A=1:4:3 B=1:2:4 C=1:3:1 V=1:1:2
 ''',
   '''
 case book-detective-02-12
@@ -5587,31 +5575,28 @@ solution A=1:2:1 B=1:1:2 C=1:4:4 V=1:3:3
   '''
 case tutorial-195
 setting forest
-area A Lake
-area B Cabin
-area C Path
-kind q block duck
-kind t block small table
-kind c sit stool
-kind l sit log
+area A Cabin
+area B Pines
+area C Clearing
+kind r sit round rug
+kind e block pine tree
+kind k block small rock
 grid Forest 4 4
-A.. A.. B.. B..
-C.. A.. A.. Bc.
-C.. Aq. Aq. Bt.
-Cl. C.. C.. B..
-open Forest 4 4 W door
-open Forest 1 3 S window
-open Forest 1 3 W window
+B.. B.. B.. Ar.
+B.. Be. Be. A..
+C.. Ck. C.. C..
+C.. C.. C.. Ck.
+open Forest 2 4 S door
+open Forest 1 4 W window
 open Forest 2 4 E window
-person A Anna f
-person B Bea f
-person C Cora f
-silent V Victor m
-clue A is in B
-clue B is row 3
-clue C is on c
-extra A is row 1
-solution A=1:1:3 B=1:3:1 C=1:2:4 V=1:4:2
+person A Adam m
+person B Ben m
+person C Carl m
+silent V Vince m
+clue A is on r
+clue B is col 2
+clue C is beside e
+solution A=1:1:4 B=1:4:2 C=1:2:1 V=1:3:3
 ''',
   '''
 case tutorial-196

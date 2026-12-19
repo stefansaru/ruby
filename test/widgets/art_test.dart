@@ -98,9 +98,11 @@ const Set<String> awaitedCorners = <String>{};
 /// (GEN-046 as amended on 2026-12-12) and whose long drawing is not in
 /// assets yet (`wide/waterfall_h1.png`): until it arrives the grid lays the
 /// one-square drawing over the long object's squares (`Art.long`). The
-/// owner's PixelLab drafts of the two-square waterfall wait for the OK
-/// (sprites/pixellab/). Take a name out when its drawing arrives.
-const Set<String> awaitedLong = <String>{'waterfall'};
+/// owner's PixelLab drafts of the two-square waterfall waited here from
+/// 2026-12-12 until 2026-12-19, when the waterfall became one square only
+/// (GEN-109; its drafts stay in sprites/pixellab/). Take a name out when
+/// its drawing arrives.
+const Set<String> awaitedLong = <String>{};
 
 /// The lost things without a drawing: none since the toy drum, which took
 /// the reindeer's place on the evening of 2026-12-01, was cut that night
@@ -213,9 +215,9 @@ void main() {
     expect(art.long('corner sofa', Lie.sw, 0), isNotNull);
     expect(cornerFirst('corner sofa'), isTrue);
     expect(cornerFirst('fence'), isFalse);
-    // A two-square waterfall (GEN-046 as amended on 2026-12-12) lies across
-    // with its one-square drawing until its long one arrives; it never
-    // stands.
+    // A long second shape of a one-square name (the two-square waterfall
+    // from 2026-12-12 to 2026-12-19) lies across with its one-square
+    // drawing until its long one arrives; it never stands.
     for (final name in awaitedLong) {
       final across = art.long(name, Lie.h, 0);
       expect(across?.name, 'objects/${artName(name)}', reason: name);
