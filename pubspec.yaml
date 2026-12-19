@@ -43,6 +43,12 @@ dependencies:
   video_player: ^2.11.1
   package_info_plus: ^10.2.2
   url_launcher: ^6.3.3
+  # Rating and feedback, Share the game and the store's review card (owner,
+  # 2026-12-19, on the testers' report; APP-UX-083 to APP-UX-085): the
+  # phone's model for the email, the share sheet, Google's review card.
+  device_info_plus: ^13.3.0
+  share_plus: ^13.3.1
+  in_app_review: ^2.0.12
 
 dev_dependencies:
   flutter_test:

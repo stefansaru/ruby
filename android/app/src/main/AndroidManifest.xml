@@ -48,5 +48,17 @@
             <action android:name="android.intent.action.VIEW"/>
             <data android:scheme="https"/>
         </intent>
+        <!-- Rating and feedback (APP-UX-083, owner 2026-12-19): "Write an
+             email" opens the email app with a mailto: link, and "Rate the
+             game" the Play Store app with a market: link (url_launcher;
+             Android 11+ hides apps not named here). -->
+        <intent>
+            <action android:name="android.intent.action.SENDTO"/>
+            <data android:scheme="mailto"/>
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW"/>
+            <data android:scheme="market"/>
+        </intent>
     </queries>
 </manifest>

@@ -255,6 +255,42 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
   String get aboutStudio =>
       'A Jini Solutions é um pequeno estúdio independente de aplicativos em '
       'Bucareste, Romênia.';
+
+  /// Rating, feedback and sharing (2026-12-19, agent drafts read by
+  /// nobody fluent; APP-UX-083, APP-UX-084); Portugal's in pt_pt.dart.
+  @override
+  String get feedbackLabel => 'Avaliação e comentários';
+  @override
+  String get feedbackAsk =>
+      'Encontrou um problema? Tem uma sugestão ou um comentário para nós? '
+      'Mande um e-mail para:';
+  @override
+  String get feedbackInclude => 'Incluir no e-mail:';
+  @override
+  String get feedbackAppVersion => 'Versão do app';
+  @override
+  String get feedbackPhoneModel => 'Modelo do celular';
+  @override
+  String get feedbackLanguage => 'Idioma usado';
+  @override
+  String get feedbackWrite => 'Escrever um e-mail';
+  @override
+  String get feedbackSubject => 'Comentários sobre o Ruby Detective Sudoku';
+  @override
+  String get feedbackCopy => 'Copiar o endereço';
+  @override
+  String get feedbackCopied => 'Endereço copiado.';
+  @override
+  String get feedbackNoEmail =>
+      'Nenhum app de e-mail foi aberto. Você pode copiar o endereço acima.';
+  @override
+  String get rateLabel => 'Avaliar o jogo';
+  @override
+  String get shareLabel => 'Compartilhar o jogo';
+  @override
+  String get shareMessage =>
+      'Ruby Detective Sudoku, um quebra-cabeça de lógica com um pequeno '
+      'mistério dentro.';
   // ChatGPT + Gemini (second opinion), 2026-12-06: "se apoia nos ombros"
   // read as a calque.
   @override

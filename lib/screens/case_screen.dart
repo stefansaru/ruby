@@ -19,6 +19,7 @@ import '../services/packs.dart';
 import '../services/progress.dart';
 import '../services/random_case.dart';
 import '../services/ready_cases.dart';
+import '../services/review_ask.dart';
 import '../services/sounds.dart';
 import '../theme/mode_look.dart';
 import '../widgets/art.dart';
@@ -468,6 +469,8 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
     Progress.gridNumbers.removeListener(_retold);
     Progress.language.removeListener(_respoken);
     keeper?.leave(session);
+    // The store's card, once, as a solved case is left (APP-UX-085).
+    if (session.complete && session.solved) ReviewAsk.leftSolvedCase();
     _idle?.cancel();
     _title?.cancel();
     pulse.dispose();

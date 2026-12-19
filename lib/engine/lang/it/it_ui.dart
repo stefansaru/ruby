@@ -188,6 +188,43 @@ mixin ItUi on WordingBase, ItNames, ItCommon {
   String get aboutStudio =>
       'Jini Solutions è un piccolo studio indipendente che sviluppa app a '
       'Bucarest, in Romania.';
+
+  /// Rating, feedback and sharing (2026-12-19, agent drafts read by
+  /// nobody fluent; APP-UX-083, APP-UX-084).
+  @override
+  String get feedbackLabel => 'Valutazione e feedback';
+  @override
+  String get feedbackAsk =>
+      'Hai trovato un problema? Hai un suggerimento o un parere per noi? '
+      'Scrivici un’email a:';
+  @override
+  String get feedbackInclude => 'Includi nell’email:';
+  @override
+  String get feedbackAppVersion => 'Versione dell’app';
+  @override
+  String get feedbackPhoneModel => 'Modello del telefono';
+  @override
+  String get feedbackLanguage => 'Lingua usata';
+  @override
+  String get feedbackWrite => 'Scrivi un’email';
+  @override
+  String get feedbackSubject => 'Feedback su Ruby Detective Sudoku';
+  @override
+  String get feedbackCopy => 'Copia l’indirizzo';
+  @override
+  String get feedbackCopied => 'Indirizzo copiato.';
+  @override
+  String get feedbackNoEmail =>
+      'Non si è aperta nessuna app di posta. Puoi copiare l’indirizzo qui '
+      'sopra.';
+  @override
+  String get rateLabel => 'Valuta il gioco';
+  @override
+  String get shareLabel => 'Condividi il gioco';
+  @override
+  String get shareMessage =>
+      'Ruby Detective Sudoku, un rompicapo logico con un piccolo mistero '
+      'dentro.';
   @override
   String get licencesThanks =>
       'Questo gioco usa software open source. Grazie a tutte le persone che '

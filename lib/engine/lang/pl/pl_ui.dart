@@ -336,6 +336,43 @@ mixin PlUi on WordingBase, PlNames {
   String get aboutStudio =>
       'Jini Solutions to małe, niezależne studio z Bukaresztu w Rumunii, '
       'które tworzy aplikacje.';
+
+  /// Rating, feedback and sharing (2026-12-19, agent drafts read by
+  /// nobody fluent; APP-UX-083, APP-UX-084). "Coś nie działa?" rather
+  /// than "Znalazłeś", which would take the player for a man.
+  @override
+  String get feedbackLabel => 'Ocena i opinie';
+  @override
+  String get feedbackAsk =>
+      'Coś nie działa? Masz sugestię albo uwagi dla nas? Napisz do nas '
+      'e-mail na adres:';
+  @override
+  String get feedbackInclude => 'Dołącz do wiadomości:';
+  @override
+  String get feedbackAppVersion => 'Wersja aplikacji';
+  @override
+  String get feedbackPhoneModel => 'Model telefonu';
+  @override
+  String get feedbackLanguage => 'Używany język';
+  @override
+  String get feedbackWrite => 'Napisz e-mail';
+  @override
+  String get feedbackSubject => 'Opinia o Ruby Detective Sudoku';
+  @override
+  String get feedbackCopy => 'Skopiuj adres';
+  @override
+  String get feedbackCopied => 'Adres skopiowany.';
+  @override
+  String get feedbackNoEmail =>
+      'Nie otworzyła się żadna aplikacja pocztowa. Możesz skopiować adres '
+      'powyżej.';
+  @override
+  String get rateLabel => 'Oceń grę';
+  @override
+  String get shareLabel => 'Udostępnij grę';
+  @override
+  String get shareMessage =>
+      'Ruby Detective Sudoku, łamigłówka logiczna z małą tajemnicą w środku.';
   @override
   // Not the shoulders calque (ChatGPT + Gemini review, 2026-12-06).
   String get licencesThanks =>

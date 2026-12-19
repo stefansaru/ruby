@@ -43,6 +43,20 @@ const List<String> markedGetters = <String>[
   'licensesLabel',
   'aboutLabel',
   'aboutStudio',
+  'feedbackLabel',
+  'feedbackAsk',
+  'feedbackInclude',
+  'feedbackAppVersion',
+  'feedbackPhoneModel',
+  'feedbackLanguage',
+  'feedbackWrite',
+  'feedbackSubject',
+  'feedbackCopy',
+  'feedbackCopied',
+  'feedbackNoEmail',
+  'rateLabel',
+  'shareLabel',
+  'shareMessage',
   'licencesThanks',
   'licencesSearchHint',
   'licencesTitleTick',
@@ -172,6 +186,34 @@ class MarkedWording extends WordingEnGb {
   String get aboutLabel => _m(super.aboutLabel);
   @override
   String get aboutStudio => _m(super.aboutStudio);
+  @override
+  String get feedbackLabel => _m(super.feedbackLabel);
+  @override
+  String get feedbackAsk => _m(super.feedbackAsk);
+  @override
+  String get feedbackInclude => _m(super.feedbackInclude);
+  @override
+  String get feedbackAppVersion => _m(super.feedbackAppVersion);
+  @override
+  String get feedbackPhoneModel => _m(super.feedbackPhoneModel);
+  @override
+  String get feedbackLanguage => _m(super.feedbackLanguage);
+  @override
+  String get feedbackWrite => _m(super.feedbackWrite);
+  @override
+  String get feedbackSubject => _m(super.feedbackSubject);
+  @override
+  String get feedbackCopy => _m(super.feedbackCopy);
+  @override
+  String get feedbackCopied => _m(super.feedbackCopied);
+  @override
+  String get feedbackNoEmail => _m(super.feedbackNoEmail);
+  @override
+  String get rateLabel => _m(super.rateLabel);
+  @override
+  String get shareLabel => _m(super.shareLabel);
+  @override
+  String get shareMessage => _m(super.shareMessage);
   @override
   String get licencesThanks => _m(super.licencesThanks);
   @override

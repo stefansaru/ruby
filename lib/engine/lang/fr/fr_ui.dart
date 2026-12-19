@@ -271,6 +271,44 @@ mixin FrUi on WordingBase, FrCommon {
     "Jini Solutions est un petit studio indépendant d'applications basé à "
     'Bucarest, en Roumanie.',
   );
+
+  /// Rating, feedback and sharing (2026-12-19, agent drafts read by
+  /// nobody fluent; APP-UX-083, APP-UX-084).
+  @override
+  String get feedbackLabel => 'Évaluation et avis';
+  @override
+  String get feedbackAsk => frTypo(
+    'Vous avez trouvé un problème ? Vous avez une suggestion ou un avis à '
+    'nous donner ? Écrivez-nous à l’adresse :',
+  );
+  @override
+  String get feedbackInclude => frTypo('À inclure dans l’e-mail :');
+  @override
+  String get feedbackAppVersion => 'Version de l’application';
+  @override
+  String get feedbackPhoneModel => 'Modèle du téléphone';
+  @override
+  String get feedbackLanguage => 'Langue utilisée';
+  @override
+  String get feedbackWrite => 'Écrire un e-mail';
+  @override
+  String get feedbackSubject => 'Avis sur Ruby Detective Sudoku';
+  @override
+  String get feedbackCopy => 'Copier l’adresse';
+  @override
+  String get feedbackCopied => 'Adresse copiée.';
+  @override
+  String get feedbackNoEmail =>
+      'Aucune application de messagerie ne s’est ouverte. Vous pouvez '
+      'copier l’adresse ci-dessus.';
+  @override
+  String get rateLabel => 'Noter le jeu';
+  @override
+  String get shareLabel => 'Partager le jeu';
+  @override
+  String get shareMessage =>
+      'Ruby Detective Sudoku, un casse-tête logique avec un petit mystère à '
+      'l’intérieur.';
   @override
   // Not the English "shoulders", and "maintenir", the verb for software
   // (ChatGPT + Gemini (second opinion), 2026-12-06).

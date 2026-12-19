@@ -10,6 +10,7 @@ import '../widgets/term_picture.dart';
 import '../widgets/ui_art.dart';
 import 'about_card.dart';
 import 'book_screen.dart';
+import 'feedback_screen.dart';
 import 'licences_screen.dart';
 
 /// The three-dots menu, the same on the main page, a list and in a case:
@@ -58,7 +59,10 @@ class AppMenu extends StatelessWidget {
       // needs on a row that spans the menu's width.
       final dense = denseMenu(MediaQuery.sizeOf(context));
       final row = dense ? 22.0 : size;
-      final rowHeight = dense ? 34.0 : kMinInteractiveDimension;
+      // 30 since 2026-12-19, when Rating and feedback and Share the game
+      // came (APP-UX-083, APP-UX-084): twelve rows of 34 ran past a
+      // 412-high screen; at 30 About still ends inside it.
+      final rowHeight = dense ? 30.0 : kMinInteractiveDimension;
       final button = PopupMenuButton<String>(
         menuPadding: dense ? const EdgeInsets.symmetric(vertical: 2) : null,
         tooltip: words.menuLabel,
@@ -111,6 +115,14 @@ class AppMenu extends StatelessWidget {
               Sounds.play(
                 Progress.vibration.value ? Sfx.toggleOn : Sfx.toggleOff,
               );
+            // The page of ratings and feedback, and the share sheet (owner,
+            // 2026-12-19, on the testers' report; APP-UX-083, APP-UX-084).
+            case 'feedback':
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(builder: (_) => const FeedbackScreen()),
+              );
+            case 'share':
+              shareTheGame();
             case 'licenses':
               // The game's own page, with a search (owner, 2026-12-05;
               // APP-UX-024): Flutter's page headed the list with the
@@ -258,6 +270,25 @@ class AppMenu extends StatelessWidget {
                     words.glossaryLabel,
                   )
                 : Text(words.glossaryLabel),
+          ),
+          // Under the glossary, above the licences (owner, 2026-12-19;
+          // APP-UX-083, APP-UX-084): Material's icons until drawn ones
+          // exist.
+          PopupMenuItem<String>(
+            height: rowHeight,
+            value: 'feedback',
+            child: _Choice(
+              Icon(Icons.star_outline, size: dense ? 22 : 24),
+              words.feedbackLabel,
+            ),
+          ),
+          PopupMenuItem<String>(
+            height: rowHeight,
+            value: 'share',
+            child: _Choice(
+              Icon(Icons.share_outlined, size: dense ? 22 : 24),
+              words.shareLabel,
+            ),
           ),
           PopupMenuItem<String>(
             height: rowHeight,

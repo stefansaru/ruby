@@ -188,6 +188,43 @@ mixin DeUi on WordingBase, DeCommon, DeStatements {
       'Jini Solutions ist ein kleines unabhängiges App-Studio in Bukarest, '
       'Rumänien.';
 
+  /// Rating, feedback and sharing (2026-12-19, agent drafts read by
+  /// nobody fluent; APP-UX-083, APP-UX-084).
+  @override
+  String get feedbackLabel => 'Bewertung und Feedback';
+  @override
+  String get feedbackAsk =>
+      'Hast du einen Fehler gefunden? Hast du einen Vorschlag oder Feedback '
+      'für uns? Schreib uns bitte eine E-Mail an:';
+  @override
+  String get feedbackInclude => 'In die E-Mail aufnehmen:';
+  @override
+  String get feedbackAppVersion => 'App-Version';
+  @override
+  String get feedbackPhoneModel => 'Handymodell';
+  @override
+  String get feedbackLanguage => 'Verwendete Sprache';
+  @override
+  String get feedbackWrite => 'E-Mail schreiben';
+  @override
+  String get feedbackSubject => 'Feedback zu Ruby Detective Sudoku';
+  @override
+  String get feedbackCopy => 'Adresse kopieren';
+  @override
+  String get feedbackCopied => 'Adresse kopiert.';
+  @override
+  String get feedbackNoEmail =>
+      'Es hat sich keine E-Mail-App geöffnet. Du kannst die Adresse oben '
+      'kopieren.';
+  @override
+  String get rateLabel => 'Spiel bewerten';
+  @override
+  String get shareLabel => 'Spiel teilen';
+  @override
+  String get shareMessage =>
+      'Ruby Detective Sudoku, ein Logikrätsel mit einem kleinen Geheimnis '
+      'darin.';
+
   @override
   String get licencesThanks =>
       'Dieses Spiel nutzt Open-Source-Software. Danke an alle, die sie '

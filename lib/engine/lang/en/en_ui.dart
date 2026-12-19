@@ -200,6 +200,42 @@ mixin EnUi on WordingBase, EnCommon {
       'Jini Solutions is a small independent app studio in Bucharest, '
       'Romania.';
 
+  /// Rating, feedback and sharing (owner, 2026-12-19, on the testers'
+  /// report; APP-UX-083, APP-UX-084). The share sentence is the owner's,
+  /// approved 2026-12-19; the rest proposed.
+  @override
+  String get feedbackLabel => 'Rating and feedback';
+  @override
+  String get feedbackAsk =>
+      'Did you find a problem? Do you have a suggestion or feedback for us? '
+      'Please send us an email at:';
+  @override
+  String get feedbackInclude => 'Include in the email:';
+  @override
+  String get feedbackAppVersion => 'App version';
+  @override
+  String get feedbackPhoneModel => 'Phone model';
+  @override
+  String get feedbackLanguage => 'Language used';
+  @override
+  String get feedbackWrite => 'Write an email';
+  @override
+  String get feedbackSubject => 'Ruby Detective Sudoku feedback';
+  @override
+  String get feedbackCopy => 'Copy the address';
+  @override
+  String get feedbackCopied => 'Address copied.';
+  @override
+  String get feedbackNoEmail =>
+      'No email app opened. You can copy the address above.';
+  @override
+  String get rateLabel => 'Rate the game';
+  @override
+  String get shareLabel => 'Share the game';
+  @override
+  String get shareMessage =>
+      'Ruby Detective Sudoku, a logic puzzle with a small mystery inside.';
+
   /// The licences page (owner, 2026-12-05, approved copy; APP-UX-024).
   @override
   String get licencesThanks =>

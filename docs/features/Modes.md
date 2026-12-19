@@ -432,7 +432,8 @@ what is lost changes from case to case; always in the menu, not only in December
 list and in a case, where it stands after Hint and Start again
 (`lib/screens/app_menu.dart`). Its entries: Heads, Letters and the checked entry Grid
 numbers; the checked entries Sound and Vibration (APP-UX-018); then Language (with the flag of the
-language in use), Glossary, Licences and, since 2026-12-05, About (owner; APP-UX-023: a card with the
+language in use), Glossary, since 2026-12-19 Rating and feedback and Share the game (owner, on the testers'
+report; APP-UX-083, APP-UX-084, docs/features/Feedback.md), Licences and, since 2026-12-05, About (owner; APP-UX-023: a card with the
 game's name, its version and build, the studio's line and a link to jini.solutions). All 27 sound files are in the game since
 2026-12-03 (`docs/Sound.md`).
 

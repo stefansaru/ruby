@@ -57,6 +57,7 @@ projects' docs true):
 | [features/Books.md](features/Books.md) | The printed and downloadable books: parts, cases, how they are made, the KDP and Etsy files, what is not done. |
 | [features/BookCodes.md](features/BookCodes.md) | The codes of the book cases: the database, the drawing rule, freezing a book into the game, the Book door, the checks. |
 | [features/Hints.md](features/Hints.md) | Hints (free): the hint told on the game's own grid one reason at a time, what a wrong placement is told, extra statements, what is left of the hint ladder. |
+| [features/Feedback.md](features/Feedback.md) | Rating and feedback (the page, the email, Rate the game), Share the game, the store's review card once after the tenth solve, the Tutorial first for a new player. |
 | [features/Notes.md](features/Notes.md) | Per-suspect notes and marks. |
 | [features/DailyCase.md](features/DailyCase.md) | The shared daily case. |
 

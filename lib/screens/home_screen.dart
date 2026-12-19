@@ -149,6 +149,10 @@ class HomeScreen extends StatefulWidget {
   /// list grows out of the door at [from] (APP-UX-020), when given.
   static Future<void> open(BuildContext context, Mode mode, {Rect? from}) {
     Progress.setMode(mode);
+    // A player new to the mode starts on its lessons (owner, 2026-12-19,
+    // on the testers' report: "Tutorial first for new players";
+    // APP-UX-017); then the tab last shown, as before.
+    if (Progress.isNewIn(mode)) Progress.setLastTab(mode, lessonsTab);
     Sounds.play(effectOfMode(mode));
     Widget list(BuildContext _) => ModeListScreen(mode: mode);
     return Navigator.of(context).push(
@@ -915,7 +919,9 @@ const String lessonsTab = 'lessons';
 
 /// The tab [mode]'s list opens on (owner, 2026-12-03: "Easy, then
 /// remember"; APP-UX-017): the one last shown in that mode, else Easy
-/// (else the first level); never Tutorial by default. Index 0 is the
+/// (else the first level). Since 2026-12-19 a door opened by a player new
+/// to its mode saves the Tutorial tab first ([HomeScreen.open],
+/// [Progress.isNewIn]), so the list opens there. Index 0 is the
 /// Tutorial tab, then [tiers] in order. With no level at all (a pack left
 /// empty), the Tutorial tab, the only one (2026-12-13, stage 5: index 1
 /// would be past the tabs).

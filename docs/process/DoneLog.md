@@ -4318,6 +4318,7 @@ The owner's answers to output/audit_2026-12-16/report.md (multiple choice). No p
   app's widgets. It found the Snow Train's list showing the shared train nose where its
   board lays the Storybook one: the books name their objects by `Art.bookArt` since.
 
+<<<<<<< HEAD
 ## The waterfall on the stream only, one square; eight book cases remade (2026-12-19, agent)
 
 - Owner, 2026-12-19, of a waterfall in the corner of the Forest's Lake in the draft book
@@ -4334,3 +4335,27 @@ The owner's answers to output/audit_2026-12-16/report.md (multiple choice). No p
   byte as before, no code drawn or withdrawn. Packs made again: 274 cases changed (all in
   the Forest or the Park, Detective and Cats); 112 waterfalls now, all on a stream (88 in
   the Park, 24 in the Forest). `test/gen/waterfall_test.dart`.
+=======
+## Rating and feedback, Share the game, the review card, the Tutorial first (2026-12-19, agent)
+
+From the owner's rulings on the testers' report (`input/ruby_feedback.pdf`); docs/features/Feedback.md.
+
+- APP-UX-083: "Rating and feedback" in the menu under Glossary opens a page on the game's
+  paper (`lib/screens/feedback_screen.dart`): the words, hello@jini.solutions (selectable,
+  with a copy button), three ticks on at first (app version, phone model via the new
+  `device_info_plus`, language in use), "Write an email" (a mailto with the subject and a
+  line per ticked detail; a note when no email app opens) and "Rate the game" (the Store
+  app, else the web page). The manifest names the `mailto` and `market` intents.
+- APP-UX-084: "Share the game" opens the share sheet (new `share_plus`) with the owner's
+  sentence, approved that day, and the store's web link.
+- APP-UX-085: Google's review card (new `in_app_review`) asked once ever, on leaving a solved
+  case once ten cases are solved over all modes (lessons and second solves not counted;
+  `Progress.solves` starts from the ticks saved before it), only when the plugin says the
+  phone can show it.
+- APP-UX-086 (amends APP-UX-017): a door opened by a player new to its mode opens on the
+  Tutorial tab, then the tab last shown. The test helper `openDoor` keeps the older tests on
+  Easy unless `asNewPlayer`.
+- The menu's dense rows 30 high (34 before) so twelve rows end inside 412; the tablet menu
+  test reads the game's fonts. Fourteen new strings in all ten languages (agent drafts but
+  the share sentence; the English proposed, for the owner).
+>>>>>>> worktree-agent-aa51976b663c6c8e5

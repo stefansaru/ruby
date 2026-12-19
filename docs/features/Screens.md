@@ -483,8 +483,10 @@ doors". The game opens on a main page instead of the case list:
 - **A list opens on Easy, then on the tab last shown** in that mode (owner, 2026-12-03:
   "When entering a mode the easy tab should be selected by default. Currently it is
   Tutorial"; ruling "Easy, then remember"; APP-UX-017): saved per mode
-  (`Progress.lastTab`, key `tab.<mode>`), Tutorial too when it was the last; never
-  Tutorial by default. Until that day a list opened on Tutorial, or on Very easy once
+  (`Progress.lastTab`, key `tab.<mode>`), Tutorial too when it was the last. Since
+  2026-12-19 a player new to a mode starts on its Tutorial tab (owner, on the testers'
+  report: "Tutorial first for new players"; APP-UX-086); from 2026-12-03 to then never
+  Tutorial by default. Until 2026-12-03 a list opened on Tutorial, or on Very easy once
   every lesson was ticked.
 - **Each door wears its mode's colours** (APP-UX-015; "C Deep mode colour" since
   2026-12-04): an oxblood, caramel-brown or pine title band (carmine, caramel or pine from

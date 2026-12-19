@@ -371,6 +371,10 @@ void main() {
       tester,
     ) async {
       addTearDown(tester.view.reset);
+      // The game's fonts, as on a phone (2026-12-19): with twelve rows the
+      // test font's wide letters broke "Rating and feedback" over two
+      // lines, which VT323 never does in any of the ten languages.
+      await loadGameFonts(tester);
       _screen(tester, const Size(915, 412));
       await _app(tester, Language.enGb);
       // The last of the list, as it is ordered at first.
