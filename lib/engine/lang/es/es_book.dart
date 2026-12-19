@@ -52,6 +52,8 @@ mixin EsBook on WordingBase, EsNames {
     BookLine.nobodyOnTitle => 'Nadie puede estar sobre estos',
     BookLine.nobodyOnNote =>
       'Ocupan su casilla. Puedes estar junto a uno de ellos.',
+    BookLine.doorsTitle => 'Puertas y ventanas',
+    BookLine.doorsNote => 'Están en las paredes. Quien está en la casilla junto a una de ellas está delante de ella.',
     BookLine.areasTitle => 'Las zonas',
     BookLine.areasNote =>
       'No todos los tableros las tienen todas. El nombre de una zona está '

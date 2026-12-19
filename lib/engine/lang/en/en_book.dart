@@ -49,6 +49,8 @@ mixin EnBook on WordingBase, EnCommon, EnStory {
     BookLine.canBeOnNote => 'A statement may say someone was on one.',
     BookLine.nobodyOnTitle => 'Nobody can be on these',
     BookLine.nobodyOnNote => 'They fill their square. You can be beside one.',
+    BookLine.doorsTitle => 'Doors and windows',
+    BookLine.doorsNote => 'They sit in the walls. Whoever stands on the square beside one is in front of it.',
     BookLine.areasTitle => 'The areas',
     BookLine.areasNote =>
       // "on a tag" (owner, 2026-12-09, R07: one word for where an area's

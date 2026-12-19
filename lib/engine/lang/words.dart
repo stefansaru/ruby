@@ -126,6 +126,12 @@ enum BookLine {
   nobodyOnTitle,
   nobodyOnNote,
 
+  /// Over the doors and windows of a chapter, as the board draws them in
+  /// its walls, and the line under it (owner, 2026-12-19, approved copy:
+  /// "Doors and windows" and its line).
+  doorsTitle,
+  doorsNote,
+
   /// Over the names of a chapter's areas, and the line under them.
   areasTitle,
   areasNote,

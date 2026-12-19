@@ -55,6 +55,8 @@ mixin PtBook on WordingBase, PtNames, PtCommon, PtStory {
     BookLine.nobodyOnTitle => 'Ninguém pode ficar nestes',
     BookLine.nobodyOnNote =>
       'Eles ocupam o quadrado inteiro. Dá para ficar ao lado de um deles.',
+    BookLine.doorsTitle => 'Portas e janelas',
+    BookLine.doorsNote => 'Ficam nas paredes. Quem está no quadrado ao lado de uma delas está em frente a ela.',
     BookLine.areasTitle => 'As áreas',
     BookLine.areasNote =>
       'Nem toda grade tem todas as áreas. O nome de cada área fica em uma '
@@ -443,6 +445,7 @@ String? ptPtBookLine(BookLine line) => switch (line) {
     'Uma afirmação pode dizer que alguém estava num deles.',
   BookLine.nobodyOnNote =>
     'Ocupam o quadrado inteiro. Podes ficar ao lado de um deles.',
+  BookLine.doorsNote => 'Estão nas paredes. Quem está no quadrado ao lado de uma delas está em frente a ela.',
   BookLine.areasNote =>
     'Nem todas as áreas aparecem em todas as grelhas. O nome de cada área '
         'está numa etiqueta.',

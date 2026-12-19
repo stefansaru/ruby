@@ -498,7 +498,7 @@ class Pictures:
         return self._jpeg(rel, 'term')
 
     def practice(self, rel):
-        """The practice grid ("Try ideas here"): the case's unlit map
+        """The practice grid (under the pencil): the case's unlit map
         (`maps_plain/`, drawn by test/book/book_test.dart without the shade
         indoors and the light of lamps and windows, APP-UX-037) in grey,
         stretched to full contrast, sharpened, then inked: dark lines,
@@ -624,6 +624,12 @@ class Pictures:
 
     def asset(self, rel):
         return BLANK if self.measure else url(os.path.join(ART, rel))
+
+    def book_art(self, rel):
+        """A drawing of the books' own, in tool/book_art/ (not shipped with
+        the app): the pencil over the practice grid."""
+        return BLANK if self.measure else url(os.path.join(ROOT, 'tool',
+                                                           'book_art', rel))
 
 
 # --------------------------------------------------------------------- book
@@ -1162,6 +1168,20 @@ class Book:
                        '<div class="tiles" style="--cols:%d">%s</div>' % (
                            esc(self.lines[title]), esc(self.lines[note]),
                            cols, ''.join(tiles)))
+        if part == SEE_PAGES - 1 and chapter.get('openings'):
+            # The doors and windows of the chapter's cases, each a piece of
+            # one of its maps (owner, 2026-12-19: "shown inside the walls,
+            # in a small sub section of their own"; among the objects, in
+            # the board's fallback drawings, from 2026-12-11 until then).
+            out.append('<h3>%s</h3><p class="note">%s</p>'
+                       '<div class="openings">%s</div>' % (
+                           esc(self.lines['doorsTitle']),
+                           esc(self.lines['doorsNote']),
+                           ''.join('<div class="opening"><img src="%s">'
+                                   '<div class="nm">%s</div></div>' % (
+                                       self.pics.term(o['picture']),
+                                       esc(o['said']))
+                                   for o in chapter['openings'])))
         if part == SEE_PAGES - 1:
             out.append('<h3>%s</h3><p class="areas">%s.</p>'
                        '<p class="note">%s</p>'
@@ -1255,9 +1275,17 @@ class Book:
                     anchor('sol-%s' % case['id']), esc(self.lines['solution']),
                     self.page_after(self.at['sol-%s' % case['id']])))
 
+    def pencil(self):
+        """Over the practice grid, a pencil and no words (owner, 2026-12-19,
+        output/scratch/more125/pencil_options.png: "C: PixelLab 2", "Pencil
+        alone"; the words "Try ideas here" until then): it reads the same in
+        every language."""
+        return '<img class="pencil" src="%s" alt="">' % self.pics.book_art(
+            'pencil.png')
+
     def page_case1(self, n, case):
         """Up to 6x6: one page, the cards on top, the grid and the practice
-        grid side by side under them, "Try ideas here" over the grey one,
+        grid side by side under them, the pencil over the grey one,
         the answer line under both (owner, 2026-12-08). At most 10 mm over
         the cards and 12 mm over the grids; the rest of the room under the
         page's last line (owner, 2026-12-08, after the design review: "a
@@ -1269,7 +1297,7 @@ class Book:
         head, block = self.case_top(case)
         grids = ('<div class="grids"><div></div><div class="practice-label">'
                  '%s</div><img src="%s"><img src="%s"></div>' % (
-                     esc(self.lines['practice']), self.pics.map(rel),
+                     self.pencil(), self.pics.map(rel),
                      self.pics.practice(case['plain'][0])))
         body = (self.gapped(head, block, self.cards(case), grids)
                 + '<div class="gap-end"></div>' + self.ask(case)
@@ -1292,14 +1320,14 @@ class Book:
         return self.section(n, 'cards', body, self.chapter_of(case))
 
     def page_stack(self, n, case):
-        """The right page of a spread: the grid, then "Try ideas here" and
+        """The right page of a spread: the grid, then the pencil and
         the practice grid, the same size (owner, 2026-12-08). No head and no
         answer line: the grids take their room (owner, 2026-12-08 night; the
         answer line is on the cards page)."""
         rel = case['maps'][0]
         body = ('<div class="stack two"><img src="%s">'
                 '<div class="practice-label">%s</div><img src="%s"></div>' % (
-                    self.pics.map(rel), esc(self.lines['practice']),
+                    self.pics.map(rel), self.pencil(),
                     self.pics.practice(case['plain'][0])))
         return self.section(n, 'stack', body, self.chapter_of(case))
 
@@ -1313,7 +1341,7 @@ class Book:
         """From 10x10, the third of three pages: the practice grid."""
         body = ('<div class="stack labelled"><div class="practice-label">%s'
                 '</div><img src="%s"></div>' % (
-                    esc(self.lines['practice']),
+                    self.pencil(),
                     self.pics.practice(case['plain'][0])))
         return self.section(n, 'practice', body, self.chapter_of(case))
 

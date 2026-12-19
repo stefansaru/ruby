@@ -50,6 +50,8 @@ mixin RoBook on WordingBase, RoNames, RoCommon {
     BookLine.nobodyOnTitle => 'Obiecte pe care nu poate sta nimeni',
     BookLine.nobodyOnNote =>
       'Fiecare ocupă toată căsuța. Poți sta lângă oricare dintre ele.',
+    BookLine.doorsTitle => 'Uși și ferestre',
+    BookLine.doorsNote => 'Stau în pereți. Cine stă pe căsuța de lângă una dintre ele este în fața ei.',
     BookLine.areasTitle => 'Zonele',
     BookLine.areasNote =>
       'Nu toate zonele apar pe fiecare grilă. Fiecare zonă are numele '

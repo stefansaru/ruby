@@ -86,15 +86,41 @@ The first freeze was made on 2026-12-18 from the packs regenerated that day (wit
 of no opening on the board's bottom edge, GEN-107). A new edition and a rule that a frozen
 case breaks: docs/process/Releases.md, "Freezing the books".
 
-## Doors and windows beside the objects (owner, 2026-12-11)
+## "What you will see": the objects of the cases, the doors and windows apart (owner, 2026-12-19)
 
-"The doors and windows should be explained in the books as objects too" (the second phone
-review). A chapter of a place with a room indoors lists, after its objects on the page of
-those nobody can be on, three tiles: the open door (its open drawing, `objects/door_open`,
-or the door's while that one is not drawn), the closed door and the window, named by the
-glossary's cards of the same day (`opendoor`, `closeddoor`, `window`, GEN-097), which the
-book's glossary prints with the other terms. `book.json` marks them `"opening": true`
-(test/book/book_test.dart). The books themselves were not rebuilt that day.
+On the draft books of 2026-12-19 (page 15 of the Romanian Detective book) the owner found
+the doors and the window among "Nobody can be on these", in drawings the board no longer
+shows, and asked for multiple choice (output/scratch/more125/openings_options.png):
+
+- **Only the objects of the chapter's cases.** "Only those in the cases": a chapter lists
+  the objects that stand on at least one of its grids (`kindsUsed` in
+  test/book/book_test.dart). *Why:* every object of the place was listed until then, and 7
+  to 24 a chapter were met on no grid of the book.
+- **The doors and windows in a small part of their own**, "shown inside the walls, in a
+  small sub section of their own. Latest pictures of objects/windows/doors must be used,
+  not old drawings". After the objects nobody can be on: the heading "Doors and windows"
+  and the line "They sit in the walls. Whoever stands on the square beside one is in front
+  of it." (copy approved by the owner the same day, ten languages, `BookLine.doorsTitle`,
+  `doorsNote`), then the closed door, the open door and the window, each only where the
+  chapter's cases hold one, named by the glossary's cards (`closeddoor`, `opendoor`,
+  `window`, GEN-097). Each picture is a piece of one of the chapter's own maps cut round
+  the opening (test/book/book_openings.dart), drawn as a scene (`CaseGrid.scene`: no
+  name's tab, faint lines), the piece with no object on the squares it joins and in a wall
+  across where one is; so it is the board's drawing in the place's own wall (APP-AST-007,
+  test/book/book_openings_test.dart).
+
+From 2026-12-11 ("The doors and windows should be explained in the books as objects too")
+until 2026-12-19 three tiles stood among the objects nobody can be on, in the board's
+fallback drawings `objects/door_open`, `door` and `window` (docs/History.md).
+
+## The pencil over the practice grid (owner, 2026-12-19)
+
+"Instead of 'Try ideas here' could we please use a pencil image, e.g. a horizontal image of
+a pixel-style classical pencil": of three drafts (output/scratch/more125/pencil_options.png)
+the owner chose "C: PixelLab 2", "Pencil alone": a pencil (`tool/book_art/pencil.png`, the
+books' own, not shipped with the app) over every practice grid, no words. *Why:* the owner's
+request; it reads the same in every language. The words "Try ideas here" stood there until
+then (`BookLine.practice`, kept in the wording).
 
 ## The owner's requests of 2026-12-10, mid-morning (TODO 302 to 309)
 
@@ -504,7 +530,7 @@ The owner ruled on 2026-12-08:
    10 mm does not take a pencilled letter and a cross; the review found 0.32 inch
    (8 mm) practice squares on the expert pages (finding 6).
    - **4x4, 5x5, 6x6: one page.** The cards on top; under them the coloured grid and
-     the grey practice grid ("Try ideas here") side by side, the same size (about 18,
+     the grey practice grid (under the pencil since 2026-12-19) side by side, the same size (about 18,
      15 and 12 mm a square). A 6x6 case whose cards do not fit on its page at the
      smallest size moves to a spread by itself, and the run names it.
    - **7x7, 8x8, 9x9: a spread that always starts on a left-hand (even) page.** Left:
@@ -585,8 +611,8 @@ chapters, the floor of 13.5 points for a spread's cards, Etsy files of up to 19.
 2. **The answer line directly above it** (owner: "The 'Who found the .......' line should
    be one line above the 'At most one .....' at the bottom"), its dots across the text
    width. It leaves the grids: a one-page case has its two grids with nothing under them,
-   a spread's right page only the banner, the coloured grid, "Try ideas here" and the grey
-   grid. This replaces the evening's ruling that kept the answer line under the coloured
+   a spread's right page only the banner, the coloured grid, the pencil (2026-12-19; "Try ideas here" before) and the
+   grey grid. This replaces the evening's ruling that kept the answer line under the coloured
    grid (docs/History.md).
 3. **The foot of a page:** the page number in the outer corner (left on a left page,
    right on a right page) and in the middle the place, as the game names it (book.json's

@@ -2625,3 +2625,12 @@ under the mouse so the mouse looks like it's floating"; no shadow for flyers (AP
   2026-12-16). The owner, 2026-12-18, on a blue bowl cut on normal-106's worktop
   (output/scratch/more116/bowl_options.png): "Rise over the top wall, add a requirement and
   test for it" (APP-UX-079).
+
+## The books' doors and windows among the objects (2026-12-11 to 2026-12-19)
+
+A chapter of a place with a room indoors listed, after its objects on the page of those
+nobody can be on, three tiles: the open door (`objects/door_open`, or the door's drawing
+while that one was not drawn), the closed door and the window (`objects/door`, `window`),
+marked `"opening": true` in book.json (owner, 2026-12-11: "The doors and windows should be
+explained in the books as objects too"). Replaced on 2026-12-19 by a part of their own cut
+from the board's maps (docs/features/Books.md).

@@ -46,6 +46,8 @@ import 'package:ruby/widgets/case_grid.dart';
 import 'package:ruby/widgets/piece.dart';
 import 'package:ruby/widgets/term_picture.dart';
 
+import 'book_openings.dart';
+
 String hex(Color c) =>
     '#${(c.toARGB32() & 0xFFFFFF).toRadixString(16).padLeft(6, '0')}';
 
@@ -332,8 +334,30 @@ void main() {
         // languages: the same person with the same looks is the same picture
         // in every case, and a head carries no words.
         final faces = _faces;
+        // The objects each place's cases lay, for its "What you will see"
+        // page: only those (owner, 2026-12-19, "Only those in the cases";
+        // every object of the place until then, many met on no grid).
+        final kindsUsed = <String, Set<String>>{};
+        // The opening of each kind that shows best alone, per place
+        // (book_openings.dart).
+        final openingPicks = <String, Map<String, OpeningCut>>{};
         for (final text in file.readAsStringSync().split('\n====\n')) {
           final c = parseCase(text);
+          kindsUsed.putIfAbsent(c.setting, () => <String>{}).addAll(<String>{
+            for (final Cell x in c.cells)
+              if (x.kind >= 0) c.kinds[x.kind].name,
+          });
+          for (final o in c.openings) {
+            final pick = openingCut(c, o);
+            final picks = openingPicks.putIfAbsent(
+              c.setting,
+              () => <String, OpeningCut>{},
+            );
+            final id = openingId(o);
+            if (picks[id] == null || pick.score > picks[id]!.score) {
+              picks[id] = pick;
+            }
+          }
           final find = findOf(c, mode);
           // The case's code (docs/features/BookCodes.md, 2026-12-09): the
           // code of the app's case with this very text, so that a book
@@ -601,6 +625,28 @@ void main() {
         if (mode == Mode.cat) {
           expect(cases.where((x) => x['find'] == 'kitten'), isNotEmpty);
         }
+        // The doors and windows, each cut from a map of its chapter, the
+        // picture as wide as a tile's picture is (book_openings.dart).
+        for (final MapEntry(key: place, value: picks) in openingPicks.entries) {
+          for (final MapEntry(key: id, value: pick) in picks.entries) {
+            await shoot(
+              CutView(
+                cut: pick.cut,
+                width: 1100,
+                child: CaseGrid(
+                  session: CaseSession(pick.c),
+                  gridIndex: pick.c.cells[pick.opening.cell].grid,
+                  onTapCell: (_) {},
+                  mode: mode,
+                  scene: true,
+                ),
+              ),
+              pick.cut.width,
+              '$out/$code/$book/openings/${place}_$id.png',
+              ratio: 640 / pick.cut.width,
+            );
+          }
+        }
         final json = <String, Object?>{
           'book': book,
           'language': code,
@@ -667,74 +713,64 @@ void main() {
                 ],
                 'objects': <Map<String, Object?>>[
                   for (final k in setting.kinds)
-                    <String, Object?>{
-                      'name': k.name,
-                      'said': words.name(NameKind.object, k.name),
-                      'on': k.sit,
-                      // How many squares it covers; two numbers for a name
-                      // with two shapes (GEN-046).
-                      'squares': <int>{
-                        for (final Shape s in k.shapes) s.squares,
-                      }.toList(),
-                      // "2 squares", "2 or 3 squares"; empty for one square.
-                      'squaresNote': squaresNote(<int>{
-                        for (final Shape s in k.shapes) s.squares,
-                      }),
-                      // The kept board drawing where the old first one
-                      // left the game (owner, 2026-12-13; Art.wideName),
-                      // the place's period's own where it has one: the
-                      // drawing the board lays (APP-AST-007, 2026-12-19).
-                      'art': art.bookArt(k.name, periodOf(setting.id)),
-                      // The other drawings a grid may show of a one-square
-                      // object (APP-UX-013), beside the first, so that two
-                      // rocks drawn apart are read as one "rock" (owner,
-                      // 2026-12-08, the review of the en-US book).
-                      'more': art.wide(k.name) != null
-                          ? <String>[]
-                          : <String>{
-                                  for (var v = 1; v <= 2; v++)
-                                    if (art.bookArt(
+                    if (kindsUsed[setting.id]?.contains(k.name) ?? false)
+                      <String, Object?>{
+                        'name': k.name,
+                        'said': words.name(NameKind.object, k.name),
+                        'on': k.sit,
+                        // How many squares it covers; two numbers for a name
+                        // with two shapes (GEN-046).
+                        'squares': <int>{
+                          for (final Shape s in k.shapes) s.squares,
+                        }.toList(),
+                        // "2 squares", "2 or 3 squares"; empty for one square.
+                        'squaresNote': squaresNote(<int>{
+                          for (final Shape s in k.shapes) s.squares,
+                        }),
+                        // The kept board drawing where the old first one
+                        // left the game (owner, 2026-12-13; Art.wideName),
+                        // the place's period's own where it has one: the
+                        // drawing the board lays (APP-AST-007, 2026-12-19).
+                        'art': art.bookArt(k.name, periodOf(setting.id)),
+                        // The other drawings a grid may show of a one-square
+                        // object (APP-UX-013), beside the first, so that two
+                        // rocks drawn apart are read as one "rock" (owner,
+                        // 2026-12-08, the review of the en-US book).
+                        'more': art.wide(k.name) != null
+                            ? <String>[]
+                            : <String>{
+                                    for (var v = 1; v <= 2; v++)
+                                      if (art.bookArt(
+                                            k.name,
+                                            periodOf(setting.id),
+                                            v,
+                                          )
+                                          case final String n)
+                                        n,
+                                  }
+                                  .where(
+                                    (String n) =>
+                                        n !=
+                                        art.bookArt(
                                           k.name,
                                           periodOf(setting.id),
-                                          v,
-                                        )
-                                        case final String n)
-                                      n,
-                                }
-                                .where(
-                                  (String n) =>
-                                      n !=
-                                      art.bookArt(k.name, periodOf(setting.id)),
-                                )
-                                .toList(),
-                    },
-                  // The doors and the window beside the objects (owner,
-                  // 2026-12-11: "the doors and windows should be explained
-                  // in the books as objects too"; open and closed doors,
-                  // GEN-097), in a place with a room indoors.
-                  if (setting.areas.any((AreaSpec a) => a.indoor))
-                    for (final (String id, String drawing)
-                        in <(String, String)>[
-                          (
-                            'opendoor',
-                            art.object('door open') != null
-                                ? 'door_open'
-                                : 'door',
-                          ),
-                          ('closeddoor', 'door'),
-                          ('window', 'window'),
-                        ])
+                                        ),
+                                  )
+                                  .toList(),
+                      },
+                ],
+                // The doors and windows its cases have, in their own part
+                // of the page, as the board draws them (owner, 2026-12-19;
+                // among the objects nobody can be on, in the fallback
+                // drawings objects/door, door_open and window, from
+                // 2026-12-11 until then).
+                'openings': <Map<String, Object?>>[
+                  for (final id in openingIds)
+                    if (openingPicks[setting.id]?[id] != null)
                       <String, Object?>{
                         'name': id,
                         'said': termOf(id).title,
-                        'on': false,
-                        'opening': true,
-                        'squares': <int>[1],
-                        'squaresNote': '',
-                        'art': art.object(drawing.replaceAll('_', ' ')) != null
-                            ? 'objects/$drawing'
-                            : null,
-                        'more': <String>[],
+                        'picture': '$code/$book/openings/${setting.id}_$id.png',
                       },
                 ],
               },

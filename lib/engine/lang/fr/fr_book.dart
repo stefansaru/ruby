@@ -52,6 +52,8 @@ mixin FrBook on WordingBase, FrCommon {
     BookLine.nobodyOnTitle => 'Objets sur lesquels personne ne peut se placer',
     BookLine.nobodyOnNote =>
       'Ils occupent leur case. Vous pouvez vous placer à côté.',
+    BookLine.doorsTitle => 'Portes et fenêtres',
+    BookLine.doorsNote => 'Elles sont dans les murs. Qui se tient sur la case à côté de l’une d’elles est devant elle.',
     BookLine.areasTitle => 'Les zones',
     BookLine.areasNote =>
       'Toutes les zones ne figurent pas sur chaque grille. Le nom de chaque '

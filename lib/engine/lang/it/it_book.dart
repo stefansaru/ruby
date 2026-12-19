@@ -53,6 +53,8 @@ mixin ItBook on WordingBase, ItNames {
     BookLine.nobodyOnNote =>
       'Occupano la loro casella, ma puoi stare accanto a uno di questi '
           'oggetti.',
+    BookLine.doorsTitle => 'Porte e finestre',
+    BookLine.doorsNote => 'Stanno nei muri. Chi sta sulla casella accanto a una di esse è davanti a lei.',
     BookLine.areasTitle => 'Le zone',
     BookLine.areasNote =>
       'Non tutte le zone compaiono in ogni griglia. Il nome di ogni zona è '

@@ -55,6 +55,9 @@ mixin DeBook on WordingBase, DeCommon {
     BookLine.nobodyOnNote =>
       'Sie füllen ihr Feld. Du kannst neben einem solchen Gegenstand '
           'stehen.',
+    BookLine.doorsTitle => 'Türen und Fenster',
+    BookLine.doorsNote =>
+      'Sie sitzen in den Wänden. Wer auf dem Feld daneben steht, steht davor.',
     BookLine.areasTitle => 'Die Bereiche',
     BookLine.areasNote =>
       'Nicht jedes Raster zeigt alle Bereiche. Der Name eines Bereichs steht '

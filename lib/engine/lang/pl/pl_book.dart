@@ -53,6 +53,9 @@ mixin PlBook on WordingBase, PlNames, PlStory {
     BookLine.nobodyOnTitle => 'Na tych obiektach nikt nie może stanąć',
     BookLine.nobodyOnNote =>
       'Zajmują całe swoje pole. Możesz stanąć obok nich.',
+    BookLine.doorsTitle => 'Drzwi i okna',
+    BookLine.doorsNote =>
+      'Są w ścianach. Kto stoi na polu obok nich, stoi przed nimi.',
     BookLine.areasTitle => 'Obszary',
     BookLine.areasNote =>
       'Nie na każdej planszy znajdziesz wszystkie obszary. Nazwa każdego '

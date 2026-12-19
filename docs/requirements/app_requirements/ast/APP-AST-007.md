@@ -15,12 +15,13 @@ Owner, 2026-12-18, on page 14 of a draft book: the corner bench and the corner s
 - [x] `wide/<name>.png` is byte-identical to the board's first drawing wherever that is drawn (`test/widgets/wide_base_test.dart`)
 - [x] For every kind of every place of the packs, the file the books print is byte-identical to the board's first drawing in the place's period, and the glossary's picture to the board's first shared drawing (`test/widgets/book_drawings_test.dart`)
 - [x] The book run draws with the app's widgets and reads no board drawing from its file (`test/widgets/book_drawings_test.dart`)
+- [x] The doors and windows of a chapter's "What you will see" page are pieces of the chapter's own maps, as the board draws them in its walls, never the fallback drawings `objects/door*`, `window` (owner, 2026-12-19: "Latest pictures of objects/windows/doors must be used, not old drawings"; `test/book/book_openings_test.dart`)
 
 ## Implementation
 `Art.bookArt` and `Art.wideName` (`lib/widgets/art.dart`); `drawingsOfObject` (`lib/widgets/term_picture.dart`); the `art` and `more` names of a chapter's objects in `test/book/book_test.dart`, read by `Pictures.thing` in `tool/make_book.py`.
 
 ## Related Tests
-`test/widgets/wide_base_test.dart`, `test/widgets/book_drawings_test.dart`, `test/widgets/art_files_test.dart`.
+`test/widgets/wide_base_test.dart`, `test/widgets/book_drawings_test.dart`, `test/widgets/art_files_test.dart`, `test/book/book_openings_test.dart`.
 
 ## Related Requirements
 APP-AST-006 (the art in periods), APP-L10N-004 (the books in every language).

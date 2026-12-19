@@ -244,6 +244,10 @@ h2.examples { margin-top: calc(6mm * var(--fit)); }
 .tile .arts img { height: 100%; width: min(calc(var(--see-pic) * var(--fit)), calc((100% - 2mm * (var(--n, 1) - 1)) / var(--n, 1))); object-fit: contain; }
 .tile .nm { font-family: var(--f-bold); font-size: .95em; }
 .tile .sq { color: var(--ink-soft); }
+.openings { display: flex; gap: 6mm; justify-content: flex-start; font-size: calc(var(--t-see) * var(--fit)); }
+.opening { text-align: center; }
+.opening img { height: calc(var(--see-pic) * 1.15 * var(--fit)); width: auto; image-rendering: pixelated; border-radius: 1mm; display: block; margin: 0 auto 1mm; }
+.opening .nm { font-family: var(--f-bold); font-size: .95em; }
 .areas { font-size: calc(var(--t-body) * var(--fit)); }
 
 /* ------------------------------------------------------------ a case */
@@ -311,6 +315,7 @@ h2.examples { margin-top: calc(6mm * var(--fit)); }
    (owner, 2026-12-08). */
 .practice-label { font-family: var(--f-bold); font-size: 14pt; color: var(--muted); text-align: center; height: var(--cap); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 1mm; }
 .k-case1 .practice-label { height: 7mm; }
+.grids .practice-label img.pencil, .stack .practice-label img.pencil { height: 5.5mm; width: auto; aspect-ratio: auto; image-rendering: pixelated; }
 
 .ask { display: flex; gap: 2mm; align-items: baseline; font-family: var(--f-bold); font-size: 16pt; color: var(--ink); margin-top: 2mm; }
 .k-cards .ask { margin-top: 0; }   /* the gap over it is the page's (B7) */
