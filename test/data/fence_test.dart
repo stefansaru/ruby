@@ -89,55 +89,6 @@ solution A=1:1:1 V=1:2:4
     );
   });
 
-  test('GEN-046 a waterfall is one square or two lying across: both are in '
-      'the packs, none stands (owner, 2026-12-12: "Make a wider waterfall '
-      'too if possible")', () {
-    final all = <String>[
-      for (final p in casePacks.values) ...p,
-      ...catPackCases,
-      ...christmasPackCases,
-    ];
-    expect(acrossOnly, contains('waterfall'));
-    final sizes = <int, int>{};
-    for (final text in all) {
-      final c = parseCase(text);
-      for (final group in objectsOf(c)) {
-        if (c.kinds[c.cells[group.first].kind].name != 'waterfall') continue;
-        sizes[group.length] = (sizes[group.length] ?? 0) + 1;
-        final row = c.cells[group.first].row;
-        expect(
-          group.every((int x) => c.cells[x].row == row),
-          isTrue,
-          reason: c.id,
-        );
-      }
-    }
-    expect(sizes.keys.toSet(), <int>{1, 2});
-
-    const standing = '''
-case x
-title X
-setting park
-area P Pond
-area L Lawn
-kind w block waterfall
-kind r block rock
-grid Park 4 4
-P.. Pw1 P.. P..
-P.. Pw1 P.. P..
-L.. L.. L.. L..
-L.. L.. L.. L..
-person A Anna f
-silent V Vera f
-clue A is in P
-solution A=1:1:1 V=1:2:3
-''';
-    expect(
-      uprightFence(parseCase(standing)),
-      contains('a waterfall stands up'),
-    );
-  });
-
   test('GEN-046 no straight counter where staff stand stands down a '
       'column in any pack, they still lie across, and the corner cafe counter '
       'keeps its L (owner, 2026-12-12)', () {

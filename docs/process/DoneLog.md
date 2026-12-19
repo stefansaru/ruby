@@ -4317,3 +4317,20 @@ The owner's answers to output/audit_2026-12-16/report.md (multiple choice). No p
   is the board's first drawing in the place's period and that the book run draws with the
   app's widgets. It found the Snow Train's list showing the shared train nose where its
   board lays the Storybook one: the books name their objects by `Art.bookArt` since.
+
+## The waterfall on the stream only, one square; eight book cases remade (2026-12-19, agent)
+
+- Owner, 2026-12-19, of a waterfall in the corner of the Forest's Lake in the draft book
+  ("doesn't make any sense"), by multiple choice (`output/scratch/more125/waterfall_options.png`):
+  "Anywhere on the stream", "No, one square only", "No, stream only". GEN-109 (new): the
+  waterfall is listed by the Stream of the Forest (`'z0'`) and of the Park (`'02'`) and by no
+  other area, one square (`also: Shape.two` and `acrossOnly` gone), at most one to a stream,
+  never on a plank bridge (laid among the stream's things after the first bridge, before
+  the second); the Lake and the Pond hold none. GEN-046, GEN-094 and GEN-108 amended; the
+  two-square drawings stay in `sprites/pixellab/`, `awaitedLong` empty.
+- "Remake, keep their codes": the eight frozen book cases with a waterfall (book-detective
+  03-21, 03-22, 03-28, 03-29, 11-102, 11-103, 11-107, 11-109) taken out of
+  `frozen_cases.dart`, made again in their slots and frozen again; the other 352 byte for
+  byte as before, no code drawn or withdrawn. Packs made again: 274 cases changed (all in
+  the Forest or the Park, Detective and Cats); 112 waterfalls now, all on a stream (88 in
+  the Park, 24 in the Forest). `test/gen/waterfall_test.dart`.

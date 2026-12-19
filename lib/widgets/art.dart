@@ -943,9 +943,10 @@ class Art {
     final first = firstName == null ? null : inPeriod(firstName, period);
     if (first == null) {
       // A name whose first shape is one square and whose second is long
-      // (the waterfall, two squares lying across since 2026-12-12, GEN-046)
       // until its long drawings arrive (`awaitedLong` in art_test): its
-      // one-square drawing laid over its squares, never turned.
+      // one-square drawing laid over its squares, never turned. None since
+      // 2026-12-19 (the waterfall, two squares lying across from
+      // 2026-12-12, is one square again, GEN-109); kept for the next.
       if (way != Lie.h || objectShapes(kind).firstOrNull != Shape.one) {
         return null;
       }

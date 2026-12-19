@@ -126,3 +126,4 @@ Conventions:
 | [GEN-106](GEN-106.md) | "Beside" says its area where it matters |
 | [GEN-107](GEN-107.md) | No window or door on the board's bottom edge |
 | [GEN-108](GEN-108.md) | The printed books' cases are frozen: each code keeps its case |
+| [GEN-109](GEN-109.md) | A waterfall stands on the stream only, one square, never on a bridge |
