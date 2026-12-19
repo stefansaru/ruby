@@ -202,6 +202,8 @@ void main() {
     await tester.pumpWidget(const DetectiveSudokuApp());
     await tester.pumpAndSettle();
     await openDoor(tester, Mode.cat);
+    await _tapTab(tester, tierLabel(Tier.easy));
+    await tester.pumpAndSettle();
     await _tapTab(tester, lessonsLabel);
     await tester.pumpAndSettle();
     // Solved behind the Cats door: a case and the first lesson.
@@ -236,8 +238,9 @@ void main() {
     }
   });
 
-  testWidgets('APP-UX-017 a list opens on Easy the first time, then on the '
-      'tab last shown in that mode, each mode its own', (tester) async {
+  testWidgets('APP-UX-017 APP-UX-086 a list opens on Tutorial the first time '
+      '(owner, 2026-12-19: "Tutorial first for new players"), then on the tab '
+      'last shown in that mode, each mode its own', (tester) async {
     _phone(tester, const Size(411, 914));
     final store = MemoryStore();
     Progress.init(store);
@@ -246,21 +249,25 @@ void main() {
     int indexOf(Mode mode, Tier tier) => 1 + tiersOf(mode).indexOf(tier);
     await tester.pumpWidget(const DetectiveSudokuApp());
     await tester.pumpAndSettle();
-    // The first time: Easy in every mode, never Tutorial.
+    // The first time: Tutorial in every mode (Easy from 2026-12-03 to
+    // 2026-12-19).
     for (final mode in HomeScreen.doors) {
       expect(Progress.lastTab(mode), isNull);
-      await openDoor(tester, mode);
-      expect(shown(), indexOf(mode, Tier.easy), reason: mode.name);
+      await openDoor(tester, mode, asNewPlayer: true);
+      expect(shown(), 0, reason: mode.name);
       await tester.pageBack();
       await tester.pumpAndSettle();
     }
-    // Detective goes to Hard, Cats to Tutorial; Christmas is left on Easy.
+    // Detective goes to Hard, Cats to Easy then Tutorial; Christmas is left
+    // on Tutorial.
     await openDoor(tester, Mode.detective);
     await _tapTab(tester, tierLabel(Tier.hard));
     await tester.pumpAndSettle();
     await tester.pageBack();
     await tester.pumpAndSettle();
     await openDoor(tester, Mode.cat);
+    await _tapTab(tester, tierLabel(Tier.easy));
+    await tester.pumpAndSettle();
     await _tapTab(tester, lessonsLabel);
     await tester.pumpAndSettle();
     await tester.pageBack();
@@ -275,7 +282,7 @@ void main() {
     for (final (Mode mode, int tab) in <(Mode, int)>[
       (Mode.detective, indexOf(Mode.detective, Tier.hard)),
       (Mode.cat, 0),
-      (Mode.christmas, indexOf(Mode.christmas, Tier.easy)),
+      (Mode.christmas, 0),
     ]) {
       await openDoor(tester, mode);
       expect(shown(), tab, reason: mode.name);

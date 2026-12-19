@@ -205,13 +205,21 @@ abstract final class Progress {
   /// lesson. Cases made on request have no place in the list, so no tick.
   /// A case of a printed book is ticked by its [book] code instead, under
   /// its own key ([markBookSolved]; APP-UX-035).
+  ///
+  /// Each first solve of a case that is not a lesson, a case made on
+  /// request too, is counted in [solves] (APP-UX-085).
   static void markSolved(String caseId, {String? book}) {
-    if (book != null) return markBookSolved(book);
-    if (isRandomId(caseId) || solved.value.contains(caseId)) return;
+    if (book != null) {
+      if (!bookSolved.value.contains(book)) _countSolve();
+      return markBookSolved(book);
+    }
+    if (isRandomId(caseId)) return _countSolve();
+    if (solved.value.contains(caseId)) return;
     if (isLessonId(caseId)) {
       _lessons = <String>{..._lessons, caseId};
       _save(_lessonsKey, _lessons.join(','));
     } else {
+      _countSolve();
       final m = mode.value;
       _ticks[m] = <String>{..._ticks[m]!, caseId};
       _save(_ticksKey(m), _ticks[m]!.join(','));
@@ -236,6 +244,35 @@ abstract final class Progress {
     if (lastTab(m) == tab) return;
     _save('tab.${m.name}', tab);
   }
+
+  /// Whether the player is new to [m]: no tab of its list saved, no case
+  /// of it solved and no lesson solved in any mode. Its door then opens
+  /// its list on the Tutorial tab (owner, 2026-12-19, on the testers'
+  /// report: "Tutorial first for new players"; APP-UX-017). Asked per
+  /// mode, since each mode tells the lessons its own way.
+  static bool isNewIn(Mode m) =>
+      lastTab(m) == null && _ticks[m]!.isEmpty && _lessons.isEmpty;
+
+  static const String _solvesKey = 'solves';
+  static const String _reviewKey = 'review.asked';
+
+  /// The cases solved in all modes, lessons left out (APP-UX-085): each
+  /// first solve of a case of a list, a book case or a case made on
+  /// request. Saved under `solves` since 2026-12-19; before the first
+  /// count it is the ticks saved until then, so that a player who
+  /// solved cases before the count existed is not counted from nothing.
+  static int get solves =>
+      int.tryParse(_store.read(_solvesKey) ?? '') ??
+      _ticks.values.fold<int>(0, (int n, Set<String> t) => n + t.length) +
+          bookSolved.value.length;
+
+  static void _countSolve() => _save(_solvesKey, '${solves + 1}');
+
+  /// Whether the store's review card has been asked for: at most once
+  /// ever (owner, 2026-12-19; APP-UX-085).
+  static bool get reviewAsked => _store.read(_reviewKey) != null;
+
+  static void setReviewAsked() => _save(_reviewKey, 'yes');
 
   /// The order of the list of languages (owner, 2026-12-07, problem 115:
   /// "sort the languages alphabetically ... and make them sortable"; built

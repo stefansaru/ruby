@@ -240,6 +240,42 @@ mixin RoUi on WordingBase, RoNames, RoCommon {
   String get aboutStudio =>
       'Jini Solutions este un mic studio independent de aplicații din '
       'București, România.';
+
+  /// Rating, feedback and sharing (2026-12-19, agent drafts; APP-UX-083,
+  /// APP-UX-084).
+  @override
+  String get feedbackLabel => 'Evaluare și feedback';
+  @override
+  String get feedbackAsk =>
+      'Ai găsit o problemă? Ai o sugestie sau o părere pentru noi? '
+      'Trimite-ne un e-mail la:';
+  @override
+  String get feedbackInclude => 'Include în e-mail:';
+  @override
+  String get feedbackAppVersion => 'Versiunea aplicației';
+  @override
+  String get feedbackPhoneModel => 'Modelul telefonului';
+  @override
+  String get feedbackLanguage => 'Limba folosită';
+  @override
+  String get feedbackWrite => 'Scrie un e-mail';
+  @override
+  String get feedbackSubject => 'Părere despre Ruby Detective Sudoku';
+  @override
+  String get feedbackCopy => 'Copiază adresa';
+  @override
+  String get feedbackCopied => 'Adresă copiată.';
+  @override
+  String get feedbackNoEmail =>
+      'Nu s-a deschis nicio aplicație de e-mail. Poți copia adresa de mai '
+      'sus.';
+  @override
+  String get rateLabel => 'Evaluează jocul';
+  @override
+  String get shareLabel => 'Distribuie jocul';
+  @override
+  String get shareMessage =>
+      'Ruby Detective Sudoku, un joc de logică cu un mic mister înăuntru.';
   @override
   // ChatGPT review + agent, 2026-12-06.
   String get licencesThanks =>

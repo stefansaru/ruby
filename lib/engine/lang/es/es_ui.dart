@@ -213,6 +213,43 @@ mixin EsUi on WordingBase, EsNames, EsCommon {
   String get aboutStudio =>
       'Jini Solutions es un pequeño estudio independiente de aplicaciones '
       'en Bucarest, Rumanía.';
+
+  /// Rating, feedback and sharing (2026-12-19, agent drafts read by
+  /// nobody fluent; APP-UX-083, APP-UX-084).
+  @override
+  String get feedbackLabel => 'Valoración y comentarios';
+  @override
+  String get feedbackAsk =>
+      '¿Has encontrado un problema? ¿Tienes una sugerencia o un comentario '
+      'para nosotros? Escríbenos un correo a:';
+  @override
+  String get feedbackInclude => 'Incluir en el correo:';
+  @override
+  String get feedbackAppVersion => 'Versión de la app';
+  @override
+  String get feedbackPhoneModel => 'Modelo del teléfono';
+  @override
+  String get feedbackLanguage => 'Idioma usado';
+  @override
+  String get feedbackWrite => 'Escribir un correo';
+  @override
+  String get feedbackSubject => 'Comentarios sobre Ruby Detective Sudoku';
+  @override
+  String get feedbackCopy => 'Copiar la dirección';
+  @override
+  String get feedbackCopied => 'Dirección copiada.';
+  @override
+  String get feedbackNoEmail =>
+      'No se ha abierto ninguna app de correo. Puedes copiar la dirección '
+      'de arriba.';
+  @override
+  String get rateLabel => 'Valorar el juego';
+  @override
+  String get shareLabel => 'Compartir el juego';
+  @override
+  String get shareMessage =>
+      'Ruby Detective Sudoku, un juego de lógica con un pequeño misterio '
+      'dentro.';
   @override
   // Not the English "shoulders", as French (ChatGPT review, 2026-12-07).
   String get licencesThanks =>

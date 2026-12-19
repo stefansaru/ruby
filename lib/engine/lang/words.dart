@@ -776,6 +776,47 @@ abstract class Wording {
   /// Romania." The company and the place names stay as they are.
   String get aboutStudio;
 
+  /// The menu entry that opens the page of ratings and feedback, and the
+  /// page's heading (owner, 2026-12-19, on the testers' report:
+  /// "Rating and feedback"; APP-UX-083).
+  String get feedbackLabel;
+
+  /// The page's words above the studio's address, the owner's example
+  /// put plainly: "Did you find a problem? Do you have a suggestion or
+  /// feedback for us? Please send us an email at:". The address stands on
+  /// its own line under it; it is an address, not a word.
+  String get feedbackAsk;
+
+  /// The heading of the three ticks, "Include in the email:", and the
+  /// ticks: what the email may say about the phone and the game. Each
+  /// tick's label also begins its line in the email ("App version: ...").
+  String get feedbackInclude;
+  String get feedbackAppVersion;
+  String get feedbackPhoneModel;
+  String get feedbackLanguage;
+
+  /// The button that opens the phone's email app, "Write an email"; the
+  /// subject the email gets, "Ruby Detective Sudoku feedback".
+  String get feedbackWrite;
+  String get feedbackSubject;
+
+  /// The button that copies the address, what the page says once it is
+  /// copied, and what it says when no email app opened.
+  String get feedbackCopy;
+  String get feedbackCopied;
+  String get feedbackNoEmail;
+
+  /// The page's button that opens the game's page on the Play Store,
+  /// "Rate the game".
+  String get rateLabel;
+
+  /// The menu entry that opens the phone's share sheet, "Share the game"
+  /// (owner, 2026-12-19; APP-UX-084), and the one sentence it shares
+  /// before the store's link (owner, 2026-12-19, approved: "Ruby
+  /// Detective Sudoku, a logic puzzle with a small mystery inside.").
+  String get shareLabel;
+  String get shareMessage;
+
   /// The licences page (owner, 2026-12-05; APP-UX-024): the thanks at its
   /// top, the hint of its search box, its three ticks and what it says
   /// when nothing matches.

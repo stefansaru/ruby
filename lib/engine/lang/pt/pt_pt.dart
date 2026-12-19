@@ -89,6 +89,27 @@ class WordingPtPt extends WordingPtBr {
   @override
   String get licencesCaseTick => 'Distinguir maiúsculas';
 
+  /// Rating, feedback and sharing in Portugal's words: "tu", "a app",
+  /// "telemóvel", "partilhar" (2026-12-19, agent drafts read by nobody
+  /// fluent; APP-UX-083, APP-UX-084).
+  @override
+  String get feedbackAsk =>
+      'Encontraste um problema? Tens uma sugestão ou um comentário para '
+      'nós? Envia-nos um e-mail para:';
+  @override
+  String get feedbackAppVersion => 'Versão da app';
+  @override
+  String get feedbackPhoneModel => 'Modelo do telemóvel';
+  @override
+  String get feedbackNoEmail =>
+      'Não abriu nenhuma app de e-mail. Podes copiar o endereço acima.';
+  @override
+  String get shareLabel => 'Partilhar o jogo';
+  @override
+  String get shareMessage =>
+      'Ruby Detective Sudoku, um quebra-cabeças de lógica com um pequeno '
+      'mistério lá dentro.';
+
   /// "a app" in Portugal, as its books' "Código para a app" (agent draft,
   /// 2026-12-13, read by nobody fluent).
   @override

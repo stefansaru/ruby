@@ -202,6 +202,10 @@ Criteria* (checkboxes), *Implementation*, *Related Tests*, *Related Requirements
 | [APP-UX-080](app_requirements/ux/APP-UX-080.md) | No Critter Drawn Cut at the Edge of Its Frame, No Part That Comes and Goes | UX, Board, Art, Critters | 🟡 Built, not judged on a phone |
 | [APP-UX-081](app_requirements/ux/APP-UX-081.md) | Walls That Meet Join Into One Corner: No Opening Cuts a Corner | UX, Board, Art, Walls | 🟡 Built, not judged on a phone |
 | [APP-UX-082](app_requirements/ux/APP-UX-082.md) | The Light of a Door or Window Covers Exactly the Opening as Drawn | UX, Board, Walls, Help | 🟡 Built, not judged on a phone |
+| [APP-UX-083](app_requirements/ux/APP-UX-083.md) | Rating and Feedback: a Page With the Studio's Address, an Email With the Ticked Details, and Rate the Game | UX, Menu, Studio, Copy | 🟡 Built, not judged on a phone |
+| [APP-UX-084](app_requirements/ux/APP-UX-084.md) | Share the Game: the Phone's Share Sheet With One Sentence and the Store's Link | UX, Menu, Copy | 🟡 Built, not judged on a phone |
+| [APP-UX-085](app_requirements/ux/APP-UX-085.md) | The Store's Review Card Once, After the Tenth Solved Case | UX, Store, Progression, Persistence | 🟡 Built, not judged on a phone |
+| [APP-UX-086](app_requirements/ux/APP-UX-086.md) | The Tutorial First for a Player New to a Mode | UX, Lists, Modes, Tutorial, Persistence | 🟡 Built, not judged on a phone |
 
 ### App — Purchase
 

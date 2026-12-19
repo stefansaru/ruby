@@ -183,6 +183,72 @@ const Map<String, Where> screenWordWhere = <String, Where>{
     fit: _wraps,
   ),
   'aboutStudio': Where('About card', 'the line on the studio that made it'),
+  'feedbackLabel': Where(
+    'Three-dots menu',
+    'item, and the heading of the Rating and feedback page',
+    chars: 24,
+  ),
+  'feedbackAsk': Where(
+    'Rating and feedback page',
+    "the words above the studio's email address",
+  ),
+  'feedbackInclude': Where(
+    'Rating and feedback page',
+    'the heading of the three ticks',
+  ),
+  'feedbackAppVersion': Where(
+    'Rating and feedback page',
+    "tick: put the app's version in the email; begins its line there",
+    chars: 26,
+  ),
+  'feedbackPhoneModel': Where(
+    'Rating and feedback page',
+    "tick: put the phone's model in the email; begins its line there",
+    chars: 26,
+  ),
+  'feedbackLanguage': Where(
+    'Rating and feedback page',
+    "tick: put the game's language in the email; begins its line there",
+    chars: 26,
+  ),
+  'feedbackWrite': Where(
+    'Rating and feedback page',
+    'button: opens the email app',
+    chars: 24,
+    fit: _oneLine,
+  ),
+  'feedbackSubject': Where(
+    'Email app',
+    'the subject of the email the page opens',
+  ),
+  'feedbackCopy': Where(
+    'Rating and feedback page',
+    'button beside the address: copies it',
+    chars: 24,
+  ),
+  'feedbackCopied': Where(
+    'Rating and feedback page',
+    'the note at the foot once the address is copied',
+  ),
+  'feedbackNoEmail': Where(
+    'Rating and feedback page',
+    'the note at the foot when no email app opened',
+  ),
+  'rateLabel': Where(
+    'Rating and feedback page',
+    "button: opens the game's page on the Play Store",
+    chars: 24,
+    fit: _oneLine,
+  ),
+  'shareLabel': Where(
+    'Three-dots menu',
+    "item: opens the phone's share sheet",
+    chars: 24,
+  ),
+  'shareMessage': Where(
+    'Share sheet',
+    "the sentence shared before the store's link",
+  ),
   'licencesThanks': Where('Licences page', 'the thanks at the top'),
   'licencesSearchHint': Where(
     'Licences page',
