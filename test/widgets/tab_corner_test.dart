@@ -206,20 +206,40 @@ void main() {
     expect(wrong, isEmpty, reason: wrong.take(20).join('\n'));
   });
 
-  testWidgets("APP-UX-008 the audit's case, Detective Very easy 3 solved: "
-      "the Cave's name, off the heads at its top, stands at its bottom left "
-      "on the board's bottom edge, no wall there since 2026-12-18 (owner, "
-      '2026-12-16, F6; 2026-12-18, "B, no bottom wall")', (tester) async {
+  testWidgets("APP-UX-008 the audit's case: a name off the heads at its "
+      "area's top stands at its bottom left on the board's bottom edge, no "
+      'wall there since 2026-12-18 (owner, 2026-12-16, F6, the Cave of '
+      'Detective Very easy 3 solved; 2026-12-18, "B, no bottom wall")', (
+    tester,
+  ) async {
     await loadGameFonts(tester);
     setLanguage(Language.enGb);
-    final c = parseCase(packsFor(Mode.detective)['tutorial']![2]);
-    final g = phoneGeometry(c, 0);
-    final cave = areaTabs(
-      c,
-      g,
-      tinyFace,
-      pos: c.solution!,
-    ).firstWhere((AreaTab t) => t.name == 'Cave');
+    // The first Very easy case of the Detective pack with such a tab: the
+    // audit's own case (the third) until the packs were made again on
+    // 2026-12-19 (GEN-109, the waterfalls) and it changed.
+    late final CaseDef c;
+    late final GridGeometry g;
+    late final AreaTab cave;
+    var found = false;
+    for (final text in packsFor(Mode.detective)['tutorial']!) {
+      final x = parseCase(text);
+      if (x.grids.length != 1) continue;
+      final gx = phoneGeometry(x, 0);
+      final last = x.grids[0].rows - 1;
+      final corner = x.grids[0].cellAt[last][0];
+      if (corner < 0) continue;
+      for (final t in areaTabs(x, gx, tinyFace, pos: x.solution!)) {
+        if (t.bottom &&
+            !t.turned &&
+            x.cells[corner].area == t.area &&
+            t.at == standingAt(x, gx, t, last, 0)) {
+          (c, g, cave, found) = (x, gx, t, true);
+          break;
+        }
+      }
+      if (found) break;
+    }
+    expect(found, isTrue);
     expect(cave.bottom, isTrue);
     final last = c.grids[0].rows - 1;
     final foot = footAt(c, g, last, 0);

@@ -46,7 +46,66 @@ release (TODO 49). Every title above is a placeholder until then.
   a theft; GEN-059.)
 - B: *Place the suspects, read the clues, find who was alone with the ruby.* (69)
 
-## Full description
+## Full description, draft 5 (proposed 2026-12-19, waits for the owner's approval)
+
+Written after the testers' report of 2026-12-19 (input/ruby_feedback.pdf, "ASO Optimization
+Needs": "Integrate these keywords naturally into the app description ... Consider listing
+features succinctly"; owner: "Description with keywords"). The search terms worked in:
+logic puzzle, sudoku, detective, mystery, whodunit, deduction, brain teaser, logic grid,
+cosy, offline, no ads, puzzle book. It describes the game as built on 2026-12-19 (three
+modes, 3,600 cases plus cases made on request, the Tutorial, ten languages, the book
+codes); every block must still be true at release (PROC-REL-002). The language line
+names all ten because the owner ruled on 2026-12-18 to publish "All ten as they are"
+(the books' ruling; to confirm for the store). Under 4,000 characters (Play's limit):
+about 2,300.
+
+> **A cosy detective logic puzzle. Who found the lost ruby?**
+>
+> Ruby Detective Sudoku is a logic puzzle with a small mystery inside, for anyone who
+> loves sudoku, logic grids, brain teasers or a gentle whodunit. Every case is a place
+> drawn as a grid of areas: a home, a beach, a train, a forest cabin. Each person says
+> one thing about where they were. Nobody shares a row, nobody shares a column. Place
+> everyone by deduction, and the one person alone in an area with the lost thing is the
+> one who found it.
+>
+> **Fair, sudoku-style logic**
+> • Every case has exactly one solution.
+> • Every case is solved by logic alone. You never need to guess.
+> • Six levels, from very easy 4×4 grids to very hard 12×12 and two-grid mysteries.
+>
+> **Three stories**
+> • Detective: ten lost things to find, the ruby first.
+> • Cats: a mouse is hidden, and one cat found it.
+> • Christmas: something is lost, and one of twelve Christmas characters found it.
+>
+> **Easy to learn**
+> • A step-by-step tutorial of fifteen short lessons.
+> • Tap any word in a statement to see what it means, with a picture.
+> • A free hint shows the next step on the grid, one reason at a time.
+>
+> **Plenty to solve**
+> • 3,600 ready-made cases, each checked to have one answer, and a new random case
+>   whenever you want one.
+> • Dozens of places to explore, each drawn in pixel art, with little animals and weather.
+> • Your progress is saved, and a half-finished case waits for you.
+>
+> **Calm and offline**
+> • No ads. None.
+> • No timers, no energy, no subscriptions, nothing to buy inside the game.
+> • Plays fully offline.
+>
+> **A puzzle book too** *[needs: the books on sale]*
+> Every case of the printed Ruby Detective Sudoku books carries a code: type it in the
+> game to play that case on your phone, with hints.
+>
+> **Your language**
+> English (UK and US), French, German, Italian, Polish, Portuguese (Brazil and Portugal),
+> Romanian and Spanish.
+>
+> Pay once, and every case of every story is yours. A cosy mystery game for puzzle
+> lovers of every age.
+
+## Full description, draft 4 (approved 2026-12-08)
 
 Draft 2, 2026-12-01: rewritten at the owner's request to describe the game as built
 today (numbered grid, hints on the grid, heads or letters, three stories, eight

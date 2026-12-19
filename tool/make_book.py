@@ -61,6 +61,7 @@ import urllib.parse
 
 from PIL import Image, ImageFilter, ImageOps
 
+from book_bookmarks import bookmarks
 from book_html_check import (check_codes, check_pdf, code_list, contact_sheet,
                               grid_fraction)
 
@@ -1735,37 +1736,6 @@ def promo(book, shots, work, out_pdf, out_jpg):
     zoom = 2000 / doc[0].rect.width
     doc[0].get_pixmap(matrix=fitz.Matrix(zoom, zoom)).pil_save(
         out_jpg, quality=90)
-    doc.close()
-
-
-def bookmarks(book, chosen, pdf):
-    """The PDF's bookmarks: the main parts, each chapter and under it its
-    cases (owner, 2026-12-08, after the design review: a tablet reader
-    finds the other half of a spread and the next chapter by them)."""
-    import fitz
-    at = {n: i + 1 for i, n in enumerate(chosen)}
-    marks = [(1, book.lines['contents'], book.at['contents']),
-             (1, book.lines['howToPlay'], book.at['howto']),
-             (1, book.lines['stuck'], book.at['stuck']),
-             (1, book.lines['wordsTitle'], book.at['words'])]
-    for i, chapter in enumerate(book.data['chapters']):
-        mine = book.of_chapter(i)
-        if not mine:
-            continue
-        # The place's name alone, as in the contents (owner, 2026-12-09;
-        # "1. Home" until then).
-        marks.append((1, chapter['name'], book.at['chapter-%d' % (i + 1)]))
-        marks += [(2, book.case_head(c), book.at['case-%s' % c['id']])
-                  for c in mine]
-    marks.append((1, book.lines['solutions'], book.at['solutions']))
-    toc, level = [], 0
-    for depth, title, n in marks:
-        if n in at and depth <= level + 1:
-            toc.append([depth, printable(title), at[n]])
-            level = depth
-    doc = fitz.open(pdf)
-    doc.set_toc(toc)
-    doc.saveIncr()
     doc.close()
 
 
